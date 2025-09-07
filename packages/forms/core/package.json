@@ -1,0 +1,21 @@
+{
+    "name": "@forms/core",
+    "description": "The core library for form components.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "scripts": {
+        "build": "yarn run build-ts && yarn run copy-vue",
+        "build-all": "yarn run build-ts && yarn run copy-vue",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
+    },
+    "dependencies": {
+        "vue": "^3.2.20"
+    },
+    "devDependencies": {
+        "copyfiles": "^2.1.0"
+    }
+}

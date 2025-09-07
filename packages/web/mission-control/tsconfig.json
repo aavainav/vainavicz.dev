@@ -1,0 +1,14 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "allowSyntheticDefaultImports": true,
+        "outDir": "dist",
+        "rootDir": "src",
+        "strictPropertyInitialization": false,
+        "typeRoots": ["types"],
+        "paths": {
+            "@app/*": ["../app/*"]
+        }
+    },
+    "include": ["src", "src/types/*"]
+}

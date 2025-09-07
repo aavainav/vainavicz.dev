@@ -1,0 +1,42 @@
+<template>
+    <div class="form-floating">
+        <select 
+            :id="props.fieldModel.id"
+            class="form-select"
+            :aria-label="props.fieldModel.label"
+            :value="props.fieldModel.value"
+            @change="(e) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLSelectElement).value)">
+            <option value=""><!--Empty option--></option>
+            <option v-if="props.fieldModel.options.length > 0" v-for="option in props.fieldModel.options" :key="option.value" :value="option.value">
+                {{ option.label }}
+            </option>
+            <option v-else disabled>No options available</option>
+        </select>
+        <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { useRouter } from "vue-router";
+import { useFormStore } from "../stores/form";
+import { FieldType } from "../models/field";
+import { FieldDropdownModel } from "../models/fields/field-dropdown";
+import { validateFieldType } from "../utilities/type-validation";
+
+interface IFieldDropdownProps {
+    fieldModel: FieldDropdownModel
+}
+
+const props = defineProps<IFieldDropdownProps>();
+
+try {
+    validateFieldType(props.fieldModel, FieldType.Dropdown);
+} catch (error) {
+    console.error("Validation error:", error);
+
+    const router = useRouter();
+    router.push({ name: "error" });
+}
+
+const formStore = useFormStore();
+</script>

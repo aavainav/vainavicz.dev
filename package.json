@@ -1,0 +1,27 @@
+{
+  "name": "root",
+  "private": true,
+  "workspaces": [
+    "packages/api/*",
+    "packages/app/*",
+    "packages/forms/*",
+    "packages/web/*"
+  ],
+  "scripts": {
+      "bootstrap": "yarn install",
+      "build": "lerna run build --stream",
+      "build:app-workbench": "lerna run build --scope @app/workbench --stream",
+      "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",
+      "build:forms-core": "lerna run build --scope @forms/core --stream",
+      "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
+      "build:mission-control": "lerna run build --scope @web/mission-control --stream",
+      "clean": "lerna run clean --stream --parallel",
+      "clean:forms-core": "lerna run clean --scope @forms/core --stream --parallel",
+      "clean:forms-demo-form": "lerna run clean --scope @forms/demo-form --stream --parallel",
+      "dev": "cd ./packages/web/mission-control && yarn run dev"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "lerna": "^8.2.3"
+  }
+}

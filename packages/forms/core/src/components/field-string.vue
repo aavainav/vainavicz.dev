@@ -1,0 +1,35 @@
+<template>
+    <div class="form-floating mb-3">
+        <input 
+            id="floatingInput"
+            class="form-control"
+            :value="fieldModel.value"
+            @change="(e) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
+            placeholder=""
+        />
+        <label for="floatingInput">{{ fieldModel.label }}</label>     
+    </div>
+</template>
+
+<script setup lang="ts">
+import { useRouter } from "vue-router";
+import { FieldModel, FieldType } from '../models/field';
+import { useFormStore } from '../stores/form';
+import { validateFieldType } from '../utilities/type-validation';
+
+interface IFieldStringProps {
+    fieldModel: FieldModel<FieldType.String>;
+}
+
+const props = defineProps<IFieldStringProps>();
+try {
+    validateFieldType(props.fieldModel, FieldType.String);
+} catch (error) {
+    console.error("Validation error:", error);
+
+    const router = useRouter();
+    router.push({ name: "error" });
+}
+
+const formStore = useFormStore();
+</script>
