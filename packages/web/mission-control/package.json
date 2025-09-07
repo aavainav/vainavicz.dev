@@ -9,7 +9,8 @@
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "vite-build": "vite build"
     },
     "dependencies": {
         "@app/workbench": "^1.0.0",
