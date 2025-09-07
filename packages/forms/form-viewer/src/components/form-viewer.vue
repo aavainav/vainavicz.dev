@@ -16,7 +16,7 @@ import FormOptions from "./form-options.vue";
 import FormDataDetails from "./form-data-details.vue";
 
 // Map form IDs to components
-import DemoForm from "@forms/demo-form";
+import { DemoForm } from "@forms/demo-form";
 import { DemoFormModel, IDemoForm } from "@forms/demo-form";
 
 // ...import other form components
