@@ -15,6 +15,7 @@
       "build:forms-core": "lerna run build --scope @forms/core --stream",
       "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
       "build:mission-control": "lerna run build --scope @web/mission-control --stream",
+      "build-deploy": "yarn bootstrap && yarn build",
       "clean": "lerna run clean --stream --parallel",
       "clean:forms-core": "lerna run clean --scope @forms/core --stream --parallel",
       "clean:forms-demo-form": "lerna run clean --scope @forms/demo-form --stream --parallel",
