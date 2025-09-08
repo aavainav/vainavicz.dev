@@ -10,7 +10,8 @@
         "build-all": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
+        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
+        "vite-build": "vite build"
     },
     "dependencies": {
         "vue": "^3.2.20"
