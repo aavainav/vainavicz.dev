@@ -1,4 +1,2 @@
 export { DemoFormModel } from "./models/demo-form";
-
-import DemoForm from "./components/demo-form.vue";
-export { DemoForm };
+export { default as DemoForm } from "./components/demo-form.vue";

@@ -1,8 +1,14 @@
-export { IForm, FormModel, FormStatus, FormType } from "./models/form";
-export { IPage, PageModel } from "./models/page";
-export { ISection, SectionModel } from "./models/section";
-export { IField, FieldModel, FieldType, FieldTypeMap } from "./models/field";
-export { IFieldDropdown, FieldDropdownModel, IFieldDropdownOption } from "./models/fields/field-dropdown";
+export type { IForm } from "./models/form";
+export type { IPage } from "./models/page";
+export type { ISection } from "./models/section";
+export type { IField, FieldTypeMap } from "./models/field";
+export type { IFieldDropdown, IFieldDropdownOption } from "./models/fields/field-dropdown";
+
+export { FormModel, FormStatus, FormType } from "./models/form";
+export { PageModel } from "./models/page";
+export { SectionModel } from "./models/section";
+export { FieldModel, FieldType } from "./models/field";
+export { FieldDropdownModel } from "./models/fields/field-dropdown";
 
 export { default as FormContainer } from "./components/form-container.vue";
 export { default as Page } from "./components/page.vue";
