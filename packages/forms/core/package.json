@@ -5,17 +5,18 @@
     "private": true,
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
+    "type": "module",
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
         "build-all": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
-        "vite-build": "vite build"
+        "vite-build": "vue-tsc -b && vite build"
     },
     "dependencies": {
-        "vite-plugin-dts": "^4.5.4",
-        "vue": "^3.2.20"
+        "vue": "^3.2.20",
+        "vue-tsc": "^3.0.6"
     },
     "devDependencies": {
         "copyfiles": "^2.1.0"
