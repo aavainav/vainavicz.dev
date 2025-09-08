@@ -25,7 +25,7 @@ const applicationStore = useApplicationStore();
 }
 
 .main-content {
-    margin-left: 70px; /* Same as sidebar width */
-    min-height: 100vh;
+    min-height: inherit;
+
 }
 </style>
