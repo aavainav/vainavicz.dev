@@ -1,13 +1,13 @@
 <template>
     <div class="form-floating mb-3">
         <input 
-            id="floatingInput"
+            :id="props.fieldModel.id"
             class="form-control"
             :value="fieldModel.value"
             @change="(e) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
             placeholder=""
         />
-        <label for="floatingInput">{{ fieldModel.label }}</label>     
+        <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>     
     </div>
 </template>
 
