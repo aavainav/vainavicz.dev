@@ -6,10 +6,10 @@
         </div>
         <div class="offcanvas-body">
             <div>
-            Audit Info goes here.
+                <p>Audit Info goes here.</p>
             </div>
         </div>
     </div> 
 </template>
 
-<script setupd lang="ts"></script>
+<script setup lang="ts"></script>

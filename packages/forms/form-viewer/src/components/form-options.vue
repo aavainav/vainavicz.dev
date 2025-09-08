@@ -1,6 +1,13 @@
 <template>
     <div class="position-fixed bottom-0 end-0 m-4 dropup">
       <button
+        class="btn bg-white shadow rounded-circle me-2"
+        type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#formAiAssist" aria-controls="formAiAssist"
+      >
+        <i class="bi bi-robot"></i>
+      </button>
+      <button
         class="btn bg-white shadow rounded-circle"
         type="button"
         data-bs-toggle="dropdown"
@@ -11,7 +18,7 @@
       <!-- TODO: Make options dynamic -->
       <ul class="dropdown-menu">
         <li>
-            <a class="dropdown-item" data-bs-target="#offcanvasExample" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+            <a class="dropdown-item" data-bs-target="#formDataDetails" data-bs-toggle="offcanvas" href="#formDataDetails" role="button" aria-controls="formDataDetails">
               View Form JSON
             </a>
         </li>

@@ -1,6 +1,7 @@
 <template>
     <div class="form-viewer d-flex justify-content-center flex-column">
         <component :is="formComponent?.component" v-bind="formComponent?.props" />
+        <form-ai-assist :formModel="formComponent.props.formModel" />
         <form-data-details :formModel="formComponent.props.formModel" />
         <form-options :formOptionActions="formOptionActions" />
     </div>
@@ -13,11 +14,12 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
 import FormOptions from "./form-options.vue";
+import formAiAssist from "./form-ai-assist.vue";
 import FormDataDetails from "./form-data-details.vue";
 
 // Map form IDs to components
 import { DemoForm } from "@forms/demo-form";
-import { DemoFormModel, IDemoForm } from "@forms/demo-form";
+import { IDemoForm, DemoFormModel } from "@forms/demo-form";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
