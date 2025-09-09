@@ -32,11 +32,12 @@ describe("FieldBoolean", () => {
             props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField2"] as FieldModel<FieldType.Boolean> }
         });
 
-        expect(wrapper.props().fieldModel.type).toBe(FieldType.Boolean);
-        expect(wrapper.props().fieldModel.label).toBe("Test Field 2");
+        const props = wrapper.props() as { fieldModel: FieldModel<FieldType.Boolean> };
+        expect(props.fieldModel.type).toBe(FieldType.Boolean);
+        expect(props.fieldModel.label).toBe("Test Field 2");
 
         // Initial value is false.
-        expect(wrapper.props().fieldModel.value).toBe(false);
+        expect(props.fieldModel.value).toBe(false);
     });
 
     it("updates value when input changes", async () => {
@@ -47,6 +48,7 @@ describe("FieldBoolean", () => {
         const input = wrapper.find("input");
         await input.setValue(true);
 
-        expect(wrapper.props().fieldModel.value).toBe(true);
+        const props = wrapper.props() as { fieldModel: FieldModel<FieldType.Boolean> };
+        expect(props.fieldModel.value).toBe(true);
     });
 });

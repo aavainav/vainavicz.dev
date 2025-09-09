@@ -9,13 +9,13 @@ export class SecondPageModel extends PageModel {
         super(page);
     }
 
-    static initialize(title: string, parentId: string | null): ISecondPage {
+    static initialize(title: string, parentId: string | null): SecondPageModel {
         let page = PageModel.initialize(title, parentId);
-        return {
+        return new SecondPageModel({
             ...page,
             sections: {
                 "headerSection": HeaderSectionModel.initialize("Header Section", page.id)
             }
-        };
+        });
     }
 }

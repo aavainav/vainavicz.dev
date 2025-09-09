@@ -10,7 +10,7 @@ export class VehicleSectionModel extends SectionModel {
 
     static initialize(title: string, parentId: string | null): VehicleSectionModel {
         let vehicleSection = SectionModel.initialize(title, parentId);
-        return {
+        return new VehicleSectionModel({
             ...vehicleSection,
             fields: {
                 // TODO: Load options from API
@@ -25,6 +25,6 @@ export class VehicleSectionModel extends SectionModel {
                     { label: "Model 3", value: "model3" }
                 ])
             }
-        };
+        });
     }
 } 

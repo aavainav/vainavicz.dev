@@ -8,9 +8,9 @@ export class PersonSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(title: string, parentId: string | null): IPersonSection {
+    static initialize(title: string, parentId: string | null): PersonSectionModel{
         let personSection = SectionModel.initialize(title, parentId);
-        return {
+        return new PersonSectionModel({
             ...personSection,
             fields: {
                 "firstName": FieldModel.initialize("First Name", FieldType.String, personSection.id),
@@ -20,6 +20,6 @@ export class PersonSectionModel extends SectionModel {
                 "height": FieldModel.initialize("Height", FieldType.Number, personSection.id),
                 "weight": FieldModel.initialize("Weight", FieldType.Number, personSection.id)
             }
-        };
+        });
     }
 } 

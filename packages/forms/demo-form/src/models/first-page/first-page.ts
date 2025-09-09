@@ -11,15 +11,15 @@ export class FirstPageModel extends PageModel {
         super(page);
     }
 
-    static initialize(title: string, parentId: string | null): IFirstPage {
+    static initialize(title: string, parentId: string | null): FirstPageModel {
         let firstPage = PageModel.initialize(title, parentId);
-        return {
+        return new FirstPageModel({
             ...firstPage,
             sections: {
                 "headerSection": HeaderSectionModel.initialize("Header Section", firstPage.id),
                 "personSection": PersonSectionModel.initialize("Person Section", firstPage.id),
                 "vehicleSection": VehicleSectionModel.initialize("Vehicle Section", firstPage.id)
             }
-        };
+        });
     }
 }

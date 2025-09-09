@@ -10,14 +10,14 @@ export class DemoFormModel extends FormModel {
         super(form);
     }
 
-    static initialize(title:string): IDemoForm {
+    static initialize(title:string): DemoFormModel {
         let form = FormModel.initialize(title);
-        return {
+        return new DemoFormModel({
             ...form,
             pages: {
                 "firstPage": FirstPageModel.initialize("First Page", form.id),
                 //"secondPage": SecondPageModel.initialize()
             }
-        };
+        });
     } 
 }

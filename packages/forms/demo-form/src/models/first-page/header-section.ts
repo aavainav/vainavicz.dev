@@ -9,9 +9,9 @@ export class HeaderSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(title: string, parentId: string | null): IHeaderSection {
+    static initialize(title: string, parentId: string | null): HeaderSectionModel {
         let headerSection = SectionModel.initialize(title, parentId);
-        return {
+        return new HeaderSectionModel({
             ...headerSection,
             fields: {
                 "agencyOri": FieldModel.initialize("Agency ORI", FieldType.String, headerSection.id),
@@ -24,6 +24,6 @@ export class HeaderSectionModel extends SectionModel {
                 "agencyConfirmed": FieldModel.initialize("Agency Confirmed", FieldType.Boolean, headerSection.id),
                 "numberOfUnits": FieldModel.initialize("Number of Units", FieldType.Number, headerSection.id)
             }
-        };
+        });
     }
 } 

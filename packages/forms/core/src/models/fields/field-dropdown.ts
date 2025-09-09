@@ -27,11 +27,11 @@ export default class FieldDropdownModel extends FieldModel<FieldType.Dropdown> i
         parentId: string | null,
         parentDropdownId: string | undefined = undefined,
         options: Array<IFieldDropdownOption> = []
-    ): IFieldDropdown {
-        return {
+    ): FieldDropdownModel {
+        return new FieldDropdownModel({
             ...FieldModel.initialize(label, FieldType.Dropdown, parentId),
             parentDropdownId: parentDropdownId,
             options: options
-        };
+        });
     }
 }

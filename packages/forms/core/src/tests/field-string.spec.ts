@@ -32,11 +32,12 @@ describe("FieldString", () => {
             props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] as FieldModel<FieldType.String> }
         });
 
-        expect(wrapper.props().fieldModel.type).toBe(FieldType.String);
-        expect(wrapper.props().fieldModel.label).toBe("Test Field 1");
+        const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
+        expect(props.fieldModel.type).toBe(FieldType.String);
+        expect(props.fieldModel.label).toBe("Test Field 1");
 
         // Initial value is empty string.
-        expect(wrapper.props().fieldModel.value).toBe("");
+        expect(props.fieldModel.value).toBe("");
     });
 
     it("updates value when input changes", async () => {
@@ -46,7 +47,8 @@ describe("FieldString", () => {
         });
         const input = wrapper.find("input");
         await input.setValue("test");
-        
-        expect(wrapper.props().fieldModel.value).toBe("test");
+
+        const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
+        expect(props.fieldModel.value).toBe("test");
     });
 });
