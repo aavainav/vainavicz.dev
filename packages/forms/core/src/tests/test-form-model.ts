@@ -1,55 +1,43 @@
 
-import FormModel, { IForm } from "../models/form";
+import FormModel, { IForm, FormStatus, FormType } from "../models/form";
 import PageModel from "../models/page";
 import SectionModel from "../models/section";
 import FieldModel, { FieldType } from "../models/field";
 
-// Mock section and field types
-interface ITestSection {
-    id: string;
-    title: string;
-    parentId: string | null;
-    fields: Record<string, any>;
-}
-
-interface ITestPage {
-    id: string;
-    parentId: string | null;
-    title: string;
-    pageNumber: number;
-    sections: Record<string, ITestSection>;
-}
-
 export interface ITestForm extends IForm {
-    pages: Record<string, ITestPage>;
+    pages: Record<string, PageModel>;
 }
 
-export class TestFormModel extends FormModel {
+export default class TestFormModel extends FormModel implements ITestForm {
     constructor(form: ITestForm) {
         super(form);
     }
 
-    static initialize(title: string): ITestForm {
-        let form = FormModel.initialize(title);
-        let page = PageModel.initialize("Test Page", form.id);
-        let section = SectionModel.initialize("Test Section", page.id);
-        let testField1 = FieldModel.initialize("Test Field 1", FieldType.String, section.id);
-        
-        return {
-            ...form,
-            pages: {
-                ["testPage"]: {
-                    ...page,
-                    sections: {
-                        ["testSection"]: {
-                            ...section,
-                            fields: {
-                                ["testField1"]: testField1
-                            }
-                        }
-                    }
-                }
-            }
-        };
+    static initialize(title: string): TestFormModel {        
+        const testField1 = FieldModel.initialize("Test Field 1", FieldType.String, "sectionId");
+        const section = new SectionModel({
+            id: "sectionId",
+            title: "Test Section",
+            parentId: "pageId",
+            fields: { testField1 }
+            });
+        const page = new PageModel({
+            id: "pageId",
+            title: "Test Page",
+            parentId: "formId",
+            pageNumber: 1,
+            sections: { testSection: section }
+            });
+        const form = new TestFormModel({
+            id: "formId",
+            title: "Test Form",
+            parentId: null,
+            status: FormStatus.draft,
+            type: FormType.crash,
+            version: 1,
+            pages: { testPage: page }
+            });
+
+        return form;
     }
 }

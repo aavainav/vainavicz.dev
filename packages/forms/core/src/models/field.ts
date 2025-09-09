@@ -35,7 +35,9 @@ export default class FieldModel<T extends FieldTypeMap[FieldType]> extends Entit
         this.value = field.value;
     }
 
-
+    getParent(): IEntity | null {
+        throw new Error("Method not implemented.");
+    }
 
     static initialize<T extends FieldType>(label: string | undefined, fieldType: T, parentId: string | null): FieldModel<T> {
         return new FieldModel<T>({

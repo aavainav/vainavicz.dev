@@ -40,6 +40,10 @@ export default class FormModel extends EntityModel implements IForm {
         this.pages = form.pages;
     }
 
+    getParent(): IEntity | null {
+        throw new Error("Method not implemented.");
+    }
+
     static initialize(title: string, parentId: string | null = null): FormModel {
         return new FormModel({
             id: crypto.randomUUID(),

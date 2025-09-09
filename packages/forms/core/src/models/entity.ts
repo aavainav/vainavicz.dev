@@ -12,6 +12,5 @@ export abstract class EntityModel implements IEntity {
         this.parentId = entity.parentId;
     }
 
-    /* abstract get(): IEntity;
-    abstract getParent(): IEntity | null; */
+    abstract getParent(): IEntity | null; 
 }

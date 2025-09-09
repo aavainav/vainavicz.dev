@@ -1,48 +1,45 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeEach } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";
 import FieldString from "../components/field-string.vue";
-import FieldModel, { FieldType } from "../models/field";
 import { useFormStore } from "../stores/form";
+import TestFormModel from "./test-form-model";
 
-import { TestFormModel } from "./test-form-model";
-
-// Create a router instance (add routes as needed)
+// TODO: Return mock error component.
 const router = createRouter({
-  history: createWebHistory(),
-  routes: [
-     { path: "/", component: FieldString } // example route
-  ],
+    history: createWebHistory(),
+    routes: [
+        { path: "/", component: FieldString }
+    ],
 });
 
-setActivePinia(createPinia());
-const store = useFormStore();
-store.setFormModel(TestFormModel.initialize("Test Form"));
+let store: ReturnType<typeof useFormStore>;
+let pinia: ReturnType<typeof createPinia>;
+
+beforeEach(() => {
+    pinia = createPinia();
+    setActivePinia(pinia);
+    store = useFormStore();
+    store.setFormModel(TestFormModel.initialize("Test Form"));
+});
 
 describe("FieldString", () => {
-  it("renders an input element", () => {
-    store.setFormModel(TestFormModel.initialize("Test Form"));
-
-    const wrapper = mount(FieldString, {
-      global: { plugins: [router, createPinia()] },
-      props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] as FieldModel<FieldType.String> }
-    });
-    // Check if an input exists
-    expect(wrapper.find("input").exists()).toBe(true);
-  });
-
-  it("updates value when input changes", async () => {
-    store.setFormModel(TestFormModel.initialize("Test Form"));
-
-    const wrapper = mount(FieldString, {
-      global: { plugins: [router, createPinia()] },
-      props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] as FieldModel<FieldType.String> }
+    it("renders an input element", () => {
+        const wrapper = mount(FieldString, {
+            global: { plugins: [pinia, router] },
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] }
+        });
+        expect(wrapper.find("input").exists()).toBe(true);
     });
 
-    const input = wrapper.find("input");
-    await input.setValue("test");
-    
-    expect(input.element.value).toBe("test");
-  });
+    it("updates value when input changes", async () => {
+        const wrapper = mount(FieldString, {
+            global: { plugins: [pinia, router] },
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] }
+        });
+        const input = wrapper.find("input");
+        await input.setValue("test");
+        expect(wrapper.props().fieldModel.value).toBe("test");
+    });
 });

@@ -20,6 +20,10 @@ export default class PageModel extends EntityModel implements IPage {
         this.sections = page.sections;
     }
 
+    getParent(): IEntity | null {
+        throw new Error("Method not implemented.");
+    }
+
     static initialize(title: string, parentId: string | null): PageModel {
         return new PageModel({
             id: crypto.randomUUID(),

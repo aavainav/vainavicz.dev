@@ -17,6 +17,10 @@ export default class SectionModel extends EntityModel implements ISection {
         this.fields = section.fields;
     }
 
+    getParent(): IEntity | null {
+        throw new Error("Method not implemented.");
+    }
+
     static initialize(title: string, parentId: string | null): SectionModel {
         return new SectionModel({
             id: crypto.randomUUID(),
