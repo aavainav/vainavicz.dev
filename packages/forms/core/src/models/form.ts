@@ -1,5 +1,5 @@
-import { IEntity } from "./entity";
-import { IPage } from "./page";
+import { EntityModel, IEntity } from "./entity";
+import PageModel from "./page";
 
 export enum FormStatus {
     draft = "draft",
@@ -16,26 +16,23 @@ export interface IFormAttributes extends IForm {
 }
 
 export interface IForm extends IEntity {
-    readonly id: string;
-    readonly parentId: string | null;
     readonly title: string;
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Record<string, IPage>;
+    readonly pages: Record<string, PageModel>;
 }
 
-export abstract class FormModel implements IForm {
-    readonly id: string;
-    readonly parentId: string | null = null;
+export default class FormModel extends EntityModel implements IForm {
     readonly title: string;
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Record<string, IPage>;
+    readonly pages: Record<string, PageModel>;
 
     constructor(form: IForm) {
-        this.id = form.id;
+        super(form);
+
         this.title = form.title;
         this.status = form.status;
         this.type = form.type;
@@ -43,8 +40,8 @@ export abstract class FormModel implements IForm {
         this.pages = form.pages;
     }
 
-    static initialize(title: string, parentId: string | null = null): IForm {
-        return {
+    static initialize(title: string, parentId: string | null = null): FormModel {
+        return new FormModel({
             id: crypto.randomUUID(),
             parentId: parentId,
             title: title,
@@ -52,6 +49,6 @@ export abstract class FormModel implements IForm {
             type: FormType.crash,
             version: 1,
             pages: {}
-        };
+        });
     }
 }

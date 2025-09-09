@@ -1,5 +1,5 @@
 import { IEntity } from "../models/entity";
-import { FieldModel, FieldType } from "../models/field";
+import FieldModel, { FieldType } from "../models/field";
 import { ifNullOrUndefined } from "./throw";
 
 export function validateFieldType<T extends FieldType>(fieldModel: FieldModel<T>, expectedType: FieldType) {

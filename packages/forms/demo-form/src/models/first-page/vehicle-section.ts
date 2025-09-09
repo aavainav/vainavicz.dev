@@ -8,8 +8,8 @@ export class VehicleSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(parentId: string | null): IVehicleSection {
-        let vehicleSection = SectionModel.initialize(parentId);
+    static initialize(title: string, parentId: string | null): VehicleSectionModel {
+        let vehicleSection = SectionModel.initialize(title, parentId);
         return {
             ...vehicleSection,
             fields: {

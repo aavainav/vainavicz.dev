@@ -1,4 +1,4 @@
-import { FieldModel, FieldType, IField } from "../field";
+import FieldModel, { FieldType, IField } from "../field";
 
 export interface IFieldDropdownOption {
     readonly label: string;
@@ -11,7 +11,7 @@ export interface IFieldDropdown extends IField<FieldType.Dropdown> {
     readonly options: Array<IFieldDropdownOption>;
 }
 
-export class FieldDropdownModel extends FieldModel<FieldType.Dropdown> implements IFieldDropdown {
+export default class FieldDropdownModel extends FieldModel<FieldType.Dropdown> implements IFieldDropdown {
     readonly parentDropdownId: string | undefined;
     readonly options: Array<IFieldDropdownOption> = [];   
 

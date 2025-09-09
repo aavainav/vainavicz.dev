@@ -9,8 +9,8 @@ export class HeaderSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(parentId: string | null): IHeaderSection {
-        let headerSection = SectionModel.initialize(parentId);
+    static initialize(title: string, parentId: string | null): IHeaderSection {
+        let headerSection = SectionModel.initialize(title, parentId);
         return {
             ...headerSection,
             fields: {

@@ -1,38 +1,32 @@
-import { IEntity } from "./entity";
-import { ISection } from "./section";
+import { EntityModel, IEntity } from "./entity";
+import SectionModel from "./section";
 
 export interface IPage extends IEntity {
-    readonly id: string;
-    readonly parentId: string | null;
-
     readonly title: string;
     readonly pageNumber: number;
-    readonly sections: Record<string, ISection>;
+    readonly sections: Record<string, SectionModel>;
 }
 
-export abstract class PageModel implements IPage {
-    readonly id: string;
-    readonly parentId: string | null = null;
-    
+export default class PageModel extends EntityModel implements IPage {
     readonly title: string;
     readonly pageNumber: number;
-    readonly sections: Record<string, ISection>;
+    readonly sections: Record<string, SectionModel>;
 
     constructor(page: IPage) {
-        this.id = page.id;
-        this.parentId = page.parentId;
+        super(page);
+        
         this.title = page.title;
         this.pageNumber = page.pageNumber;
         this.sections = page.sections;
     }
 
-    static initialize(title: string, parentId: string | null): IPage {
-        return {
+    static initialize(title: string, parentId: string | null): PageModel {
+        return new PageModel({
             id: crypto.randomUUID(),
             title: title,
             pageNumber: 1,
             parentId: parentId,
             sections: {}
-        };
+        });
     }
 }

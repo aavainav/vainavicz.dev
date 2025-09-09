@@ -1,4 +1,4 @@
-import { IEntity } from "./entity";
+import { EntityModel, IEntity } from "./entity";
 
 export enum FieldType {
     Unknown = "unknown",
@@ -19,27 +19,26 @@ export type FieldTypeMap = {
 export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
     readonly label?: string;
     readonly type: T;
-    readonly parentId: string | null;
     value: FieldTypeMap[FieldType] | undefined;
 }
 
-export abstract class FieldModel<T extends FieldTypeMap[FieldType]> implements IField<T> {
-    readonly id: string;
-    readonly parentId: string | null;
+export default class FieldModel<T extends FieldTypeMap[FieldType]> extends EntityModel implements IField<T> {
     readonly label?: string;
     readonly type: T
     value: FieldTypeMap[FieldType] | undefined = undefined;
 
     constructor(field: IField<T>) {
-        this.id = field.id;
-        this.parentId = field.parentId;
+        super(field);
+
         this.type = field.type;
         this.label = field.label;
         this.value = field.value;
     }
 
-    static initialize<T extends FieldType>(label: string | undefined, fieldType: T, parentId: string | null): IField<T> {   
-        return {
+
+
+    static initialize<T extends FieldType>(label: string | undefined, fieldType: T, parentId: string | null): FieldModel<T> {
+        return new FieldModel<T>({
             id: crypto.randomUUID(),
             label: label,
             parentId: parentId,
@@ -51,6 +50,6 @@ export abstract class FieldModel<T extends FieldTypeMap[FieldType]> implements I
                             ? 0 as FieldTypeMap[FieldType.Number]
                             : undefined,
             type: fieldType
-        }
+        });
     }
 }

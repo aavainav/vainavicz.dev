@@ -16,9 +16,9 @@ export class FirstPageModel extends PageModel {
         return {
             ...firstPage,
             sections: {
-                "headerSection": HeaderSectionModel.initialize(firstPage.id),
-                "personSection": PersonSectionModel.initialize(firstPage.id),
-                "vehicleSection": VehicleSectionModel.initialize(firstPage.id)
+                "headerSection": HeaderSectionModel.initialize("Header Section", firstPage.id),
+                "personSection": PersonSectionModel.initialize("Person Section", firstPage.id),
+                "vehicleSection": VehicleSectionModel.initialize("Vehicle Section", firstPage.id)
             }
         };
     }

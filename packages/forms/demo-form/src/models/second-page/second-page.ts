@@ -14,7 +14,7 @@ export class SecondPageModel extends PageModel {
         return {
             ...page,
             sections: {
-                "headerSection": HeaderSectionModel.initialize(page.id)
+                "headerSection": HeaderSectionModel.initialize("Header Section", page.id)
             }
         };
     }

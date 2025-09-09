@@ -4,7 +4,7 @@
             :id="props.fieldModel.id"
             class="form-control"
             :value="fieldModel.value"
-            @change="(e) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
+            @change="(e: Event) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
             placeholder=""
         />
         <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>     
