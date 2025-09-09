@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 import { onBeforeMount } from 'vue';
-import { FieldModel, FieldType } from '../models/field';
+import FieldModel, { FieldType } from '../models/field';
 import { useFormStore } from '../stores/form';
 import { validateFieldType } from '../utilities/type-validation';
 

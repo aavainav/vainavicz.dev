@@ -20,7 +20,7 @@
 import { useRouter } from "vue-router";
 import { useFormStore } from "../stores/form";
 import { FieldType } from "../models/field";
-import { FieldDropdownModel } from "../models/fields/field-dropdown";
+import FieldDropdownModel from "../models/fields/field-dropdown";
 import { validateFieldType } from "../utilities/type-validation";
 
 interface IFieldDropdownProps {

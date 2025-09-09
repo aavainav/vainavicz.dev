@@ -1,0 +1,52 @@
+import { mount } from "@vue/test-utils";
+import { describe, expect, it, beforeEach } from "vitest";
+import { createPinia, setActivePinia } from "pinia";
+import { createRouter, createWebHistory } from "vue-router";
+import FieldBoolean from "../components/field-boolean.vue";
+import FieldModel, { FieldType } from "../models/field";
+import { useFormStore } from "../stores/form";
+import TestFormModel from "./test-form-model";
+
+// TODO: Return mock error component.
+const router = createRouter({
+    history: createWebHistory(),
+    routes: [
+        { path: "/", component: FieldBoolean }
+    ],
+});
+
+let store: ReturnType<typeof useFormStore>;
+let pinia: ReturnType<typeof createPinia>;
+
+beforeEach(() => {
+    pinia = createPinia();
+    setActivePinia(pinia);
+    store = useFormStore();
+    store.setFormModel(TestFormModel.initialize("Test Form"));
+});
+
+describe("FieldBoolean", () => {
+    it("renders a field boolean component", () => {
+        const wrapper = mount(FieldBoolean, {
+            global: { plugins: [pinia, router] },
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField2"] as FieldModel<FieldType.Boolean> }
+        });
+
+        expect(wrapper.props().fieldModel.type).toBe(FieldType.Boolean);
+        expect(wrapper.props().fieldModel.label).toBe("Test Field 2");
+
+        // Initial value is false.
+        expect(wrapper.props().fieldModel.value).toBe(false);
+    });
+
+    it("updates value when input changes", async () => {
+        const wrapper = mount(FieldBoolean, {
+            global: { plugins: [pinia, router] },
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField2"] as FieldModel<FieldType.Boolean> }
+        });
+        const input = wrapper.find("input");
+        await input.setValue(true);
+
+        expect(wrapper.props().fieldModel.value).toBe(true);
+    });
+});

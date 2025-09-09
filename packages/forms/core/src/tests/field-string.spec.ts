@@ -3,6 +3,7 @@ import { describe, expect, it, beforeEach } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";
 import FieldString from "../components/field-string.vue";
+import FieldModel, { FieldType } from "../models/field";
 import { useFormStore } from "../stores/form";
 import TestFormModel from "./test-form-model";
 
@@ -25,21 +26,27 @@ beforeEach(() => {
 });
 
 describe("FieldString", () => {
-    it("renders an input element", () => {
+    it("renders a field string component", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] }
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] as FieldModel<FieldType.String> }
         });
-        expect(wrapper.find("input").exists()).toBe(true);
+
+        expect(wrapper.props().fieldModel.type).toBe(FieldType.String);
+        expect(wrapper.props().fieldModel.label).toBe("Test Field 1");
+
+        // Initial value is empty string.
+        expect(wrapper.props().fieldModel.value).toBe("");
     });
 
     it("updates value when input changes", async () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] }
+            props: { fieldModel: store.formModel.pages["testPage"].sections["testSection"].fields["testField1"] as FieldModel<FieldType.String> }
         });
         const input = wrapper.find("input");
         await input.setValue("test");
+        
         expect(wrapper.props().fieldModel.value).toBe("test");
     });
 });
