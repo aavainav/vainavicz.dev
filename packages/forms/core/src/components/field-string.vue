@@ -2,7 +2,7 @@
     <div class="form-floating mb-3">
         <input 
             :id="props.fieldModel.id"
-            class="form-control"
+            class="form-control border-start-0 border-top-0 border-end-0 border-2 rounded-0"
             :value="fieldModel.value"
             @change="(e: Event) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
             placeholder=""
@@ -34,3 +34,7 @@ try {
 
 const formStore = useFormStore();
 </script>
+
+<style scoped>
+
+</style>

@@ -2,7 +2,7 @@
     <div class="form-floating">
         <select 
             :id="props.fieldModel.id"
-            class="form-select"
+            class="form-select border-start-0 border-top-0 border-end-0 border-2 fw-bold rounded-0"
             :aria-label="props.fieldModel.label"
             :value="props.fieldModel.value"
             @change="(e) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLSelectElement).value)">

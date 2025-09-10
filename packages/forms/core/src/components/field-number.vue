@@ -3,7 +3,7 @@
         <input 
             :id="props.fieldModel.id"
             type="number" 
-            class="form-control"
+            class="form-control border-start-0 border-top-0 border-end-0 border-2 rounded-0"
             @change="handleChange"
             placeholder="0" />
         <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>
