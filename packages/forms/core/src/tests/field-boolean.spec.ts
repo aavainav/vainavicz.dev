@@ -22,7 +22,7 @@ beforeEach(() => {
     pinia = createPinia();
     setActivePinia(pinia);
     store = useFormStore();
-    store.setFormModel(TestFormModel.initialize("Test Form"));
+    store.setFormModel(TestFormModel.create("Test Form"));
 });
 
 describe("FieldBoolean", () => {

@@ -1,30 +1,14 @@
-import { FieldDropdownModel, ISection, SectionModel } from "@forms/core";
+import { ISection, SectionModel } from "@forms/core";
 
 export interface IVehicleSection extends ISection {
 }
 
-export class VehicleSectionModel extends SectionModel {
+export class VehicleSectionModel extends SectionModel implements IVehicleSection {
     constructor(section: IVehicleSection) {
         super(section);
     }
 
-    static initialize(title: string): VehicleSectionModel {
-        let vehicleSection = SectionModel.initialize(title);
-        return new VehicleSectionModel({
-            ...vehicleSection,
-            fields: {
-                // TODO: Load options from API
-                "vehicleMake": FieldDropdownModel.initializeDropdown("Vehicle Make", undefined, [
-                    { label: "Make 1", value: "make1" },
-                    { label: "Make 2", value: "make2" },
-                    { label: "Make 3", value: "make3" }
-                ]),
-                "vehicleModel": FieldDropdownModel.initializeDropdown("Vehicle Model", undefined, [
-                    { label: "Model 1", value: "model1" },
-                    { label: "Model 2", value: "model2" },
-                    { label: "Model 3", value: "model3" }
-                ])
-            }
-        });
+    get path(): string {
+        return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 } 

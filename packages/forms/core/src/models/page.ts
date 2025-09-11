@@ -17,7 +17,7 @@ export default abstract class PageModel extends EntityModel implements IPage {
         this.sections = page.sections;
     }
 
-    abstract getPath(): string;
+    abstract get path(): string;
 
     static initialize<T extends PageModel>(
         this: new (page: IPage) => PageModel,

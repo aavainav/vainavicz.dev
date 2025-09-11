@@ -1,6 +1,11 @@
 <template>
     <div class="form-check">
-        <input class="form-check-input" type="checkbox" :checked="Boolean(fieldModel.value)" :id="fieldModel.id" @change="handleChange">
+        <input 
+            class="form-check-input" 
+            :id="fieldModel.id" 
+            type="checkbox" 
+            :checked="Boolean(fieldModel.value)"
+            @change="(e: Event) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).checked)">
         <label class="form-check-label" :for="fieldModel.id">
         {{ fieldModel.label }}
   </label>
@@ -8,9 +13,10 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeMount } from 'vue';
+import { useRouter } from "vue-router";
 import FieldModel, { FieldType } from '../models/field';
 import { useFormStore } from '../stores/form';
+import { ifNullOrUndefined } from "../utilities/throw";
 import { validateFieldType } from '../utilities/type-validation';
 
 interface IFieldBooleanProps {
@@ -20,12 +26,13 @@ interface IFieldBooleanProps {
 const props = defineProps<IFieldBooleanProps>();
 const formStore = useFormStore();
 
-onBeforeMount(() => {
+try {
+    ifNullOrUndefined(props.fieldModel, "field-boolean component requires a field model prop.");
     validateFieldType(props.fieldModel, FieldType.Boolean);
-});
+} catch (error) {
+    console.error("Validation error:", error);
 
-function handleChange(event: Event) {
-    const target = event.target as HTMLInputElement;
-    formStore.updateFieldValue(props.fieldModel, target.checked);
+    const router = useRouter();
+    router.push({ name: "error" });
 }
 </script>

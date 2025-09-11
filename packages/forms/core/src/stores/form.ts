@@ -18,6 +18,15 @@ export const useFormStore = defineStore("form", {
             ifObjectEmpty(this.formModel, "formModel");
 
             // TODO: update value
+            this.formModel.pages.forEach(page => {
+                page.sections.forEach(section => {
+                    section.fields.forEach(f => {
+                        if (f.id === field.id) {
+                            f.value = value;
+                        }
+                    });
+                });
+            });
         }
     },
     getters: {

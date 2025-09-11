@@ -23,7 +23,8 @@ export interface IForm extends IEntity {
     readonly pages: Map<string, PageModel>;
 }
 
-export default abstract class FormModel extends EntityModel implements IForm {
+// Note: FormModel is not abstract because we need to be able to instantiate it directly for testing purposes.
+export default class FormModel extends EntityModel implements IForm {
     readonly title: string;
     readonly status: FormStatus;
     readonly type: FormType;
@@ -38,5 +39,21 @@ export default abstract class FormModel extends EntityModel implements IForm {
         this.type = form.type;
         this.version = form.version;
         this.pages = form.pages;
+    }
+
+    static initialize<T extends FormModel>(
+        this: new (form: IForm) => FormModel,
+        name: string,
+        title: string
+    ): FormModel {
+        return new this({
+            id: crypto.randomUUID(),
+            name,
+            title,
+            status: FormStatus.draft,
+            type: FormType.crash,
+            version: 1,
+            pages: new Map<string, PageModel>()
+        });
     }
 }

@@ -16,6 +16,7 @@
 import { useRouter } from "vue-router";
 import FieldModel, { FieldType } from '../models/field';
 import { useFormStore } from '../stores/form';
+import { ifNullOrUndefined } from "../utilities/throw";
 import { validateFieldType } from '../utilities/type-validation';
 
 interface IFieldStringProps {
@@ -24,6 +25,7 @@ interface IFieldStringProps {
 
 const props = defineProps<IFieldStringProps>();
 try {
+    ifNullOrUndefined(props.fieldModel, "field-string component requires a field model prop.");
     validateFieldType(props.fieldModel, FieldType.String);
 } catch (error) {
     console.error("Validation error:", error);

@@ -14,6 +14,7 @@
 import { useRouter } from "vue-router";
 import FieldModel, { FieldType } from '../models/field';
 import { useFormStore } from '../stores/form';
+import { ifNullOrUndefined } from "../utilities/throw";
 import { validateFieldType } from '../utilities/type-validation';
 
 interface IFieldNumberProps {
@@ -22,6 +23,7 @@ interface IFieldNumberProps {
 
 const props = defineProps<IFieldNumberProps>();
 try {
+    ifNullOrUndefined(props.fieldModel, "field-number component requires a field model prop.");
     validateFieldType(props.fieldModel, FieldType.Number);
 } catch (error) {
     console.error("Validation error:", error);

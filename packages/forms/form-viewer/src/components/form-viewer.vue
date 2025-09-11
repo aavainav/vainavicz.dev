@@ -33,7 +33,7 @@ const formComponent = computed(() => {
   switch (route.params.id) {
     case "demo-form":
       // TODO: Different way to initialize?
-      formStore.formModel = DemoFormModel.initialize("Demo Form");
+      formStore.formModel = DemoFormModel.create("Demo Form");
       return {
         component: DemoForm,
         props: {

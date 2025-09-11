@@ -14,7 +14,7 @@ export default abstract class SectionModel extends EntityModel implements ISecti
         this.fields = section.fields;
     }
 
-    abstract getPath(): string;
+    abstract get path(): string;
 
     static initialize<T extends SectionModel>(
         this: new (section: ISection) => SectionModel,

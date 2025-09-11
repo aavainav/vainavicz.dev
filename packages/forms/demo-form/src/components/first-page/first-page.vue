@@ -1,9 +1,9 @@
 <template>
     <page :pageId="firstPageModel.id">
         <h1>First Page</h1>
-        <header-section :sectionModel="firstPageModel.sections.headerSection" />
-        <person-section :sectionModel="firstPageModel.sections.personSection" />
-        <vehicle-section :sectionModel="firstPageModel.sections.vehicleSection" />
+        <header-section :sectionModel="props.firstPageModel.sections.get('headerSection')" />
+        <person-section :sectionModel="props.firstPageModel.sections.get('personSection')" />
+        <vehicle-section :sectionModel="props.firstPageModel.sections.get('vehicleSection')" />
     </page>
 </template>
 
@@ -20,5 +20,5 @@ interface IFirstPageProps {
     firstPageModel: FirstPageModel;
 }
 
-defineProps<IFirstPageProps>();
+const props = defineProps<IFirstPageProps>();
 </script>

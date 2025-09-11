@@ -8,12 +8,7 @@ export class HeaderSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(title: string): HeaderSectionModel {
-        let headerSection = SectionModel.initialize(title);
-        return new HeaderSectionModel({
-            ...headerSection,
-            fields: {
-            }
-        });
+    get path(): string {
+        return "demoForm.pages.secondPage.sections.headerSection";
     }
 }
