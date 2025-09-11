@@ -11,14 +11,14 @@ export class FirstPageModel extends PageModel {
         super(page);
     }
 
-    static initialize(title: string, parentId: string | null): FirstPageModel {
-        let firstPage = PageModel.initialize(title, parentId);
+    static initialize(title: string): FirstPageModel {
+        let firstPage = PageModel.initialize(title);
         return new FirstPageModel({
             ...firstPage,
             sections: {
-                "headerSection": HeaderSectionModel.initialize("Header Section", firstPage.id),
-                "personSection": PersonSectionModel.initialize("Person Section", firstPage.id),
-                "vehicleSection": VehicleSectionModel.initialize("Vehicle Section", firstPage.id)
+                "headerSection": HeaderSectionModel.initialize("Header Section"),
+                "personSection": PersonSectionModel.initialize("Person Section"),
+                "vehicleSection": VehicleSectionModel.initialize("Vehicle Section")
             }
         });
     }

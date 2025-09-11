@@ -15,7 +15,7 @@ export class DemoFormModel extends FormModel {
         return new DemoFormModel({
             ...form,
             pages: {
-                "firstPage": FirstPageModel.initialize("First Page", form.id),
+                "firstPage": FirstPageModel.initialize("First Page"),
                 //"secondPage": SecondPageModel.initialize()
             }
         });

@@ -2,31 +2,30 @@ import { EntityModel, IEntity } from "./entity";
 import FieldModel, { FieldType } from "./field";
 
 export interface ISection extends IEntity {
-    readonly title: string;
-    readonly fields: Record<string, FieldModel<FieldType>>;
+    readonly fields: Map<string, FieldModel<FieldType>>;
 }
 
-export default class SectionModel extends EntityModel implements ISection {
-    readonly title: string;
-    readonly fields: Record<string, FieldModel<FieldType>>;
+export default abstract class SectionModel extends EntityModel implements ISection {
+    readonly fields: Map<string, FieldModel<FieldType>>;
 
     constructor(section: ISection) {
         super(section);
 
-        this.title = section.title;
         this.fields = section.fields;
     }
 
-    getParent(): IEntity | null {
-        throw new Error("Method not implemented.");
-    }
+    abstract getPath(): string;
 
-    static initialize(title: string, parentId: string | null): SectionModel {
-        return new SectionModel({
+    static initialize<T extends SectionModel>(
+        this: new (section: ISection) => SectionModel,
+        name: string,
+        title: string
+    ): SectionModel {
+        return new this({
             id: crypto.randomUUID(),
-            title: title,
-            parentId: parentId,
-            fields: {}
+            name,
+            title,
+            fields: new Map<string, FieldModel<FieldType>>()
         });
     }
-}
+}  

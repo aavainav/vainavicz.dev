@@ -17,17 +17,7 @@ export const useFormStore = defineStore("form", {
         updateFieldValue<T extends FieldType = FieldType>(field: FieldModel<T>, value: any) {
             ifObjectEmpty(this.formModel, "formModel");
 
-            // TODO: Optimize this lookup
-            for (const page of Object.values(this.formModel.pages)) {
-                for (const section of Object.values(page.sections)) {
-                    for (const targetField of Object.values(section.fields)) {
-                        if (field.id === targetField.id) {
-                            targetField.value = value;
-                            return;
-                        }
-                    }
-                }
-            }
+            // TODO: update value
         }
     },
     getters: {

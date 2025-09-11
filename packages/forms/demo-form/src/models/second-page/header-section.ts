@@ -8,8 +8,8 @@ export class HeaderSectionModel extends SectionModel {
         super(section);
     }
 
-    static initialize(title: string, parentId: string | null): HeaderSectionModel {
-        let headerSection = SectionModel.initialize(title, parentId);
+    static initialize(title: string): HeaderSectionModel {
+        let headerSection = SectionModel.initialize(title);
         return new HeaderSectionModel({
             ...headerSection,
             fields: {

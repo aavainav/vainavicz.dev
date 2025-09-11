@@ -20,15 +20,15 @@ export interface IForm extends IEntity {
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Record<string, PageModel>;
+    readonly pages: Map<string, PageModel>;
 }
 
-export default class FormModel extends EntityModel implements IForm {
+export default abstract class FormModel extends EntityModel implements IForm {
     readonly title: string;
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Record<string, PageModel>;
+    readonly pages: Map<string, PageModel>;
 
     constructor(form: IForm) {
         super(form);
@@ -38,21 +38,5 @@ export default class FormModel extends EntityModel implements IForm {
         this.type = form.type;
         this.version = form.version;
         this.pages = form.pages;
-    }
-
-    getParent(): IEntity | null {
-        throw new Error("Method not implemented.");
-    }
-
-    static initialize(title: string, parentId: string | null = null): FormModel {
-        return new FormModel({
-            id: crypto.randomUUID(),
-            parentId: parentId,
-            title: title,
-            status: FormStatus.draft,
-            type: FormType.crash,
-            version: 1,
-            pages: {}
-        });
     }
 }

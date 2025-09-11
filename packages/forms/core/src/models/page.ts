@@ -2,35 +2,34 @@ import { EntityModel, IEntity } from "./entity";
 import SectionModel from "./section";
 
 export interface IPage extends IEntity {
-    readonly title: string;
     readonly pageNumber: number;
-    readonly sections: Record<string, SectionModel>;
+    readonly sections: Map<string, SectionModel>;
 }
 
-export default class PageModel extends EntityModel implements IPage {
-    readonly title: string;
+export default abstract class PageModel extends EntityModel implements IPage {
     readonly pageNumber: number;
-    readonly sections: Record<string, SectionModel>;
+    readonly sections: Map<string, SectionModel>;
 
     constructor(page: IPage) {
         super(page);
         
-        this.title = page.title;
         this.pageNumber = page.pageNumber;
         this.sections = page.sections;
     }
 
-    getParent(): IEntity | null {
-        throw new Error("Method not implemented.");
-    }
+    abstract getPath(): string;
 
-    static initialize(title: string, parentId: string | null): PageModel {
-        return new PageModel({
+    static initialize<T extends PageModel>(
+        this: new (page: IPage) => PageModel,
+        name: string,
+        title: string
+    ): PageModel {
+        return new this({
             id: crypto.randomUUID(),
-            title: title,
+            name,
+            title,
             pageNumber: 1,
-            parentId: parentId,
-            sections: {}
+            sections: new Map<string, SectionModel>()
         });
     }
 }
