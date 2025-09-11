@@ -1,4 +1,5 @@
 import { EntityModel, IEntity } from "./entity";
+import { IRule } from "./validation/rule";
 
 export enum FieldType {
     Unknown = "unknown",
@@ -19,19 +20,22 @@ export type FieldTypeMap = {
 export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
     readonly label?: string;
     readonly type: T;
+    readonly rules: Array<IRule>;
     value: FieldTypeMap[FieldType] | undefined;
 }
 
 export default class FieldModel<T extends FieldTypeMap[FieldType]> extends EntityModel implements IField<T> {
     readonly label?: string;
-    readonly type: T; 
+    readonly type: T;
+    readonly rules: Array<IRule>;
     value: FieldTypeMap[FieldType] | undefined = undefined;
 
     constructor(field: IField<T>) {
         super(field);
 
-        this.type = field.type;
         this.label = field.label;
+        this.type = field.type;
+        this.rules = field.rules;
         this.value = field.value;
     }
 
@@ -43,10 +47,11 @@ export default class FieldModel<T extends FieldTypeMap[FieldType]> extends Entit
     ): FieldModel<T> {
         return new this({
             id: crypto.randomUUID(),
+            label: title,
             name,
             title,
             type,
-            label: title,
+            rules: [],
             value: undefined,
         });
     }

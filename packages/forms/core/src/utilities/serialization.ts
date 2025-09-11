@@ -16,16 +16,16 @@ export function serialize(form: FormModel): string {
         Array.from(form.pages.entries()).map(([pageKey, page]) => [
             pageKey,
             {
-            ...page,
-            sections: Object.fromEntries(
-                Array.from(page.sections.entries()).map(([sectionKey, section]) => [
-                sectionKey,
-                {
-                    ...section,
-                    fields: mapToObject(section.fields)
-                }
-                ]))
-            } 
+                ...page,
+                sections: Object.fromEntries(
+                    Array.from(page.sections.entries()).map(([sectionKey, section]) => [
+                    sectionKey,
+                    {
+                        ...section,
+                        fields: mapToObject(section.fields)
+                    }
+                    ]))
+            }
         ])
     );
 
@@ -54,7 +54,7 @@ function replaceUndefinedWithNull(obj: any): any {
         return obj.map(replaceUndefinedWithNull);
     } else if (obj && typeof obj === "object") {
         return Object.fromEntries(
-        Object.entries(obj).map(([k, v]) => [k, v === undefined ? null : replaceUndefinedWithNull(v)])
+            Object.entries(obj).map(([key, value]) => [key, value === undefined ? null : replaceUndefinedWithNull(value)])
         );
     }
     return obj;
