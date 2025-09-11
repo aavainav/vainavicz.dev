@@ -11,4 +11,4 @@ export class HeaderSectionModel extends SectionModel implements IHeaderSection {
     get path(): string {
         return "demoForm.pages.firstPage.sections.headerSection";
     }
-} 
+}

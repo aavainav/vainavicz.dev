@@ -1,6 +1,6 @@
 <template>
     <form-container>
-        <first-page :firstPageModel="formModel.pages['firstPage']" />
+        <first-page :firstPageModel="props.formModel.pages.get('firstPage')" />
     </form-container>
 </template>
 
@@ -14,5 +14,5 @@ interface IDemoFormProps {
     formModel: DemoFormModel;
 }
 
-defineProps<IDemoFormProps>();
+const props = defineProps<IDemoFormProps>();
 </script>

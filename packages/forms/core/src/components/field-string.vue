@@ -1,13 +1,13 @@
 <template>
-    <div class="form-floating mb-3">
+    <div class="mb-2">
+        <label class="form-label" :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>
         <input 
             :id="props.fieldModel.id"
-            class="form-control border-start-0 border-top-0 border-end-0 border-2 rounded-0"
+            class="form-control border-start-0 border-top-0 border-end-0 border-3 fw-bold rounded-0"
             :value="fieldModel.value"
-            @change="(e: Event) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
+            @input="(e: Event) => formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value)"
             placeholder=""
         />
-        <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>     
     </div>
 </template>
 
@@ -38,5 +38,8 @@ const formStore = useFormStore();
 </script>
 
 <style scoped>
-
+.form-control:focus {
+    box-shadow: none;
+    border-color: #383838;
+}
 </style>

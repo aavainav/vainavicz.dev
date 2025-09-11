@@ -2,11 +2,13 @@ import { defineStore } from "pinia";
 
 import FieldModel, { FieldType } from "../models/field";
 import FormModel from "../models/form";
+import { serialize } from "../utilities/serialization";
 import { ifObjectEmpty } from "../utilities/throw";
 
 export const useFormStore = defineStore("form", {
     state: () => ({
-        formModel: {} as FormModel
+        formModel: {} as FormModel,
+        json: ""
     }),
     actions: {
         setFormModel(formModel: FormModel) {
@@ -15,7 +17,7 @@ export const useFormStore = defineStore("form", {
             this.formModel = formModel;
         }, 
         updateFieldValue<T extends FieldType = FieldType>(field: FieldModel<T>, value: any) {
-            ifObjectEmpty(this.formModel, "formModel");
+            ifObjectEmpty(field, "field");
 
             // TODO: update value
             this.formModel.pages.forEach(page => {
@@ -30,5 +32,8 @@ export const useFormStore = defineStore("form", {
         }
     },
     getters: {
+        toJSON: (state) => {
+            return serialize(state.formModel);
+        }
     }
 });

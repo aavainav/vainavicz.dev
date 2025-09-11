@@ -1,8 +1,8 @@
 import { FieldModel, FieldType, FormModel, IForm } from "@forms/core";
 import { FirstPageModel } from "./first-page/first-page";
 import { HeaderSectionModel } from "./first-page/header-section";
-import { PersonSectionModel } from "./first-page/person-section";
-import { VehicleSectionModel } from "./first-page/vehicle-section";
+//import { PersonSectionModel } from "./first-page/person-section";
+//import { VehicleSectionModel } from "./first-page/vehicle-section";
 //import { SecondPageModel } from "./second-page/second-page";
 
 export interface IDemoForm extends IForm {
@@ -19,7 +19,7 @@ export class DemoFormModel extends FormModel {
         const firstPage = FirstPageModel.initialize("firstPage", "First Page");
         const headerSection = HeaderSectionModel.initialize("headerSection", "Header Section");
 
-        const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Origin", FieldType.String);
+        const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Ori", FieldType.String);
         const agencyNameField = FieldModel.initialize<FieldType.String>("agencyNameField", "Agency Name", FieldType.String);
         const ticketNumberField = FieldModel.initialize<FieldType.String>("ticketNumberField", "Ticket Number", FieldType.String);
         const departmentNumberField = FieldModel.initialize<FieldType.Number>("departmentNumberField", "Department Number", FieldType.Number);
@@ -36,7 +36,7 @@ export class DemoFormModel extends FormModel {
         headerSection.fields.set(cityField.name, cityField);
 
         firstPage.sections.set(headerSection.name, headerSection);
-
+/* 
         const personSection = PersonSectionModel.initialize("personSection", "Person Section");
 
         const firstNameField = FieldModel.initialize<FieldType.String>("firstNameField", "First Name", FieldType.String);
@@ -63,7 +63,7 @@ export class DemoFormModel extends FormModel {
         vehicleSection.fields.set(vehicleModelField.name, vehicleModelField);
         vehicleSection.fields.set(vehicleColorField.name, vehicleColorField);
 
-        firstPage.sections.set(vehicleSection.name, vehicleSection);
+        firstPage.sections.set(vehicleSection.name, vehicleSection); */
 
         demoForm.pages.set(firstPage.name, firstPage);
         return demoForm;

@@ -6,20 +6,14 @@
         </div>
         <div class="offcanvas-body">
             <div>
-                <pre>{{ json }}</pre>
+                <pre>{{ formStore.toJSON }}</pre>
             </div>
         </div>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from "vue";
-import { FormModel } from "@forms/core";
+import { useFormStore } from "@forms/core";
 
-interface IFormDataDetailProps {
-    formModel: FormModel | undefined;   
-}
-
-const props = defineProps<IFormDataDetailProps>();
-const json = computed(() => JSON.stringify(props.formModel, null, 2));
+const formStore = useFormStore();
 </script>

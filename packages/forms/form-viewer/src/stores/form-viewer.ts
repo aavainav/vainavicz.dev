@@ -1,16 +1,17 @@
 
+import { FormModel, serialize } from "@forms/core";
 import { defineStore } from "pinia";
 
 export const useFormViewerStore = defineStore("formViewer", {
     state: () => ({
-        toggleDetails: false,
+        json: "",
     }),
     actions: {
-        setToggleDetails(value: boolean) {
-            this.toggleDetails = value;
+        setJson(form: FormModel) {
+            this.json = serialize(form);
         }
     },
     getters: {
-        isDetailsToggled: (state) => state.toggleDetails,
+        getJson: (state) => state.json
     }
 });

@@ -20,3 +20,4 @@ export { default as FieldDropdown } from "./components/field-dropdown.vue";
 export { default as FieldNumber } from "./components/field-number.vue";
 
 export { useFormStore } from "./stores/form";
+export { serialize } from "./utilities/serialization";
