@@ -1,8 +1,8 @@
 <template>
   <div class="container-fluid min-vh-100">
-    <div class="row h-100">
+    <div class="h-100">
       <Sidebar />
-      <div class="main-content flex-grow-1">
+      <div class="main-content container flex-grow-1">
         <router-view :key="$route.fullPath" />
       </div>
     </div>

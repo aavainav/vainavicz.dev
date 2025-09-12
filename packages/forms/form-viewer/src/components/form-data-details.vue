@@ -6,7 +6,7 @@
         </div>
         <div class="offcanvas-body">
             <div>
-                <pre>{{ formStore.toJSON }}</pre>
+                <pre>{{ formStore.getJson }}</pre>
             </div>
         </div>
     </div>

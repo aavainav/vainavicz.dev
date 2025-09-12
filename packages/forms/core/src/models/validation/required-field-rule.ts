@@ -5,7 +5,7 @@ import { IRuleViolation } from "./rule-violation";
 export interface IRequiredFieldRule extends IRule {
 }
 
-export default class RequiredFieldRuleModel extends RuleModel implements IRequiredFieldRule  {
+export default class RequiredFieldRule extends RuleModel implements IRequiredFieldRule  {
     readonly defaultMessage = "This field is required.";
 
     constructor(message?: string) {
@@ -16,6 +16,7 @@ export default class RequiredFieldRuleModel extends RuleModel implements IRequir
         if (field.value === null || field.value === undefined || field.value === "") {
             return [{ message: this.defaultMessage }];
         }
+        
         return [];
     }
 }

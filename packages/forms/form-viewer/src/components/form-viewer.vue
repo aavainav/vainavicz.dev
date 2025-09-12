@@ -13,7 +13,7 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
-import { useFormViewerStore } from "../stores/form-viewer";
+//import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 import formAiAssist from "./form-ai-assist.vue";
 import FormDataDetails from "./form-data-details.vue";
@@ -26,7 +26,6 @@ import { IDemoForm, DemoFormModel } from "@forms/demo-form";
 import NotFound from "./not-found.vue";
 
 const formStore = useFormStore();
-const formViewerStore = useFormViewerStore();
 
 const route = useRoute();
 
@@ -36,7 +35,6 @@ const formComponent = computed(() => {
     case "demo-form":
       const demoForm = DemoFormModel.create("Demo Form");
       formStore.formModel = demoForm;
-      formViewerStore.setJson(demoForm);
       return {
         component: DemoForm,
         props: {

@@ -19,5 +19,6 @@ export { default as FieldBoolean } from "./components/field-boolean.vue";
 export { default as FieldDropdown } from "./components/field-dropdown.vue";
 export { default as FieldNumber } from "./components/field-number.vue";
 
+export { default as RequiredFieldRule } from "./models/validation/required-field-rule";
+
 export { useFormStore } from "./stores/form";
-export { serialize } from "./utilities/serialization";

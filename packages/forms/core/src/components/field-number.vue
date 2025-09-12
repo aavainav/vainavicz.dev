@@ -1,41 +1,44 @@
 <template>
     <div class="form-floating">
         <input 
-            :id="props.fieldModel.id"
+            :id="props.fieldModel?.id"
             type="number" 
             class="form-control border-start-0 border-top-0 border-end-0 border-2 rounded-0"
-            @change="handleChange"
+            @input="(e: Event) => {
+                if (props.fieldModel) {
+                    formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value);
+                }
+            }"
             placeholder="0" />
-        <label :for="props.fieldModel.id">{{ props.fieldModel.label }}</label>
+        <label :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
     </div>
 </template>
 
 <script setup lang="ts">
+import { onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
-import FieldModel, { FieldType } from '../models/field';
-import { useFormStore } from '../stores/form';
-import { ifNullOrUndefined } from "../utilities/throw";
-import { validateFieldType } from '../utilities/type-validation';
+import FieldModel, { FieldType } from "../models/field";
+import { useFormStore } from "../stores/form";
+
+import { ifUndefined } from "../utilities/throw";
+import { validateFieldType } from "../utilities/type-validation";
 
 interface IFieldNumberProps {
-    fieldModel: FieldModel<FieldType.Number>;
+    fieldModel: FieldModel<FieldType.Number> | undefined;
 }
 
 const props = defineProps<IFieldNumberProps>();
-try {
-    ifNullOrUndefined(props.fieldModel, "field-number component requires a field model prop.");
-    validateFieldType(props.fieldModel, FieldType.Number);
-} catch (error) {
-    console.error("Validation error:", error);
-
-    const router = useRouter();
-    router.push({ name: "error" });
-}
-
+const router = useRouter();
 const formStore = useFormStore();
 
-function handleChange(event: Event) {
-    const target = event.target as HTMLInputElement;
-    formStore.updateFieldValue(props.fieldModel, target.value);
-} 
+// TODO
+onBeforeMount(async () => {
+    try {
+        ifUndefined(props.fieldModel, "field-number component requires a field model prop.");
+        validateFieldType(props.fieldModel, FieldType.Number);
+    } catch (error) {
+        console.error("Validation error:", error);
+        await router.push({ name: "error" });
+    }
+});
 </script>
