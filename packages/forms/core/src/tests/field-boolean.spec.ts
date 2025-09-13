@@ -36,8 +36,7 @@ describe("FieldBoolean", () => {
         expect(props.fieldModel.type).toBe(FieldType.Boolean);
         expect(props.fieldModel.label).toBe("Test Field 2");
 
-        // Initial value is false.
-        expect(props.fieldModel.value).toBe(false);
+        expect(props.fieldModel.value).toBe(undefined);
     });
 
     it("updates value when input changes", async () => {

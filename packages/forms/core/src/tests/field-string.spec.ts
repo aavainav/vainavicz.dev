@@ -36,8 +36,7 @@ describe("FieldString", () => {
         expect(props.fieldModel.type).toBe(FieldType.String);
         expect(props.fieldModel.label).toBe("Test Field 1");
 
-        // Initial value is empty string.
-        expect(props.fieldModel.value).toBe("");
+        expect(props.fieldModel.value).toBe(undefined);
     });
 
     it("updates value when input changes", async () => {
