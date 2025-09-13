@@ -6,7 +6,7 @@ export interface IRule {
 }
 
 export default abstract class RuleModel implements IRule  {
-    abstract readonly defaultMessage: string;
+    static readonly defaultMessage: string;
     readonly message: string;
 
     constructor(message?: string) {

@@ -7,7 +7,8 @@ export interface IRulesManager {
     readonly violations: Array<IRuleViolation>;
 
     addViolations(violations: Array<IRuleViolation>): void;
-    getViolations(field: IField<any>): Array<IRuleViolation>;
+    getViolations(): Array<IRuleViolation>;
+    getViolationsByFieldId(id: string): Array<IRuleViolation>;
     hasViolations(field: IField<any>): boolean;
     validate(): void;
     verify(field: IField<any>, violations: Array<IRuleViolation>): void;
@@ -23,11 +24,21 @@ export default class RulesManager implements IRulesManager {
     }
 
     addViolations(violations: Array<IRuleViolation>): void {
-        this.violations.push(...violations);
+        // Only add violations that do not already exist.
+        violations.forEach(violation => {
+            const exists = this.violations.some(existing => existing.field.id === violation.field.id);
+            if (!exists) {
+                this.violations.push(violation);
+            }
+        });
     }
 
-    getViolations(field: IField<any>): Array<IRuleViolation> {
-        return this.violations.filter(violation => violation.field.id === field.id);
+    getViolations(): Array<IRuleViolation> {
+        return this.violations;
+    }
+
+    getViolationsByFieldId(id: string): Array<IRuleViolation> {
+        return this.violations.filter(violation => violation.field.id === id);
     }
 
     hasViolations(field: IField<any>): boolean {
@@ -38,7 +49,7 @@ export default class RulesManager implements IRulesManager {
         this.form.pages.forEach(page => {
             page.sections.forEach(section => {
                 section.fields.forEach(field => {
-                    const fieldViolations = field.rules.flatMap(rule => rule.validate(field));
+                    const fieldViolations = field.rules.flatMap(rule => rule.validate(field));                    
                     this.addViolations(fieldViolations);
                 });
             }); 

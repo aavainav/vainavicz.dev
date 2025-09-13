@@ -8,12 +8,12 @@ export interface IMaxLengthFieldRule extends IRule {
 }
 
 export default class MaxLengthFieldRule extends RuleModel implements IMaxLengthFieldRule  {
-    readonly defaultMessage = "This field exceeds the maximum length of {maxLength} char(s).";
+    static readonly defaultMessage = "This field exceeds the maximum length of {maxLength} char(s).";
     readonly minimumLength: number;
     readonly maximumLength: number;
 
     constructor(minimumLength: number, maximumLength: number, message?: string) {
-        super(message);
+        super(message ?? MaxLengthFieldRule.defaultMessage);
         
         this.minimumLength = minimumLength;
         this.maximumLength = maximumLength;
@@ -23,7 +23,7 @@ export default class MaxLengthFieldRule extends RuleModel implements IMaxLengthF
         const valueLength = (field.value as string)?.length ?? 0;
 
         if (valueLength < this.minimumLength || valueLength > this.maximumLength) {
-            return [{ field: field, message: this.defaultMessage.replace("{maxLength}", this.maximumLength.toString()) }];
+            return [{ field: field, message: this.message.replace("{maxLength}", this.maximumLength.toString()) }];
         }
         
         return [];

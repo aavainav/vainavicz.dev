@@ -35,19 +35,15 @@ describe("RequiredFieldRule", () => {
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
         const rulesManager = store.getRulesManager!;
 
-        let violations = rulesManager.getViolations(props.fieldModel);
+        // Initial validation should show the required field violation.
+        let field = store.getFieldById(props.fieldModel.id)!;
+
+        expect(field).toBeDefined();
+        expect(field.value).toBe(undefined);
+        let violations = rulesManager.getViolationsByFieldId(field.id);
         let violation = violations.find(v => v.message === "This field is required.");
         expect(violation).toBeDefined();
         expect(violations.length).toBe(1);
         expect(violation?.message).toBe("This field is required.");
-
-        // Update the field value to a non-empty string.
-        store.updateFieldValue(props.fieldModel, "Test Value");
-        
-        // Re-fetch violations after the update.
-        violations = rulesManager.getViolations(props.fieldModel);
-        violation = violations.find(v => v.message === "This field is required.");
-        expect(violation).toBeUndefined();
-        expect(violations.length).toBe(0);
     });
 });

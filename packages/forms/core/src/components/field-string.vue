@@ -16,7 +16,7 @@
             placeholder=""
             
         />
-        <div v-for="value in formStore.getRulesManager?.getViolations(props.fieldModel!)" class="invalid-feedback">{{ value.message }}</div>
+        <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>
     </div>
 </template>
 
