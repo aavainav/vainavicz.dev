@@ -37,9 +37,9 @@ describe("RequiredFieldRule", () => {
 
         // Initial validation should show the required field violation.
         let field = store.getFieldById(props.fieldModel.id)!;
-
         expect(field).toBeDefined();
         expect(field.value).toBe(undefined);
+        
         let violations = rulesManager.getViolationsByFieldId(field.id);
         let violation = violations.find(v => v.message === "This field is required.");
         expect(violation).toBeDefined();

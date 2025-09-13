@@ -34,15 +34,19 @@ describe("MaxLengthFieldRule", () => {
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
         const rulesManager = store.getRulesManager!;
+        expect(rulesManager).toBeDefined();
 
         // Initial validation should show no violations.
         let field = store.getFieldById(props.fieldModel.id)!;
         expect(field).toBeDefined();
         expect(field.value).toBe(undefined);
 
+        // Set value to 11 chars, max length is 10.
+        store.updateFieldValue(field, "12345678901");
+
         let violations = rulesManager.getViolationsByFieldId(field.id);
-        let violation = violations.find(v => v.message === "Maximum length of 5 characters exceeded.");
-        expect(violation).toBeUndefined();
-        expect(violations.length).toBe(0);
+        let violation = violations.find(v => v.message === "This field exceeds the maximum length of 10 char(s).");
+        expect(violation).toBeDefined();
+        expect(violations.length).toBe(1);
     });
 });

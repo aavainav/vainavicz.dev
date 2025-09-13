@@ -7,6 +7,7 @@ export interface IRulesManager {
     readonly violations: Array<IRuleViolation>;
 
     addViolations(violations: Array<IRuleViolation>): void;
+    clearViolations(): void;
     getViolations(): Array<IRuleViolation>;
     getViolationsByFieldId(id: string): Array<IRuleViolation>;
     hasViolations(field: IField<any>): boolean;
@@ -31,6 +32,10 @@ export default class RulesManager implements IRulesManager {
                 this.violations.push(violation);
             }
         });
+    }
+
+    clearViolations(): void {
+        this.violations.splice(0, this.violations.length);
     }
 
     getViolations(): Array<IRuleViolation> {
