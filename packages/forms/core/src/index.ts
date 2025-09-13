@@ -20,5 +20,6 @@ export { default as FieldDropdown } from "./components/field-dropdown.vue";
 export { default as FieldNumber } from "./components/field-number.vue";
 
 export { default as RequiredFieldRule } from "./models/validation/required-field-rule";
+export { default as MaxLengthFieldRule } from "./models/validation/max-length-field-rule";
 
 export { useFormStore } from "./stores/form";

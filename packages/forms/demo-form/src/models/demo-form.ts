@@ -1,4 +1,4 @@
-import { FieldModel, FieldType, FormModel, IForm, RequiredFieldRule } from "@forms/core";
+import { FieldModel, FieldType, FormModel, IForm, MaxLengthFieldRule, RequiredFieldRule } from "@forms/core";
 import { FirstPageModel } from "./first-page/first-page";
 import { HeaderSectionModel } from "./first-page/header-section";
 //import { PersonSectionModel } from "./first-page/person-section";
@@ -19,7 +19,7 @@ export class DemoFormModel extends FormModel {
         const firstPage = FirstPageModel.initialize("firstPage", "First Page");
         const headerSection = HeaderSectionModel.initialize("headerSection", "Header Section");
 
-        const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Ori", FieldType.String, [ new RequiredFieldRule() ]);
+        const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Ori", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ]);
         const agencyNameField = FieldModel.initialize<FieldType.String>("agencyNameField", "Agency Name", FieldType.String, [ new RequiredFieldRule() ]);
         const ticketNumberField = FieldModel.initialize<FieldType.String>("ticketNumberField", "Ticket Number", FieldType.String);
         const departmentNumberField = FieldModel.initialize<FieldType.Number>("departmentNumberField", "Department Number", FieldType.Number);
