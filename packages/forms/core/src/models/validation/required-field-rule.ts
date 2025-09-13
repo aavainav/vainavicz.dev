@@ -14,7 +14,7 @@ export default class RequiredFieldRule extends RuleModel implements IRequiredFie
 
     validate(field: FieldModel<FieldType.Unknown>): Array<IRuleViolation> {
         if (field.value === null || field.value === undefined || field.value === "") {
-            return [{ message: this.defaultMessage }];
+            return [{ field: field, message: this.defaultMessage }];
         }
         
         return [];

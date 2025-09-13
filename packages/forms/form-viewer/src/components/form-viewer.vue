@@ -1,16 +1,22 @@
 <template>
     <div class="form-viewer d-flex justify-content-center flex-column">
-        <component :is="formComponent?.component" v-bind="formComponent?.props" />
-        <form-ai-assist :formModel="formComponent.props.formModel" />
-        <form-data-details />
-        <form-options :formOptionActions="formOptionActions" />
+        <div v-if="formStore.formModel.id">
+            <component :is="formComponent?.component" v-bind="formComponent?.props" />
+            <form-ai-assist :formModel="formComponent.props.formModel" />
+            <form-data-details />
+            <form-options :formOptionActions="[]" />
+        </div>
+        <div v-else>
+            <!-- TODO: placeholder object or display loading spinner -->
+            Loading...
+        </div>
     </div>
 </template>
 
 <!-- TODO: Alias importing from mission-control package doesn't work with code behind files. -->
 <script setup lang="ts">
 // @name FormViewer
-import { computed } from "vue";
+import { computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
 //import { useFormViewerStore } from "../stores/form-viewer";
@@ -26,15 +32,22 @@ import { IDemoForm, DemoFormModel } from "@forms/demo-form";
 import NotFound from "./not-found.vue";
 
 const formStore = useFormStore();
-
 const route = useRoute();
 
-// Look into different way to do this.
+// TODO: How can I handle initialization better?
+onMounted(() => {
+    if (route.params.id && typeof route.params.id === "string") {
+        initializeFormForRoute(route.params.id);
+    }
+});
+
+watch(() => route.params.id, (id) => {
+  initializeFormForRoute(id as string);
+});
+
 const formComponent = computed(() => {
   switch (route.params.id) {
     case "demo-form":
-      const demoForm = DemoFormModel.create("Demo Form");
-      formStore.formModel = demoForm;
       return {
         component: DemoForm,
         props: {
@@ -50,7 +63,7 @@ const formComponent = computed(() => {
 });
 
 // TODO: better approach
-const formOptionActions = computed(() => {
+/* const formOptionActions = computed(() => {
   return [
     {
       label: "Log Form Data",
@@ -61,9 +74,20 @@ const formOptionActions = computed(() => {
       }
     }
   ];
-});
-</script>
- 
-<style scoped>
+}); */
 
-</style>
+function initializeFormForRoute(id: string) {
+    switch (id) {
+        case "demo-form":
+            if (!formStore.formModel.id) {
+                const demoForm = DemoFormModel.create("Demo Form");
+                formStore.initializeFormModel(demoForm);
+            }
+            break;
+        // Add cases for other forms as needed
+        default:
+            // Handle unknown form ID if necessary
+            break;
+    }
+}
+</script>

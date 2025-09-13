@@ -20,7 +20,7 @@ export class DemoFormModel extends FormModel {
         const headerSection = HeaderSectionModel.initialize("headerSection", "Header Section");
 
         const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Ori", FieldType.String, [ new RequiredFieldRule() ]);
-        const agencyNameField = FieldModel.initialize<FieldType.String>("agencyNameField", "Agency Name", FieldType.String);
+        const agencyNameField = FieldModel.initialize<FieldType.String>("agencyNameField", "Agency Name", FieldType.String, [ new RequiredFieldRule() ]);
         const ticketNumberField = FieldModel.initialize<FieldType.String>("ticketNumberField", "Ticket Number", FieldType.String);
         const departmentNumberField = FieldModel.initialize<FieldType.Number>("departmentNumberField", "Department Number", FieldType.Number);
         const townshipField = FieldModel.initialize<FieldType.Boolean>("townshipField", "Township", FieldType.Boolean);

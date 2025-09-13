@@ -3,44 +3,43 @@ import { defineStore } from "pinia";
 import FieldModel, { FieldType } from "../models/field";
 import FormModel from "../models/form";
 import RulesManager from "../models/validation/rules-manager";
-import { IRuleViolation } from "../models/validation/rule-violation";
 import { serialize } from "../utilities/serialization";
 import { ifObjectEmpty } from "../utilities/throw";
 
 export const useFormStore = defineStore("form", {
     state: () => ({
         formModel: {} as FormModel,
+        fieldMap: new Map<string, FieldModel<FieldType>>(),
         json: "",
-        rulesManager: new RulesManager(),
-    }),
+        rulesManager: undefined as RulesManager | undefined,
+    }), 
     actions: {
-        setFormModel(formModel: FormModel) {
-            ifObjectEmpty(formModel, "formModel");
+        initializeFormModel(formModel: FormModel) {
+            ifObjectEmpty(formModel, "formModel"); 
 
             this.formModel = formModel;
-        }, 
-        updateFieldValue<T extends FieldType = FieldType>(field: FieldModel<T>, value: any): Array<IRuleViolation> {
-            ifObjectEmpty(field, "field");
 
-            const violations = field.rules.flatMap(rule => rule.validate(value));
-
-            if (violations.length > 0) {
-                return violations;
-            }
-            
-            // TODO: different way to find field?
-            this.formModel.pages.forEach(page => {
+            formModel.pages.forEach(page => {
                 page.sections.forEach(section => {
-                    section.fields.forEach(f => {
-                        if (f.id === field.id) {
-                            f.value = value;
-                        }
+                    section.fields.forEach(field => {
+                        this.fieldMap.set(field.id, field);
                     });
                 });
             });
 
-            // Return empty array if no violations
-            return [];
+            this.rulesManager = new RulesManager(formModel);
+
+            // Initial validation pass when the form is loaded.
+            this.rulesManager.validate();
+        }, 
+        updateFieldValue<T extends FieldType = FieldType>(field: FieldModel<T>, value: any): void {
+            ifObjectEmpty(field, "field");
+
+            const existingField = this.fieldMap.get(field.id);
+            if (existingField) {
+                existingField.value = value;
+                this.rulesManager?.verify(existingField, existingField.rules.flatMap(rule => rule.validate(existingField)));
+            }
         }
     },
     getters: {

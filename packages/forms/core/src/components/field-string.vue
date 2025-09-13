@@ -4,6 +4,9 @@
         <input 
             :id="props.fieldModel?.id"
             class="form-control border-start-0 border-top-0 border-end-0 border-3 fw-bold rounded-0"
+            :class="{
+                'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
+            }"
             :value="props.fieldModel?.value"
             @input="(e: Event) => {
                 if (props.fieldModel) {
@@ -13,7 +16,7 @@
             placeholder=""
             
         />
-        <div class="invalid-feedback">The field is invalid.</div>
+        <div v-for="value in formStore.getRulesManager?.getViolations(props.fieldModel!)" class="invalid-feedback">{{ value.message }}</div>
     </div>
 </template>
 
@@ -50,6 +53,14 @@ onBeforeMount(async () => {
 .form-control:focus {
     box-shadow: none;
     border-color: #383838;
+}
+
+.form-control.is-invalid {
+    border-color: #e94444;
+}
+
+.form-control.is-invalid:focus {
+    border-color: #e94444;
 }
 
 .invalid-feedback {
