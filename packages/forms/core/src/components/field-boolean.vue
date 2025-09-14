@@ -1,8 +1,11 @@
 <template>
     <div class="form-check">
         <input 
-            class="form-check-input" 
-            :id="props.fieldModel?.id" 
+        :id="props.fieldModel?.id"
+            class="form-check-input border-2 rounded-0" 
+            :class="{
+                'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
+            }" 
             type="checkbox" 
             :checked="Boolean(props.fieldModel?.value)"
             @input="(e: Event) => {
@@ -10,10 +13,9 @@
                     formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).checked);
                 }
             }">
-        <label class="form-check-label" :for="props.fieldModel?.id">
-        {{ props.fieldModel?.label }}
-  </label>
-</div>
+        <label class="form-check-label" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
+        <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -42,3 +44,9 @@ onBeforeMount(async () => {
     }
 });
 </script>
+
+<style scoped>
+.invalid-feedback {
+    display: block;
+}
+</style>

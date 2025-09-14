@@ -1,7 +1,7 @@
-import { FieldModel, FieldType, FormModel, IForm, MaxLengthFieldRule, RequiredFieldRule } from "@forms/core";
+import { FieldDropdownModel, FieldModel, FieldType, FormModel, IForm, MaxLengthFieldRule, RequiredFieldRule } from "@forms/core";
 import { FirstPageModel } from "./first-page/first-page";
 import { HeaderSectionModel } from "./first-page/header-section";
-//import { PersonSectionModel } from "./first-page/person-section";
+import { PersonSectionModel } from "./first-page/person-section";
 //import { VehicleSectionModel } from "./first-page/vehicle-section";
 //import { SecondPageModel } from "./second-page/second-page";
 
@@ -21,28 +21,34 @@ export class DemoFormModel extends FormModel {
 
         const agencyOriField = FieldModel.initialize<FieldType.String>("agencyOriField", "Agency Ori", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ]);
         const agencyNameField = FieldModel.initialize<FieldType.String>("agencyNameField", "Agency Name", FieldType.String, [ new RequiredFieldRule() ]);
-        const ticketNumberField = FieldModel.initialize<FieldType.String>("ticketNumberField", "Ticket Number", FieldType.String);
-        const departmentNumberField = FieldModel.initialize<FieldType.Number>("departmentNumberField", "Department Number", FieldType.Number);
-        const townshipField = FieldModel.initialize<FieldType.Boolean>("townshipField", "Township", FieldType.Boolean);
+        const locationField = FieldModel.initialize<FieldType.String>("locationField", "Location", FieldType.String);
+        const townshipField = FieldModel.initialize<FieldType.Boolean>("townshipField", "Township", FieldType.Boolean, [ new RequiredFieldRule() ]);
         const countyField = FieldModel.initialize<FieldType.Boolean>("countyField", "County", FieldType.Boolean);
         const cityField = FieldModel.initialize<FieldType.Boolean>("cityField", "City", FieldType.Boolean);
 
         headerSection.fields.set(agencyOriField.name, agencyOriField);
         headerSection.fields.set(agencyNameField.name, agencyNameField);
-        headerSection.fields.set(ticketNumberField.name, ticketNumberField);
-        headerSection.fields.set(departmentNumberField.name, departmentNumberField);
+        headerSection.fields.set(locationField.name, locationField);
         headerSection.fields.set(townshipField.name, townshipField);
         headerSection.fields.set(countyField.name, countyField);
         headerSection.fields.set(cityField.name, cityField);
 
         firstPage.sections.set(headerSection.name, headerSection);
-/* 
+ 
         const personSection = PersonSectionModel.initialize("personSection", "Person Section");
 
         const firstNameField = FieldModel.initialize<FieldType.String>("firstNameField", "First Name", FieldType.String);
         const lastNameField = FieldModel.initialize<FieldType.String>("lastNameField", "Last Name", FieldType.String);
         const dateOfBirthField = FieldModel.initialize<FieldType.String>("dateOfBirthField", "Date of Birth", FieldType.String);
-        const raceField = FieldModel.initialize<FieldType.Dropdown>("raceField", "Race", FieldType.Dropdown);
+        const raceField = FieldDropdownModel.init("raceField", "Race", undefined, [
+            { code: "A", description: "Asian" },
+            { code: "B", description: "Black or African American" },
+            { code: "I", description: "American Indian or Alaska Native" },
+            { code: "P", description: "Native Hawaiian or Other Pacific Islander" },
+            { code: "W", description: "White" },
+            { code: "U", description: "Unknown" }
+        ], 
+        [ new RequiredFieldRule() ]);
 
         personSection.fields.set(firstNameField.name, firstNameField);
         personSection.fields.set(lastNameField.name, lastNameField);
@@ -51,7 +57,7 @@ export class DemoFormModel extends FormModel {
 
         firstPage.sections.set(personSection.name, personSection);
 
-        const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
+/*        const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
 
         const vehicleYearField = FieldModel.initialize<FieldType.Number>("vehicleYearField", "Vehicle Year", FieldType.Number);
         const vehicleMakeField = FieldModel.initialize<FieldType.String>("vehicleMakeField", "Vehicle Make", FieldType.String);

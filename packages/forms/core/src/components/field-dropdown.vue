@@ -1,8 +1,12 @@
 <template>
-    <div class="form-floating">
+    <div class="mb-2">
+        <label class="mb-2" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
         <select 
             :id="props.fieldModel?.id"
             class="form-select border-start-0 border-top-0 border-end-0 border-2 fw-bold rounded-0"
+            :class="{
+                'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
+            }"
             :aria-label="props.fieldModel?.label"
             :value="props.fieldModel?.value"
             @input="(e: Event) => {
@@ -11,12 +15,12 @@
                 }
             }">
             <option value=""><!--Empty option--></option>
-            <option v-if="(props.fieldModel?.options ?? []).length > 0" v-for="option in props.fieldModel?.options ?? []" :key="option.value" :value="option.value">
-                {{ option.label }}
+            <option v-if="(props.fieldModel?.options ?? []).length > 0" v-for="option in props.fieldModel?.options ?? []" :key="option.code" :value="option.code">
+                {{ option.description }}
             </option>
             <option v-else disabled>No options available</option>
         </select>
-        <label :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
+        <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>
     </div>
 </template>
 
@@ -48,3 +52,22 @@ onBeforeMount(async () => {
     }
 });
 </script>
+
+<style scoped>
+.form-select.is-invalid {
+    border-color: #e94444;
+}
+
+.form-select.is-invalid:focus {
+    border-color: #e94444;
+}
+
+.form-select:focus {
+    box-shadow: none;
+    border-color: #383838;
+}
+
+.invalid-feedback {
+    display: block;
+}
+</style>

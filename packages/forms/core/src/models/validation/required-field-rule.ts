@@ -13,10 +13,10 @@ export default class RequiredFieldRule extends RuleModel implements IRequiredFie
     }
 
     validate(field: FieldModel<FieldType.Unknown>): Array<IRuleViolation> {
-        if (field.value === null || field.value === undefined || field.value === "") {
+        if (field.isEmpty) {
             return [{ field: field, message: this.message }];
         }
-        
+
         return [];
     }
 }       

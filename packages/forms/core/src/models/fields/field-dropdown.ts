@@ -1,8 +1,9 @@
 import FieldModel, { FieldType, IField } from "../field";
+import RuleModel from "../validation/rule";
 
 export interface IFieldDropdownOption {
-    readonly label: string;
-    readonly value: string;
+    readonly code: string;
+    readonly description: string;
 }
 
 export interface IFieldDropdown extends IField<FieldType.Dropdown> {
@@ -20,5 +21,19 @@ export default class FieldDropdownModel extends FieldModel<FieldType.Dropdown> i
 
         this.parentDropdownId = field.parentDropdownId;
         this.options = field.options;
+    }
+
+    static init(name: string, label: string, parentDropdownId?: string, options: Array<IFieldDropdownOption> = [], rules: Array<RuleModel> = []): FieldDropdownModel {
+        return new FieldDropdownModel({
+            id: crypto.randomUUID(),
+            name,
+            title: label,
+            label,
+            parentDropdownId,
+            options,
+            type: FieldType.Dropdown,
+            rules,
+            value: undefined,
+        });
     }
 }

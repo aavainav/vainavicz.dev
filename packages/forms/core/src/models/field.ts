@@ -39,6 +39,10 @@ export default class FieldModel<T extends FieldTypeMap[FieldType]> extends Entit
         this.value = field.value;
     }
 
+    get isEmpty(): boolean {
+        return this.value === null || this.value === undefined || this.value === "" || this.value === false;
+    }
+
     static initialize<T extends FieldTypeMap[FieldType]>(
         this: new (field: IField<T>) => FieldModel<T>,
         name: string,

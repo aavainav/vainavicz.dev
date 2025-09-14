@@ -1,7 +1,6 @@
 import { IRuleViolation } from "./rule-violation";
 
 export interface IRule {
-    
     readonly message: string;
 }
 
