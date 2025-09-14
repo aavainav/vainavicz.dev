@@ -15,7 +15,7 @@
                 }
             }">
             <option value=""><!--Empty option--></option>
-            <option v-if="(props.fieldModel?.options ?? []).length > 0" v-for="option in props.fieldModel?.options ?? []" :key="option.code" :value="option.code">
+            <option v-if="(props.fieldModel?.options!).length > 0" v-for="option in props.fieldModel?.options ?? []" :key="option.code" :value="option.code">
                 {{ option.description }}
             </option>
             <option v-else disabled>No options available</option>

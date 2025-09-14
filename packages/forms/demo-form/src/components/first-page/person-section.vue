@@ -3,10 +3,10 @@
         <div class="container-fluid">
             <h2>Personal Information</h2>
             <div class="row row-cols-2 mb-3">
-                <field-string :fieldModel="props.sectionModel?.fields.get('firstNameField')" />
-                <field-string :fieldModel="props.sectionModel?.fields.get('lastNameField')" />
-                <field-string :fieldModel="props.sectionModel?.fields.get('dateOfBirthField')" />
-                <field-dropdown :fieldModel="props.sectionModel?.fields.get('raceField')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('firstName')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('lastName')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('dateOfBirth')" />
+                <field-dropdown :fieldModel="props.sectionModel?.fields.get('race')" />
             </div>
         </div>
     </form-section>

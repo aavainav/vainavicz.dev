@@ -39,7 +39,7 @@ const formStore = useFormStore();
 
 onBeforeMount(async () => {
     try {
-        ifUndefined(props.fieldModel, "field-string component requires a field model prop.");
+        ifUndefined(props.fieldModel, `field-string ${props.fieldModel?.name} component requires a field model prop.`);
         validateFieldType(props.fieldModel, FieldType.String);
     } catch (error) {
         console.error("Validation error:", error);

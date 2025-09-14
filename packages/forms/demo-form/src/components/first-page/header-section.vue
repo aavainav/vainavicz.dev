@@ -3,14 +3,14 @@
         <div class="container-fluid">
             <h2>Agency Information</h2>
             <div class="row row-cols-2 mb-3">
-                <field-string :fieldModel="props.sectionModel?.fields.get('agencyOriField')" />
-                <field-string :fieldModel="props.sectionModel?.fields.get('agencyNameField')" />
-                <field-string :fieldModel="props.sectionModel?.fields.get('locationField')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('agencyOri')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('agencyName')" />
+                <field-string :fieldModel="props.sectionModel?.fields.get('location')" />
             </div>
             <div class="row row-cols-2 mb-3">
-                <field-boolean :fieldModel="props.sectionModel?.fields.get('townshipField')" />
-                <field-boolean :fieldModel="props.sectionModel?.fields.get('countyField')" />
-                <field-boolean :fieldModel="props.sectionModel?.fields.get('cityField')" />
+                <field-boolean :fieldModel="props.sectionModel?.fields.get('township')" />
+                <field-boolean :fieldModel="props.sectionModel?.fields.get('county')" />
+                <field-boolean :fieldModel="props.sectionModel?.fields.get('city')" />
             </div>
         </div>
     </form-section>
