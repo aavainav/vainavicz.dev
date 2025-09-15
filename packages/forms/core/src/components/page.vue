@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 interface IPageProps {
-    pageId: string
+    pageId: string | undefined;
 }
 
 defineProps<IPageProps>();

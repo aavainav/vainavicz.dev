@@ -2,9 +2,9 @@
     <div class="form-viewer d-flex justify-content-center flex-column">
         <div v-if="formStore.formModel.id">
             <component :is="formComponent?.component" v-bind="formComponent?.props" />
-            <form-ai-assist :formModel="formComponent.props.formModel" />
-            <form-data-details />
-            <form-options :formOptionActions="[]" />
+            <FormAiAssist :formModel="formComponent.props.formModel" />
+            <FormAuditDetails />
+            <FormOptions :formOptionActions="[]" />
         </div>
         <div v-else>
             <!-- TODO: placeholder object or display loading spinner -->
@@ -21,8 +21,6 @@ import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
 //import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
-import formAiAssist from "./form-ai-assist.vue";
-import FormDataDetails from "./form-data-details.vue";
 
 // Map form IDs to components
 import { DemoForm } from "@forms/demo-form";
@@ -30,6 +28,9 @@ import { IDemoForm, DemoFormModel } from "@forms/demo-form";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
+import FormAiAssist from "./form-ai-assist.vue";
+import FormAuditDetails from "./form-audit-details.vue";
+//import FormDataDetails from "./form-data-details.vue";
 
 const formStore = useFormStore();
 const route = useRoute();

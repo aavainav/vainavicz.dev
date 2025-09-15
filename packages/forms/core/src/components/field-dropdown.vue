@@ -1,5 +1,5 @@
 <template>
-    <div class="mb-2">
+    <FieldContainer :fieldModel="props.fieldModel">
         <label class="mb-2" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
         <select 
             :id="props.fieldModel?.id"
@@ -21,15 +21,16 @@
             <option v-else disabled>No options available</option>
         </select>
         <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>
-    </div>
+    </FieldContainer>
 </template>
 
 <script setup lang="ts">
 import { onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
-import { useFormStore } from "../stores/form";
+import FieldContainer from "./field-container.vue";
 import { FieldType } from "../models/field";
 import FieldDropdownModel from "../models/fields/field-dropdown";
+import { useFormStore } from "../stores/form";
 import { ifUndefined } from "../utilities/throw";
 import { validateFieldType } from "../utilities/type-validation";
 
@@ -44,10 +45,10 @@ const formStore = useFormStore();
 // TODO
 onBeforeMount(async () => {
     try {
-        ifUndefined(props.fieldModel, "field-dropdown component requires a field model prop.");
+        ifUndefined(props.fieldModel, "", "field-dropdown component requires a field model prop.");
         validateFieldType(props.fieldModel, FieldType.Dropdown);
     } catch (error) {
-        console.error("Validation error:", error);
+        console.error("[FieldModel<Field.Dropdown>]:", error);
         await router.push({ name: "error" });
     }
 });

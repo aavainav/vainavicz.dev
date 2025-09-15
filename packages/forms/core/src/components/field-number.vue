@@ -1,5 +1,5 @@
 <template>
-    <div class="form-floating">
+    <FieldContainer class="form-floating" :fieldModel="props.fieldModel">
         <input 
             :id="props.fieldModel?.id"
             type="number" 
@@ -11,15 +11,15 @@
             }"
             placeholder="0" />
         <label :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
-    </div>
+    </FieldContainer>
 </template>
 
 <script setup lang="ts">
 import { onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
+import FieldContainer from "./field-container.vue";
 import FieldModel, { FieldType } from "../models/field";
 import { useFormStore } from "../stores/form";
-
 import { ifUndefined } from "../utilities/throw";
 import { validateFieldType } from "../utilities/type-validation";
 
@@ -34,10 +34,10 @@ const formStore = useFormStore();
 // TODO
 onBeforeMount(async () => {
     try {
-        ifUndefined(props.fieldModel, "field-number component requires a field model prop.");
+        ifUndefined(props.fieldModel, "", "field-number component requires a field model prop.");
         validateFieldType(props.fieldModel, FieldType.Number);
     } catch (error) {
-        console.error("Validation error:", error);
+        console.error("[FieldModel<Field.Number>]:", error);
         await router.push({ name: "error" });
     }
 });

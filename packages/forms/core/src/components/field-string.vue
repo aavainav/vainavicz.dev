@@ -1,5 +1,5 @@
 <template>
-    <div class="mb-2">
+    <FieldContainer :fieldModel="props.fieldModel">
         <label class="form-label" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
         <input 
             :id="props.fieldModel?.id"
@@ -17,13 +17,14 @@
             
         />
         <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>
-    </div>
+    </FieldContainer>
 </template>
 
 <script setup lang="ts">
 // @name FieldString
 import { useRouter } from "vue-router";
 import { onBeforeMount } from "vue";
+import FieldContainer from "./field-container.vue"; 
 import FieldModel, { FieldType } from "../models/field";
 import { useFormStore } from "../stores/form";
 import { ifUndefined } from "../utilities/throw";
@@ -39,11 +40,10 @@ const formStore = useFormStore();
 
 onBeforeMount(async () => {
     try {
-        ifUndefined(props.fieldModel, `field-string ${props.fieldModel?.name} component requires a field model prop.`);
+        ifUndefined(props.fieldModel, "", "field-string component requires a field model prop.");
         validateFieldType(props.fieldModel, FieldType.String);
     } catch (error) {
-        console.error("Validation error:", error);
-        // TODO: The url changes but the component does not reload. Fix this.
+        console.error("[FieldModel<Field.String>]:", error);
         await router.push({ name: "error" });
     }
 });

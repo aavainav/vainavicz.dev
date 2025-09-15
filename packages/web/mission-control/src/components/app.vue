@@ -3,7 +3,7 @@
     <div class="h-100">
       <Sidebar />
       <div class="main-content container flex-grow-1">
-        <router-view :key="$route.fullPath" />
+        <RouterView :key="$route.fullPath" />
       </div>
     </div>
   </div>

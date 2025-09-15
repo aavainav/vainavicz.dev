@@ -1,10 +1,10 @@
 <template>
-    <page :pageId="firstPageModel?.id">
+    <Page :pageId="firstPageModel?.id">
         <h1>First Page</h1>
-        <header-section :sectionModel="props.firstPageModel?.sections.get('headerSection')" />
-        <person-section :sectionModel="props.firstPageModel?.sections.get('personSection')" />
-        <vehicle-section :sectionModel="props.firstPageModel?.sections.get('vehicleSection')" />
-    </page>
+        <HeaderSection :sectionModel="props.firstPageModel?.sections.get('headerSection')" />
+        <PersonSection :sectionModel="props.firstPageModel?.sections.get('personSection')" />
+        <VehicleSection :sectionModel="props.firstPageModel?.sections.get('vehicleSection')" />
+    </Page>
 </template>
 
 <script setup lang="ts">

@@ -1,7 +1,7 @@
 <template>
-    <form-container>
-        <first-page :firstPageModel="props.formModel.pages.get('firstPage')" />
-    </form-container>
+    <FormContainer>
+        <FirstPage :firstPageModel="props.formModel.pages.get('firstPage')" />
+    </FormContainer>
 </template>
 
 <script setup lang="ts">
