@@ -36,7 +36,7 @@ describe("RequiredFieldRule", () => {
         const rulesManager = store.getRulesManager!;
 
         // Initial validation should show the required field violation.
-        let field = store.getFieldById(props.fieldModel.id)!;
+        let field = store.getFieldByKey(props.fieldModel.id)!;
         expect(field).toBeDefined();
         expect(field.value).toBe(undefined);
         

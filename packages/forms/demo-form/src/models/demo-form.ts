@@ -66,30 +66,31 @@ export class DemoFormModel extends FormModel {
         const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
 
         const vehicleYearField: FieldModel<FieldType.Number> = FieldModel.initialize<FieldType.Number>("vehicleYear", "Vehicle Year", FieldType.Number);
+        const vehicleModelField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
+            "vehicleModel", 
+            "Vehicle Model", 
+            FieldType.Dropdown,
+            [],
+            undefined,
+            [
+                { code: "1", description: "Model 1", parentCode: "1" },
+                { code: "2", description: "Model 2", parentCode: "2" },
+                { code: "3", description: "Model 3", parentCode: "3" }
+            ]
+        );
         const vehicleMakeField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
             "vehicleMake", 
             "Vehicle Make", 
             FieldType.Dropdown,
             [],
-            undefined, 
+            vehicleModelField.id, 
             [
                 { code: "1", description: "Make 1" },
                 { code: "2", description: "Make 2" },
                 { code: "3", description: "Make 3" }
             ]
         );
-        const vehicleModelField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
-            "vehicleModel", 
-            "Vehicle Model", 
-            FieldType.Dropdown,
-            [],
-            vehicleMakeField.id,
-            [
-                { code: "1", description: "Model 1" },
-                { code: "2", description: "Model 2" },
-                { code: "3", description: "Model 3" }
-            ]
-        );
+
         const vehicleColorField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("vehicleColor", "Vehicle Color", FieldType.String);
 
         vehicleSection.fields.set(vehicleYearField.name, vehicleYearField);

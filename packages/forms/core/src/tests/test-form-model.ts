@@ -10,10 +10,6 @@ interface ITestForm extends IForm {
     // This is needed to instantiate the form.
 }
 
-interface ITestForm extends IForm {
-    // This is needed to instantiate the form.
-}
-
 interface ITestPage extends IPage {
     // This is needed to instantiate the page.
 }
@@ -52,11 +48,26 @@ export default class TestFormModel extends FormModel implements ITestForm {
         const testField2 = FieldModel.initialize<FieldType.Boolean>("testField2", "Test Field 2", FieldType.Boolean);
         const testField3 = FieldModel.initialize<FieldType.String>("testField3", "Test Field 3", FieldType.String, [ new MaxLengthFieldRule(0, 10) ]);
 
+        const childField = FieldModel.initialize<FieldType.Dropdown>("childDropdownField", "Test Field 1", FieldType.Dropdown, [], undefined, [
+            { code: "A1", description: "Item A1", parentCode: "A" },
+            { code: "A2", description: "Item A2", parentCode: "A" },
+            { code: "B1", description: "Item B1", parentCode: "B" },
+            { code: "B2", description: "Item B2", parentCode: "B" }
+        ]);
+
+        const parentField = FieldModel.initialize<FieldType.Dropdown>("parentDropdownField", "Test Field 2", FieldType.Dropdown, [], childField.id, [
+            { code: "A", description: "Parent A" },
+            { code: "B", description: "Parent B" }
+        ]);
+
         const section = TestSectionModel.initialize("testSection", "Test Section");
         section.fields.set(testField1.name, testField1);
         section.fields.set(testField2.name, testField2);
         section.fields.set(testField3.name, testField3);
-        
+
+        section.fields.set(childField.name, childField);
+        section.fields.set(parentField.name, parentField);
+
         const page = TestPageModel.initialize("testPage", "Test Page");
         page.sections.set(section.name, section);
 

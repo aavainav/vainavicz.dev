@@ -11,7 +11,6 @@ export const useFormStore = defineStore("form", {
     state: () => ({
         formModel: {} as FormModel,
         fieldMap: new Map<string, FieldModel<FieldTypeMap[FieldType]>>(),
-        json: "",
         rulesManager: undefined as RulesManager | undefined,
         dropdownManager: undefined as DropdownManager | undefined
     }), 
@@ -43,26 +42,23 @@ export const useFormStore = defineStore("form", {
             const targetField = this.fieldMap.get(field.id);
             if (targetField) {
                 targetField.value = value;
+                targetField.isDirty = true;
                 this.rulesManager?.verify(targetField, targetField.rules.flatMap(rule => rule.validate(targetField)));
 
                 if (targetField.type === FieldType.Dropdown && targetField.childDropdownId) {
-                    // Update dependent dropdowns if applicable.
-                    const childField = this.fieldMap.get(targetField.childDropdownId);
-                    if (childField) {
-                        const filteredItems = this.dropdownManager?.filterItemsByParent(value, childField.dropdownItems);
-                        childField.dropdownItems.splice(0, childField.dropdownItems.length, ...(filteredItems || []));
-                    }
+                    this.dropdownManager?.filterItemsByParent(targetField.childDropdownId, value);
                 }  
             }
         }
     },
     getters: {
         getRulesManager: (state) => state.rulesManager,
-        getFieldById: (state) => {
-            return (id: string) => {
-                return state.fieldMap.get(id);
+        getFieldByKey: (state) => {
+            return (key: string) => {
+                return state.fieldMap.get(key);
             };
         },
+        getFieldMap: (state) => state.fieldMap,
         getFormModel: (state) => state.formModel,
         getJson: (state) => { return serialize(state.formModel); }
     }

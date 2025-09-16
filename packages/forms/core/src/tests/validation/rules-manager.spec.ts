@@ -102,7 +102,7 @@ describe("RulesManager", () => {
         expect(rulesManager.getViolations()).toHaveLength(1);
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
-        let field = store.getFieldById(props.fieldModel.id);
+        let field = store.getFieldByKey(props.fieldModel.id);
         expect(field).toBeDefined();
         expect(field!.value).toBe(undefined);
 

@@ -37,7 +37,8 @@ describe("MaxLengthFieldRule", () => {
         expect(rulesManager).toBeDefined();
 
         // Initial validation should show no violations.
-        let field = store.getFieldById(props.fieldModel.id)!;
+        let field = store.getFieldByKey(props.fieldModel.id)!;
+        console.log(field);
         expect(field).toBeDefined();
         expect(field.value).toBe(undefined);
 
