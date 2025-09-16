@@ -8,6 +8,7 @@
                 'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
             }"
             :value="props.fieldModel?.value"
+            :disabled="props.fieldModel?.isDisabled"
             @input="(e: Event) => {
                 if (props.fieldModel) {
                     formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value);

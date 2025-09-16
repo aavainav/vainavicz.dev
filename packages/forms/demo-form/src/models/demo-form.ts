@@ -1,4 +1,4 @@
-import { FieldDropdownModel, FieldModel, FieldType, FormModel, IForm, MaxLengthFieldRule, RequiredFieldRule } from "@forms/core";
+import { FieldModel, FieldType, FormModel, IForm, MaxLengthFieldRule, RequiredFieldRule } from "@forms/core";
 import { FirstPageModel } from "./first-page/first-page";
 import { HeaderSectionModel } from "./first-page/header-section";
 import { PersonSectionModel } from "./first-page/person-section";
@@ -40,15 +40,21 @@ export class DemoFormModel extends FormModel {
         const firstNameField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("firstName", "First Name", FieldType.String);
         const lastNameField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("lastName", "Last Name", FieldType.String);
         const dateOfBirthField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("dateOfBirth", "Date of Birth", FieldType.String);
-        const raceField: FieldDropdownModel = FieldDropdownModel.init("race", "Race", undefined, [
-            { code: "A", description: "Asian" },
-            { code: "B", description: "Black or African American" },
-            { code: "I", description: "American Indian or Alaska Native" },
-            { code: "P", description: "Native Hawaiian or Other Pacific Islander" },
-            { code: "W", description: "White" },
-            { code: "U", description: "Unknown" }
-        ], 
-        [ new RequiredFieldRule() ]);
+        const raceField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
+            "race", 
+            "Race", 
+            FieldType.Dropdown,
+            [ new RequiredFieldRule() ], 
+            undefined, 
+            [
+                { code: "A", description: "Asian" },
+                { code: "B", description: "Black or African American" },
+                { code: "I", description: "American Indian or Alaska Native" },
+                { code: "P", description: "Native Hawaiian or Other Pacific Islander" },
+                { code: "W", description: "White" },
+                { code: "U", description: "Unknown" }
+            ]
+        );
 
         personSection.fields.set(firstNameField.name, firstNameField);
         personSection.fields.set(lastNameField.name, lastNameField);
@@ -57,19 +63,33 @@ export class DemoFormModel extends FormModel {
 
         firstPage.sections.set(personSection.name, personSection);
 
-       const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
+        const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
 
         const vehicleYearField: FieldModel<FieldType.Number> = FieldModel.initialize<FieldType.Number>("vehicleYear", "Vehicle Year", FieldType.Number);
-        const vehicleMakeField: FieldDropdownModel = FieldDropdownModel.init("vehicleMake", "Vehicle Make", undefined, [
-            { code: "1", description: "Make 1" },
-            { code: "2", description: "Make 2" },
-            { code: "3", description: "Make 3" }
-        ]);
-        const vehicleModelField: FieldDropdownModel = FieldDropdownModel.init("vehicleModel", "Vehicle Model", undefined, [
-            { code: "1", description: "Model 1" },
-            { code: "2", description: "Model 2" },
-            { code: "3", description: "Model 3" }
-        ]);
+        const vehicleMakeField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
+            "vehicleMake", 
+            "Vehicle Make", 
+            FieldType.Dropdown,
+            [],
+            undefined, 
+            [
+                { code: "1", description: "Make 1" },
+                { code: "2", description: "Make 2" },
+                { code: "3", description: "Make 3" }
+            ]
+        );
+        const vehicleModelField: FieldModel<FieldType.Dropdown> = FieldModel.initialize<FieldType.Dropdown>(
+            "vehicleModel", 
+            "Vehicle Model", 
+            FieldType.Dropdown,
+            [],
+            vehicleMakeField.id,
+            [
+                { code: "1", description: "Model 1" },
+                { code: "2", description: "Model 2" },
+                { code: "3", description: "Model 3" }
+            ]
+        );
         const vehicleColorField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("vehicleColor", "Vehicle Color", FieldType.String);
 
         vehicleSection.fields.set(vehicleYearField.name, vehicleYearField);

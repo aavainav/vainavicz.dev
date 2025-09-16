@@ -7,6 +7,7 @@
             :class="{
                 'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
             }"
+            :disabled="props.fieldModel?.isDisabled"
             :aria-label="props.fieldModel?.label"
             :value="props.fieldModel?.value"
             @input="(e: Event) => {
@@ -15,8 +16,8 @@
                 }
             }">
             <option value=""><!--Empty option--></option>
-            <option v-if="(props.fieldModel?.options!).length > 0" v-for="option in props.fieldModel?.options ?? []" :key="option.code" :value="option.code">
-                {{ option.description }}
+            <option v-if="(props.fieldModel?.dropdownItems!).length > 0" v-for="item in props.fieldModel?.dropdownItems" :key="item.code" :value="item.code">
+                {{ item.description }}
             </option>
             <option v-else disabled>No options available</option>
         </select>
@@ -28,14 +29,13 @@
 import { onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
 import FieldContainer from "./field-container.vue";
-import { FieldType } from "../models/field";
-import FieldDropdownModel from "../models/fields/field-dropdown";
+import FieldModel, { FieldType } from "../models/field";
 import { useFormStore } from "../stores/form";
 import { ifUndefined } from "../utilities/throw";
 import { validateFieldType } from "../utilities/type-validation";
 
 interface IFieldDropdownProps {
-    fieldModel: FieldDropdownModel | undefined;
+    fieldModel: FieldModel<FieldType.Dropdown> | undefined;
 }
 
 const props = defineProps<IFieldDropdownProps>();

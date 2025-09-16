@@ -1,5 +1,5 @@
-import { IField } from "../../models/field";
-import FormModel from "../../models/form";
+import { FieldType, FieldTypeMap, IField } from "../../models/field";
+import FormModel, { IForm } from "../../models/form";
 import { IRuleViolation } from "./rule-violation";
 
 export interface IRulesManager {
@@ -19,7 +19,7 @@ export default class RulesManager implements IRulesManager {
     readonly form: FormModel;
     readonly violations: Array<IRuleViolation>;
 
-    constructor(form: FormModel) {
+    constructor(form: IForm) {
         this.form = form;
         this.violations = [];
     }
@@ -61,25 +61,21 @@ export default class RulesManager implements IRulesManager {
         });
     }
 
-    verify(field: IField<any>, violations: Array<IRuleViolation>): void {
-        if (violations.length === 0) {
-            const existing = this.violations.filter(violation => violation.field.id === field.id);
-            existing.forEach(violation => {
-                const index = this.violations.indexOf(violation);
-                if (index !== -1) {
-                    this.violations.splice(index, 1);
-                }
-            });
-
-            return;
+    verify(field: IField<FieldTypeMap[FieldType]>, violations: Array<IRuleViolation>): void {
+        for (let i = this.violations.length - 1; i >= 0; i--) {
+            const violation = this.violations[i];
+            if (violation.field.id === field.id &&
+                !violations.some(newViolation => newViolation.field.id === violation.field.id && newViolation.message === violation.message)) {
+                this.violations.splice(i, 1);
+            }
         }
 
-        if (violations.length > 0) {
-            const existing = this.violations.filter(violation => violation.field.id === field.id);
-            
-            if (existing.length === 0) {
-                this.addViolations(violations);
-            } 
-        }
+        violations.forEach(newViolation => {
+            const exists = this.violations.some(existing =>
+                existing.field.id === newViolation.field.id && existing.message === newViolation.message);
+            if (!exists) {
+                this.addViolations([newViolation]);
+            }
+        });
     }
 }

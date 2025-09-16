@@ -2,10 +2,8 @@ export type { IForm } from "./models/form";
 export type { IPage } from "./models/page";
 export type { ISection } from "./models/section";
 export type { IField, FieldTypeMap } from "./models/field";
-export type { IFieldDropdown, IFieldDropdownOption } from "./models/fields/field-dropdown";
 
 export { default as FieldModel, FieldType } from "./models/field";
-export { default as FieldDropdownModel } from "./models/fields/field-dropdown";
 export { default as FormModel, FormStatus, FormType } from "./models/form";
 export { default as PageModel } from "./models/page";
 export { default as SectionModel } from "./models/section";

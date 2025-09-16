@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 
 import FieldModel, { FieldType, FieldTypeMap } from "../models/field";
 import FormModel from "../models/form";
+import DropdownManager from "../models/dropdown/dropdown-manager";
 import RulesManager from "../models/validation/rules-manager";
 import { serialize } from "../utilities/serialization";
 import { ifObjectEmpty } from "../utilities/throw";
@@ -12,6 +13,7 @@ export const useFormStore = defineStore("form", {
         fieldMap: new Map<string, FieldModel<FieldTypeMap[FieldType]>>(),
         json: "",
         rulesManager: undefined as RulesManager | undefined,
+        dropdownManager: undefined as DropdownManager | undefined
     }), 
     actions: {
         initializeFormModel(formModel: FormModel) {
@@ -19,6 +21,7 @@ export const useFormStore = defineStore("form", {
 
             this.formModel = formModel;
 
+            // Populate field map for easy field lookup.
             formModel.pages.forEach(page => {
                 page.sections.forEach(section => {
                     section.fields.forEach(field => {
@@ -27,7 +30,9 @@ export const useFormStore = defineStore("form", {
                 });
             });
 
+            // Initialize managers.
             this.rulesManager = new RulesManager(formModel);
+            this.dropdownManager = new DropdownManager(this.fieldMap);
 
             // Initial validation pass when the form is loaded.
             this.rulesManager.validate();
@@ -35,10 +40,19 @@ export const useFormStore = defineStore("form", {
         updateFieldValue<T extends FieldTypeMap[FieldType] = FieldTypeMap[FieldType]>(field: FieldModel<T>, value: any): void {
             ifObjectEmpty(field, "field");
 
-            const existingField = this.fieldMap.get(field.id);
-            if (existingField) {
-                existingField.value = value;
-                this.rulesManager?.verify(existingField, existingField.rules.flatMap(rule => rule.validate(existingField)));
+            const targetField = this.fieldMap.get(field.id);
+            if (targetField) {
+                targetField.value = value;
+                this.rulesManager?.verify(targetField, targetField.rules.flatMap(rule => rule.validate(targetField)));
+
+                if (targetField.type === FieldType.Dropdown && targetField.childDropdownId) {
+                    // Update dependent dropdowns if applicable.
+                    const childField = this.fieldMap.get(targetField.childDropdownId);
+                    if (childField) {
+                        const filteredItems = this.dropdownManager?.filterItemsByParent(value, childField.dropdownItems);
+                        childField.dropdownItems.splice(0, childField.dropdownItems.length, ...(filteredItems || []));
+                    }
+                }  
             }
         }
     },

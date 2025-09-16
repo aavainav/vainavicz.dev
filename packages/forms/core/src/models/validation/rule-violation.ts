@@ -1,6 +1,6 @@
-import { IField } from "../field";
+import { FieldType, FieldTypeMap, IField } from "../field";
 
 export interface IRuleViolation {
-    readonly field: IField<any>;
+    readonly field: IField<FieldTypeMap[FieldType]>;
     readonly message: string;
 }

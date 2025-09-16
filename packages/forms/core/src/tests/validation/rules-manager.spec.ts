@@ -1,7 +1,19 @@
+import { mount } from "@vue/test-utils";
 import { describe, expect, it, beforeEach } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
+import { createRouter, createWebHistory } from "vue-router";
+import FieldString from "../../components/field-string.vue";
+import FieldModel, { FieldType } from "../../models/field";
 import { useFormStore } from "../../stores/form";
 import TestFormModel from ".././test-form-model";
+
+// TODO: Return mock error component.
+const router = createRouter({
+    history: createWebHistory(),
+    routes: [
+        { path: "/", component: FieldString }
+    ],
+});
 
 let store: ReturnType<typeof useFormStore>;
 let pinia: ReturnType<typeof createPinia>;
@@ -21,8 +33,8 @@ describe("RulesManager", () => {
 
         // Test adding the same violation twice. It should not create duplicates.
         const violations = [
-            { field: { id: "0", name: "testField3", title: "Test Field 3", type: "string", value: null, rules: [] }, message: "This field is required." },
-            { field: { id: "0", name: "testField4", title: "Test Field 4", type: "string", value: null, rules: [] }, message: "This field is required." }
+            { field: { id: "0", name: "testField3", title: "Test Field 3", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." },
+            { field: { id: "0", name: "testField4", title: "Test Field 4", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." }
         ];
 
         rulesManager.addViolations(violations);
@@ -46,8 +58,8 @@ describe("RulesManager", () => {
         // Clear existing violations and add a known violation.
         rulesManager.clearViolations();
         const violations = [
-            { field: { id: "testField5", name: "Test Field 5", title: "Test Field 5", type: "string", value: null, rules: [] }, message: "This field is required." },
-            { field: { id: "testField6", name: "Test Field 6", title: "Test Field 6", type: "string", value: null, rules: [] }, message: "This field is required." }
+            { field: { id: "testField5", name: "Test Field 5", title: "Test Field 5", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." },
+            { field: { id: "testField6", name: "Test Field 6", title: "Test Field 6", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." }
         ];
         rulesManager.addViolations(violations);
         expect(rulesManager.getViolations()).toHaveLength(2);
@@ -77,9 +89,35 @@ describe("RulesManager", () => {
     });
 
     it("verify", () => {
+        const wrapper = mount(FieldString, {
+            global: { plugins: [pinia, router] },
+            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages.get("testPage")!.sections.get("testSection")!.fields.get("testField1") }
+        });
+
         const rulesManager = store.getRulesManager!;
         expect(rulesManager).toBeDefined();
     
-        // TODO: Add a test for verify.
+        rulesManager.validate();
+        expect(rulesManager.getViolations()).toBeDefined();
+        expect(rulesManager.getViolations()).toHaveLength(1);
+
+        const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
+        let field = store.getFieldById(props.fieldModel.id);
+        expect(field).toBeDefined();
+        expect(field!.value).toBe(undefined);
+
+        // Update the field value to a non-empty value, which should clear the violation(s).
+        store.updateFieldValue(field!, "12345");
+        expect(rulesManager.getViolations()).toHaveLength(0);
+
+        // Update the field value to another non-empty value, which should return violations.
+        store.updateFieldValue(field!, "123456");
+        expect(rulesManager.getViolations()).toHaveLength(1);
+
+        // Update the field value to empty, which should return just a required violation.
+        store.updateFieldValue(field!, "");
+        const violations = rulesManager.getViolations();
+        expect(violations).toHaveLength(1);
+        expect(violations[0].message).toBe("This field is required.");
     });
 });
