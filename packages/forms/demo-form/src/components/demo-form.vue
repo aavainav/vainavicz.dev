@@ -1,14 +1,17 @@
 <template>
     <FormContainer>
-        <FirstPage :firstPageModel="props.formModel.pages.get('firstPage')" />
+        <!-- TODO: Better approach to dynamically loading components with their model? -->
+        <component
+            v-for="page in props.formModel.pages.values()"
+            :is="formConfiguration.formComponent.component"
+            v-bind="page" />
     </FormContainer>
 </template>
 
 <script setup lang="ts">
-import { DemoFormModel } from "../models/demo-form";
 import { FormContainer } from "@forms/core";
-
-import FirstPage from "./first-page/first-page.vue";
+import { DemoFormModel } from "../models/demo-form";
+import { formConfiguration } from "../services/demo-form-configuration";
 
 interface IDemoFormProps {
     formModel: DemoFormModel;

@@ -2,9 +2,8 @@
     <div class="form-viewer d-flex justify-content-center flex-column">
         <div v-if="formStore.formModel.id">
             <component :is="formComponent?.component" v-bind="formComponent?.props" />
-            <FormAiAssist :formModel="formComponent.props.formModel" />
             <FormAuditDetails />
-            <FormOptions :formOptionActions="[]" />
+            <FormOptions />
         </div>
         <div v-else>
             <!-- TODO: placeholder object or display loading spinner -->
@@ -19,19 +18,17 @@
 import { computed, onMounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
-//import { useFormViewerStore } from "../stores/form-viewer";
+import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 
-// Map form IDs to components
-import { DemoForm } from "@forms/demo-form";
-import { IDemoForm, DemoFormModel } from "@forms/demo-form";
+import { IDemoForm, DemoFormModel, formConfiguration } from "@forms/demo-form";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
-import FormAiAssist from "./form-ai-assist.vue";
 import FormAuditDetails from "./form-audit-details.vue";
 //import FormDataDetails from "./form-data-details.vue";
 
+const formViewerStore = useFormViewerStore();
 const formStore = useFormStore();
 const route = useRoute();
 
@@ -50,10 +47,8 @@ const formComponent = computed(() => {
   switch (route.params.id) {
     case "demo-form":
       return {
-        component: DemoForm,
-        props: {
-          formModel: formStore.formModel as IDemoForm
-        }
+        component: formConfiguration.formComponent.component,
+        props: formConfiguration.formComponent.props as IDemoForm
       };
     default:
       return {
@@ -63,26 +58,14 @@ const formComponent = computed(() => {
   }
 });
 
-// TODO: better approach
-/* const formOptionActions = computed(() => {
-  return [
-    {
-      label: "Log Form Data",
-      href: "#",
-      onClick: () => {
-        console.log("Form Data:", formStore.formModel);
-        alert("Form data logged to console.");
-      }
-    }
-  ];
-}); */
-
 function initializeFormForRoute(id: string) {
     switch (id) {
         case "demo-form":
-            if (!formStore.formModel.id) {
+            if (!formStore.formModel.id) { 
                 const demoForm = DemoFormModel.create("Demo Form");
                 formStore.initializeFormModel(demoForm);
+
+                formViewerStore.initializeFormConfiguration(formConfiguration);
             }
             break;
         // Add cases for other forms as needed

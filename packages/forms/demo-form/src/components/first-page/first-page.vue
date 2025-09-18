@@ -9,7 +9,6 @@
 
 <script setup lang="ts">
 import { FirstPageModel } from "../../models/first-page/first-page";
-
 import { Page } from "@forms/core";
 
 import HeaderSection from "./header-section.vue";

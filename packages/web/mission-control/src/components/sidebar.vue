@@ -17,14 +17,14 @@
 
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { Tooltip } from "bootstrap";
+//import { Tooltip } from "bootstrap";
 
 onMounted(() => {
     // TODO: This is causing the drop down component to not work.
-    const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    /* const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     tooltipTriggerList.forEach((el) => {
         new Tooltip(el, { autoClose: true, placement: 'right' });
-    });
+    }); */
 });
 </script>
 

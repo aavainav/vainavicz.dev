@@ -1,5 +1,5 @@
 <template>
-    <div class="page container-fluid bg-white shadow-sm p-3">
+    <div class="page container-fluid bg-white shadow-sm p-3 mb-5">
         <slot />
     </div>
 </template>

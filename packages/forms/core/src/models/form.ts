@@ -1,5 +1,6 @@
 import { EntityModel, IEntity } from "./entity";
 import PageModel from "./page";
+import { ifNullOrUndefined, ifObjectEmpty } from "../utilities/throw";
 
 export enum FormStatus {
     draft = "draft",
@@ -39,6 +40,18 @@ export default class FormModel extends EntityModel implements IForm {
         this.type = form.type;
         this.version = form.version;
         this.pages = form.pages;
+    }
+
+    addPage(page: PageModel): void {
+        ifObjectEmpty(page, "page");
+
+        this.pages.set(page.id, page);
+    }
+
+    removePage(pageId: string): boolean {
+        ifNullOrUndefined(pageId, "pageId");
+         
+        return this.pages.delete(pageId);
     }
 
     static initialize<T extends FormModel>(

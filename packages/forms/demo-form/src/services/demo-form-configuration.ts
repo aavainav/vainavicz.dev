@@ -1,0 +1,18 @@
+import { IFormConfiguration } from "@forms/core";
+import { DemoFormModel } from "../models/demo-form";
+import { FirstPageModel } from "../models/first-page/first-page";
+import { SecondPageModel } from "../models/second-page/second-page";
+
+import DemoForm from "../components/demo-form.vue";
+
+export const formConfiguration: IFormConfiguration = {
+    id: crypto.randomUUID(),
+    actions: [
+        { label: "Add First Page", formAction: (formModel) => formModel.addPage(FirstPageModel.initialize("firstPage", "First Page")) },
+        { label: "Add Second Page", formAction: (formModel) => formModel.addPage(SecondPageModel.initialize("secondPage", "Second Page")) }
+    ],
+    formComponent: { 
+        component: DemoForm,
+        props: DemoFormModel.create("Demo Form")
+    }
+}

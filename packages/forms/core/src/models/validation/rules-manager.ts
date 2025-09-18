@@ -1,9 +1,9 @@
 import { FieldType, FieldTypeMap, IField } from "../../models/field";
-import FormModel, { IForm } from "../../models/form";
+import { IForm } from "../../models/form";
 import { IRuleViolation } from "./rule-violation";
 
 export interface IRulesManager {
-    readonly form: FormModel;
+    readonly form: IForm;
     readonly violations: Array<IRuleViolation>;
 
     addViolations(violations: Array<IRuleViolation>): void;
@@ -16,7 +16,7 @@ export interface IRulesManager {
 }
 
 export default class RulesManager implements IRulesManager {
-    readonly form: FormModel;
+    readonly form: IForm;
     readonly violations: Array<IRuleViolation>;
 
     constructor(form: IForm) {

@@ -21,7 +21,7 @@ export default class MaxLengthFieldRule extends RuleModel implements IMaxLengthF
 
     validate(field: FieldModel<FieldType.String>): Array<IRuleViolation> {
         const valueLength = (field.value as string)?.length ?? 0;
-        // TODO: handle backspace still causing validation error
+        
         if (valueLength < this.minimumLength || valueLength > this.maximumLength) {
             return [{ field: field, message: this.message.replace("{maxLength}", this.maximumLength.toString()) }];
         }

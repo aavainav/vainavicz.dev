@@ -3,7 +3,8 @@ import { FirstPageModel } from "./first-page/first-page";
 import { HeaderSectionModel } from "./first-page/header-section";
 import { PersonSectionModel } from "./first-page/person-section";
 import { VehicleSectionModel } from "./first-page/vehicle-section";
-//import { SecondPageModel } from "./second-page/second-page";
+import { SecondPageModel } from "./second-page/second-page";
+import { HeaderSectionModel as SecondPageHeaderSectionModel } from "./second-page/header-section";
 
 export interface IDemoForm extends IForm {
 }
@@ -101,6 +102,19 @@ export class DemoFormModel extends FormModel {
         firstPage.sections.set(vehicleSection.name, vehicleSection);
 
         demoForm.pages.set(firstPage.name, firstPage);
+
+        const secondPage = SecondPageModel.initialize("secondPage", "Second Page");
+        const secondPageHeaderSection = SecondPageHeaderSectionModel.initialize("headerSection", "Header Section");
+
+        const agencyOriField2: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("agencyOri", "Agency Ori", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ]);
+        const agencyNameField2: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("agencyName", "Agency Name", FieldType.String, [ new RequiredFieldRule() ]);
+
+        secondPageHeaderSection.fields.set(agencyOriField2.name, agencyOriField2);
+        secondPageHeaderSection.fields.set(agencyNameField2.name, agencyNameField2);
+
+        secondPage.sections.set(secondPageHeaderSection.name, secondPageHeaderSection);
+        demoForm.pages.set(secondPage.name, secondPage);
+        
         return demoForm;
     }
 }

@@ -1,4 +1,5 @@
 export type { IForm } from "./models/form";
+export type { IFormConfiguration } from "./models/form-configuration";
 export type { IPage } from "./models/page";
 export type { ISection } from "./models/section";
 export type { IField, FieldTypeMap } from "./models/field";
@@ -19,5 +20,7 @@ export { default as FieldNumber } from "./components/field-number.vue";
 
 export { default as RequiredFieldRule } from "./models/validation/required-field-rule";
 export { default as MaxLengthFieldRule } from "./models/validation/max-length-field-rule";
+
+export { ifObjectEmpty } from "./utilities/throw";
 
 export { useFormStore } from "./stores/form";
