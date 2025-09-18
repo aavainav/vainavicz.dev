@@ -20,16 +20,9 @@ export default abstract class PageModel extends EntityModel implements IPage {
     abstract get path(): string;
 
     static initialize<T extends PageModel>(
-        this: new (page: IPage) => PageModel,
-        name: string,
-        title: string
-    ): PageModel {
-        return new this({
-            id: crypto.randomUUID(),
-            name,
-            title,
-            pageNumber: 1,
-            sections: []
-        });
+        ctor: new (page: IPage) => T,
+        page: IPage
+    ): T {
+        return new ctor(page);
     }
 }

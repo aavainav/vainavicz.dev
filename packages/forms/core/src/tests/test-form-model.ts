@@ -1,7 +1,7 @@
 
 import FormModel, { IForm } from "../models/form";
 import PageModel, { IPage } from "../models/page";
-import FieldModel, { FieldType } from "../models/field";
+import FieldModel, { FieldType, FieldTypeMap } from "../models/field";
 import SectionModel, { ISection } from "../models/section";
 import MaxLengthFieldRule from "../models/validation/max-length-field-rule";
 import RequiredFieldRule from "../models/validation/required-field-rule";
@@ -16,6 +16,7 @@ interface ITestPage extends IPage {
 
 interface ITestSection extends ISection {
     // This is needed to instantiate the section.
+    fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
 }
 
 class TestPageModel extends PageModel implements ITestPage {
@@ -60,7 +61,10 @@ export default class TestFormModel extends FormModel implements ITestForm {
             { code: "B", description: "Parent B" }
         ]);
 
-        const section = TestSectionModel.initialize("testSection", "Test Section");
+        const section = SectionModel.initialize<TestSectionModel>(
+            TestSectionModel,
+            { id: "testSection", name: "Test Section", title: "Test Section", fields: [] }
+        );
         section.fields.push(testField1);
         section.fields.push(testField2);
         section.fields.push(testField3);
@@ -68,7 +72,10 @@ export default class TestFormModel extends FormModel implements ITestForm {
         section.fields.push(childField);
         section.fields.push(parentField);
 
-        const page = TestPageModel.initialize("testPage", "Test Page");
+        const page = PageModel.initialize<TestPageModel>(
+            TestPageModel,
+            { id: "testPage", name: "Test Page", title: "Test Page", pageNumber: 1, sections: [] }
+        );
         page.sections.push(section);
 
         const form = FormModel.initialize<TestFormModel>("testForm", title);

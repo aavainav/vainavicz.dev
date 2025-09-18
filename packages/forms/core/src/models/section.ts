@@ -17,16 +17,9 @@ export default abstract class SectionModel extends EntityModel implements ISecti
     abstract get path(): string;
 
     static initialize<T extends SectionModel>(
-        this: new (section: ISection) => SectionModel,
-        name: string,
-        title: string,
-        fields?: Array<FieldModel<FieldTypeMap[FieldType]>>,
-    ): SectionModel {
-        return new this({
-            id: crypto.randomUUID(),
-            name,
-            title,
-            fields: fields ?? []
-        });
+        ctor: new (section: ISection) => T,
+        section: ISection
+    ): T {
+        return new ctor(section);
     }
-}  
+} 
