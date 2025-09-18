@@ -21,7 +21,7 @@ export interface IForm extends IEntity {
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Map<string, PageModel>;
+    readonly pages: Array<PageModel>;
 }
 
 // Note: FormModel is not abstract because we need to be able to instantiate it directly for testing purposes.
@@ -30,7 +30,7 @@ export default class FormModel extends EntityModel implements IForm {
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Map<string, PageModel>;
+    readonly pages: Array<PageModel>;
 
     constructor(form: IForm) {
         super(form);
@@ -45,13 +45,17 @@ export default class FormModel extends EntityModel implements IForm {
     addPage(page: PageModel): void {
         ifObjectEmpty(page, "page");
 
-        this.pages.set(page.id, page);
+        this.pages.push(page);
     }
 
     removePage(pageId: string): boolean {
         ifNullOrUndefined(pageId, "pageId");
          
-        return this.pages.delete(pageId);
+        const pageIndex = this.pages.findIndex(page => page.id === pageId);
+        if (pageIndex === -1) return false;
+
+        this.pages.splice(pageIndex, 1);
+        return true;
     }
 
     static initialize<T extends FormModel>(
@@ -66,7 +70,7 @@ export default class FormModel extends EntityModel implements IForm {
             status: FormStatus.draft,
             type: FormType.crash,
             version: 1,
-            pages: new Map<string, PageModel>()
+            pages: []
         });
     }
 }

@@ -48,7 +48,7 @@ const formComponent = computed(() => {
     case "demo-form":
       return {
         component: formConfiguration.formComponent.component ?? NotFound,
-        props: { formModel: formConfiguration.formComponent.props.formModel as DemoFormModel }
+        props: { formModel: formStore.getFormModel as DemoFormModel }
       };
     default:
       return {

@@ -11,25 +11,8 @@ import { ifNullOrUndefined } from "./throw";
 */
 export function serialize(form: FormModel): string {
     ifNullOrUndefined(form, "form");
-
-    const pagesWithSectionsAndFields = Object.fromEntries(
-        Array.from(form.pages.entries()).map(([pageKey, page]) => [
-            pageKey,
-            {
-                ...page,
-                sections: Object.fromEntries(
-                    Array.from(page.sections.entries()).map(([sectionKey, section]) => [
-                    sectionKey,
-                    {
-                        ...section,
-                        fields: mapToObject(section.fields)
-                    }
-                    ]))
-            }
-        ])
-    );
-
-    const safeData = replaceUndefinedWithNull({ ...form, pages: pagesWithSectionsAndFields });
+    
+    const safeData = replaceUndefinedWithNull(form);
     return JSON.stringify(safeData);
 }
 

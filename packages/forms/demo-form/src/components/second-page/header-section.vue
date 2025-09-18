@@ -20,6 +20,6 @@ interface IHeaderSectionProps {
 
 const props = defineProps<IHeaderSectionProps>();
 
-const agencyOriField = props.sectionModel?.fields.get('agencyOri') as FieldModel<FieldType.String> | undefined;
-const agencyNameField = props.sectionModel?.fields.get('agencyName') as FieldModel<FieldType.String> | undefined;
+const agencyOriField = props.sectionModel?.fields.find(field => field.name === 'agencyOri') as FieldModel<FieldType.String> | undefined;
+const agencyNameField = props.sectionModel?.fields.find(field => field.name === 'agencyName') as FieldModel<FieldType.String> | undefined;
 </script>

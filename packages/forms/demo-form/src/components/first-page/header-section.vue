@@ -27,11 +27,11 @@ interface IHeaderSectionProps {
 
 const props = defineProps<IHeaderSectionProps>();
 
-const agencyOriField = props.sectionModel?.fields.get('agencyOri') as FieldModel<FieldType.String> | undefined;
-const agencyNameField = props.sectionModel?.fields.get('agencyName') as FieldModel<FieldType.String> | undefined;
-const locationField = props.sectionModel?.fields.get('location') as FieldModel<FieldType.String> | undefined;
+const agencyOriField = props.sectionModel?.fields.find(field => field.name === 'agencyOri') as FieldModel<FieldType.String> | undefined;
+const agencyNameField = props.sectionModel?.fields.find(field => field.name === 'agencyName') as FieldModel<FieldType.String> | undefined;
+const locationField = props.sectionModel?.fields.find(field => field.name === 'location') as FieldModel<FieldType.String> | undefined;
 
-const townshipField = props.sectionModel?.fields.get('township') as FieldModel<FieldType.Boolean> | undefined;
-const countyField = props.sectionModel?.fields.get('county') as FieldModel<FieldType.Boolean> | undefined;
-const cityField = props.sectionModel?.fields.get('city') as FieldModel<FieldType.Boolean> | undefined;
+const townshipField = props.sectionModel?.fields.find(field => field.name === 'township') as FieldModel<FieldType.Boolean> | undefined;
+const countyField = props.sectionModel?.fields.find(field => field.name === 'county') as FieldModel<FieldType.Boolean> | undefined;
+const cityField = props.sectionModel?.fields.find(field => field.name === 'city') as FieldModel<FieldType.Boolean> | undefined;
 </script>

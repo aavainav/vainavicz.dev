@@ -1,8 +1,9 @@
 <!-- TODO: Look into async loading the forms -->
-<template #default>
+<template>
     <FormContainer>
         <component
-            v-for="page in props.formModel.pages.values()"
+            v-for="page in formStore.formModel.pages"
+            :key="page.id"
             :is="pageComponentMap[page.name]?.component"
             v-bind="{ [pageComponentMap[page.name]?.propName]: page }" />
     </FormContainer>
@@ -13,9 +14,12 @@ import { FormContainer } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
 import { pageComponentMap } from "../services/page-component-map";
 
+import { useFormStore } from "@forms/core";
+
 interface IDemoFormProps {
     formModel: DemoFormModel;
 }
 
-const props = defineProps<IDemoFormProps>();
+defineProps<IDemoFormProps>();
+const formStore = useFormStore();
 </script>

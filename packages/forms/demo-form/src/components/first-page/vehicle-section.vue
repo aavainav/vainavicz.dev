@@ -11,7 +11,7 @@
 </template> 
 
 <script setup lang="ts">
-import { FieldDropdown, FieldDropdownModel, FormSection } from "@forms/core";
+import { FieldDropdown, FieldModel, FieldType, FormSection } from "@forms/core";
 import { VehicleSectionModel } from "../../models/first-page/vehicle-section";
 
 interface IVehicleSectionProps {
@@ -20,6 +20,6 @@ interface IVehicleSectionProps {
 
 const props = defineProps<IVehicleSectionProps>();
 
-const vehicleMakeField = props.sectionModel?.fields.get('vehicleMake') as FieldDropdownModel | undefined;
-const vehicleModelField = props.sectionModel?.fields.get('vehicleModel') as FieldDropdownModel | undefined;
+const vehicleMakeField = props.sectionModel?.fields.find(field => field.name === 'vehicleMake') as FieldModel<FieldType.Dropdown> | undefined;
+const vehicleModelField = props.sectionModel?.fields.find(field => field.name === 'vehicleModel') as FieldModel<FieldType.Dropdown> | undefined;
 </script>

@@ -3,12 +3,12 @@ import SectionModel from "./section";
 
 export interface IPage extends IEntity {
     readonly pageNumber: number;
-    readonly sections: Map<string, SectionModel>;
+    readonly sections: Array<SectionModel>;
 }
 
 export default abstract class PageModel extends EntityModel implements IPage {
     readonly pageNumber: number;
-    readonly sections: Map<string, SectionModel>;
+    readonly sections: Array<SectionModel>;
 
     constructor(page: IPage) {
         super(page);
@@ -29,7 +29,7 @@ export default abstract class PageModel extends EntityModel implements IPage {
             name,
             title,
             pageNumber: 1,
-            sections: new Map<string, SectionModel>()
+            sections: []
         });
     }
 }

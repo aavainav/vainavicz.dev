@@ -29,7 +29,10 @@ describe("FieldBoolean", () => {
     it("renders a field boolean component", () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages.get("testPage")!.sections.get("testSection")!.fields.get("testField2") }
+            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages
+                .find(page => page.name === "testPage")!.sections
+                .find(section => section.name === "testSection")!.fields
+                .find(field => field.name === "testField2") }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.Boolean> };
@@ -42,7 +45,10 @@ describe("FieldBoolean", () => {
     it("updates value when input changes", async () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages.get("testPage")!.sections.get("testSection")!.fields.get("testField2") }
+            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages
+                .find(page => page.name === "testPage")!.sections
+                .find(section => section.name === "testSection")!.fields
+                .find(field => field.name === "testField2") }
         });
         const input = wrapper.find("input");
         await input.setValue(true);

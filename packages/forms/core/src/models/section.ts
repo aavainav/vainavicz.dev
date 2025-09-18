@@ -2,11 +2,11 @@ import { EntityModel, IEntity } from "./entity";
 import FieldModel, { FieldType, FieldTypeMap } from "./field";
 
 export interface ISection extends IEntity {
-    readonly fields: Map<string, FieldModel<FieldTypeMap[FieldType]>>;
+    readonly fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
 }
 
 export default abstract class SectionModel extends EntityModel implements ISection {
-    readonly fields: Map<string, FieldModel<FieldTypeMap[FieldType]>>;
+    readonly fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
 
     constructor(section: ISection) {
         super(section);
@@ -19,13 +19,14 @@ export default abstract class SectionModel extends EntityModel implements ISecti
     static initialize<T extends SectionModel>(
         this: new (section: ISection) => SectionModel,
         name: string,
-        title: string
+        title: string,
+        fields?: Array<FieldModel<FieldTypeMap[FieldType]>>,
     ): SectionModel {
         return new this({
             id: crypto.randomUUID(),
             name,
             title,
-            fields: new Map<string, FieldModel<FieldTypeMap[FieldType]>>()
+            fields: fields ?? []
         });
     }
 }  

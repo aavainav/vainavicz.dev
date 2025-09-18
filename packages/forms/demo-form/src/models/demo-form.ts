@@ -27,14 +27,14 @@ export class DemoFormModel extends FormModel {
         const countyField: FieldModel<FieldType.Boolean> = FieldModel.initialize<FieldType.Boolean>("county", "County", FieldType.Boolean);
         const cityField: FieldModel<FieldType.Boolean> = FieldModel.initialize<FieldType.Boolean>("city", "City", FieldType.Boolean);
 
-        headerSection.fields.set(agencyOriField.name, agencyOriField);
-        headerSection.fields.set(agencyNameField.name, agencyNameField);
-        headerSection.fields.set(locationField.name, locationField);
-        headerSection.fields.set(townshipField.name, townshipField);
-        headerSection.fields.set(countyField.name, countyField);
-        headerSection.fields.set(cityField.name, cityField);
+        headerSection.fields.push(agencyOriField);
+        headerSection.fields.push(agencyNameField);
+        headerSection.fields.push(locationField);
+        headerSection.fields.push(townshipField);
+        headerSection.fields.push(countyField);
+        headerSection.fields.push(cityField);
 
-        firstPage.sections.set(headerSection.name, headerSection);
+        firstPage.sections.push(headerSection);
  
         const personSection = PersonSectionModel.initialize("personSection", "Person Section");
 
@@ -57,12 +57,12 @@ export class DemoFormModel extends FormModel {
             ]
         );
 
-        personSection.fields.set(firstNameField.name, firstNameField);
-        personSection.fields.set(lastNameField.name, lastNameField);
-        personSection.fields.set(dateOfBirthField.name, dateOfBirthField);
-        personSection.fields.set(raceField.name, raceField);
+        personSection.fields.push(firstNameField);
+        personSection.fields.push(lastNameField);
+        personSection.fields.push(dateOfBirthField);
+        personSection.fields.push(raceField);
 
-        firstPage.sections.set(personSection.name, personSection);
+        firstPage.sections.push(personSection);
 
         const vehicleSection = VehicleSectionModel.initialize("vehicleSection", "Vehicle Section");
 
@@ -94,14 +94,14 @@ export class DemoFormModel extends FormModel {
 
         const vehicleColorField: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("vehicleColor", "Vehicle Color", FieldType.String);
 
-        vehicleSection.fields.set(vehicleYearField.name, vehicleYearField);
-        vehicleSection.fields.set(vehicleMakeField.name, vehicleMakeField);
-        vehicleSection.fields.set(vehicleModelField.name, vehicleModelField);
-        vehicleSection.fields.set(vehicleColorField.name, vehicleColorField);
+        vehicleSection.fields.push(vehicleYearField);
+        vehicleSection.fields.push(vehicleMakeField);
+        vehicleSection.fields.push(vehicleModelField);
+        vehicleSection.fields.push(vehicleColorField);
 
-        firstPage.sections.set(vehicleSection.name, vehicleSection);
+        firstPage.sections.push(vehicleSection);
 
-        demoForm.pages.set(firstPage.name, firstPage);
+        demoForm.pages.push(firstPage);
 
         const secondPage = SecondPageModel.initialize("secondPage", "Second Page");
         const secondPageHeaderSection = SecondPageHeaderSectionModel.initialize("headerSection", "Header Section");
@@ -109,12 +109,12 @@ export class DemoFormModel extends FormModel {
         const agencyOriField2: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("agencyOri", "Agency Ori", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ]);
         const agencyNameField2: FieldModel<FieldType.String> = FieldModel.initialize<FieldType.String>("agencyName", "Agency Name", FieldType.String, [ new RequiredFieldRule() ]);
 
-        secondPageHeaderSection.fields.set(agencyOriField2.name, agencyOriField2);
-        secondPageHeaderSection.fields.set(agencyNameField2.name, agencyNameField2);
+        secondPageHeaderSection.fields.push(agencyOriField2);
+        secondPageHeaderSection.fields.push(agencyNameField2);
 
-        secondPage.sections.set(secondPageHeaderSection.name, secondPageHeaderSection);
-        demoForm.pages.set(secondPage.name, secondPage);
-        
+        secondPage.sections.push(secondPageHeaderSection);
+        demoForm.pages.push(secondPage);
+
         return demoForm;
     }
 }

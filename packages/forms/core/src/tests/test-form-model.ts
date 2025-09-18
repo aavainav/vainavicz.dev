@@ -61,19 +61,19 @@ export default class TestFormModel extends FormModel implements ITestForm {
         ]);
 
         const section = TestSectionModel.initialize("testSection", "Test Section");
-        section.fields.set(testField1.name, testField1);
-        section.fields.set(testField2.name, testField2);
-        section.fields.set(testField3.name, testField3);
+        section.fields.push(testField1);
+        section.fields.push(testField2);
+        section.fields.push(testField3);
 
-        section.fields.set(childField.name, childField);
-        section.fields.set(parentField.name, parentField);
+        section.fields.push(childField);
+        section.fields.push(parentField);
 
         const page = TestPageModel.initialize("testPage", "Test Page");
-        page.sections.set(section.name, section);
+        page.sections.push(section);
 
         const form = FormModel.initialize<TestFormModel>("testForm", title);
 
-        form.pages.set(page.name, page);
+        form.pages.push(page);
 
         return form;
     }

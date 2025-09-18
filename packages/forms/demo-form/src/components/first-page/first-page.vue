@@ -1,9 +1,9 @@
 <template>
     <Page :pageId="firstPageModel?.id">
         <h1>First Page</h1>
-        <HeaderSection :sectionModel="props.firstPageModel?.sections.get('headerSection')" />
-        <PersonSection :sectionModel="props.firstPageModel?.sections.get('personSection')" />
-        <VehicleSection :sectionModel="props.firstPageModel?.sections.get('vehicleSection')" />
+        <HeaderSection :sectionModel="props.firstPageModel?.sections.find(section => section.name === 'headerSection')" />
+        <PersonSection :sectionModel="props.firstPageModel?.sections.find(section => section.name === 'personSection')" />
+        <VehicleSection :sectionModel="props.firstPageModel?.sections.find(section => section.name === 'vehicleSection')" />
     </Page>
 </template>
 

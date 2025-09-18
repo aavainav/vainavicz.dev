@@ -14,8 +14,7 @@
 
 <script setup lang="ts">
 import { 
-    FieldDropdown, 
-    FieldDropdownModel, 
+    FieldDropdown,
     FieldModel, 
     FieldString, 
     FieldType, 
@@ -28,8 +27,8 @@ interface IPersonSectionProps {
 
 const props = defineProps<IPersonSectionProps>(); 
 
-const firstNameField = props.sectionModel?.fields.get('firstName') as FieldModel<FieldType.String> | undefined;
-const lastNameField = props.sectionModel?.fields.get('lastName') as FieldModel<FieldType.String> | undefined;
-const dateOfBirthField = props.sectionModel?.fields.get('dateOfBirth') as FieldModel<FieldType.String> | undefined;
-const raceField = props.sectionModel?.fields.get('race') as FieldDropdownModel | undefined;
+const firstNameField = props.sectionModel?.fields.find(field => field.name === 'firstName') as FieldModel<FieldType.String> | undefined;
+const lastNameField = props.sectionModel?.fields.find(field => field.name === 'lastName') as FieldModel<FieldType.String> | undefined;
+const dateOfBirthField = props.sectionModel?.fields.find(field => field.name === 'dateOfBirth') as FieldModel<FieldType.String> | undefined;
+const raceField = props.sectionModel?.fields.find(field => field.name === 'race') as FieldModel<FieldType.Dropdown> | undefined;
 </script>
