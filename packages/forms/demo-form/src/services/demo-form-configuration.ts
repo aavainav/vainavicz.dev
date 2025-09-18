@@ -9,8 +9,8 @@ import DemoForm from "../components/demo-form.vue";
 export const formConfiguration: IFormConfiguration = {
     id: crypto.randomUUID(),
     actions: [
-        { label: "Add First Page", formAction: (formModel) => formModel.addPage(FirstPageModel.initialize("firstPage", "First Page")) },
-        { label: "Add Second Page", formAction: (formModel) => formModel.addPage(SecondPageModel.initialize("secondPage", "Second Page")) }
+        { label: "Add First Page", formAction: (formModel) => formModel.addPage(FirstPageModel.create("firstPage", "First Page")) },
+        { label: "Add Second Page", formAction: (formModel) => formModel.addPage(SecondPageModel.create("secondPage", "Second Page")) }
     ],
     formComponent: { 
         component: markRaw(DemoForm),

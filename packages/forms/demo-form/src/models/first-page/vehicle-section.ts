@@ -1,7 +1,6 @@
 import { 
     FieldModel, 
-    FieldType, 
-    RequiredFieldRule, 
+    FieldType,
     ISection,
     SectionModel } from "@forms/core";
 
