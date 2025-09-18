@@ -21,7 +21,7 @@ import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 
-import { IDemoForm, DemoFormModel, formConfiguration } from "@forms/demo-form";
+import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
@@ -47,8 +47,8 @@ const formComponent = computed(() => {
   switch (route.params.id) {
     case "demo-form":
       return {
-        component: formConfiguration.formComponent.component,
-        props: formConfiguration.formComponent.props as IDemoForm
+        component: formConfiguration.formComponent.component ?? NotFound,
+        props: { formModel: formConfiguration.formComponent.props.formModel as DemoFormModel }
       };
     default:
       return {
@@ -62,9 +62,7 @@ function initializeFormForRoute(id: string) {
     switch (id) {
         case "demo-form":
             if (!formStore.formModel.id) { 
-                const demoForm = DemoFormModel.create("Demo Form");
-                formStore.initializeFormModel(demoForm);
-
+                formStore.initializeFormModel(formConfiguration.formComponent.props.formModel);
                 formViewerStore.initializeFormConfiguration(formConfiguration);
             }
             break;

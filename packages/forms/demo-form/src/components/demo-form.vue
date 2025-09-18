@@ -1,17 +1,17 @@
-<template>
+<!-- TODO: Look into async loading the forms -->
+<template #default>
     <FormContainer>
-        <!-- TODO: Better approach to dynamically loading components with their model? -->
         <component
             v-for="page in props.formModel.pages.values()"
-            :is="formConfiguration.formComponent.component"
-            v-bind="page" />
+            :is="pageComponentMap[page.name]?.component"
+            v-bind="{ [pageComponentMap[page.name]?.propName]: page }" />
     </FormContainer>
 </template>
 
 <script setup lang="ts">
 import { FormContainer } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
-import { formConfiguration } from "../services/demo-form-configuration";
+import { pageComponentMap } from "../services/page-component-map";
 
 interface IDemoFormProps {
     formModel: DemoFormModel;

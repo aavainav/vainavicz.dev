@@ -21,7 +21,7 @@ export const useFormStore = defineStore("form", {
             this.formModel = formModel;
 
             // Populate field map for easy field lookup.
-            formModel.pages.forEach(page => {
+            this.formModel.pages.forEach(page => {
                 page.sections.forEach(section => {
                     section.fields.forEach(field => {
                         this.fieldMap.set(field.id, field);

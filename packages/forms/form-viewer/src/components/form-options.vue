@@ -16,7 +16,7 @@
                 </a>
             </li>
             <li v-for="(action, index) in formOptionActions" :key="index">
-                <a class="dropdown-item" :href="action.href" @click="action.formAction && action.formAction()">{{ action.label }}</a>
+                <a class="dropdown-item cursor-pointer" @click="action.formAction && action.formAction(formModel)">{{ action.label }}</a>
             </li>
         </ul>
     </div>
@@ -27,6 +27,8 @@
 import { useFormViewerStore } from "../stores/form-viewer";
 
 const formViewerStore = useFormViewerStore();
-const formOptionActions = formViewerStore.getFormPackage.actions || [];
+// TODO: Pass in the form model via props? Or get it from the form store?
+const formModel = formViewerStore.getFormConfiguration.formComponent.props.formModel;
+const formOptionActions = formViewerStore.getFormConfiguration.actions || [];
 </script>
 

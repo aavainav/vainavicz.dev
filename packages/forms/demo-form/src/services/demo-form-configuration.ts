@@ -1,3 +1,4 @@
+import { markRaw } from "vue";
 import { IFormConfiguration } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
 import { FirstPageModel } from "../models/first-page/first-page";
@@ -12,7 +13,7 @@ export const formConfiguration: IFormConfiguration = {
         { label: "Add Second Page", formAction: (formModel) => formModel.addPage(SecondPageModel.initialize("secondPage", "Second Page")) }
     ],
     formComponent: { 
-        component: DemoForm,
-        props: DemoFormModel.create("Demo Form")
+        component: markRaw(DemoForm),
+        props: { formModel: DemoFormModel.create("Demo Form") }
     }
 }

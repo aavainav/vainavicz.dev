@@ -1,10 +1,14 @@
 import { Component } from "vue";
 import FormModel from "./form";
 
+interface IDynamicFormComponentProps {
+    readonly formModel: FormModel;
+}
+
 export interface IDynamicFormComponent {
     [key: string]: string | Component | FormModel;
     readonly component: Component;
-    readonly props: FormModel;
+    readonly props: IDynamicFormComponentProps;
 }
  
 export interface IFormOptionAction {
