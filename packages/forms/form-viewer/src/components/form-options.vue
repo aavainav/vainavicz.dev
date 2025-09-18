@@ -12,20 +12,25 @@
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item" data-bs-target="#formDataDetails" data-bs-toggle="offcanvas" href="#formDataDetails" role="button" aria-controls="formDataDetails">
-                  View Form JSON
+                    View Form JSON
                 </a>
             </li>
-            <li v-for="(action, index) in formOptionActions" :key="index">
-                <a class="dropdown-item cursor-pointer" @click="action.formAction && action.formAction(formModel)">{{ action.label }}</a>
+            <li>
+                <a class="dropdown-item" role="button" @click="formStore.validate()">Validate</a>
             </li>
-        </ul>
+            <li v-for="(action, index) in formOptionActions" :key="index">
+                <a class="dropdown-item" role="button" @click="action.formAction && action.formAction(formModel)">{{ action.label }}</a>
+            </li>
+        </ul> 
     </div>
 </template>
 
 <script setup lang="ts">
 // @name FormOptions
+import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 
+const formStore = useFormStore();
 const formViewerStore = useFormViewerStore();
 // TODO: Pass in the form model via props? Or get it from the form store?
 const formModel = formViewerStore.getFormConfiguration.formComponent.props.formModel;

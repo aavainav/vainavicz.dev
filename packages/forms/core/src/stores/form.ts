@@ -49,6 +49,9 @@ export const useFormStore = defineStore("form", {
                     this.dropdownManager?.filterItemsByParent(targetField.childDropdownId, value);
                 }  
             }
+        },
+        validate(): void {
+            this.rulesManager?.validate();
         }
     },
     getters: {
