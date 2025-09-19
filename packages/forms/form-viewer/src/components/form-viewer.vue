@@ -21,6 +21,7 @@ import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 
+import { CitationFormModel as MichiganCitationFormModel, formConfiguration as michiganFormConfiguration } from "@forms/citation";
 import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 
 // ...import other form components
@@ -40,22 +41,27 @@ onMounted(() => {
 });
 
 watch(() => route.params.id, (id) => {
-  initializeFormForRoute(id as string);
+    initializeFormForRoute(id as string);
 });
 
 const formComponent = computed(() => {
-  switch (route.params.id) {
-    case "demo-form":
-      return {
-        component: formConfiguration.formComponent.component ?? NotFound,
-        props: { formModel: formStore.getFormModel as DemoFormModel }
-      };
-    default:
-      return {
-        component: NotFound,
-        props: {}
-      };
-  }
+    switch (route.params.id) {
+        case "demo-form":
+          return {
+              component: formConfiguration.formComponent.component ?? NotFound,
+              props: { formModel: formStore.getFormModel as DemoFormModel }
+          };
+        case "michigan-citation":
+          return {
+              component: michiganFormConfiguration.formComponent.component ?? NotFound,
+              props: { formModel: formStore.getFormModel as MichiganCitationFormModel }
+          };
+        default:
+          return {
+              component: NotFound,
+              props: {}
+          };
+    }
 });
 
 function initializeFormForRoute(id: string) {
@@ -64,6 +70,12 @@ function initializeFormForRoute(id: string) {
             if (!formStore.formModel.id) { 
                 formStore.initializeFormModel(formConfiguration.formComponent.props.formModel);
                 formViewerStore.initializeFormConfiguration(formConfiguration);
+            }
+            break;
+        case "michigan-citation":
+            if (!formStore.formModel.id) { 
+                formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.formModel);
+                formViewerStore.initializeFormConfiguration(michiganFormConfiguration);
             }
             break;
         // Add cases for other forms as needed

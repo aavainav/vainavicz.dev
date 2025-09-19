@@ -15,16 +15,21 @@
     </div>
 </template>
 
-<!-- TODO: Alias importing from mission-control package doesn't work with code behind files. -->
 <script setup lang="ts">
 import { IFormCardDetails } from "../models/form-card-details";
 import FormCard from "./form-card.vue";
 
-// Example data, replace with your actual logic
+// TODO: I would like to collect all the form configurations to display here
+// For now, we will use hardcoded data
 const getFormCardDetails: IFormCardDetails[] = [
     {
         title: "Demo Form",
         description: "Description for Demo Form",
+        version: "1.0"
+    },
+    {
+        title: "Michigan Citation",
+        description: "The Michigan State Police Traffic Citation Form",
         version: "1.0"
     }
 ];

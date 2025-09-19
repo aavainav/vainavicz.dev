@@ -14,3 +14,6 @@ interface IPageProps {
 
 const props = defineProps<IPageProps>();
 </script>
+
+<style scoped>
+</style>
