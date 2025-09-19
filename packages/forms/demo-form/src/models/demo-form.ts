@@ -5,7 +5,7 @@ import { SecondPageModel } from "./second-page/second-page";
 export interface IDemoForm extends IForm {
 }
 
-export class DemoFormModel extends FormModel {
+export class DemoFormModel extends FormModel implements IDemoForm {
     constructor(form: IDemoForm) {
         super(form);
     }

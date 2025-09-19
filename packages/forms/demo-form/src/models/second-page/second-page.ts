@@ -17,7 +17,6 @@ export class SecondPageModel extends PageModel implements ISecondPage {
         return PageModel.initialize<SecondPageModel>(
             SecondPageModel,
             { 
-                id: crypto.randomUUID(), 
                 name, 
                 title,
                 pageNumber: 1,

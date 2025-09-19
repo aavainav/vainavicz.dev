@@ -10,8 +10,8 @@ export function validateFieldType<T extends FieldType>(fieldModel: FieldModel<T>
     }
 }
 
-export function validateType<T extends IEntity>(entity: IEntity, expectedType: T) {
-    ifNullOrUndefined(entity, entity.id);
+export function validateType<T extends IEntity>(entity: IEntity, name: string, expectedType: T) {
+    ifNullOrUndefined(entity, name);
 
     if (typeof entity !== typeof expectedType) {
         throw new Error(`Invalid entity type: expected ${typeof expectedType} but got ${typeof entity}`);

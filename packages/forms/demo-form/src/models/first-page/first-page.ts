@@ -18,8 +18,7 @@ export class FirstPageModel extends PageModel {
     static create(name: string, title: string): FirstPageModel {
         return PageModel.initialize<FirstPageModel>(
             FirstPageModel,
-            { 
-                id: crypto.randomUUID(), 
+            {
                 name, 
                 title,
                 pageNumber: 1,

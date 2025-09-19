@@ -20,35 +20,34 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return SectionModel.initialize<VehicleSectionModel>(
             VehicleSectionModel,
             { 
-                id: crypto.randomUUID(), 
                 name, 
                 title, 
                 fields: [
-                    FieldModel.initialize<FieldType.Dropdown>(
-                        "vehicleModel", 
-                        "Vehicle Model", 
-                        FieldType.Dropdown,
-                        [],
-                        undefined,
-                        [
+                    FieldModel.initialize<FieldType.Dropdown>({
+                        name: "vehicleModel", 
+                        title: "Vehicle Model", 
+                        type: FieldType.Dropdown,
+                        rules: [],
+                        childDropdownId: undefined,
+                        dropdownItems: [
                             { code: "1", description: "Model 1", parentCode: "1" },
                             { code: "2", description: "Model 2", parentCode: "2" },
                             { code: "3", description: "Model 3", parentCode: "3" }
                         ]
-                    ),
-                    FieldModel.initialize<FieldType.Dropdown>(
-                        "vehicleMake", 
-                        "Vehicle Make", 
-                        FieldType.Dropdown,
-                        [],
+                    }),
+                    FieldModel.initialize<FieldType.Dropdown>({
+                        name: "vehicleMake", 
+                        title: "Vehicle Make", 
+                        type: FieldType.Dropdown,
+                        rules: [],
                         // TODO: fix setting parent ids.
-                        undefined, 
-                        [
+                        childDropdownId: undefined,
+                        dropdownItems: [
                             { code: "1", description: "Make 1" },
                             { code: "2", description: "Make 2" },
                             { code: "3", description: "Make 3" }
                         ]
-                    )
+                    })
                 ] 
             }
         );

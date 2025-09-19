@@ -22,12 +22,11 @@ export class HeaderSectionModel extends SectionModel {
         return SectionModel.initialize<HeaderSectionModel>(
             HeaderSectionModel,
             { 
-                id: crypto.randomUUID(), 
                 name, 
                 title, 
                 fields: [
-                    FieldModel.initialize<FieldType.String>("agencyOri", "Agency Ori", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ]),
-                    FieldModel.initialize<FieldType.String>("agencyName", "Agency Name", FieldType.String, [ new RequiredFieldRule() ])
+                    FieldModel.initialize<FieldType.String>({ name: "agencyOri", title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ] }),
+                    FieldModel.initialize<FieldType.String>({ name: "agencyName", title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] })
                 ] 
             }
         );

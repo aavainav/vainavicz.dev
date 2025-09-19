@@ -44,6 +44,7 @@ describe("DropdownManager", () => {
         expect(childField).toBeDefined();
         
         if (!parentField || !childField) return;
+        if (!parentField.id || !childField.id) return;
 
         // Test filtering items by parent code
         dropdownManager.filterItemsByParent(childField.id, "A");
