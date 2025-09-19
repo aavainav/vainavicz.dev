@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 
 import FieldModel, { FieldType, FieldTypeMap } from "../models/field";
+import { IFieldMapEntry } from "../models/field-map-entry";
 import FormModel from "../models/form";
 import DropdownManager from "../models/dropdown/dropdown-manager";
 import RulesManager from "../models/validation/rules-manager";
@@ -10,7 +11,7 @@ import { ifObjectEmpty } from "../utilities/throw";
 export const useFormStore = defineStore("form", {
     state: () => ({
         formModel: {} as FormModel,
-        fieldMap: new Map<string, FieldModel<FieldTypeMap[FieldType]>>(),
+        fieldMap: new Map<string, IFieldMapEntry>(),
         rulesManager: undefined as RulesManager | undefined,
         dropdownManager: undefined as DropdownManager | undefined
     }), 
@@ -24,7 +25,7 @@ export const useFormStore = defineStore("form", {
             this.formModel.pages.forEach(page => {
                 page.sections.forEach(section => {
                     section.fields.forEach(field => {
-                        this.fieldMap.set(field.id, field);
+                        this.fieldMap.set(field.id, { field: field, input: null });
                     });
                 });
             });
@@ -36,6 +37,12 @@ export const useFormStore = defineStore("form", {
             // Initial validation pass when the form is loaded.
             this.rulesManager.validate();
         },
+        setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
+            const entry = this.fieldMap.get(fieldId);
+            if (entry) {
+                entry.input = input;
+            }
+        },
         unloadForm() {
             this.formModel = {} as FormModel;
             this.fieldMap.clear();
@@ -45,7 +52,7 @@ export const useFormStore = defineStore("form", {
         updateFieldValue<T extends FieldTypeMap[FieldType] = FieldTypeMap[FieldType]>(field: FieldModel<T>, value: any): void {
             ifObjectEmpty(field, "field");
 
-            const targetField = this.fieldMap.get(field.id);
+            const targetField = this.fieldMap.get(field.id)?.field;
             if (targetField) {
                 targetField.value = value;
                 targetField.isDirty = true;
@@ -64,7 +71,7 @@ export const useFormStore = defineStore("form", {
         getRulesManager: (state) => state.rulesManager,
         getFieldByKey: (state) => {
             return (key: string) => {
-                return state.fieldMap.get(key);
+                return state.fieldMap.get(key)?.field;
             };
         },
         getFieldMap: (state) => state.fieldMap,

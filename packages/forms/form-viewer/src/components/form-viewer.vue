@@ -1,8 +1,13 @@
 <template>
     <div class="form-viewer d-flex justify-content-center flex-column">
         <div v-if="formStore.formModel.id">
-            <component :is="formComponent?.component" v-bind="formComponent?.props" />
-            <FormAuditDetails />
+            <div class="container-fluid">
+                <div class="row">
+                    <component class="col" :is="formComponent?.component" v-bind="formComponent?.props" />
+                    <!-- <FormAuditDetails /> -->                   
+                    <ViolationHelper class="col" />
+                </div>
+            </div>
             <FormOptions />
         </div>
         <div v-else>
@@ -27,7 +32,7 @@ import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 // ...import other form components
 import NotFound from "./not-found.vue";
 import FormAuditDetails from "./form-audit-details.vue";
-//import FormDataDetails from "./form-data-details.vue";
+import ViolationHelper from "./violation-helper/violation-helper.vue";
 
 const formViewerStore = useFormViewerStore();
 const formStore = useFormStore();

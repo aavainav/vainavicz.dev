@@ -3,6 +3,7 @@ export type { IFormConfiguration } from "./models/form-configuration";
 export type { IPage } from "./models/page";
 export type { ISection } from "./models/section";
 export type { IField, FieldTypeMap } from "./models/field";
+export type { IRuleViolation } from "./models/validation/rule-violation";
 
 export { default as FieldModel, FieldType } from "./models/field";
 export { default as FormModel, FormStatus, FormType } from "./models/form";

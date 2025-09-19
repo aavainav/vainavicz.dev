@@ -20,6 +20,7 @@ export type FieldTypeMap = {
 
 export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
     readonly type: T;
+
     readonly childDropdownId?: string;
     readonly dropdownItems?: Array<IDropdownItem>;
     readonly rules?: Array<RuleModel>;

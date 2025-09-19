@@ -30,12 +30,12 @@ describe("DropdownManager", () => {
         let childField: FieldModel<FieldType.Dropdown> | undefined;
 
         // TODO: better way to get the fields?
-        fieldMap.forEach(field => { 
-            if (field.type === FieldType.Dropdown) {
-                if (field.id === "parentDropdownField") {
-                    parentField = field as FieldModel<FieldType.Dropdown>;
-                } else if (field.id === "childDropdownField") {
-                    childField = field as FieldModel<FieldType.Dropdown>;
+        fieldMap.forEach(fieldMapEntry => { 
+            if (fieldMapEntry.field.type === FieldType.Dropdown) {
+                if (fieldMapEntry.field.id === "parentDropdownField") {
+                    parentField = fieldMapEntry.field as FieldModel<FieldType.Dropdown>;
+                } else if (fieldMapEntry.field.id === "childDropdownField") {
+                    childField = fieldMapEntry.field as FieldModel<FieldType.Dropdown>;
                 }
             }
         });

@@ -14,6 +14,11 @@
                     formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value);
                 }
             }"
+            :ref="(el) => {
+                if (props.fieldModel) {
+                    formStore.setFieldInputRef(props.fieldModel.id, el as HTMLInputElement);
+                }
+            }"
             placeholder=""
             
         />
