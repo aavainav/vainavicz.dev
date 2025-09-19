@@ -4,8 +4,15 @@
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
+    "module": "dist/index.js",
     "typings": "dist/index.d.ts",
     "type": "module",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.js"
+        }
+    },
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
         "build-all": "yarn run build-ts && yarn run copy-vue",

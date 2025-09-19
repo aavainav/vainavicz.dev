@@ -4,14 +4,23 @@
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
+    "module": "dist/index.js",
     "typings": "dist/index.d.ts",
     "type": "module",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.js"
+        },
+        "./src/router": "./src/router/index.js"
+    },
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
-        "build:production": "vue-tsc -b . && vite build",
+        "build:production": "tsc -b . &&vue-tsc -b . && vite build",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
+        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
+        "vite-build": "vue-tsc -b . && vite build"
     },
     "dependencies": {
         "@forms/form-viewer": "^1.0.0",

@@ -1,1 +1,1 @@
-export * from "./router";
+export { workbenchRoute } from "./router";
