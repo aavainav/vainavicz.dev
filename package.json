@@ -11,6 +11,7 @@
       "bootstrap": "yarn install",
       "build": "lerna run build --stream",
       "build:app-workbench": "lerna run build --scope @app/workbench --stream",
+      "build:forms-citation-form": "lerna run build --scope @forms/citation --stream",
       "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",
       "build:forms-core": "lerna run build --scope @forms/core --stream",
       "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
