@@ -12,6 +12,11 @@
                 if (props.fieldModel) {
                     formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).checked);
                 }
+            }"
+            :ref="(el) => {
+                if (props.fieldModel) {
+                    formStore.setFieldInputRef(props.fieldModel.id, el as HTMLInputElement);
+                }
             }">
         <label class="form-check-label" :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
         <div v-for="value in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" class="invalid-feedback">{{ value.message }}</div>

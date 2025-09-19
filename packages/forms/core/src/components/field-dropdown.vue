@@ -14,6 +14,11 @@
                 if (props.fieldModel) {
                     formStore.updateFieldValue(props.fieldModel, (e.target as HTMLInputElement).value);
                 }
+            }"
+            :ref="(el) => {
+                if (props.fieldModel) {
+                    formStore.setFieldInputRef(props.fieldModel.id, el as HTMLInputElement);
+                }
             }">
             <option value=""><!--Empty option--></option>
             <option v-if="(props.fieldModel?.dropdownItems!).length > 0" v-for="item in props.fieldModel?.dropdownItems" :key="item.code" :value="item.code">

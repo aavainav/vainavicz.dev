@@ -1,8 +1,11 @@
 <template>
     <li class="list-group-item list-group-item-action">
-        <a href="#" class="text-decoration-none" @click.prevent="props.violation.field.id && SetFocusToField(props.violation.field.id)">
-            <strong>Field ID:</strong> {{ props.violation.field.title }}<br />
-            <p><strong>Message:</strong> {{ props.violation.message }}</p>
+        <a href="#" class="text-decoration-none" @click.prevent="props.violation.field.id && formStore.setFocusToField(props.violation.field.id)">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ props.violation.field.title }}</h5>
+                <small>{{ props.violation.field.id }}</small>
+            </div>
+            <small>{{ props.violation.message }}</small>
         </a>
     </li>
 </template>
@@ -17,12 +20,5 @@ interface IViolationDetailsProps {
 }
 
 const props = defineProps<IViolationDetailsProps>();
-
-function SetFocusToField(fieldId: string): void {
-    const formStore = useFormStore();
-    const entry = formStore.getFieldMap.get(fieldId);
-    if (entry?.input) {
-        entry.input.focus();
-    }
-}
+const formStore = useFormStore();
 </script>

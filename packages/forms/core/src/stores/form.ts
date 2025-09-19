@@ -37,6 +37,12 @@ export const useFormStore = defineStore("form", {
             // Initial validation pass when the form is loaded.
             this.rulesManager.validate();
         },
+        setFocusToField(fieldId: string): void {
+            const entry = this.fieldMap.get(fieldId);
+            if (entry?.input) {
+                entry.input.focus();
+            }
+        },
         setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
             const entry = this.fieldMap.get(fieldId);
             if (entry) {
