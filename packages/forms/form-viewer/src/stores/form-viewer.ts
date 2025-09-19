@@ -8,10 +8,13 @@ export const useFormViewerStore = defineStore("formViewer", {
         formConfiguration: {} as IFormConfiguration
     }),
     actions: {
-        initializeFormConfiguration(formConfiguration: IFormConfiguration) {
+        initializeFormViewer(formConfiguration: IFormConfiguration) {
             ifObjectEmpty(formConfiguration, "formConfiguration", "Form configuration is required for initialization.");
 
             this.formConfiguration = formConfiguration;
+        },
+        unloadFormViewer() {
+            this.formConfiguration = {} as IFormConfiguration;
         }
     },
     getters: {

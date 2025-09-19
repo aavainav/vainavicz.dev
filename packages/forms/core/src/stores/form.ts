@@ -35,6 +35,12 @@ export const useFormStore = defineStore("form", {
 
             // Initial validation pass when the form is loaded.
             this.rulesManager.validate();
+        },
+        unloadForm() {
+            this.formModel = {} as FormModel;
+            this.fieldMap.clear();
+            this.rulesManager = undefined;
+            this.dropdownManager = undefined;
         }, 
         updateFieldValue<T extends FieldTypeMap[FieldType] = FieldTypeMap[FieldType]>(field: FieldModel<T>, value: any): void {
             ifObjectEmpty(field, "field");

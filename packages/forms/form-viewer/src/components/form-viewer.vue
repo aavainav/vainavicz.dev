@@ -15,7 +15,7 @@
 <!-- TODO: Alias importing from mission-control package doesn't work with code behind files. -->
 <script setup lang="ts">
 // @name FormViewer
-import { computed, onMounted, watch } from "vue";
+import { computed, onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
@@ -38,6 +38,11 @@ onMounted(() => {
     if (route.params.id && typeof route.params.id === "string") {
         initializeFormForRoute(route.params.id);
     }
+});
+
+onUnmounted(() => {
+    formStore.unloadForm();
+    formViewerStore.unloadFormViewer();
 });
 
 watch(() => route.params.id, (id) => {
@@ -69,13 +74,13 @@ function initializeFormForRoute(id: string) {
         case "demo-form":
             if (!formStore.formModel.id) { 
                 formStore.initializeFormModel(formConfiguration.formComponent.props.formModel);
-                formViewerStore.initializeFormConfiguration(formConfiguration);
+                formViewerStore.initializeFormViewer(formConfiguration);
             }
             break;
         case "michigan-citation":
             if (!formStore.formModel.id) { 
                 formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.formModel);
-                formViewerStore.initializeFormConfiguration(michiganFormConfiguration);
+                formViewerStore.initializeFormViewer(michiganFormConfiguration);
             }
             break;
         // Add cases for other forms as needed

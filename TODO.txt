@@ -1,0 +1,7 @@
+1. Add validation window to navigate the violation to the correct field.
+2. Implement Michigan citation form.
+3. Fix page alignment.
+4. Add unit tests to demo form.
+5. Add unit tests to Michigan citation form.
+6. In the form collection page where we display form cards, dynamically load them based on pulling each formConfiguration.
+7. 
