@@ -3,10 +3,10 @@ import FieldModel, { FieldType } from "../models/field";
 import { ifNullOrUndefined } from "./throw";
 
 export function validateFieldType<T extends FieldType>(fieldModel: FieldModel<T> | undefined, expectedType: FieldType) {
-    ifNullOrUndefined(fieldModel, fieldModel?.label ?? fieldModel?.id ?? "unknown field");
+    ifNullOrUndefined(fieldModel, fieldModel?.title ?? fieldModel?.id ?? "unknown field");
 
     if (fieldModel?.type !== expectedType) {
-        throw new Error(`Invalid field type: expected ${expectedType} but got ${fieldModel?.type} for ${fieldModel?.label}`);
+        throw new Error(`Invalid field type: expected ${expectedType} but got ${fieldModel?.type} for ${fieldModel?.title}`);
     }
 }
 

@@ -10,7 +10,7 @@
                 }
             }"
             placeholder="0" />
-        <label :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
+        <label :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
     </FieldContainer>
 </template>
 

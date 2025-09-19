@@ -1,6 +1,6 @@
 <template>
     <FieldContainer :fieldModel="props.fieldModel">
-        <label class="mb-2" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
+        <label class="mb-2" :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
         <select 
             :id="props.fieldModel?.id"
             class="form-select border-start-0 border-top-0 border-end-0 border-2 fw-bold rounded-0"
@@ -8,7 +8,7 @@
                 'is-invalid': formStore.getRulesManager?.hasViolations(props.fieldModel!),
             }"
             :disabled="props.fieldModel?.isDisabled"
-            :aria-label="props.fieldModel?.label"
+            :aria-label="props.fieldModel?.title"
             :value="props.fieldModel?.value"
             @input="(e: Event) => {
                 if (props.fieldModel) {

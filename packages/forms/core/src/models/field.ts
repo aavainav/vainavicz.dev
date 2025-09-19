@@ -19,7 +19,6 @@ export type FieldTypeMap = {
 };
 
 export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
-    readonly label?: string;
     readonly type: T;
     readonly childDropdownId?: string;
     readonly dropdownItems?: Array<IDropdownItem>;
@@ -30,7 +29,6 @@ export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
 }
 
 export default class FieldModel<T extends FieldTypeMap[FieldType]> extends EntityModel implements IField<T> {
-    readonly label?: string;
     readonly type: T;
     readonly childDropdownId?: string;
     readonly dropdownItems: Array<IDropdownItem>;
@@ -42,7 +40,6 @@ export default class FieldModel<T extends FieldTypeMap[FieldType]> extends Entit
     constructor(field: IField<T>) {
         super(field);
 
-        this.label = field.label;
         this.type = field.type;
         this.childDropdownId = field.childDropdownId;
         this.dropdownItems = field.dropdownItems ?? [];

@@ -1,6 +1,6 @@
 <template>
     <FieldContainer :fieldModel="props.fieldModel">
-        <label class="form-label" :for="props.fieldModel?.id">{{ props.fieldModel?.label }}</label>
+        <label class="form-label" :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
         <input 
             :id="props.fieldModel?.id"
             class="form-control border-start-0 border-top-0 border-end-0 border-3 fw-bold rounded-0"
