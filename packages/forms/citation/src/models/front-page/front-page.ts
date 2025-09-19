@@ -15,12 +15,13 @@ export class FrontPageModel extends PageModel {
         return "citationForm.pages.frontPage";
     }
 
-    static create(name: string, title: string): FrontPageModel {
+    static create(name: string, title: string, isDefault?: boolean): FrontPageModel {
         return PageModel.initialize<FrontPageModel>(
             FrontPageModel,
             {
-                name, 
-                title,
+                name: name, 
+                title: title,
+                isDefault: isDefault,
                 pageNumber: 1,
                 sections: [
                     HeaderSectionModel.create("headerSection", "Header Section"),

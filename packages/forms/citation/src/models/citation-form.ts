@@ -12,7 +12,7 @@ export class CitationFormModel extends FormModel implements ICitationForm {
     static create(title: string): CitationFormModel {
         const citationForm = FormModel.initialize<CitationFormModel>("citationForm", title);
 
-        citationForm.pages.push(FrontPageModel.create("frontPage", "Front Page"));
+        citationForm.pages.push(FrontPageModel.create("frontPage", "Front Page", true));
 
         return citationForm;
     }

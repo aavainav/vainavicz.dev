@@ -6,7 +6,7 @@ import FormModel from "../models/form";
 import DropdownManager from "../models/dropdown/dropdown-manager";
 import RulesManager from "../models/validation/rules-manager";
 import { serialize } from "../utilities/serialization";
-import { ifObjectEmpty } from "../utilities/throw";
+import { ifNullOrUndefined, ifObjectEmpty } from "../utilities/throw";
 
 export const useFormStore = defineStore("form", {
     state: () => ({
@@ -37,13 +37,21 @@ export const useFormStore = defineStore("form", {
             // Initial validation pass when the form is loaded.
             this.rulesManager.validate();
         },
+        removePage(pageId: string): void {
+            this.formModel.removePage(pageId);
+        },
         setFocusToField(fieldId: string): void {
+            ifNullOrUndefined(fieldId, "fieldId");
+
             const entry = this.fieldMap.get(fieldId);
             if (entry?.input) {
                 entry.input.focus();
             }
         },
         setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
+            ifNullOrUndefined(fieldId, "fieldId");
+            ifNullOrUndefined(input, "input");
+
             const entry = this.fieldMap.get(fieldId);
             if (entry) {
                 entry.input = input;
