@@ -32,9 +32,9 @@ describe("DropdownManager", () => {
         // TODO: better way to get the fields?
         fieldMap.forEach(field => { 
             if (field.type === FieldType.Dropdown) {
-                if (field.name === "parentDropdownField") {
+                if (field.id === "parentDropdownField") {
                     parentField = field as FieldModel<FieldType.Dropdown>;
-                } else if (field.name === "childDropdownField") {
+                } else if (field.id === "childDropdownField") {
                     childField = field as FieldModel<FieldType.Dropdown>;
                 }
             }

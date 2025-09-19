@@ -30,9 +30,9 @@ describe("MaxLengthFieldRule", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
-                        .find(page => page.name === "testPage")!.sections
-                        .find(section => section.name === "testSection")!.fields
-                        .find(field => field.name === "testField3") }
+                        .find(page => page.id === "testPage")!.sections
+                        .find(section => section.id === "testSection")!.fields
+                        .find(field => field.id === "testField3") }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
@@ -41,7 +41,6 @@ describe("MaxLengthFieldRule", () => {
 
         // Initial validation should show no violations.
         let field = store.getFieldByKey(props.fieldModel.id)!;
-        console.log(field);
         expect(field).toBeDefined();
         expect(field.value).toBe(undefined);
 

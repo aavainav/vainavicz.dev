@@ -45,36 +45,53 @@ export default class TestFormModel extends FormModel implements ITestForm {
     }
 
     static create(title: string): TestFormModel {        
-        const testField1 = FieldModel.initialize<FieldType.String>("testField1", "Test Field 1", FieldType.String, [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 5) ]);
-        const testField2 = FieldModel.initialize<FieldType.Boolean>("testField2", "Test Field 2", FieldType.Boolean);
-        const testField3 = FieldModel.initialize<FieldType.String>("testField3", "Test Field 3", FieldType.String, [ new MaxLengthFieldRule(0, 10) ]);
-
-        const childField = FieldModel.initialize<FieldType.Dropdown>("childDropdownField", "Test Field 1", FieldType.Dropdown, [], undefined, [
-            { code: "A1", description: "Item A1", parentCode: "A" },
-            { code: "A2", description: "Item A2", parentCode: "A" },
-            { code: "B1", description: "Item B1", parentCode: "B" },
-            { code: "B2", description: "Item B2", parentCode: "B" }
-        ]);
-
-        const parentField = FieldModel.initialize<FieldType.Dropdown>("parentDropdownField", "Test Field 2", FieldType.Dropdown, [], childField.id, [
-            { code: "A", description: "Parent A" },
-            { code: "B", description: "Parent B" }
-        ]);
-
         const section = SectionModel.initialize<TestSectionModel>(
             TestSectionModel,
-            { id: "testSection", name: "Test Section", title: "Test Section", fields: [] }
+            { 
+                id: "testSection", 
+                name: "Test Section", 
+                title: "Test Section", 
+                fields: [
+                    FieldModel.initialize<FieldType.String>({ id: "testField1", name: "testField1", title: "Test Field 1", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 5) ] }),
+                    FieldModel.initialize<FieldType.Boolean>({ id: "testField2", name: "testField2", title: "Test Field 2", type: FieldType.Boolean }),
+                    FieldModel.initialize<FieldType.String>({ id: "testField3", name: "testField3", title: "Test Field 3", type: FieldType.String, rules: [ new MaxLengthFieldRule(0, 10) ] }),
+                    FieldModel.initialize<FieldType.Dropdown>(
+                        { 
+                            id: "childDropdownField", 
+                            name: "testDropdownField",
+                            title: "Test Dropdown Field 1",
+                            type: FieldType.Dropdown,
+                            dropdownItems: [
+                                { code: "A1", description: "Item A1", parentCode: "A" },
+                                { code: "A2", description: "Item A2", parentCode: "A" },
+                                { code: "B1", description: "Item B1", parentCode: "B" },
+                                { code: "B2", description: "Item B2", parentCode: "B" }
+                            ] 
+                        }  
+                    ),
+                    FieldModel.initialize<FieldType.Dropdown>(
+                        { 
+                            id: "parentDropdownField", 
+                            name: "testDropdownField2", 
+                            title: "Test Dropdown Field 2", 
+                            type: FieldType.Dropdown,
+                            childDropdownId: "childDropdownField", 
+                            dropdownItems: [
+                                { code: "A", description: "Parent A" },
+                                { code: "B", description: "Parent B" }
+                            ] 
+                        }
+                    )
+                ] 
+            }
         );
-        section.fields.push(testField1);
-        section.fields.push(testField2);
-        section.fields.push(testField3);
-
-        section.fields.push(childField);
-        section.fields.push(parentField);
-
         const page = PageModel.initialize<TestPageModel>(
             TestPageModel,
-            { id: "testPage", name: "Test Page", title: "Test Page", pageNumber: 1, sections: [] }
+            { 
+                id: "testPage", name: "Test Page", title: "Test Page", pageNumber: 1, sections: [
+                    section
+                ] 
+            }
         );
         page.sections.push(section);
 

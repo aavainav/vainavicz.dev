@@ -30,9 +30,9 @@ describe("RequiredFieldRule", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
-                        .find(page => page.name === "testPage")!.sections
-                        .find(section => section.name === "testSection")!.fields
-                        .find(field => field.name === "testField1") }
+                        .find(page => page.id === "testPage")!.sections
+                        .find(section => section.id === "testSection")!.fields
+                        .find(field => field.id === "testField1") }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };

@@ -30,14 +30,14 @@ describe("FieldString", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
-                        .find(page => page.name === "testPage")!.sections
-                        .find(section => section.name === "testSection")!.fields
-                        .find(field => field.name === "testField1") }
+                        .find(page => page.id === "testPage")!.sections
+                        .find(section => section.id === "testSection")!.fields
+                        .find(field => field.id === "testField1") }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
         expect(props.fieldModel.type).toBe(FieldType.String);
-        expect(props.fieldModel.label).toBe("Test Field 1");
+        expect(props.fieldModel.title).toBe("Test Field 1");
 
         expect(props.fieldModel.value).toBe(undefined);
     });
@@ -46,9 +46,9 @@ describe("FieldString", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
-                        .find(page => page.name === "testPage")!.sections
-                        .find(section => section.name === "testSection")!.fields
-                        .find(field => field.name === "testField1") }
+                        .find(page => page.id === "testPage")!.sections
+                        .find(section => section.id === "testSection")!.fields
+                        .find(field => field.id === "testField1") }
         });
         const input = wrapper.find("input");
         await input.setValue("test");

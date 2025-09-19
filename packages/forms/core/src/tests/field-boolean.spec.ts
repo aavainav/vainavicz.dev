@@ -29,15 +29,16 @@ describe("FieldBoolean", () => {
     it("renders a field boolean component", () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages
-                .find(page => page.name === "testPage")!.sections
-                .find(section => section.name === "testSection")!.fields
-                .find(field => field.name === "testField2") }
+            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel
+                .pages.find(page => page.id === "testPage")!
+                .sections.find(section => section.id === "testSection")!
+                .fields.find(field => field.id === "testField2") }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.Boolean> };
+        expect(props.fieldModel).toBeDefined();
         expect(props.fieldModel.type).toBe(FieldType.Boolean);
-        expect(props.fieldModel.label).toBe("Test Field 2");
+        expect(props.fieldModel.title).toBe("Test Field 2");
 
         expect(props.fieldModel.value).toBe(undefined);
     });
@@ -46,9 +47,9 @@ describe("FieldBoolean", () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages
-                .find(page => page.name === "testPage")!.sections
-                .find(section => section.name === "testSection")!.fields
-                .find(field => field.name === "testField2") }
+                .find(page => page.id === "testPage")!.sections
+                .find(section => section.id === "testSection")!.fields
+                .find(field => field.id === "testField2") }
         });
         const input = wrapper.find("input");
         await input.setValue(true);
