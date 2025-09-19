@@ -31,7 +31,6 @@ import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
-/* import FormAuditDetails from "./form-audit-details.vue"; */
 import ViolationHelper from "./violation-helper/violation-helper.vue";
 
 const formViewerStore = useFormViewerStore();

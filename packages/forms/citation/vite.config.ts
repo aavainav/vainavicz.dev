@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: "src/index.ts",
-      name: "DemoForm",
+      name: "CitationForm",
       fileName: "index",
       formats: ["es", "umd"],
     },

@@ -5,15 +5,21 @@
     "private": true,
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
+    "type": "module",
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
+        "build:production": "vue-tsc -b . && vite build",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
     },
     "dependencies": {
         "@forms/form-viewer": "^1.0.0",
-        "vue": "^3.2.20"
+        "pinia": "^3.0.3",
+        "vue": "^3.2.20",
+        "vue-router": "^4.0.12",
+        "vue-tsc": "^3.0.6",
+        "vite": "^4.0.0"
     },
     "devDependencies": {
         "copyfiles": "^2.1.0"

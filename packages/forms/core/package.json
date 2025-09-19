@@ -16,8 +16,10 @@
         "vite-build": "vue-tsc -b && vite build"
     },
     "dependencies": {
+        "pinia": "^3.0.3",
         "vue": "^3.2.20",
-        "vue-tsc": "^3.0.6"
+        "vue-tsc": "^3.0.6",
+        "vite": "^4.0.0"
     },
     "devDependencies": {
         "@types/node": "^24.3.1",
