@@ -5,6 +5,7 @@
     "private": true,
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
+    "type": "module",
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
