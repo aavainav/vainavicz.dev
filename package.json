@@ -16,7 +16,7 @@
       "build:forms-core": "lerna run build --scope @forms/core --stream",
       "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
       "build:mission-control": "lerna run build --scope @web/mission-control --stream",
-      "build:production": "yarn clean && yarn build && lerna run build:production --stream",
+      "build:production": "yarn clean && lerna run vite-build --stream",
       "build:production:app-workbench": "cd ./packages/app/workbench && yarn run vite-build",
       "build:production:forms-core": "cd ./packages/forms/core && yarn run vite-build",
       "build:production:forms-citation": "cd ./packages/forms/citation && yarn run vite-build",

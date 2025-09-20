@@ -1,9 +1,14 @@
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 
+import dts from "vite-plugin-dts";
+
 export default defineConfig({
   plugins: [
-    vue()
+    vue(),
+    dts({
+      insertTypesEntry: true
+    })
   ],
   build: {
     lib: {
