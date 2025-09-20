@@ -13,17 +13,20 @@
 <!-- TODO: Alias importing from mission-control package doesn't work with code behind files. -->
 <script setup lang="ts">
 import { IFormCardDetails } from "../models/form-card-details";
-import { useRoute } from "vue-router";
+//import { useRoute } from "vue-router";
 
-const route = useRoute();
+//const route = useRoute();
 
-defineProps<{
-  formCardDetails: IFormCardDetails;
-}>()
+interface IFormCardProps {
+    formCardDetails: IFormCardDetails;
+}
 
+defineProps<IFormCardProps>()
+
+// TODO: route.path was empty in a production build. Find a better way to get the base path.
 function getRouteUrl(title: string): string {
     const formattedTitle = title.toLowerCase().replace(/\s+/g, "-");
-    return `${route.path}/${formattedTitle}`;
+    return `workbench/forms/${formattedTitle}`;
 }
 </script>
 
