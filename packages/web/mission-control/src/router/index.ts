@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { workbenchRoute } from "@app/workbench/src/router";
+import { workbenchRoute } from "@app/workbench";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -10,7 +10,7 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (Workbench.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import("@app/dashboard/dist/components/dashboard.vue"),
+      component: () => import("@app/dashboard").then(m => m.Dashboard),
     },
     // ...other routes...
     {
