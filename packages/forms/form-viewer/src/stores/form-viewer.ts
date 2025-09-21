@@ -1,7 +1,5 @@
-
 import { defineStore } from "pinia";
-import { IFormConfiguration } from "@forms/core";
-import { ifObjectEmpty } from "@forms/core";
+import { IFormConfiguration, ifObjectEmpty } from "@forms/core";
 
 export const useFormViewerStore = defineStore("formViewer", {
     state: () => ({

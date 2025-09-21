@@ -17,12 +17,17 @@ export default defineConfig({
       formats: ["es", "umd"],
     },
     rollupOptions: {
-      external: ["vue"],
+      external: ["vue", "pinia", "vue-router"],
       output: {
         globals: {
-          vue: "Vue"
+          pinia: "Pinia",
+          vue: "Vue",
+          "vue-router": "VueRouter"
         }
       }
-    }
+    },
+  },
+  resolve: {
+      dedupe: ["pinia"]
   }
 });

@@ -20,8 +20,9 @@
 <!-- TODO: Alias importing from mission-control package doesn't work with code behind files. -->
 <script setup lang="ts">
 // @name FormViewer
+import { getActivePinia } from "pinia";
 import { computed, onMounted, onUnmounted, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
@@ -32,6 +33,18 @@ import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 // ...import other form components
 import NotFound from "./not-found.vue";
 import ViolationHelper from "./violation-helper/violation-helper.vue";
+
+console.log("Getting stores and route info...");
+
+const router = useRouter();
+const pinia = getActivePinia;
+
+// Sanity checks
+// In order for router and pinia to be defined, vite rollup options must be set to externalize these dependencies.
+if (!router) throw new Error("Router instance is not available. Ensure Vue Router is properly initialized and provided.");
+if (!pinia) throw new Error("Pinia instance is not available. Ensure Pinia is properly initialized and provided.");
+if (!useFormViewerStore) throw new Error("useFormViewerStore is not available. Ensure the store is properly defined and imported.");
+if (!useFormStore) throw new Error("useFormStore is not available. Ensure the store is properly defined and imported.");
 
 const formViewerStore = useFormViewerStore();
 const formStore = useFormStore();
@@ -57,13 +70,13 @@ const formComponent = computed(() => {
     switch (route.params.id) {
         case "demo-form":
           return {
-              component: formConfiguration.formComponent.component ?? NotFound,
-              props: { formModel: formStore.getFormModel as DemoFormModel }
+              component: formConfiguration.formComponent?.component ?? NotFound,
+              props: { formModel: formStore.formModel as DemoFormModel || {} }
           };
         case "michigan-citation":
           return {
-              component: michiganFormConfiguration.formComponent.component ?? NotFound,
-              props: { formModel: formStore.getFormModel as MichiganCitationFormModel }
+              component: michiganFormConfiguration.formComponent?.component ?? NotFound,
+              props: { formModel: formStore.formModel as MichiganCitationFormModel || {} }
           };
         default:
           return {
@@ -76,13 +89,13 @@ const formComponent = computed(() => {
 function initializeFormForRoute(id: string) {
     switch (id) {
         case "demo-form":
-            if (!formStore.formModel.id) { 
+            if (formConfiguration.formComponent?.props?.formModel && !formStore.formModel.id) { 
                 formStore.initializeFormModel(formConfiguration.formComponent.props.formModel);
                 formViewerStore.initializeFormViewer(formConfiguration);
             }
             break;
         case "michigan-citation":
-            if (!formStore.formModel.id) { 
+            if (michiganFormConfiguration.formComponent?.props?.formModel && !formStore.formModel.id) { 
                 formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.formModel);
                 formViewerStore.initializeFormViewer(michiganFormConfiguration);
             }

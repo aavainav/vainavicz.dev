@@ -33,7 +33,7 @@ import { useFormViewerStore } from "../stores/form-viewer";
 const formStore = useFormStore();
 const formViewerStore = useFormViewerStore();
 // TODO: Pass in the form model via props? Or get it from the form store?
-const formModel = formViewerStore.getFormConfiguration.formComponent.props.formModel;
-const formOptionActions = formViewerStore.getFormConfiguration.actions || [];
+const formModel = formViewerStore.getFormConfiguration?.formComponent.props.formModel;
+const formOptionActions = formViewerStore.getFormConfiguration?.actions;
 </script>
 

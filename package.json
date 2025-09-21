@@ -21,6 +21,7 @@
       "build:production:forms-core": "cd ./packages/forms/core && yarn run vite-build",
       "build:production:forms-citation": "cd ./packages/forms/citation && yarn run vite-build",
       "build:production:forms-demo-form": "cd ./packages/forms/demo-form && yarn run vite-build",
+      "build:production:forms-form-viewer": "cd ./packages/forms/form-viewer && yarn run vite-build",
       "build:production:mission-control": "cd ./packages/web/mission-control && yarn run vite-build",     
       "clean": "lerna run clean --stream --parallel",
       "clean:forms-core": "lerna run clean --scope @forms/core --stream --parallel",

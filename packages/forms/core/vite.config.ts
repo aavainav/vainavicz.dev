@@ -18,9 +18,10 @@ export default defineConfig({
       formats: ["es", "umd"],
     },
     rollupOptions: {
-      external: ["vue"],
+      external: ["vue", "pinia"],
       output: {
         globals: {
+          pinia: "Pinia",
           vue: "Vue"
         }
       }

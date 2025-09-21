@@ -15,12 +15,13 @@ export class FirstPageModel extends PageModel {
         return "demoForm.pages.firstPage";
     }
 
-    static create(name: string, title: string): FirstPageModel {
+    static create(name: string, title: string, isDefault: boolean): FirstPageModel {
         return PageModel.initialize<FirstPageModel>(
             FirstPageModel,
             {
                 name, 
                 title,
+                isDefault,
                 pageNumber: 1,
                 sections: [
                     HeaderSectionModel.create("headerSection", "Header Section"),

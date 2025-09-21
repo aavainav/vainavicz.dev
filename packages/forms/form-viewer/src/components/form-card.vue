@@ -25,7 +25,7 @@ defineProps<IFormCardProps>()
 // TODO: route.path was empty in a production build. Find a better way to get the base path.
 function getRouteUrl(title: string): string {
     const formattedTitle = title.toLowerCase().replace(/\s+/g, "-");
-    return `/${formattedTitle}`;
+    return `forms/${formattedTitle}`;
 }
 </script>
 

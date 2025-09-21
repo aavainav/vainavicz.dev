@@ -13,8 +13,8 @@ export class DemoFormModel extends FormModel implements IDemoForm {
     static create(title: string): DemoFormModel {
         const demoForm = FormModel.initialize<DemoFormModel>("demoForm", title);
 
-        demoForm.pages.push(FirstPageModel.create("firstPage", "First Page"));
-        demoForm.pages.push(SecondPageModel.create("secondPage", "Second Page"));
+        demoForm.pages.push(FirstPageModel.create("firstPage", "First Page", true));
+        demoForm.pages.push(SecondPageModel.create("secondPage", "Second Page", true));
 
         return demoForm;
     }

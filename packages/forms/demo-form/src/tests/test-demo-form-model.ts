@@ -13,8 +13,8 @@ export default class TestDemoFormModel extends FormModel {
     static create(title: string): TestDemoFormModel {
         const demoForm = FormModel.initialize<TestDemoFormModel>("demoForm", title);
 
-        demoForm.pages.push(FirstPageModel.create("firstPage", "First Page"));
-        demoForm.pages.push(SecondPageModel.create("secondPage", "Second Page"));
+        demoForm.pages.push(FirstPageModel.create("firstPage", "First Page", true));
+        demoForm.pages.push(SecondPageModel.create("secondPage", "Second Page", true));
 
         return demoForm;
     }

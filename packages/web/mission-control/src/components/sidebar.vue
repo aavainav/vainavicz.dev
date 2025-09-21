@@ -7,7 +7,7 @@
                 </router-link>
             </li>
             <li class="nav-item">
-                <router-link class="nav-link" data-bs-toggle="tooltip" data-bs-title="Forms" to="/workbench/forms">
+                <router-link class="nav-link" data-bs-toggle="tooltip" data-bs-title="Forms" to="/forms">
                     <i class="bi bi-wrench-adjustable-circle-fill fs-4"></i>
                 </router-link>
             </li>

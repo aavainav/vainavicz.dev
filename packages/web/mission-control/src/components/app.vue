@@ -10,10 +10,10 @@
 </template>
 
 <script setup lang="ts">
-import { useApplicationStore } from "../stores/application";
+//import { useApplicationStore } from "../stores/application";
 import Sidebar from "./sidebar.vue";
 
-const applicationStore = useApplicationStore();
+//const applicationStore = useApplicationStore();
 </script>
 
 <style>

@@ -7,6 +7,10 @@
 7. In the form collection page where we display form cards, dynamically load them based on pulling each formConfiguration.
 8. Make offcanvas dynamic for form json/validation
 9. Add CLI to unit test pushes to the main branch.
+10. Add main config for unit tests.
+11. Add logging
+12. Rework the form-viewer to have use router-view and have the path dictate between forms list and data capture
+13. Look into vue plugin error in the vite config.
 
 LOW PRIORITY
 1. Fix tooltips

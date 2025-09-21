@@ -23,10 +23,10 @@ const formStore = useFormStore();
 </script>
 
 <style scoped>
-.page.citation {
+.citation {
     width: 550px;
 }
-.page.crash {
+.crash {
     width: 1024px;
 }
 </style>
