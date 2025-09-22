@@ -1,3 +1,4 @@
+0. Css styles seem to be not working in production.
 1. Add validation window to navigate the violation to the correct field.
 2. Implement Michigan citation form.
 3. Fix page alignment.

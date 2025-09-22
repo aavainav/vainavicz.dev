@@ -4052,7 +4052,7 @@ minimatch@^8.0.2:
   dependencies:
     brace-expansion "^2.0.1"
 
-minimatch@^9.0.0, minimatch@^9.0.3, minimatch@^9.0.4:
+minimatch@^9.0.0, minimatch@^9.0.1, minimatch@^9.0.3, minimatch@^9.0.4:
   version "9.0.5"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-9.0.5.tgz#d74f9dd6b57d83d8e98cfb82133b03978bc929e5"
   integrity sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow==
@@ -5830,6 +5830,13 @@ vite-plugin-inspect@^11.3.3:
     sirv "^3.0.1"
     unplugin-utils "^0.3.0"
     vite-dev-rpc "^1.1.0"
+
+vite-plugin-libcss@^0.1.3:
+  version "1.1.2"
+  resolved "https://registry.yarnpkg.com/vite-plugin-libcss/-/vite-plugin-libcss-1.1.2.tgz#6b352dbcd1a287ad7f74322455a1e0457278cce6"
+  integrity sha512-nM1vqIibhKPvzpa6aPc8DahGcKS82cUE/Jiap6r9aIrsNno105RIDI8XnLmP1nKU8nhGb08eNrWjSOhO53c6NQ==
+  dependencies:
+    minimatch "^9.0.1"
 
 vite-plugin-vue-devtools@^8.0.1:
   version "8.0.2"
