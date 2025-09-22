@@ -8,7 +8,7 @@
         "build": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "copy-redirect": "copyfiles -u 1 ./_redirects dist",
+        "copy-redirect": "copyfiles _redirects dist",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
         "preview": "vite preview",
         "vite-build": "vite build && yarn run copy-redirect"
