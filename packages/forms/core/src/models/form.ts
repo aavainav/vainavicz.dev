@@ -3,14 +3,14 @@ import PageModel from "./page";
 import { ifNullOrUndefined, ifObjectEmpty } from "../utilities/throw";
 
 export enum FormStatus {
-    draft = "draft",
-    published = "published",
-    archived = "archived"
+    Draft = "draft",
+    Published = "published",
+    Archived = "archived"
 }
 
 export enum FormType {
-    crash = "crash",
-    citation = "citation"
+    Crash = "crash",
+    Citation = "citation"
 }
 
 export interface IFormAttributes extends IForm {
@@ -67,8 +67,9 @@ export default class FormModel extends EntityModel implements IForm {
             id: crypto.randomUUID(),
             name,
             title,
-            status: FormStatus.draft,
-            type: FormType.crash,
+            status: FormStatus.Draft,
+            // TODO: Make type configurable.
+            type: FormType.Crash,
             version: 1,
             pages: []
         });

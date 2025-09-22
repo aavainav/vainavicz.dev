@@ -50,7 +50,6 @@ export const useFormStore = defineStore("form", {
         },
         setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
             ifNullOrUndefined(fieldId, "fieldId");
-            //ifNullOrUndefined(input, "input");
 
             const entry = this.fieldMap.get(fieldId);
             if (entry) {

@@ -1,5 +1,5 @@
 <template>
-    <Page :page="props.secondPageModel" :formType="FormType.crash">
+    <Page :page="props.secondPageModel" :formType="FormType.Crash">
         <h1>Second Page</h1>
         <HeaderSection :sectionModel="props.secondPageModel?.sections.find(section => section.name === 'headerSection')" />
     </Page>

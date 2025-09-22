@@ -38,15 +38,17 @@ export default class RulesManager implements IRulesManager {
         this.violations.splice(0, this.violations.length);
     }
 
-    getViolations(): Array<IRuleViolation> {
+    getViolations(): Array<IRuleViolation> { 
         return this.violations;
     }
 
     getViolationsByFieldId(id: string): Array<IRuleViolation> {
-        return this.violations.filter(violation => violation.field.id === id);
+        return this.violations
+            .filter(violation => violation.field.id === id)
+            .sort((a, b) => a.severity - b.severity);
     }
 
-    hasViolations(field: IField<any>): boolean {
+    hasViolations(field: IField<FieldTypeMap[FieldType]>): boolean {
         return this.violations.some(violation => violation.field.id === field.id);
     }
 

@@ -1,5 +1,5 @@
 <template>
-    <Page :page="props.frontPageModel" :formType="FormType.citation">
+    <Page :page="props.frontPageModel" :formType="FormType.Citation">
         <h1>Front Page</h1>
         <HeaderSection :sectionModel="props.frontPageModel?.sections.find(section => section.name === 'headerSection')" />
         <PersonSection :sectionModel="props.frontPageModel?.sections.find(section => section.name === 'personSection')" />

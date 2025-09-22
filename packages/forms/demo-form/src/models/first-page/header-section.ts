@@ -30,7 +30,7 @@ export class HeaderSectionModel extends SectionModel implements IHeaderSection {
                     FieldModel.initialize<FieldType.String>({ name: "agencyName", title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
                     FieldModel.initialize<FieldType.String>({ name: "location", title: "Location", type: FieldType.String }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "township", title: "Township", type: FieldType.Boolean, rules: [ new RequiredFieldRule() ] }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "county", title: "County", type: FieldType.Boolean }),
+                    FieldModel.initialize<FieldType.Boolean>({ name: "county", title: "County", type: FieldType.Boolean, rules: [ new RequiredFieldRule("This field is missing a value.", RuleViolationSeverity.Warning) ] }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "city", title: "City", type: FieldType.Boolean }),
                 ] 
             }

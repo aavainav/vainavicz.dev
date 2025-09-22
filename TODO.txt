@@ -15,3 +15,4 @@
 LOW PRIORITY
 1. Fix tooltips
 2. Rework routing
+3. Fix dropdown warning icon

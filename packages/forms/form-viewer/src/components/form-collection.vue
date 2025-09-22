@@ -16,6 +16,8 @@
 </template>
 
 <script setup lang="ts">
+// @name FormCollection
+import { FormType } from "@forms/core";
 import { IFormCardDetails } from "../models/form-card-details";
 import FormCard from "./form-card.vue";
 
@@ -25,12 +27,16 @@ const getFormCardDetails: IFormCardDetails[] = [
     {
         title: "Demo Form",
         description: "Description for Demo Form",
-        version: "1.0"
+        formType: FormType.Crash,
+        version: "1.0",
+        lastUpdated: new Date()
     },
     {
         title: "Michigan Citation",
         description: "The Michigan State Police Traffic Citation Form",
-        version: "1.0"
+        formType: FormType.Citation,
+        version: "1.0",
+        lastUpdated: new Date()
     }
 ];
 </script>
