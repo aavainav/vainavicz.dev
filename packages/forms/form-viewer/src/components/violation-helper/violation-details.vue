@@ -1,19 +1,18 @@
 <template>
     <li class="list-group-item list-group-item-action shadow-sm mb-1">
         <a href="#" class="text-decoration-none" @click.prevent="props.violation.field.id && formStore.setFocusToField(props.violation.field.id)">
-            <div class="d-flex w-100 justify-content-between">
-                <h5 class="text-muted mb-1">{{ props.violation.field.title }}</h5>
-                <small class="text-muted">{{ props.violation.field.id }}</small>
+            <div class="d-flex align-items-center">
+                <i class="bi me-3 align-self-center text-danger" :class="{'bi-exclamation-triangle': props.violation.severity === RuleViolationSeverity.Warning, 'bi-exclamation-circle': props.violation.severity === RuleViolationSeverity.Error}"></i>
+                <small class="text-muted fw-semibold me-2">{{ props.violation.field.title }}</small>
+                <small class="text-muted fst-italic w-100">{{ props.violation.message }}</small>
             </div>
-            <small class="text-muted">{{ props.violation.message }}</small>
         </a>
     </li>
 </template>
 
 <script setup lang="ts">
 // @name ViolationHelper
-import { IRuleViolation } from "@forms/core";
-import { useFormStore } from "@forms/core";
+import { IRuleViolation, RuleViolationSeverity, useFormStore } from "@forms/core";
 
 interface IViolationDetailsProps {
     violation: IRuleViolation;

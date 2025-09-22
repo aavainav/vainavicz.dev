@@ -29,7 +29,7 @@ describe("MaxLengthFieldRule", () => {
     it("validates max length on string fields.", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
+            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
                         .find(page => page.id === "testPage")!.sections
                         .find(section => section.id === "testSection")!.fields
                         .find(field => field.id === "testField3") }

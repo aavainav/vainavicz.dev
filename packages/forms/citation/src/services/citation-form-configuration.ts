@@ -12,6 +12,6 @@ export const formConfiguration: IFormConfiguration = {
     ],
     formComponent: { 
         component: markRaw(CitationForm),
-        props: { formModel: CitationFormModel.create("Citation Form") }
+        props: { getFormModel: () => CitationFormModel.create("Citation Form") }
     }
 }

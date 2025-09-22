@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";
 import FieldString from "../../components/field-string.vue";
 import FieldModel, { FieldType } from "../../models/field";
+import { RuleViolationSeverity } from "../../models/validation/rule-violation";
 import { useFormStore } from "../../stores/form";
 import TestFormModel from ".././test-form-model";
 
@@ -33,8 +34,8 @@ describe("RulesManager", () => {
 
         // Test adding the same violation twice. It should not create duplicates.
         const violations = [
-            { field: { id: "0", name: "testField3", title: "Test Field 3", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." },
-            { field: { id: "0", name: "testField4", title: "Test Field 4", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." }
+            { field: { id: "0", name: "testField3", title: "Test Field 3", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required.", severity: RuleViolationSeverity.Error },
+            { field: { id: "0", name: "testField4", title: "Test Field 4", type: "string", value: undefined, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required.", severity: RuleViolationSeverity.Error }
         ];
 
         rulesManager.addViolations(violations);
@@ -58,8 +59,8 @@ describe("RulesManager", () => {
         // Clear existing violations and add a known violation.
         rulesManager.clearViolations();
         const violations = [
-            { field: { id: "testField5", name: "Test Field 5", title: "Test Field 5", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." },
-            { field: { id: "testField6", name: "Test Field 6", title: "Test Field 6", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required." }
+            { field: { id: "testField5", name: "Test Field 5", title: "Test Field 5", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required.", severity: RuleViolationSeverity.Error },
+            { field: { id: "testField6", name: "Test Field 6", title: "Test Field 6", type: "string", value: null, rules: [], parentDropdownId: undefined, dropdownItems: [] }, message: "This field is required.", severity: RuleViolationSeverity.Error }
         ];
         rulesManager.addViolations(violations);
         expect(rulesManager.getViolations()).toHaveLength(2);
@@ -91,7 +92,7 @@ describe("RulesManager", () => {
     it("verify", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
+            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
                         .find(page => page.id === "testPage")!.sections
                         .find(section => section.id === "testSection")!.fields
                         .find(field => field.id === "testField1") }

@@ -10,7 +10,7 @@ import { ifNullOrUndefined, ifObjectEmpty } from "../utilities/throw";
 
 export const useFormStore = defineStore("form", {
     state: () => ({
-        formModel: {} as FormModel,
+        formModel: undefined as FormModel | undefined,
         fieldMap: new Map<string, IFieldMapEntry>(),
         rulesManager: undefined as RulesManager | undefined,
         dropdownManager: undefined as DropdownManager | undefined
@@ -38,7 +38,7 @@ export const useFormStore = defineStore("form", {
             this.rulesManager.validate();
         },
         removePage(pageId: string): void {
-            this.formModel.removePage(pageId);
+            this.formModel?.removePage(pageId);
         },
         setFocusToField(fieldId: string): void {
             ifNullOrUndefined(fieldId, "fieldId");
@@ -50,7 +50,7 @@ export const useFormStore = defineStore("form", {
         },
         setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
             ifNullOrUndefined(fieldId, "fieldId");
-            ifNullOrUndefined(input, "input");
+            //ifNullOrUndefined(input, "input");
 
             const entry = this.fieldMap.get(fieldId);
             if (entry) {
@@ -58,7 +58,7 @@ export const useFormStore = defineStore("form", {
             }
         },
         unloadForm() {
-            this.formModel = {} as FormModel;
+            this.formModel = undefined;
             this.fieldMap.clear();
             this.rulesManager = undefined;
             this.dropdownManager = undefined;
@@ -90,6 +90,6 @@ export const useFormStore = defineStore("form", {
         },
         getFieldMap: (state) => state.fieldMap,
         getFormModel: (state) => state.formModel,
-        getJson: (state) => { return serialize(state.formModel); }
+        getJson: (state) => { return serialize(state.formModel!); }
     }
 });

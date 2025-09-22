@@ -14,6 +14,6 @@ export const formConfiguration: IFormConfiguration = {
     ],
     formComponent: { 
         component: markRaw(DemoForm),
-        props: { formModel: DemoFormModel.create("Demo Form") }
+        props: { getFormModel: () => DemoFormModel.create("Demo Form") }
     }
 };

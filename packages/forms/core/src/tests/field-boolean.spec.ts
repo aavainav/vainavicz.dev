@@ -30,7 +30,7 @@ describe("FieldBoolean", () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
             props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel
-                .pages.find(page => page.id === "testPage")!
+                ?.pages.find(page => page.id === "testPage")!
                 .sections.find(section => section.id === "testSection")!
                 .fields.find(field => field.id === "testField2") }
         });
@@ -46,7 +46,7 @@ describe("FieldBoolean", () => {
     it("updates value when input changes", async () => {
         const wrapper = mount(FieldBoolean, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel.pages
+            props: { fieldModel: <FieldModel<FieldType.Boolean>>store.formModel?.pages
                 .find(page => page.id === "testPage")!.sections
                 .find(section => section.id === "testSection")!.fields
                 .find(field => field.id === "testField2") }

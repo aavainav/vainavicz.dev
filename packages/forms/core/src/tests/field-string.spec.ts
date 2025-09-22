@@ -29,7 +29,7 @@ describe("FieldString", () => {
     it("renders a field string component", () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
+            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
                         .find(page => page.id === "testPage")!.sections
                         .find(section => section.id === "testSection")!.fields
                         .find(field => field.id === "testField1") }
@@ -45,7 +45,7 @@ describe("FieldString", () => {
     it("updates value when input changes", async () => {
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel.pages
+            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
                         .find(page => page.id === "testPage")!.sections
                         .find(section => section.id === "testSection")!.fields
                         .find(field => field.id === "testField1") }

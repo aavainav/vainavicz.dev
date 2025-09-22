@@ -8,6 +8,7 @@ export type { IRuleViolation } from "./models/validation/rule-violation";
 export { default as FieldModel, FieldType } from "./models/field";
 export { default as FormModel, FormStatus, FormType } from "./models/form";
 export { default as PageModel } from "./models/page";
+export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export { default as SectionModel } from "./models/section";
 
 export { default as FormContainer } from "./components/form-container.vue";

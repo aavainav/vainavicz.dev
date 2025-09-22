@@ -10,16 +10,15 @@
         <!-- TODO: Make options dynamic -->
         <!-- TODO: This dropdown seems to not work with the tooltip functionality added. -->
         <ul class="dropdown-menu">
-            <li>
-                <a class="dropdown-item" data-bs-target="#formDataDetails" data-bs-toggle="offcanvas" href="#formDataDetails" role="button" aria-controls="formDataDetails">
-                    View Form JSON
-                </a>
-            </li>
-            <li>
-                <a class="dropdown-item" role="button" @click="formStore.validate()">Validate</a>
-            </li>
+            <li><a class="dropdown-item" role="button" @click="() => formStore.getJson">Log JSON</a></li>
+            <li><a class="dropdown-item" role="button" @click="formStore.validate()">Validate</a></li>
             <li v-for="(action, index) in formOptionActions" :key="index">
-                <a class="dropdown-item" role="button" @click="action.formAction && action.formAction(formModel)">{{ action.label }}</a>
+                <a
+                    class="dropdown-item"
+                    role="button"
+                    @click="action.formAction && props.formModel && action.formAction(props.formModel)">
+                    {{ action.label }}
+                </a>
             </li>
         </ul> 
     </div>
@@ -27,13 +26,18 @@
 
 <script setup lang="ts">
 // @name FormOptions
-import { useFormStore } from "@forms/core";
+import { FormModel, useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
+
+interface IFormOptionsProps {
+    formModel: FormModel | undefined;
+}
+
+const props = defineProps<IFormOptionsProps>();
 
 const formStore = useFormStore();
 const formViewerStore = useFormViewerStore();
-// TODO: Pass in the form model via props? Or get it from the form store?
-const formModel = formViewerStore.getFormConfiguration?.formComponent.props.formModel;
+
 const formOptionActions = formViewerStore.getFormConfiguration?.actions;
 </script>
 

@@ -1,6 +1,6 @@
 <template>
     <div class="form-viewer d-flex justify-content-center flex-column">
-        <div v-if="formStore.formModel.id">
+        <div v-if="formStore.formModel?.id">
             <div class="container-fluid">
                 <div class="row">
                     <component class="col" :is="formComponent?.component" v-bind="formComponent?.props" />
@@ -8,7 +8,7 @@
                     <ViolationHelper class="col" />
                 </div>
             </div>
-            <FormOptions />
+            <FormOptions :form-model="formStore.formModel" />
         </div>
         <div v-else>
             <!-- TODO: placeholder object or display loading spinner -->
@@ -21,8 +21,8 @@
 <script setup lang="ts">
 // @name FormViewer
 import { getActivePinia } from "pinia";
-import { computed, onMounted, onUnmounted, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { computed, onMounted, watch } from "vue";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
@@ -57,7 +57,7 @@ onMounted(() => {
     }
 });
 
-onUnmounted(() => {
+onBeforeRouteLeave(() => {
     formStore.unloadForm();
     formViewerStore.unloadFormViewer();
 });
@@ -89,14 +89,14 @@ const formComponent = computed(() => {
 function initializeFormForRoute(id: string) {
     switch (id) {
         case "demo-form":
-            if (formConfiguration.formComponent?.props?.formModel && !formStore.formModel.id) { 
-                formStore.initializeFormModel(formConfiguration.formComponent.props.formModel);
+            if (!formStore.formModel?.id) { 
+                formStore.initializeFormModel(formConfiguration.formComponent.props.getFormModel());
                 formViewerStore.initializeFormViewer(formConfiguration);
             }
             break;
         case "michigan-citation":
-            if (michiganFormConfiguration.formComponent?.props?.formModel && !formStore.formModel.id) { 
-                formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.formModel);
+            if (!formStore.formModel?.id) { 
+                formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.getFormModel());
                 formViewerStore.initializeFormViewer(michiganFormConfiguration);
             }
             break;

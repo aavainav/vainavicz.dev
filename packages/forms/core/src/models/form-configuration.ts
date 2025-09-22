@@ -2,7 +2,7 @@ import { Component } from "vue";
 import FormModel from "./form";
 
 interface IDynamicFormComponentProps {
-    readonly formModel: FormModel;
+    readonly getFormModel: () => FormModel;
 }
 
 export interface IDynamicFormComponent {
