@@ -1,10 +1,8 @@
 <template>
-  <div class="container-fluid min-vh-100">
-    <div class="h-100">
-      <Sidebar />
-      <div class="main-content container flex-grow-1">
-        <RouterView :key="$route.fullPath" />
-      </div>
+  <div class="min-vh-100">
+    <Sidebar />
+    <div class="main-content">
+      <RouterView :key="$route.fullPath" />
     </div>
   </div>
 </template>
@@ -17,15 +15,8 @@ import Sidebar from "./sidebar.vue";
 </script>
 
 <style>
-#app {
-    background-color: #f7f7f7 !important; /* Light gray background */
-}
-.container-fluid {
-    padding: 1em 0;
-}
-
 .main-content {
     min-height: inherit;
-
+    margin-left: 70px; /* Width of the sidebar */
 }
 </style>

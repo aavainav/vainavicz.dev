@@ -1,11 +1,13 @@
 <template>
-    <div class="form-viewer d-flex justify-content-center flex-column">
+    <div id="form-viewer" class="d-flex justify-content-center flex-column">
         <div v-if="formStore.formModel?.id">
             <div class="container-fluid">
                 <div class="row">
+                    <div class="col-2 border-end">placeholder for additional actions</div>
                     <component class="col" :is="formComponent?.component" v-bind="formComponent?.props" />
-                    <!-- <FormAuditDetails /> -->                   
-                    <ViolationHelper class="col" />
+                    <div class="col-2 ps-0 pe-0 border-start">                  
+                        <ViolationHelper />
+                    </div>
                 </div>
             </div>
             <FormOptions :form-model="formStore.formModel" />
@@ -106,3 +108,10 @@ function initializeFormForRoute(id: string) {
     }
 }
 </script>
+
+<style scoped>
+#form-viewer {
+    min-height: inherit; /* Full viewport height minus navbar height */
+    background-color: #f7f7f7; /* Light gray background */
+}
+</style>

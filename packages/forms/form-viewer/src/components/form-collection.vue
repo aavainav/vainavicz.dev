@@ -1,6 +1,6 @@
 <template>
     <div v-if="getFormCardDetails.length > 0">
-        <div class="container">
+        <div id="forms-collection" class="container mt-4 ">
             <div class="row">
                 <form-card 
                     v-for="(formCardDetail, index) in getFormCardDetails" 
@@ -40,3 +40,6 @@ const getFormCardDetails: IFormCardDetails[] = [
     }
 ];
 </script>
+
+<style scoped>
+</style>

@@ -1,5 +1,5 @@
 <template>
-    <div class="card text-center shadow-sm border-0" style="width: 18rem;">     
+    <div class="card text-center shadow-sm border" style="width: 18rem;">     
         <div class="card-body">
             <h1 class="mt-1"><i class="bi bi-c-square-fill"></i></h1>
             <h5 class="card-title">{{ formCardDetails.title }}</h5>

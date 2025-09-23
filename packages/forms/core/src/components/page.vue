@@ -1,5 +1,5 @@
 <template>
-    <div class="page bg-white shadow-sm p-3 mb-5" :class="props.formType === FormType.Citation ? 'citation' : 'crash'">
+    <div class="page row bg-white shadow-sm border p-3 mb-5" :class="props.formType === FormType.Citation ? 'citation' : 'crash'">
         <div class="d-flex justify-content-end" :class="{'d-none': props.page?.isDefault}">
             <button type="button" class="btn-close" aria-label="Close" @click="props.page?.id && formStore.removePage(props.page?.id)"></button>
         </div>

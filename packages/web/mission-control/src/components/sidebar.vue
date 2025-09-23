@@ -1,5 +1,5 @@
 <template>
-    <div class="sidebar d-flex flex-column align-items-center bg-white shadow-sm py-3">
+    <div class="sidebar d-flex flex-column align-items-center bg-white shadow-sm border-end py-3">
         <ul class="nav flex-column">
             <li class="nav-item">
                 <router-link class="nav-link" data-bs-toggle="tooltip" data-bs-title="Dashboard" to="/">
@@ -15,18 +15,7 @@
     </div>
 </template>
 
-<script setup lang="ts">
-import { onMounted } from "vue";
-//import { Tooltip } from "bootstrap";
-
-onMounted(() => {
-    // TODO: This is causing the drop down component to not work.
-    /* const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    tooltipTriggerList.forEach((el) => {
-        new Tooltip(el, { autoClose: true, placement: 'right' });
-    }); */
-});
-</script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .sidebar {

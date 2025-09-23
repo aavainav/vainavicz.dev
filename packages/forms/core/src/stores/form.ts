@@ -89,6 +89,10 @@ export const useFormStore = defineStore("form", {
         },
         getFieldMap: (state) => state.fieldMap,
         getFormModel: (state) => state.formModel,
-        getJson: (state) => { return serialize(state.formModel!); }
+        getJson: (state) => {
+            const json = serialize(state.formModel!); 
+            console.log(json);
+            return json;
+        }
     }
 });

@@ -1,3 +1,5 @@
+-1. Update UI.
+-.5 Add day/night mode
 0. Css styles seem to be not working in production.
 1. Add validation window to navigate the violation to the correct field.
 2. Implement Michigan citation form.
@@ -13,6 +15,7 @@
 12. Rework the form-viewer to have use router-view and have the path dictate between forms list and data capture
 13. Look into vue plugin error in the vite config.
 14. Add modal when deleting a page.
+15. Fix mobile styles.
 
 LOW PRIORITY
 1. Fix tooltips
