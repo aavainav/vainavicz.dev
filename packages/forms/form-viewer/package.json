@@ -11,7 +11,8 @@
         ".": {
             "import": "./dist/index.js",
             "require": "./dist/index.js"
-        }
+        },
+        "./dist/style.css": "./dist/style.css"
     },
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",

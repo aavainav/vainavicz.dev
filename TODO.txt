@@ -12,8 +12,11 @@
 11. Add logging
 12. Rework the form-viewer to have use router-view and have the path dictate between forms list and data capture
 13. Look into vue plugin error in the vite config.
+14. Add modal when deleting a page.
 
 LOW PRIORITY
 1. Fix tooltips
 2. Rework routing
 3. Fix dropdown warning icon
+4. When adding a page, focus on the first field in the added page.
+5. Focus the first page field when deleting a page.

@@ -11,8 +11,7 @@
             <FormOptions :form-model="formStore.formModel" />
         </div>
         <div v-else>
-            <!-- TODO: placeholder object or display loading spinner -->
-            Loading...
+            <NotFound />
         </div>
     </div>
 </template>
@@ -81,7 +80,7 @@ const formComponent = computed(() => {
         default:
           return {
               component: NotFound,
-              props: {}
+              props: undefined
           };
     }
 });
