@@ -1,6 +1,6 @@
 {
     "name": "@forms/citation",
-    "description": "The michigan citation form.",
+    "description": "The South Carolina S438 UTT citation form.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

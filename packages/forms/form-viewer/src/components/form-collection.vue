@@ -32,8 +32,8 @@ const getFormCardDetails: IFormCardDetails[] = [
         lastUpdated: new Date()
     },
     {
-        title: "Michigan Citation",
-        description: "The Michigan State Police Traffic Citation Form",
+        title: "S438 UTT Form",
+        description: "The South Carolina S438 UTT Form",
         formType: FormType.Citation,
         version: "1.0",
         lastUpdated: new Date()

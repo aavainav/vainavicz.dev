@@ -1,7 +1,11 @@
 <template>
     <FormSection>
         <div class="container-fluid">
-            <h2>Agency Information</h2>
+            <div class="border border-bottom-0 text-center">
+                <h5>UNIFORM TRAFFIC TICKET</h5>
+                <h6 class="mb-0">STATE OF SOUTH CAROLINA</h6>
+                <h6 class="mb-0">VERSUS</h6>
+            </div>
             <div class="row row-cols-2 mb-3">
                 <FieldString :fieldModel="agencyOriField" />
                 <FieldString :fieldModel="agencyNameField" />

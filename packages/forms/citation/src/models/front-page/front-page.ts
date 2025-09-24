@@ -1,6 +1,6 @@
 import { IPage, PageModel } from "@forms/core";
 import { HeaderSectionModel } from "./header-section";
-import { PersonSectionModel } from "./person-section";
+import { ViolatorSectionModel } from "./violator-section";
 import { VehicleSectionModel } from "./vehicle-section";
 
 export interface IFrontPage extends IPage {
@@ -25,7 +25,7 @@ export class FrontPageModel extends PageModel {
                 pageNumber: 1,
                 sections: [
                     HeaderSectionModel.create("headerSection", "Header Section"),
-                    PersonSectionModel.create("personSection", "Person Section"),
+                    ViolatorSectionModel.create("violatorSection", "Violator Section"),
                     VehicleSectionModel.create("vehicleSection", "Vehicle Section")
                 ]
             }

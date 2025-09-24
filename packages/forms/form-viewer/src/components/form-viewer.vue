@@ -28,7 +28,7 @@ import { useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 
-import { CitationFormModel as MichiganCitationFormModel, formConfiguration as michiganFormConfiguration } from "@forms/citation";
+import { CitationFormModel as SouthCarolinaCitationFormModel, formConfiguration as southCarolinaFormConfiguration } from "@forms/citation";
 import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 
 // ...import other form components
@@ -74,10 +74,10 @@ const formComponent = computed(() => {
               component: formConfiguration.formComponent?.component ?? NotFound,
               props: { formModel: formStore.formModel as DemoFormModel || {} }
           };
-        case "michigan-citation":
+        case "south-carolina-citation":
           return {
-              component: michiganFormConfiguration.formComponent?.component ?? NotFound,
-              props: { formModel: formStore.formModel as MichiganCitationFormModel || {} }
+              component: southCarolinaFormConfiguration.formComponent?.component ?? NotFound,
+              props: { formModel: formStore.formModel as SouthCarolinaCitationFormModel || {} }
           };
         default:
           return {
@@ -95,10 +95,10 @@ function initializeFormForRoute(id: string) {
                 formViewerStore.initializeFormViewer(formConfiguration);
             }
             break;
-        case "michigan-citation":
+        case "south-carolina-citation":
             if (!formStore.formModel?.id) { 
-                formStore.initializeFormModel(michiganFormConfiguration.formComponent.props.getFormModel());
-                formViewerStore.initializeFormViewer(michiganFormConfiguration);
+                formStore.initializeFormModel(southCarolinaFormConfiguration.formComponent.props.getFormModel());
+                formViewerStore.initializeFormViewer(southCarolinaFormConfiguration);
             }
             break;
         // Add cases for other forms as needed

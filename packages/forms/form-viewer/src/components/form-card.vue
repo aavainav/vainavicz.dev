@@ -5,7 +5,7 @@
             <h5 class="card-title">{{ formCardDetails.title }}</h5>
             <p class="card-subtitle fst-italic">{{ formCardDetails.description }}</p>
             <div class="mb-2">
-                <small class="text-muted">{{ formCardDetails.formType.toUpperCase() }}</small>
+                <small class="text-muted">{{ formCardDetails.formType }}</small>
                 <small class="text-muted"> | </small>
                 <small class="text-muted">{{ formCardDetails.version }}</small>
                 <small class="text-muted"> | </small>
