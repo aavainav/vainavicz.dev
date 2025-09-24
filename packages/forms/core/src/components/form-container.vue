@@ -1,5 +1,5 @@
 <template>
-    <div id="form-container" class="container-fluid">
+    <div id="form-container" class="container-fluid min-vh-100">
         <div class="d-flex flex-column align-items-center">
             <slot />
         </div>
