@@ -1,5 +1,5 @@
 <template>
-    <div id="form-viewer" class="d-flex justify-content-center flex-column">
+    <div id="form-viewer" class="d-flex flex-column">
         <div v-if="formStore.formModel?.id">
             <div class="container-fluid">
                 <div class="row">
@@ -111,7 +111,6 @@ function initializeFormForRoute(id: string) {
 
 <style scoped>
 #form-viewer {
-    min-height: inherit; /* Full viewport height minus navbar height */
     background-color: #f7f7f7; /* Light gray background */
 }
 </style>
