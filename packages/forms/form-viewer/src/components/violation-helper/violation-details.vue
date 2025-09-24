@@ -1,5 +1,10 @@
 <template>
-    <li class="list-group-item list-group-item-action bg-transparent">
+    <li 
+        class="list-group-item list-group-item-action" 
+        :class="{
+            'bg-transparent': !props.violation.field.hasFocus,
+            'bg-white': props.violation.field.hasFocus,
+        }">
         <a href="#" class="text-decoration-none" @click.prevent="props.violation.field.id && formStore.setFocusToField(props.violation.field.id)">
             <div class="d-flex align-items-center">
                 <i class="bi me-3 align-self-center text-danger" :class="{'bi-exclamation-triangle': props.violation.severity === RuleViolationSeverity.Warning, 'bi-exclamation-circle': props.violation.severity === RuleViolationSeverity.Error}"></i>

@@ -1,19 +1,20 @@
 <template>
     <FormSection>
         <div class="container-fluid">
-            <h2>Personal Information</h2>
-            <div class="row row-cols-2 mb-3">
+            <div class="row row-cols-3 g-0">
                 <FieldString :fieldModel="firstNameField" />
                 <FieldString :fieldModel="middleNameField" />
                 <FieldString :fieldModel="lastNameField" />
             </div>
-            <div class="row row-cols-4 mb-3">
+            <div class="row row-cols g-0">
                 <FieldString :fieldModel="streetAddressField" />
+            </div>
+            <div class="row row-cols-3 g-0">
                 <FieldString :fieldModel="cityField" />
                 <FieldString :fieldModel="stateField" />
                 <FieldString :fieldModel="zipCodeField" />
             </div>
-            <div class="row row-cols-4 mb-3">
+            <div class="row row-cols-4">   
                 <FieldString :fieldModel="driverLicenseStateField" />
                 <FieldString :fieldModel="driverLicenseNumberField" />
                 <FieldBoolean :fieldModel="driverLicenseNoneField" />
@@ -22,7 +23,7 @@
                 <FieldBoolean :fieldModel="commercialDriverLicenseYesField" />
                 <FieldBoolean :fieldModel="commercialDriverLicenseNoField" />
             </div>
-            <div class="row row-cols-3 mb-3">
+            <div class="row row-cols-3">
                 <FieldDropdown :fieldModel="sexField" />
                 <FieldString :fieldModel="heightField" />
                 <FieldString :fieldModel="weightField" />
@@ -30,7 +31,7 @@
                 <FieldString :fieldModel="eyeColorField" />
 
             </div>
-            <div class="row row-cols-2 mb-3">
+            <div class="row row-cols-2">
                 <FieldString :fieldModel="dateOfBirthField" />
                 <FieldDropdown :fieldModel="raceField" />
             </div>
@@ -40,14 +41,14 @@
 
 <script setup lang="ts">
 // @name ViolatorSection
-import { 
+import {
+    FieldBoolean,
     FieldDropdown,
     FieldModel, 
     FieldString, 
     FieldType, 
     FormSection } from "@forms/core";
 import { ViolatorSectionModel } from "../../models/front-page/violator-section";
-import FieldBoolean from "forms/core/src/components/field-boolean.vue";
 
 interface IViolatorSectionProps {
     sectionModel: ViolatorSectionModel | undefined;
@@ -64,7 +65,7 @@ const cityField = props.sectionModel?.fields.find(field => field.name === 'city'
 const stateField = props.sectionModel?.fields.find(field => field.name === 'state') as FieldModel<FieldType.String> | undefined;
 const zipCodeField = props.sectionModel?.fields.find(field => field.name === 'zipCode') as FieldModel<FieldType.String> | undefined;
 
-const driverLicenseStateField = props.sectionModel?.fields.find(field => field.name === 'firstName') as FieldModel<FieldType.String> | undefined;
+const driverLicenseStateField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseState') as FieldModel<FieldType.String> | undefined;
 const driverLicenseNumberField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseNumber') as FieldModel<FieldType.String> | undefined;
 const driverLicenseNoneField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseNone') as FieldModel<FieldType.Boolean> | undefined;
 const driverLicenseClassField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseClass') as FieldModel<FieldType.String> | undefined;

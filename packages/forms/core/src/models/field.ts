@@ -27,6 +27,7 @@ export interface IField<T extends FieldTypeMap[FieldType]> extends IEntity {
 
     value?: FieldTypeMap[FieldType] | undefined;
     isDirty?: boolean;
+    hasFocus?: boolean;
 }
 
 export default class FieldModel<T extends FieldTypeMap[FieldType]> extends EntityModel implements IField<T> {
@@ -37,6 +38,7 @@ export default class FieldModel<T extends FieldTypeMap[FieldType]> extends Entit
 
     public value: FieldTypeMap[FieldType] | undefined = undefined;
     public isDirty: boolean = false;
+    public hasFocus: boolean = false;
  
     constructor(field: IField<T>) {
         super(field);

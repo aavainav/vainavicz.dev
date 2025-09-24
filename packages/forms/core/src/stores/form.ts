@@ -48,6 +48,16 @@ export const useFormStore = defineStore("form", {
                 entry.input.focus();
             }
         },
+        setFieldHasFocus(fieldId: string | undefined, hasFocus: boolean): void {
+            ifNullOrUndefined(fieldId, "fieldId");
+
+            if (fieldId === undefined) return;
+
+            const entry = this.fieldMap.get(fieldId);
+            if (entry) {
+                entry.field.hasFocus = hasFocus;
+            }
+        },
         setFieldInputRef(fieldId: string, input: HTMLInputElement | null): void {
             ifNullOrUndefined(fieldId, "fieldId");
 
@@ -83,12 +93,19 @@ export const useFormStore = defineStore("form", {
     getters: {
         getRulesManager: (state) => state.rulesManager,
         getFieldByKey: (state) => {
-            return (key: string) => {
+            return (key: string | undefined) => {
+                if (key === undefined || key === "") return undefined;
                 return state.fieldMap.get(key)?.field;
             };
         },
         getFieldMap: (state) => state.fieldMap,
         getFormModel: (state) => state.formModel,
+        getInputFieldByKey: (state) => {
+            return (key: string | undefined) => {
+                if (key === undefined || key === "") return undefined;
+                return state.fieldMap.get(key)?.input;
+            };
+        },
         getJson: (state) => {
             const json = serialize(state.formModel!); 
             console.log(json);

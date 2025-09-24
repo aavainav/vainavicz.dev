@@ -1,5 +1,5 @@
 <template>
-    <div v-if="isValid">
+    <div v-if="isValid" class="border border-dark">
         <slot />
     </div>
     <div v-else>
