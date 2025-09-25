@@ -20,6 +20,7 @@
 17. Register input fields on new page added.
 18. When a new page is added, focus the first field.
 19. Update dropdown lists to show either code, code-description, or description.
+20. Adding print pdfs.
 
 LOW PRIORITY
 1. Fix tooltips

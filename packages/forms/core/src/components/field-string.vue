@@ -81,7 +81,7 @@ const formStore = useFormStore();
 }
 
 .form-control:focus {
-    box-shadow: inset 0 0 4px #c3e2ff;
+    box-shadow: inset 0 0 4px #42a4ff;
 }
 
 .form-control.is-invalid:focus {

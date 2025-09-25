@@ -1,6 +1,6 @@
 <template>
     <FormSection>
-        <div class="row row-cols-2 mb-3">
+        <div class="row row-cols-2 mb-3 g-0">
             <FieldDropdown :fieldModel="vehicleMakeField" />
             <FieldDropdown :fieldModel="vehicleModelField" />
         </div>

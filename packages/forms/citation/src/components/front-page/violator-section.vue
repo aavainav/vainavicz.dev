@@ -13,7 +13,7 @@
             <FieldString :fieldModel="stateField" :borderOptions="['col-2', 'border-start-0', 'border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="zipCodeField" :borderOptions="['col-2', 'border-start-0', 'border-bottom-0']" />
         </div>
-        <div class="row row-cols-5">   
+        <div class="row row-cols-5 g-0">   
             <FieldString :fieldModel="driverLicenseStateField" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="driverLicenseNumberField" />
             <FieldBoolean :fieldModel="driverLicenseNoneField" :borderOptions="['border-0']" />
@@ -24,7 +24,7 @@
                 <FieldBoolean :fieldModel="commercialDriverLicenseNoField" :borderOptions="['border-0']" />
             </div>
         </div>
-        <div class="row row-cols-5">
+        <div class="row row-cols-5 g-0">
             <FieldDropdown :fieldModel="sexField" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="heightField" />
             <FieldString :fieldModel="weightField" />
@@ -32,7 +32,7 @@
             <FieldString :fieldModel="eyeColorField" />
 
         </div>
-        <div class="row row-cols-2">
+        <div class="row row-cols-2 g-0">
             <FieldString :fieldModel="dateOfBirthField" />
             <FieldDropdown :fieldModel="raceField" />
         </div>
