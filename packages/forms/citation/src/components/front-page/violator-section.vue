@@ -9,6 +9,7 @@
             <FieldString :fieldModel="streetAddressField" :borderOptions="['border-bottom-0']" />
         </div>
         <div class="row g-0">
+            <!-- TODO: Setting cols shouldn't be set in the border options. Find another way -->
             <FieldString :fieldModel="cityField" :borderOptions="['col-8', 'border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="stateField" :borderOptions="['col-2', 'border-start-0', 'border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="zipCodeField" :borderOptions="['col-2', 'border-start-0', 'border-bottom-0']" />
@@ -24,17 +25,14 @@
                 <FieldBoolean :fieldModel="commercialDriverLicenseNoField" :borderOptions="['border-0']" />
             </div>
         </div>
-        <div class="row row-cols-5 g-0">
+        <div class="row g-0">
+            <FieldDropdown :fieldModel="raceField" />
             <FieldDropdown :fieldModel="sexField" :borderOptions="['border-end-0', 'border-bottom-0']" />
+            <FieldString :fieldModel="dateOfBirthField" />
             <FieldString :fieldModel="heightField" />
             <FieldString :fieldModel="weightField" />
             <FieldString :fieldModel="hairColorField" />
             <FieldString :fieldModel="eyeColorField" />
-
-        </div>
-        <div class="row row-cols-2 g-0">
-            <FieldString :fieldModel="dateOfBirthField" />
-            <FieldDropdown :fieldModel="raceField" />
         </div>
     </FormSection>
 </template>

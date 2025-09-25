@@ -68,7 +68,7 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
                     FieldModel.initialize<FieldType.String>({ name: "height", title: "Hgt.", type: FieldType.String }),
                     FieldModel.initialize<FieldType.String>({ name: "weight", title: "Wgt.", type: FieldType.String }),
                     FieldModel.initialize<FieldType.String>({ name: "hairColor", title: "Hair", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "eyeColor", title: "Eyes", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "eyeColor", title: "Eyes", type: FieldType.String })
                 ] 
             }
         );
