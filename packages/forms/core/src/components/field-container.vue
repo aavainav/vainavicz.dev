@@ -1,5 +1,5 @@
 <template>
-    <div v-if="isValid" class="border border-dark">
+    <div v-if="isValid" class="position-relative border border-dark" :class="props.customClasses">
         <slot />
     </div>
     <div v-else>
@@ -16,6 +16,7 @@ import FieldModel, { FieldTypeMap, FieldType } from "../models/field";
 
 interface IFieldContainerProps {
     fieldModel: FieldModel<FieldTypeMap[FieldType]> | undefined;
+    customClasses?: Array<string>;
 }
 
 const props = defineProps<IFieldContainerProps>();

@@ -9,7 +9,7 @@ export default class RequiredFieldRule extends RuleModel implements IRequiredFie
     static readonly defaultMessage = "This field is required.";
 
     constructor(message?: string, severity?: RuleViolationSeverity) {
-        super(message ?? RequiredFieldRule.defaultMessage, severity);
+        super(RequiredFieldRule.name, message ?? RequiredFieldRule.defaultMessage, severity);
     }
 
     validate(field: FieldModel<FieldType.Unknown>): Array<IRuleViolation> {
@@ -19,4 +19,4 @@ export default class RequiredFieldRule extends RuleModel implements IRequiredFie
 
         return [];
     }
-}       
+}

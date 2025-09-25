@@ -1,8 +1,8 @@
 import { 
-    FieldModel, 
+/*     FieldModel, 
     FieldType,  
     MaxLengthFieldRule, 
-    RequiredFieldRule, 
+    RequiredFieldRule,  */
     ISection,
     SectionModel } from "@forms/core";
 
@@ -25,12 +25,12 @@ export class HeaderSectionModel extends SectionModel implements IHeaderSection {
                 name, 
                 title, 
                 fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "agencyOri", title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ] }),
+                    /* FieldModel.initialize<FieldType.String>({ name: "agencyOri", title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ] }),
                     FieldModel.initialize<FieldType.String>({ name: "agencyName", title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
                     FieldModel.initialize<FieldType.String>({ name: "location", title: "Location", type: FieldType.String }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "township", title: "Township", type: FieldType.Boolean, rules: [ new RequiredFieldRule() ] }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "county", title: "County", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "city", title: "City", type: FieldType.Boolean }),
+                    FieldModel.initialize<FieldType.Boolean>({ name: "city", title: "City", type: FieldType.Boolean }), */
                 ] 
             }
         );

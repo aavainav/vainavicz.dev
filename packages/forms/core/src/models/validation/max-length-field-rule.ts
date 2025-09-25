@@ -13,7 +13,7 @@ export default class MaxLengthFieldRule extends RuleModel implements IMaxLengthF
     readonly maximumLength: number;
 
     constructor(minimumLength: number, maximumLength: number, message?: string, severity?: RuleViolationSeverity) {
-        super(message ?? MaxLengthFieldRule.defaultMessage, severity);
+        super(MaxLengthFieldRule.name, message ?? MaxLengthFieldRule.defaultMessage, severity);
         
         this.minimumLength = minimumLength;
         this.maximumLength = maximumLength;

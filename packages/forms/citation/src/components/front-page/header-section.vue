@@ -1,11 +1,9 @@
 <template>
     <FormSection>
-        <div class="container-fluid">
-            <div class="border border-bottom-0 border-dark text-center">
-                <h5>UNIFORM TRAFFIC TICKET</h5>
-                <h6 class="mb-0">STATE OF SOUTH CAROLINA</h6>
-                <h6 class="mb-0">VERSUS</h6>
-            </div>
+        <div class="border border-bottom-0 border-dark text-center">
+            <h4>UNIFORM TRAFFIC TICKET</h4>
+            <h6 class="mb-0">STATE OF SOUTH CAROLINA</h6>
+            <h6 class="mb-0">VERSUS</h6>
         </div>
     </FormSection>
 </template> 

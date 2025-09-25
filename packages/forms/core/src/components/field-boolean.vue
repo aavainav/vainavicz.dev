@@ -1,13 +1,18 @@
 <template>
-    <FieldContainer class="form-check" :fieldModel="props.fieldModel">
+    <FieldContainer :fieldModel="props.fieldModel" :customClasses="props.borderOptions">
         <input 
         :id="props.fieldModel?.id"
             class="form-check-input border-2 rounded-0" 
-            :class="{
-                'is-invalid': formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)[0]?.severity === RuleViolationSeverity.Error,
-                // We need to inherit the is-invalid class then make our style changes.
-                'is-invalid is-warning': formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)[0]?.severity === RuleViolationSeverity.Warning
-            }" 
+            :class="[
+                {
+                    'is-invalid': formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)[0]?.severity === RuleViolationSeverity.Error,
+                    'is-invalid is-warning': formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)[0]?.severity === RuleViolationSeverity.Warning,
+                    'fs-6': props.labelFontSize === FontSize.Small,
+                    'fs-5': props.labelFontSize === FontSize.Medium,
+                    'fs-4': props.labelFontSize === FontSize.Large,
+                }, 
+                props.customClasses
+            ]" 
             type="checkbox" 
             :checked="Boolean(props.fieldModel?.value)"
             @input="(e: Event) => {
@@ -20,58 +25,51 @@
                     formStore.setFieldInputRef(props.fieldModel.id, el as HTMLInputElement);
                 }
             }">
-        <label class="form-check-label" :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
-        <div 
-            v-for="(violation, index) in formStore.getRulesManager?.getViolationsByFieldId(props.fieldModel!.id)" 
-            :key="index"
-            class="invalid-feedback"
-            :class="{ 
-                'is-warning': violation.severity === RuleViolationSeverity.Warning,
-            }">
-            {{ violation.message }}
-        </div>
+        <label 
+            class="form-check-label text-uppercase"
+            :class="{
+                'fs-6': props.labelFontSize === FontSize.Small,
+                'fs-5': props.labelFontSize === FontSize.Medium,
+                'fs-4': props.labelFontSize === FontSize.Large,
+            }" 
+            :for="props.fieldModel?.id">{{ props.fieldModel?.title }}</label>
     </FieldContainer>
 </template>
 
 <script setup lang="ts">
-import { onBeforeMount } from "vue";
-import { useRouter } from "vue-router";
 import FieldContainer from "./field-container.vue";
-import FieldModel, { FieldType } from "../models/field";
+import FieldModel, { FieldType, FontSize } from "../models/field";
 import { RuleViolationSeverity } from "../models/validation/rule-violation";
 import { useFormStore } from "../stores/form";
-import { ifUndefined } from "../utilities/throw";
-import { validateFieldType } from "../utilities/type-validation";
 
 interface IFieldBooleanProps {
     fieldModel: FieldModel<FieldType.Boolean> | undefined;
+    labelFontSize?: FontSize;
+    borderOptions?: Array<string>;
+    customClasses?: Array<string>;
 }
 
-const props = defineProps<IFieldBooleanProps>();
-const router = useRouter();
-const formStore = useFormStore();
-
-onBeforeMount(async () => {
-    try {
-        ifUndefined(props.fieldModel, "", "field-boolean component requires a field model prop.");
-        validateFieldType(props.fieldModel, FieldType.Boolean);
-    } catch (error) {
-        console.error("[FieldModel<Field.Boolean>]:", error);
-        await router.push({ name: "error" });
-    }
+const props = withDefaults(defineProps<IFieldBooleanProps>(), {
+    labelFontSize: FontSize.Small
 });
+
+const formStore = useFormStore();
 </script>
 
 <style scoped>
+.form-check-input.fs-4, .form-check-label.fs-4 {
+    font-size: 1.5rem !important;
+}
+
+.form-check-input.fs-5, .form-check-label.fs-5 {
+    font-size: 1rem !important;
+}
+
+.form-check-input.fs-6, .form-check-label.fs-6 {
+    font-size: 0.65rem !important;
+}
+
 .form-check-input.is-warning, .form-check-input.is-warning:focus {
     border-color: #ffc107;
-}
-
-.invalid-feedback {
-    display: block;
-}
-
-.invalid-feedback.is-warning {
-    color: #856404;
 }
 </style>

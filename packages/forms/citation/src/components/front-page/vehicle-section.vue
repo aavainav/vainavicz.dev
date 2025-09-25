@@ -1,11 +1,8 @@
 <template>
     <FormSection>
-        <div class="container-fluid">
-            <h2>Vehicle</h2>
-            <div class="row row-cols-2 mb-3">
-                <FieldDropdown :fieldModel="vehicleMakeField" />
-                <FieldDropdown :fieldModel="vehicleModelField" />
-            </div>
+        <div class="row row-cols-2 mb-3">
+            <FieldDropdown :fieldModel="vehicleMakeField" />
+            <FieldDropdown :fieldModel="vehicleModelField" />
         </div>
     </FormSection>
 </template> 

@@ -2,6 +2,12 @@ import { EntityModel, IEntity } from "./entity";
 import { IDropdownItem } from "./dropdown/dropdown-item";
 import RuleModel from "./validation/rule";
 
+export enum FontSize {
+    Small = "small",
+    Medium = "medium",
+    Large = "large"
+}
+
 export enum FieldType {
     Unknown = "unknown",
     String = "string",

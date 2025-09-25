@@ -98,6 +98,12 @@ export const useFormStore = defineStore("form", {
                 return state.fieldMap.get(key)?.field;
             };
         },
+        getFieldIsDirty: (state) => {
+            return (key: string | undefined) => {
+                if (key === undefined || key === "") return false;
+                return state.fieldMap.get(key)?.field.isDirty ?? false;
+            };
+        },
         getFieldMap: (state) => state.fieldMap,
         getFormModel: (state) => state.formModel,
         getInputFieldByKey: (state) => {

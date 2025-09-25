@@ -1,14 +1,14 @@
 -1. Update UI.
 -.5 Add day/night mode
-0. Css styles seem to be not working in production.
-1. Add validation window to navigate the violation to the correct field.
-2. Implement Michigan citation form.
-3. Fix page alignment.
+0. Css styles seem to be not working in production. [DONE]
+1. Add validation window to navigate the violation to the correct field. [DONE]
+2. Implement South Carolina citation form.
+3. Fix page alignment. [DONE]
 4. Add unit tests to demo form.
-5. Add unit tests to Michigan citation form.
+5. Add unit tests to South Carolina citation form.
 6. Add unit tests to the form viewer package.
 7. In the form collection page where we display form cards, dynamically load them based on pulling each formConfiguration.
-8. Make offcanvas dynamic for form json/validation
+8. ~~Make offcanvas dynamic for form json/validation~~ [NOT DOING]
 9. Add CLI to unit test pushes to the main branch.
 10. Add main config for unit tests.
 11. Add logging
@@ -16,6 +16,10 @@
 13. Look into vue plugin error in the vite config.
 14. Add modal when deleting a page.
 15. Fix mobile styles.
+16. Run validate when a new page is added.
+17. Register input fields on new page added.
+18. When a new page is added, focus the first field.
+19. Update dropdown lists to show either code, code-description, or description.
 
 LOW PRIORITY
 1. Fix tooltips

@@ -5,7 +5,7 @@
             v-for="(violation, index) in violations" 
             :key="index"
             :violation="violation" />
-        <small v-else class="fst-italic">All set. <i class="bi bi-hand-thumbs-up"></i></small>
+        <small v-else class="fst-italic align-self-center">All set. <i class="bi bi-hand-thumbs-up"></i></small>
     </ul>
 </template>
 
