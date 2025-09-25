@@ -23,12 +23,12 @@ export class ArrestingOfficerSectionModel extends SectionModel implements IArres
                 name, 
                 title, 
                 fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String })
+                    FieldModel.initialize<FieldType.String>({ name: "name", title: "", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "rank", title: "", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "sccjaOfficerNumber", title: "", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "bailDeposited", title: "", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "dateOfArrest", title: "", type: FieldType.String }),
+                    FieldModel.initialize<FieldType.String>({ name: "bondAmountRequested", title: "", type: FieldType.String })
                 ] 
             }
         );

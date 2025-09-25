@@ -23,8 +23,7 @@ export class FooterSectionModel extends SectionModel implements IFooterSection {
                 name, 
                 title, 
                 fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String })
+                    FieldModel.initialize<FieldType.String>({ name: "ticketNumber", title: "Veh. Lic. No.", type: FieldType.String })
                 ] 
             }
         );
