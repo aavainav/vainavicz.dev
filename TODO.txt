@@ -22,6 +22,8 @@
 19. Update dropdown lists to show either code, code-description, or description.
 20. Adding print pdfs.
 21. Add mapping for each report.
+22. Add watermarks.
+23. Add side by side.
 
 LOW PRIORITY
 1. Fix tooltips
