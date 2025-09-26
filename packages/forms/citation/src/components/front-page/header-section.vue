@@ -17,5 +17,5 @@ interface IHeaderSectionProps {
     sectionModel: HeaderSectionModel | undefined;
 }
 
-const props = defineProps<IHeaderSectionProps>();
+defineProps<IHeaderSectionProps>();
 </script>
