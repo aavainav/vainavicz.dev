@@ -16,6 +16,62 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 
+    get vehicleLicenseNumber(): FieldModel<FieldType.String> {
+        return this.fields.vehicleLicenseNumber as FieldModel<FieldType.String>;
+    }
+
+    get vehicleState(): FieldModel<FieldType.String> {
+        return this.fields.vehicleState as FieldModel<FieldType.String>;
+    }
+
+    get vehicleMake(): FieldModel<FieldType.Dropdown> {
+        return this.fields.vehicleMake as FieldModel<FieldType.Dropdown>;
+    }
+
+    get vehicleYear(): FieldModel<FieldType.String> {
+        return this.fields.vehicleYear as FieldModel<FieldType.String>;
+    }
+
+    get sixteenPassengerVehicle(): FieldModel<FieldType.Boolean> {
+        return this.fields.sixteenPassengerVehicle as FieldModel<FieldType.Boolean>;
+    }
+
+    get auto(): FieldModel<FieldType.Boolean> {
+        return this.fields.auto as FieldModel<FieldType.Boolean>;
+    }
+
+    get bicycle(): FieldModel<FieldType.Boolean> {
+        return this.fields.bicycle as FieldModel<FieldType.Boolean>;
+    }
+
+    get combination(): FieldModel<FieldType.Boolean> {
+        return this.fields.combination as FieldModel<FieldType.Boolean>;
+    }
+
+    get commercialVehicle(): FieldModel<FieldType.Boolean> {
+        return this.fields.commercialVehicle as FieldModel<FieldType.Boolean>;
+    }
+
+    get hazardousMaterials(): FieldModel<FieldType.Boolean> {
+        return this.fields.hazardousMaterials as FieldModel<FieldType.Boolean>;
+    }
+
+    get moped(): FieldModel<FieldType.Boolean> {
+        return this.fields.moped as FieldModel<FieldType.Boolean>;
+    }
+
+    get motorcycle(): FieldModel<FieldType.Boolean> {
+        return this.fields.motorcycle as FieldModel<FieldType.Boolean>;
+    }
+
+    get pedestrian(): FieldModel<FieldType.Boolean> {
+        return this.fields.pedestrian as FieldModel<FieldType.Boolean>;
+    }
+
+    get other(): FieldModel<FieldType.Boolean> {
+        return this.fields.other as FieldModel<FieldType.Boolean>;
+    }
+
     static create(title: string): VehicleSectionModel {
         return SectionModel.initialize<VehicleSectionModel>(
             VehicleSectionModel,

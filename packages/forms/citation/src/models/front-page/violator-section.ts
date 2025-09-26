@@ -17,6 +17,82 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
         return "demoForm.pages.firstPage.sections.violatorSection";
     }
 
+    get firstName(): FieldModel<FieldType.String> {
+        return this.fields.firstName as FieldModel<FieldType.String>;
+    }
+
+    get middleName(): FieldModel<FieldType.String> {
+        return this.fields.middleName as FieldModel<FieldType.String>;
+    }
+
+    get lastName(): FieldModel<FieldType.String> {
+        return this.fields.lastName as FieldModel<FieldType.String>;
+    }
+
+    get streetAddress(): FieldModel<FieldType.String> {
+        return this.fields.streetAddress as FieldModel<FieldType.String>;
+    }
+
+    get city(): FieldModel<FieldType.String> {
+        return this.fields.city as FieldModel<FieldType.String>;
+    }
+
+    get state(): FieldModel<FieldType.String> {
+        return this.fields.state as FieldModel<FieldType.String>;
+    }
+
+    get zipCode(): FieldModel<FieldType.String> {
+        return this.fields.zipCode as FieldModel<FieldType.String>;
+    }
+
+    get driverLicenseState(): FieldModel<FieldType.String> {
+        return this.fields.driverLicenseState as FieldModel<FieldType.String>;
+    }
+
+    get driverLicenseNumber(): FieldModel<FieldType.String> {
+        return this.fields.driverLicenseNumber as FieldModel<FieldType.String>;
+    }
+
+    get driverLicenseClass(): FieldModel<FieldType.String> {
+        return this.fields.driverLicenseClass as FieldModel<FieldType.String>;
+    }
+
+    get commercialDriverLicenseYes(): FieldModel<FieldType.Boolean> {
+        return this.fields.commercialDriverLicenseYes as FieldModel<FieldType.Boolean>;
+    }
+
+    get commercialDriverLicenseNo(): FieldModel<FieldType.Boolean> {
+        return this.fields.commercialDriverLicenseNo as FieldModel<FieldType.Boolean>;
+    }
+
+    get race(): FieldModel<FieldType.Dropdown> {
+        return this.fields.race as FieldModel<FieldType.Dropdown>;
+    }
+
+    get sex(): FieldModel<FieldType.Dropdown> {
+        return this.fields.sex as FieldModel<FieldType.Dropdown>;
+    }
+
+    get dateOfBirth(): FieldModel<FieldType.String> {
+        return this.fields.dateOfBirth as FieldModel<FieldType.String>;
+    }
+
+    get height(): FieldModel<FieldType.String> {
+        return this.fields.height as FieldModel<FieldType.String>;
+    }
+
+    get weight(): FieldModel<FieldType.String> {
+        return this.fields.weight as FieldModel<FieldType.String>;
+    }
+
+    get hairColor(): FieldModel<FieldType.String> {
+        return this.fields.hairColor as FieldModel<FieldType.String>;
+    }
+
+    get eyeColor(): FieldModel<FieldType.String> {
+        return this.fields.eyeColor as FieldModel<FieldType.String>;
+    }
+
     static create(title: string): ViolatorSectionModel {
         return SectionModel.initialize<ViolatorSectionModel>(
             ViolatorSectionModel,

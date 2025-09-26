@@ -1,8 +1,8 @@
 <template>
     <Page :page="props.frontPageModel" :formType="FormType.Citation">
-        <HeaderSection :sectionModel="props.frontPageModel?.sections.find(section => section.name === 'headerSection')" />
-        <ViolatorSection :sectionModel="props.frontPageModel?.sections.find(section => section.name === 'violatorSection')" />
-        <VehicleSection :sectionModel="props.frontPageModel?.sections.find(section => section.name === 'vehicleSection')" />
+        <HeaderSection :sectionModel="props.frontPageModel?.headerSection" />
+        <ViolatorSection :sectionModel="props.frontPageModel?.violatorSection" />
+        <VehicleSection :sectionModel="props.frontPageModel?.vehicleSection" />
     </Page>
 </template>
 
