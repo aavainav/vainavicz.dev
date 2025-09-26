@@ -6,13 +6,13 @@ export interface IPage extends IEntity {
     readonly isDefault?: boolean;
     
     readonly pageNumber: number;
-    readonly sections: Array<SectionModel>;
+    readonly sections: Record<string, SectionModel>;
 }
 
 export default abstract class PageModel extends EntityModel implements IPage {
     readonly isDefault: boolean;
     readonly pageNumber: number;
-    readonly sections: Array<SectionModel>;
+    readonly sections: Record<string, SectionModel>;
 
     constructor(page: IPage) {
         super(page);

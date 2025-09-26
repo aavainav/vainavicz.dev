@@ -53,10 +53,10 @@ export default class RulesManager implements IRulesManager {
     }
 
     validate(): void {
-        this.form.pages.forEach(page => {
-            page.sections.forEach(section => {
-                section.fields.forEach(field => {
-                    const fieldViolations = field.rules.flatMap(rule => rule.validate(field));                    
+        Object.values(this.form.pages).forEach(page => {
+            Object.values(page.sections).forEach(section => {
+                Object.values(section.fields).forEach(field => {
+                    const fieldViolations = field.rules.flatMap(rule => rule.validate(field));
                     this.addViolations(fieldViolations);
                 });
             }); 

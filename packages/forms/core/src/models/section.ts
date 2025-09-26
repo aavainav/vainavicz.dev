@@ -2,11 +2,11 @@ import { EntityModel, IEntity } from "./entity";
 import FieldModel, { FieldType, FieldTypeMap } from "./field";
 
 export interface ISection extends IEntity {
-    readonly fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
+    readonly fields: Record<string, FieldModel<FieldTypeMap[FieldType]>>;
 }
 
 export default abstract class SectionModel extends EntityModel implements ISection {
-    readonly fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
+    readonly fields: Record<string, FieldModel<FieldTypeMap[FieldType]>>;
 
     constructor(section: ISection) {
         super(section);

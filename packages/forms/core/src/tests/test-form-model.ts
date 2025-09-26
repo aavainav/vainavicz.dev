@@ -1,5 +1,5 @@
 
-import FormModel, { IForm } from "../models/form";
+import FormModel, { FormStatus, FormType, IForm } from "../models/form";
 import PageModel, { IPage } from "../models/page";
 import FieldModel, { FieldType, FieldTypeMap } from "../models/field";
 import SectionModel, { ISection } from "../models/section";
@@ -15,8 +15,7 @@ interface ITestPage extends IPage {
 }
 
 interface ITestSection extends ISection {
-    // This is needed to instantiate the section.
-    fields: Array<FieldModel<FieldTypeMap[FieldType]>>;
+    fields: Record<string, FieldModel<FieldTypeMap[FieldType]>>;
 }
 
 class TestPageModel extends PageModel implements ITestPage {
@@ -26,6 +25,10 @@ class TestPageModel extends PageModel implements ITestPage {
 
     get path(): string {
         return "testForm.pages.testPage";
+    }
+
+    get testSection(): TestSectionModel {
+        return <TestSectionModel>this.sections["testSection"];
     }
 }
 
@@ -37,6 +40,18 @@ class TestSectionModel extends SectionModel implements ITestSection {
     get path(): string {
         return "testForm.pages.testPage.sections.testSection";
     }
+
+    get testField1(): FieldModel<FieldType.String> {
+        return <FieldModel<FieldType.String>>this.fields["testField1"];
+    }
+
+    get testField2(): FieldModel<FieldType.Boolean> {
+        return <FieldModel<FieldType.Boolean>>this.fields["testField2"];
+    }
+
+    get testField3(): FieldModel<FieldType.String> {
+        return <FieldModel<FieldType.String>>this.fields["testField3"];
+    }
 }
 
 export default class TestFormModel extends FormModel implements ITestForm {    
@@ -44,21 +59,23 @@ export default class TestFormModel extends FormModel implements ITestForm {
         super(form);
     }
 
+    get testPage(): TestPageModel {
+        return <TestPageModel>this.pages["testPage"];
+    }
+
     static create(title: string): TestFormModel {        
         const section = SectionModel.initialize<TestSectionModel>(
             TestSectionModel,
             { 
                 id: "testSection", 
-                name: "Test Section", 
-                title: "Test Section", 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ id: "testField1", name: "testField1", title: "Test Field 1", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 5) ] }),
-                    FieldModel.initialize<FieldType.Boolean>({ id: "testField2", name: "testField2", title: "Test Field 2", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.String>({ id: "testField3", name: "testField3", title: "Test Field 3", type: FieldType.String, rules: [ new MaxLengthFieldRule(0, 10) ] }),
-                    FieldModel.initialize<FieldType.Dropdown>(
+                title: "Test Section",
+                fields: {
+                    "testField1": FieldModel.initialize<FieldType.String>({ id: "testField1", title: "Test Field 1", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 5) ] }),
+                    "testField2": FieldModel.initialize<FieldType.Boolean>({ id: "testField2", title: "Test Field 2", type: FieldType.Boolean }),
+                    "testField3": FieldModel.initialize<FieldType.String>({ id: "testField3", title: "Test Field 3", type: FieldType.String, rules: [ new MaxLengthFieldRule(0, 10) ] }),
+                    "testDropdownField": FieldModel.initialize<FieldType.Dropdown>(
                         { 
                             id: "childDropdownField", 
-                            name: "testDropdownField",
                             title: "Test Dropdown Field 1",
                             type: FieldType.Dropdown,
                             dropdownItems: [
@@ -69,10 +86,9 @@ export default class TestFormModel extends FormModel implements ITestForm {
                             ] 
                         }  
                     ),
-                    FieldModel.initialize<FieldType.Dropdown>(
+                    "testDropdownField2": FieldModel.initialize<FieldType.Dropdown>(
                         { 
                             id: "parentDropdownField", 
-                            name: "testDropdownField2", 
                             title: "Test Dropdown Field 2", 
                             type: FieldType.Dropdown,
                             childDropdownId: "childDropdownField", 
@@ -82,22 +98,34 @@ export default class TestFormModel extends FormModel implements ITestForm {
                             ] 
                         }
                     )
-                ] 
+                }
             }
         );
         const page = PageModel.initialize<TestPageModel>(
             TestPageModel,
             { 
-                id: "testPage", name: "Test Page", title: "Test Page", pageNumber: 1, sections: [
-                    section
-                ] 
+                id: "testPage", 
+                title: "Test Page", 
+                pageNumber: 1, 
+                sections: {
+                    [section.id]: section
+                }    
             }
         );
-        page.sections.push(section);
 
-        const form = FormModel.initialize<TestFormModel>("testForm", title);
-
-        form.pages.push(page);
+        const form = FormModel.initialize<TestFormModel>(
+            TestFormModel,
+            { 
+                id: "testForm",
+                title: "Test Form",
+                status: FormStatus.Draft,
+                type: FormType.Crash,
+                version: 1,
+                pages: {
+                    [page.id]: page
+                }
+            }
+        );
 
         return form;
     }

@@ -21,16 +21,15 @@ export interface IForm extends IEntity {
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Array<PageModel>;
+    readonly pages: Record<string, PageModel>;
 }
 
-// Note: FormModel is not abstract because we need to be able to instantiate it directly for testing purposes.
 export default class FormModel extends EntityModel implements IForm {
     readonly title: string;
     readonly status: FormStatus;
     readonly type: FormType;
     readonly version: number;
-    readonly pages: Array<PageModel>;
+    readonly pages: Record<string, PageModel>;
 
     constructor(form: IForm) {
         super(form);
@@ -42,36 +41,30 @@ export default class FormModel extends EntityModel implements IForm {
         this.pages = form.pages;
     }
 
-    addPage(page: PageModel): void {
+    addPage(pageName: string, page: PageModel): void {
         ifObjectEmpty(page, "page");
 
-        this.pages.push(page);
+        if (this.pages[pageName]) {
+            throw new Error(`A page with the name '${pageName}' already exists in the form.`);
+        }
+
+        this.pages[pageName] = page;
     }
 
     removePage(pageId: string): boolean {
         ifNullOrUndefined(pageId, "pageId");
          
-        const pageIndex = this.pages.findIndex(page => page.id === pageId);
+        const pageIndex = Object.values(this.pages).findIndex(page => page.id === pageId);
         if (pageIndex === -1) return false;
 
-        this.pages.splice(pageIndex, 1);
+        delete this.pages[pageId];
         return true;
     }
 
     static initialize<T extends FormModel>(
-        this: new (form: IForm) => FormModel,
-        name: string,
-        title: string
-    ): FormModel {
-        return new this({
-            id: crypto.randomUUID(),
-            name,
-            title,
-            status: FormStatus.Draft,
-            // TODO: Make type configurable.
-            type: FormType.Crash,
-            version: 1,
-            pages: []
-        });
+        ctor: new (form: IForm) => T,
+        form: IForm
+    ): T {
+        return new ctor(form);
     }
 }

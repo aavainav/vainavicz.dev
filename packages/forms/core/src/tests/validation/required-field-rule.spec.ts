@@ -27,12 +27,12 @@ beforeEach(() => {
 
 describe("RequiredFieldRule", () => {
     it("validates required string fields", () => {
+        const formModel = store.formModel as TestFormModel;
+        expect(formModel).toBeDefined();
+
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
-                        .find(page => page.id === "testPage")!.sections
-                        .find(section => section.id === "testSection")!.fields
-                        .find(field => field.id === "testField1") }
+            props: { fieldModel: formModel.testPage.testSection.testField1 }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };

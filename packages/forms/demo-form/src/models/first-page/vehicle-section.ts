@@ -18,9 +18,8 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 
-    static create(name: string, title: string): VehicleSectionModel {
+    static create(title: string): VehicleSectionModel {
         const vehicleModelField = FieldModel.initialize<FieldType.Dropdown>({
-            name: "vehicleModel", 
             title: "Vehicle Model", 
             type: FieldType.Dropdown,
             rules: [],
@@ -33,7 +32,6 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         });
 
         const vehicleMakeField = FieldModel.initialize<FieldType.Dropdown>({
-            name: "vehicleMake", 
             title: "Vehicle Make", 
             type: FieldType.Dropdown,
             rules: [
@@ -51,12 +49,11 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return SectionModel.initialize<VehicleSectionModel>(
             VehicleSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
+                fields: {
                     vehicleModelField, 
                     vehicleMakeField
-                ] 
+                } 
             }
         );
     }

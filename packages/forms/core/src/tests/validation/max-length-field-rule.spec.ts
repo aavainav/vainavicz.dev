@@ -27,12 +27,12 @@ beforeEach(() => {
 
 describe("MaxLengthFieldRule", () => {
     it("validates max length on string fields.", () => {
+        const formModel = store.formModel as TestFormModel;
+        expect(formModel).toBeDefined();
+
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
-                        .find(page => page.id === "testPage")!.sections
-                        .find(section => section.id === "testSection")!.fields
-                        .find(field => field.id === "testField3") }
+            props: { fieldModel: formModel.testPage.testSection.testField3 }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };

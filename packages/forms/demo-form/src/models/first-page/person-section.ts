@@ -17,18 +17,32 @@ export class PersonSectionModel extends SectionModel implements IPersonSection {
         return "demoForm.pages.firstPage.sections.personSection";
     }
 
-    static create(name: string, title: string): PersonSectionModel {
+    get firstName(): FieldModel<FieldType.String> {
+        return this.fields["firstName"] as FieldModel<FieldType.String>;
+    }
+
+    get lastName(): FieldModel<FieldType.String> {
+        return this.fields["lastName"] as FieldModel<FieldType.String>;
+    }
+
+    get dateOfBirth(): FieldModel<FieldType.String> {
+        return this.fields["dateOfBirth"] as FieldModel<FieldType.String>;
+    }
+
+    get race(): FieldModel<FieldType.Dropdown> {
+        return this.fields["race"] as FieldModel<FieldType.Dropdown>;
+    }
+
+    static create(title: string): PersonSectionModel {
         return SectionModel.initialize<PersonSectionModel>(
             PersonSectionModel,
             {
-                name, 
-                title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "firstName", title: "First Name", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "lastName", title: "Last Name", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "dateOfBirth", title: "Date of Birth", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Dropdown>({
-                        name: "race",
+                title,
+                fields: {
+                    firstName: FieldModel.initialize<FieldType.String>({ title: "First Name", type: FieldType.String }),
+                    lastName: FieldModel.initialize<FieldType.String>({ title: "Last Name", type: FieldType.String }),
+                    dateOfBirth: FieldModel.initialize<FieldType.String>({ title: "Date of Birth", type: FieldType.String }),
+                    race: FieldModel.initialize<FieldType.Dropdown>({
                         title: "Race", 
                         type: FieldType.Dropdown,
                         rules: [ new RequiredFieldRule() ], 
@@ -42,7 +56,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSection {
                             { code: "U", description: "Unknown" }
                         ]
                     }),
-                ] 
+                }
             }
         );
     }

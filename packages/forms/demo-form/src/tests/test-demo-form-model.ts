@@ -1,4 +1,4 @@
-import { FormModel, IForm } from "@forms/core";
+import { FormModel, FormStatus, FormType, IForm } from "@forms/core";
 import { FirstPageModel } from "../models/first-page/first-page";
 import { SecondPageModel } from "../models/second-page/second-page";
 
@@ -11,11 +11,16 @@ export default class TestDemoFormModel extends FormModel {
     }
 
     static create(title: string): TestDemoFormModel {
-        const demoForm = FormModel.initialize<TestDemoFormModel>("demoForm", title);
-
-        demoForm.pages.push(FirstPageModel.create("firstPage", "First Page", true));
-        demoForm.pages.push(SecondPageModel.create("secondPage", "Second Page", true));
-
-        return demoForm;
+        return new TestDemoFormModel({
+            id: "demoForm",
+            title,
+            status: FormStatus.Draft,
+            type: FormType.Crash,
+            version: 1,
+            pages: {
+                firstPage: FirstPageModel.create("First Page", true),
+                secondPage: SecondPageModel.create("Second Page", false)
+            }
+        });
     }
 }

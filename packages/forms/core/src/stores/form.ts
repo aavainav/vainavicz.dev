@@ -22,9 +22,9 @@ export const useFormStore = defineStore("form", {
             this.formModel = formModel;
 
             // Populate field map for easy field lookup.
-            this.formModel.pages.forEach(page => {
-                page.sections.forEach(section => {
-                    section.fields.forEach(field => {
+            Object.values(this.formModel.pages).forEach(page => {
+                Object.values(page.sections).forEach(section => {
+                    Object.values(section.fields).forEach(field => {
                         this.fieldMap.set(field.id, { field: field, input: null });
                     });
                 });

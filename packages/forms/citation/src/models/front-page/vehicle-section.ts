@@ -16,6 +16,10 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 
+    get vehicleField() : FieldModel<FieldType.String> | undefined {
+        return this.fields.find(field => field.name === 'vehicle') as FieldModel<FieldType.String> | undefined;
+    }
+
     static create(name: string, title: string): VehicleSectionModel {
         return SectionModel.initialize<VehicleSectionModel>(
             VehicleSectionModel,

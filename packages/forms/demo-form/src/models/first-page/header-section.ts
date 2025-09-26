@@ -18,21 +18,44 @@ export class HeaderSectionModel extends SectionModel implements IHeaderSection {
     get path(): string {
         return "demoForm.pages.firstPage.sections.headerSection";
     }
+
+    get agencyOri(): FieldModel<FieldType.String> {
+        return this.fields["agencyOri"] as FieldModel<FieldType.String>;
+    }
+
+    get agencyName(): FieldModel<FieldType.String> {
+        return this.fields["agencyName"] as FieldModel<FieldType.String>;
+    }
+
+    get location(): FieldModel<FieldType.String> {
+        return this.fields["location"] as FieldModel<FieldType.String>;
+    }
+
+    get township(): FieldModel<FieldType.Boolean> {
+        return this.fields["township"] as FieldModel<FieldType.Boolean>;
+    }
+
+    get county(): FieldModel<FieldType.Boolean> {
+        return this.fields["county"] as FieldModel<FieldType.Boolean>;
+    }
+
+    get city(): FieldModel<FieldType.Boolean> {
+        return this.fields["city"] as FieldModel<FieldType.Boolean>;
+    }
     
-    static create(name: string, title: string): HeaderSectionModel {
+    static create(title: string): HeaderSectionModel {
         return SectionModel.initialize<HeaderSectionModel>(
             HeaderSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "agencyOri", title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9, undefined, RuleViolationSeverity.Warning) ] }),
-                    FieldModel.initialize<FieldType.String>({ name: "agencyName", title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
-                    FieldModel.initialize<FieldType.String>({ name: "location", title: "Location", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "township", title: "Township", type: FieldType.Boolean, rules: [ new RequiredFieldRule() ] }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "county", title: "County", type: FieldType.Boolean, rules: [ new RequiredFieldRule("This field is missing a value.", RuleViolationSeverity.Warning) ] }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "city", title: "City", type: FieldType.Boolean }),
-                ] 
+                fields: {
+                    agencyOri: FieldModel.initialize<FieldType.String>({ title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9, undefined, RuleViolationSeverity.Warning) ] }),
+                    agencyName: FieldModel.initialize<FieldType.String>({ title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
+                    location: FieldModel.initialize<FieldType.String>({ title: "Location", type: FieldType.String }),
+                    township: FieldModel.initialize<FieldType.Boolean>({ title: "Township", type: FieldType.Boolean, rules: [ new RequiredFieldRule() ] }),
+                    county: FieldModel.initialize<FieldType.Boolean>({ title: "County", type: FieldType.Boolean, rules: [ new RequiredFieldRule("This field is missing a value.", RuleViolationSeverity.Warning) ] }),
+                    city: FieldModel.initialize<FieldType.Boolean>({ title: "City", type: FieldType.Boolean }),
+                }
             }
         );
     }

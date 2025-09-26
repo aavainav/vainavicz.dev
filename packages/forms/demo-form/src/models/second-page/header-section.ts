@@ -18,16 +18,23 @@ export class HeaderSectionModel extends SectionModel {
         return "demoForm.pages.secondPage.sections.headerSection";
     }
 
-    static create(name: string, title: string): HeaderSectionModel {
+    get agencyOri(): FieldModel<FieldType.String> {
+        return this.fields["agencyOri"] as FieldModel<FieldType.String>;
+    }
+
+    get agencyName(): FieldModel<FieldType.String> {
+        return this.fields["agencyName"] as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): HeaderSectionModel {
         return SectionModel.initialize<HeaderSectionModel>(
             HeaderSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "agencyOri", title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ] }),
-                    FieldModel.initialize<FieldType.String>({ name: "agencyName", title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] })
-                ] 
+                fields: {
+                    agencyOri: FieldModel.initialize<FieldType.String>({ title: "Agency Ori", type: FieldType.String, rules: [ new RequiredFieldRule(), new MaxLengthFieldRule(0, 9) ] }),
+                    agencyName: FieldModel.initialize<FieldType.String>({ title: "Agency Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] })
+                } 
             }
         );
     }

@@ -27,12 +27,12 @@ beforeEach(() => {
 
 describe("FieldString", () => {
     it("renders a field string component", () => {
+        const formModel = store.formModel as TestFormModel;
+        expect(formModel).toBeDefined();
+
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
-                        .find(page => page.id === "testPage")!.sections
-                        .find(section => section.id === "testSection")!.fields
-                        .find(field => field.id === "testField1") }
+            props: { fieldModel: formModel?.testPage.testSection.testField1 }
         });
 
         const props = wrapper.props() as { fieldModel: FieldModel<FieldType.String> };
@@ -43,12 +43,12 @@ describe("FieldString", () => {
     });
  
     it("updates value when input changes", async () => {
+        const formModel = store.formModel as TestFormModel;
+        expect(formModel).toBeDefined();
+
         const wrapper = mount(FieldString, {
             global: { plugins: [pinia, router] },
-            props: { fieldModel: <FieldModel<FieldType.String>>store.formModel?.pages
-                        .find(page => page.id === "testPage")!.sections
-                        .find(section => section.id === "testSection")!.fields
-                        .find(field => field.id === "testField1") }
+            props: { fieldModel: formModel?.testPage.testSection.testField1 }
         });
         const input = wrapper.find("input");
         await input.setValue("test");

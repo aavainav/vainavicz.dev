@@ -13,17 +13,20 @@ export class SecondPageModel extends PageModel implements ISecondPage {
         return "demoForm.pages.secondPage";
     }
 
-    static create(name: string, title: string, isDefault: boolean): SecondPageModel {
+    get headerSection(): HeaderSectionModel {
+        return this.sections["headerSection"] as HeaderSectionModel;
+    }
+
+    static create(title: string, isDefault: boolean): SecondPageModel {
         return PageModel.initialize<SecondPageModel>(
             SecondPageModel,
             { 
-                name, 
                 title,
                 isDefault,
                 pageNumber: 1,
-                sections: [
-                    HeaderSectionModel.create("headerSection", "Header Section")
-                ]
+                sections: { 
+                    headerSection: HeaderSectionModel.create("Header Section")
+                }
             }
         );
     }
