@@ -3,10 +3,9 @@
         <slot />
     </div>
     <div v-else>
-        <div class="error">
-            <h2>Error</h2>
-            <p>An unexpected error occurred. Please try again later.</p>
-        </div>
+        <span class="text-danger fst-italic">
+            <i class="bi bi-exclamation-circle"></i> Error! Field model is undefined.
+        </span>
     </div>
 </template>
 

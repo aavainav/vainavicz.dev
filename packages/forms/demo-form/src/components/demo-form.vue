@@ -2,10 +2,10 @@
 <template>
     <FormContainer>
         <component
-            v-for="page in formStore.formModel?.pages"
+            v-for="[key, page] in Object.entries(formStore.formModel?.pages ?? {})"
             :key="page.id"
-            :is="pageComponentMap[page.name]?.component"
-            v-bind="{ [pageComponentMap[page.name]?.propName]: page }" />
+            :is="pageComponentMap[key]?.component"
+            v-bind="{ [pageComponentMap[key]?.propName]: page }" />
     </FormContainer>
 </template>
 

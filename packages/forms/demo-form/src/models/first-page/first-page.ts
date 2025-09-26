@@ -15,6 +15,18 @@ export class FirstPageModel extends PageModel {
         return "demoForm.pages.firstPage";
     }
 
+    get headerSection(): HeaderSectionModel {
+        return this.sections.headerSection as HeaderSectionModel;
+    }
+
+    get personSection(): PersonSectionModel {
+        return this.sections.personSection as PersonSectionModel;
+    }
+
+    get vehicleSection(): VehicleSectionModel {
+        return this.sections.vehicleSection as VehicleSectionModel;
+    }
+
     static create(title: string, isDefault: boolean): FirstPageModel {
         return PageModel.initialize<FirstPageModel>(
             FirstPageModel,
