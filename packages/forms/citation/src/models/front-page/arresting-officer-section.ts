@@ -16,20 +16,43 @@ export class ArrestingOfficerSectionModel extends SectionModel implements IArres
         return "demoForm.pages.firstPage.sections.arrestingOfficerSection";
     }
 
-    static create(name: string, title: string): ArrestingOfficerSectionModel {
+    get name(): FieldModel<FieldType.String> {
+        return this.fields.name as FieldModel<FieldType.String>;
+    }
+
+    get rank(): FieldModel<FieldType.String> {
+        return this.fields.rank as FieldModel<FieldType.String>;
+    }
+
+    get sccjaOfficerNumber(): FieldModel<FieldType.String> {
+        return this.fields.sccjaOfficerNumber as FieldModel<FieldType.String>;
+    }
+
+    get bailDeposited(): FieldModel<FieldType.String> {
+        return this.fields.bailDeposited as FieldModel<FieldType.String>;
+    }
+
+    get dateOfArrest(): FieldModel<FieldType.String> {
+        return this.fields.dateOfArrest as FieldModel<FieldType.String>;
+    }
+
+    get bondAmountRequested(): FieldModel<FieldType.String> {
+        return this.fields.bondAmountRequested as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): ArrestingOfficerSectionModel {
         return SectionModel.initialize<ArrestingOfficerSectionModel>(
             ArrestingOfficerSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "name", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "rank", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "sccjaOfficerNumber", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "bailDeposited", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "dateOfArrest", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "bondAmountRequested", title: "", type: FieldType.String })
-                ] 
+                fields: {
+                    name: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    rank: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    sccjaOfficerNumber: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    bailDeposited: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    dateOfArrest: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    bondAmountRequested: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                }
             }
         );
     }

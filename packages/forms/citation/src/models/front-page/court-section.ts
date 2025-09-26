@@ -16,21 +16,48 @@ export class CourtSectionModel extends SectionModel implements ICourtSection {
         return "demoForm.pages.firstPage.sections.courtSection";
     }
 
-    static create(name: string, title: string): CourtSectionModel {
+    get courtName(): FieldModel<FieldType.String> {
+        return this.fields.courtName as FieldModel<FieldType.String>;
+    }
+
+    get streetAddress(): FieldModel<FieldType.String> {
+        return this.fields.streetAddress as FieldModel<FieldType.String>;
+    }
+
+    get dateOfTrial(): FieldModel<FieldType.String> {
+        return this.fields.dateOfTrial as FieldModel<FieldType.String>;
+    }
+
+    get timeOfTrial(): FieldModel<FieldType.String> {
+        return this.fields.timeOfTrial as FieldModel<FieldType.String>;
+    }
+
+    get city(): FieldModel<FieldType.String> {
+        return this.fields.city as FieldModel<FieldType.String>;
+    }
+
+    get state(): FieldModel<FieldType.String> {
+        return this.fields.state as FieldModel<FieldType.String>;
+    }
+
+    get zip(): FieldModel<FieldType.String> {
+        return this.fields.zip as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): CourtSectionModel {
         return SectionModel.initialize<CourtSectionModel>(
             CourtSectionModel,
-            { 
-                name, 
-                title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "courtName", title: "Name of Trial Court", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "streetAddress", title: "Street", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "dateOfTrial", title: "Date of Trial", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "timeOfTrial", title: "Time of Trial", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "city", title: "City", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "state", title: "State", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "zip", title: "Zip Code", type: FieldType.String })
-                ] 
+            {
+                title,
+                fields: {
+                    courtName: FieldModel.initialize<FieldType.String>({ title: "Name of Trial Court", type: FieldType.String }),
+                    streetAddress: FieldModel.initialize<FieldType.String>({ title: "Street", type: FieldType.String }),
+                    dateOfTrial: FieldModel.initialize<FieldType.String>({ title: "Date of Trial", type: FieldType.String }),
+                    timeOfTrial: FieldModel.initialize<FieldType.String>({ title: "Time of Trial", type: FieldType.String }),
+                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
+                    state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
+                    zip: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
+                }
             }
         );
     }

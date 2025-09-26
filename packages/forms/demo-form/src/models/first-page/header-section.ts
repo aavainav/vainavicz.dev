@@ -20,27 +20,27 @@ export class HeaderSectionModel extends SectionModel implements IHeaderSection {
     }
 
     get agencyOri(): FieldModel<FieldType.String> {
-        return this.fields["agencyOri"] as FieldModel<FieldType.String>;
+        return this.fields.agencyOri as FieldModel<FieldType.String>;
     }
 
     get agencyName(): FieldModel<FieldType.String> {
-        return this.fields["agencyName"] as FieldModel<FieldType.String>;
+        return this.fields.agencyName as FieldModel<FieldType.String>;
     }
 
     get location(): FieldModel<FieldType.String> {
-        return this.fields["location"] as FieldModel<FieldType.String>;
+        return this.fields.location as FieldModel<FieldType.String>;
     }
 
     get township(): FieldModel<FieldType.Boolean> {
-        return this.fields["township"] as FieldModel<FieldType.Boolean>;
+        return this.fields.township as FieldModel<FieldType.Boolean>;
     }
 
     get county(): FieldModel<FieldType.Boolean> {
-        return this.fields["county"] as FieldModel<FieldType.Boolean>;
+        return this.fields.county as FieldModel<FieldType.Boolean>;
     }
 
     get city(): FieldModel<FieldType.Boolean> {
-        return this.fields["city"] as FieldModel<FieldType.Boolean>;
+        return this.fields.city as FieldModel<FieldType.Boolean>;
     }
     
     static create(title: string): HeaderSectionModel {

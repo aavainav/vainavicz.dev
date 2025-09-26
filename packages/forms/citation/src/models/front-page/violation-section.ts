@@ -16,22 +16,53 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
         return "demoForm.pages.firstPage.sections.violationSection";
     }
 
-    static create(name: string, title: string): ViolationSectionModel {
+    get sectionNumber(): FieldModel<FieldType.String> {
+        return this.fields.sectionNumber as FieldModel<FieldType.String>;
+    }
+
+    get violation(): FieldModel<FieldType.String> {
+        return this.fields.violation as FieldModel<FieldType.String>;
+    }
+
+    get courtAppearanceRequiredYes(): FieldModel<FieldType.Boolean> {
+        return this.fields.courtAppearanceRequiredYes as FieldModel<FieldType.Boolean>;
+    }
+
+    get courtAppearanceRequiredNo(): FieldModel<FieldType.Boolean> {
+        return this.fields.courtAppearanceRequiredNo as FieldModel<FieldType.Boolean>;
+    }
+
+    get dateOfViolation(): FieldModel<FieldType.String> {
+        return this.fields.dateOfViolation as FieldModel<FieldType.String>;
+    }
+
+    get timeOfViolation(): FieldModel<FieldType.String> {
+        return this.fields.timeOfViolation as FieldModel<FieldType.String>;
+    }
+
+    get scPoints(): FieldModel<FieldType.String> {
+        return this.fields.scPoints as FieldModel<FieldType.String>;
+    }
+
+    get bloodAlcoholLevel(): FieldModel<FieldType.String> {
+        return this.fields.bloodAlcoholLevel as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): ViolationSectionModel {
         return SectionModel.initialize<ViolationSectionModel>(
             ViolationSectionModel,
-            { 
-                name, 
+            {
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "sectionNumber", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "violation", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "courtAppearanceRequiredYes", title: "", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "courtAppearanceRequiredNo", title: "", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.String>({ name: "dateOfViolation", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "timeOfViolation", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "scPoints", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "bloodAlcoholLevel", title: "", type: FieldType.String })
-                ] 
+                fields: {
+                    sectionNumber: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    violation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    courtAppearanceRequiredYes: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
+                    courtAppearanceRequiredNo: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
+                    dateOfViolation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    timeOfViolation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    scPoints: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    bloodAlcoholLevel: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                }
             }
         );
     }

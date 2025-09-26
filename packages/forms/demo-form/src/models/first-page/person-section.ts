@@ -18,19 +18,19 @@ export class PersonSectionModel extends SectionModel implements IPersonSection {
     }
 
     get firstName(): FieldModel<FieldType.String> {
-        return this.fields["firstName"] as FieldModel<FieldType.String>;
+        return this.fields.firstName as FieldModel<FieldType.String>;
     }
 
     get lastName(): FieldModel<FieldType.String> {
-        return this.fields["lastName"] as FieldModel<FieldType.String>;
+        return this.fields.lastName as FieldModel<FieldType.String>;
     }
 
     get dateOfBirth(): FieldModel<FieldType.String> {
-        return this.fields["dateOfBirth"] as FieldModel<FieldType.String>;
+        return this.fields.dateOfBirth as FieldModel<FieldType.String>;
     }
 
     get race(): FieldModel<FieldType.Dropdown> {
-        return this.fields["race"] as FieldModel<FieldType.Dropdown>;
+        return this.fields.race as FieldModel<FieldType.Dropdown>;
     }
 
     static create(title: string): PersonSectionModel {

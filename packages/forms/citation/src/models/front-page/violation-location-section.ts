@@ -16,19 +16,38 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
         return "demoForm.pages.firstPage.sections.violationLocationSection";
     }
 
-    static create(name: string, title: string): ViolationLocationSectionModel {
+    get location(): FieldModel<FieldType.String> {
+        return this.fields.location as FieldModel<FieldType.String>;
+    }
+
+    get county(): FieldModel<FieldType.String> {
+        return this.fields.county as FieldModel<FieldType.String>;
+    }
+
+    get latitude(): FieldModel<FieldType.String> {
+        return this.fields.latitude as FieldModel<FieldType.String>;
+    }
+
+    get longitude(): FieldModel<FieldType.String> {
+        return this.fields.longitude as FieldModel<FieldType.String>;
+    }
+
+    get city(): FieldModel<FieldType.String> {
+        return this.fields.city as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): ViolationLocationSectionModel {
         return SectionModel.initialize<ViolationLocationSectionModel>(
             ViolationLocationSectionModel,
-            { 
-                name, 
-                title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "location", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "county", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "latitude", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "longitude", title: "", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "city", title: "", type: FieldType.String })
-                ] 
+            {
+                title,
+                fields: {
+                    location: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    county: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    latitude: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    longitude: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    city: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                }
             }
         );
     }

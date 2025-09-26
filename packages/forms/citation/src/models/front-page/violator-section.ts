@@ -17,27 +17,25 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
         return "demoForm.pages.firstPage.sections.violatorSection";
     }
 
-    static create(name: string, title: string): ViolatorSectionModel {
+    static create(title: string): ViolatorSectionModel {
         return SectionModel.initialize<ViolatorSectionModel>(
             ViolatorSectionModel,
             {
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "firstName", title: "First Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
-                    FieldModel.initialize<FieldType.String>({ name: "middleName", title: "Middle Name", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "lastName", title: "Last Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
-                    FieldModel.initialize<FieldType.String>({ name: "streetAddress", title: "Street Address", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "city", title: "City", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "state", title: "State", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "zipCode", title: "Zip Code", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "driverLicenseState", title: "DL State", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "driverLicenseNumber", title: "Driver's License No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "driverLicenseClass", title: "Class", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "commercialDriverLicenseYes", title: "Yes", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "commercialDriverLicenseNo", title: "No", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Dropdown>({
-                        name: "race",
+                fields: {
+                    firstName: FieldModel.initialize<FieldType.String>({ title: "First Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
+                    middleName: FieldModel.initialize<FieldType.String>({ title: "Middle Name", type: FieldType.String }),
+                    lastName: FieldModel.initialize<FieldType.String>({ title: "Last Name", type: FieldType.String, rules: [ new RequiredFieldRule() ] }),
+                    streetAddress: FieldModel.initialize<FieldType.String>({ title: "Street Address", type: FieldType.String }),
+                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
+                    state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
+                    zipCode: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String }),
+                    driverLicenseState: FieldModel.initialize<FieldType.String>({ title: "DL State", type: FieldType.String }),
+                    driverLicenseNumber: FieldModel.initialize<FieldType.String>({ title: "Driver's License No.", type: FieldType.String }),
+                    driverLicenseClass: FieldModel.initialize<FieldType.String>({ title: "Class", type: FieldType.String }),
+                    commercialDriverLicenseYes: FieldModel.initialize<FieldType.Boolean>({ title: "Yes", type: FieldType.Boolean }),
+                    commercialDriverLicenseNo: FieldModel.initialize<FieldType.Boolean>({ title: "No", type: FieldType.Boolean }),
+                    race: FieldModel.initialize<FieldType.Dropdown>({
                         title: "Race", 
                         type: FieldType.Dropdown,
                         rules: [ new RequiredFieldRule() ], 
@@ -51,8 +49,7 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
                             { code: "U", description: "Unknown" }
                         ]
                     }),
-                    FieldModel.initialize<FieldType.Dropdown>({
-                        name: "sex",
+                    sex: FieldModel.initialize<FieldType.Dropdown>({
                         title: "Sex", 
                         type: FieldType.Dropdown,
                         rules: [ new RequiredFieldRule() ], 
@@ -63,12 +60,12 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
                             { code: "U", description: "Unknown" }
                         ]
                     }),
-                    FieldModel.initialize<FieldType.String>({ name: "dateOfBirth", title: "Birth Date", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "height", title: "Hgt.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "weight", title: "Wgt.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "hairColor", title: "Hair", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "eyeColor", title: "Eyes", type: FieldType.String })
-                ] 
+                    dateOfBirth: FieldModel.initialize<FieldType.String>({ title: "Birth Date", type: FieldType.String }),
+                    height: FieldModel.initialize<FieldType.String>({ title: "Hgt.", type: FieldType.String }),
+                    weight: FieldModel.initialize<FieldType.String>({ title: "Wgt.", type: FieldType.String }),
+                    hairColor: FieldModel.initialize<FieldType.String>({ title: "Hair", type: FieldType.String }),
+                    eyeColor: FieldModel.initialize<FieldType.String>({ title: "Eyes", type: FieldType.String })
+                }
             }
         );
     }

@@ -16,15 +16,18 @@ export class FooterSectionModel extends SectionModel implements IFooterSection {
         return "demoForm.pages.firstPage.sections.footerSection";
     }
 
-    static create(name: string, title: string): FooterSectionModel {
+    get ticketNumber(): FieldModel<FieldType.String> {
+        return this.fields.ticketNumber as FieldModel<FieldType.String>;
+    }
+
+    static create(title: string): FooterSectionModel {
         return SectionModel.initialize<FooterSectionModel>(
             FooterSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "ticketNumber", title: "Veh. Lic. No.", type: FieldType.String })
-                ] 
+                fields: {
+                    ticketNumber: FieldModel.initialize<FieldType.String>({ title: "Ticket #", type: FieldType.String })
+                }
             }
         );
     }

@@ -15,19 +15,30 @@ export class FrontPageModel extends PageModel {
         return "citationForm.pages.frontPage";
     }
 
-    static create(name: string, title: string, isDefault?: boolean): FrontPageModel {
+    get headerSection(): HeaderSectionModel {
+        return this.sections.headerSection as HeaderSectionModel;
+    }
+
+    get violatorSection(): ViolatorSectionModel {
+        return this.sections.violatorSection as ViolatorSectionModel;
+    }
+
+    get vehicleSection(): VehicleSectionModel {
+        return this.sections.vehicleSection as VehicleSectionModel;
+    }
+
+    static create(title: string, isDefault?: boolean): FrontPageModel {
         return PageModel.initialize<FrontPageModel>(
             FrontPageModel,
             {
-                name: name, 
                 title: title,
                 isDefault: isDefault,
                 pageNumber: 1,
-                sections: [
-                    HeaderSectionModel.create("headerSection", "Header Section"),
-                    ViolatorSectionModel.create("violatorSection", "Violator Section"),
-                    VehicleSectionModel.create("vehicleSection", "Vehicle Section")
-                ]
+                sections: {
+                    headerSection: HeaderSectionModel.create("Header Section"),
+                    violatorSection: ViolatorSectionModel.create("Violator Section"),
+                    vehicleSection: VehicleSectionModel.create("Vehicle Section")
+                }
             }
         );
     }

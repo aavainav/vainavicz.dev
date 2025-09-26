@@ -18,6 +18,14 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 
+    get vehicleModel(): FieldModel<FieldType.Dropdown> {
+        return this.fields.vehicleModel as FieldModel<FieldType.Dropdown>;
+    }
+
+    get vehicleMake(): FieldModel<FieldType.Dropdown> {
+        return this.fields.vehicleMake as FieldModel<FieldType.Dropdown>;
+    }
+
     static create(title: string): VehicleSectionModel {
         const vehicleModelField = FieldModel.initialize<FieldType.Dropdown>({
             title: "Vehicle Model", 

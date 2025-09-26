@@ -16,21 +16,15 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
         return "demoForm.pages.firstPage.sections.vehicleSection";
     }
 
-    get vehicleField() : FieldModel<FieldType.String> | undefined {
-        return this.fields.find(field => field.name === 'vehicle') as FieldModel<FieldType.String> | undefined;
-    }
-
-    static create(name: string, title: string): VehicleSectionModel {
+    static create(title: string): VehicleSectionModel {
         return SectionModel.initialize<VehicleSectionModel>(
             VehicleSectionModel,
             { 
-                name, 
                 title, 
-                fields: [
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleLicenseNumber", title: "Veh. Lic. No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleState", title: "State", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Dropdown>({
-                        name: "vehicleMake", 
+                fields: {
+                    vehicleLicenseNumber: FieldModel.initialize<FieldType.String>({ title: "Veh. Lic. No.", type: FieldType.String }),
+                    vehicleState: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
+                    vehicleMake: FieldModel.initialize<FieldType.Dropdown>({
                         title: "Make of Veh", 
                         type: FieldType.Dropdown,
                         rules: [],
@@ -42,18 +36,18 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
                             { code: "3", description: "Make 3" }
                         ]
                     }),
-                    FieldModel.initialize<FieldType.String>({ name: "vehicleYear", title: "Year", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "sixteenPassengerVehicle", title: "16 Psgr. Veh.", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "auto", title: "Auto", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "bicycle", title: "Bicycle", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "combination", title: "Combination", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "commercialVehicle", title: "Commercial Vehicle", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "hazardousMaterials", title: "Hazardous Materials", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "moped", title: "Moped", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "motorcycle", title: "Motorcycle", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "pedestrian", title: "Pedestrian", type: FieldType.Boolean }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "other", title: "Other", type: FieldType.Boolean })
-                ] 
+                    vehicleYear: FieldModel.initialize<FieldType.String>({ title: "Year", type: FieldType.String }),
+                    sixteenPassengerVehicle: FieldModel.initialize<FieldType.Boolean>({ title: "16 Psgr. Veh.", type: FieldType.Boolean }),
+                    auto: FieldModel.initialize<FieldType.Boolean>({ title: "Auto", type: FieldType.Boolean }),
+                    bicycle: FieldModel.initialize<FieldType.Boolean>({ title: "Bicycle", type: FieldType.Boolean }),
+                    combination: FieldModel.initialize<FieldType.Boolean>({ title: "Combination", type: FieldType.Boolean }),
+                    commercialVehicle: FieldModel.initialize<FieldType.Boolean>({ title: "Commercial Vehicle", type: FieldType.Boolean }),
+                    hazardousMaterials: FieldModel.initialize<FieldType.Boolean>({ title: "Hazardous Materials", type: FieldType.Boolean }),
+                    moped: FieldModel.initialize<FieldType.Boolean>({ title: "Moped", type: FieldType.Boolean }),
+                    motorcycle: FieldModel.initialize<FieldType.Boolean>({ title: "Motorcycle", type: FieldType.Boolean }),
+                    pedestrian: FieldModel.initialize<FieldType.Boolean>({ title: "Pedestrian", type: FieldType.Boolean }),
+                    other: FieldModel.initialize<FieldType.Boolean>({ title: "Other", type: FieldType.Boolean })
+                }
             }
         );
     }

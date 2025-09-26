@@ -12,16 +12,14 @@ export class NoticePageModel extends PageModel {
         return "citationForm.pages.noticePage";
     }
 
-    static create(name: string, title: string, isDefault?: boolean): NoticePageModel {
+    static create(title: string, isDefault?: boolean): NoticePageModel {
         return PageModel.initialize<NoticePageModel>(
             NoticePageModel,
             {
-                name: name, 
                 title: title,
                 isDefault: isDefault,
                 pageNumber: 2,
-                sections: [
-                ]
+                sections: {}
             }
         );
     }
