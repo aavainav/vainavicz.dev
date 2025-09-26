@@ -53,11 +53,11 @@ export default class FormModel extends EntityModel implements IForm {
 
     removePage(pageId: string): boolean {
         ifNullOrUndefined(pageId, "pageId");
-         
-        const pageIndex = Object.values(this.pages).findIndex(page => page.id === pageId);
-        if (pageIndex === -1) return false;
 
-        delete this.pages[pageId];
+        const pageName = Object.keys(this.pages).find(key => this.pages[key].id === pageId);
+        if (!pageName) return false;
+
+        delete this.pages[pageName];
         return true;
     }
 
