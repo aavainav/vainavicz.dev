@@ -1,11 +1,11 @@
 <template>
     <FormSection>
-        <div class="row g-0">
+        <div class="row row-cols-3 g-0">
             <FieldString :fieldModel="props.sectionModel?.name" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="props.sectionModel?.rank" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="props.sectionModel?.sccjaOfficerNumber" :borderOptions="['border-end-0', 'border-bottom-0']" />
         </div>
-        <div class="row row-cols-2 g-0">
+        <div class="row row-cols-3 g-0">
             <FieldString :fieldModel="props.sectionModel?.bailDeposited" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="props.sectionModel?.dateOfArrest" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="props.sectionModel?.bondAmountRequested" :borderOptions="['border-end-0', 'border-bottom-0']" />

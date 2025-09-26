@@ -46,12 +46,12 @@ export class ArrestingOfficerSectionModel extends SectionModel implements IArres
             { 
                 title, 
                 fields: {
-                    name: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    name: FieldModel.initialize<FieldType.String>({ title: "Name and Rank of Arresting Officer", type: FieldType.String }),
                     rank: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    sccjaOfficerNumber: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    bailDeposited: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    dateOfArrest: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    bondAmountRequested: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                    sccjaOfficerNumber: FieldModel.initialize<FieldType.String>({ title: "SCCJA Officer Number", type: FieldType.String }),
+                    bailDeposited: FieldModel.initialize<FieldType.String>({ title: "Bail Deposited", type: FieldType.String }),
+                    dateOfArrest: FieldModel.initialize<FieldType.String>({ title: "Date of Arrest", type: FieldType.String }),
+                    bondAmountRequested: FieldModel.initialize<FieldType.String>({ title: "Bond Amount Requested", type: FieldType.String })
                 }
             }
         );

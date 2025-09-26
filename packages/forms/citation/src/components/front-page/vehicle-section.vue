@@ -1,10 +1,10 @@
 <template>
     <FormSection>
         <div class="row g-0">
-            <FieldString :fieldModel="props.sectionModel?.vehicleLicenseNumber" :borderOptions="['border-end-0', 'border-bottom-0']" />
-            <FieldString :fieldModel="props.sectionModel?.vehicleState" :borderOptions="['border-end-0', 'border-bottom-0']" />
-            <FieldDropdown :fieldModel="props.sectionModel?.vehicleMake" />
-            <FieldString :fieldModel="props.sectionModel?.vehicleYear" :borderOptions="['border-end-0', 'border-bottom-0']" />
+            <FieldString :fieldModel="props.sectionModel?.vehicleLicenseNumber" :borderOptions="['col-2', 'border-end-0', 'border-bottom-0']" />
+            <FieldString :fieldModel="props.sectionModel?.vehicleState" :borderOptions="['col-2', 'border-end-0', 'border-bottom-0']" />
+            <FieldDropdown :fieldModel="props.sectionModel?.vehicleMake" :borderOptions="['col-2', 'border-end-0', 'border-bottom-0']" />
+            <FieldString :fieldModel="props.sectionModel?.vehicleYear" :borderOptions="['col-2', 'border-end-0', 'border-bottom-0']" />
             <div class="container-fluid">
                 <div class="row row-cols-5 g-0">
                     <FieldBoolean :fieldModel="props.sectionModel?.sixteenPassengerVehicle" />

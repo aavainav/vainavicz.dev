@@ -54,14 +54,14 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
             {
                 title, 
                 fields: {
-                    sectionNumber: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    description: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    courtAppearanceRequiredYes: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
-                    courtAppearanceRequiredNo: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
-                    dateOfViolation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    timeOfViolation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    scPoints: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    bloodAlcoholLevel: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                    sectionNumber: FieldModel.initialize<FieldType.String>({ title: "Violation Section No.", type: FieldType.String }),
+                    description: FieldModel.initialize<FieldType.String>({ title: "Violation - Court Appearance Required", type: FieldType.String }),
+                    courtAppearanceRequiredYes: FieldModel.initialize<FieldType.Boolean>({ title: "Yes", type: FieldType.Boolean }),
+                    courtAppearanceRequiredNo: FieldModel.initialize<FieldType.Boolean>({ title: "No", type: FieldType.Boolean }),
+                    dateOfViolation: FieldModel.initialize<FieldType.String>({ title: "Date of Violation", type: FieldType.String }),
+                    timeOfViolation: FieldModel.initialize<FieldType.String>({ title: "Time of Viol.", type: FieldType.String }),
+                    scPoints: FieldModel.initialize<FieldType.String>({ title: "SC Points", type: FieldType.String }),
+                    bloodAlcoholLevel: FieldModel.initialize<FieldType.String>({ title: "B.A. Level", type: FieldType.String })
                 }
             }
         );

@@ -42,11 +42,11 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
             {
                 title,
                 fields: {
-                    location: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    county: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    latitude: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    longitude: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    city: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String })
+                    location: FieldModel.initialize<FieldType.String>({ title: "Violation Location", type: FieldType.String }),
+                    county: FieldModel.initialize<FieldType.String>({ title: "County", type: FieldType.String }),
+                    latitude: FieldModel.initialize<FieldType.String>({ title: "Lat", type: FieldType.String }),
+                    longitude: FieldModel.initialize<FieldType.String>({ title: "Long", type: FieldType.String }),
+                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String })
                 }
             }
         );

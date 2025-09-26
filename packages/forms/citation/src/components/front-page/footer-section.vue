@@ -1,7 +1,7 @@
 <template>
     <FormSection>
-        <div class="row g-0">
-            <p>
+        <div class="row border border-dark border-bottom-0 p-3 g-0">
+            <p class="text-uppercase">
                 Present this summons to the trial court shown above <br />
                 be sure you understand from the arresting officer the exact time <br />
                 and before whom you are to appear. If this ticket is written for a <br />
@@ -14,7 +14,7 @@
                 the suspension of your driver's license by your home state. You are <br />
                 required by law to appear in court for certain offenses.
             </p>
-            <p>See important information on the reverse side of this ticket.</p>
+            <p class="text-uppercase m-0">See important information on the reverse side of this ticket.</p>
         </div>
         <div class="row g-0">
             <FieldString :fieldModel="props.sectionModel?.ticketNumber" :borderOptions="['border-end-0', 'border-bottom-0']" />
@@ -32,3 +32,9 @@ interface IFooterSectionProps {
 
 const props = defineProps<IFooterSectionProps>();
 </script>
+
+<style scoped>
+p {
+    font-size: 0.65rem;
+}
+</style>
