@@ -14,18 +14,19 @@
             <FieldString :fieldModel="stateField" :borderOptions="['col-2', 'border-start-0', 'border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="zipCodeField" :borderOptions="['col-2', 'border-start-0', 'border-bottom-0']" />
         </div>
-        <div class="row row-cols-5 g-0">   
+        <div class="row row-cols-4 g-0">   
             <FieldString :fieldModel="driverLicenseStateField" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="driverLicenseNumberField" />
-            <FieldBoolean :fieldModel="driverLicenseNoneField" :borderOptions="['border-0']" />
             <FieldString :fieldModel="driverLicenseClassField" />
-            <div>
-                <span>CDL</span>
-                <FieldBoolean :fieldModel="commercialDriverLicenseYesField" :borderOptions="['border-0']" />
-                <FieldBoolean :fieldModel="commercialDriverLicenseNoField" :borderOptions="['border-0']" />
+            <div class="border">
+                <span class="fs-6">CDL</span>
+                <div class="d-flex justify-content-evenly">
+                    <FieldBoolean :fieldModel="commercialDriverLicenseYesField" :borderOptions="['border-0']" />
+                    <FieldBoolean :fieldModel="commercialDriverLicenseNoField" :borderOptions="['border-0']" />
+                </div>
             </div>
         </div>
-        <div class="row g-0">
+        <div class="row row-cols-7 g-0">
             <FieldDropdown :fieldModel="raceField" />
             <FieldDropdown :fieldModel="sexField" :borderOptions="['border-end-0', 'border-bottom-0']" />
             <FieldString :fieldModel="dateOfBirthField" />
@@ -65,7 +66,6 @@ const zipCodeField = props.sectionModel?.fields.find(field => field.name === 'zi
 
 const driverLicenseStateField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseState') as FieldModel<FieldType.String> | undefined;
 const driverLicenseNumberField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseNumber') as FieldModel<FieldType.String> | undefined;
-const driverLicenseNoneField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseNone') as FieldModel<FieldType.Boolean> | undefined;
 const driverLicenseClassField = props.sectionModel?.fields.find(field => field.name === 'driverLicenseClass') as FieldModel<FieldType.String> | undefined;
 const commercialDriverLicenseYesField = props.sectionModel?.fields.find(field => field.name === 'commercialDriverLicenseYes') as FieldModel<FieldType.Boolean> | undefined;
 const commercialDriverLicenseNoField = props.sectionModel?.fields.find(field => field.name === 'commercialDriverLicenseNo') as FieldModel<FieldType.Boolean> | undefined;

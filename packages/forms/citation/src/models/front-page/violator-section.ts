@@ -33,7 +33,6 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
                     FieldModel.initialize<FieldType.String>({ name: "zipCode", title: "Zip Code", type: FieldType.String }),
                     FieldModel.initialize<FieldType.String>({ name: "driverLicenseState", title: "DL State", type: FieldType.String }),
                     FieldModel.initialize<FieldType.String>({ name: "driverLicenseNumber", title: "Driver's License No.", type: FieldType.String }),
-                    FieldModel.initialize<FieldType.Boolean>({ name: "driverLicenseNone", title: "None", type: FieldType.Boolean }),
                     FieldModel.initialize<FieldType.String>({ name: "driverLicenseClass", title: "Class", type: FieldType.String }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "commercialDriverLicenseYes", title: "Yes", type: FieldType.Boolean }),
                     FieldModel.initialize<FieldType.Boolean>({ name: "commercialDriverLicenseNo", title: "No", type: FieldType.Boolean }),
