@@ -1,7 +1,7 @@
 <template>
     <Page :page="props.noticePageModel" :formType="FormType.Citation">
-        <div class="border border-dark p-2">
-            <h6 class="text-center">NOTICE</h6>
+        <div class="border border-dark p-3">
+            <h6 class="text-center ">NOTICE</h6>
             <p class="text-uppercase">
                 The primary aim of traffic law enforcement is to reduce traffic accidents, injuries and deaths through fair, impartial, and reasonable
                 enforcement of the laws.
@@ -9,15 +9,15 @@
             <p>
                 You must settle the case hereby made against you in one of the following ways:
             </p>
-            <div>
-                <span>1)</span>
+            <div class="d-flex me-2">
+                <span class="me-3">1)</span>
                 <p>
                     You must appear in court at the appointed time with your south carolina driver's license if indicated in 
                     the violation block on the front side of the summons.
                 </p>
             </div>
-            <div>
-                <span>2)</span>
+            <div class="d-flex me-2">
+                <span class="me-3">2)</span>
                 <p>
                     You may post a cash bond with the appropriate trial court prior to the assigned date of trial. If you decide to mail in your bond
                     rather than go to the office, MAIL MONEY ORDER, CASHIER'S CHECK, OR CERTIFIED CHECK DIRECTLY TO THE TRIAL COURT OFFICE BEFORE WHOM
@@ -25,15 +25,15 @@
                     Be sure to enclose with the bond the arresting officer's name and the summons number.
                 </p>
             </div>
-            <div>
-                <span>3)</span>
+            <div class="d-flex">
+                <span class="me-3">3)</span>
                 <p>
                     If the court appearance is not mandatory, you may pay your fine online with a credit card for citations issued in participating counties.
                     Go to https://sc.gov/court-payments to determine if online payments are available in the county the citation was issued.
                 </p>
             </div>
-            <div>
-                <span>4)</span>
+            <div class="d-flex me-2">
+                <span class="me-3">4)</span>
                 <p>
                     You may appear in court on the assigned date and time and have a trial conducted by the Trial Judge.
                 </p>

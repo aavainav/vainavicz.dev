@@ -20,8 +20,8 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
         return this.fields.sectionNumber as FieldModel<FieldType.String>;
     }
 
-    get violation(): FieldModel<FieldType.String> {
-        return this.fields.violation as FieldModel<FieldType.String>;
+    get description(): FieldModel<FieldType.String> {
+        return this.fields.description as FieldModel<FieldType.String>;
     }
 
     get courtAppearanceRequiredYes(): FieldModel<FieldType.Boolean> {
@@ -55,7 +55,7 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
                 title, 
                 fields: {
                     sectionNumber: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    violation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
+                    description: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
                     courtAppearanceRequiredYes: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
                     courtAppearanceRequiredNo: FieldModel.initialize<FieldType.Boolean>({ title: "", type: FieldType.Boolean }),
                     dateOfViolation: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),

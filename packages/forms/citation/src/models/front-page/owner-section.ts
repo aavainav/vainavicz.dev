@@ -28,8 +28,8 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSection {
         return this.fields.lastName as FieldModel<FieldType.String>;
     }
 
-    get address(): FieldModel<FieldType.String> {
-        return this.fields.address as FieldModel<FieldType.String>;
+    get streetAddress(): FieldModel<FieldType.String> {
+        return this.fields.streetAddress as FieldModel<FieldType.String>;
     }
 
     get city(): FieldModel<FieldType.String> {
@@ -40,8 +40,8 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSection {
         return this.fields.state as FieldModel<FieldType.String>;
     }
 
-    get zip(): FieldModel<FieldType.String> {
-        return this.fields.zip as FieldModel<FieldType.String>;
+    get zipCode(): FieldModel<FieldType.String> {
+        return this.fields.zipCode as FieldModel<FieldType.String>;
     }
 
     static create(title: string): OwnerSectionModel {
@@ -50,13 +50,13 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSection {
             {
                 title,
                 fields: {
-                    firstName: FieldModel.initialize<FieldType.String>({ title: "Owner Name", type: FieldType.String }),
-                    middleName: FieldModel.initialize<FieldType.String>({ title: "Owner Middle Name", type: FieldType.String }),
-                    lastName: FieldModel.initialize<FieldType.String>({ title: "Owner Last Name", type: FieldType.String }),
-                    address: FieldModel.initialize<FieldType.String>({ title: "Owner Address", type: FieldType.String }),
-                    city: FieldModel.initialize<FieldType.String>({ title: "Owner City", type: FieldType.String }),
-                    state: FieldModel.initialize<FieldType.String>({ title: "Owner State", type: FieldType.String }),
-                    zip: FieldModel.initialize<FieldType.String>({ title: "Owner Zip", type: FieldType.String })
+                    firstName: FieldModel.initialize<FieldType.String>({ title: "Vehicle Owner First Name", type: FieldType.String }),
+                    middleName: FieldModel.initialize<FieldType.String>({ title: "Middle Name", type: FieldType.String }),
+                    lastName: FieldModel.initialize<FieldType.String>({ title: "Last Name", type: FieldType.String }),
+                    streetAddress: FieldModel.initialize<FieldType.String>({ title: "Owner Street", type: FieldType.String }),
+                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
+                    state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
+                    zipCode: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
                 }
             }
         );

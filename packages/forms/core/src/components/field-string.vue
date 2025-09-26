@@ -84,7 +84,7 @@ const formStore = useFormStore();
     box-shadow: inset 0 0 4px #42a4ff;
 }
 
-.form-control.is-invalid:focus {
+.form-control.is-invalid {
     box-shadow: inset 0 0 4px #e94444;
 }
 </style>

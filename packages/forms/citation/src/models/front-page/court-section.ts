@@ -40,8 +40,8 @@ export class CourtSectionModel extends SectionModel implements ICourtSection {
         return this.fields.state as FieldModel<FieldType.String>;
     }
 
-    get zip(): FieldModel<FieldType.String> {
-        return this.fields.zip as FieldModel<FieldType.String>;
+    get zipCode(): FieldModel<FieldType.String> {
+        return this.fields.zipCode as FieldModel<FieldType.String>;
     }
 
     static create(title: string): CourtSectionModel {
@@ -56,7 +56,7 @@ export class CourtSectionModel extends SectionModel implements ICourtSection {
                     timeOfTrial: FieldModel.initialize<FieldType.String>({ title: "Time of Trial", type: FieldType.String }),
                     city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
                     state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
-                    zip: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
+                    zipCode: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
                 }
             }
         );

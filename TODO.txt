@@ -24,6 +24,7 @@
 21. Add mapping for each report.
 22. Add watermarks.
 23. Add side by side.
+24. Think about a centeralized css stylesheet.
 
 LOW PRIORITY
 1. Fix tooltips
