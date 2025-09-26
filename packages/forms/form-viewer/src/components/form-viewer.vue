@@ -4,7 +4,11 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-2 border-end">placeholder for additional actions</div>
-                    <component class="col" :is="formComponent?.component" v-bind="formComponent?.props" />
+                    <div class="col">
+                        <!-- TODO: Make Notification dynamic -->
+                        <Notification class="mt-3 mb-0" message="Form loaded successfully" type="success" />
+                        <component :is="formComponent?.component" v-bind="formComponent?.props" />
+                    </div>
                     <div class="col-2 ps-0 pe-0 border-start">                  
                         <ViolationHelper />
                     </div>
@@ -34,6 +38,7 @@ import { DemoFormModel, formConfiguration } from "@forms/demo-form";
 // ...import other form components
 import NotFound from "./not-found.vue";
 import ViolationHelper from "./violation-helper/violation-helper.vue";
+import Notification from "./notifications/notification.vue";
 
 console.log("Getting stores and route info...");
 
