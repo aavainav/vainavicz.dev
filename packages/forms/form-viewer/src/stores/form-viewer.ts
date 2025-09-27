@@ -2,6 +2,10 @@ import { defineStore } from "pinia";
 import { IFormConfiguration, ifObjectEmpty } from "@forms/core";
 import NotificationService from "../services/notification-service";
 
+const toggleDataThemeAttribute = (isNightMode: boolean) => {
+    document.documentElement.setAttribute("data-theme", isNightMode ? "night" : "day");
+}
+
 export const useFormViewerStore = defineStore("formViewer", {
     state: () => ({
         formConfiguration: {} as IFormConfiguration,
@@ -14,9 +18,12 @@ export const useFormViewerStore = defineStore("formViewer", {
 
             this.formConfiguration = formConfiguration;
         },
+        initializeTheme() {
+            toggleDataThemeAttribute(this.isNightMode);
+        },
         toggleNightMode() {
             this.isNightMode = !this.isNightMode;
-            document.documentElement.setAttribute("data-theme", this.isNightMode ? "dark" : "light");
+            toggleDataThemeAttribute(this.isNightMode);
         },
         unloadFormViewer() {
             this.formConfiguration = {} as IFormConfiguration;

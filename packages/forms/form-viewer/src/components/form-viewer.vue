@@ -62,6 +62,8 @@ const route = useRoute();
 
 // TODO: How can I handle initialization better?
 onMounted(() => {
+    formViewerStore.initializeTheme();
+
     if (route.params.id && typeof route.params.id === "string") {
         initializeFormForRoute(route.params.id);
     }
@@ -119,7 +121,11 @@ function initializeFormForRoute(id: string) {
 </script>
 
 <style scoped>
-#form-viewer {
-    background-color: #f7f7f7; /* Light gray background */
+html[data-theme="day"] #form-viewer {
+    background-color: #f7f7f7;
+}
+
+html[data-theme="night"] #form-viewer {
+    background-color: #27292b;
 }
 </style>
