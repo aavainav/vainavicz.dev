@@ -18,7 +18,6 @@
 
 <script setup lang="ts">
 // @name Notification
-import { withDefaults, defineProps } from "vue";
 import { NotificationType } from "../../services/notification-service";
 
 interface INotificationProps {

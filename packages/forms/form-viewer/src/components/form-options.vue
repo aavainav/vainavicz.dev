@@ -1,7 +1,8 @@
 <template>
     <div class="position-fixed bottom-0 end-0 m-4 dropup">
+        <DayNightModeButton />
         <button
-            class="btn bg-white shadow rounded-circle"
+            class="btn bg-white shadow rounded-circle ms-2"
             type="button"
             data-bs-toggle="dropdown"
             aria-expanded="false">
@@ -29,6 +30,8 @@
 import { FormModel, useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
 import { NotificationType } from "../services/notification-service";
+
+import DayNightModeButton from "./day-night-mode-button.vue";
 
 interface IFormOptionsProps {
     formModel: FormModel | undefined;

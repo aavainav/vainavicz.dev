@@ -5,7 +5,8 @@ import NotificationService from "../services/notification-service";
 export const useFormViewerStore = defineStore("formViewer", {
     state: () => ({
         formConfiguration: {} as IFormConfiguration,
-        notificationService: new NotificationService()
+        notificationService: new NotificationService(),
+        isNightMode: false
     }),
     actions: {
         initializeFormViewer(formConfiguration: IFormConfiguration) {
@@ -13,12 +14,17 @@ export const useFormViewerStore = defineStore("formViewer", {
 
             this.formConfiguration = formConfiguration;
         },
+        toggleNightMode() {
+            this.isNightMode = !this.isNightMode;
+            document.documentElement.setAttribute("data-theme", this.isNightMode ? "dark" : "light");
+        },
         unloadFormViewer() {
             this.formConfiguration = {} as IFormConfiguration;
         }
     },
     getters: {
         getFormConfiguration: (state) => state.formConfiguration,
+        isInNightMode: (state) => state.isNightMode,
         getNotificationService: (state) => state.notificationService
     }
 });
