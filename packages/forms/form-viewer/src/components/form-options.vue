@@ -16,7 +16,7 @@
                 <a
                     class="dropdown-item"
                     role="button"
-                    @click="action.formAction && props.formModel && action.formAction(props.formModel)">
+                    @click="handleAction(action.formAction, props.formModel)">
                     {{ action.label }}
                 </a>
             </li>
@@ -28,6 +28,7 @@
 // @name FormOptions
 import { FormModel, useFormStore } from "@forms/core";
 import { useFormViewerStore } from "../stores/form-viewer";
+import { NotificationType } from "../services/notification-service";
 
 interface IFormOptionsProps {
     formModel: FormModel | undefined;
@@ -39,5 +40,15 @@ const formStore = useFormStore();
 const formViewerStore = useFormViewerStore();
 
 const formOptionActions = formViewerStore.getFormConfiguration?.actions;
+
+function handleAction(formAction: ((formModel: FormModel) => void) | undefined, formModel: FormModel | undefined) {
+    if (!formAction || !formModel) return;
+    try {
+        formAction(formModel);
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : "Unknown error. Please try again.";
+        formViewerStore.getNotificationService?.notify(errorMessage, NotificationType.Error);
+    }
+}
 </script>
 

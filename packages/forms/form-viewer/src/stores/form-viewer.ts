@@ -1,9 +1,11 @@
 import { defineStore } from "pinia";
 import { IFormConfiguration, ifObjectEmpty } from "@forms/core";
+import NotificationService from "../services/notification-service";
 
 export const useFormViewerStore = defineStore("formViewer", {
     state: () => ({
-        formConfiguration: {} as IFormConfiguration
+        formConfiguration: {} as IFormConfiguration,
+        notificationService: new NotificationService()
     }),
     actions: {
         initializeFormViewer(formConfiguration: IFormConfiguration) {
@@ -16,6 +18,7 @@ export const useFormViewerStore = defineStore("formViewer", {
         }
     },
     getters: {
-        getFormConfiguration: (state) => state.formConfiguration
+        getFormConfiguration: (state) => state.formConfiguration,
+        getNotificationService: (state) => state.notificationService
     }
 });

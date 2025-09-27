@@ -1,12 +1,12 @@
 <template>
     <div 
-        class="alert alert-dismissable rounded-0"
+        class="alert d-flex justify-content-between rounded-0"
         :class="[ 
             {
-                'alert-info': props.type === 'info',
-                'alert-warning': props.type === 'warning',
-                'alert-danger': props.type === 'error',
-                'alert-success': props.type === 'success',
+                'alert-info': props.type === NotificationType.Info,
+                'alert-warning': props.type === NotificationType.Warning,
+                'alert-danger': props.type === NotificationType.Error,
+                'alert-success': props.type === NotificationType.Success,
             },
             props.customClasses
         ]" 
@@ -18,14 +18,16 @@
 
 <script setup lang="ts">
 // @name Notification
+import { withDefaults, defineProps } from "vue";
+import { NotificationType } from "../../services/notification-service";
 
 interface INotificationProps {
     message: string;
-    type: 'info' | 'warning' | 'error' | 'success';
+    type: NotificationType;
     customClasses?: Array<string>;
 }
 
 const props = withDefaults(defineProps<INotificationProps>(), {
-    type: 'info'
+    type: NotificationType.Info
 });
 </script>

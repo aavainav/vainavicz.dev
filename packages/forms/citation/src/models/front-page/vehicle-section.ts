@@ -96,11 +96,11 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
                     sixteenPassengerVehicle: FieldModel.initialize<FieldType.Boolean>({ title: "16 Psgr. Veh.", type: FieldType.Boolean }),
                     auto: FieldModel.initialize<FieldType.Boolean>({ title: "Auto", type: FieldType.Boolean }),
                     bicycle: FieldModel.initialize<FieldType.Boolean>({ title: "Bicycle", type: FieldType.Boolean }),
-                    combination: FieldModel.initialize<FieldType.Boolean>({ title: "Combination", type: FieldType.Boolean }),
-                    commercialVehicle: FieldModel.initialize<FieldType.Boolean>({ title: "Commercial Vehicle", type: FieldType.Boolean }),
-                    hazardousMaterials: FieldModel.initialize<FieldType.Boolean>({ title: "Hazardous Materials", type: FieldType.Boolean }),
+                    combination: FieldModel.initialize<FieldType.Boolean>({ title: "Comb.", type: FieldType.Boolean }),
+                    commercialVehicle: FieldModel.initialize<FieldType.Boolean>({ title: "Comm. Veh.", type: FieldType.Boolean }),
+                    hazardousMaterials: FieldModel.initialize<FieldType.Boolean>({ title: "Haz. Mt.", type: FieldType.Boolean }),
                     moped: FieldModel.initialize<FieldType.Boolean>({ title: "Moped", type: FieldType.Boolean }),
-                    motorcycle: FieldModel.initialize<FieldType.Boolean>({ title: "Motorcycle", type: FieldType.Boolean }),
+                    motorcycle: FieldModel.initialize<FieldType.Boolean>({ title: "Mtrcycle", type: FieldType.Boolean }),
                     pedestrian: FieldModel.initialize<FieldType.Boolean>({ title: "Pedestrian", type: FieldType.Boolean }),
                     other: FieldModel.initialize<FieldType.Boolean>({ title: "Other", type: FieldType.Boolean })
                 }

@@ -28,7 +28,8 @@
       "clean:forms-demo-form": "lerna run clean --scope @forms/demo-form --stream --parallel",
       "clean:mission-control": "lerna run clean --scope @web/mission-control --stream --parallel",
       "dev": "cd ./packages/web/mission-control && yarn run dev",
-      "preview": "cd ./packages/web/mission-control && yarn run preview"
+      "preview": "cd ./packages/web/mission-control && yarn run preview",
+      "test": "vitest"
   },
   "dependencies": {},
   "devDependencies": {

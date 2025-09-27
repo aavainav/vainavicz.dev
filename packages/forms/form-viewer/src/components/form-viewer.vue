@@ -5,8 +5,12 @@
                 <div class="row">
                     <div class="col-2 border-end">placeholder for additional actions</div>
                     <div class="col">
-                        <!-- TODO: Make Notification dynamic -->
-                        <Notification class="mt-3 mb-0" message="Form loaded successfully" type="success" />
+                        <Notification 
+                            v-for="(notification, index) in formViewerStore.getNotificationService?.getNotifications()"
+                            :key="index"
+                            class="mt-3 mb-0"
+                            :message="notification.message"
+                            :type="notification.type" />
                         <component :is="formComponent?.component" v-bind="formComponent?.props" />
                     </div>
                     <div class="col-2 ps-0 pe-0 border-start">                  
