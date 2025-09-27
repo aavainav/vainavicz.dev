@@ -10,8 +10,10 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 // Import forms packages styles
 // TODO: Configure dev environment to handle CSS imports from packages
-//import "@forms/core/dist/style.css";
-//import "@forms/form-viewer/dist/style.css";
+import "@forms/core/dist/style.css";
+import "@forms/form-viewer/dist/style.css";
+
+import "@forms/citation/dist/style.css";
 
 createApp(App)
   .use(router)

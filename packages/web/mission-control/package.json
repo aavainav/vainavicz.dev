@@ -15,6 +15,7 @@
     },
     "dependencies": {
         "@app/workbench": "^1.0.0",
+        "@forms/citation": "^1.0.0",
         "@forms/core": "^1.0.0",
         "@forms/form-viewer": "^1.0.0",
         "@popperjs/core": "^2.11.8",
