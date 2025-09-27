@@ -13,7 +13,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import "@forms/core/dist/style.css";
 import "@forms/form-viewer/dist/style.css";
 
-import "@forms/citation/dist/style.css";
+//import "@forms/citation/dist/style.css";
 
 createApp(App)
   .use(router)
