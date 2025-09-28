@@ -1,0 +1,15 @@
+html[data-theme="night"] #form-viewer {
+    background-color: #27292b;
+}
+
+html[data-theme="night"] #form-options-dropdown {
+    color: #ffffff;
+}
+
+html[data-theme="night"] .list-group-item {
+    background-color: #27292b;
+}
+
+html[data-theme="night"] .list-group-item a {
+    color: #ffffff;
+}

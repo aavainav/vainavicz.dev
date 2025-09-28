@@ -31,7 +31,7 @@ export const useFormViewerStore = defineStore("formViewer", {
     },
     getters: {
         getFormConfiguration: (state) => state.formConfiguration,
+        getNotificationService: (state) => state.notificationService,
         isInNightMode: (state) => state.isNightMode,
-        getNotificationService: (state) => state.notificationService
     }
 });

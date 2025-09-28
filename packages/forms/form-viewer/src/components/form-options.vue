@@ -2,7 +2,9 @@
     <div class="position-fixed bottom-0 end-0 m-4 dropup">
         <DayNightModeButton />
         <button
-            class="btn bg-white shadow rounded-circle ms-2"
+            id="form-options-dropdown"
+            class="btn shadow rounded-circle ms-2"
+            :class="{'btn-light': !formViewerStore.isInNightMode, 'btn-dark': formViewerStore.isInNightMode}"
             type="button"
             data-bs-toggle="dropdown"
             aria-expanded="false">

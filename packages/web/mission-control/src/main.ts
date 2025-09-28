@@ -10,8 +10,9 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 // Import forms packages styles
 // TODO: Configure dev environment to handle CSS imports from packages
-import "@forms/core/dist/style.css";
-import "@forms/form-viewer/dist/style.css";
+// Or, create a separate CSS file that imports all necessary styles
+//import "@forms/core/dist/style.css";
+//import "@forms/form-viewer/dist/style.css";
 
 //import "@forms/citation/dist/style.css";
 
