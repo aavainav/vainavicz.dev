@@ -3,7 +3,7 @@
         <div v-if="formStore.formModel?.id">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-2 border-end">placeholder for additional actions</div>
+                    <div class="col-2 border-end"><NcicSearchWindow /></div>
                     <div class="col">
                         <Notification 
                             v-for="(notification, index) in formViewerStore.getNotificationService?.getNotifications()"
@@ -38,6 +38,8 @@ import FormOptions from "./form-options.vue";
 
 import { CitationFormModel as SouthCarolinaCitationFormModel, formConfiguration as southCarolinaFormConfiguration } from "@forms/citation";
 import { DemoFormModel, formConfiguration } from "@forms/demo-form";
+
+import { NcicSearchWindow } from "@forms/ncic";
 
 // ...import other form components
 import NotFound from "./not-found.vue";
@@ -122,6 +124,6 @@ function initializeFormForRoute(id: string) {
 
 <style scoped>
 #form-viewer {
-    transition: background-color 0.3s ease;
+    transition: background-color 0.2s ease;
 }
 </style>
