@@ -1,3 +1,5 @@
+
+
 html[data-theme="night"] #form-viewer {
     background-color: #27292b;
 }
@@ -5,6 +7,15 @@ html[data-theme="night"] #form-viewer {
 html[data-theme="night"] #form-options-dropdown-button {
     color: #ffffff;
 }
+
+html[data-theme="night"] .border-end {
+    border-right: 1px solid #333333 !important;
+}
+
+html[data-theme="night"] .border-start {
+    border-left: 1px solid #333333 !important;
+}
+
 
 html[data-theme="night"] .dropdown-menu {
     background-color: #27292b;
@@ -21,6 +32,7 @@ html[data-theme="night"] .dropdown-item:hover {
 
 html[data-theme="night"] .list-group-item {
     background-color: #27292b;
+    border-color: #333333;
 }
 
 html[data-theme="night"] .list-group-item:hover {
