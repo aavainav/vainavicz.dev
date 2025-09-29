@@ -122,7 +122,6 @@ function initializeFormForRoute(id: string) {
 
 <style scoped>
 #form-viewer {
-    background-color: #f7f7f7;
     transition: background-color 0.3s ease;
 }
 </style>

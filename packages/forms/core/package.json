@@ -16,10 +16,11 @@
         "./dist/style.css": "./dist/style.css"
     },
     "scripts": {
-        "build": "yarn run build-ts && yarn run copy-vue",
+        "build": "yarn run build-ts && yarn run copy-css && yarn run copy-vue",
         "build-all": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "copy-css": "copyfiles -u 1 ./src/themes/*.css dist",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
         "test": "vitest --environment jsdom",
         "vite-build": "vue-tsc -b . && vite build"

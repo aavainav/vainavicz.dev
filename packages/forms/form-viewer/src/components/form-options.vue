@@ -1,8 +1,8 @@
 <template>
-    <div class="position-fixed bottom-0 end-0 m-4 dropup">
+    <div id="form-options" class="position-fixed bottom-0 end-0 m-4 dropup">
         <DayNightModeButton />
         <button
-            id="form-options-dropdown"
+            id="form-options-dropdown-button"
             class="btn shadow rounded-circle ms-2"
             :class="{'btn-light': !formViewerStore.isInNightMode, 'btn-dark': formViewerStore.isInNightMode}"
             type="button"

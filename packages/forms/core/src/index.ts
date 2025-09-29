@@ -26,3 +26,6 @@ export { default as MaxLengthFieldRule } from "./models/validation/max-length-fi
 export { ifObjectEmpty } from "./utilities/throw";
 
 export { useFormStore } from "./stores/form";
+
+import "./themes/day-theme.css";
+import "./themes/night-theme.css";

@@ -1,7 +1,19 @@
-html[data-theme="day"] #form-options-dropdown {
+html[data-theme="day"] #day-night-mode-button {
+     background-color: #ffffff;
+}
+
+html[data-theme="day"] #form-options-dropdown-button {
     background-color: #ffffff;
+}
+
+html[data-theme="day"] #form-viewer {
+    background-color: #f7f7f7;
 }
 
 html[data-theme="day"] .list-group-item {
     background-color: transparent;
+}
+
+html[data-theme="day"] .list-group-item a {
+    color: #27292b;
 }

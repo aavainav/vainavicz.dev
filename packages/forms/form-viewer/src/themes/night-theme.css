@@ -2,12 +2,29 @@ html[data-theme="night"] #form-viewer {
     background-color: #27292b;
 }
 
-html[data-theme="night"] #form-options-dropdown {
+html[data-theme="night"] #form-options-dropdown-button {
     color: #ffffff;
+}
+
+html[data-theme="night"] .dropdown-menu {
+    background-color: #27292b;
+    border-color: #333333;
+}
+
+html[data-theme="night"] .dropdown-item {
+    color: #ffffff;
+}
+
+html[data-theme="night"] .dropdown-item:hover {
+    background-color: #333333;
 }
 
 html[data-theme="night"] .list-group-item {
     background-color: #27292b;
+}
+
+html[data-theme="night"] .list-group-item:hover {
+    background-color: #333333;
 }
 
 html[data-theme="night"] .list-group-item a {
