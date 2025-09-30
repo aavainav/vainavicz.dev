@@ -14,5 +14,5 @@ interface INcicSearchWindowProps {
     // Define props here as needed
 }
 
-const props = defineProps<INcicSearchWindowProps>();
+defineProps<INcicSearchWindowProps>();
 </script>

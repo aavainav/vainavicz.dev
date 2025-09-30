@@ -1,6 +1,7 @@
 <template>
     <div id="form-options" class="position-fixed bottom-0 end-0 m-4 dropup">
-        <DayNightModeButton />
+        <TicketBookButton />
+        <DayNightModeButton class="ms-2" />
         <button
             id="form-options-dropdown-button"
             class="btn shadow rounded-circle ms-2"
@@ -34,6 +35,7 @@ import { useFormViewerStore } from "../stores/form-viewer";
 import { NotificationType } from "../services/notification-service";
 
 import DayNightModeButton from "./day-night-mode-button.vue";
+import TicketBookButton from "./ticket-book-button.vue";
 
 interface IFormOptionsProps {
     formModel: FormModel | undefined;

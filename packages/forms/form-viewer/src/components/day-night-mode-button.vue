@@ -5,12 +5,12 @@
         :class="{'btn-light': !formViewerStore.isInNightMode, 'btn-dark': formViewerStore.isInNightMode}"
         @click="formViewerStore.toggleNightMode();"
         type="button">
-        <i 
-            class="bi"
-            :class="{
-                'bi-moon-stars': !formViewerStore.isInNightMode,
-                'bi-sun': formViewerStore.isInNightMode
-            }"></i>
+            <i 
+                class="bi"
+                :class="{
+                    'bi-moon-stars': !formViewerStore.isInNightMode,
+                    'bi-sun': formViewerStore.isInNightMode
+                }"></i>
     </button>
 </template>
 

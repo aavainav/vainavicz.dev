@@ -1,13 +1,17 @@
 import { defineStore } from "pinia";
 import TicketBook, { ITicketNumber } from "../models/ticket-book";
+import TicketBookService from "../services/ticket-book-service";
 
 export const useTicketBookStore = defineStore("ticket-book", { 
     state: () => ({
         // TODO: Initialize with actual ticket book data.
-        ticketBook: new TicketBook()
+        ticketBook: new TicketBook(),
+        service: new TicketBookService()
     }),
     actions: {
-        // Define actions for ticket booking here.
+        refreshTicketBook() {
+            this.service.refreshTicketBook(this.ticketBook);
+        }
     },
     getters: {
         getTicketBook: (state) => state.ticketBook,
