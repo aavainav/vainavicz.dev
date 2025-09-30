@@ -3,20 +3,13 @@
         <div class="card-header">Ticket Book</div>
         <div class="card-body overflow-auto">          
             <div class="card-text">
-                <span>Next available ticket: {{ ticketBookStore.getNextAvailableTicketNumber?.formattedNumber }}</span>
-                <ul v-if="ticketBookStore.getTicketCount > 0" class="list-group">
-                    <TicketBookItem 
-                        v-for="(ticketNumber, index) in ticketBookStore.getTicketBook.ticketNumbers" 
-                        :key="index" 
-                        :ticket-number="ticketNumber"
-                    />
-                </ul>
-                <p v-else>No tickets available.</p>              
+                <TicketBookTabs />                          
             </div>
         </div>
-        <div v-if="ticketBookStore.getIsBelowThreshold" class="card-footer text-muted">
+        <div class="card-footer text-muted">
             <button                 
-                class="btn btn-primary mt-3" 
+                class="btn btn-primary" 
+                :disabled="!ticketBookStore.getIsBelowThreshold"
                 @click="ticketBookStore.refreshTicketBook()">
                     Refresh Ticket Book
             </button>
@@ -27,7 +20,7 @@
 <script setup lang="ts">
 // @name TicketBook
 import { useTicketBookStore } from "../stores/ticket-book";
-import TicketBookItem from "./ticket-book-item.vue";
+import TicketBookTabs from "./ticket-book-tabs.vue";
 
 const ticketBookStore = useTicketBookStore();
 </script>

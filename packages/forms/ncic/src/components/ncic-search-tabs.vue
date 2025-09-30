@@ -4,18 +4,18 @@
             <li class="nav-item">
                 <button
                     class="nav-link"
-                    :class="{ 'active': ncicStore.getSearchType === NcicSearchType.Person }"
+                    :class="{ 'active': ncicStore.getActiveTab === NcicSearchType.Person }"
                     aria-current="page"
-                    @click.prevent="ncicStore.setSearchType(NcicSearchType.Person)">
+                    @click.prevent="ncicStore.setActiveTab(NcicSearchType.Person)">
                         <i class="bi bi-person-vcard"></i>
                 </button>
             </li>
             <li class="nav-item">
                 <button 
                     class="nav-link" 
-                    :class="{ 'active': ncicStore.getSearchType === NcicSearchType.Vehicle }"
+                    :class="{ 'active': ncicStore.getActiveTab === NcicSearchType.Vehicle }"
                     aria-current="page"
-                    @click.prevent="ncicStore.setSearchType(NcicSearchType.Vehicle)">
+                    @click.prevent="ncicStore.setActiveTab(NcicSearchType.Vehicle)">
                         <i class="bi bi-truck"></i>
                 </button>
             </li>
@@ -36,7 +36,7 @@ import { useNcicStore } from "../stores/ncic";
 const ncicStore = useNcicStore();
 
 const activeTabComponent = computed(() => {
-    switch (ncicStore.getSearchType) {
+    switch (ncicStore.getActiveTab) {
         case NcicSearchType.Person:
             return NcicSearchPersonForm;
         case NcicSearchType.Vehicle:

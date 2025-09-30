@@ -8,7 +8,7 @@ export const useNcicStore = defineStore("ncic", {
         loading: false,
         results: Array<INcicDataItem>(),
         ncicService: new NcicService(),
-        searchType: NcicSearchType.Person
+        activeTab: NcicSearchType.Person
     }),
     actions: {
         async searchPerson(ssn: string): Promise<Array<INcicDataItem>> {
@@ -31,14 +31,14 @@ export const useNcicStore = defineStore("ncic", {
 
             return this.results;
         },
-        setSearchType(type: NcicSearchType): void {
-            this.searchType = type;
+        setActiveTab(type: NcicSearchType): void {
+            this.activeTab = type;
         }
     },
     getters: {
         isLoading: (state) => state.loading,
+        getActiveTab: (state) => state.activeTab,
         getResults: (state) => state.results,
-        getNcicService: (state) => state.ncicService,
-        getSearchType: (state) => state.searchType
+        getNcicService: (state) => state.ncicService
     }
 });

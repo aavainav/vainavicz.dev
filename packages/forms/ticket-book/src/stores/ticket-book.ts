@@ -1,41 +1,35 @@
 import { defineStore } from "pinia";
-import TicketBook, { ITicketNumber } from "../models/ticket-book";
+import TicketBook, { ITicketNumber, TicketBookType } from "../models/ticket-book";
 import TicketBookService from "../services/ticket-book-service";
 
 export const useTicketBookStore = defineStore("ticket-book", { 
     state: () => ({
-        // TODO: Initialize with actual ticket book data.
+        // TODO: Handle different ticket types.
         ticketBook: new TicketBook(),
         service: new TicketBookService(),
-        isLoading: false
+        isLoading: false,
+        activeTab: TicketBookType.Traffic
     }),
     actions: {
         assignTicketNumber(): ITicketNumber | undefined {
             return this.service.assignTicketNumber(this.ticketBook);
         },
-        refreshTicketBook() {
+        refreshTicketBook(): void {
             this.service.refreshTicketBook(this.ticketBook);
         },
-        recycleTicketNumber(ticketNumber: ITicketNumber) {
+        recycleTicketNumber(ticketNumber: ITicketNumber): void {
             this.service.recycleTicketNumber(ticketNumber);
+        },
+        setActiveTab(tab: TicketBookType): void {
+            this.activeTab = tab;
         }
     },
     getters: {
+        getActiveTab: (state) => state.activeTab,
         getTicketBook: (state) => state.ticketBook,
         getNextAvailableTicketNumber(): ITicketNumber | undefined {
-            const currentTicket = this.getTicketBook.ticketNumbers[this.getTicketBook.ticketNumbers.length - 1];
-            if (currentTicket) {
-                const nextNumber = parseInt(currentTicket.number) + 1;
-                return {
-                    id: currentTicket.id,
-                    prefix: currentTicket.prefix,
-                    number: `${nextNumber}`,
-                    formattedNumber: `${currentTicket.prefix}${nextNumber}`,
-                    expirationDate: currentTicket.expirationDate
-                };
-            }
-            
-            return undefined;
+            // Find the first ticket number that is not expired.
+            return this.ticketBook.ticketNumbers.find(ticketNumber => !ticketNumber.isExpired);
         },
         getIsLoading: (state) => state.isLoading,
         getTicketCount: (state) => state.ticketBook.ticketNumbers.length,
