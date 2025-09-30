@@ -1,35 +1,48 @@
 <template>
-    <div id="ncic-search-form">
+    <div id="ncic-search-tabs">
         <ul class="nav nav-tabs">
             <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#"><i class="bi bi-person-vcard"></i></a>
+                <button
+                    class="nav-link"
+                    :class="{ 'active': ncicStore.getSearchType === NcicSearchType.Person }"
+                    aria-current="page"
+                    @click.prevent="ncicStore.setSearchType(NcicSearchType.Person)">
+                        <i class="bi bi-person-vcard"></i>
+                </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#"><i class="bi bi-truck"></i></a>
+                <button 
+                    class="nav-link" 
+                    :class="{ 'active': ncicStore.getSearchType === NcicSearchType.Vehicle }"
+                    aria-current="page"
+                    @click.prevent="ncicStore.setSearchType(NcicSearchType.Vehicle)">
+                        <i class="bi bi-truck"></i>
+                </button>
             </li>
         </ul>
-
-        <form @submit.prevent="onSubmit" class="mt-3">
-            <div class="mb-3">
-                <label for="searchInput" class="form-label">Search Query</label>
-                <input type="text" class="form-control" id="searchInput" v-model="searchQuery" placeholder="Enter search term..." />
-            </div>
-            <button type="submit" class="btn btn-primary">Search</button>
-        </form>
+        <div class="mt-3"><component :is="activeTabComponent" /></div>
     </div>  
 </template>
 
 <script setup lang="ts">
-// @name NcicSearchForm
-import { ref } from "vue";
+// @name NcicSearchTabs
+import { computed } from "vue";
 import { NcicSearchType } from "../models/ncic-data-search";
+import NcicSearchPersonForm from "./ncic-search-person-form.vue";
+import NcicSearchVehicleForm from "./ncic-search-vehicle-form.vue";
+
 import { useNcicStore } from "../stores/ncic";
 
 const ncicStore = useNcicStore();
-const searchQuery = ref('');
 
-const onSubmit = () => {
-    // Perform search based on the searchQuery
-    ncicStore.searchPerson(searchQuery.value);
-};
+const activeTabComponent = computed(() => {
+    switch (ncicStore.getSearchType) {
+        case NcicSearchType.Person:
+            return NcicSearchPersonForm;
+        case NcicSearchType.Vehicle:
+            return NcicSearchVehicleForm;
+        default:
+            return null;
+    }
+});
 </script>

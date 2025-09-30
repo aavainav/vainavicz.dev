@@ -1,13 +1,13 @@
 <template>
     <div id="ncic-search-window">
-        <NcicSearchForm />
+        <NcicSearchTabs />
         <NcicSearchResults />
     </div>
 </template>
 
 <script setup lang="ts">
 // @name NcicSearchWindow
-import NcicSearchForm from "./ncic-search-form.vue";
+import NcicSearchTabs from "./ncic-search-tabs.vue";
 import NcicSearchResults from "./ncic-search-results.vue";
 
 interface INcicSearchWindowProps {
