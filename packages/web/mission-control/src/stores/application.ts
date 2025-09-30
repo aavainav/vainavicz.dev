@@ -2,12 +2,12 @@ import { defineStore } from "pinia";
 
 export const useApplicationStore = defineStore("application", {
     state: () => ({
-        // Define your application state here
+        isOnline: navigator.onLine
     }),
     actions: {
         // Define your application actions here
     },
     getters: {
-        // Define your application getters here
+        isOnline: (state) => state.isOnline
     },
 });

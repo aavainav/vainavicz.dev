@@ -33,6 +33,7 @@ import { getActivePinia } from "pinia";
 import { computed, onMounted, watch } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { useFormStore } from "@forms/core";
+import { useTicketBookStore } from "@forms/ticket-book";
 import { useFormViewerStore } from "../stores/form-viewer";
 import FormOptions from "./form-options.vue";
 
@@ -57,9 +58,11 @@ if (!router) throw new Error("Router instance is not available. Ensure Vue Route
 if (!pinia) throw new Error("Pinia instance is not available. Ensure Pinia is properly initialized and provided.");
 if (!useFormViewerStore) throw new Error("useFormViewerStore is not available. Ensure the store is properly defined and imported.");
 if (!useFormStore) throw new Error("useFormStore is not available. Ensure the store is properly defined and imported.");
+if (!useTicketBookStore) throw new Error("useTicketBookStore is not available. Ensure the store is properly defined and imported.");
 
 const formViewerStore = useFormViewerStore();
 const formStore = useFormStore();
+const ticketBookStore = useTicketBookStore();
 const route = useRoute();
 
 // TODO: How can I handle initialization better?
@@ -106,6 +109,8 @@ function initializeFormForRoute(id: string) {
             if (!formStore.formModel?.id) { 
                 formStore.initializeFormModel(formConfiguration.formComponent.props.getFormModel());
                 formViewerStore.initializeFormViewer(formConfiguration);
+
+                // Initialize ticket book store if needed and assign number to form.
             }
             break;
         case "south-carolina-citation":

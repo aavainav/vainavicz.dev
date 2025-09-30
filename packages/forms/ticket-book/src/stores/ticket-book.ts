@@ -6,16 +6,23 @@ export const useTicketBookStore = defineStore("ticket-book", {
     state: () => ({
         // TODO: Initialize with actual ticket book data.
         ticketBook: new TicketBook(),
-        service: new TicketBookService()
+        service: new TicketBookService(),
+        isLoading: false
     }),
     actions: {
+        assignTicketNumber(): ITicketNumber | undefined {
+            return this.service.assignTicketNumber(this.ticketBook);
+        },
         refreshTicketBook() {
             this.service.refreshTicketBook(this.ticketBook);
+        },
+        recycleTicketNumber(ticketNumber: ITicketNumber) {
+            this.service.recycleTicketNumber(ticketNumber);
         }
     },
     getters: {
         getTicketBook: (state) => state.ticketBook,
-        getNextTicketNumber(): ITicketNumber | undefined {
+        getNextAvailableTicketNumber(): ITicketNumber | undefined {
             const currentTicket = this.getTicketBook.ticketNumbers[this.getTicketBook.ticketNumbers.length - 1];
             if (currentTicket) {
                 const nextNumber = parseInt(currentTicket.number) + 1;
@@ -29,6 +36,11 @@ export const useTicketBookStore = defineStore("ticket-book", {
             }
             
             return undefined;
+        },
+        getIsLoading: (state) => state.isLoading,
+        getTicketCount: (state) => state.ticketBook.ticketNumbers.length,
+        getIsBelowThreshold(): boolean {
+            return this.getTicketCount <= this.getTicketBook.threshold;
         }
     }
 });

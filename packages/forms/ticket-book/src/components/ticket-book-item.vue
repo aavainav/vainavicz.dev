@@ -1,9 +1,10 @@
 <template>
-    <div class="ticket-book-item">
-        <h2>Ticket Book Item</h2>
-        <p>Ticket Number: {{ props.ticketNumber.number }}</p>
-        <p>Expiration Date: {{ props.ticketNumber.expirationDate }}</p>
-    </div>
+    <li class="list-group-item">
+        <div class="ticket-book-item">
+            <small class="fw-bold me-2">Ticket Number: <span class="fw-normal">{{ props.ticketNumber.number }}</span></small>
+            <small class="fw-bold">Expiration Date: <span class="fw-normal">{{ props.ticketNumber.expirationDate }}</span></small>
+        </div>
+    </li>
 </template>
 
 <script setup lang="ts">
