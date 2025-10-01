@@ -21,6 +21,4 @@ interface IFirstPageProps {
 }
 
 const props = defineProps<IFirstPageProps>();
-
-console.log("FirstPageModel:", props.firstPageModel);
 </script>
