@@ -1,6 +1,6 @@
 <template>
     <div class="dropzone" @dragover.prevent @drop="props.onDrop">
-        <slot></slot>
+        <slot />
     </div>
 </template>
 
@@ -12,3 +12,12 @@ interface IDropzoneProps {
 
 const props = defineProps<IDropzoneProps>();
 </script>
+
+<style scoped>
+.dropzone {
+    border: 2px dashed #888;
+    padding: 2rem;
+    text-align: center;
+    background: #f8f9fa;
+}
+</style>

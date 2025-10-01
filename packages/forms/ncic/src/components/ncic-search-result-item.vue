@@ -1,5 +1,5 @@
 <template>
-    <div class="ncic-search-result-item accordion-item" draggable="true">
+    <div class="ncic-search-result-item accordion-item" draggable="true" @dragstart="onDragStart($event, props.ncicDataItem)">
         <h2 :id="`ncic-heading-${props.ncicDataItem.data.id}`" class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" :data-bs-target="`#ncic-collapse-${props.ncicDataItem.data.id}`" aria-expanded="false" :aria-controls="`ncic-collapse-${props.ncicDataItem.data.id}`">
                 <i 
@@ -28,4 +28,9 @@ interface INcicSearchResultItemProps {
 }
 
 const props = defineProps<INcicSearchResultItemProps>();
+
+function onDragStart(event: DragEvent, item: INcicDataItem) {
+    event.dataTransfer?.setData('application/json', JSON.stringify(item));
+    console.log('Drag started for item:', item);
+}
 </script>

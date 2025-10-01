@@ -4,6 +4,7 @@ export type { IPage } from "./models/page";
 export type { ISection } from "./models/section";
 export type { IField, FieldTypeMap } from "./models/field";
 export type { IRuleViolation } from "./models/validation/rule-violation";
+export type { IDropzone } from "./models/drag-and-drop/dropzone";
 
 export { default as FieldModel, FieldType } from "./models/field";
 export { default as FormModel, FormStatus, FormType } from "./models/form";
@@ -19,6 +20,8 @@ export { default as FieldString } from "./components/field-string.vue";
 export { default as FieldBoolean } from "./components/field-boolean.vue";
 export { default as FieldDropdown } from "./components/field-dropdown.vue";
 export { default as FieldNumber } from "./components/field-number.vue";
+
+export { default as Dropzone } from "./components/drag-and-drop/dropzone.vue";
 
 export { default as RequiredFieldRule } from "./models/validation/required-field-rule";
 export { default as MaxLengthFieldRule } from "./models/validation/max-length-field-rule";
