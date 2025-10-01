@@ -2,14 +2,14 @@
     <Page :page="props.firstPageModel" :formType="FormType.Crash">
         <h1>First Page</h1>
         <HeaderSection :sectionModel="props.firstPageModel?.headerSection" />
+        <Dropzone v-if="props.firstPageModel?.onPersonDrop" :onDrop="props.firstPageModel?.onPersonDrop" />
         <PersonSection :sectionModel="props.firstPageModel?.personSection" />
         <VehicleSection :sectionModel="props.firstPageModel?.vehicleSection" />
     </Page>
 </template>
 
 <script setup lang="ts">
-import { FormType } from "@forms/core";
-import { Page } from "@forms/core";
+import { Dropzone, FormType, Page } from "@forms/core";
 import { FirstPageModel } from "../../models/first-page/first-page";
 
 import HeaderSection from "./header-section.vue";
@@ -21,4 +21,6 @@ interface IFirstPageProps {
 }
 
 const props = defineProps<IFirstPageProps>();
+
+console.log("FirstPageModel:", props.firstPageModel);
 </script>

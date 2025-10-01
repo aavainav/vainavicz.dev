@@ -1,6 +1,9 @@
+export enum DropzoneType {
+    Person,
+    Vehicle
+}
+
 export interface IDropzone {
     readonly id: string;
-    
-    onDragOver(event: DragEvent): void;
-    onDrop(event: DragEvent): void;
+    readonly type: DropzoneType;
 }

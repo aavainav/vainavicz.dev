@@ -3,7 +3,7 @@
         <h2 :id="`ncic-heading-${props.ncicDataItem.data.id}`" class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" :data-bs-target="`#ncic-collapse-${props.ncicDataItem.data.id}`" aria-expanded="false" :aria-controls="`ncic-collapse-${props.ncicDataItem.data.id}`">
                 <i 
-                    class="bi me-2"
+                    class="bi me-3"
                     :class="{ 
                         'bi-person': props.ncicDataItem.type === NcicDataItemType.Person, 
                         'bi-car-front': props.ncicDataItem.type === NcicDataItemType.Vehicle 
@@ -30,7 +30,7 @@ interface INcicSearchResultItemProps {
 const props = defineProps<INcicSearchResultItemProps>();
 
 function onDragStart(event: DragEvent, item: INcicDataItem) {
-    event.dataTransfer?.setData('application/json', JSON.stringify(item));
+    event.dataTransfer?.setData("application/json", JSON.stringify(item));
     console.log('Drag started for item:', item);
 }
 </script>

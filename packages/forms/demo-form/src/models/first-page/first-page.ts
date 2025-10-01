@@ -27,6 +27,28 @@ export class FirstPageModel extends PageModel {
         return this.sections.vehicleSection as VehicleSectionModel;
     }
 
+    onPersonDrop = (event: DragEvent): void => {
+        const data = event.dataTransfer?.getData("application/json");
+        console.log("Person dropped:", data);
+
+        const parsedData = data ? JSON.parse(data) : null;
+        let firstName = "";
+        let lastName = "";
+
+        if (parsedData) {
+            firstName = parsedData.data.firstName || "";
+            lastName = parsedData.data.lastName || "";
+        }
+
+        if (firstName) {
+            this.personSection.firstName.value = firstName;
+        }
+
+        if (lastName) {
+            this.personSection.lastName.value = lastName;
+        }
+    }
+
     static create(title: string, isDefault: boolean): FirstPageModel {
         return PageModel.initialize<FirstPageModel>(
             FirstPageModel,
