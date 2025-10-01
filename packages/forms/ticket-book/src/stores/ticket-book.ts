@@ -29,7 +29,8 @@ export const useTicketBookStore = defineStore("ticket-book", {
         getTicketBook: (state) => state.ticketBook,
         getNextAvailableTicketNumber(): ITicketNumber | undefined {
             // Find the first ticket number that is not expired.
-            return this.ticketBook.ticketNumbers.find(ticketNumber => !ticketNumber.isExpired);
+            // TODO: Adjust comparison logic based on actual expirationDate type.
+            return this.ticketBook.ticketNumbers.find(ticketNumber => ticketNumber.expirationDate > Date.now().toLocaleString());
         },
         getIsLoading: (state) => state.isLoading,
         getTicketCount: (state) => state.ticketBook.ticketNumbers.length,

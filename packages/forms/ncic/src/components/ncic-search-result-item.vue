@@ -1,11 +1,21 @@
 <template>
-    <div class="ncic-search-result-item">
-        <i 
-            class="bi"
-            :class="{ 
-                'bi-person-circle': props.data.type === NcicDataItemType.Person, 
-                'bi-car': props.data.type === NcicDataItemType.Vehicle 
-            }"></i>
+    <div class="ncic-search-result-item accordion-item" draggable="true">
+        <h2 :id="`ncic-heading-${props.ncicDataItem.data.id}`" class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" :data-bs-target="`#ncic-collapse-${props.ncicDataItem.data.id}`" aria-expanded="false" :aria-controls="`ncic-collapse-${props.ncicDataItem.data.id}`">
+                <i 
+                    class="bi me-2"
+                    :class="{ 
+                        'bi-person': props.ncicDataItem.type === NcicDataItemType.Person, 
+                        'bi-car-front': props.ncicDataItem.type === NcicDataItemType.Vehicle 
+                    }"></i>
+                <slot name="ncic-item-header" />
+            </button>
+        </h2>
+        <div :id="`ncic-collapse-${props.ncicDataItem.data.id}`" class="accordion-collapse collapse" :aria-labelledby="`ncic-heading-${props.ncicDataItem.data.id}`" data-bs-parent="#ncic-search-results-accordion">
+            <div class="accordion-body">
+                <slot name="ncic-item-content" />
+            </div> 
+        </div>
     </div>
 </template>
 
@@ -14,7 +24,7 @@
 import { INcicDataItem, NcicDataItemType } from '../models/ncic-data-item';
 
 interface INcicSearchResultItemProps {
-    data: INcicDataItem;
+    ncicDataItem: INcicDataItem;
 }
 
 const props = defineProps<INcicSearchResultItemProps>();

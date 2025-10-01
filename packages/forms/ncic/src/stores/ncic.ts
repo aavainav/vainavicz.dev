@@ -6,7 +6,8 @@ import NcicService from "../services/ncic-service";
 export const useNcicStore = defineStore("ncic", {
     state: () => ({
         loading: false,
-        results: Array<INcicDataItem>(),
+        personResults: Array<INcicDataItem>(),
+        vehicleResults: Array<INcicDataItem>(),
         ncicService: new NcicService(),
         activeTab: NcicSearchType.Person
     }),
@@ -15,21 +16,21 @@ export const useNcicStore = defineStore("ncic", {
             this.loading = true;
 
             const personData = await this.ncicService.getPersonData(ssn);
-            this.results = [{ type: NcicDataItemType.Person, data: personData }];
+            this.personResults = personData.map(item => ({ type: NcicDataItemType.Person, data: item }));
 
             this.loading = false;
 
-            return this.results;
+            return this.personResults;
         },
         async searchVehicle(vin: string): Promise<Array<INcicDataItem>> {
             this.loading = true;
 
             const vehicleData = await this.ncicService.getVehicleData(vin);
-            this.results = [{ type: NcicDataItemType.Vehicle, data: vehicleData }];
+            this.vehicleResults = vehicleData.map(item => ({ type: NcicDataItemType.Vehicle, data: item }));
 
             this.loading = false;
 
-            return this.results;
+            return this.vehicleResults;
         },
         setActiveTab(type: NcicSearchType): void {
             this.activeTab = type;
@@ -38,7 +39,8 @@ export const useNcicStore = defineStore("ncic", {
     getters: {
         isLoading: (state) => state.loading,
         getActiveTab: (state) => state.activeTab,
-        getResults: (state) => state.results,
+        getPersonResults: (state) => state.personResults,
+        getVehicleResults: (state) => state.vehicleResults,
         getNcicService: (state) => state.ncicService
     }
 });
