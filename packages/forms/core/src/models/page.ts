@@ -1,3 +1,4 @@
+import Dropzone from "./drag-and-drop/dropzone";
 import { EntityModel, IEntity } from "./entity";
 import SectionModel from "./section";
 
@@ -6,12 +7,15 @@ export interface IPage extends IEntity {
     readonly isDefault?: boolean;
     
     readonly pageNumber: number;
+
+    readonly dropzones?: Array<Dropzone>;
     readonly sections: Record<string, SectionModel>;
 }
 
 export default abstract class PageModel extends EntityModel implements IPage {
     readonly isDefault: boolean;
     readonly pageNumber: number;
+    readonly dropzones: Array<Dropzone> = [];
     readonly sections: Record<string, SectionModel>;
 
     constructor(page: IPage) {
@@ -24,6 +28,10 @@ export default abstract class PageModel extends EntityModel implements IPage {
     }
 
     abstract get path(): string;
+    
+    registerDropzone(dropzone: Dropzone): void {
+        this.dropzones.push(dropzone);
+    }
 
     static initialize<T extends PageModel>(
         ctor: new (page: IPage) => T,

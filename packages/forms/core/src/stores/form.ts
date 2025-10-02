@@ -5,7 +5,6 @@ import { IFieldMapEntry } from "../models/field-map-entry";
 import FormModel from "../models/form";
 import DropdownManager from "../models/dropdown/dropdown-manager";
 import RulesManager from "../models/validation/rules-manager";
-import { serialize } from "../utilities/serialization";
 import { ifNullOrUndefined, ifObjectEmpty } from "../utilities/throw";
 
 export const useFormStore = defineStore("form", {
@@ -31,6 +30,7 @@ export const useFormStore = defineStore("form", {
             });
 
             // Initialize managers.
+            // TODO: rename managers to services?
             this.rulesManager = new RulesManager(formModel);
             this.dropdownManager = new DropdownManager(this.fieldMap);
 
@@ -112,10 +112,6 @@ export const useFormStore = defineStore("form", {
                 return state.fieldMap.get(key)?.input;
             };
         },
-        getJson: (state) => {
-            const json = serialize(state.formModel!); 
-            console.log(json);
-            return json;
-        }
+        getDropzones: (state) => state.formModel?.pages ? Object.values(state.formModel.pages).flatMap(page => page.dropzones) : undefined
     }
 });

@@ -11,11 +11,11 @@ export class DemoFormModel extends FormModel implements IDemoForm {
     }
 
     get firstPage(): FirstPageModel {
-        return this.pages["firstPage"] as FirstPageModel;
+        return this.pages.firstPage as FirstPageModel;
     }
 
     get secondPage(): SecondPageModel {
-        return this.pages["secondPage"] as SecondPageModel;
+        return this.pages.secondPage as SecondPageModel;
     }
 
     static create(title: string): DemoFormModel {

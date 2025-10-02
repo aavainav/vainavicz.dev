@@ -1,4 +1,4 @@
-import { IPage, PageModel } from "@forms/core";
+import { IPage, PageModel, PersonDropzone } from "@forms/core";
 import { HeaderSectionModel } from "./header-section";
 import { PersonSectionModel } from "./person-section";
 import { VehicleSectionModel } from "./vehicle-section";
@@ -9,6 +9,8 @@ export interface IFirstPage extends IPage {
 export class FirstPageModel extends PageModel {
     constructor(page: IFirstPage) {
         super(page);
+
+        this.registerDropzones();
     }
 
     get path(): string {
@@ -27,26 +29,9 @@ export class FirstPageModel extends PageModel {
         return this.sections.vehicleSection as VehicleSectionModel;
     }
 
-    onPersonDrop = (event: DragEvent): void => {
-        const data = event.dataTransfer?.getData("application/json");
-        console.log("Person dropped:", data);
-
-        const parsedData = data ? JSON.parse(data) : null;
-        let firstName = "";
-        let lastName = "";
-
-        if (parsedData) {
-            firstName = parsedData.data.firstName || "";
-            lastName = parsedData.data.lastName || "";
-        }
-
-        if (firstName) {
-            this.personSection.firstName.value = firstName;
-        }
-
-        if (lastName) {
-            this.personSection.lastName.value = lastName;
-        }
+    registerDropzones(): void {
+        // TODO: extend PersonDropzone to create ViolatorDropzone with specific fields.
+        this.registerDropzone(new PersonDropzone(this.personSection.firstName, this.personSection.lastName));
     }
 
     static create(title: string, isDefault: boolean): FirstPageModel {

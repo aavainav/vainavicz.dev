@@ -62,7 +62,7 @@ if (!useTicketBookStore) throw new Error("useTicketBookStore is not available. E
 
 const formViewerStore = useFormViewerStore();
 const formStore = useFormStore();
-const ticketBookStore = useTicketBookStore();
+//const ticketBookStore = useTicketBookStore();
 const route = useRoute();
 
 // TODO: How can I handle initialization better?

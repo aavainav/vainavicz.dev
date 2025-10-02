@@ -2,7 +2,7 @@
     <Page :page="props.firstPageModel" :formType="FormType.Crash">
         <h1>First Page</h1>
         <HeaderSection :sectionModel="props.firstPageModel?.headerSection" />
-        <Dropzone v-if="props.firstPageModel?.onPersonDrop" :onDrop="props.firstPageModel?.onPersonDrop" />
+        <Dropzone v-if="props.firstPageModel?.dropzones" :onDrop="props.firstPageModel?.dropzones[0].onDrop" />
         <PersonSection :sectionModel="props.firstPageModel?.personSection" />
         <VehicleSection :sectionModel="props.firstPageModel?.vehicleSection" />
     </Page>

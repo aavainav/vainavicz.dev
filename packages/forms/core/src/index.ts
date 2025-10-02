@@ -11,6 +11,8 @@ export { default as FormModel, FormStatus, FormType } from "./models/form";
 export { default as PageModel } from "./models/page";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export { default as SectionModel } from "./models/section";
+export { default as PersonDropzone } from "./models/drag-and-drop/person-dropzone";
+export { default as VehicleDropzone } from "./models/drag-and-drop/vehicle-dropzone";
 
 export { default as FormContainer } from "./components/form-container.vue";
 export { default as Page } from "./components/page.vue";
