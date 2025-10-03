@@ -1,4 +1,4 @@
-import { markRaw } from "vue";
+/* import { markRaw } from "vue";
 import { IFormConfiguration } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
 import { FirstPageModel } from "../models/first-page/first-page";
@@ -16,4 +16,4 @@ export const formConfiguration: IFormConfiguration = {
         component: markRaw(DemoForm),
         props: { getFormModel: () => DemoFormModel.create("Demo Form") }
     }
-};
+}; */
