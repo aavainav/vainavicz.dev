@@ -1,25 +1,34 @@
 import { markRaw } from "vue";
-import { IConfiguration, IDynamicComponent, IOptionAction } from "@forms/core";
-import { IDemoForm } from "./models/demo-form";
+import { createConfig, 
+    IConfiguration, 
+    IConfigurator,
+    IConfigurationType,
+    IDynamicRouteConfiguration, 
+    IOptionAction, 
+    IConfigurationInitializer } from "@forms/core";
 
-import DemoForm from "./components/demo-form.vue";
+export const IDemoFormConfiguration = createConfig<IDemoFormConfiguration>();
+export interface IDemoFormConfiguration {
+    registerRoute(route: IDynamicRouteConfiguration): void;
+}
 
 export class DemoFormConfiguration implements IConfiguration {
+    configureServices?: (() => void) | undefined;
     readonly id: string = crypto.randomUUID();
     readonly name: string = "Demo Form Configuration";
 
     actions: IOptionAction[];
-    component: IDynamicComponent;
+    routeConfig: IDynamicRouteConfiguration;
 
-    initialize?(): void {
-        // Initialization logic if needed
-        this.actions = [
-            { label: "Add First Page", action: (model) => model.addPage("frontPage", FrontPageModel.create("Front Page")) },
-        ];
+    initialize?(init: IConfigurationInitializer): void {
+        init.config(IDemoFormConfiguration).register((configurator: IConfigurator) => ({
+            registerRoute: (route: IDynamicRouteConfiguration) => {
+                this.routeConfig = markRaw(route);
+            }
+        }));
+    }
 
-        this.component = { 
-            component: markRaw(DemoForm),
-            props: { getModel: () => ctor }
-        };
+    get<T>(type: IConfigurationType<T>): T {
+        throw new Error("Method not implemented.");
     }
 }

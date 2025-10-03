@@ -3,29 +3,52 @@ import { FormModel, IForm } from "./form";
 
 export type FormConstructor<T extends IForm = IForm> = { new(): T };
 
+type ConfigurationInitializer<T> = {
+    readonly register: (callback: (configurator: IConfigurator) => T) => void;
+};
+
 interface IDynamicComponentProps {
     readonly getModel: () => FormModel;
 }
 
-export interface IDynamicComponent {
-    [key: string]: string | Component | FormModel;
-    readonly component: Component;
+export interface IConfigurationType<T> {
+    readonly key: symbol;
+}
+
+export interface IConfigurator {
+    readonly config: IConfiguration;
+    readonly next: () => Promise<void>;
+}
+
+export interface IDynamicRouteConfiguration {
+    readonly path: string;
+    readonly content?: () => Promise<Component>;
     readonly props: IDynamicComponentProps;
+    readonly redirect?: string;
 }
  
 export interface IOptionAction {
-    [key: string]: string | ((model: FormModel) => void) | undefined;
     readonly label: string;
     readonly action?: (model: FormModel) => void;
+}
+
+export interface IConfigurationInitializer {
+    config<T>(type: IConfigurationType<T>): ConfigurationInitializer<T>;
+}
+
+export function createConfig<T>(): IConfigurationType<T> {
+    return { key: Symbol() };
 }
 
 export interface IConfiguration {
     readonly id: string;
     readonly name: string;
     readonly actions: Array<IOptionAction>;
-    readonly component: IDynamicComponent;
+    readonly routeConfig: IDynamicRouteConfiguration;
 
-    initialize?: () => void;
+    get<T>(type: IConfigurationType<T>): T;
+
+    initialize?: (init: IConfigurationInitializer) => void;
     // TODO: implement service configuration
     configureServices?: () => void;
 }
@@ -33,11 +56,15 @@ export interface IConfiguration {
 export class ConfigurationLoader {
     static configurations: IConfiguration[] = [];
 
-    static async loadConfiguration(configId: string): Promise<IConfiguration> {
-        const config = this.configurations.find(c => c.id === configId);
-        if (config) {
-            return config;
-        }
-        throw new Error(`Configuration with id ${configId} not found`);
+    static load(configurator: IConfiguration): IConfiguration {
+        //const loader = new ConfigurationLoader();
+
+        this.configurations.push(configurator);
+
+        return configurator;
+    }
+
+    async load(): Promise<IConfiguration> {
+        return ConfigurationLoader.configurations[0];
     }
 }
