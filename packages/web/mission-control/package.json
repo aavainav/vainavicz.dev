@@ -15,16 +15,13 @@
     },
     "dependencies": {
         "@app/workbench": "^1.0.0",
-        "@forms/citation": "^1.0.0",
         "@forms/core": "^1.0.0",
         "@forms/form-viewer": "^1.0.0",
         "@popperjs/core": "^2.11.8",
         "@vitejs/plugin-vue": "^6.0.1",
         "bootstrap": "^5.3.8",
         "bootstrap-icons": "^1.13.1",
-        "pinia": "^3.0.3",
         "vite": "7.1.3",
-        "vitest": "^3.2.4",
         "vue": "^3.2.20",
         "vue-router": "^4.5.1"
     },
