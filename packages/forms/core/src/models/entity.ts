@@ -1,17 +1,21 @@
-export interface IEntity {
-    readonly id?: string;
-    readonly title: string | undefined;
-    isDisabled?: boolean;
+export interface IEntityAttributes {
+    readonly id: string;
+    readonly revision?: number;
 }
 
-export abstract class EntityModel implements IEntity {
+ export interface IEntity<TAttributes extends IEntityAttributes = IEntityAttributes> {
     readonly id: string;
-    readonly title: string | undefined;
+    readonly revision: number;
+};
+
+export abstract class Entity<TAttributes extends IEntityAttributes = IEntityAttributes> implements IEntity {
+    readonly id: string;
+    readonly revision: number;
 
     public isDisabled?: boolean = false;
 
-    constructor(entity: IEntity) {
-        this.id = entity.id ?? crypto.randomUUID();
-        this.title = entity.title;
+    constructor(id = crypto.randomUUID(), revision: number = 1) {
+        this.id = id;
+        this.revision = revision;
     }
 }

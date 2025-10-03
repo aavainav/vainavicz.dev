@@ -1,5 +1,4 @@
-import { Component } from "vue";
-import FormModel from "./form";
+/* import { Component } from "vue";
 
 interface IDynamicFormComponentProps {
     readonly getFormModel: () => FormModel;
@@ -21,4 +20,4 @@ export interface IFormConfiguration {
     readonly id: string;
     readonly actions: Array<IFormOptionAction>;
     readonly formComponent: IDynamicFormComponent;
-}
+} */
