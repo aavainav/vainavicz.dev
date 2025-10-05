@@ -20,7 +20,7 @@ export class DemoFormConfiguration implements IConfiguration {
     actions: IOptionAction[];
     routeConfig: IDynamicRouteConfiguration;
 
-    initialize?(init: IConfigurationInitializer): void {
+    initialize?(init: IConfigurationInitializer): void { 
         init.config(IDemoFormConfiguration).register((configurator: IConfigurator) => ({
             registerRoute: (route: IDynamicRouteConfiguration) => {
                 this.routeConfig = markRaw(route);
