@@ -1,6 +1,10 @@
-import { IConfiguration } from "@forms/core";
+import { IConfiguration, CoreConfiguration } from "@forms/core";
+import { DemoFormConfiguration } from "@forms/demo-form";
 
-export class IFormViewerConfiguration implements IConfiguration {
-    readonly name: string = "core";
-
+export class FormViewerConfiguration implements IConfiguration {
+    readonly name: string = "form-viewer";
+    readonly dependencies = [
+        CoreConfiguration,
+        DemoFormConfiguration
+    ]
 }

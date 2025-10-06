@@ -1,6 +1,6 @@
 import { IConfiguration } from "./models/configuration";
 
-export class ICoreConfiguration implements IConfiguration {
+export class CoreConfiguration implements IConfiguration {
     readonly name: string = "core";
     
 }
