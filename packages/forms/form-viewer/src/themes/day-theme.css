@@ -2,6 +2,10 @@ html[data-theme="day"] #day-night-mode-button {
      background-color: #ffffff;
 }
 
+#form-viewer {
+    transition: background-color 0.2s ease; 
+}
+
 html[data-theme="day"] #form-options-dropdown-button {
     background-color: #ffffff;
 }

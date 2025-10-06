@@ -12,7 +12,7 @@ export default defineComponent({
     },
     emits: ["initialized"],
     setup: props => {
-        const state = reactive({
+        reactive({
             form: null as IFormModel | null,
             error: null as any
         });
