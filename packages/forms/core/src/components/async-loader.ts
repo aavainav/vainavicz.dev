@@ -1,5 +1,5 @@
 import { defineComponent, h, ref, PropType } from "vue";
-import { FLoadingIndicator } from "../loading-indicator";
+import FLoadingIndicator from "./loading-indicator";
 
 export interface IAsyncOperation<TReturn = any> {
     (): Promise<TReturn>;

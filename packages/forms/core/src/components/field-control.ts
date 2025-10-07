@@ -2,6 +2,7 @@ import { defineComponent, h, VNodeArrayChildren } from "vue";
 
 /** A field control wraps input and provides support for labels and validation feedback. */
 export default defineComponent({
+    name: "FFieldControl",
     props: {
         description: { type: String },
         feedback: { type: String },

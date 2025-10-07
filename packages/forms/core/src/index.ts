@@ -1,5 +1,16 @@
+export { default as FAsyncLoader } from "./components/async-loader";
+export { default as FFieldCheckbox } from "./components/field-checkbox";
+export { default as FFieldControl } from "./components/field-control";
+export { default as FFieldInput } from "./components/field-input";
+export { default as FLoadingIndicator } from "./components/loading-indicator";
+export { default as FFormStackPanel } from "./components/form-stackpanel";
+import FTooltip, { TooltipPlacement } from "./components/tooltip";
+export { FTooltip };
+
 export type { IAsyncOperation } from "./components/async-loader";
 export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFormatOptions, IInputFormatter, IValueConverter, InputAutocomplete, InputType } from "./components/field-input";
+export type { IndicatorType } from "./components/loading-indicator";
+export type { TooltipPlacement };
 
 export type { IComponent, IComponentType, IComponentConfigurator, IComponentInitializer} from "./services/component-registration";
 
@@ -19,7 +30,3 @@ export { FormModel } from "./models/form";
 
 import "./themes/day-theme.css";
 import "./themes/night-theme.css";  
-
-export { default as FAsyncLoader } from "./components/async-loader";
-export { default as FFieldInput } from "./components/field-input";
-
