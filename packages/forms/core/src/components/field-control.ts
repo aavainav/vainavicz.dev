@@ -15,7 +15,7 @@ export default defineComponent({
         /** Defines the edges around the field input. for wizard we can set a single string "bottom".
          * For form based style you can set an array of edges like ["top", "bottom"] or "all" for all edges.
          */
-        borderEdges: { type: Array as PropType<ControlBorderEdges>, default: "all" },
+        borderEdges: { type: [String, Array] as PropType<ControlBorderEdges>, default: "all" },
         /** The style of border to use when the border prop is set to "visible". The wizard style will only show a bottom border. 
          * The form style will allow borders on all edges or a subset of edges based on the borderEdges prop.
          */

@@ -1,5 +1,7 @@
 import { defineComponent, h, PropType, VNodeArrayChildren } from "vue";
 
+// TODO: Implement label positioning.
+export type CheckboxLabelPosition = "top" | "right" | "bottom" | "left";
 export type CheckboxType = "checkbox" | "radio";
 type Emit = (event: "input" | "update:modelValue", ...args: any[]) => void;
 
@@ -42,6 +44,10 @@ export default defineComponent({
         type: { type: String as PropType<CheckboxType>, default: "checkbox" },
         inputClass: { type: String, default: "" },
         label: { type: String },
+        /**
+         * Not implemented yet.
+         */
+        labelPosition: { type: String as PropType<CheckboxLabelPosition>, default: "right" },
         // the prop for Vue v-model to bind to -- Vue supports a boolean or array for an input checkbox
         modelValue: { type: [Array, Boolean] },
         // the HTML input element's value attribute for the checkbox
