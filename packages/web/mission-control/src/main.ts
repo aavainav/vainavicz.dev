@@ -1,5 +1,4 @@
 import { createApp } from "vue";
-import { createPinia } from "pinia";
 import App from "./components/app.vue";
 import router from "./router";
 
@@ -18,5 +17,4 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 createApp(App)
   .use(router)
-  .use(createPinia())
   .mount("#app");

@@ -64,6 +64,7 @@ export interface IConfiguration {
     dispose?(): void | Promise<void>;
 }
 
+// TODO: Finish implementing service collection and settings
 export class ConfigurationLoader {
     private readonly configurations: ConfigurationInstanceOrConstructor[] = [];
     private settings: IConfigurationSettingsCollection = {};
@@ -108,7 +109,7 @@ export class ConfigurationLoader {
                         register: callback => configs.set(type.key, { callback, configuration })
                     })
                 });
-            }
+            } 
         });
 
         // configure the configuration services
@@ -209,7 +210,7 @@ export class ConfigurationLoader {
                         }
                     }
                     catch {
-                        // the dependency is a non-constructble function so invoke and assume the return will be a promise and use Promise.resolve to resolve it
+                        // the dependency is a non-constructable function so invoke and assume the return will be a promise and use Promise.resolve to resolve it
                         const instanceOrCtor = await Promise.resolve<ConfigurationInstanceOrConstructor>((<Function>dependency)());
                         instance = await getInstance(instanceOrCtor);
                     }

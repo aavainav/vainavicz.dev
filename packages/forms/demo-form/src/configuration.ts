@@ -4,13 +4,12 @@ import { createConfig,
     IConfigurationInitializer } from "@forms/core";
 
 export const IDemoFormConfiguration = createConfig<IDemoFormConfiguration>();
-export interface IDemoFormConfiguration {
-    
+export interface IDemoFormConfiguration {  
 }
 
 export class DemoFormConfiguration implements IConfiguration {
-    readonly id: string = crypto.randomUUID();
-    readonly name: string = "Demo Form Configuration";
+    readonly name: string = "demo-form-configuration";
+    readonly dependencies: IConfiguration[] = [];
 
     initialize?(init: IConfigurationInitializer): void { 
         init.config(IDemoFormConfiguration).register((configurator: IConfigurationConfigurator) => ({
