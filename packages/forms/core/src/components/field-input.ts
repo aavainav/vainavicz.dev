@@ -12,7 +12,7 @@ export type IconColor =
     "dark";
 
 export type InputAutocomplete = "off" | "on";
-export type InputBorderVisibility = "visible" | "hidden" | "wizard";
+export type InputFontWeight = "normal" | "bold";
 export type InputType = "text" | "number" | "email" | "date";
 type ComponentEvents = "change" | "clear" | "input" | "keydown" | "keypress" | "result" | "update:value";
 
@@ -283,12 +283,12 @@ export default defineComponent({
     emits: ["change", "clear", "input", "keydown", "keypress", "keyup", "result", "update:value"],
     props: {
         id: { type: String },
-        border: { type: String as PropType<InputBorderVisibility>, default: "visible" },
         placeholder: { type: String },
         placeholderItalic: { type: Boolean, default: false },
         icon: { type: String },
         iconColor: { type: String as PropType<IconColor> },
         iconTooltip: { type: String },
+        fontWeight: { type: String as PropType<InputFontWeight>, default: "normal" },
         async: { type: Object as PropType<IAsyncCallback> },
         converter: { type: Object as PropType<IValueConverter> },
         formatter: { type: Function as PropType<IInputFormatter> },
@@ -344,12 +344,12 @@ export default defineComponent({
                 maxlength: typeof props.maxlength === "string" ? parseInt(props.maxlength) : props.maxlength,
                 value: fieldInput.input.value,
                 ref: "input",
-                class: ["form-control", "form-input", {
-                    "border-0": props.border === "hidden",
+                class: ["form-control", "form-input", "border-0", "shadow-none", {
+                    "fw-bold": props.fontWeight === "bold",
+                    "fw-normal": props.fontWeight === "normal",
                     "is-invalid": props.invalid,
                     "is-valid": props.valid,
-                    "italic": props.placeholderItalic,
-                    "shadow-none": props.border === "hidden"
+                    "italic": props.placeholderItalic
                 }],
                 onBlur: (event: FocusEvent) => {
                     if (props.clearOnBlur) {
