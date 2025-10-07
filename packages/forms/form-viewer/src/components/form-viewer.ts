@@ -1,5 +1,5 @@
 import { defineComponent, h, ref } from "vue";
-import FDemoForm from "@forms/demo-form"
+import { FDemoForm } from "@forms/demo-form";
 import { FormViewerInitializer } from "./form-viewer-initializer";
 
 export default defineComponent({
@@ -14,6 +14,8 @@ export default defineComponent({
                 isLoading.value = false;
         });
 
+        console.log(FDemoForm);
+
         return {
             isLoaded,
             isLoading
@@ -21,8 +23,7 @@ export default defineComponent({
     },
     render() {
         return h("div", { id: "f-form-viewer" }, [
-            this.isLoading ? h("div", "Loading...") : null,
-            h("component", { is: FDemoForm }, "Form Viewer Component")
+            this.isLoading ? h("div", "Loading...") : h(FDemoForm)
         ]);
     }
 });

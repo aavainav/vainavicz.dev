@@ -1,5 +1,5 @@
 import { defineComponent, h, PropType, ref, watch } from "vue";
-import { Filter, IFilterable, IFilterRef } from "../../utilities/filterable";
+import { Filter, IFilterable, IFilterRef } from "../utilities/filterable";
 
 export type IconColor = 
     "primary" | 
@@ -279,6 +279,7 @@ class FieldInput {
 }
 
 export default defineComponent({
+    name: "FFieldInput",
     emits: ["change", "clear", "input", "keydown", "keypress", "keyup", "result", "update:value"],
     props: {
         id: { type: String },
