@@ -17,7 +17,7 @@ export class DemoFormRegistration implements IComponent {
             
             return {
                 someKey: "someValue",
-                anotherKey: 42
+                anotherKey: 42 
             }
         });
     }

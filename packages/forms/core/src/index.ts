@@ -1,4 +1,6 @@
 export { default as FAsyncLoader } from "./components/async-loader";
+export { default as FBorder } from "./components/border";
+export { default as FButton } from "./components/button";
 export { default as FFieldDropdown } from "./components/field-dropdown";
 export { default as FFieldDropdownItem } from "./components/field-dropdown";
 export { default as FFieldDropzone } from "./components/dropzone";

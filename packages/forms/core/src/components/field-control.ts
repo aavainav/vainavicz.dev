@@ -2,10 +2,28 @@ import { defineComponent, h, PropType, VNodeArrayChildren } from "vue";
 
 export type ControlBorderEdge = "all" | "top" | "right" | "bottom" | "left";
 export type ControlBorderEdges = ControlBorderEdge | ControlBorderEdge[];
+// TODO: support "wizard" style borders that only have a bottom border.
 export type ControlBorderStyle = "form" | "wizard";
 export type ControlBorderVisibility = "visible" | "hidden";
 export type ControlLabelFontWeight = "normal" | "bold";
 export type ControlLabelTextCase = "uppercase" | "capitalize" | "none";
+
+interface IControlBorderFormatHandler {
+    getBorderEdges: (edges: ControlBorderEdges) => Record<string, boolean>;
+}
+
+class ControlBorderFormatHandler implements IControlBorderFormatHandler {
+    getBorderEdges(edges: ControlBorderEdges): Record<string, boolean> {
+        const allEdges: ControlBorderEdges = ["top", "right", "bottom", "left"];
+        const map: Record<string, boolean> = {};
+
+        allEdges.forEach(edge => {
+            map[edge] = edges === "all" || (Array.isArray(edges) && edges.includes(edge));
+        });
+
+        return map;
+    }
+}
 
 /** A field control wraps input and provides support for labels and validation feedback. */
 export default defineComponent({
@@ -14,12 +32,12 @@ export default defineComponent({
         border: { type: String as PropType<ControlBorderVisibility>, default: "visible" },
         /** Defines the edges around the field input. for wizard we can set a single string "bottom".
          * For form based style you can set an array of edges like ["top", "bottom"] or "all" for all edges.
+         * Use the `:` binding when passing an array. Example: :border-edges="['top', 'bottom']"
+         * Note: The default value is "all".
          */
         borderEdges: { type: [String, Array] as PropType<ControlBorderEdges>, default: "all" },
-        /** The style of border to use when the border prop is set to "visible". The wizard style will only show a bottom border. 
-         * The form style will allow borders on all edges or a subset of edges based on the borderEdges prop.
-         */
-        borderStyle: { type: String as PropType<ControlBorderStyle>, default: "wizard" },
+        /** The style of border to use when the border prop is set to "visible". */
+        borderStyle: { type: String as PropType<ControlBorderStyle>, default: "form" },
         description: { type: String },
         /** Feedback message will only work for wizard style fields. Form style fields will display the feedback message in the violation summary component. */
         feedback: { type: String },
@@ -33,6 +51,9 @@ export default defineComponent({
     },
     setup: (props, context) => () => { 
         const children: VNodeArrayChildren = context.slots.default && context.slots.default() || [];
+
+        const borderHandler = new ControlBorderFormatHandler();
+        const borderEdgesMap = borderHandler.getBorderEdges(props.borderEdges);
 
         if (props.label) {
             const label: VNodeArrayChildren = props.required 
@@ -69,11 +90,11 @@ export default defineComponent({
 
         return h("div", { class: ["position-relative", {
             "border-0": props.border === "hidden",
-            "border": props.border === "visible" && props.borderStyle === "form" && props.borderEdges === "all",
-            "border-top": props.border === "visible" && props.borderStyle === "form" && props.borderEdges === "top",
-            "border-end": props.border === "visible" && props.borderStyle === "form" && props.borderEdges === "right",
-            "border-bottom": props.border === "visible" && props.borderStyle === "wizard" || (props.borderStyle === "form" && props.borderEdges === "bottom"),
-            "border-start": props.border === "visible" && props.borderStyle === "form" && props.borderEdges === "left",
+            "border": props.border === "visible" && props.borderEdges === "all",
+            "border-top": props.border === "visible" && borderEdgesMap.top,
+            "border-end": props.border === "visible" && borderEdgesMap.right,
+            "border-bottom": props.border === "visible" && borderEdgesMap.bottom,
+            "border-start": props.border === "visible" && borderEdgesMap.left
         }] }, children);
     }
 });

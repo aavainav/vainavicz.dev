@@ -3,7 +3,6 @@ type EntityKeys<TAttributes> = {
 }[keyof TAttributes];
 
 export type ChildEntityAttribute = undefined | IEntity | IEntity[];
-
 export type EntityMap<TAttributes> = Pick<TAttributes, EntityKeys<TAttributes>>;
 
 export interface IEntityAttributes {
@@ -20,14 +19,12 @@ export abstract class Entity<TAttributes extends IEntityAttributes = IEntityAttr
     readonly id: string;
     readonly revision: number;
 
-    public isDisabled?: boolean = false;
-
     constructor(id = "", revision: number = 1) {
         this.id = id;
         this.revision = revision;
     }
 
-    protected getChildren(): EntityMap<TAttributes> {
+    protected getAttributes(): EntityMap<TAttributes> {
         return <EntityMap<TAttributes>>{};
     }
 }

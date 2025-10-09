@@ -1,10 +1,8 @@
-import { SectionModel, ISection } from "@forms/core";
-
-type Mutable<T> = { -readonly[P in keyof T]: T[P] };
+import { SectionModel, ISection, IField } from "@forms/core";
 
 export interface IAgencySection extends ISection {
-    readonly agencyName?: string;
-    readonly agencyCode?: string;
+    readonly agencyName: IField<string>;
+    readonly agencyCode: IField<string>;
 }
 
 export interface IAgencySectionAttributes extends Omit<IAgencySection, "id" | "revision"> {
@@ -14,21 +12,27 @@ export interface IAgencySectionModelAttributes extends IAgencySection {
 }
 
 export interface IAgencySectionModel extends ISection {
-    agencyName?: string;
-    agencyCode?: string;
+    agencyName: IField<string>;
+    agencyCode: IField<string>;
 }
 
 export class AgencySectionModel extends SectionModel implements IAgencySection {
-    public agencyName?: string;
-    public agencyCode?: string;
+    public agencyName: IField<string>;
+    public agencyCode: IField<string>;
 
     constructor(section: IAgencySection) {
-        super(section);
+        super(section); 
+
         this.agencyName = section.agencyName;
         this.agencyCode = section.agencyCode;
-    }   
-    
-    setAgencyName(name: string) {
-        (this as Mutable<IAgencySection>).agencyName = name;
+
+    }
+ 
+    getAgencyName(): string | undefined {
+        return this.agencyName?.value;
+    }
+
+    getAgencyCode(): string | undefined {
+        return this.agencyCode?.value;
     }
 }
