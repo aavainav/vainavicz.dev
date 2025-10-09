@@ -1,26 +1,30 @@
-export type TValueType = string | number | boolean | any;
-
-export interface IDefinition {
+export interface IDefinition<TValueType> {
     readonly id: string;
     readonly name: string;
     readonly valueType: TValueType;
+    readonly parent: IDefinition<TValueType>;
     
-    readonly children: IDefinition[];
+    readonly children: IDefinition<TValueType>[];
 }
 
-export abstract class Definition implements IDefinition {
+export abstract class Definition<TValueType> implements IDefinition<TValueType> {
     public readonly id: string;
     public readonly name: string;
     public readonly valueType: TValueType;
-    public children: IDefinition[] = [];
+    public readonly parent: IDefinition<TValueType> ;
 
-    constructor(id: string, name: string, valueType: TValueType) {
+    public children: IDefinition<TValueType>[] = [];
+
+    constructor(id: string, name: string, valueType: TValueType, parent: IDefinition<TValueType>) {
         this.id = id;
         this.name = name;
         this.valueType = valueType;
+        this.parent = parent;
     }
 
-    addChild(child: IDefinition): void {
+    protected abstract createNew(): TValueType;
+
+    protected registerChild(child: IDefinition<TValueType>): void {
         this.children.push(child);
     }
 }

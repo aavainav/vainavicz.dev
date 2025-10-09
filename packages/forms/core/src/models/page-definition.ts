@@ -1,19 +1,20 @@
 import { IDefinition, Definition } from "./definition";
-import { PageModel } from "./page";
+import { IPage, PageModel } from "./page";
 
-export interface IPageDefinition extends IDefinition {
+export interface IPageDefinition extends IDefinition<IPage> {
 }
 
-export class PageDefinition<TPage extends PageModel> extends Definition implements IPageDefinition {
+export class PageDefinition<TPage extends PageModel> extends Definition<IPage> implements IPageDefinition {
     constructor(pageDefinition: IPageDefinition) {
         super(
             pageDefinition.id || crypto.randomUUID(),
             pageDefinition.name,
-            pageDefinition.valueType
+            pageDefinition.valueType,
+            pageDefinition.parent
         );
     }
 
-    protected createPage(): TPage {
+    protected createNew(): TPage {
         return {} as TPage;
     }
 }

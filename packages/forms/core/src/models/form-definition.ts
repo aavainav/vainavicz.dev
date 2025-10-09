@@ -1,19 +1,27 @@
 import { IDefinition, Definition } from "./definition";
-import { PageModel } from "./page";
+import { IForm, FormModel } from "./form";
 
-export interface IPageDefinition extends IDefinition {
+export interface IFormDefinition extends IDefinition<IForm> {
 }
 
-export class PageDefinition<TPage extends PageModel> extends Definition implements IPageDefinition {
-    constructor(pageDefinition: IPageDefinition) {
+export class NotSupportedError extends Error {
+    constructor(message: string) {
+        super(message);
+        Object.setPrototypeOf(this, NotSupportedError.prototype);
+    }
+}
+
+export class FormDefinition<TForm extends FormModel> extends Definition<IForm> implements IFormDefinition {
+    constructor(formDefinition: IFormDefinition) {
         super(
-            pageDefinition.id || crypto.randomUUID(),
-            pageDefinition.name,
-            pageDefinition.valueType
+            formDefinition.id || crypto.randomUUID(),
+            formDefinition.name,
+            formDefinition.valueType,
+            formDefinition.parent
         );
     }
 
-    protected createPage(): TPage {
-        return {} as TPage;
+    protected createNew(): TForm {
+        throw new NotSupportedError("Creating new form elements is not supported. Use new <FormModel>() instead.");
     }
-}
+}   

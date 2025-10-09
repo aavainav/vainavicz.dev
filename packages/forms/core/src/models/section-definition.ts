@@ -1,19 +1,20 @@
 import { IDefinition, Definition } from "./definition";
-import { SectionModel } from "./section";
+import { ISection, SectionModel } from "./section";
 
-export interface ISectionDefinition extends IDefinition {
+export interface ISectionDefinition extends IDefinition<ISection> {
 }
 
-export class SectionDefinition<TSection extends SectionModel> extends Definition implements ISectionDefinition {
+export class SectionDefinition<TSection extends SectionModel> extends Definition<ISection> implements ISectionDefinition {
     constructor(sectionDefinition: ISectionDefinition) {
         super(
             sectionDefinition.id || crypto.randomUUID(),
             sectionDefinition.name,
-            sectionDefinition.valueType
+            sectionDefinition.valueType,
+            sectionDefinition.parent
         );
     }
 
-    protected createSection(): TSection {
+    protected createNew(): TSection {
         return {} as TSection;
     }
 }
