@@ -1,8 +1,6 @@
-export interface IFirstPage {
-    readonly id: string;
-    readonly title: string;
-    readonly content: string;
-    readonly [key: string]: unknown;
+import { Entity, IPage } from "@forms/core";
+
+export interface IFirstPage extends IPage {
 }
 
 export interface IFirstPageAttributes extends Omit<IFirstPage, "id" | "revision"> {
@@ -15,15 +13,16 @@ export interface IFirstPageModel extends IFirstPage {
     [key: string]: unknown;
 }   
 
-export class FirstPageModel implements IFirstPage {
-    public id: string;
-    public title: string;
-    public content: string;
-    readonly [key: string]: unknown;
+export class FirstPageModel extends Entity implements IFirstPage {
+    formId: string;
+    name: string;
+    description?: string | undefined;
     
     constructor(page: IFirstPage) {
-        this.id = page.id;
-        this.title = page.title;
-        this.content = page.content;
+        super();
+
+        this.formId = page.formId;
+        this.name = page.name;
+        this.description = page.description;
     }
 }

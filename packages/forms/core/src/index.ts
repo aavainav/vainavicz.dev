@@ -25,7 +25,11 @@ export type { ISectionModel, ISection } from "./models/section";
 export type { IPageModel, IPage } from "./models/page";
 export type { IFormModel, IForm } from "./models/form";
 
-export { createComponent, ComponentRegistration } from "./services/component-registration";
+export type { IDefinition } from "./models/definition";
+export type { IFieldDefinition } from "./models/field-definition";
+export type { ISectionDefinition } from "./models/section-definition";
+export type { IPageDefinition } from "./models/page-definition";
+export type { IFormDefinition } from "./models/form-definition";
 
 export { Entity } from "./models/entity";
 export { FieldModel } from "./models/field";
@@ -33,5 +37,15 @@ export { SectionModel } from "./models/section";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
 
+export { Definition } from "./models/definition";
+export { FieldDefinition } from "./models/field-definition";
+export { SectionDefinition } from "./models/section-definition";
+export { PageDefinition } from "./models/page-definition";
+export { FormDefinition } from "./models/form-definition";
+
+export { createComponent, ComponentRegistration } from "./services/component-registration";
+export { FormCatalog } from "./services/form-catalog";
+export { FormFactory } from "./services/form-factory";
+
 import "./themes/day-theme.css";
-import "./themes/night-theme.css";  
+import "./themes/night-theme.css";   

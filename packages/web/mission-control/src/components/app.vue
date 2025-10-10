@@ -1,17 +1,15 @@
 <template>
-  <div class="min-vh-100">
-    <Sidebar />
-    <div class="main-content">
-      <RouterView :key="$route.fullPath" />
+    <div class="min-vh-100">
+        <sidebar />
+        <suspense class="main-content">
+            <router-view />
+        </suspense>
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
-//import { useApplicationStore } from "../stores/application";
+import { Suspense } from "vue";
 import Sidebar from "./sidebar.vue";
-
-//const applicationStore = useApplicationStore();
 </script>
 
 <style>

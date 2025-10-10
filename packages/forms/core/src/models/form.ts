@@ -8,7 +8,7 @@ export interface IForm {
     readonly id: string;
     readonly name: string;
     readonly description?: string;
-    readonly pages: IPage[];
+    readonly version: string;
 }
 
 export interface IFormAttributes extends Omit<IForm, "id" | "revision"> {
@@ -21,13 +21,17 @@ export interface IFormModel extends IEntity<IFormModelAttributes> {
     readonly id: string;
     readonly name: string;
     readonly description?: string;
+    readonly version: string;
     readonly pages: IPage[];
+
+    initialize(): void;
 }
 
 export class FormModel extends Entity<IFormModelAttributes> implements IFormModel {
     public id: string;
     public name: string;
     public description?: string;
+    public version: string = "1.0.0";
     public pages: IPage[] = [];
 
     constructor(form: IForm) {
@@ -35,6 +39,11 @@ export class FormModel extends Entity<IFormModelAttributes> implements IFormMode
 
         this.id = form.id;
         this.name = form.name;
+        this.version = form.version;
         this.description = form.description;
+    }
+
+    public initialize(): void {
+        // Initialization logic if needed
     }
 }

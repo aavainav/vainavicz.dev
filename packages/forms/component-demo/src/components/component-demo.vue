@@ -48,5 +48,12 @@
 </template>
 
 <script setup lang="ts">
-import { FBorder, FFieldDropzone,FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel } from "@forms/core";
+import { FBorder, FFieldDropzone, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel } from "@forms/core";
+
+interface IComponentDemoProps {
+    model: any;
+}
+
+defineProps<IComponentDemoProps>();
+
 </script> 

@@ -1,5 +1,4 @@
 import { Entity, IEntity } from "./entity";
-import { IField } from "./field";
 
 export interface ISection {
     readonly id: string;

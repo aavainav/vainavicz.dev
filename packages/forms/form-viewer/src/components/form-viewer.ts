@@ -1,29 +1,27 @@
-import { defineComponent, h, ref } from "vue";
+import { defineComponent, h, reactive, ref } from "vue";
 import { FDemoForm } from "@forms/demo-form";
 import { FormViewerInitializer } from "./form-viewer-initializer";
 
 export default defineComponent({
-    name: "FFormViewer", 
-    setup: () => {
-        const isLoaded = ref(false);
+    name: "FFormViewer",
+    setup: async () => {
         const isLoading = ref(true);
 
-        FormViewerInitializer.initialize()
-            .then(() => {
-                isLoaded.value = true;
-                isLoading.value = false;
-        });
+        const form = await FormViewerInitializer.initialize();
 
-        console.log(FDemoForm);
-
+        isLoading.value = false;
         return {
-            isLoaded,
-            isLoading
+            isLoading,
+            form
         }
     },
     render() {
         return h("div", { id: "f-form-viewer" }, [
-            this.isLoading ? h("div", "Loading...") : h(FDemoForm)
+            this.isLoading 
+                ? h("div", "Loading...") 
+                : h(FDemoForm, {
+                    form: reactive(this.form)
+                })
         ]);
     }
 });
