@@ -1,13 +1,11 @@
 import { defineComponent, h } from "vue";
 import { default as FFormCatalogItem } from "./form-catalog-item";
-import { FormCatalog } from "../services/form-catalog";
 
 export default defineComponent({
     name: "FFormCatalog",
     components: { FFormCatalogItem },
     setup() {
-        const formCatalog = new FormCatalog();
-        return { items: formCatalog.getFormCatalogItemDetails() };
+        return { items: [] };
     },
     render() {
         return h("div", { id: "f-form-catalog" }, this.items.map((item, index) => 

@@ -1,0 +1,30 @@
+{
+    "name": "@forms/catalog",
+    "description": "The form catalog package to manage and display forms.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.js"
+        }
+    },
+    "scripts": {
+      "build": "yarn run build-ts && yarn run copy-vue",
+      "build-ts": "tsc -b .",
+      "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+      "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
+    },
+    "dependencies": {
+        "@forms/core": "1.0.0",
+        "vue": "^3.2.20",
+        "vue-router": "^4.0.12"
+    },
+    "devDependencies": {
+        "copyfiles": "^2.1.0"
+    }
+}

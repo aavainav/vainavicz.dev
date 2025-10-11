@@ -29,7 +29,7 @@ export interface IFormModel extends IEntity<IFormModelAttributes> {
 
     readonly pages: IPage[];
 
-    initialize(): void;
+    initialize(): Promise<void>;
 }
 
 export class FormModel extends Entity<IFormModelAttributes> implements IFormModel {
@@ -49,7 +49,7 @@ export class FormModel extends Entity<IFormModelAttributes> implements IFormMode
         this.description = form.description;
     }
 
-    public initialize(): void {
+    public async initialize(): Promise<void> {
         // Initialization logic if needed
     }
 }

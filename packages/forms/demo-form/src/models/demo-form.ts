@@ -27,7 +27,9 @@ export class DemoFormModel extends FormModel implements IDemoForm {
         super({
             id: form?.id ?? "default-id",
             name: "",
-            version: ""
+            version: "",
+            description: form?.description,
+            type: "none"
         });
 
         // Initialize properties with provided form or default values

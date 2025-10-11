@@ -15,6 +15,7 @@
       "build:forms-component-demo": "lerna run build --scope @forms/component-demo --stream",
       "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",
       "build:forms-core": "lerna run build --scope @forms/core --stream",
+      "build:forms-form-catalog": "lerna run build --scope @forms/form-catalog --stream",
       "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
       "build:forms-ncic": "lerna run build --scope @forms/ncic --stream",
       "build:forms-ticket-book": "lerna run build --scope @forms/ticket-book --stream",

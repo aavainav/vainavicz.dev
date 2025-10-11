@@ -1,4 +1,4 @@
-import { ComponentRegistration, FormModel } from "@forms/core";
+import { ComponentRegistration, FormModel, FormCatalog } from "@forms/core";
 import { DemoFormFactory, DemoFormModel, DemoFormRegistration } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
@@ -8,6 +8,13 @@ export namespace FormViewerInitializer {
         // 1. form selection.
         // 2. form loading.
         // 3. form rendering.
+
+        // Register the demo form for now.
+        FormCatalog.register({
+            // TODO: pass in the type and let the catalog handle it.
+            model: new DemoFormModel(),
+            component: () => import("./demo-form-component.vue"),
+        })
 
         // Start registering form components.
         await ComponentRegistration.register(DemoFormRegistration);
