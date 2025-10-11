@@ -1,25 +1,17 @@
-import { defineComponent, h, PropType } from "vue";
-import { default as FFormCatalogItem, IFormCatalogItem} from "./form-catalog-item";
-
-export interface IFormCatalogProps {
-    items: IFormCatalogItem[];
-}
+import { defineComponent, h } from "vue";
+import { default as FFormCatalogItem } from "./form-catalog-item";
+import { FormCatalog } from "../services/form-catalog";
 
 export default defineComponent({
     name: "FFormCatalog",
     components: { FFormCatalogItem },
-    props: {
-        items: { type: Array as PropType<IFormCatalogItem[]>, required: true }
-    },
-    setup(props) {
-        // Setup logic for the form catalog component
+    setup() {
+        const formCatalog = new FormCatalog();
+        return { items: formCatalog.getFormCatalogItemDetails() };
     },
     render() {
-        return h("div", { id: "f-form-catalog" }, this.items.map(item => 
-            h(FFormCatalogItem, { class: "f-form-catalog-item", key: item.id, item }, [
-                h("h3", item.id),
-                h("p", item.name)
-            ])
+        return h("div", { id: "f-form-catalog" }, this.items.map((item, index) => 
+            h(FFormCatalogItem, { class: "f-form-catalog-item", key: index, item })
         ));
     }
 });

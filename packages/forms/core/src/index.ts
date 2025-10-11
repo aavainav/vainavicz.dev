@@ -7,8 +7,10 @@ export { default as FFieldDropzone } from "./components/dropzone";
 export { default as FFieldCheckbox } from "./components/field-checkbox";
 export { default as FFieldControl } from "./components/field-control";
 export { default as FFieldInput } from "./components/field-input";
-export { default as FLoadingIndicator } from "./components/loading-indicator";
+export { default as FFormCatalog } from "./components/form-catalog";
+export { default as FFormCatalogItem } from "./components/form-catalog-item";
 export { default as FFormStackPanel } from "./components/form-stackpanel";
+export { default as FLoadingIndicator } from "./components/loading-indicator";
 import FTooltip, { TooltipPlacement } from "./components/tooltip";
 export { FTooltip };
 

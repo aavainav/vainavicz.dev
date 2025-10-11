@@ -1,5 +1,5 @@
-import { ComponentRegistration, FormModel, FormCatalog } from "@forms/core";
-import { DemoFormFactory, DemoFormModel, DemoFormRegistration, FDemoForm } from "@forms/demo-form";
+import { ComponentRegistration, FormModel } from "@forms/core";
+import { DemoFormFactory, DemoFormModel, DemoFormRegistration } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
     export async function initialize(): Promise<FormModel> {
@@ -14,9 +14,6 @@ export namespace FormViewerInitializer {
 
         const formFactory = new DemoFormFactory(DemoFormModel);
         const form = formFactory.createForm();
-
-        // TODO: Need to think of a better way to handle form catalog registration.
-        const formCatalog = await FormCatalog.register({ model: form, component: FDemoForm });
 
         console.log("Created form:", form);
 

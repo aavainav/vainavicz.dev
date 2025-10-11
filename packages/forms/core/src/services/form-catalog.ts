@@ -5,12 +5,12 @@ type FormCatalogInitializer<T> = {
     readonly register: (callback: (configurator: IFormCatalogConfigurator) => T) => void;
 };
 
-export interface IComponentType<T> {
+export interface IFormCatalogType<T> {
     readonly key: symbol;
 }
 
-export interface IFormCatalogItem<TFormModel> {
-    readonly model: TFormModel;
+export interface IFormCatalogItem {
+    readonly model: FormModel;
     readonly component: Component;
 }
  
@@ -23,18 +23,18 @@ export interface IFormCatalogConfigurator {
 }
 
 export interface IFormCatalogInitializer {
-    config<T>(type: IComponentType<T>): FormCatalogInitializer<T>;
+    config<T>(type: IFormCatalogType<T>): FormCatalogInitializer<T>;
 }
 
 export interface IFormCatalog  {
 }
 
 export class FormCatalog implements IFormCatalog {
-    private readonly formCatalog: Map<string, Map<string, IFormCatalogItem<IForm>>> = new Map<string, Map<string, IFormCatalogItem<IForm>>>();
+    private readonly formCatalog: Map<string, Map<string, IFormCatalogItem>> = new Map<string, Map<string, IFormCatalogItem>>();
 
-    static register(catalogItem: IFormCatalogItem<FormModel>): Promise<IFormCatalog>;
-    static register(catalogItems: IFormCatalogItem<FormModel>[]): Promise<IFormCatalog>;
-    static async register(catalogItemOrItems: IFormCatalogItem<FormModel> | IFormCatalogItem<FormModel>[]): Promise<IFormCatalog> {
+    static register(catalogItem: IFormCatalogItem): Promise<IFormCatalog>;
+    static register(catalogItems: IFormCatalogItem[]): Promise<IFormCatalog>;
+    static async register(catalogItemOrItems: IFormCatalogItem | IFormCatalogItem[]): Promise<IFormCatalog> {
         const catalog = new FormCatalog();
         const catalogItems = Array.isArray(catalogItemOrItems) ? catalogItemOrItems : [catalogItemOrItems];
         await Promise.all(catalogItems.map(catalogItem => catalog.registerCatalogItem(catalogItem)));
@@ -56,9 +56,9 @@ export class FormCatalog implements IFormCatalog {
         return details;
     }
 
-    private async registerCatalogItem(catalogItem: IFormCatalogItem<FormModel>): Promise<void> {
+    private async registerCatalogItem(catalogItem: IFormCatalogItem): Promise<void> {
         if (!this.formCatalog.has(catalogItem.model.id)) {
-            this.formCatalog.set(catalogItem.model.id, new Map<string, IFormCatalogItem<IForm>>());
+            this.formCatalog.set(catalogItem.model.id, new Map<string, IFormCatalogItem>());
         }
 
         const versionMap = this.formCatalog.get(catalogItem.model.id)!;

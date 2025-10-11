@@ -4,10 +4,13 @@ import { IPage } from "./page";
 // Utility type to make all properties of a type mutable (non-readonly)
 //type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
+export type TFormType = "crash" | "citation" | "none";
+
 export interface IForm {
     readonly id: string;
     readonly name: string;
     readonly description?: string;
+    readonly type: TFormType;
     readonly version: string;
 }
 
@@ -22,6 +25,8 @@ export interface IFormModel extends IEntity<IFormModelAttributes> {
     readonly name: string;
     readonly description?: string;
     readonly version: string;
+    readonly type: TFormType;
+
     readonly pages: IPage[];
 
     initialize(): void;
@@ -32,6 +37,7 @@ export class FormModel extends Entity<IFormModelAttributes> implements IFormMode
     public name: string;
     public description?: string;
     public version: string = "1.0.0";
+    public type: TFormType = "none";
     public pages: IPage[] = [];
 
     constructor(form: IForm) {
