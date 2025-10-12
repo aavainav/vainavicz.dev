@@ -1,6 +1,6 @@
 import { defineComponent, h, reactive, ref } from "vue";
 import { FDemoForm } from "@forms/demo-form";
-import { FormViewerInitializer } from "./form-viewer-initializer";
+import { FormViewerInitializer } from "../services/form-viewer-initializer";
 
 export default defineComponent({
     name: "FFormViewer",

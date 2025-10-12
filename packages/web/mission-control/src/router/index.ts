@@ -4,9 +4,10 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
         { path: "/", name: "dashboard", component: () => import("@app/dashboard").then(m => m.Dashboard) },
-        { path: "/catalog", name: "form-catalog", component: () => import("@forms/core").then(m => m.FFormCatalog) },
-        { path: "/demo", name: "component-demo", component: () => import("@forms/component-demo").then(m => m.FComponentDemo), props: { model: {} } },
-        { path: "/f/:id", name: "form-viewer", component: () => import("@forms/form-viewer").then(m => m.FFormViewer) },
+        // TODO: child routes?
+        { path: "/forms", name: "forms", component: () => import("@forms/workbench").then(m => m.FWorkbench) },
+        { path: "/forms/catalog", name: "form-catalog", component: () => import("@forms/catalog").then(m => m.FFormCatalog) },
+        { path: "/forms/catalog/:id", name: "form-viewer", component: () => import("@forms/form-viewer").then(m => m.FFormViewer) },
         { path: "/:pathMatch(.*)*", name: "not-found", component: () => import("@web/mission-control/src/components/not-found.vue") }
     ],
 });

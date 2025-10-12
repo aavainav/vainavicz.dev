@@ -29,9 +29,8 @@
 </template>
 
 <script setup lang="ts">
-// @name FormOptions
-import { FormModel, useFormStore } from "@forms/core";
-import { useFormViewerStore } from "../stores/form-viewer";
+// @name FormViewerOptions
+import { FormModel} from "@forms/core";
 import { NotificationType } from "../services/notification-service";
 
 import DayNightModeButton from "./day-night-mode-button.vue";
@@ -42,20 +41,5 @@ interface IFormOptionsProps {
 }
 
 const props = defineProps<IFormOptionsProps>();
-
-const formStore = useFormStore();
-const formViewerStore = useFormViewerStore();
-
-const formOptionActions = formViewerStore.getFormConfiguration?.actions;
-
-function handleAction(formAction: ((formModel: FormModel) => void) | undefined, formModel: FormModel | undefined) {
-    if (!formAction || !formModel) return;
-    try {
-        formAction(formModel);
-    } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "Unknown error. Please try again.";
-        formViewerStore.getNotificationService?.notify(errorMessage, NotificationType.Error);
-    }
-}
 </script>
 

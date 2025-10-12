@@ -1,9 +1,11 @@
 <template>
-    <div class="min-vh-100">
+    <div class="min-vh-100 d-flex">
         <sidebar />
-        <suspense class="main-content">
-            <router-view />
-        </suspense>
+        <div class="main-content">
+            <suspense>
+                <router-view />
+            </suspense>
+        </div>
     </div>
 </template>
 
