@@ -1,5 +1,6 @@
-import { IFormCatalog, FormCatalogLoader } from "./form-catalog";
+import { ServiceRegistry } from "@forms/core";
 import { DemoFormModel } from "@forms/demo-form";
+import { IFormCatalog, FormCatalogLoader } from "./form-catalog";
 
 export namespace FormCatalogInitializer {
     export async function initialize(): Promise<IFormCatalog> {
@@ -17,7 +18,12 @@ export namespace FormCatalogInitializer {
             }])
             .load();
 
-        // const demoForm = await formCatalog.get<DemoFormModel>(DemoFormModel, "1.0.0");
+        // Once the catalog is loaded, we must register it in the service registry.
+        // This allows other parts of the application to access the form catalog.
+        // TODO: Initialize registry at application startup if not already done.
+        const serviceRegistry = ServiceRegistry.getInstance();
+        // TODO: Initialize with a better key.
+        serviceRegistry.registerService("FormCatalog", formCatalog);
 
         console.log("Form Catalog initialized successfully.");
 

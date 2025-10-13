@@ -1,13 +1,22 @@
 import { defineComponent, h, reactive, ref } from "vue";
+import { IFormCatalog } from "@forms/catalog";
+import { ServiceRegistry } from "@forms/core";
 import { FDemoForm } from "@forms/demo-form";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 
 export default defineComponent({
     name: "FFormViewer",
-    setup: async () => {
+    props: {
+        id: { type: String, required: true }
+    },
+    setup: async (props) => {
+        const serviceRegistry = ServiceRegistry.getInstance();
+        const formCatalog = serviceRegistry.getService<IFormCatalog>("FormCatalog");
+
         const isLoading = ref(true);
 
-        const form = await FormViewerInitializer.initialize();
+        // Coming through the route, we will always just get the latest.
+        const form = await FormViewerInitializer.initialize(await formCatalog.get(props.id));
 
         isLoading.value = false;
         return {

@@ -1,5 +1,5 @@
 import { Component } from "vue";
-import { FormModel } from "@forms/core";
+import { FormModel, IService } from "@forms/core";
 
 export type FormCatalogItemConstructor<T extends FormModel = FormModel> = { new(): T };
 
@@ -43,7 +43,7 @@ export interface IFormCatalogItemInitializer {
     config<T>(type: IFormCatalogItemConfigurationType<T>): FormCatalogItemInitializer<T>;
 }
 
-export interface IFormCatalog {
+export interface IFormCatalog extends IService {
     readonly catalogItems: ReadonlyMap<string, ReadonlyMap<string, IFormCatalogItem>>;
     readonly get: (name: string, version?: string) => Promise<IFormCatalogItem>;
     readonly getLatestVersions: () => Promise<Map<string, IFormCatalogItem>>;
