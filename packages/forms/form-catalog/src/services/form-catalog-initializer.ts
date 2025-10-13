@@ -11,7 +11,7 @@ export namespace FormCatalogInitializer {
                 name: "Demo Form",
                 description: "A form used for demonstration purposes.",
                 version: "1.0.0",
-                model: DemoFormModel, 
+                ctor: DemoFormModel, 
                 component: () => import("@forms/demo-form").then(m => m.FDemoForm),
                 initialize: () => { /* No initialization needed for demo form */ }
             }])

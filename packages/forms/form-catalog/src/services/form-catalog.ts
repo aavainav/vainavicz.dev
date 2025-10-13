@@ -20,7 +20,7 @@ export interface IFormCatalogItem {
     readonly description: string;
     readonly version: string;
 
-    readonly model: FormCatalogItemConstructor<FormModel>;
+    readonly ctor: FormCatalogItemConstructor<FormModel>;
     readonly component: Component;
     initialize?: (init: IFormCatalogItemInitializer) => void;
 }
@@ -45,8 +45,8 @@ export interface IFormCatalogItemInitializer {
 
 export interface IFormCatalog {
     readonly catalogItems: ReadonlyMap<string, ReadonlyMap<string, IFormCatalogItem>>;
-    readonly get: (name: string, version?: string) => Promise<FormCatalogItemConstructor<FormModel>>;
-    readonly getLatestVersions: () => Promise<Map<string, FormCatalogItemConstructor<FormModel>>>;
+    readonly get: (name: string, version?: string) => Promise<IFormCatalogItem>;
+    readonly getLatestVersions: () => Promise<Map<string, IFormCatalogItem>>;
 }
 
 export class FormCatalogLoader {
@@ -95,7 +95,7 @@ export class FormCatalogLoader {
 
         return {
             catalogItems: this.formCatalog,
-            get: async (name: string, version?: string): Promise<FormCatalogItemConstructor<FormModel>> => {
+            get: async (name: string, version?: string): Promise<IFormCatalogItem> => {
                 const versionMap = this.formCatalog.get(name);
 
                 if (!versionMap) {
@@ -109,7 +109,7 @@ export class FormCatalogLoader {
                         throw new Error(`Form type with name ${name} and version ${version} not found in catalog.`);
                     }
 
-                    return item.model;
+                    return item;
                 }
 
                 // Return the latest version if no version is specified. The map is sorted in descending order, so the first entry is the latest version.
@@ -120,10 +120,10 @@ export class FormCatalogLoader {
                     throw new Error(`No versions found for form type with name ${name}.`);
                 }
 
-                return value[1].model;
+                return value[1];
             },
-            getLatestVersions: async (): Promise<Map<string, FormCatalogItemConstructor<FormModel>>> => {
-                const latestVersions = new Map<string, FormCatalogItemConstructor<FormModel>>();
+            getLatestVersions: async (): Promise<Map<string, IFormCatalogItem>> => {
+                const latestVersions = new Map<string, IFormCatalogItem>();
                 this.formCatalog.forEach((versionMap, name) => {
                     const iteratorResult = versionMap.entries().next();
                     const value = iteratorResult.value;
@@ -132,7 +132,7 @@ export class FormCatalogLoader {
                         throw new Error(`No versions found for form type with name ${name}.`);
                     }
 
-                    latestVersions.set(name, value[1].model);
+                    latestVersions.set(name, value[1]);
                 });
 
                 return latestVersions;
@@ -151,14 +151,14 @@ export class FormCatalogLoader {
     }
 
     private async registerCatalogItem(catalogItem: IFormCatalogItem): Promise<void> {
-        if (!this.formCatalog.has(catalogItem.model.name)) {
-            this.formCatalog.set(catalogItem.model.name, new Map<string, IFormCatalogItem>());
+        if (!this.formCatalog.has(catalogItem.ctor.name)) {
+            this.formCatalog.set(catalogItem.ctor.name, new Map<string, IFormCatalogItem>());
         }
 
-        const versionMap = this.formCatalog.get(catalogItem.model.name)!;
+        const versionMap = this.formCatalog.get(catalogItem.ctor.name)!;
 
         if (versionMap.has(catalogItem.version)) {
-            throw new Error(`Form type with name ${catalogItem.model.name} and version ${catalogItem.version} is already registered.`);
+            throw new Error(`Form type with name ${catalogItem.ctor.name} and version ${catalogItem.version} is already registered.`);
         }
 
         versionMap.set(catalogItem.version, catalogItem);

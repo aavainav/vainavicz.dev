@@ -12,15 +12,19 @@ export default defineComponent({
         item: { type: Object as PropType<IFormCatalogItem>, required: true }
     },
     setup(props) {
-        const { name } = props.item.model;
-        return { name };
+        const { name, description, version } = props.item;
+        return { name, description, version };
     },
     render() {
-        return h("div", { class: "f-form-catalog-item" }, [
-            h("h3", this.name),
-            h("p", "No description provided."),
-            h("p", "Version: N/A"),
-            h(RouterLink, { to: { name: "form", params: { id: String(this.item.model) } }, class: "btn btn-primary" }, "View Form")
+        return h("div", { class: "f-form-catalog-item card text-center shadow-sm border", style: "width: 18rem;" }, [
+            h("div", { class: "card-body" }, [
+                h("h5", { class: "card-title" }, this.name),
+                h("p", { class: "card-subtitle" }, this.description || "No description provided."),
+                h("p", { class: "card-text" }, `Version: ${this.version || "N/A"}`),
+                h(RouterLink, { to: { name: "form-viewer", params: { id: this.name } } }, {
+                    default: () => this.name
+                })
+            ])
         ]);
-    } 
+    }
 });
