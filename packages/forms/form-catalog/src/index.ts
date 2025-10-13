@@ -1,4 +1,4 @@
 export { FormCatalogLoader, IFormCatalog, IFormCatalogItem } from "./services/form-catalog";
-export { FormCatalogInitializer } from "./services/form-catalog-initializer";
+export { FormCatalogBootstrapper } from "./bootstrapper";
 
 export { default as FFormCatalog } from "./components/form-catalog";

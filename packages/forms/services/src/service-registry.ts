@@ -1,4 +1,8 @@
 export interface IService {
+    /**
+     * The unique name of the service.
+     */
+    readonly name: string;
 }
 
 export interface IServiceRegistry { 
@@ -12,13 +16,22 @@ export class ServiceRegistry implements IServiceRegistry {
 
     private constructor() {}
 
-    public static getInstance(): ServiceRegistry {
+    public static create(): ServiceRegistry {
         if (!ServiceRegistry.instance) {
             ServiceRegistry.instance = new ServiceRegistry();
         }
 
         return ServiceRegistry.instance;
     }
+
+    public static get(): ServiceRegistry {
+        if (!ServiceRegistry.instance) {
+            throw new Error("ServiceRegistry is not initialized. Call create() first.");
+        }
+        
+        return ServiceRegistry.instance;
+    }
+
     public registerService(name: string, service: IService): void {
         if (this.services.has(name)) {
             throw new Error(`Service with name ${name} is already registered.`);

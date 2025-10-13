@@ -1,5 +1,6 @@
 import { defineComponent, h } from "vue";
-import { FormCatalogInitializer, FFormCatalog } from "@forms/catalog";
+import { FFormCatalog, IFormCatalog } from "@forms/catalog";
+import { ServiceRegistry } from "@forms/services";
 import { default as FLoadingIndicator } from "./loading-indicator";
 
 export default defineComponent({
@@ -7,14 +8,18 @@ export default defineComponent({
     components: { FFormCatalog, FLoadingIndicator },
     async setup() {
         let isLoading = true;
-        const formCatalog = await FormCatalogInitializer.initialize();
+        
+        const serviceRegistry = ServiceRegistry.create();
+        // TODO: Provide a way to not hardcode the service name.
+        const catalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
+
         isLoading = false;
 
-        return { isLoading, formCatalog };
+        return { isLoading, catalog };
     },
     render() {
         return this.isLoading 
             ? h(FLoadingIndicator) 
-            : h(FFormCatalog, { catalog: this.formCatalog });
+            : h(FFormCatalog, { catalog: this.catalog });
     }
 });

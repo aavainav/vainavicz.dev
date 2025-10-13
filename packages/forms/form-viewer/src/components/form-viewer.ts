@@ -10,8 +10,9 @@ export default defineComponent({
         id: { type: String, required: true }
     },
     setup: async (props) => {
-        const serviceRegistry = ServiceRegistry.getInstance();
-        const formCatalog = serviceRegistry.getService<IFormCatalog>("FormCatalog");
+        const serviceRegistry = ServiceRegistry.create();
+        // TODO: Provide a way to not hardcode the service name.
+        const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 
         const isLoading = ref(true);
 
@@ -20,7 +21,7 @@ export default defineComponent({
 
         isLoading.value = false;
         return {
-            isLoading,
+            isLoading, 
             form
         }
     },

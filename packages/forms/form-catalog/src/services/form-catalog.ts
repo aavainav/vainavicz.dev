@@ -95,6 +95,7 @@ export class FormCatalogLoader {
         });
 
         return {
+            name: "form-catalog",
             catalogItems: this.formCatalog,
             get: async (name: string, version?: string): Promise<IFormCatalogItem> => {
                 const versionMap = this.formCatalog.get(name);
