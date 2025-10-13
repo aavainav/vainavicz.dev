@@ -29,8 +29,6 @@ export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition } from "./models/form-definition";
 
-export type { IService } from "./services/service-registry";
-
 export { Entity } from "./models/entity";
 export { FieldModel } from "./models/field";
 export { SectionModel } from "./models/section";
@@ -44,7 +42,6 @@ export { PageDefinition } from "./models/page-definition";
 export { FormDefinition } from "./models/form-definition";
 
 export { FormFactory } from "./services/form-factory";
-export { ServiceRegistry } from "./services/service-registry";
 
 import "./themes/day-theme.css";
 import "./themes/night-theme.css";   

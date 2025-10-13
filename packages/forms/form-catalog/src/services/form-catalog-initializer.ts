@@ -1,5 +1,5 @@
-import { ServiceRegistry } from "@forms/core";
 import { DemoFormModel } from "@forms/demo-form";
+import { ServiceRegistry } from "@forms/services";
 import { IFormCatalog, FormCatalogLoader } from "./form-catalog";
 
 export namespace FormCatalogInitializer {
@@ -20,7 +20,7 @@ export namespace FormCatalogInitializer {
 
         // Once the catalog is loaded, we must register it in the service registry.
         // This allows other parts of the application to access the form catalog.
-        // TODO: Initialize registry at application startup if not already done.
+        // TODO: Better way to initialize and register services?
         const serviceRegistry = ServiceRegistry.getInstance();
         // TODO: Initialize with a better key.
         serviceRegistry.registerService("FormCatalog", formCatalog);

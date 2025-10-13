@@ -1,7 +1,7 @@
 import { defineComponent, h, reactive, ref } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { ServiceRegistry } from "@forms/core";
 import { FDemoForm } from "@forms/demo-form";
+import { ServiceRegistry } from "@forms/services";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 
 export default defineComponent({

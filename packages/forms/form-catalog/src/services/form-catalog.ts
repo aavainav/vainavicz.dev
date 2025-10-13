@@ -1,5 +1,6 @@
 import { Component } from "vue";
-import { FormModel, IService } from "@forms/core";
+import { FormModel} from "@forms/core";
+import { IService } from "@forms/services";
 
 export type FormCatalogItemConstructor<T extends FormModel = FormModel> = { new(): T };
 
