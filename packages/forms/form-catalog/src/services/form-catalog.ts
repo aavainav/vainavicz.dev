@@ -153,14 +153,14 @@ export class FormCatalogLoader {
     }
 
     private async registerCatalogItem(catalogItem: IFormCatalogItem): Promise<void> {
-        if (!this.formCatalog.has(catalogItem.ctor.name)) {
-            this.formCatalog.set(catalogItem.ctor.name, new Map<string, IFormCatalogItem>());
+        if (!this.formCatalog.has(catalogItem.name)) {
+            this.formCatalog.set(catalogItem.name, new Map<string, IFormCatalogItem>());
         }
 
-        const versionMap = this.formCatalog.get(catalogItem.ctor.name)!;
+        const versionMap = this.formCatalog.get(catalogItem.name)!;
 
         if (versionMap.has(catalogItem.version)) {
-            throw new Error(`Form type with name ${catalogItem.ctor.name} and version ${catalogItem.version} is already registered.`);
+            throw new Error(`Form type with name ${catalogItem.name} and version ${catalogItem.version} is already registered.`);
         }
 
         versionMap.set(catalogItem.version, catalogItem);

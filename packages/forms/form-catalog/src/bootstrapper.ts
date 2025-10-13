@@ -7,7 +7,7 @@ export namespace FormCatalogBootstrapper {
         // TODO: Dynamically load catalog items. For now, we manually register a demo form.
         const formCatalog = await FormCatalogLoader
             .useCatalogItems([{ 
-                name: "Demo Form",
+                name: "demo-form",
                 description: "A form used for demonstration purposes.",
                 version: "1.0.0",
                 ctor: DemoFormModel, 

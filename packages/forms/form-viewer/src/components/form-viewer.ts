@@ -11,7 +11,7 @@ export default defineComponent({
     },
     setup: async (props) => {
         const serviceRegistry = ServiceRegistry.create();
-        // TODO: Provide a way to not hardcode the service name.
+        // TODO: Provide a way to not hardcode the service name
         const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 
         const isLoading = ref(true);
@@ -31,7 +31,7 @@ export default defineComponent({
                 ? h("div", "Loading...") 
                 // TODO: Replace with dynamic form component
                 : h(FDemoForm, {
-                    form: reactive(this.form)
+                    model: reactive(this.form)
                 })
         ]);
     }
