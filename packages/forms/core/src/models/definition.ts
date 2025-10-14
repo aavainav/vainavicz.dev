@@ -22,6 +22,10 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
         this.parent = parent;
     }
 
+    public getChildren(): IDefinition<TValueType>[] {
+        return this.children;
+    }
+
     protected abstract createNew(): TValueType;
 
     // TODO: Try to decouple this method from TValueType, so we don't have to cast to unknown.
