@@ -21,7 +21,7 @@ export default defineComponent({
                 h("p", { class: "card-subtitle" }, this.item.description || "No description provided."),
                 h("p", { class: "card-text" }, `Version: ${this.item.version || "N/A"}`),
                 h(RouterLink, { to: { name: "form-viewer", params: { id: this.item.name } } }, {
-                    default: () => this.item.name
+                    default: () => "View Form"
                 })
             ])
         ]);

@@ -20,6 +20,7 @@
       "build:forms-ncic": "lerna run build --scope @forms/ncic --stream",
       "build:forms-services": "lerna run build --scope @forms/services --stream",
       "build:forms-ticket-book": "lerna run build --scope @forms/ticket-book --stream",
+      "build:forms-workbench": "lerna run build --scope @forms/workbench --stream",
       "build:mission-control": "lerna run build --scope @web/mission-control --stream",
       "build:production": "yarn clean && lerna run vite-build --stream",
       "build:production:app-workbench": "cd ./packages/app/workbench && yarn run vite-build",

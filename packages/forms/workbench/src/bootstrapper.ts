@@ -1,8 +1,10 @@
 import { FormCatalogBootstrapper} from "@forms/catalog";
+import { IFormModel } from "@forms/core";
 import { ServiceRegistry } from "@forms/services";
 
 export interface IWorkbenchBootstrapperOptions {
-    // Future options can be added here.
+    // TODO: Figure out how to best handle passing in available forms.
+    readonly availableForms?: IFormModel[]; 
 }
 
 export namespace WorkbenchBootstrapper {

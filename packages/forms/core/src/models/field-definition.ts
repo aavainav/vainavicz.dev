@@ -1,5 +1,7 @@
 import { IDefinition, Definition } from "./definition";
 import { IField, FieldModel } from "./field";
+import { SectionModel } from "./section";
+import { SectionDefinition } from "./section-definition";
 
 export type TValueType = string | number | boolean | any;
 
@@ -16,7 +18,7 @@ export class FieldDefinition<TField extends FieldModel> extends Definition<IFiel
     public readonly isEnabled: boolean;
     public readonly isDeprecated: boolean;
 
-    constructor(fieldDefinition: IFieldDefinition) {
+    constructor(sectionDefinition: SectionDefinition<SectionModel>, fieldDefinition: IFieldDefinition) {
         super(
             fieldDefinition.id || crypto.randomUUID(),
             fieldDefinition.name,
@@ -28,6 +30,8 @@ export class FieldDefinition<TField extends FieldModel> extends Definition<IFiel
         this.placeholder = fieldDefinition.placeholder;
         this.isEnabled = fieldDefinition.isEnabled ?? true;
         this.isDeprecated = fieldDefinition.isDeprecated ?? false;
+
+        sectionDefinition.registerField(this);
     }
 
     protected createNew(): TField {

@@ -2,10 +2,14 @@ import { createApp } from "vue";
 import App from "./components/app.vue";
 import router from "./router";
 
+import { WorkbenchBootstrapper } from "@forms/workbench";
+
 // Add the necessary CSS/JS imports for Bootstrap
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+
+await WorkbenchBootstrapper.start({});
 
 // Import forms packages styles
 // TODO: Configure dev environment to handle CSS imports from packages
@@ -14,7 +18,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 //import "@forms/form-viewer/dist/style.css";
 
 //import "@forms/citation/dist/style.css";
-
+ 
 createApp(App)
   .use(router)
   .mount("#app");

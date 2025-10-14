@@ -14,11 +14,11 @@
         "vite-build": "vite build && yarn run copy-redirect"
     },
     "dependencies": {
-        "@forms/workbench": "^1.0.0",
         "@forms/catalog": "^1.0.0",
-        "@forms/core": "^1.0.0",
         "@forms/component-demo": "^1.0.0",
+        "@forms/core": "^1.0.0",
         "@forms/form-viewer": "^1.0.0",
+        "@forms/workbench": "^1.0.0",
         "@popperjs/core": "^2.11.8",
         "@vitejs/plugin-vue": "^6.0.1",
         "bootstrap": "^5.3.8",

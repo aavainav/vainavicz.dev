@@ -24,7 +24,8 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
 
     protected abstract createNew(): TValueType;
 
-    protected registerChild(child: IDefinition<TValueType>): void {
-        this.children.push(child);
+    // TODO: Try to decouple this method from TValueType, so we don't have to cast to unknown.
+    protected registerChild<T>(child: IDefinition<T>): void {
+        this.children.push(child as unknown as IDefinition<TValueType>);
     }
 }
