@@ -46,12 +46,12 @@ export abstract class Entity<
         this.initializeDefinitionValues();
     }
 
-    public getDefinition(): TDefinition {
-        return this.definition;
-    }
-
     public getDefinitions(): TDefinition[] {
         return this.definition.children as TDefinition[];
+    }
+
+    protected static registerDefinition<TDefinition extends Definition<TValueType>>(type: EntityConstructor<TDefinition>, definition: TDefinition): void {
+        Entity.definitionRegistry.set(type, definition);
     }
 
     protected get<TValue>(element: TDefinition): TValue {
@@ -66,10 +66,6 @@ export abstract class Entity<
 
     protected getAttributes(): EntityMap<TAttributes> {
         return <EntityMap<TAttributes>>{};
-    }
-
-    protected registerDefinition<TDefinition extends Definition<TValueType>>(type: EntityConstructor<TDefinition>, definition: TDefinition): void {
-        Entity.definitionRegistry.set(type, definition);
     }
 
     private initializeDefinitionValues(): void {

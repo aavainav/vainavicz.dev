@@ -1,6 +1,6 @@
 import { IDefinition, Definition } from "./definition";
 import { IForm, FormModel } from "./form";
-import { IPageDefinition, PageDefinition } from "./page-definition";
+import { IPageDefinition } from "./page-definition";
 
 export interface IFormDefinition extends IDefinition<IForm> {
 }
@@ -20,6 +20,8 @@ export class FormDefinition<TForm extends FormModel> extends Definition<IForm> i
             formDefinition.valueType,
             formDefinition.parent
         );
+
+        this.registerChild(this);
     }
 
     public registerPage(pageDefinition: IPageDefinition): void {

@@ -43,15 +43,25 @@ export class FieldModel extends Entity<IFieldModelAttributes> implements IFieldM
         this.name = field.name;
     }
 
-    getIsDirty(): boolean {
+    public getIsDirty(): boolean {
         return this.isDirty;
     }
 
-    updateValue(value: TValueType): void {
+    public updateValue(value: TValueType): void {
         (this as Mutable<IFieldModel>).value = value;
     }
 
-    getValue(): TValueType {
+    public getValue(): TValueType {
         return this.value;
+    }
+
+    public static create (): FieldModel {
+        return new FieldModel({
+            id: crypto.randomUUID(),
+            sectionId: "",
+            name: "",
+            value: null,
+            isDirty: false
+        });
     }
 }

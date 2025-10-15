@@ -13,7 +13,7 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
     public readonly id: string;
     public readonly name: string;
     public readonly valueType: TValueType;
-    public readonly parent: IDefinition<TValueType> ;
+    public readonly parent: IDefinition<TValueType>;
 
     public children: IDefinition<TValueType>[] = [];
 
