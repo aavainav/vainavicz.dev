@@ -1,4 +1,5 @@
-import { Entity, IPage } from "@forms/core";
+import { IPage, PageModel } from "@forms/core";
+import { DemoFormDefinition } from "../demo-form-definition";
 
 export interface IFirstPage extends IPage {
 }
@@ -10,19 +11,8 @@ export interface IFirstPageModelAttributes extends IFirstPage {
 }
 
 export interface IFirstPageModel extends IFirstPage {
-    [key: string]: unknown;
 }   
 
-export class FirstPageModel extends Entity implements IFirstPage {
-    formId: string;
-    name: string;
-    description?: string | undefined;
-    
-    constructor(page: IFirstPage) {
-        super();
-
-        this.formId = page.formId;
-        this.name = page.name;
-        this.description = page.description;
-    }
+export class FirstPageModel extends PageModel implements IFirstPageModel {
+    public static readonly firstPageDefinition = DemoFormDefinition.formDefinition.firstPage;
 }

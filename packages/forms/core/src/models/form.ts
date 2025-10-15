@@ -1,5 +1,6 @@
 import { Entity, IEntity } from "./entity";
 import { IPage } from "./page";
+import { PageDefinition } from "./page-definition";
 
 // Utility type to make all properties of a type mutable (non-readonly)
 //type Mutable<T> = { -readonly[P in keyof T]: T[P] };
@@ -32,7 +33,7 @@ export interface IFormModel extends IEntity<IFormModelAttributes> {
     initialize(): Promise<void>;
 }
 
-export class FormModel extends Entity<IFormModelAttributes> implements IFormModel {
+export class FormModel extends Entity<IFormModelAttributes, PageDefinition<any>> implements IFormModel {
     public id: string;
     public name: string;
     public description?: string;
@@ -51,5 +52,9 @@ export class FormModel extends Entity<IFormModelAttributes> implements IFormMode
 
     public async initialize(): Promise<void> {
         // Initialization logic if needed
+    }
+
+    public get<TPage>(pageDefinition: PageDefinition<any>): TPage {
+        return super.get<TPage>(pageDefinition);
     }
 }
