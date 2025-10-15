@@ -1,4 +1,4 @@
-export type DefinitionConstructor<TDefinition extends IDefinition<any>> = { new() : TDefinition };
+export type DefinitionConstructor<TDefinition extends IDefinition<any>> = { new(name: string) : TDefinition };
 
 export interface IDefinition<TValueType> {
     readonly id: string;
@@ -26,7 +26,7 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
     }
 
     public createNew(ctor: DefinitionConstructor<IDefinition<TValueType>>): IDefinition<TValueType> {
-        return new ctor();
+        return new ctor("");
     }
 
     // TODO: Try to decouple this method from TValueType, so we don't have to cast to unknown.

@@ -1,3 +1,5 @@
+type Mutable<T> = { -readonly[P in keyof T]: T[P] };
+
 export type FormConstructor<T> = { new(): T };
 
 export interface IFormFactory<TForm> {
@@ -29,12 +31,21 @@ export class FormFactory<TForm> implements IFormFactory<TForm> {
         return this.version;
     }
 
+    public setName(name: string): void {
+        (this as Mutable<FormFactory<TForm>>).name = name;
+    }
+
+    public setVersion(version: string): void {
+        (this as Mutable<FormFactory<TForm>>).version = version;
+    }
+
     public addForm(): TForm {
         return this.createForm();
     }
 
     public addPage(): void {
-        // Logic to add a page to the form can be implemented here.
+        // Implementation for adding a page can be added here.
+        // This is a placeholder as the actual implementation would depend on the form structure.
     }
 
     public createForm(): TForm {
@@ -42,6 +53,10 @@ export class FormFactory<TForm> implements IFormFactory<TForm> {
             throw new Error("Form constructor is not defined. Cannot create form instance.");
         }
 
-        return new this.ctor();
+        const form: TForm = new this.ctor();
+        this.setName((form as any).name || "DefaultFormName");
+        this.setVersion((form as any).version || "1.0.0");
+
+        return form;
     }
 }  

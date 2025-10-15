@@ -5,7 +5,6 @@ type EntityKeys<TAttributes> = {
     readonly [key in keyof TAttributes]: TAttributes[key] extends ChildEntityAttribute ? key : never;
 }[keyof TAttributes];
 
-export type EntityConstructor<T> = { new (): T };
 export type ChildEntityAttribute = undefined | IEntity | IEntity[];
 export type EntityMap<TAttributes> = Pick<TAttributes, EntityKeys<TAttributes>>;
 
@@ -50,7 +49,7 @@ export abstract class Entity<
         return this.definition.children as TDefinition[];
     }
 
-    protected static registerDefinition<TDefinition extends Definition<TValueType>>(type: EntityConstructor<TDefinition>, definition: TDefinition): void {
+    protected static registerDefinition<TDefinition extends Definition<TValueType>>(type: DefinitionConstructor<TDefinition>, definition: TDefinition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 
@@ -70,7 +69,7 @@ export abstract class Entity<
 
     private initializeDefinitionValues(): void {
         this.getDefinitions().forEach((definition) => {
-            this.set(definition, definition.createNew(definition.constructor as DefinitionConstructor<IDefinition<any>>));
+            this.set(definition, definition.createNew(definition.constructor as DefinitionConstructor<IDefinition<TValueType>>));
         });
     }
  

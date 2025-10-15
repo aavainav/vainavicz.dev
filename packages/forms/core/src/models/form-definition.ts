@@ -20,7 +20,7 @@ export class FormDefinition<TForm extends FormModel> extends Definition<IForm> i
             undefined, // No parent for the form definition
         );
 
-        this.registerChild(this);
+        FormModel.registerDefinition(FormDefinition<TForm>, this);
     }
 
     public registerPage(pageDefinition: IPageDefinition): void {
