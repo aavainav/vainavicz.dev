@@ -33,8 +33,4 @@ export class FieldDefinition<TField extends FieldModel> extends Definition<IFiel
 
         sectionDefinition.registerField(this);
     }
-
-    protected createNew(): TField {
-        return {} as TField;
-    }
 }

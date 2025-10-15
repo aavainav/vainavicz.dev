@@ -1,4 +1,4 @@
-import { Definition } from "./definition";
+import { Definition, DefinitionConstructor, IDefinition } from "./definition";
 import { TValueType } from "./field";
 
 type EntityKeys<TAttributes> = {
@@ -74,10 +74,10 @@ export abstract class Entity<
 
     private initializeDefinitionValues(): void {
         this.getDefinitions().forEach((definition) => {
-            this.set(definition, definition.createNew());
+            this.set(definition, definition.createNew(definition.constructor as DefinitionConstructor<IDefinition<any>>));
         });
     }
-
+ 
     private validateDefinition(definition: TDefinition): void {
         if (definition === null || definition === undefined) {
             throw new Error("Definition cannot be null or undefined.");

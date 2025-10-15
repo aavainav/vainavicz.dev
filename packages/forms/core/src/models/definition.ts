@@ -1,3 +1,5 @@
+export type DefinitionConstructor<TDefinition extends IDefinition<any>> = { new() : TDefinition };
+
 export interface IDefinition<TValueType> {
     readonly id: string;
     readonly name: string;
@@ -26,7 +28,9 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
         return this.children;
     }
 
-    protected abstract createNew(): TValueType;
+    public createNew(ctor: DefinitionConstructor<IDefinition<TValueType>>): IDefinition<TValueType> {
+        return new ctor();
+    }
 
     // TODO: Try to decouple this method from TValueType, so we don't have to cast to unknown.
     protected registerChild<T>(child: IDefinition<T>): void {

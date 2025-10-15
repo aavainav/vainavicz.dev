@@ -7,7 +7,7 @@ import { ISection, SectionModel } from "./section";
 export interface ISectionDefinition extends IDefinition<ISection> {
 }
 
-export class SectionDefinition<TSection extends SectionModel> extends Definition<ISection> implements ISectionDefinition {
+export class SectionDefinition<TSection extends SectionModel> extends Definition<ISection> implements ISectionDefinition {    
     constructor(pageDefinition: PageDefinition<PageModel>, sectionDefinition: ISectionDefinition) {
         super(
             sectionDefinition.id || crypto.randomUUID(),
@@ -21,9 +21,5 @@ export class SectionDefinition<TSection extends SectionModel> extends Definition
 
     public registerField(fieldDefinition: IFieldDefinition): void {
         this.registerChild(fieldDefinition);
-    }
-
-    protected createNew(): TSection {
-        return {} as TSection;
     }
 }

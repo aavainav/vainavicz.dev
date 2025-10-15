@@ -22,8 +22,4 @@ export class PageDefinition<TPage extends PageModel> extends Definition<IPage> i
     public registerSection(sectionDefinition: ISectionDefinition): void {
         this.registerChild(sectionDefinition);
     }
-
-    protected createNew(): TPage {
-        return {} as TPage;
-    }
 }

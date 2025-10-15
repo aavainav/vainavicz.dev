@@ -25,8 +25,4 @@ export class FormDefinition<TForm extends FormModel> extends Definition<IForm> i
     public registerPage(pageDefinition: IPageDefinition): void {
         this.registerChild(pageDefinition);
     }
-
-    protected createNew(): TForm {
-        throw new NotSupportedError("Creating new form elements is not supported. Use new <FormModel>() instead.");
-    }
 }   
