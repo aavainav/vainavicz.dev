@@ -1,5 +1,5 @@
-import { IPage, PageModel } from "@forms/core";
-import { DemoFormDefinition } from "../demo-form-definition";
+import { IPage, PageModel, SectionDefinition } from "@forms/core";
+import { AgencySectionModel } from "./agency-section";
 
 export interface IFirstPage extends IPage {
 }
@@ -11,8 +11,9 @@ export interface IFirstPageModelAttributes extends IFirstPage {
 }
 
 export interface IFirstPageModel extends IFirstPage {
+    readonly agencySection: SectionDefinition<AgencySectionModel>;
 }   
 
 export class FirstPageModel extends PageModel implements IFirstPageModel {
-    public static readonly firstPageDefinition = DemoFormDefinition.formDefinition.firstPage;
+    public readonly agencySection: SectionDefinition<AgencySectionModel>;
 }

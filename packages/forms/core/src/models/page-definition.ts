@@ -8,12 +8,11 @@ export interface IPageDefinition extends IDefinition<IPage> {
 }
 
 export class PageDefinition<TPage extends PageModel> extends Definition<IPage> implements IPageDefinition {
-    constructor(formDefinition: FormDefinition<FormModel>, pageDefinition: IPageDefinition) {
+    constructor(name: string, formDefinition: FormDefinition<FormModel>) {
         super(
-            pageDefinition.id || crypto.randomUUID(),
-            pageDefinition.name,
-            pageDefinition.valueType,
-            pageDefinition.parent
+            crypto.randomUUID(),
+            name,
+            formDefinition
         );
 
         formDefinition.registerPage(this);

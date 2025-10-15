@@ -6,30 +6,20 @@ import { SectionDefinition } from "./section-definition";
 export type TValueType = string | number | boolean | any;
 
 export interface IFieldDefinition extends IDefinition<IField<TValueType>> {
-    readonly label: string;
-    readonly placeholder?: string;
     readonly isEnabled?: boolean; // Indicates if the field is enabled or disabled
     readonly isDeprecated?: boolean; // Indicates if the field is deprecated
 }
 
 export class FieldDefinition<TField extends FieldModel> extends Definition<IField<TValueType>> implements IFieldDefinition {
-    public readonly label: string;
-    public readonly placeholder?: string;
-    public readonly isEnabled: boolean;
-    public readonly isDeprecated: boolean;
+    public readonly isEnabled: boolean = true ; // Default to true
+    public readonly isDeprecated: boolean = false; // Default to false
 
-    constructor(sectionDefinition: SectionDefinition<SectionModel>, fieldDefinition: IFieldDefinition) {
+    constructor(name: string, sectionDefinition: SectionDefinition<SectionModel>) {
         super(
-            fieldDefinition.id || crypto.randomUUID(),
-            fieldDefinition.name,
-            fieldDefinition.valueType,
-            fieldDefinition.parent
+            crypto.randomUUID(),
+            name,
+            sectionDefinition
         );
-
-        this.label = fieldDefinition.label;
-        this.placeholder = fieldDefinition.placeholder;
-        this.isEnabled = fieldDefinition.isEnabled ?? true;
-        this.isDeprecated = fieldDefinition.isDeprecated ?? false;
 
         sectionDefinition.registerField(this);
     }

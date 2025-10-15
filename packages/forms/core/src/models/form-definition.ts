@@ -3,8 +3,6 @@ import { IForm, FormModel } from "./form";
 import { IPageDefinition } from "./page-definition";
 
 export interface IFormDefinition extends IDefinition<IForm> {
-    readonly description?: string;
-    readonly version?: string;
 }
 
 export class NotSupportedError extends Error {
@@ -15,19 +13,13 @@ export class NotSupportedError extends Error {
 }
 
 export class FormDefinition<TForm extends FormModel> extends Definition<IForm> implements IFormDefinition {
-    public readonly description?: string;
-    public readonly version?: string;
-
-    constructor(formDefinition: IFormDefinition) {
+    constructor(name: string) {
         super(
-            formDefinition.id || crypto.randomUUID(),
-            formDefinition.name,
-            formDefinition.valueType,
-            formDefinition.parent
+            crypto.randomUUID(),
+            name,
+            undefined, // No parent for the form definition
         );
 
-        this.description = formDefinition.description;
-        this.version = formDefinition.version;
         this.registerChild(this);
     }
 

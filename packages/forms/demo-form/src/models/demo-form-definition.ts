@@ -14,9 +14,11 @@ export interface IDemoFormDefinition {
 }
 
 export class DemoFormDefinition implements IDemoFormDefinition {
-    readonly formDefinition: FormDefinition<DemoFormModel> = new FormDefinition<DemoFormModel>();
-    readonly firstPage: PageDefinition<FirstPageModel> = new PageDefinition<FirstPageModel>();
-    readonly agencySection: SectionDefinition<AgencySectionModel> = new SectionDefinition<AgencySectionModel>();
-    readonly agencyNameField: FieldDefinition<any> = new FieldDefinition<any>(this.agencySection, { label: "Agency Name", isEnabled: true });
-    readonly agencyOriField: FieldDefinition<any> = new FieldDefinition<any>(this.agencySection, { label: "Agency Origin", isEnabled: true });
+    readonly formDefinition: FormDefinition<DemoFormModel> = new FormDefinition<DemoFormModel>("demo-form");
+
+    readonly firstPage: PageDefinition<FirstPageModel> = new PageDefinition<FirstPageModel>("first-page", this.formDefinition);
+
+    readonly agencySection: SectionDefinition<AgencySectionModel> = new SectionDefinition<AgencySectionModel>("agency-section", this.firstPage);
+    readonly agencyNameField: FieldDefinition<any> = new FieldDefinition<any>("agency-name", this.agencySection);
+    readonly agencyOriField: FieldDefinition<any> = new FieldDefinition<any>("agency-origin", this.agencySection);
 }

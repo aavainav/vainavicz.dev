@@ -1,5 +1,6 @@
 import { IForm, FormModel, PageDefinition } from "@forms/core";
 import { DemoFormDefinition } from "./demo-form-definition";
+import { FirstPageModel } from "./first-page/first-page";
 
 export interface IDemoForm extends IForm {
 }
@@ -16,5 +17,5 @@ export interface IDemoFormModel extends IDemoForm {
 
 export class DemoFormModel extends FormModel implements IDemoFormModel {
     private static formDefinition: DemoFormDefinition = new DemoFormDefinition();
-    public static readonly firstPageDefinition = DemoFormModel.formDefinition.firstPage;
+    public readonly firstPageDefinition = DemoFormModel.formDefinition.firstPage;
 }

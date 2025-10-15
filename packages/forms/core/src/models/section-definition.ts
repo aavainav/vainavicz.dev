@@ -8,12 +8,11 @@ export interface ISectionDefinition extends IDefinition<ISection> {
 }
 
 export class SectionDefinition<TSection extends SectionModel> extends Definition<ISection> implements ISectionDefinition {    
-    constructor(pageDefinition: PageDefinition<PageModel>, sectionDefinition: ISectionDefinition) {
+    constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
         super(
-            sectionDefinition.id || crypto.randomUUID(),
-            sectionDefinition.name,
-            sectionDefinition.valueType,
-            sectionDefinition.parent
+            crypto.randomUUID(),
+            name,
+            pageDefinition
         );
 
         pageDefinition.registerSection(this);

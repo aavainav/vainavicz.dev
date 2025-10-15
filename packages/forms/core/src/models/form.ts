@@ -34,20 +34,14 @@ export interface IFormModel extends IEntity<IFormModelAttributes> {
 }
 
 export class FormModel extends Entity<IFormModelAttributes, PageDefinition<any>> implements IFormModel {
-    public id: string;
     public name: string;
     public description?: string;
     public version: string = "1.0.0";
     public type: TFormType = "none";
     public pages: IPage[] = [];
 
-    constructor(form: IForm) {
-        super(form.id || crypto.randomUUID());
-
-        this.id = form.id;
-        this.name = form.name;
-        this.version = form.version;
-        this.description = form.description;
+    constructor() {
+        super(crypto.randomUUID());
     }
 
     public async initialize(): Promise<void> {

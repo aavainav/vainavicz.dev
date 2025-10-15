@@ -11,9 +11,9 @@ export interface IFormFactory<TForm> {
     createForm(): TForm;
 }
 
-export abstract class FormFactory<TForm> implements IFormFactory<TForm> {
-    abstract readonly name: string;
-    abstract readonly version: string;
+export class FormFactory<TForm> implements IFormFactory<TForm> {
+    readonly name: string;
+    readonly version: string;
 
     private ctor?: FormConstructor<TForm>;
 
