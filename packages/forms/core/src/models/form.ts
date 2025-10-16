@@ -1,6 +1,6 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
-import { IPage } from "./page";
+import { IPage, PageModel } from "./page";
 import { PageDefinition } from "./page-definition";
 
 // Utility type to make all properties of a type mutable (non-readonly)
@@ -49,7 +49,7 @@ export class FormModel extends Entity<IFormModelAttributes, PageDefinition<any>>
         // Initialization logic if needed
     }
 
-    public get<TPage>(pageDefinition: PageDefinition<any>): TPage {
+    public get<TPage extends PageModel>(pageDefinition: PageDefinition<TPage>): TPage {
         return super.get<TPage>(pageDefinition);
     }
 

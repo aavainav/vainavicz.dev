@@ -1,12 +1,20 @@
+import { ComponentDemoModel } from "@forms/component-demo";
 import { DemoFormModel } from "@forms/demo-form";
 import { IFormCatalog, FormCatalogLoader } from "./services/form-catalog";
 
 export namespace FormCatalogBootstrapper {
     export async function bootstrap(): Promise<IFormCatalog> {
 
-        // TODO: Dynamically load catalog items. For now, we manually register a demo form.
+        // TODO: Dynamically load catalog items. For now, we manually register a demo form and component demo.
         const formCatalog = await FormCatalogLoader
             .useCatalogItems([{ 
+                name: "component-demo",
+                description: "A form used for component demonstration purposes.",
+                version: "1.0.0",
+                ctor: ComponentDemoModel,
+                component: () => import("@forms/component-demo").then(m => m.FComponentDemo),
+                initialize: () => { /* No initialization needed for component demo */ }
+            }, { 
                 name: "demo-form",
                 description: "A form used for demonstration purposes.",
                 version: "1.0.0",

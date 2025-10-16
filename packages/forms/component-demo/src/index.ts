@@ -1,3 +1,3 @@
 export { default as FComponentDemo } from "./components/component-demo.vue";
 
-export { ComponentDemoFactory } from "./component-demo-factory";
+export { ComponentDemoModel } from "./models/component-demo-model";

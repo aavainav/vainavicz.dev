@@ -9,11 +9,11 @@ export namespace FormViewerInitializer {
             throw new Error("Catalog item constructor is not defined.");
         }
 
+        const formDefinition = new FormDefinition<FormModel>("FormDefinition", catalogItem.ctor);
+        console.log("Created form definition:", formDefinition);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm();
-        const formDefinition = new FormDefinition<FormModel>("FormDefinition", catalogItem.ctor);
-        FormModel.registerDefinition(catalogItem.ctor, formDefinition);
-
+        
         await form.initialize();
 
         console.log("Created form:", form);

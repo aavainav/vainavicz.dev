@@ -17,4 +17,4 @@ export class DemoFormDefinition extends FormDefinition<DemoFormModel> implements
     readonly agencySection: SectionDefinition<AgencySectionModel> = new SectionDefinition<AgencySectionModel>("agency-section", this.firstPage);
     readonly agencyNameField: FieldDefinition<FieldModel> = new FieldDefinition<FieldModel>("agency-name", this.agencySection);
     readonly agencyOriField: FieldDefinition<FieldModel> = new FieldDefinition<FieldModel>("agency-origin", this.agencySection);
-}  
+}
