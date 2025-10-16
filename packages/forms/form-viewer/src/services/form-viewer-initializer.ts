@@ -6,6 +6,10 @@ export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
         console.log("Initializing Form Viewer...");
 
+        if (!catalogItem.ctor) {
+            throw new Error("Catalog item constructor is not defined.");
+        }
+
         const formDefinition = new DemoFormDefinition("demo-form", catalogItem.ctor as EntityConstructor<DemoFormModel>);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm(formDefinition);
