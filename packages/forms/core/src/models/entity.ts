@@ -5,6 +5,7 @@ type EntityKeys<TAttributes> = {
     readonly [key in keyof TAttributes]: TAttributes[key] extends ChildEntityAttribute ? key : never;
 }[keyof TAttributes];
 
+export type EntityConstructor<T extends IEntity> = new (...args: any[]) => T;
 export type ChildEntityAttribute = undefined | IEntity | IEntity[];
 export type EntityMap<TAttributes> = Pick<TAttributes, EntityKeys<TAttributes>>;
 
@@ -29,28 +30,20 @@ export abstract class Entity<
 
     readonly definition: TDefinition;
 
-    private static definitionRegistry: Map<Function, Definition<TValueType>> = new Map<Function, Definition<TValueType>>();
+    private static definitionRegistry: Map<EntityConstructor<any>, Definition<TValueType>> = new Map<EntityConstructor<any>, Definition<TValueType>>();
     private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
 
     constructor(id = "", revision: number = 1) {
         this.id = id;
         this.revision = revision;
 
-        const typeEntity = Entity.definitionRegistry.get(this.constructor);
-        if (!typeEntity) {
-            throw new Error(`Definition for entity type ${this.constructor.name} is not registered.`);
-        }
-
+        const typeEntity = Entity.resolveDefinition<TDefinition>(this.constructor as EntityConstructor<any>);
         this.definition = <TDefinition>typeEntity;
         this.initializeDefinitionValues();
     }
 
     public getDefinitions(): TDefinition[] {
         return this.definition.children as TDefinition[];
-    }
-
-    protected static registerDefinition<TDefinition extends Definition<TValueType>>(type: DefinitionConstructor<TDefinition>, definition: TDefinition): void {
-        Entity.definitionRegistry.set(type, definition);
     }
 
     protected get<TValue>(element: TDefinition): TValue {
@@ -65,6 +58,22 @@ export abstract class Entity<
 
     protected getAttributes(): EntityMap<TAttributes> {
         return <EntityMap<TAttributes>>{};
+    }
+
+    protected static registerDefinition<
+        TDefinition extends Definition<TValueType>,
+        T extends IEntity
+    >(type: EntityConstructor<T>, definition: TDefinition): void {
+        Entity.definitionRegistry.set(type, definition);
+    }
+
+    protected static resolveDefinition<TDefinition extends Definition<any>>(ctor: EntityConstructor<any>): TDefinition {
+        const definition = Entity.definitionRegistry.get(ctor);
+        if (!definition) {
+            throw new Error(`Definition for entity type ${ctor.name} is not registered.`);
+        }
+
+        return definition as TDefinition;
     }
 
     private initializeDefinitionValues(): void {

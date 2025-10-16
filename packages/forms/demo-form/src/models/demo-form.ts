@@ -16,6 +16,11 @@ export interface IDemoFormModel extends IDemoForm {
 }
 
 export class DemoFormModel extends FormModel implements IDemoFormModel {
-    private static formDefinition: DemoFormDefinition = new DemoFormDefinition();
-    public readonly firstPageDefinition = DemoFormModel.formDefinition.firstPage;
+    public readonly firstPageDefinition: PageDefinition<FirstPageModel>;
+
+    constructor(formDefinition: DemoFormDefinition) {
+        super();
+
+        this.firstPageDefinition = formDefinition.firstPage;
+    }
 }

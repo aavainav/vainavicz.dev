@@ -1,5 +1,5 @@
-import { DefinitionConstructor, Definition } from "./definition";
-import { Entity, IEntity } from "./entity";
+import { Definition } from "./definition";
+import { Entity, EntityConstructor, IEntity } from "./entity";
 import { IPage } from "./page";
 import { PageDefinition } from "./page-definition";
 
@@ -53,7 +53,7 @@ export class FormModel extends Entity<IFormModelAttributes, PageDefinition<any>>
         return super.get<TPage>(pageDefinition);
     }
 
-    public static registerDefinition<TDefinition extends Definition<any>>(ctor: DefinitionConstructor<TDefinition>, definition: TDefinition): void {
+    public static registerDefinition<TDefinition extends Definition<any>>(ctor: EntityConstructor<IEntity>, definition: TDefinition): void {
         Entity.registerDefinition(ctor, definition);
     }
 }

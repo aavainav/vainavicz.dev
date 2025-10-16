@@ -1,3 +1,4 @@
+import { EntityConstructor } from "./entity";
 import { IDefinition, Definition } from "./definition";
 import { IForm, FormModel } from "./form";
 import { IPageDefinition } from "./page-definition";
@@ -13,14 +14,14 @@ export class NotSupportedError extends Error {
 }
 
 export class FormDefinition<TForm extends FormModel> extends Definition<IForm> implements IFormDefinition {
-    constructor(name: string) {
+    constructor(name: string, ctor: EntityConstructor<TForm>) {
         super(
             crypto.randomUUID(),
             name,
             undefined, // No parent for the form definition
         );
-
-        FormModel.registerDefinition(FormDefinition<TForm>, this);
+ 
+        FormModel.registerDefinition(ctor, this);
     }
 
     public registerPage(pageDefinition: IPageDefinition): void {

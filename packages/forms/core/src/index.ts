@@ -20,7 +20,7 @@ export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFo
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 
-export type { IEntity } from "./models/entity";
+export type { IEntity, EntityConstructor } from "./models/entity";
 export type { IFieldModel, IField } from "./models/field";
 export type { ISectionModel, ISection } from "./models/section";
 export type { IPageModel, IPage } from "./models/page";

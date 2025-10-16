@@ -29,8 +29,7 @@ export abstract class Definition<TValueType> implements IDefinition<TValueType> 
         return new ctor("");
     }
 
-    // TODO: Try to decouple this method from TValueType, so we don't have to cast to unknown.
-    protected registerChild<T>(child: IDefinition<T>): void {
-        this.children.push(child as unknown as IDefinition<TValueType>);
+    protected registerChild<T extends TValueType>(child: IDefinition<T>): void {
+        this.children.push(child as IDefinition<TValueType>);
     }
 }

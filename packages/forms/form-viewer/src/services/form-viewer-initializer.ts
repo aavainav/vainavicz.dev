@@ -1,12 +1,14 @@
 import { IFormCatalogItem } from "@forms/catalog";
-import { FormModel, FormFactory } from "@forms/core";
+import { EntityConstructor, FormModel, FormFactory } from "@forms/core";
+import { DemoFormDefinition, DemoFormModel } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
         console.log("Initializing Form Viewer...");
 
+        const formDefinition = new DemoFormDefinition("demo-form", catalogItem.ctor as EntityConstructor<DemoFormModel>);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
-        const form = formFactory.createForm();
+        const form = formFactory.createForm(formDefinition);
 
         await form.initialize();
 

@@ -15,7 +15,7 @@ export class PageDefinition<TPage extends PageModel> extends Definition<IPage> i
             formDefinition
         );
 
-        formDefinition.registerPage(this);
+        formDefinition?.registerPage(this);
     }
 
     public registerSection(sectionDefinition: ISectionDefinition): void {
