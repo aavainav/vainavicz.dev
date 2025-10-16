@@ -1,6 +1,5 @@
 import { IFormCatalogItem } from "@forms/catalog";
-import { EntityConstructor, FormModel, FormFactory } from "@forms/core";
-import { DemoFormDefinition, DemoFormModel } from "@forms/demo-form";
+import { FormDefinition, FormModel, FormFactory } from "@forms/core";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
@@ -10,9 +9,10 @@ export namespace FormViewerInitializer {
             throw new Error("Catalog item constructor is not defined.");
         }
 
-        const formDefinition = new DemoFormDefinition("demo-form", catalogItem.ctor as EntityConstructor<DemoFormModel>);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
-        const form = formFactory.createForm(formDefinition);
+        const form = formFactory.createForm();
+        const formDefinition = new FormDefinition<FormModel>("FormDefinition", catalogItem.ctor);
+        FormModel.registerDefinition(catalogItem.ctor, formDefinition);
 
         await form.initialize();
 

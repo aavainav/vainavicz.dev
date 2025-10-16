@@ -1,9 +1,8 @@
 import { FormModel } from "../models/form";
-import { FormDefinition } from "../models/form-definition";
 
 type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
-export type FormConstructor<TForm extends FormModel> = { new(formDefinition: FormDefinition<TForm>): TForm };
+export type FormConstructor<TForm extends FormModel> = { new(): TForm };
 
 export interface IFormFactory<TForm extends FormModel> {
     readonly name: string;
@@ -12,7 +11,7 @@ export interface IFormFactory<TForm extends FormModel> {
     getFormName(): string;
     getFormVersion(): string;
     addPage(): void;
-    createForm(formDefinition: FormDefinition<TForm>): TForm;
+    createForm(): TForm;
 }
 
 export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
@@ -46,12 +45,12 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         // This is a placeholder as the actual implementation would depend on the form structure.
     }
 
-    public createForm(formDefinition: FormDefinition<TForm>): TForm {
+    public createForm(): TForm {
         if (!this.ctor) {
             throw new Error("Form constructor is not defined. Cannot create form instance.");
         }
 
-        const form: TForm = new this.ctor(formDefinition);
+        const form: TForm = new this.ctor();
         this.setName((form as any).name || "DefaultFormName");
         this.setVersion((form as any).version || "1.0.0");
 

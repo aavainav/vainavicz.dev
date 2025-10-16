@@ -10,7 +10,7 @@ export namespace FormCatalogBootstrapper {
                 name: "demo-form",
                 description: "A form used for demonstration purposes.",
                 version: "1.0.0",
-                ctor: DemoFormModel, 
+                ctor: DemoFormModel,
                 component: () => import("@forms/demo-form").then(m => m.FDemoForm),
                 initialize: () => { /* No initialization needed for demo form */ }
             }])

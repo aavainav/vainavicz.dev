@@ -1,8 +1,8 @@
 import { Component } from "vue";
-import { FormModel} from "@forms/core";
+import { FormModel } from "@forms/core";
 import { IService } from "@forms/services";
 
-export type FormCatalogItemConstructor<T extends FormModel = FormModel> = { new(): T };
+export type FormCatalogItemConstructor<TForm extends FormModel = FormModel> = { new(): TForm };
 
 type FormCatalogItemInitializer<T> = {
     readonly register: (callback: (configurator: IFormCatalogItemConfigurator) => T) => void;

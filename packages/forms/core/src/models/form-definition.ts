@@ -13,15 +13,13 @@ export class NotSupportedError extends Error {
     }
 }
 
-export class FormDefinition<TForm extends FormModel> extends Definition<IForm> implements IFormDefinition {
+export class FormDefinition<TForm extends FormModel> extends Definition<TForm> implements IFormDefinition {
     constructor(name: string, ctor: EntityConstructor<TForm>) {
         super(
             crypto.randomUUID(),
             name,
             undefined, // No parent for the form definition
         );
- 
-        FormModel.registerDefinition(ctor, this);
     }
 
     public registerPage(pageDefinition: IPageDefinition): void {
