@@ -1,9 +1,10 @@
-import { defineComponent, h, VNodeArrayChildren } from "vue";
+import { defineComponent, h, PropType, VNodeArrayChildren } from "vue";
+import { FormModel } from "../models/form";
 
 export default defineComponent({
     name: "FForm",
     props: {
-        formType: { type: String, required: false }
+        model: { type: Object as PropType<FormModel> | undefined, required: true }
     },
     setup(props, context) {
         const children: VNodeArrayChildren = context.slots.default && context.slots.default() || [];

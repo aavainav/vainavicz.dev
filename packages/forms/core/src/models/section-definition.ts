@@ -7,7 +7,7 @@ import { ISection, SectionModel } from "./section";
 export interface ISectionDefinition extends IDefinition<ISection> {
 }
 
-export class SectionDefinition<TSection extends SectionModel> extends Definition<ISection> implements ISectionDefinition {    
+export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition<ISection> implements ISectionDefinition {
     constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
         super(
             crypto.randomUUID(),

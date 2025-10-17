@@ -5,21 +5,15 @@ type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
 export type TValueType = string | number | boolean | any;
 
-export interface IField<T = TValueType> {
+export interface IField {
     readonly id: string;
     readonly sectionId: string;
     readonly name: string;
-    readonly value: T;
+    readonly value: TValueType;
     readonly isDirty: boolean;
 }
 
-export interface IFieldAttributes extends Omit<IField, "id" | "revision"> {
-}
-
-export interface IFieldModelAttributes extends IField {
-}
-
-export interface IFieldModel extends IEntity<IFieldModelAttributes> {
+export interface IFieldModel extends IEntity {
     id: string;
     sectionId: string;
     name: string;
@@ -27,7 +21,7 @@ export interface IFieldModel extends IEntity<IFieldModelAttributes> {
     isDirty: boolean;
 }
 
-export class FieldModel extends Entity<IFieldModelAttributes> implements IFieldModel {
+export class FieldModel extends Entity implements IFieldModel {
     public readonly id: string;
     public readonly sectionId: string;
     public readonly name: string;
@@ -53,15 +47,5 @@ export class FieldModel extends Entity<IFieldModelAttributes> implements IFieldM
 
     public getValue(): TValueType {
         return this.value;
-    }
-
-    public static create (): FieldModel {
-        return new FieldModel({
-            id: crypto.randomUUID(),
-            sectionId: "",
-            name: "",
-            value: null,
-            isDirty: false
-        });
     }
 }

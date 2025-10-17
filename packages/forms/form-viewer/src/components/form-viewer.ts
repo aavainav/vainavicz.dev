@@ -1,6 +1,6 @@
-import { defineComponent, h, reactive, ref } from "vue";
+import { defineComponent, h, ref } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { FDemoForm } from "@forms/demo-form";
+import { FForm } from "@forms/core";
 import { ServiceRegistry } from "@forms/services";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 
@@ -10,18 +10,17 @@ export default defineComponent({
         id: { type: String, required: true }
     },
     setup: async (props) => {
-        const serviceRegistry = ServiceRegistry.create();
-        // TODO: Provide a way to not hardcode the service name
-        const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
-
         const isLoading = ref(true);
+
+        const serviceRegistry = ServiceRegistry.create();
+        const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 
         // Coming through the route, we will always just get the latest.
         const form = await FormViewerInitializer.initialize(await formCatalog.get(props.id));
 
         isLoading.value = false;
         return {
-            isLoading, 
+            isLoading,  
             form
         }
     },
@@ -29,10 +28,7 @@ export default defineComponent({
         return h("div", { id: "f-form-viewer" }, [
             this.isLoading 
                 ? h("div", "Loading...") 
-                // TODO: Replace with dynamic form component
-                : h(FDemoForm, {
-                    model: reactive(this.form)
-                })
+                : h(FForm, { model: undefined })
         ]);
     }
 });

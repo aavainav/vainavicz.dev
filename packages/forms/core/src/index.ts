@@ -24,7 +24,7 @@ export type { IEntity, EntityConstructor } from "./models/entity";
 export type { IFieldModel, IField } from "./models/field";
 export type { ISectionModel, ISection } from "./models/section";
 export type { IPageModel, IPage } from "./models/page";
-export type { IFormModel, IForm } from "./models/form";
+export type { IFormModel, IForm, FormModelConstructor } from "./models/form";
 
 export type { IDefinition } from "./models/definition";
 export type { IFieldDefinition } from "./models/field-definition";

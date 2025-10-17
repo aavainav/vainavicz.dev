@@ -1,36 +1,21 @@
 import { Definition, DefinitionConstructor, IDefinition } from "./definition";
-import { TValueType } from "./field";
 
-type EntityKeys<TAttributes> = {
-    readonly [key in keyof TAttributes]: TAttributes[key] extends ChildEntityAttribute ? key : never;
-}[keyof TAttributes];
+export type EntityConstructor<TEntity extends IEntity> = new (...args: any[]) => TEntity;
 
-export type EntityConstructor<T extends IEntity> = new (...args: any[]) => T;
-export type ChildEntityAttribute = undefined | IEntity | IEntity[];
-export type EntityMap<TAttributes> = Pick<TAttributes, EntityKeys<TAttributes>>;
-
-export interface IEntityAttributes {
-    readonly id: string;
-    readonly revision?: number;
-}
-
- export interface IEntity<TAttributes extends IEntityAttributes = IEntityAttributes, TDefinition = Definition<TValueType>> {
+ export interface IEntity<TDefinition = Definition<any>> {
     readonly id: string;
     readonly revision: number;
 
     readonly definition: TDefinition;
 };
 
-export abstract class Entity<
-        TAttributes extends IEntityAttributes = IEntityAttributes, 
-        TDefinition extends Definition<TValueType> = Definition<TValueType>
-    > implements IEntity<TAttributes, TDefinition> {
+export abstract class Entity<TDefinition extends Definition<any> = Definition<any>> implements IEntity<TDefinition> {
     readonly id: string;
     readonly revision: number;
-
+ 
     readonly definition: TDefinition;
 
-    private static definitionRegistry: Map<EntityConstructor<any>, Definition<TValueType>> = new Map<EntityConstructor<any>, Definition<TValueType>>();
+    private static definitionRegistry: Map<EntityConstructor<any>, Definition<any>> = new Map<EntityConstructor<any>, Definition<any>>();
     private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
 
     constructor(id = "", revision: number = 1) {
@@ -56,12 +41,8 @@ export abstract class Entity<
         this.values.set(element, value);
     }
 
-    protected getAttributes(): EntityMap<TAttributes> {
-        return <EntityMap<TAttributes>>{};
-    }
-
     protected static registerDefinition<
-        TDefinition extends Definition<TValueType>,
+        TDefinition extends Definition<any>,
         T extends IEntity
     >(type: EntityConstructor<T>, definition: TDefinition): void {
         Entity.definitionRegistry.set(type, definition);
@@ -78,7 +59,7 @@ export abstract class Entity<
 
     private initializeDefinitionValues(): void {
         this.getDefinitions().forEach((definition) => {
-            this.set(definition, definition.createNew(definition.constructor as DefinitionConstructor<IDefinition<TValueType>>));
+            this.set(definition, definition.createNew(definition.name, definition.constructor as DefinitionConstructor<IDefinition<any>>));
         });
     }
  

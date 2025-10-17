@@ -1,35 +1,39 @@
-export type DefinitionConstructor<TDefinition extends IDefinition<any>> = { new(name: string) : TDefinition };
+import { IEntity } from "./entity";
 
-export interface IDefinition<TValueType> {
+export type DefinitionConstructor<TDefinition extends IDefinition> = { new(name: string) : TDefinition };
+
+export interface IDefinition<TEntity extends IEntity = IEntity> {
     readonly id: string;
     readonly name: string;
-    readonly parent?: IDefinition<TValueType>;
-    
-    readonly children: IDefinition<TValueType>[];
+    readonly valueType: TEntity;
+    readonly parent?: IDefinition;
+
+    readonly children: IDefinition[];
 }
 
-export abstract class Definition<TValueType> implements IDefinition<TValueType> {
+export abstract class Definition<TEntity extends IEntity> implements IDefinition {
     public readonly id: string;
     public readonly name: string;
-    public readonly parent?: IDefinition<TValueType>;
+    public readonly valueType: TEntity;
+    public readonly parent?: IDefinition;
 
-    public children: IDefinition<TValueType>[] = [];
+    public children: IDefinition[] = [];
 
-    constructor(id: string, name: string, parent?: IDefinition<TValueType>) {
+    constructor(id: string, name: string, parent?: IDefinition) {
         this.id = id;
         this.name = name;
         this.parent = parent;
     }
 
-    public getChildren(): IDefinition<TValueType>[] {
+    public getChildren(): IDefinition[] {
         return this.children;
     }
 
-    public createNew(ctor: DefinitionConstructor<IDefinition<TValueType>>): IDefinition<TValueType> {
-        return new ctor("");
+    public createNew(name: string, ctor: DefinitionConstructor<IDefinition>): IDefinition {
+        return new ctor(name);
     }
 
-    protected registerChild<T extends TValueType>(child: IDefinition<T>): void {
-        this.children.push(child as IDefinition<TValueType>);
+    protected registerChild(child: IDefinition): void {
+        this.children.push(child);
     }
 }

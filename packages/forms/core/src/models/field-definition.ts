@@ -10,7 +10,7 @@ export interface IFieldDefinition extends IDefinition<IField<TValueType>> {
     readonly isDeprecated?: boolean; // Indicates if the field is deprecated
 }
 
-export class FieldDefinition<TField extends FieldModel> extends Definition<IField<TValueType>> implements IFieldDefinition {
+export class FieldDefinition<TField extends FieldModel = FieldModel> extends Definition<IField<TValueType>> implements IFieldDefinition {
     public readonly isEnabled: boolean = true ; // Default to true
     public readonly isDeprecated: boolean = false; // Default to false
 

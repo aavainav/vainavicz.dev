@@ -7,7 +7,7 @@ import { ISectionDefinition } from "./section-definition";
 export interface IPageDefinition extends IDefinition<IPage> {
 }
 
-export class PageDefinition<TPage extends PageModel> extends Definition<IPage> implements IPageDefinition {
+export class PageDefinition<TPage extends PageModel = PageModel> extends Definition<IPage> implements IPageDefinition {
     constructor(name: string, formDefinition: FormDefinition<FormModel>) {
         super(
             crypto.randomUUID(),

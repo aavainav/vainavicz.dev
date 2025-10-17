@@ -13,7 +13,7 @@ export class NotSupportedError extends Error {
     }
 }
 
-export class FormDefinition<TForm extends FormModel> extends Definition<TForm> implements IFormDefinition {
+export class FormDefinition<TForm extends FormModel = FormModel> extends Definition<TForm> implements IFormDefinition {
     constructor(name: string, ctor: EntityConstructor<TForm>) {
         super(
             crypto.randomUUID(),
