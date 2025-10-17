@@ -1,5 +1,6 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
+import { FormDefinition } from "./form-definition";
 import { IPage, PageModel } from "./page";
 import { PageDefinition } from "./page-definition";
 
@@ -22,7 +23,7 @@ export interface IFormAttributes extends Omit<IForm, "id" | "revision"> {
 export interface IFormModelAttributes extends IForm {
 }
 
-export interface IFormModel extends IEntity<IFormModelAttributes> {
+export interface IFormModel extends IEntity<IFormModelAttributes, PageDefinition<any>> {
     readonly id: string;
     readonly name: string;
     readonly description?: string;
@@ -51,6 +52,14 @@ export class FormModel extends Entity<IFormModelAttributes, PageDefinition<any>>
 
     public get<TPage extends PageModel>(pageDefinition: PageDefinition<TPage>): TPage {
         return super.get<TPage>(pageDefinition);
+    }
+
+    public getDefinition(): FormDefinition<FormModel> {
+        if (this.definition instanceof FormDefinition) {
+            return this.definition;
+        }
+
+        throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
     public static registerDefinition<TDefinition extends Definition<any>>(ctor: EntityConstructor<IEntity>, definition: TDefinition): void {

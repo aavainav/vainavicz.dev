@@ -1,8 +1,12 @@
 import { Component } from "vue";
-import { FormModel } from "@forms/core";
+import { EntityConstructor, FormDefinition, FormModel } from "@forms/core";
 import { IService } from "@forms/services";
 
 export type FormCatalogItemConstructor<TForm extends FormModel = FormModel> = { new(): TForm };
+export type FormCatalogItemDefinitionConstructor<TDefinition, TModel extends FormModel> = new (
+    name: string,
+    ctor: EntityConstructor<TModel>
+) => TDefinition;
 
 type FormCatalogItemInitializer<T> = {
     readonly register: (callback: (configurator: IFormCatalogItemConfigurator) => T) => void;
@@ -16,12 +20,13 @@ export interface IFormCatalogItemConfigurationType<T> {
     readonly key: symbol;
 }
 
-export interface IFormCatalogItem {
+export interface IFormCatalogItem<TModel extends FormModel = FormModel> {
     readonly name: string;
     readonly description: string;
     readonly version: string;
 
-    readonly ctor: FormCatalogItemConstructor<FormModel>;
+    readonly ctor: FormCatalogItemConstructor<TModel>;
+    readonly definitionCtor: FormCatalogItemDefinitionConstructor<FormDefinition<TModel>, TModel>;
     readonly component: Component;
     initialize?: (init: IFormCatalogItemInitializer) => void;
 }

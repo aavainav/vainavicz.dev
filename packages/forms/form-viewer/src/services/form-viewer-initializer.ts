@@ -1,5 +1,5 @@
 import { IFormCatalogItem } from "@forms/catalog";
-import { FormDefinition, FormModel, FormFactory } from "@forms/core";
+import { FormModel, FormFactory } from "@forms/core";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
@@ -9,7 +9,8 @@ export namespace FormViewerInitializer {
             throw new Error("Catalog item constructor is not defined.");
         }
 
-        const formDefinition = new FormDefinition<FormModel>("FormDefinition", catalogItem.ctor);
+        // Create form definition and form instance
+        const formDefinition = new catalogItem.definitionCtor("FormDefinition", catalogItem.ctor);
         console.log("Created form definition:", formDefinition);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm();
