@@ -1,9 +1,9 @@
 import { EntityConstructor } from "./entity";
 import { IDefinition, Definition } from "./definition";
-import { IForm, FormModel } from "./form";
+import { FormModel } from "./form";
 import { IPageDefinition } from "./page-definition";
 
-export interface IFormDefinition extends IDefinition<IForm> {
+export interface IFormDefinition extends IDefinition {
 }
 
 export class NotSupportedError extends Error {
@@ -13,7 +13,7 @@ export class NotSupportedError extends Error {
     }
 }
 
-export class FormDefinition<TForm extends FormModel = FormModel> extends Definition<TForm> implements IFormDefinition {
+export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
     constructor(name: string, ctor: EntityConstructor<TForm>) {
         super(
             crypto.randomUUID(),

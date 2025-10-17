@@ -1,25 +1,19 @@
 import { Entity, IEntity } from "./entity";
 import { FieldDefinition, TValueType } from "./field-definition";
 
-export interface ISection {
+export interface ISection extends IEntity {
     readonly id: string;
     readonly pageId: string;
     readonly name: string;
 }
 
-export interface ISectionAttributes extends Omit<ISection, "id" | "revision"> {
-}
-
-export interface ISectionModelAttributes extends ISection {
-}
-
-export interface ISectionModel extends IEntity<ISectionModelAttributes> {
+export interface ISectionModel extends ISection {
     id: string;
     pageId: string;
     name: string;
 }
 
-export class SectionModel extends Entity<ISectionModelAttributes, FieldDefinition<TValueType>> implements ISectionModel {
+export class SectionModel extends Entity implements ISectionModel {
     public id: string;
     public pageId: string;
     public name: string;

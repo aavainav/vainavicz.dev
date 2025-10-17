@@ -28,7 +28,7 @@ export default defineComponent({
         return h("div", { id: "f-form-viewer" }, [
             this.isLoading 
                 ? h("div", "Loading...") 
-                : h(FForm, { model: undefined })
+                : h(FForm, { model: this.form })
         ]);
     }
 });

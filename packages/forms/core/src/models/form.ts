@@ -57,7 +57,7 @@ export class FormModel extends Entity<PageDefinition<any>> implements IFormModel
         throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
-    public static registerDefinition<TDefinition extends Definition<any>>(ctor: EntityConstructor<IEntity>, definition: TDefinition): void {
+    public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<IEntity>, definition: TDefinition): void {
         Entity.registerDefinition(ctor, definition);
     }
 }

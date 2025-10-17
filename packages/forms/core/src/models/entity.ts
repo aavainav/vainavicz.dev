@@ -2,20 +2,20 @@ import { Definition, DefinitionConstructor, IDefinition } from "./definition";
 
 export type EntityConstructor<TEntity extends IEntity> = new (...args: any[]) => TEntity;
 
- export interface IEntity<TDefinition = Definition<any>> {
+ export interface IEntity<TDefinition = Definition> {
     readonly id: string;
     readonly revision: number;
 
     readonly definition: TDefinition;
 };
 
-export abstract class Entity<TDefinition extends Definition<any> = Definition<any>> implements IEntity<TDefinition> {
+export abstract class Entity<TDefinition extends Definition = Definition> implements IEntity<TDefinition> {
     readonly id: string;
     readonly revision: number;
  
     readonly definition: TDefinition;
 
-    private static definitionRegistry: Map<EntityConstructor<any>, Definition<any>> = new Map<EntityConstructor<any>, Definition<any>>();
+    private static definitionRegistry: Map<EntityConstructor<any>, Definition> = new Map<EntityConstructor<any>, Definition>();
     private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
 
     constructor(id = "", revision: number = 1) {
@@ -42,13 +42,13 @@ export abstract class Entity<TDefinition extends Definition<any> = Definition<an
     }
 
     protected static registerDefinition<
-        TDefinition extends Definition<any>,
+        TDefinition extends Definition,
         T extends IEntity
     >(type: EntityConstructor<T>, definition: TDefinition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 
-    protected static resolveDefinition<TDefinition extends Definition<any>>(ctor: EntityConstructor<any>): TDefinition {
+    protected static resolveDefinition<TDefinition extends Definition>(ctor: EntityConstructor<any>): TDefinition {
         const definition = Entity.definitionRegistry.get(ctor);
         if (!definition) {
             throw new Error(`Definition for entity type ${ctor.name} is not registered.`);
@@ -59,7 +59,7 @@ export abstract class Entity<TDefinition extends Definition<any> = Definition<an
 
     private initializeDefinitionValues(): void {
         this.getDefinitions().forEach((definition) => {
-            this.set(definition, definition.createNew(definition.name, definition.constructor as DefinitionConstructor<IDefinition<any>>));
+            this.set(definition, definition.createNew(definition.name, definition.constructor as DefinitionConstructor<IDefinition>));
         });
     }
  

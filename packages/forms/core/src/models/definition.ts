@@ -2,19 +2,19 @@ import { IEntity } from "./entity";
 
 export type DefinitionConstructor<TDefinition extends IDefinition> = { new(name: string) : TDefinition };
 
-export interface IDefinition<TEntity extends IEntity = IEntity> {
+export interface IDefinition {
     readonly id: string;
     readonly name: string;
-    readonly valueType: TEntity;
+    readonly valueType: IEntity;
     readonly parent?: IDefinition;
 
     readonly children: IDefinition[];
 }
 
-export abstract class Definition<TEntity extends IEntity> implements IDefinition {
+export abstract class Definition implements IDefinition {
     public readonly id: string;
     public readonly name: string;
-    public readonly valueType: TEntity;
+    public readonly valueType: IEntity;
     public readonly parent?: IDefinition;
 
     public children: IDefinition[] = [];
