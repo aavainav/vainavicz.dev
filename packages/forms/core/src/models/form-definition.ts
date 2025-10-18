@@ -1,5 +1,4 @@
 import { IDefinition, Definition } from "./definition";
-import { EntityConstructor } from "./entity";
 import { FormModel, FormModelConstructor } from "./form";
 import { IPageDefinition } from "./page-definition";
 
@@ -22,7 +21,7 @@ export class NotSupportedError extends Error {
 }
 
 export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
-    constructor(name: string, ctor: EntityConstructor<Definition>) {
+    constructor(name: string, ctor: FormModelConstructor<TForm>) {
         super(
             name,
             undefined, // No parent for the form definition

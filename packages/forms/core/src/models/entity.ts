@@ -1,4 +1,5 @@
 import { Definition } from "./definition";
+import { FormModel, FormModelConstructor } from "./form";
 
 export type EntityConstructor<TDefinition extends Definition = Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
 
@@ -41,7 +42,7 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         this.values.set(element, value);
     }
 
-    protected static registerDefinition<TDefinition extends Definition>(type: EntityConstructor<TDefinition>, definition: TDefinition): void {
+    protected static registerDefinition<TForm extends FormModel = FormModel, TDefinition extends Definition = Definition>(type: FormModelConstructor<TForm>, definition: TDefinition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 

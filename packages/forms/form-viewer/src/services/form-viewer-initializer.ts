@@ -1,5 +1,5 @@
 import { IFormCatalogItem } from "@forms/catalog";
-import { FormModel, FormFactory, FormDefinition, FormModelConstructor, EntityConstructor } from "@forms/core";
+import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, FormModelConstructor } from "@forms/core";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
@@ -32,6 +32,6 @@ export namespace FormViewerInitializer {
 function isValidConstructor<
     TModel extends FormModel,
     TDefinition extends FormDefinition
->(ctor: any): ctor is FormModelConstructor<TModel> | EntityConstructor<TDefinition> {
+>(ctor: any): ctor is FormModelConstructor<TModel> | FormDefinitionConstructor<TModel, TDefinition> {
     return typeof ctor === "function" && ctor.prototype && ctor.prototype.constructor === ctor;
 }

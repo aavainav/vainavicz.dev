@@ -1,5 +1,5 @@
 import { Definition } from "./definition";
-import { Entity, EntityConstructor, IEntity } from "./entity";
+import { Entity, IEntity } from "./entity";
 import { FormDefinition } from "./form-definition";
 import { PageDefinition } from "./page-definition";
 
@@ -51,7 +51,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
-    public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: TDefinition): void {
+    public static registerDefinition<TDefinition extends Definition>(ctor: FormModelConstructor<FormModel>, definition: TDefinition): void {
         Entity.registerDefinition(ctor, definition);
     }
 }
