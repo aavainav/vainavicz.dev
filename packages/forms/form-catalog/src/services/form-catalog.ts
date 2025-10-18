@@ -3,9 +3,9 @@ import { EntityConstructor, FormDefinition, FormModel } from "@forms/core";
 import { IService } from "@forms/services";
 
 export type FormCatalogItemModelConstructor<TForm extends FormModel = FormModel> = new () => TForm;
-export type FormCatalogItemDefinitionConstructor<TDefinition, TModel extends FormModel> = new (
+export type FormCatalogItemDefinitionConstructor<TDefinition extends FormDefinition = FormDefinition> = new (
     name: string,
-    ctor: EntityConstructor<TModel>
+    ctor: EntityConstructor<TDefinition>
 ) => TDefinition;
 
 type FormCatalogItemInitializer<T> = {
@@ -20,13 +20,16 @@ export interface IFormCatalogItemConfigurationType<T> {
     readonly key: symbol;
 }
 
-export interface IFormCatalogItem<TModel extends FormModel = FormModel> {
+export interface IFormCatalogItem<
+    TModel extends FormModel = FormModel,
+    TDefinition extends FormDefinition = FormDefinition
+> {
     readonly name: string;
     readonly description: string;
     readonly version: string;
 
     readonly ctor: FormCatalogItemModelConstructor<TModel>;
-    readonly definitionCtor: FormCatalogItemDefinitionConstructor<FormDefinition<TModel>, TModel>;
+    readonly definitionCtor: FormCatalogItemDefinitionConstructor<TDefinition>;
     readonly component: Component;
     initialize?: (init: IFormCatalogItemInitializer) => void;
 }

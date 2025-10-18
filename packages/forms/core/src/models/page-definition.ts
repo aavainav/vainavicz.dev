@@ -2,6 +2,7 @@ import { IDefinition, Definition } from "./definition";
 import { FormDefinition } from "./form-definition";
 import { FormModel } from "./form";
 import { PageModel } from "./page";
+import { PageCollection } from "./page-collection";
 import { ISectionDefinition } from "./section-definition";
 
 export interface IPageDefinition extends IDefinition {
@@ -22,13 +23,7 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         this.registerChild(sectionDefinition);
     }
 
-    public createNew(): PageModel {
-        return new PageModel({ 
-            id: crypto.randomUUID(), 
-            formId: "", 
-            name: "", 
-            revision: 1, 
-            definition: this 
-        }) as TPage;
+    public createNew(): PageCollection {
+        return new PageCollection();
     }
 }
