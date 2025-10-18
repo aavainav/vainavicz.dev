@@ -1,5 +1,5 @@
 import { Entity, IEntity } from "./entity";
-import { FieldDefinition, TValueType } from "./field-definition";
+import { FieldDefinition } from "./field-definition";
 
 export interface ISection extends IEntity {
     readonly id: string;
@@ -13,7 +13,7 @@ export interface ISectionModel extends ISection {
     name: string;
 }
 
-export class SectionModel extends Entity implements ISectionModel {
+export class SectionModel extends Entity<FieldDefinition> implements ISectionModel {
     public id: string;
     public pageId: string;
     public name: string;
@@ -26,15 +26,7 @@ export class SectionModel extends Entity implements ISectionModel {
         this.name = section.name;
     }
 
-    public get<TField>(fieldDefinition: FieldDefinition<TValueType>): TField {
+    public get<TField>(fieldDefinition: FieldDefinition): TField {
         return super.get<TField>(fieldDefinition);
-    }
-
-    public registerAttribute(key: string, value: unknown): void {
-        if (key in this) {
-            throw new Error(`Attribute "${key}" already exists on SectionModel.`);
-        }
-        
-        (this as any)[key] = value;
     }
 }

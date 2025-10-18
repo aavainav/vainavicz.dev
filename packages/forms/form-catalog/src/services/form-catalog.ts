@@ -2,7 +2,7 @@ import { Component } from "vue";
 import { EntityConstructor, FormDefinition, FormModel } from "@forms/core";
 import { IService } from "@forms/services";
 
-export type FormCatalogItemConstructor<TForm extends FormModel = FormModel> = { new(): TForm };
+export type FormCatalogItemModelConstructor<TForm extends FormModel = FormModel> = new () => TForm;
 export type FormCatalogItemDefinitionConstructor<TDefinition, TModel extends FormModel> = new (
     name: string,
     ctor: EntityConstructor<TModel>
@@ -25,7 +25,7 @@ export interface IFormCatalogItem<TModel extends FormModel = FormModel> {
     readonly description: string;
     readonly version: string;
 
-    readonly ctor: FormCatalogItemConstructor<TModel>;
+    readonly ctor: FormCatalogItemModelConstructor<TModel>;
     readonly definitionCtor: FormCatalogItemDefinitionConstructor<FormDefinition<TModel>, TModel>;
     readonly component: Component;
     initialize?: (init: IFormCatalogItemInitializer) => void;

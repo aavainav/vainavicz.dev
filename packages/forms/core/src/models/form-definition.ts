@@ -14,7 +14,7 @@ export class NotSupportedError extends Error {
 }
 
 export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
-    constructor(name: string, ctor: EntityConstructor<TForm>) {
+    constructor(name: string, ctor: EntityConstructor<Definition>) {
         super(
             crypto.randomUUID(),
             name,
@@ -26,5 +26,9 @@ export class FormDefinition<TForm extends FormModel = FormModel> extends Definit
 
     public registerPage(pageDefinition: IPageDefinition): void {
         this.registerChild(pageDefinition);
+    }
+
+    public createNew(): FormModel {
+        throw new NotSupportedError("FormDefinition.createNew is not supported. Use FormModel constructor instead.");
     }
 }

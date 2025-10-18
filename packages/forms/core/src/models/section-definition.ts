@@ -21,4 +21,14 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
     public registerField(fieldDefinition: IFieldDefinition): void {
         this.registerChild(fieldDefinition);
     }
+
+    public createNew(): SectionModel {
+        return new SectionModel({ 
+            id: crypto.randomUUID(), 
+            pageId: "", 
+            name: "", 
+            revision: 1, 
+            definition: this 
+        }) as TSection;
+    }
 }

@@ -23,4 +23,8 @@ export class FieldDefinition<TField extends FieldModel = FieldModel> extends Def
 
         sectionDefinition.registerField(this);
     }
+
+    public createNew(): FieldModel {
+        return new FieldModel({ id: crypto.randomUUID(), sectionId: "", name: "", value: null, isDirty: false }) as TField;
+    }
 }

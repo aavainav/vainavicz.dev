@@ -1,7 +1,5 @@
 import { IEntity } from "./entity";
 
-export type DefinitionConstructor<TDefinition extends IDefinition> = { new(name: string) : TDefinition };
-
 export interface IDefinition {
     readonly id: string;
     readonly name: string;
@@ -29,9 +27,7 @@ export abstract class Definition implements IDefinition {
         return this.children;
     }
 
-    public createNew(name: string, ctor: DefinitionConstructor<IDefinition>): IDefinition {
-        return new ctor(name);
-    }
+    public abstract createNew(parent: IEntity): Object;
 
     protected registerChild(child: IDefinition): void {
         this.children.push(child);

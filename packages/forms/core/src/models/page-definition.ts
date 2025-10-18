@@ -21,4 +21,14 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
     public registerSection(sectionDefinition: ISectionDefinition): void {
         this.registerChild(sectionDefinition);
     }
+
+    public createNew(): PageModel {
+        return new PageModel({ 
+            id: crypto.randomUUID(), 
+            formId: "", 
+            name: "", 
+            revision: 1, 
+            definition: this 
+        }) as TPage;
+    }
 }

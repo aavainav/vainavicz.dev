@@ -1,7 +1,7 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
 import { FormDefinition } from "./form-definition";
-import { IPage, PageModel } from "./page";
+import { IPage } from "./page";
 import { PageDefinition } from "./page-definition";
 
 // Utility type to make all properties of a type mutable (non-readonly)
@@ -18,19 +18,17 @@ export interface IForm {
     readonly version: string;
 }
 
-export interface IFormModel extends IEntity<PageDefinition<any>> {
+export interface IFormModel extends IEntity<PageDefinition> {
     readonly id: string;
     readonly name: string;
     readonly description?: string;
     readonly version: string;
     readonly type: TFormType;
 
-    readonly pages: IPage[];
-
     initialize(): Promise<void>;
 }
 
-export class FormModel extends Entity<PageDefinition<any>> implements IFormModel {
+export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public name: string;
     public description?: string;
     public version: string = "1.0.0";
@@ -45,7 +43,7 @@ export class FormModel extends Entity<PageDefinition<any>> implements IFormModel
         // Initialization logic if needed
     }
 
-    public get<TPage extends PageModel>(pageDefinition: PageDefinition<TPage>): TPage {
+    public get<TPage>(pageDefinition: PageDefinition): TPage {
         return super.get<TPage>(pageDefinition);
     }
 
@@ -57,7 +55,7 @@ export class FormModel extends Entity<PageDefinition<any>> implements IFormModel
         throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
-    public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<IEntity>, definition: TDefinition): void {
+    public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: TDefinition): void {
         Entity.registerDefinition(ctor, definition);
     }
 }

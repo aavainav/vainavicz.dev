@@ -1,6 +1,6 @@
-import { Definition, DefinitionConstructor, IDefinition } from "./definition";
+import { Definition } from "./definition";
 
-export type EntityConstructor<TEntity extends IEntity> = new (...args: any[]) => TEntity;
+export type EntityConstructor<TDefinition extends Definition = Definition> = new (id: string, revision: number) => Entity<TDefinition>;
 
  export interface IEntity<TDefinition = Definition> {
     readonly id: string;
@@ -15,14 +15,14 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
  
     readonly definition: TDefinition;
 
-    private static definitionRegistry: Map<EntityConstructor<any>, Definition> = new Map<EntityConstructor<any>, Definition>();
+    private static definitionRegistry: Map<EntityConstructor<Definition>, Definition> = new Map<EntityConstructor<Definition>, Definition>();
     private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
 
     constructor(id = "", revision: number = 1) {
         this.id = id;
         this.revision = revision;
 
-        const typeEntity = Entity.resolveDefinition<TDefinition>(this.constructor as EntityConstructor<any>);
+        const typeEntity = Entity.resolveDefinition<TDefinition>(this.constructor as EntityConstructor<TDefinition>);
         this.definition = <TDefinition>typeEntity;
         this.initializeDefinitionValues();
     }
@@ -41,14 +41,11 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         this.values.set(element, value);
     }
 
-    protected static registerDefinition<
-        TDefinition extends Definition,
-        T extends IEntity
-    >(type: EntityConstructor<T>, definition: TDefinition): void {
+    protected static registerDefinition<TDefinition extends Definition>(type: EntityConstructor<TDefinition>, definition: TDefinition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 
-    protected static resolveDefinition<TDefinition extends Definition>(ctor: EntityConstructor<any>): TDefinition {
+    protected static resolveDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>): TDefinition {
         const definition = Entity.definitionRegistry.get(ctor);
         if (!definition) {
             throw new Error(`Definition for entity type ${ctor.name} is not registered.`);
@@ -59,7 +56,7 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
 
     private initializeDefinitionValues(): void {
         this.getDefinitions().forEach((definition) => {
-            this.set(definition, definition.createNew(definition.name, definition.constructor as DefinitionConstructor<IDefinition>));
+            this.set(definition, definition.createNew(this));
         });
     }
  

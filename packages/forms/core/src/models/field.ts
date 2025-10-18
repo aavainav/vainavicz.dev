@@ -1,5 +1,3 @@
-import { Entity, IEntity } from "./entity";
-
 // Utility type to make all properties of a type mutable (non-readonly)
 type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
@@ -13,7 +11,7 @@ export interface IField {
     readonly isDirty: boolean;
 }
 
-export interface IFieldModel extends IEntity {
+export interface IFieldModel extends IField {
     id: string;
     sectionId: string;
     name: string;
@@ -21,7 +19,7 @@ export interface IFieldModel extends IEntity {
     isDirty: boolean;
 }
 
-export class FieldModel extends Entity implements IFieldModel {
+export class FieldModel implements IFieldModel {
     public readonly id: string;
     public readonly sectionId: string;
     public readonly name: string;
@@ -30,8 +28,6 @@ export class FieldModel extends Entity implements IFieldModel {
     public isDirty: boolean = false;
 
     constructor(field: IField) {
-        super(field.id || crypto.randomUUID());
-
         this.id = field.id;
         this.sectionId = field.sectionId;
         this.name = field.name;

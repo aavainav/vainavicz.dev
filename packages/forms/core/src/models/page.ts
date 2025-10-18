@@ -14,7 +14,7 @@ export interface IPage extends IEntity {
 export interface IPageModel extends IPage {
 }
 
-export class PageModel extends Entity<SectionDefinition<any>> implements IPageModel {
+export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     public id: string;
     public formId: string;
     public name: string;
@@ -29,7 +29,7 @@ export class PageModel extends Entity<SectionDefinition<any>> implements IPageMo
         this.description = page.description;
     }
 
-    public get<TSection>(sectionDefinition: SectionDefinition<any>): TSection {
+    public get<TSection>(sectionDefinition: SectionDefinition): TSection {
         return super.get<TSection>(sectionDefinition);
     }
 }
