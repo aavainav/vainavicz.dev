@@ -6,11 +6,10 @@ import { PageDefinition } from "./page-definition";
 // Utility type to make all properties of a type mutable (non-readonly)
 //type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
-export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
+export type FormModelConstructor<TForm extends FormModel = FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";
 
 export interface IForm {
-    readonly id: string;
     readonly name: string;
     readonly description?: string;
     readonly type: TFormType;
@@ -18,7 +17,6 @@ export interface IForm {
 }
 
 export interface IFormModel extends IEntity<PageDefinition> {
-    readonly id: string;
     readonly name: string;
     readonly description?: string;
     readonly version: string;

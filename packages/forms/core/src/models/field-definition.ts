@@ -16,7 +16,6 @@ export class FieldDefinition<TField extends FieldModel = FieldModel> extends Def
 
     constructor(name: string, sectionDefinition: SectionDefinition<SectionModel>) {
         super(
-            crypto.randomUUID(),
             name,
             sectionDefinition
         );

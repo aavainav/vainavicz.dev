@@ -1,26 +1,26 @@
 import { Definition } from "./definition";
 
-export type EntityConstructor<TDefinition extends Definition = Definition> = new (id: string, revision: number) => Entity<TDefinition>;
+export type EntityConstructor<TDefinition extends Definition = Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
 
  export interface IEntity<TDefinition = Definition> {
-    readonly id: string;
-    readonly revision: number;
+    readonly id?: string;
+    readonly revision?: number;
 
     readonly definition: TDefinition;
 };
 
 export abstract class Entity<TDefinition extends Definition = Definition> implements IEntity<TDefinition> {
-    readonly id: string;
-    readonly revision: number;
+    readonly id?: string;
+    readonly revision?: number;
  
     readonly definition: TDefinition;
 
     private static definitionRegistry: Map<EntityConstructor<Definition>, Definition> = new Map<EntityConstructor<Definition>, Definition>();
     private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
 
-    constructor(id = "", revision: number = 1) {
-        this.id = id;
-        this.revision = revision;
+    constructor(id?: string, revision?: number) {
+        this.id = id ?? crypto.randomUUID();
+        this.revision = revision ?? 0;
 
         const typeEntity = Entity.resolveDefinition<TDefinition>(this.constructor as EntityConstructor<TDefinition>);
         this.definition = <TDefinition>typeEntity;

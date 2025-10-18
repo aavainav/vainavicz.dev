@@ -10,7 +10,6 @@ export interface ISectionDefinition extends IDefinition {
 export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition implements ISectionDefinition {
     constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
         super(
-            crypto.randomUUID(),
             name,
             pageDefinition
         );

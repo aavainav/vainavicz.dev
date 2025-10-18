@@ -1,11 +1,14 @@
-import { EntityConstructor } from "./entity";
 import { IDefinition, Definition } from "./definition";
-import { FormModel } from "./form";
+import { EntityConstructor } from "./entity";
+import { FormModel, FormModelConstructor } from "./form";
 import { IPageDefinition } from "./page-definition";
 
-export type FormDefinitionConstructor<TDefinition extends FormDefinition = FormDefinition> = new (
+export type FormDefinitionConstructor<
+    TForm extends FormModel = FormModel,
+    TDefinition extends FormDefinition = FormDefinition
+> = new (
     name: string,
-    ctor: EntityConstructor<TDefinition>
+    ctor: FormModelConstructor<TForm>
 ) => TDefinition;
 
 export interface IFormDefinition extends IDefinition {
@@ -21,7 +24,6 @@ export class NotSupportedError extends Error {
 export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
     constructor(name: string, ctor: EntityConstructor<Definition>) {
         super(
-            crypto.randomUUID(),
             name,
             undefined, // No parent for the form definition
         );

@@ -5,7 +5,6 @@ import { SectionDefinition } from "./section-definition";
 //type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
 export interface IPage extends IEntity {
-    readonly id: string;
     readonly formId: string;
     readonly name: string;
     readonly description?: string;
@@ -15,15 +14,13 @@ export interface IPageModel extends IPage {
 }
 
 export class PageModel extends Entity<SectionDefinition> implements IPageModel {
-    public id: string;
     public formId: string;
     public name: string;
     public description?: string;
 
     constructor(page: IPage) {
-        super(page.id || crypto.randomUUID());
+        super(page.id);
 
-        this.id = page.id;
         this.formId = page.formId;
         this.name = page.name;
         this.description = page.description;

@@ -1,15 +1,15 @@
 import { IFormCatalogItem } from "@forms/catalog";
-import { EntityConstructor, FormModel, FormFactory, FormDefinition, FormDefinitionConstructor } from "@forms/core";
+import { FormModel, FormFactory, FormDefinition, FormModelConstructor, EntityConstructor } from "@forms/core";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<FormModel> {
         console.log("Initializing Form Viewer...");
 
-        if (!isEntityConstructor(catalogItem.ctor)) {
+        if (!isValidConstructor(catalogItem.ctor)) {
             throw new Error("Catalog item constructor is not a valid EntityConstructor.");
         }
 
-        if (!isFormDefinitionConstructor(catalogItem.definitionCtor)) {
+        if (!isValidConstructor(catalogItem.definitionCtor)) {
             throw new Error("Catalog item definition constructor is not a valid FormDefinitionConstructor.");
         }
 
@@ -29,10 +29,9 @@ export namespace FormViewerInitializer {
     }
 }
 
-function isEntityConstructor<TDefinition extends FormDefinition>(ctor: any): ctor is EntityConstructor<TDefinition> {
-    return typeof ctor === "function" && ctor.prototype && ctor.prototype.constructor === ctor;
-}
-
-function isFormDefinitionConstructor<TDefinition extends FormDefinition>(ctor: any): ctor is FormDefinitionConstructor<TDefinition> {
+function isValidConstructor<
+    TModel extends FormModel,
+    TDefinition extends FormDefinition
+>(ctor: any): ctor is FormModelConstructor<TModel> | EntityConstructor<TDefinition> {
     return typeof ctor === "function" && ctor.prototype && ctor.prototype.constructor === ctor;
 }

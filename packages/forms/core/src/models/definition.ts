@@ -17,8 +17,8 @@ export abstract class Definition implements IDefinition {
 
     public children: IDefinition[] = [];
 
-    constructor(id: string, name: string, parent?: IDefinition) {
-        this.id = id;
+    constructor(name: string, parent?: IDefinition) {
+        this.id = crypto.randomUUID();
         this.name = name;
         this.parent = parent;
     }
