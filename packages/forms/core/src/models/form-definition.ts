@@ -3,6 +3,11 @@ import { IDefinition, Definition } from "./definition";
 import { FormModel } from "./form";
 import { IPageDefinition } from "./page-definition";
 
+export type FormDefinitionConstructor<TDefinition extends FormDefinition = FormDefinition> = new (
+    name: string,
+    ctor: EntityConstructor<TDefinition>
+) => TDefinition;
+
 export interface IFormDefinition extends IDefinition {
 }
 

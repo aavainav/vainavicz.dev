@@ -30,7 +30,7 @@ export type { IDefinition } from "./models/definition";
 export type { IFieldDefinition } from "./models/field-definition";
 export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
-export type { IFormDefinition } from "./models/form-definition";
+export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
 export { Entity } from "./models/entity";
 export { FieldModel } from "./models/field";

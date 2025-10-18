@@ -1,7 +1,6 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
 import { FormDefinition } from "./form-definition";
-import { IPage } from "./page";
 import { PageDefinition } from "./page-definition";
 
 // Utility type to make all properties of a type mutable (non-readonly)
@@ -33,7 +32,6 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public description?: string;
     public version: string = "1.0.0";
     public type: TFormType = "none";
-    public pages: IPage[] = [];
 
     constructor() {
         super(crypto.randomUUID());
