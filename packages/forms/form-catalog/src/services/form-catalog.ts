@@ -24,7 +24,7 @@ export interface IFormCatalogItem<
 
     readonly ctor: FormModelConstructor<TModel>;
     readonly definitionCtor: FormDefinitionConstructor<TModel, TDefinition>;
-    readonly component: Component;
+    readonly component: () => Promise<Component>;
     initialize?: (init: IFormCatalogItemInitializer) => void;
 }
 

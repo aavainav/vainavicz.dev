@@ -1,6 +1,6 @@
 import { defineComponent, h, ref } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { FForm } from "@forms/core";
+import { FForm, FormModel } from "@forms/core";
 import { ServiceRegistry } from "@forms/services";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 
@@ -16,19 +16,26 @@ export default defineComponent({
         const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 
         // Coming through the route, we will always just get the latest.
-        const form = await FormViewerInitializer.initialize(await formCatalog.get(props.id));
+        const { model: form, component } = await FormViewerInitializer.initialize(await formCatalog.get(props.id));
 
         isLoading.value = false;
         return {
-            isLoading,  
-            form
+            isLoading,
+            form,
+            component
         }
     },
     render() {
         return h("div", { id: "f-form-viewer" }, [
-            this.isLoading 
-                ? h("div", "Loading...") 
-                : h(FForm, { model: this.form }, h("template", { slot: "default" }, [this.$slots.default?.()]))
+            this.isLoading
+                ? h("div", "Loading...")
+                : h(FForm, { model: this.form }, [
+                    h(this.component, {
+                        is: this.component,
+                        modelValue: this.form,
+                        "onUpdate:modelValue": (value: FormModel) => this.form = value
+                    })
+                ])
         ]);
     }
 });

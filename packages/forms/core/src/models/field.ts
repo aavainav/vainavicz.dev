@@ -42,6 +42,6 @@ export class FieldModel implements IFieldModel {
     }
 
     public getValue(): TValueType {
-        return this.value;
+        return <TValueType>this.value;
     }
 }

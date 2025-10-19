@@ -1,4 +1,5 @@
-export { default as FFormViewer } from "./components/form-viewer";
+import FFormViewer from "./components/form-viewer.vue";
+export { FFormViewer };
 
 export { FormViewerInitializer } from "./services/form-viewer-initializer";
 

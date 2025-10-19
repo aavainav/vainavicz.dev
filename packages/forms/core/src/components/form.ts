@@ -4,7 +4,7 @@ import { FormModel } from "../models/form";
 export default defineComponent({
     name: "FForm",
     props: {
-        model: { type: Object as PropType<FormModel> | undefined, required: true }
+        model: { type: Object as PropType<FormModel>, required: true }
     },
     setup(props, context) {
         const children: VNodeArrayChildren = context.slots.default && context.slots.default() || [];
