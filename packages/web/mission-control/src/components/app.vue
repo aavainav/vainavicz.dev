@@ -1,5 +1,5 @@
 <template>
-    <div class="min-vh-100 d-flex">
+    <div class="min-vh-100">
         <sidebar />
         <div class="main-content">
             <suspense>

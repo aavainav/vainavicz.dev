@@ -77,9 +77,11 @@ export class FormCatalogLoader {
         this.formCatalog.forEach((versionMap, name) => {
             const sortedVersions = Array.from(versionMap.keys()).sort((a, b) => b.localeCompare(a));
             const sortedMap = new Map<string, IFormCatalogItem>();
+            
             sortedVersions.forEach(version => {
                 sortedMap.set(version, versionMap.get(version)!);
             });
+
             this.formCatalog.set(name, sortedMap);
         });
 

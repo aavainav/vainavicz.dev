@@ -1,12 +1,13 @@
-import { defineComponent, h, computed } from "vue";
-import { TFormType } from "../models/form";
+import { defineComponent, h, computed, PropType } from "vue";
 import { IPage } from "../models/page";
+
+export type FormType = "crash" | "citation" | "none";
 
 export default defineComponent({
     name: "FPage",
     props: {
         page: { type: Object as () => IPage },
-        formType: { type: String as () => TFormType },
+        formType: { type: String as PropType<FormType>, default: "crash", required: true }
     },
     setup(props, { slots }) {
 

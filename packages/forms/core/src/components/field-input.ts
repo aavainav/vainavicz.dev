@@ -288,7 +288,7 @@ export default defineComponent({
         icon: { type: String },
         iconColor: { type: String as PropType<IconColor> },
         iconTooltip: { type: String },
-        fontWeight: { type: String as PropType<InputFontWeight>, default: "normal" },
+        fontWeight: { type: String as PropType<InputFontWeight>, default: "bold" },
         async: { type: Object as PropType<IAsyncCallback> },
         converter: { type: Object as PropType<IValueConverter> },
         formatter: { type: Function as PropType<IInputFormatter> },
@@ -344,7 +344,7 @@ export default defineComponent({
                 maxlength: typeof props.maxlength === "string" ? parseInt(props.maxlength) : props.maxlength,
                 value: fieldInput.input.value,
                 ref: "input",
-                class: ["form-control", "form-input", "border-0", "shadow-none", {
+                class: ["form-control", "form-input", "rounded-0", "ps-2", "pt-3", "pe-2", "pb-1", "border-0", "shadow-none", {
                     "fw-bold": props.fontWeight === "bold",
                     "fw-normal": props.fontWeight === "normal",
                     "is-invalid": props.invalid,

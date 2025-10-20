@@ -43,8 +43,8 @@ export default defineComponent({
         feedback: { type: String },
         label: { type: String },
         labelFor: { type: String },
-        labelFontWeight: { type: String as PropType<ControlLabelFontWeight>, default: "bold" },
-        labelTextCase: { type: String as PropType<ControlLabelTextCase>, default: "capitalize" },
+        labelFontWeight: { type: String as PropType<ControlLabelFontWeight>, default: "normal" },
+        labelTextCase: { type: String as PropType<ControlLabelTextCase>, default: "uppercase" },
         required: { type: Boolean, default: false },
         invalid: { type: Boolean, default: false },
         valid: { type: Boolean, default: false }
@@ -62,7 +62,7 @@ export default defineComponent({
 
             children.unshift(h("label", {
                 for: props.labelFor,
-                class: ["form-label", "ms-1", "mb-0", { 
+                class: ["form-label", "position-absolute", "ms-1", "mb-0", "fs-6", { 
                     "fw-bold": props.labelFontWeight === "bold",
                     "text-uppercase": props.labelTextCase === "uppercase",
                     "text-capitalize": props.labelTextCase === "capitalize" 
@@ -88,9 +88,9 @@ export default defineComponent({
             props.description));
         }
 
-        return h("div", { class: ["position-relative", {
+        return h("div", { class: ["position-relative border-dark", {
             "border-0": props.border === "hidden",
-            "border": props.border === "visible" && props.borderEdges === "all",
+            "border-dark": props.border === "visible" && props.borderEdges === "all",
             "border-top": props.border === "visible" && borderEdgesMap.top,
             "border-end": props.border === "visible" && borderEdgesMap.right,
             "border-bottom": props.border === "visible" && borderEdgesMap.bottom,

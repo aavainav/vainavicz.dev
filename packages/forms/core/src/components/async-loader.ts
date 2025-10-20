@@ -42,6 +42,7 @@ export interface IAsyncLoaderController {
  * is re-rendered. To turn this behavior off set 'disableCache' to true.
  */
 export default defineComponent({
+    name: "FAsyncLoader",
     emits: ["initialized"],
     props: {
         disableCache: { type: Boolean, default: false },
