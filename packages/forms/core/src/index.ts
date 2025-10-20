@@ -3,10 +3,16 @@ export { default as FBorder } from "./components/border";
 export { default as FButton } from "./components/button";
 export { default as FFieldCheckbox } from "./components/field-checkbox";
 export { default as FFieldControl } from "./components/field-control";
-export { default as FFieldDropdown } from "./components/field-dropdown";
+
+// TODO: Better way to handle vue imports/exports?
+import FFieldDropdown from "./components/field-dropdown.vue";
+export { FFieldDropdown };
+
 export { default as FFieldDropdownItem } from "./components/field-dropdown";
+
 import FFieldDropdownList from "./components/field-dropdown-list.vue";
 export { FFieldDropdownList };
+
 export { default as FFieldDropzone } from "./components/dropzone";
 export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";

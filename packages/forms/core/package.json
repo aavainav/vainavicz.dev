@@ -1,6 +1,6 @@
 {
     "name": "@forms/core",
-    "description": "The core library for form components.",
+    "description": "The core library for form models and components.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
@@ -13,9 +13,13 @@
             "import": "./dist/index.js",
             "require": "./dist/index.js"
         },
+        "./dist/components/field-dropdown": {
+            "import": "./dist/components/field-dropdown.js",
+            "require": "./dist/components/field-dropdown.js"
+        },
         "./dist/components/field-dropdown-list": {
-            "import": "./dist/components/field-dropdown-list",
-            "require": "./dist/components/field-dropdown-list"
+            "import": "./dist/components/field-dropdown-list.js",
+            "require": "./dist/components/field-dropdown-list.js"
         },
         "./dist/style.css": "./dist/style.css"
     },

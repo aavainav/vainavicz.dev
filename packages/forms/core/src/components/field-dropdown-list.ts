@@ -1,5 +1,6 @@
 import { defineComponent, nextTick, PropType, reactive, ref } from "vue";
-import FDropdown, { IDropdownController, Placement, State } from "./field-dropdown";
+import { IDropdownController, Placement, State } from "./field-dropdown";
+import FFieldDropdown from "./field-dropdown.vue";
 import FFieldInput, { IAsyncCallback, IFieldInputComponent } from "./field-input";
 import FListGroup from "./list-group";
 import FListGroupCheckbox from "./list-group-checkbox";
@@ -40,7 +41,7 @@ export interface IDropdownListFilterTarget<TData> {
     readonly filter: (selection: IDropdownListSelection, data: TData) => boolean;
 }
 
-interface IDropdownListItemWithState extends IDropdownListItem {
+export interface IDropdownListItemWithState extends IDropdownListItem {
     isChecked: boolean;
     isHidden: boolean;
 }
@@ -333,7 +334,7 @@ class DropdownList {
 export default defineComponent({
     name: "FFieldDropdownList",
     components: {
-        FDropdown,
+        FFieldDropdown,
         FFieldInput,
         FListGroup,
         FListGroupCheckbox

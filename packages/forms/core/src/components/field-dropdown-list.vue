@@ -1,5 +1,5 @@
 <template>
-    <f-dropdown
+    <f-field-dropdown
         class="dropdown-list form-select"
         menu-padding="none"
         menu-width="stretch"
@@ -26,7 +26,7 @@
                 Loading...
             </div>
             <div v-else>
-                <f-form-input v-if="showSearchTop()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-form-input>
+                <f-field-input v-if="showSearchTop()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-field-input>
                 <div v-if="showSearchTop()" class="dropdown-divider m-0"></div>
 
                 <div ref="list" class="dropdown-list-item-container">
@@ -54,10 +54,10 @@
                 </div>
 
                 <div v-if="showSearchBottom()" class="dropdown-divider m-0"></div>
-                <f-form-input v-if="showSearchBottom()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-form-input>
+                <f-field-input v-if="showSearchBottom()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-field-input>
             </div>                  
         </template>
-    </f-dropdown>
+    </f-field-dropdown>
 </template>
 
 <script src="@forms/core/dist/components/field-dropdown-list"></script>
