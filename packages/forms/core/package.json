@@ -13,6 +13,10 @@
             "import": "./dist/index.js",
             "require": "./dist/index.js"
         },
+        "./dist/components/field-dropdown-list": {
+            "import": "./dist/components/field-dropdown-list",
+            "require": "./dist/components/field-dropdown-list"
+        },
         "./dist/style.css": "./dist/style.css"
     },
     "scripts": {

@@ -5,8 +5,8 @@ export { default as FFieldCheckbox } from "./components/field-checkbox";
 export { default as FFieldControl } from "./components/field-control";
 export { default as FFieldDropdown } from "./components/field-dropdown";
 export { default as FFieldDropdownItem } from "./components/field-dropdown";
-
-export { default as CDropdownList } from "./dropdown-list.vue";
+import FFieldDropdownList from "./components/field-dropdown-list.vue";
+export { FFieldDropdownList };
 export { default as FFieldDropzone } from "./components/dropzone";
 export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";

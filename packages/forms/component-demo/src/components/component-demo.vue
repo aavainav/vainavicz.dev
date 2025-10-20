@@ -16,10 +16,10 @@
             <f-border class="p-2 mb-2">
                 <label class="mb-1">Demo Radio</label>
                 <f-form-stack-panel direction="horizontal">
-                    <f-field-radio type="radio" id="demo-radio" label="Demo Radio" label-position="right" />
-                    <f-field-radio type="radio" id="demo-radio2" label="Demo Radio2" label-position="left" />
-                    <f-field-radio type="radio" id="demo-radio3" label="Demo Radio3" label-position="top" />
-                    <f-field-radio type="radio" id="demo-radio4" label="Demo Radio4" label-position="bottom" />
+                    <f-field-checkbox type="radio" id="demo-radio" label="Demo Radio" label-position="right" />
+                    <f-field-checkbox type="radio" id="demo-radio2" label="Demo Radio2" label-position="left" />
+                    <f-field-checkbox type="radio" id="demo-radio3" label="Demo Radio3" label-position="top" />
+                    <f-field-checkbox type="radio" id="demo-radio4" label="Demo Radio4" label-position="bottom" />
                 </f-form-stack-panel>
             </f-border>
             <label class="mb-2" for="demo-input2">Demo Input2 and Demo Input3 in a horizontal stack panel</label>
@@ -40,9 +40,13 @@
                     <f-field-input label-for="demo-input5" placeholder="Last Name" id="demo-input5" />
                 </f-field-control>
             </f-form-stack-panel>
-            <f-field-control label-for="demo-input5" label="Demo Input5">
-                
-            </f-field-control>
+            <f-field-dropdown-list class="mb-2" label="Demo Dropdown List" :items="[
+                { key: 'item1', value: 'Item 1', description: 'This is item 1' },
+                { key: 'item2', value: 'Item 2', description: 'This is item 2' },
+                { key: 'item3', value: 'Item 3', description: 'This is item 3' },
+                { key: 'item4', value: 'Item 4', description: 'This is item 4' },
+                { key: 'item5', value: 'Item 5', description: 'This is item 5' }
+            ]"></f-field-dropdown-list>
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-field-control label-for="demo-input7" label="Demo Input7" :border-edges="['top','bottom']" border="visible">
                     <f-field-input placeholder="Enter text" id="demo-input7" />
@@ -60,7 +64,7 @@
 import { 
     FBorder,  
     FFieldCheckbox,
-    FFieldDropdown,
+    FFieldDropdownList,
     FFieldDropzone,
     FFieldControl, 
     FForm,

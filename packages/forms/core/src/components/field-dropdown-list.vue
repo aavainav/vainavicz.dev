@@ -1,5 +1,5 @@
 <template>
-    <c-dropdown
+    <f-dropdown
         class="dropdown-list form-select"
         menu-padding="none"
         menu-width="stretch"
@@ -26,21 +26,21 @@
                 Loading...
             </div>
             <div v-else>
-                <c-form-input v-if="showSearchTop()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></c-form-input>
+                <f-form-input v-if="showSearchTop()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-form-input>
                 <div v-if="showSearchTop()" class="dropdown-divider m-0"></div>
 
                 <div ref="list" class="dropdown-list-item-container">
                     <div :style="getDropdownListMenuStyle()" class="dropdown-list-item-container-inner">
-                        <c-list-group :borderless="simple" :flush="!simple">
-                            <c-list-group-checkbox 
-                                v-if="showCheckAll()" 
+                        <f-list-group :borderless="simple" :flush="!simple">
+                            <f-list-group-checkbox
+                                v-if="showCheckAll()"
                                 id="__all"
                                 :indeterminate="allIndeterminate"
                                 v-model="allChecked" 
                                 @input="handleAllCheckedChanged()">
                                 <strong>{{ getAllLabel() }}</strong>
-                            </c-list-group-checkbox>
-                            <c-list-group-checkbox 
+                            </f-list-group-checkbox>
+                            <f-list-group-checkbox 
                                 v-for="item of getFilteredItems()" 
                                 :key="item.key" 
                                 :id="item.key" 
@@ -48,19 +48,19 @@
                                 :description="item.description"
                                 v-model="item.isChecked" 
                                 @input="handleItemCheckedChanged(item)">
-                            </c-list-group-checkbox>
-                        </c-list-group>
+                            </f-list-group-checkbox>
+                        </f-list-group>
                     </div>
                 </div>
 
                 <div v-if="showSearchBottom()" class="dropdown-divider m-0"></div>
-                <c-form-input v-if="showSearchBottom()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></c-form-input>
+                <f-form-input v-if="showSearchBottom()" ref="input" class="dropdown-list-search" :async="getSearchCallback()" @clear="clearFilter"></f-form-input>
             </div>                  
         </template>
-    </c-dropdown>
+    </f-dropdown>
 </template>
 
-<script src="@forms/core"></script>
+<script src="@forms/core/dist/components/field-dropdown-list"></script>
 
 <style scoped>
 .dropdown {

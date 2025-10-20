@@ -331,6 +331,7 @@ class DropdownList {
 }
 
 export default defineComponent({
+    name: "FFieldDropdownList",
     components: {
         FDropdown,
         FFieldInput,
