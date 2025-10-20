@@ -40,11 +40,8 @@
                     <f-field-input label-for="demo-input5" placeholder="Last Name" id="demo-input5" />
                 </f-field-control>
             </f-form-stack-panel>
-            <f-field-control class="mb-2" label-for="demo-input-wizard" label="Demo Input Wizard">
-                <f-field-input placeholder="Enter text" id="demo-input-wizard" />
-            </f-field-control>
-            <f-field-control class="mb-2" label-for="demo-input-form" label="Demo Input Form">
-                <f-field-input placeholder="Enter text" id="demo-input-form" />
+            <f-field-control label-for="demo-input5" label="Demo Input5">
+                
             </f-field-control>
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-field-control label-for="demo-input7" label="Demo Input7" :border-edges="['top','bottom']" border="visible">
@@ -63,6 +60,7 @@
 import { 
     FBorder,  
     FFieldCheckbox,
+    FFieldDropdown,
     FFieldDropzone,
     FFieldControl, 
     FForm,

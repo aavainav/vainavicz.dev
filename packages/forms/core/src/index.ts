@@ -5,6 +5,8 @@ export { default as FFieldCheckbox } from "./components/field-checkbox";
 export { default as FFieldControl } from "./components/field-control";
 export { default as FFieldDropdown } from "./components/field-dropdown";
 export { default as FFieldDropdownItem } from "./components/field-dropdown";
+
+export { default as CDropdownList } from "./dropdown-list.vue";
 export { default as FFieldDropzone } from "./components/dropzone";
 export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";
@@ -16,6 +18,7 @@ import FTooltip, { TooltipPlacement } from "./components/tooltip";
 export { FTooltip };
 
 export type { IAsyncOperation } from "./components/async-loader";
+export type { DropdownListSearchPredicate, IDropdownListFilterTarget, IDropdownListItem, IDropdownListSelection, IDropdownListTitleProvider } from "./components/field-dropdown-list";
 export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFormatOptions, IInputFormatter, IValueConverter, InputAutocomplete, InputType } from "./components/field-input";
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
