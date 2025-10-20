@@ -8,7 +8,7 @@ export { default as FFieldControl } from "./components/field-control";
 import FFieldDropdown from "./components/field-dropdown.vue";
 export { FFieldDropdown };
 
-export { default as FFieldDropdownItem } from "./components/field-dropdown";
+export { default as FFieldDropdownItem } from "./components/field-dropdown-item";
 
 import FFieldDropdownList from "./components/field-dropdown-list.vue";
 export { FFieldDropdownList };

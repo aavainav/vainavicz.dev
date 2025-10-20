@@ -9,6 +9,7 @@
                 </f-async-loader>
             </div>
         </div>
+        <form-viewer-options :form-model="undefined" />
     </div>
 </template> 
 
@@ -17,6 +18,8 @@ import { FAsyncLoader } from "@forms/core";
 import { IFormCatalog } from "@forms/catalog";
 import { ServiceRegistry } from "@forms/services";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
+
+import formViewerOptions from "./form-viewer-options.vue";
 
 interface IFormViewerProps {
     id: string;
