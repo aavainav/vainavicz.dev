@@ -4,7 +4,7 @@
             <div class="row"> 
                 <f-async-loader class="col" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
                     <template v-slot:default="props" v-slot:loading>
-                        <component :is="props.component" v-bind="{ model: props.model }" />
+                        <component :is="props.component" v-bind="{ definition: props.definition }" />
                     </template>
                 </f-async-loader>
             </div>

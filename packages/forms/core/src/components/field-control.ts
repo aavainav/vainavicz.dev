@@ -82,6 +82,7 @@ export default defineComponent({
             props.feedback));
         }
         else if (props.description) {
+            // TODO: move description to outside the border.
             children.push(h("small", {
                 class: ["form-text", "text-muted", "d-inline-block"]
             },

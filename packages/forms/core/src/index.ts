@@ -55,5 +55,6 @@ export { FormDefinition } from "./models/form-definition";
 
 export { FormFactory } from "./services/form-factory";
 
+import "./themes/theme.css";
 import "./themes/day-theme.css";
-import "./themes/night-theme.css";   
+import "./themes/night-theme.css";  

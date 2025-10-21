@@ -1,11 +1,15 @@
 <template>
-    <f-form :model="model">
+    <f-form :definition="props.definition">
         <f-page form-type="crash">
-            <f-field-control class="mb-2" label-for="demo-input" label="Demo Input" :required="true" description="This is a demo description">
-                <f-field-input placeholder="Enter text" id="demo-input" />
-            </f-field-control>
             <f-border class="p-2 mb-2">
-                <span class="mb-1 fst-italic">Demo Checkboxes</span>
+                <span class="mb-1 fw-bold fst-italic">Input</span>
+                <f-field-control class="mb-2" label-for="demo-input" label="Demo Input" :required="true" description="This is a demo description">
+                    <f-field-input placeholder="Enter text" id="demo-input" v-model:value="props.definition.inputField1" />
+                </f-field-control>
+                <!-- <span>value: {{ props.definition.inputField1 }}</span> -->
+            </f-border>
+            <span class="mb-1 fw-bold fst-italic">Checkboxes</span>
+            <f-border class="p-2 mb-2">
                 <f-form-stack-panel direction="horizontal">
                     <f-field-checkbox id="demo-checkbox" label="Demo Checkbox" label-position="right" />
                     <f-field-checkbox id="demo-checkbox2" class="ms-2" label="Demo Checkbox2" label-position="left" />
@@ -13,8 +17,8 @@
                     <f-field-checkbox id="demo-checkbox4" class="ms-2" label="Demo Checkbox4" label-position="bottom" />
                 </f-form-stack-panel>
             </f-border>
+            <span class="mb-1 fw-bold fst-italic">Radio</span>
             <f-border class="p-2 mb-2">
-                <span class="mb-1 fst-italic">Demo Radio</span>
                 <f-form-stack-panel direction="horizontal">
                     <f-field-checkbox type="radio" id="demo-radio" label="Demo Radio" label-position="right" />
                     <f-field-checkbox type="radio" id="demo-radio2" class="ms-2" label="Demo Radio2" label-position="left" />
@@ -22,7 +26,7 @@
                     <f-field-checkbox type="radio" id="demo-radio4" class="ms-2" label="Demo Radio4" label-position="bottom" />
                 </f-form-stack-panel>
             </f-border>
-            <span class="mb-2 fst-italic">Demo Input2 and Demo Input3 in a horizontal stack panel</span>
+            <span class="mb-2 fw-bold fst-italic">Horizontal stack panel</span>
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-field-control label-for="demo-input2" label="Demo Input2">
                     <f-field-input label-for="demo-input2" placeholder="First Name" id="demo-input2" />
@@ -31,7 +35,7 @@
                     <f-field-input label-for="demo-input3" placeholder="Last Name" id="demo-input3" />
                 </f-field-control>
             </f-form-stack-panel>
-            <span class="mb-2 fst-italic">Demo Input4 and Demo Input5 in a vertical stack panel</span>
+            <span class="mb-2 fw-bold fst-italic">Vertical stack panel</span>
             <f-form-stack-panel class="mb-2" direction="vertical">
                 <f-field-control label-for="demo-input4" label="Demo Input4">
                     <f-field-input label-for="demo-input4" placeholder="First Name" id="demo-input4" />
@@ -40,6 +44,7 @@
                     <f-field-input label-for="demo-input5" placeholder="Last Name" id="demo-input5" />
                 </f-field-control>
             </f-form-stack-panel>
+            <span class="mb-1 fw-bold fst-italic">Dropdown</span>
             <f-field-control class="mb-2" label-for="demo-input" label="Demo Input">
                 <f-field-dropdown-list label="Demo Dropdown List" :items="[
                     { key: 'item1', value: 'Item 1', description: 'This is item 1' },
@@ -49,7 +54,7 @@
                     { key: 'item5', value: 'Item 5', description: 'This is item 5' }
                 ]" />
             </f-field-control>
-            <span class="mb-2 fst-italic">Demo borders</span>
+            <span class="mb-2 fw-bold fst-italic">Borders</span>
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-field-control label-for="demo-input7" label="Demo Input7" :border-edges="['top','bottom']" border="visible">
                     <f-field-input placeholder="Enter text" id="demo-input7" />
@@ -58,9 +63,9 @@
                     <f-field-input placeholder="Enter text" id="demo-input8" />
                 </f-field-control>
             </f-form-stack-panel>
-            <span class="mb-2 fst-italic">Dropzone</span>
+            <span class="mb-2 fw-bold fst-italic">Dropzone</span>
             <f-field-dropzone />
-            <span class="mb-2 fst-italic">Demo with tooltips</span>
+            <span class="mb-2 fw-bold fst-italic">Tooltips</span>
             <f-form-stack-panel class="mb-2" direction="vertical">
                 <f-tooltip title="This is a top tooltip" placement="top">
                     <f-field-control class="mb-2" label-for="demo-input9" label="Demo Input9">
@@ -72,16 +77,29 @@
                         <f-field-input label-for="demo-input10" placeholder="Last Name" id="demo-input10" />
                     </f-field-control>
                 </f-tooltip>
-                <f-tooltip title="This is a top tooltip" placement="bottom">
+                <f-tooltip title="This is a bottom tooltip" placement="bottom">
                     <f-field-control class="mb-2" label-for="demo-input11" label="Demo Input11">
                         <f-field-input label-for="demo-input11" placeholder="First Name" id="demo-input11" />
                     </f-field-control>
                 </f-tooltip>
-                <f-tooltip title="This is a right tooltip" placement="left">
+                <f-tooltip title="This is a left tooltip" placement="left">
                     <f-field-control class="mb-2" label-for="demo-input12" label="Demo Input12">
                         <f-field-input label-for="demo-input12" placeholder="Last Name" id="demo-input12" />
                     </f-field-control>
                 </f-tooltip>
+            </f-form-stack-panel>
+            <span class="mb-1 fw-bold fst-italic">Buttons</span>
+            <f-form-stack-panel class="mb-2" direction="horizontal">
+                <f-button variant="primary">Primary Button</f-button>
+                <f-button variant="secondary" class="ms-2">Secondary Button</f-button>
+                <f-button variant="success" class="ms-2">Success Button</f-button>
+                <f-button variant="danger" class="ms-2">Danger Button</f-button>
+            </f-form-stack-panel>
+            <f-form-stack-panel class="mb-2" direction="horizontal">
+                <f-button variant="warning" class="ms-2">Warning Button</f-button>
+                <f-button variant="info" class="ms-2">Info Button</f-button>
+                <f-button variant="light" class="ms-2">Light Button</f-button>
+                <f-button variant="dark" class="ms-2">Dark Button</f-button>
             </f-form-stack-panel>
         </f-page>
     </f-form>
@@ -89,7 +107,8 @@
 
 <script setup lang="ts">
 import { 
-    FBorder,  
+    FBorder,
+    FButton,  
     FFieldCheckbox,
     FFieldDropdownList,
     FFieldDropzone,
@@ -100,11 +119,12 @@ import {
     FPage,
     FTooltip
 } from "@forms/core";
+import { ComponentDemoDefinition } from "../models/component-demo-definition";
+import { ComponentDemoModel } from "../models/component-demo-model";
 
 interface IComponentDemoProps {
-    model: any;
+    definition: ComponentDemoDefinition<ComponentDemoModel>;
 }
 
-defineProps<IComponentDemoProps>();
-
+const props = defineProps<IComponentDemoProps>();
 </script> 
