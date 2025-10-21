@@ -66,7 +66,7 @@ export default defineComponent({
             id: props.id, 
             type: props.type,
             // if there is no label remove the margin that gets applied to the input
-            class: ["form-check-input", "border-2", "rounded-0", { "ms-0": !labelContent }, ...props.inputClass.split(" ")],
+            class: ["form-check-input", "border-2", "border-dark", "rounded-0", { "ms-0": !labelContent }, ...props.inputClass.split(" ")],
             checked: props.checked || isChecked(<any>props.modelValue, props.value),
             indeterminate: props.indeterminate,
             disabled: props.disabled,

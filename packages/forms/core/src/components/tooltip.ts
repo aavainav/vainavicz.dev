@@ -4,6 +4,7 @@ import { defineComponent, h, onBeforeUnmount, onMounted, PropType, ref } from "v
 export type TooltipPlacement = "top" | "right" | "bottom" | "left";
 
 export default defineComponent({
+    name: "FTooltip",
     props: {
         placement: { type: String as PropType<TooltipPlacement>, default: "top" },
         title: { type: String }

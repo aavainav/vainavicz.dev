@@ -18,7 +18,7 @@ export default defineComponent({
         controller: { required: true, type: Object as PropType<IDropdownController> },
         item: { required: true, type: Object as PropType<IDropdownItem> }
     },
-    setup: (props, context) => {
+    setup: (props) => {
         let text = typeof props.item.text === "string" ? props.item.text : props.item.text();
         let subText = typeof props.item.subText === "string" 
             ? props.item.subText 

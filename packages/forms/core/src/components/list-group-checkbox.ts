@@ -1,6 +1,5 @@
 import { defineComponent, h } from "vue";
 import FFieldCheckbox, { handleInput } from "./field-checkbox";
-import FFieldControl from "./field-control";
 import ListGroupItem from "./list-group-item";
 
 export default defineComponent({
@@ -32,17 +31,15 @@ export default defineComponent({
             handleInput(context.emit, !checked, props.modelValue, props.value);
         } 
     }, {
-        default: () => h(FFieldControl, { description: props.description }, {
-            default: () => h(FFieldCheckbox, {
-                class: ["list-group-checkbox"],
-                label: props.label,
-                modelValue: props.modelValue,
-                value: props.value,
-                checked: props.checked,
-                indeterminate: props.indeterminate,
-                strong: props.strong
-            },
-            context.slots)
-        })
+        default: () => h(FFieldCheckbox, {
+            class: ["list-group-checkbox"],
+            label: props.label,
+            modelValue: props.modelValue,
+            value: props.value,
+            checked: props.checked,
+            indeterminate: props.indeterminate,
+            strong: props.strong
+        },
+        context.slots)
     })
 });
