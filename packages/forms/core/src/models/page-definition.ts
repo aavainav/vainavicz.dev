@@ -27,7 +27,7 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         return new PageCollection();
     }
 
-    public createPage(parent: Entity<PageDefinition<TPage>>): TPage {
-        return Entity.create<TPage>(parent);
+    public createPage(parent: Entity): TPage {
+        return Entity.create<PageDefinition<TPage>, TPage>(PageModel, parent);
     }   
 }

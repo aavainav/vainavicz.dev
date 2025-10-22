@@ -34,6 +34,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         this.getDefinitions().forEach(definition => {
             if (definition instanceof PageDefinition) {
                 const page = definition.createPage(this);
+
+                //page.initialize();
                 this.addPage(page);
             }
         });

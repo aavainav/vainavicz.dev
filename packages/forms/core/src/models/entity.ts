@@ -43,14 +43,14 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         return definition;
     }
     
-    protected get<TValue>(element: TDefinition): TValue;
-    protected get<TValue>(element: TDefinition): TValue[];
+    protected get<TValue>(definition: TDefinition): TValue;
+    protected get<TValue>(definition: TDefinition): TValue[];
 
-    protected get<TValue>(element: TDefinition): TValue | TValue[] {
-        if (Array.isArray(element)) {
-            return element.map((el) => this.values.get(el)) as TValue[];
+    protected get<TValue>(definition: TDefinition): TValue | TValue[] {
+        if (Array.isArray(definition)) {
+            return definition.map((def) => this.values.get(def)) as TValue[];
         } else {
-            return this.values.get(element) as TValue;
+            return this.values.get(definition) as TValue;
         }
     }
 
@@ -59,9 +59,9 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         this.values.set(element, value);
     }
 
-    public static create<TEntity extends Entity = Entity>(parent: Entity): TEntity {
-        const entity = Object.create(this.prototype) as TEntity;
-        (entity as Mutable<TEntity>).definition = parent.definition;
+    public static create<TDefinition extends Definition, TEntity extends Entity<TDefinition>>(ctor: EntityConstructor<TDefinition>, parent: Entity): TEntity {
+        const entity = new ctor() as TEntity;
+        (entity as Mutable<Entity<Definition>>).definition = parent.definition;
         
         return entity;
     }
