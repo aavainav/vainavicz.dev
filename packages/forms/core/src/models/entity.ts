@@ -1,17 +1,24 @@
 import { Definition } from "./definition";
-import { FormModel, FormModelConstructor } from "./form";
 import { Mutable } from "../utilities/mutable";
 
-export type EntityConstructor<TDefinition extends Definition = Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
+export type EntityConstructor<TDefinition extends Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
 
-export interface IEntity<TDefinition = Definition> {
+export interface IEntity<TDefinition extends Definition> {
     readonly id?: string;
     readonly revision?: number;
 
     readonly definition: TDefinition;
 };
 
-export abstract class Entity<TDefinition extends Definition = Definition> implements IEntity<TDefinition> {
+/**
+ * Represents an abstract base class for an entity that is defined by a specific definition type.
+ * This class provides functionality for managing entity definitions, values, and relationships.
+ *
+ * @template TDefinition - The type of the definition associated with the entity.
+ * 
+ * @implements IEntity<TDefinition>
+ */
+export abstract class Entity<TDefinition extends Definition> implements IEntity<TDefinition> {
     readonly id?: string;
     readonly revision?: number;
  
@@ -42,10 +49,21 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
 
         return definition;
     }
-    
+
+    public set<TValue>(element: TDefinition, value: TValue): void {
+        this.validateDefinition(element);
+        this.values.set(element, value);
+    }
+
+    public static create<TDefinition extends Definition, TEntity extends Entity<TDefinition>>(ctor: EntityConstructor<TDefinition>, parent: Entity<TDefinition>): TEntity {
+        const entity = new ctor() as TEntity;
+        (entity as Mutable<Entity<Definition>>).definition = parent.definition;
+        
+        return entity;
+    }
+
     protected get<TValue>(definition: TDefinition): TValue;
     protected get<TValue>(definition: TDefinition): TValue[];
-
     protected get<TValue>(definition: TDefinition): TValue | TValue[] {
         if (Array.isArray(definition)) {
             return definition.map((def) => this.values.get(def)) as TValue[];
@@ -54,19 +72,7 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         }
     }
 
-    public set<TValue>(element: TDefinition, value: TValue): void {
-        this.validateDefinition(element);
-        this.values.set(element, value);
-    }
-
-    public static create<TDefinition extends Definition, TEntity extends Entity<TDefinition>>(ctor: EntityConstructor<TDefinition>, parent: Entity): TEntity {
-        const entity = new ctor() as TEntity;
-        (entity as Mutable<Entity<Definition>>).definition = parent.definition;
-        
-        return entity;
-    }
-
-    protected static registerDefinition<TForm extends FormModel = FormModel, TDefinition extends Definition = Definition>(type: FormModelConstructor<TForm>, definition: TDefinition): void {
+    protected static registerDefinition<TDefinition extends Definition>(type: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 

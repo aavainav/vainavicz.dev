@@ -16,9 +16,12 @@ export interface IFieldModel extends IField {
     isDirty: boolean;
 }
 
+/**
+ * Represents a field model that implements the `IFieldModel` interface.
+ * This class is used to manage the state and behavior of a form field.
+ */
 export class FieldModel implements IFieldModel {
     public readonly id: string;
-    public readonly sectionId: string;
     public readonly name: string;
 
     public readonly value: TValueType = null;

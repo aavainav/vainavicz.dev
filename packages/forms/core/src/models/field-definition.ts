@@ -6,13 +6,22 @@ import { SectionDefinition } from "./section-definition";
 export type TValueType = string | number | boolean | any;
 
 export interface IFieldDefinition extends IDefinition {
-    readonly isEnabled?: boolean; // Indicates if the field is enabled or disabled
-    readonly isDeprecated?: boolean; // Indicates if the field is deprecated
+    readonly isEnabled?: boolean; 
+    readonly isDeprecated?: boolean;
 }
 
-export class FieldDefinition<TField extends FieldModel = FieldModel> extends Definition implements IFieldDefinition {
-    public readonly isEnabled: boolean = true ; // Default to true
-    public readonly isDeprecated: boolean = false; // Default to false
+/**
+ * Represents the definition of a field within a section. This class extends the base `Definition` class
+ * and provides additional properties and methods specific to fields.
+ *
+ * @template TField - The type of the field model, which extends `FieldModel`.
+ * 
+ * @extends Definition
+ * @implements IFieldDefinition
+ */
+export class FieldDefinition<TField extends FieldModel> extends Definition implements IFieldDefinition {
+    public readonly isEnabled: boolean = true;
+    public readonly isDeprecated: boolean = false;
 
     constructor(name: string, sectionDefinition: SectionDefinition<SectionModel>) {
         super(

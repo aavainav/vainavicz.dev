@@ -10,6 +10,14 @@ export interface IPageCollection {
     clear(): void;
 }
 
+/**
+ * Represents a collection of `PageModel` objects with array-like behavior.
+ * This class implements the `Iterable` interface, allowing iteration over its pages,
+ * and provides methods to manage the collection, such as adding, removing, and clearing pages.
+ *
+ * @implements {Iterable<PageModel>}
+ * @implements {IPageCollection}
+ */
 export class PageCollection implements Iterable<PageModel>, IPageCollection {
     readonly pages: PageModel[] = [];
 
@@ -30,7 +38,6 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
         return this.pages[Symbol.iterator]();
     }
 
-    // Optional: Add other array-like methods for convenience
     get length(): number {
         return this.pages.length;
     }

@@ -91,7 +91,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         return this.create<SectionModel>();
     }
 
-    private create<TEntity extends Entity = Entity>(): TEntity {
-        return new (Object.getPrototypeOf(this).constructor as EntityConstructor)() as TEntity;
+    private create<TEntity extends Entity<Definition>>(): TEntity {
+        return new (Object.getPrototypeOf(this).constructor as EntityConstructor<Definition>)() as TEntity;
     }
-}  
+} 

@@ -1,11 +1,11 @@
 import { Definition } from "./definition";
-import { Entity, IEntity } from "./entity";
+import { Entity, EntityConstructor, IEntity } from "./entity";
 import { FormDefinition } from "./form-definition";
 import { PageModel } from "./page";
 import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
 
-export type FormModelConstructor<TForm extends FormModel = FormModel> = new () => TForm;
+export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";
 
 export interface IForm {
@@ -24,6 +24,14 @@ export interface IFormModel extends IEntity<PageDefinition> {
     initialize(): Promise<void>;
 }
 
+/**
+ * Represents a form model that extends the `Entity` class and provides functionality
+ * for managing pages and their definitions within a form. This class is designed to
+ * work with `PageDefinition` and `FormDefinition` to create and manage form structures.
+ *
+ * @template PageDefinition - The type of page definitions associated with this form.
+ * @implements IFormModel - Interface that defines the structure of a form model.
+ */
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public name: string;
     public description?: string;
@@ -59,7 +67,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
-    public static registerDefinition<TDefinition extends Definition>(ctor: FormModelConstructor<FormModel>, definition: TDefinition): void {
+    // TODO: 
+    public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.registerDefinition(ctor, definition);
     }
 }

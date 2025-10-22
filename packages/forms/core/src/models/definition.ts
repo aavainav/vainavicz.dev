@@ -3,7 +3,7 @@ import { IEntity } from "./entity";
 export interface IDefinition {
     readonly id: string;
     readonly name: string;
-    readonly valueType: IEntity;
+    readonly valueType: IEntity<Definition>;
     readonly parent?: IDefinition;
 
     readonly children: IDefinition[];
@@ -12,7 +12,7 @@ export interface IDefinition {
 export abstract class Definition implements IDefinition {
     public readonly id: string;
     public readonly name: string;
-    public readonly valueType: IEntity;
+    public readonly valueType: IEntity<Definition>;
     public readonly parent?: IDefinition;
 
     public children: IDefinition[] = [];
@@ -27,7 +27,7 @@ export abstract class Definition implements IDefinition {
         return this.children;
     }
 
-    public abstract createNew(parent: IEntity): Object;
+    public abstract createNew(parent: IEntity<Definition>): Object;
 
     protected registerChild(child: IDefinition): void {
         this.children.push(child);

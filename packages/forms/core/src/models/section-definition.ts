@@ -7,7 +7,14 @@ import { SectionModel } from "./section";
 export interface ISectionDefinition extends IDefinition {
 }
 
-export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition implements ISectionDefinition {
+/**
+ * Represents the definition of a section within a form. This class extends the `Definition` class
+ * and implements the `ISectionDefinition` interface, providing functionality to manage fields
+ * and create new section instances.
+ *
+ * @template TSection - The type of the section model, which extends `SectionModel`.
+ */
+export class SectionDefinition<TSection extends SectionModel> extends Definition implements ISectionDefinition {
     constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
         super(
             name,

@@ -19,8 +19,6 @@ export namespace FormViewerInitializer {
         console.log("Created form definition:", formDefinition);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm(); 
-        
-        await form.initialize();
 
         console.log("Created form:", form);
 

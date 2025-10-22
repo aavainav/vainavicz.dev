@@ -20,7 +20,16 @@ export class NotSupportedError extends Error {
     }
 }
 
-export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
+/**
+ * Represents the definition of a form, which serves as a blueprint for creating form models.
+ * This class extends the `Definition` class and implements the `IFormDefinition` interface.
+ * 
+ * @template TForm - The type of the form model that this definition represents.
+ * 
+ * @extends Definition
+ * @implements IFormDefinition
+ */
+export class FormDefinition<TForm extends FormModel> extends Definition implements IFormDefinition {
     constructor(name: string, ctor: FormModelConstructor<TForm>) {
         super(
             name,

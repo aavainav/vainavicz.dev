@@ -126,5 +126,4 @@ interface IComponentDemoProps {
 }
 
 const props = defineProps<IComponentDemoProps>();
-console.log(props.model);
 </script> 

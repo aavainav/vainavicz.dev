@@ -9,7 +9,16 @@ import { ISectionDefinition } from "./section-definition";
 export interface IPageDefinition extends IDefinition {
 }
 
-export class PageDefinition<TPage extends PageModel = PageModel> extends Definition implements IPageDefinition {
+/**
+ * Represents the definition of a page within a form. This class is responsible for
+ * managing the lifecycle of a page, including its creation and registration of sections.
+ * 
+ * @template TPage - The type of the page model that extends `PageModel`.
+ * 
+ * @extends Definition
+ * @implements IPageDefinition
+ */
+export class PageDefinition<TPage extends PageModel> extends Definition implements IPageDefinition {
     constructor(name: string, formDefinition: FormDefinition<FormModel>) {
         super(
             name,
@@ -17,6 +26,7 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         );
 
         formDefinition?.registerPage(this);
+        PageModel.registerDefinition(PageModel, this);
     }
 
     public registerSection(sectionDefinition: ISectionDefinition): void {
@@ -27,7 +37,7 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         return new PageCollection();
     }
 
-    public createPage(parent: Entity): TPage {
+    public createPage(parent: Entity<Definition>): TPage {
         return Entity.create<PageDefinition<TPage>, TPage>(PageModel, parent);
     }   
 }
