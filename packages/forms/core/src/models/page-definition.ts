@@ -1,4 +1,5 @@
 import { IDefinition, Definition } from "./definition";
+import { Entity } from "./entity";
 import { FormDefinition } from "./form-definition";
 import { FormModel } from "./form";
 import { PageModel } from "./page";
@@ -25,4 +26,8 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
     public createNew(): PageCollection {
         return new PageCollection();
     }
+
+    public createPage(parent: Entity<PageDefinition<TPage>>): TPage {
+        return Entity.create<TPage>(parent);
+    }   
 }

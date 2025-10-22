@@ -50,7 +50,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
 
         const page = this.createPage();
         form.addPage(page);
-        
+
         return page;
     }
 
@@ -64,8 +64,11 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         }
 
         const form: FormModel = new this.ctor() as FormModel;
+
         this.setName(form.name || "DefaultFormName");
         this.setVersion(form.version || "2000");
+
+        form.initialize();
 
         return form;
     }

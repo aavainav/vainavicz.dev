@@ -1,9 +1,10 @@
 import { Definition } from "./definition";
 import { FormModel, FormModelConstructor } from "./form";
+import { Mutable } from "../utilities/mutable";
 
 export type EntityConstructor<TDefinition extends Definition = Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
 
- export interface IEntity<TDefinition = Definition> {
+export interface IEntity<TDefinition = Definition> {
     readonly id?: string;
     readonly revision?: number;
 
@@ -56,6 +57,13 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
     public set<TValue>(element: TDefinition, value: TValue): void {
         this.validateDefinition(element);
         this.values.set(element, value);
+    }
+
+    public static create<TEntity extends Entity = Entity>(parent: Entity): TEntity {
+        const entity = Object.create(this.prototype) as TEntity;
+        (entity as Mutable<TEntity>).definition = parent.definition;
+        
+        return entity;
     }
 
     protected static registerDefinition<TForm extends FormModel = FormModel, TDefinition extends Definition = Definition>(type: FormModelConstructor<TForm>, definition: TDefinition): void {

@@ -31,12 +31,17 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public type: TFormType = "none";
     
     public async initialize(): Promise<void> {
-        // Initialization logic if needed
+        this.getDefinitions().forEach(definition => {
+            if (definition instanceof PageDefinition) {
+                const page = definition.createPage(this);
+                this.addPage(page);
+            }
+        });
     }
 
     public addPage(page: PageModel): void {
         const pageCollection = this.get<PageCollection>(this.definition);
-        pageCollection.add
+        pageCollection.add(page);
     }
 
     public get<TValue>(pageDefinition: PageDefinition): TValue {

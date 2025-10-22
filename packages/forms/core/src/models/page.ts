@@ -14,6 +14,10 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     public name: string;
     public description?: string;
 
+    public async initialize(): Promise<void> {
+        // Initialization logic if needed
+    }
+
     public setName(name: string): void {
         (this as Mutable<IPageModel>).name = name;
     }
