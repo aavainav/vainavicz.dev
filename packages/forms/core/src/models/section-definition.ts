@@ -22,12 +22,6 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
     }
 
     public createNew(): SectionModel {
-        return new SectionModel({ 
-            id: crypto.randomUUID(), 
-            pageId: "", 
-            name: "", 
-            revision: 1, 
-            definition: this 
-        }) as TSection;
+        return new SectionModel() as TSection;
     }
 }

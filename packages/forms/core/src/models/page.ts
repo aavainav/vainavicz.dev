@@ -1,11 +1,8 @@
 import { Entity, IEntity } from "./entity";
 import { SectionDefinition } from "./section-definition";
-
-// Utility type to make all properties of a type mutable (non-readonly)
-//type Mutable<T> = { -readonly[P in keyof T]: T[P] };
+import { Mutable } from "../utilities/mutable"
 
 export interface IPage extends IEntity {
-    readonly formId: string;
     readonly name: string;
     readonly description?: string;
 }
@@ -14,16 +11,11 @@ export interface IPageModel extends IPage {
 }
 
 export class PageModel extends Entity<SectionDefinition> implements IPageModel {
-    public formId: string;
     public name: string;
     public description?: string;
 
-    constructor(page: IPage) {
-        super(page.id);
-
-        this.formId = page.formId;
-        this.name = page.name;
-        this.description = page.description;
+    public setName(name: string): void {
+        (this as Mutable<IPageModel>).name = name;
     }
 
     public get<TSection>(sectionDefinition: SectionDefinition): TSection {

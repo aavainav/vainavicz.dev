@@ -1,10 +1,9 @@
 import { Definition } from "./definition";
 import { Entity, IEntity } from "./entity";
 import { FormDefinition } from "./form-definition";
+import { PageModel } from "./page";
+import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
-
-// Utility type to make all properties of a type mutable (non-readonly)
-//type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 
 export type FormModelConstructor<TForm extends FormModel = FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";
@@ -28,21 +27,23 @@ export interface IFormModel extends IEntity<PageDefinition> {
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public name: string;
     public description?: string;
-    public version: string = "1.0.0";
+    public version: string = "";
     public type: TFormType = "none";
-
-    constructor() {
-        super(crypto.randomUUID());
-    }
-
+    
     public async initialize(): Promise<void> {
         // Initialization logic if needed
     }
 
-    public get<TPage>(pageDefinition: PageDefinition): TPage {
-        return super.get<TPage>(pageDefinition);
+    public addPage(page: PageModel): void {
+        const pageCollection = this.get<PageCollection>(this.definition);
+        pageCollection.add
     }
 
+    public get<TValue>(pageDefinition: PageDefinition): TValue {
+        return super.get<TValue>(pageDefinition);
+    }
+
+    // Helper method to get the FormDefinition associated with this FormModel
     public getDefinition(): FormDefinition<FormModel> {
         if (this.definition instanceof FormDefinition) {
             return this.definition;

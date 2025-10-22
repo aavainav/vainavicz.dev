@@ -24,4 +24,12 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
     readonly inputField8: FieldDefinition<FieldModel>;
     readonly inputField9: FieldDefinition<FieldModel>;
     readonly inputField10: FieldDefinition<FieldModel>;
+
+    public getInputField1() {
+        return this.get<FieldModel>(this.inputField1);
+    }
+
+    public getInputField2() {
+        return this.get<FieldModel>(this.inputField2);
+    }
 }

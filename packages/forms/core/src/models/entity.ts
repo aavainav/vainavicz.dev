@@ -32,12 +32,28 @@ export abstract class Entity<TDefinition extends Definition = Definition> implem
         return this.definition.children as TDefinition[];
     }
 
-    protected get<TValue>(element: TDefinition): TValue {
-        this.validateDefinition(element);
-        return this.values.get(element);
+    public getDefinitionByName(name: string): TDefinition {
+        const definition = this.getDefinitions().find((def) => def.name === name);
+
+        if (!definition) {
+            throw new Error(`Definition with name ${name} not found in entity definitions.`);
+        }
+
+        return definition;
+    }
+    
+    protected get<TValue>(element: TDefinition): TValue;
+    protected get<TValue>(element: TDefinition): TValue[];
+
+    protected get<TValue>(element: TDefinition): TValue | TValue[] {
+        if (Array.isArray(element)) {
+            return element.map((el) => this.values.get(el)) as TValue[];
+        } else {
+            return this.values.get(element) as TValue;
+        }
     }
 
-    protected set<TValue>(element: TDefinition, value: TValue): void {
+    public set<TValue>(element: TDefinition, value: TValue): void {
         this.validateDefinition(element);
         this.values.set(element, value);
     }

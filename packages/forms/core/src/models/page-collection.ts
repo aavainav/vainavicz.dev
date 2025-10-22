@@ -25,8 +25,17 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
         (this.pages as Mutable<PageModel[]>) = [];
     }
 
-    // Special method to make the class iterable.
+    // Implement the Iterable interface
     [Symbol.iterator](): Iterator<PageModel> {
         return this.pages[Symbol.iterator]();
+    }
+
+    // Optional: Add other array-like methods for convenience
+    get length(): number {
+        return this.pages.length;
+    }
+
+    at(index: number): PageModel | undefined {
+        return this.pages.at(index);
     }
 }

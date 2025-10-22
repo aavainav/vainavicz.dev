@@ -5,18 +5,12 @@ import { ComponentDemoDefinition } from "./component-demo-definition";
 export interface IComponentDemo {
 }
 
-export interface IComponentDemoAttributes extends Omit<IComponentDemo, "id" | "revision"> {
-}
-
-export interface IComponentDemoModelAttributes extends IComponentDemo {
-}
-
 export interface IComponentDemoModel extends IComponentDemo {
     readonly page1: PageDefinition<ComponentDemoPage>;
 }
 
 export class ComponentDemoModel extends FormModel implements IComponentDemo {
-    readonly page1: PageDefinition<ComponentDemoPage>;
+    private readonly page1: PageDefinition<ComponentDemoPage>;
 
     constructor() {
         super();
@@ -28,5 +22,9 @@ export class ComponentDemoModel extends FormModel implements IComponentDemo {
         }
 
         this.page1 = definition.page1;
+    }
+
+    public getPage1() {
+        return this.get<ComponentDemoPage>(this.page1);
     }
 }

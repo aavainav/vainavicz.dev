@@ -1,12 +1,12 @@
 <template>
-    <f-form :definition="props.definition">
+    <f-form :model="props.model">
         <f-page form-type="crash">
             <f-border class="p-2 mb-2">
                 <span class="mb-1 fw-bold fst-italic">Input</span>
                 <f-field-control class="mb-2" label-for="demo-input" label="Demo Input" :required="true" description="This is a demo description">
-                    <f-field-input placeholder="Enter text" id="demo-input" v-model:value="props.definition.inputField1" />
+                    <f-field-input placeholder="Enter text" id="demo-input" v-model:value="props.model.getPage1().getSection1().getInputField1().value" />
                 </f-field-control>
-                <!-- <span>value: {{ props.definition.inputField1 }}</span> -->
+                <span>value: {{ props.model.getPage1().getSection1().getInputField1().value }}</span>
             </f-border>
             <span class="mb-1 fw-bold fst-italic">Checkboxes</span>
             <f-border class="p-2 mb-2">
@@ -119,12 +119,12 @@ import {
     FPage,
     FTooltip
 } from "@forms/core";
-import { ComponentDemoDefinition } from "../models/component-demo-definition";
 import { ComponentDemoModel } from "../models/component-demo-model";
 
 interface IComponentDemoProps {
-    definition: ComponentDemoDefinition<ComponentDemoModel>;
+    model: ComponentDemoModel;
 }
 
 const props = defineProps<IComponentDemoProps>();
+console.log(props.model);
 </script> 

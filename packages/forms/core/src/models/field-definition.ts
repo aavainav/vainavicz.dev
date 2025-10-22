@@ -24,6 +24,6 @@ export class FieldDefinition<TField extends FieldModel = FieldModel> extends Def
     }
 
     public createNew(): FieldModel {
-        return new FieldModel({ id: crypto.randomUUID(), sectionId: "", name: "", value: null, isDirty: false }) as TField;
+        return new FieldModel({ id: crypto.randomUUID(), name: "", value: null, isDirty: false }) as TField;
     }
 }

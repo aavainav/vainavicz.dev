@@ -3,7 +3,7 @@ import { IFormCatalogItem } from "@forms/catalog";
 import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, FormModelConstructor } from "@forms/core";
 
 export namespace FormViewerInitializer {
-    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ definition: FormDefinition, component: Component }> {
+    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ model: FormModel, component: Component }> {
         console.log("Initializing Form Viewer...");
 
         if (!isValidConstructor(catalogItem.ctor)) {
@@ -26,7 +26,7 @@ export namespace FormViewerInitializer {
 
         console.log("Form Viewer initialized successfully.");
 
-        return { definition: formDefinition, component: await catalogItem.component() };
+        return { model: form, component: await catalogItem.component() };
     }
 }
 

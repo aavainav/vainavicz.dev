@@ -1,11 +1,9 @@
-// Utility type to make all properties of a type mutable (non-readonly)
-type Mutable<T> = { -readonly[P in keyof T]: T[P] };
+import { Mutable } from "../utilities/mutable";
 
 export type TValueType = string | number | boolean | any;
 
 export interface IField {
     readonly id: string;
-    readonly sectionId: string;
     readonly name: string;
     readonly value: TValueType;
     readonly isDirty: boolean;
@@ -13,7 +11,6 @@ export interface IField {
 
 export interface IFieldModel extends IField {
     id: string;
-    sectionId: string;
     name: string;
     value: TValueType;
     isDirty: boolean;
@@ -29,7 +26,6 @@ export class FieldModel implements IFieldModel {
 
     constructor(field: IField) {
         this.id = field.id;
-        this.sectionId = field.sectionId;
         this.name = field.name;
     }
 
