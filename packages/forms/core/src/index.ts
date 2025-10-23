@@ -42,7 +42,9 @@ export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
 export { Entity } from "./models/entity";
-export { FieldModel } from "./models/field";
+export { BooleanFieldModel } from "./models/boolean-field";
+export { NumberFieldModel } from "./models/number-field";
+export { StringFieldModel } from "./models/string-field";
 export { SectionModel } from "./models/section";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";

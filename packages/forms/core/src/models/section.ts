@@ -1,7 +1,8 @@
+import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
+import { FieldModel, TValueType } from "./field";
 import { FieldDefinition } from "./field-definition";
 import { Mutable } from "../utilities/mutable";
-import { Definition } from "./definition";
 
 export interface ISection extends IEntity<Definition> {
     readonly name: string;
@@ -19,14 +20,14 @@ export interface ISectionModel extends ISection {
  * @extends Entity<FieldDefinition>
  * @implements ISectionModel
  */
-export class SectionModel extends Entity<FieldDefinition> implements ISectionModel {
+export class SectionModel extends Entity<FieldDefinition<FieldModel<TValueType>>> implements ISectionModel {
     public name: string;
 
     public setName(name: string): void {
         (this as Mutable<ISectionModel>).name = name;
     }
 
-    public get<TField>(fieldDefinition: FieldDefinition): TField {
+    public get<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): TField {
         return super.get<TField>(fieldDefinition);
     }
 

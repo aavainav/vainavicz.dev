@@ -1,9 +1,9 @@
 import { IDefinition, Definition } from "./definition";
-import { FieldModel } from "./field";
+import { FieldModel, FieldModelConstructor } from "./field";
 import { SectionModel } from "./section";
 import { SectionDefinition } from "./section-definition";
 
-export type TValueType = string | number | boolean | any;
+export type TValueType = string | number | boolean | string[] | number[] | boolean[] | any;
 
 export interface IFieldDefinition extends IDefinition {
     readonly isEnabled?: boolean; 
@@ -19,11 +19,14 @@ export interface IFieldDefinition extends IDefinition {
  * @extends Definition
  * @implements IFieldDefinition
  */
-export class FieldDefinition<TField extends FieldModel = FieldModel> extends Definition implements IFieldDefinition {
+export class FieldDefinition<TField extends FieldModel<TValueType>> extends Definition implements IFieldDefinition {
     public readonly isEnabled: boolean = true;
     public readonly isDeprecated: boolean = false;
 
-    constructor(name: string, sectionDefinition: SectionDefinition<SectionModel>) {
+    constructor(
+        name: string, 
+        sectionDefinition: SectionDefinition<SectionModel>, 
+        private readonly ctor: FieldModelConstructor<TField>) {
         super(
             name,
             sectionDefinition
@@ -32,7 +35,7 @@ export class FieldDefinition<TField extends FieldModel = FieldModel> extends Def
         sectionDefinition.registerField(this);
     }
 
-    public createNew(): FieldModel {
-        return new FieldModel({ id: crypto.randomUUID(), name: "", value: null, isDirty: false }) as TField;
+    public createNew(): TField {
+        return new this.ctor({ name: this.name, value: "" });
     }
-}
+} 

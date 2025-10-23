@@ -1,46 +1,51 @@
 import { Mutable } from "../utilities/mutable";
 
-export type TValueType = string | number | boolean | any;
+export type FieldModelConstructor<T> = new (field: IField) => T;
+export type TValueType = string | number | boolean | string[] | number[] | boolean[];
 
 export interface IField {
-    readonly id: string;
+    readonly id?: string;
     readonly name: string;
     readonly value: TValueType;
-    readonly isDirty: boolean;
+    readonly isDirty?: boolean;
 }
 
-export interface IFieldModel extends IField {
-    id: string;
+export interface IFieldModel<T extends TValueType> extends IField {
+    id?: string;
     name: string;
-    value: TValueType;
-    isDirty: boolean;
+    value: T;
+    isDirty?: boolean;
 }
 
 /**
- * Represents a field model that implements the `IFieldModel` interface.
- * This class is used to manage the state and behavior of a form field.
+ * Represents an abstract model for a form field.
+ * 
+ * @template T - The type of the field's value, which extends `TValueType`.
+ * 
+ * @implements IFieldModel<T>
  */
-export class FieldModel implements IFieldModel {
-    public readonly id: string;
+export abstract class FieldModel<T extends TValueType> implements IFieldModel<T> {
+    public readonly id?: string = crypto.randomUUID();
     public readonly name: string;
 
-    public readonly value: TValueType = null;
-    public isDirty: boolean = false;
+    public readonly value: T;
+    public isDirty?: boolean = false;
 
     constructor(field: IField) {
-        this.id = field.id;
         this.name = field.name;
+        this.value = <T>field.value;
     }
 
     public getIsDirty(): boolean {
-        return this.isDirty;
+        // It is defaulted to false, so we can safely assert non-null here.
+        return this.isDirty!;
     }
 
-    public updateValue(value: TValueType): void {
-        (this as Mutable<IFieldModel>).value = value;
+    public updateValue(value: T): void {
+        (this as Mutable<IFieldModel<T>>).value = value;
     }
 
-    public getValue(): TValueType {
-        return <TValueType>this.value;
+    public getValue(): T {
+        return <T>this.value;
     }
 }

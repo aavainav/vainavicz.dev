@@ -17,9 +17,10 @@ export namespace FormCatalogBootstrapper {
                 initialize: () => { /* No initialization needed for component demo */ }
             }, { 
                 name: "demo-form",
-                description: "A form used for demonstration purposes.",
+                description: "A form used to demonstrate form features.",
                 version: "1.0.0",
                 ctor: DemoFormModel,
+                // TODO: Pass form model generic type.
                 definitionCtor: DemoFormDefinition,
                 component: () => import("@forms/demo-form").then(m => m.FDemoForm),
                 initialize: () => { /* No initialization needed for demo form */ }
