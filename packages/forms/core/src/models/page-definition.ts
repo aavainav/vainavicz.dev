@@ -18,7 +18,7 @@ export interface IPageDefinition extends IDefinition {
  * @extends Definition
  * @implements IPageDefinition
  */
-export class PageDefinition<TPage extends PageModel> extends Definition implements IPageDefinition {
+export class PageDefinition<TPage extends PageModel = PageModel> extends Definition implements IPageDefinition {
     constructor(name: string, formDefinition: FormDefinition<FormModel>) {
         super(
             name,
@@ -38,6 +38,6 @@ export class PageDefinition<TPage extends PageModel> extends Definition implemen
     }
 
     public createPage(parent: Entity<Definition>): TPage {
-        return Entity.create<PageDefinition<TPage>, TPage>(PageModel, parent);
+        return Entity.create(PageModel, parent);
     }   
 }

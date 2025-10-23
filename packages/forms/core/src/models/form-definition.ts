@@ -3,8 +3,8 @@ import { FormModel, FormModelConstructor } from "./form";
 import { IPageDefinition } from "./page-definition";
 
 export type FormDefinitionConstructor<
-    TForm extends FormModel = FormModel,
-    TDefinition extends FormDefinition = FormDefinition
+    TForm extends FormModel,
+    TDefinition extends FormDefinition<TForm>
 > = new (
     name: string,
     ctor: FormModelConstructor<TForm>
@@ -19,7 +19,7 @@ export class NotSupportedError extends Error {
         Object.setPrototypeOf(this, NotSupportedError.prototype);
     }
 }
-
+ 
 /**
  * Represents the definition of a form, which serves as a blueprint for creating form models.
  * This class extends the `Definition` class and implements the `IFormDefinition` interface.
@@ -29,7 +29,7 @@ export class NotSupportedError extends Error {
  * @extends Definition
  * @implements IFormDefinition
  */
-export class FormDefinition<TForm extends FormModel> extends Definition implements IFormDefinition {
+export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
     constructor(name: string, ctor: FormModelConstructor<TForm>) {
         super(
             name,

@@ -14,7 +14,7 @@ export interface ISectionDefinition extends IDefinition {
  *
  * @template TSection - The type of the section model, which extends `SectionModel`.
  */
-export class SectionDefinition<TSection extends SectionModel> extends Definition implements ISectionDefinition {
+export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition implements ISectionDefinition {
     constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
         super(
             name,
@@ -22,6 +22,7 @@ export class SectionDefinition<TSection extends SectionModel> extends Definition
         );
 
         pageDefinition.registerSection(this);
+        SectionModel.registerDefinition(SectionModel, this);
     }
 
     public registerField(fieldDefinition: IFieldDefinition): void {

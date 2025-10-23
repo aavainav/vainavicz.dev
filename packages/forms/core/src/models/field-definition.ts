@@ -19,7 +19,7 @@ export interface IFieldDefinition extends IDefinition {
  * @extends Definition
  * @implements IFieldDefinition
  */
-export class FieldDefinition<TField extends FieldModel> extends Definition implements IFieldDefinition {
+export class FieldDefinition<TField extends FieldModel = FieldModel> extends Definition implements IFieldDefinition {
     public readonly isEnabled: boolean = true;
     public readonly isDeprecated: boolean = false;
 

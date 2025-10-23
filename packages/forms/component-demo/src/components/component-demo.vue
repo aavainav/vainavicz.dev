@@ -4,9 +4,9 @@
             <f-border class="p-2 mb-2">
                 <span class="mb-1 fw-bold fst-italic">Input</span>
                 <f-field-control class="mb-2" label-for="demo-input" label="Demo Input" :required="true" description="This is a demo description">
-                    <f-field-input placeholder="Enter text" id="demo-input" v-model:value="props.model.getPage1().getSection1().getInputField1().value" />
+                    <f-field-input placeholder="Enter text" id="demo-input" v-model:value="inputField.value" />
                 </f-field-control>
-                <span>value: {{ props.model.getPage1().getSection1().getInputField1().value }}</span>
+                <span>value: {{ inputField.value }}</span>
             </f-border>
             <span class="mb-1 fw-bold fst-italic">Checkboxes</span>
             <f-border class="p-2 mb-2">
@@ -126,4 +126,7 @@ interface IComponentDemoProps {
 }
 
 const props = defineProps<IComponentDemoProps>();
+const page = props.model.getPage1();
+const section = page.getSection1();
+const inputField = section.getInputField1();
 </script> 
