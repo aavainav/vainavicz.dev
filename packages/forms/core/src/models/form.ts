@@ -49,6 +49,13 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         });
     }
 
+    /**
+     * Adds a page to the specified page collection.
+     *
+     * @param page - The page to be added, represented as an instance of `PageModel`.
+     * @param pageDefinition - The definition of the page collection where the page will be added.
+     * @throws {Error} Throws an error if the page collection for the specified page definition does not exist.
+     */
     public addPage(page: PageModel, pageDefinition: PageDefinition): void {
         const pageCollection = this.get<PageCollection>(pageDefinition);
         if (!pageCollection) {
@@ -58,11 +65,24 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         pageCollection.add(page);
     }
 
+    /**
+     * Retrieves a value of the specified type associated with the given page definition.
+     *
+     * @typeParam TValue - The type of the value to retrieve.
+     * @param pageDefinition - The definition of the page for which the value is being retrieved.
+     * @returns The value of the specified type associated with the given page definition.
+     */
     public get<TValue>(pageDefinition: PageDefinition): TValue {
         return super.get<TValue>(pageDefinition);
     }
 
-    // Helper method to get the FormDefinition associated with this FormModel
+    /**
+     * Retrieves the form definition associated with the current instance.
+     * 
+     * @returns The form definition of type `FormDefinition<FormModel>`.
+     * 
+     * @throws {Error} Throws an error if the `definition` is not an instance of `FormDefinition<FormModel>`.
+     */
     public getDefinition(): FormDefinition<FormModel> {
         if (this.definition instanceof FormDefinition) {
             return this.definition;

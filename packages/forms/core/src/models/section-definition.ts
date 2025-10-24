@@ -25,6 +25,11 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
         SectionModel.registerDefinition(SectionModel, this);
     }
 
+    /**
+     * Registers a field definition as a child of the current section definition.
+     *
+     * @param fieldDefinition - The field definition to be registered.
+     */
     public registerField(fieldDefinition: IFieldDefinition): void {
         this.registerChild(fieldDefinition);
     }
