@@ -19,6 +19,11 @@ export interface IStringField extends IField {
 export class StringFieldModel extends FieldModel<StringValueType> implements IStringField {
     public readonly value: StringValueType = "";
     
+    /**
+     * Creates an instance of the StringField class.
+     *
+     * @param field - The field configuration object implementing the IField interface.
+     */
     constructor(field: IField) {
         super(field);
     }

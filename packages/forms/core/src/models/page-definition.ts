@@ -19,6 +19,13 @@ export interface IPageDefinition extends IDefinition {
  * @implements IPageDefinition
  */
 export class PageDefinition<TPage extends PageModel = PageModel> extends Definition implements IPageDefinition {
+    /**
+     * Constructs a new instance of the page definition.
+     *
+     * @param name - The name of the page.
+     * @param formDefinition - The form definition to which this page belongs.
+     * @param ctor - The constructor for the page model associated with this page definition.
+     */
     constructor(
         name: string, 
         formDefinition: FormDefinition<FormModel>,

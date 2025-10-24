@@ -19,6 +19,11 @@ export interface IBooleanField extends IField {
 export class BooleanFieldModel extends FieldModel<BooleanValueType> implements IBooleanField {
     public readonly value: BooleanValueType = false;
 
+    /**
+     * Creates an instance of the BooleanField class.
+     *
+     * @param field - The field configuration object implementing the IField interface.
+     */
     constructor(field: IField) {
         super(field);
     }

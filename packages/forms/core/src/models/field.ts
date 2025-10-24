@@ -36,15 +36,34 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
         this.value = <T>field.value;
     }
 
+    /**
+     * Determines whether the field is marked as dirty.
+     * 
+     * @returns {boolean} `true` if the field is dirty, otherwise `false`.
+     * 
+     * @remarks
+     * The `isDirty` property is defaulted to `false`, so it is safe to assume
+     * that this method will not return `null` or `undefined`.
+     */
     public getIsDirty(): boolean {
         // It is defaulted to false, so we can safely assert non-null here.
         return this.isDirty!;
     }
 
+    /**
+     * Updates the value of the field model.
+     *
+     * @param value - The new value to set for the field.
+     */
     public updateValue(value: T): void {
         (this as Mutable<IFieldModel<T>>).value = value;
     }
 
+    /**
+     * Retrieves the current value of the field.
+     *
+     * @returns The value of the field cast to the generic type `T`.
+     */
     public getValue(): T {
         return <T>this.value;
     }

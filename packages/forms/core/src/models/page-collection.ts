@@ -21,28 +21,34 @@ export interface IPageCollection {
 export class PageCollection implements Iterable<PageModel>, IPageCollection {
     readonly pages: PageModel[] = [];
 
-    add(page: PageModel): void {
+    /**
+     * Adds a new page to the collection.
+     *
+     * @param page - The page model to be added to the collection.
+     */
+    public add(page: PageModel): void {
         this.pages.push(page);
     }
 
-    remove(page: PageModel): void {
+    /**
+     * Removes the specified page from the collection.
+     *
+     * @param page - The page to be removed from the collection.
+     *               If the page does not exist in the collection, no action is taken.
+     */
+    public remove(page: PageModel): void {
         (this.pages as Mutable<PageModel[]>).splice(this.pages.indexOf(page), 1);
     }
 
-    clear(): void {
+    /**
+     * Clears all pages from the collection by resetting the pages array to an empty array.
+     */
+    public clear(): void {
         (this.pages as Mutable<PageModel[]>) = [];
     }
 
     // Implement the Iterable interface
     [Symbol.iterator](): Iterator<PageModel> {
         return this.pages[Symbol.iterator]();
-    }
-
-    get length(): number {
-        return this.pages.length;
-    }
-
-    at(index: number): PageModel | undefined {
-        return this.pages.at(index);
     }
 }

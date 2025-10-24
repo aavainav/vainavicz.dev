@@ -19,6 +19,11 @@ export interface INumberField extends IField {
 export class NumberFieldModel extends FieldModel<NumberValueType> implements INumberField {
     public readonly value: NumberValueType = 0;
 
+    /**
+     * Creates an instance of the NumberField class.
+     *
+     * @param field - The field configuration object implementing the `IField` interface.
+     */
     constructor(field: IField) {
         super(field);
     }

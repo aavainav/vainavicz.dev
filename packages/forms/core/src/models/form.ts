@@ -38,6 +38,15 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public version: string = "";
     public type: TFormType = "none";
     
+    /**
+     * Initializes the form by processing its definitions and creating pages
+     * for any definitions that are instances of `PageDefinition`.
+     * 
+     * This method iterates through the form's definitions, and for each
+     * `PageDefinition`, it creates a corresponding page and adds it to the form.
+     * 
+     * @returns A promise that resolves when the initialization process is complete.
+     */
     public async initialize(): Promise<void> {
         this.getDefinitions().forEach(definition => {
             if (definition instanceof PageDefinition) {
@@ -91,6 +100,13 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         throw new Error("Definition is not a FormDefinition<FormModel>");
     }
 
+    /**
+     * Registers a definition for a specific entity type.
+     *
+     * @template TDefinition - The type of the definition being registered.
+     * @param ctor - The constructor of the entity for which the definition is being registered.
+     * @param definition - The definition object that describes the entity.
+     */
     public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.registerDefinition(ctor, definition);
     }

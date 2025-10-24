@@ -16,6 +16,13 @@ export interface ISectionDefinition extends IDefinition {
  * @template TSection - The type of the section model, which extends `SectionModel`.
  */
 export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition implements ISectionDefinition {
+    /**
+     * Constructs a new instance of the section definition.
+     *
+     * @param name - The name of the section.
+     * @param pageDefinition - The page definition to which this section belongs.
+     * @param ctor - The constructor function for the section model.
+     */
     constructor(
         name: string, 
         pageDefinition: PageDefinition<PageModel>,
