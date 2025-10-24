@@ -19,7 +19,7 @@ export interface IStringField extends IField {
 export class StringFieldModel extends FieldModel<StringValueType> implements IStringField {
     public readonly value: StringValueType = "";
     
-    constructor(field: IStringField) {
+    constructor(field: IField) {
         super(field);
     }
 }

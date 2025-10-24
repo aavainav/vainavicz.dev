@@ -19,7 +19,7 @@ export interface IBooleanField extends IField {
 export class BooleanFieldModel extends FieldModel<BooleanValueType> implements IBooleanField {
     public readonly value: BooleanValueType = false;
 
-    constructor(field: IBooleanField) {
+    constructor(field: IField) {
         super(field);
     }
 }

@@ -44,13 +44,17 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
                 const page = definition.createPage(this);
 
                 //page.initialize();
-                this.addPage(page);
+                this.addPage(page, definition);
             }
         });
     }
 
-    public addPage(page: PageModel): void {
-        const pageCollection = this.get<PageCollection>(this.definition);
+    public addPage(page: PageModel, pageDefinition: PageDefinition): void {
+        const pageCollection = this.get<PageCollection>(pageDefinition);
+        if (!pageCollection) {
+            throw new Error("A page collection for the specified page definition does not exist.");
+        }
+
         pageCollection.add(page);
     }
 

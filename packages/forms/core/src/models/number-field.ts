@@ -19,7 +19,7 @@ export interface INumberField extends IField {
 export class NumberFieldModel extends FieldModel<NumberValueType> implements INumberField {
     public readonly value: NumberValueType = 0;
 
-    constructor(field: INumberField) {
+    constructor(field: IField) {
         super(field);
     }
 }

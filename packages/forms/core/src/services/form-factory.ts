@@ -49,7 +49,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         }
 
         const page = this.createPage();
-        form.addPage(page);
+        form.addPage(page, pageDefinition);
 
         return page;
     }
