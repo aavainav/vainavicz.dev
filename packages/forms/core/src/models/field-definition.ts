@@ -23,6 +23,13 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
     public readonly isEnabled: boolean = true;
     public readonly isDeprecated: boolean = false;
 
+    /**
+     * Constructs a new instance of the field definition.
+     *
+     * @param name - The name of the field.
+     * @param sectionDefinition - The section definition to which this field belongs.
+     * @param ctor - The constructor function for creating instances of the field model.
+     */
     constructor(
         name: string, 
         sectionDefinition: SectionDefinition<SectionModel>, 
@@ -35,6 +42,12 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
         sectionDefinition.registerField(this);
     }
 
+    /**
+     * Creates a new instance of the field using the provided constructor.
+     *
+     * @returns A new instance of `TField` initialized with the current field's name
+     *          and an empty string as its value.
+     */
     public createNew(): TField {
         return new this.ctor({ name: this.name, value: "" });
     }

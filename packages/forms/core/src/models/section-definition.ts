@@ -1,4 +1,5 @@
 import { IDefinition, Definition } from "./definition";
+import { Entity } from "./entity";
 import { IFieldDefinition } from "./field-definition";
 import { PageModel } from "./page";
 import { PageDefinition } from "./page-definition";
@@ -40,8 +41,16 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
         this.registerChild(fieldDefinition);
     }
 
-    public createNew(): SectionModel {
-        return new SectionModel() as TSection;
+    /**
+     * Creates a new section entity using the provided parent entity.
+     *
+     * @param parent - The parent entity of type `Entity<Definition>` to associate with the new section.
+     * @returns A new section entity of type `TSection`.
+     * @throws Will throw an error if the constructor (`ctor`) does not exist.
+     */
+    public createNew(parent: Entity<Definition>): TSection {
+        this.ensureCtorExists();
+        return Entity.create(this.ctor, parent);
     }
 
     private ensureCtorExists(): void {
