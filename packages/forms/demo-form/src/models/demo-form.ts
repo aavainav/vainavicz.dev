@@ -15,6 +15,16 @@ export interface IDemoFormModel extends IDemoForm {
     readonly firstPageDefinition: PageDefinition<FirstPageModel>;
 }
 
+/**
+ * Represents the model for the demo form, extending the base `FormModel` class
+ * and implementing the `IDemoFormModel` interface.
+ * 
+ * This class is responsible for initializing the form's page definitions
+ * and ensuring that the associated `DemoFormDefinition` is properly set.
+ * 
+ * @extends FormModel
+ * @implements IDemoFormModel
+ */
 export class DemoFormModel extends FormModel implements IDemoFormModel {
     public readonly firstPageDefinition: PageDefinition<FirstPageModel>;
 

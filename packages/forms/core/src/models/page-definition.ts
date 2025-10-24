@@ -29,7 +29,9 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         );
 
         formDefinition?.registerPage(this);
-        PageModel.registerDefinition(PageModel, this);
+        
+        this.ensureCtorExists();
+        PageModel.registerDefinition(this.ctor, this);
     }
 
     /**
@@ -51,7 +53,21 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
         return new PageCollection();
     }
 
+    /**
+     * Creates a new page instance using the specified parent entity.
+     *
+     * @param parent - The parent entity of the page being created.
+     * @returns A new instance of the page (`TPage`) associated with this definition.
+     * @throws {Error} If no constructor (`ctor`) is defined for the page.
+     */
     public createPage(parent: Entity<Definition>): TPage {
-        return Entity.create(TPage, parent);
-    }   
+        this.ensureCtorExists();
+        return Entity.create(this.ctor, parent);
+    }
+
+    private ensureCtorExists(): void {
+        if (!this.ctor) {
+            throw new Error(`PageDefinition.ensureCtorExists: No constructor defined for page '${this.name}'.`);
+        }
+    }
 }

@@ -3,7 +3,7 @@ import { SectionDefinition } from "./section-definition";
 import { Mutable } from "../utilities/mutable"
 import { Definition } from "./definition";
 
-export type PageModelConstructor<T> = new (page: IPage) => T;
+export type PageModelConstructor<T> = new () => T;
 
 export interface IPage extends IEntity<Definition> {
     readonly name: string;
@@ -23,13 +23,6 @@ export interface IPageModel extends IPage {
 export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     public name: string;
     public description?: string;
-
-    constructor(page: IPage) {
-        super();
-
-        this.name = page.name;
-        this.description = page.description;
-    }
 
     /**
      * Asynchronously initializes the page model.

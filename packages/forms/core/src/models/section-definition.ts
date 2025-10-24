@@ -2,7 +2,7 @@ import { IDefinition, Definition } from "./definition";
 import { IFieldDefinition } from "./field-definition";
 import { PageModel } from "./page";
 import { PageDefinition } from "./page-definition";
-import { SectionModel } from "./section";
+import { SectionModel, SectionModelConstructor } from "./section";
 
 export interface ISectionDefinition extends IDefinition {
 }
@@ -15,14 +15,20 @@ export interface ISectionDefinition extends IDefinition {
  * @template TSection - The type of the section model, which extends `SectionModel`.
  */
 export class SectionDefinition<TSection extends SectionModel = SectionModel> extends Definition implements ISectionDefinition {
-    constructor(name: string, pageDefinition: PageDefinition<PageModel>) {
+    constructor(
+        name: string, 
+        pageDefinition: PageDefinition<PageModel>,
+        private readonly ctor: SectionModelConstructor<TSection>
+    ) {
         super(
             name,
             pageDefinition
         );
 
         pageDefinition.registerSection(this);
-        SectionModel.registerDefinition(SectionModel, this);
+
+        this.ensureCtorExists();
+        SectionModel.registerDefinition(this.ctor, this);
     }
 
     /**
@@ -36,5 +42,11 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
 
     public createNew(): SectionModel {
         return new SectionModel() as TSection;
+    }
+
+    private ensureCtorExists(): void {
+        if (!this.ctor) {
+            throw new Error(`SectionDefinition.ensureCtorExists: No constructor defined for section '${this.name}'.`);
+        }
     }
 }

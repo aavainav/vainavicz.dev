@@ -4,6 +4,8 @@ import { FieldModel, TValueType } from "./field";
 import { FieldDefinition } from "./field-definition";
 import { Mutable } from "../utilities/mutable";
 
+export type SectionModelConstructor<T> = new () => T;
+
 export interface ISection extends IEntity<Definition> {
     readonly name: string;
 }
