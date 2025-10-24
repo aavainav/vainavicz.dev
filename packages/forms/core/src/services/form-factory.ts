@@ -1,8 +1,9 @@
-import { Definition } from "../models/definition";
-import { EntityConstructor, Entity } from "../models/entity";
+//import { Definition } from "../models/definition";
+//import { EntityConstructor, Entity } from "../models/entity";
 import { FormModel, FormModelConstructor } from "../models/form";
-import { PageModel } from "../models/page";
-import { SectionModel } from "../models/section";
+//import { PageDefinition } from "../models/page-definition";
+//import { PageModel } from "../models/page";
+//import { SectionModel } from "../models/section";
 import { Mutable } from "../utilities/mutable";
 
 export interface IFormFactory<TForm extends FormModel> {
@@ -11,8 +12,8 @@ export interface IFormFactory<TForm extends FormModel> {
 
     getFormName(): string;
     getFormVersion(): string;
-    addPage(form: FormModel, pageName: string): PageModel;
-    addSection(page: PageModel, sectionName: string): SectionModel;
+    //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
+    //addSection(page: PageModel, sectionName: string): SectionModel;
     createForm(): FormModel;
 }
 
@@ -42,10 +43,10 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         (this as Mutable<FormFactory<TForm>>).version = version;
     }
 
-    public addPage(form: FormModel, pageName: string): PageModel {
-        const pageDefinition = form.getDefinitionByName(pageName);
+    /* public addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel {
+        const pageDefinition = form.getDefinition<TPageDefinition>();
         if (!pageDefinition) {
-            throw new Error(`Page with name ${pageName} not found in form definitions.`);
+            throw new Error(`PageDefinition not found in form definitions.`);
         }
 
         const page = this.createPage();
@@ -56,7 +57,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
 
     public addSection(page: PageModel, sectionName: string): SectionModel {
         return this.add(page, this.createSection(), sectionName);
-    }
+    } */
 
     public createForm(): FormModel {
         if (!this.ctor) {
@@ -65,7 +66,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
 
         const form: FormModel = new this.ctor() as FormModel;
 
-        this.setName(form.name || "DefaultFormName");
+        this.setName(form.name || "default-form-name");
         this.setVersion(form.version || "2000");
 
         form.initialize();
@@ -73,7 +74,7 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
         return form;
     }
 
-    private add<TDefinition extends Definition, TChild>(parent: Entity<TDefinition>, child: TChild, name: string): TChild {
+    /* private add<TDefinition extends Definition, TChild>(parent: Entity<TDefinition>, child: TChild, name: string): TChild {
         const definition = parent.getDefinitionByName(name);
         if (!definition) {
             throw new Error(`Definition with name ${name} not found in entity definitions.`);
@@ -81,17 +82,17 @@ export class FormFactory<TForm extends FormModel> implements IFormFactory<TForm>
 
         parent.set(definition, child);
         return child;
-    } 
+    }  */
 
-    private createPage(): PageModel {
+    /* private createPage(): PageModel {
         return this.create<PageModel>(); 
     }
 
     private createSection(): SectionModel {
         return this.create<SectionModel>();
-    }
+    } */
 
-    private create<TEntity extends Entity<Definition>>(): TEntity {
+    /* private create<TEntity extends Entity<Definition>>(): TEntity {
         return new (Object.getPrototypeOf(this).constructor as EntityConstructor<Definition>)() as TEntity;
-    }
+    } */
 } 

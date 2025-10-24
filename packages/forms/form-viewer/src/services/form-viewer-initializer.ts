@@ -15,7 +15,7 @@ export namespace FormViewerInitializer {
         }
 
         // Create form definition and form instance
-        const formDefinition = new catalogItem.definitionCtor("FormDefinition", catalogItem.ctor);
+        const formDefinition = new catalogItem.definitionCtor("form-definition", catalogItem.ctor);
         console.log("Created form definition:", formDefinition);
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm(); 

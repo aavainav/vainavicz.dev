@@ -1,6 +1,5 @@
 import { FormModel, PageDefinition } from "@forms/core";
 import { ComponentDemoPage } from "./component-demo-page";
-import { ComponentDemoDefinition } from "./component-demo-definition";
 
 export interface IComponentDemo {
 }
@@ -23,13 +22,11 @@ export class ComponentDemoModel extends FormModel implements IComponentDemo {
     constructor() {
         super();
 
-        const definition = this.getDefinition() as ComponentDemoDefinition<ComponentDemoModel>; // Ensure definition is set
+        const definition = this.definition; // Ensure definition is set
 
         if (!definition) {
             throw new Error("ComponentDemoDefinition is not set on the model.");
         }
-
-        this.page1 = definition.page1;
     }
 
     /**
@@ -37,7 +34,7 @@ export class ComponentDemoModel extends FormModel implements IComponentDemo {
      *
      * @returns {ComponentDemoPage} The data associated with the first page.
      */
-    public getPage1() {
+    public getPage1(): ComponentDemoPage {
         return this.get<ComponentDemoPage>(this.page1);
     }
 }

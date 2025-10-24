@@ -1,13 +1,13 @@
 import { Definition } from "./definition";
 import { Mutable } from "../utilities/mutable";
 
-export type EntityConstructor<TDefinition extends Definition> = new (id?: string, revision?: number) => Entity<TDefinition>;
+export type EntityConstructor<TChildDefinition extends Definition> = new (id?: string, revision?: number) => Entity<TChildDefinition>;
 
-export interface IEntity<TDefinition extends Definition> {
+export interface IEntity<TChildDefinition extends Definition> {
     readonly id?: string;
     readonly revision?: number;
 
-    readonly definition: TDefinition;
+    readonly definition: Definition;
 };
 
 /**
@@ -18,14 +18,14 @@ export interface IEntity<TDefinition extends Definition> {
  * 
  * @implements IEntity<TDefinition>
  */
-export abstract class Entity<TDefinition extends Definition> implements IEntity<TDefinition> {
+export abstract class Entity<TChildDefinition extends Definition> implements IEntity<TChildDefinition> {
     readonly id?: string;
     readonly revision?: number;
  
-    readonly definition: TDefinition;
+    readonly definition: Definition;
 
     private static definitionRegistry: Map<EntityConstructor<Definition>, Definition> = new Map<EntityConstructor<Definition>, Definition>();
-    private readonly values: Map<TDefinition, any> = new Map<TDefinition, any>();
+    private readonly values: Map<TChildDefinition, any> = new Map<TChildDefinition, any>();
 
     /**
      * Constructs a new instance of the Entity class.
@@ -37,19 +37,28 @@ export abstract class Entity<TDefinition extends Definition> implements IEntity<
         this.id = id ?? crypto.randomUUID();
         this.revision = revision ?? 0;
 
-        const typeEntity = Entity.resolveDefinition<TDefinition>(this.constructor as EntityConstructor<TDefinition>);
-        this.definition = <TDefinition>typeEntity;
+        const typeEntity = Entity.resolveDefinition<TChildDefinition>(this.constructor as EntityConstructor<TChildDefinition>);
+        this.definition = <Definition>typeEntity;
         this.initializeDefinitionValues();
     }
 
+    /**
+     * Retrieves the definition associated with the current entity.
+     * 
+     * @typeParam TDefinition - The expected type of the definition.
+     * @returns The definition cast to the specified type `TDefinition`.
+     */
+    public getDefinition<TDefinition>(): TDefinition {
+        return <TDefinition>this.definition;
+    }
 
     /**
      * Retrieves the definitions associated with the current entity.
      *
-     * @returns {TDefinition[]} An array of child definitions cast to the `TDefinition` type.
+     * @returns {TChildDefinition[]} An array of child definitions cast to the `TChildDefinition` type.
      */
-    public getDefinitions(): TDefinition[] {
-        return this.definition.children as TDefinition[];
+    public getDefinitions(): TChildDefinition[] {
+        return this.definition.children as TChildDefinition[];
     }
 
     /**
@@ -59,7 +68,7 @@ export abstract class Entity<TDefinition extends Definition> implements IEntity<
      * @returns The definition object that matches the provided name.
      * @throws {Error} If no definition with the specified name is found.
      */
-    public getDefinitionByName(name: string): TDefinition {
+    public getDefinitionByName(name: string): Definition {
         const definition = this.getDefinitions().find((def) => def.name === name);
 
         if (!definition) {
@@ -73,13 +82,13 @@ export abstract class Entity<TDefinition extends Definition> implements IEntity<
      * Sets the value for a given definition element.
      *
      * @template TValue - The type of the value to be set.
-     * @param element - The definition element for which the value is being set.
+     * @param definition - The definition element for which the value is being set.
      * @param value - The value to associate with the specified definition element.
      * @throws {Error} If the provided definition element is invalid.
      */
-    public set<TValue>(element: TDefinition, value: TValue): void {
-        this.validateDefinition(element);
-        this.values.set(element, value);
+    public set<TValue>(definition: TChildDefinition, value: TValue): void {
+        this.validateDefinition(definition);
+        this.values.set(definition, value);
     }
 
     /**
@@ -100,9 +109,9 @@ export abstract class Entity<TDefinition extends Definition> implements IEntity<
         return entity;
     }
 
-    protected get<TValue>(definition: TDefinition): TValue;
-    protected get<TValue>(definition: TDefinition): TValue[];
-    protected get<TValue>(definition: TDefinition): TValue | TValue[] {
+    protected get<TValue>(definition: TChildDefinition): TValue;
+    protected get<TValue>(definition: TChildDefinition): TValue[];
+    protected get<TValue>(definition: TChildDefinition): TValue | TValue[] {
         if (Array.isArray(definition)) {
             return definition.map((def) => this.values.get(def)) as TValue[];
         } else {
@@ -129,7 +138,7 @@ export abstract class Entity<TDefinition extends Definition> implements IEntity<
         });
     }
  
-    private validateDefinition(definition: TDefinition): void {
+    private validateDefinition(definition: Definition): void {
         if (definition === null || definition === undefined) {
             throw new Error("Definition cannot be null or undefined.");
         }

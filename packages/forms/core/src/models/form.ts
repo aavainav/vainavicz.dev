@@ -1,6 +1,5 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
-import { FormDefinition } from "./form-definition";
 import { PageModel } from "./page";
 import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
@@ -81,23 +80,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * @param pageDefinition - The definition of the page for which the value is being retrieved.
      * @returns The value of the specified type associated with the given page definition.
      */
-    public get<TValue>(pageDefinition: PageDefinition): TValue {
-        return super.get<TValue>(pageDefinition);
-    }
-
-    /**
-     * Retrieves the form definition associated with the current instance.
-     * 
-     * @returns The form definition of type `FormDefinition<FormModel>`.
-     * 
-     * @throws {Error} Throws an error if the `definition` is not an instance of `FormDefinition<FormModel>`.
-     */
-    public getDefinition(): FormDefinition<FormModel> {
-        if (this.definition instanceof FormDefinition) {
-            return this.definition;
-        }
-
-        throw new Error("Definition is not a FormDefinition<FormModel>");
+    public get<TPage>(pageDefinition: PageDefinition): TPage {
+        return super.get<TPage>(pageDefinition);
     }
 
     /**
