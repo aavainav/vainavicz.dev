@@ -30,7 +30,12 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
      * @throws Will throw an error if the `pages` array is empty or if the cast is invalid.
      */
     public getFirstPage<TPage extends PageModel>(): TPage {
-        return <TPage>this.pages[0];
+        const page = <TPage>this.pages[0];
+        if (!page) {
+            throw new Error("A page must exist in the collection to retrieve the first page.");
+        }
+
+        return page;
     }
 
     /** 
