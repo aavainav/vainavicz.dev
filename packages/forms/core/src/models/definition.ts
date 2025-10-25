@@ -62,6 +62,11 @@ export abstract class Definition implements IDefinition {
      */
     public abstract createNew(parent: IEntity<Definition>): Object;
 
+    /**
+     * Registers a child definition by adding it to the list of children.
+     *
+     * @param child - The child definition to be registered.
+     */
     protected registerChild(child: IDefinition): void {
         this.children.push(child);
     }

@@ -14,14 +14,14 @@ export interface IComponentDemoModel extends IComponentDemo {
  * Represents the model for the Component Demo, extending the base `FormModel` class
  * and implementing the `IComponentDemo` interface. This model is responsible for
  * managing the data and behavior of the Component Demo form.
- *
+ * @template ComponentDemoModel - The type of the component demo model.
  * @extends FormModel
  * @implements IComponentDemo
  */
-export class ComponentDemoModel extends FormModel implements IComponentDemo {
+export class ComponentDemoModel extends FormModel implements IComponentDemoModel {
     private readonly componentDefinition: ComponentDemoDefinition<ComponentDemoModel> = this.getDefinition<ComponentDemoDefinition<ComponentDemoModel>>();
-    private readonly page1: PageDefinition<ComponentDemoPage> = this.componentDefinition.page1;
-    private readonly page2: PageDefinition<ComponentDemoPageTwo> = this.componentDefinition.page2;
+    readonly page1: PageDefinition<ComponentDemoPage> = this.componentDefinition.page1;
+    readonly page2: PageDefinition<ComponentDemoPageTwo> = this.componentDefinition.page2;
 
     /**
      * Retrieves the PageCollection instance associated with `page1`.

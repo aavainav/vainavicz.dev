@@ -109,6 +109,18 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
         return entity;
     }
 
+    /**
+     * Retrieves the value(s) associated with the given child definition(s).
+     *
+     * @template TValue - The type of the value(s) to be retrieved.
+     * @param definition - A single child definition or an array of child definitions.
+     *                      If an array is provided, the method returns an array of values
+     *                      corresponding to each definition. If a single definition is provided,
+     *                      the method returns the value associated with it.
+     * @returns The value(s) associated with the provided definition(s). If an array of definitions
+     *          is provided, an array of values is returned. If a single definition is provided, a
+     *          single value is returned.
+     */
     protected get<TValue>(definition: TChildDefinition): TValue;
     protected get<TValue>(definition: TChildDefinition): TValue[];
     protected get<TValue>(definition: TChildDefinition): TValue | TValue[] {
@@ -119,10 +131,25 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
         }
     }
 
+    /**
+     * Registers a definition for a specific entity type in the definition registry.
+     *
+     * @template TDefinition - The type of the definition being registered.
+     * @param type - The constructor of the entity type for which the definition is being registered.
+     * @param definition - The definition to associate with the specified entity type.
+     */
     protected static registerDefinition<TDefinition extends Definition>(type: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.definitionRegistry.set(type, definition);
     }
 
+    /**
+     * Resolves and retrieves the definition associated with a given entity constructor.
+     * 
+     * @template TDefinition - The type of the definition to be resolved.
+     * @param ctor - The constructor of the entity whose definition is to be resolved.
+     * @returns The definition associated with the provided entity constructor.
+     * @throws {Error} If the definition for the specified entity type is not registered.
+     */
     protected static resolveDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>): TDefinition {
         const definition = Entity.definitionRegistry.get(ctor);
         if (!definition) {
