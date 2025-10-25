@@ -1,5 +1,7 @@
-import { FormModel, PageDefinition } from "@forms/core";
+import { FormModel, PageCollection, PageDefinition } from "@forms/core";
 import { ComponentDemoPage } from "./component-demo-page";
+import { ComponentDemoDefinition } from "./component-demo-definition";
+import { ComponentDemoPageTwo } from "./component-demo-page-two";
 
 export interface IComponentDemo {
 }
@@ -17,24 +19,25 @@ export interface IComponentDemoModel extends IComponentDemo {
  * @implements IComponentDemo
  */
 export class ComponentDemoModel extends FormModel implements IComponentDemo {
-    private readonly page1: PageDefinition<ComponentDemoPage>;
+    private readonly componentDefinition: ComponentDemoDefinition<ComponentDemoModel> = this.getDefinition<ComponentDemoDefinition<ComponentDemoModel>>();
+    private readonly page1: PageDefinition<ComponentDemoPage> = this.componentDefinition.page1;
+    private readonly page2: PageDefinition<ComponentDemoPageTwo> = this.componentDefinition.page2;
 
-    constructor() {
-        super();
-
-        const definition = this.definition; // Ensure definition is set
-
-        if (!definition) {
-            throw new Error("ComponentDemoDefinition is not set on the model.");
-        }
+    /**
+     * Retrieves the PageCollection instance associated with `page1`.
+     *
+     * @returns {PageCollection} The PageCollection instance corresponding to `page1`.
+     */
+    public getPage1Collection(): PageCollection {
+        return this.get<PageCollection>(this.page1);
     }
 
     /**
-     * Retrieves the data for the first page of the component demo.
+     * Retrieves the PageCollection instance associated with `page2`.
      *
-     * @returns {ComponentDemoPage} The data associated with the first page.
+     * @returns {PageCollection} The PageCollection instance corresponding to `page2`.
      */
-    public getPage1(): ComponentDemoPage {
-        return this.get<ComponentDemoPage>(this.page1);
+    public getPage2Collection(): PageCollection {
+        return this.get<PageCollection>(this.page2);
     }
 }

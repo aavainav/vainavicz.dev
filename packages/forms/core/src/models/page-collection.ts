@@ -5,7 +5,7 @@ type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 export interface IPageCollection {
     readonly pages: PageModel[];
 
-    getFirstPage(): PageModel;
+    getFirstPage<TPage extends PageModel>(): TPage;
     add(page: PageModel): void;
     remove(page: PageModel): void;
     clear(): void;
@@ -29,8 +29,8 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
      * @returns The first page in the collection, cast to the specified type `TValue`.
      * @throws Will throw an error if the `pages` array is empty or if the cast is invalid.
      */
-    public getFirstPage<TValue extends PageModel>(): TValue {
-        return <TValue>this.pages[0];
+    public getFirstPage<TPage extends PageModel>(): TPage {
+        return <TPage>this.pages[0];
     }
 
     /** 
