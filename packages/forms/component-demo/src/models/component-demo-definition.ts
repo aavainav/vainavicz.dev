@@ -21,6 +21,14 @@ export class ComponentDemoDefinition<TFormModel extends FormModel> extends FormD
     readonly page2: PageDefinition<ComponentDemoPageTwo> = new PageDefinition<ComponentDemoPageTwo>("second-page", this, ComponentDemoPageTwo);
 
     readonly section1: SectionDefinition<ComponentDemoSection> = new SectionDefinition<ComponentDemoSection>("agency-section", this.page1, ComponentDemoSection);
-    readonly inputField1: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", this.section1, StringFieldModel);
-    readonly inputField2: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-origin", this.section1, StringFieldModel);
+    readonly inputField1: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-1", this.section1, StringFieldModel);
+    readonly inputField2: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-2", this.section1, StringFieldModel);
+    readonly inputField3: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-3", this.section1, StringFieldModel);
+    readonly inputField4: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-4", this.section1, StringFieldModel);
+    readonly inputField5: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-5", this.section1, StringFieldModel);
+    readonly inputField6: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-6", this.section1, StringFieldModel);
+    readonly inputField7: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-7", this.section1, StringFieldModel);
+    readonly inputField8: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-8", this.section1, StringFieldModel);
+    readonly inputField9: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-9", this.section1, StringFieldModel);
+    readonly inputField10: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-10", this.section1, StringFieldModel);
 }
