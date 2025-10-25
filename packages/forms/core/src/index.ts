@@ -46,6 +46,7 @@ export { BooleanFieldModel } from "./models/boolean-field";
 export { NumberFieldModel } from "./models/number-field";
 export { StringFieldModel } from "./models/string-field";
 export { SectionModel } from "./models/section";
+export { PageCollection } from "./models/page-collection";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
 

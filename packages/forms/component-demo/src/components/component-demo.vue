@@ -120,6 +120,7 @@ import {
     FTooltip
 } from "@forms/core";
 import { ComponentDemoModel } from "../models/component-demo-model";
+import { ComponentDemoPage } from "../models/component-demo-page";
 
 interface IComponentDemoProps {
     model: ComponentDemoModel;
@@ -127,5 +128,6 @@ interface IComponentDemoProps {
 
 const props = defineProps<IComponentDemoProps>();
 const form = props.model;
-
+const page = form.getPage1Collection().getFirstPage<ComponentDemoPage>();
+console.log("Component Demo Page:", page);
 </script> 
