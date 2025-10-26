@@ -117,18 +117,22 @@ import {
     FFieldInput,
     FFormStackPanel,
     FPage,
-    FTooltip
+    FTooltip,
+    StringFieldModel
 } from "@forms/core";
 import { ComponentDemoModel } from "../models/component-demo-model";
 import { ComponentDemoPage } from "../models/component-demo-page";
+import { ComponentDemoDefinition } from "../models/component-demo-definition";
+import { ComponentDemoSection } from "../models/component-demo-section";
 
 interface IComponentDemoProps {
     model: ComponentDemoModel;
+    definition: ComponentDemoDefinition<ComponentDemoModel>;
 }
 
 const props = defineProps<IComponentDemoProps>();
 const form = props.model;
 const page = form.getPage1Collection().getFirstPage<ComponentDemoPage>();
-const section1 = page.getSection1();
-const inputField = section1.getInputField1();
-</script> 
+const section = page.get<ComponentDemoSection>(props.definition.section1);
+const inputField = section.get<StringFieldModel>(section.inputField1);
+</script>

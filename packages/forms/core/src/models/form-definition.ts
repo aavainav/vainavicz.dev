@@ -30,6 +30,12 @@ export class NotSupportedError extends Error {
  * @implements IFormDefinition
  */
 export class FormDefinition<TForm extends FormModel = FormModel> extends Definition implements IFormDefinition {
+    /**
+     * Creates an instance of a form definition.
+     *
+     * @param name - The name of the form definition.
+     * @param ctor - The constructor function for the form model associated with this definition.
+     */
     constructor(name: string, ctor: FormModelConstructor<TForm>) {
         super(
             name,
