@@ -1,5 +1,6 @@
 import { 
     ISection,
+    BooleanFieldModel,
     FieldDefinition, 
     FormModel,
     SectionModel, 
@@ -9,14 +10,14 @@ import { ComponentDemoSchema } from "./component-demo-schema";
 
 export interface IComponentDemoSection extends ISection {
     readonly inputField1: FieldDefinition<StringFieldModel>;
-    readonly inputField2: FieldDefinition<StringFieldModel>;
-    readonly inputField3: FieldDefinition<StringFieldModel>;
-    readonly inputField4: FieldDefinition<StringFieldModel>;
-    readonly inputField5: FieldDefinition<StringFieldModel>;
-    readonly inputField6: FieldDefinition<StringFieldModel>;
-    readonly inputField7: FieldDefinition<StringFieldModel>;
-    readonly inputField8: FieldDefinition<StringFieldModel>;
-    readonly inputField9: FieldDefinition<StringFieldModel>;
+    readonly inputField2: FieldDefinition<BooleanFieldModel>;
+    readonly inputField3: FieldDefinition<BooleanFieldModel>;
+    readonly inputField4: FieldDefinition<BooleanFieldModel>;
+    readonly inputField5: FieldDefinition<BooleanFieldModel>;
+    readonly inputField6: FieldDefinition<BooleanFieldModel>;
+    readonly inputField7: FieldDefinition<BooleanFieldModel>;
+    readonly inputField8: FieldDefinition<BooleanFieldModel>;
+    readonly inputField9: FieldDefinition<BooleanFieldModel>;
     readonly inputField10: FieldDefinition<StringFieldModel>;
 }
 
@@ -32,14 +33,14 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
     private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
 
     readonly inputField1: FieldDefinition<StringFieldModel> = this.schema.inputField1;
-    readonly inputField2: FieldDefinition<StringFieldModel> = this.schema.inputField2;
-    readonly inputField3: FieldDefinition<StringFieldModel> = this.schema.inputField3;
-    readonly inputField4: FieldDefinition<StringFieldModel> = this.schema.inputField4;
-    readonly inputField5: FieldDefinition<StringFieldModel> = this.schema.inputField5;
-    readonly inputField6: FieldDefinition<StringFieldModel> = this.schema.inputField6;
-    readonly inputField7: FieldDefinition<StringFieldModel> = this.schema.inputField7;
-    readonly inputField8: FieldDefinition<StringFieldModel> = this.schema.inputField8;
-    readonly inputField9: FieldDefinition<StringFieldModel> = this.schema.inputField9;
+    readonly inputField2: FieldDefinition<BooleanFieldModel> = this.schema.inputField2;
+    readonly inputField3: FieldDefinition<BooleanFieldModel> = this.schema.inputField3;
+    readonly inputField4: FieldDefinition<BooleanFieldModel> = this.schema.inputField4;
+    readonly inputField5: FieldDefinition<BooleanFieldModel> = this.schema.inputField5;
+    readonly inputField6: FieldDefinition<BooleanFieldModel> = this.schema.inputField6;
+    readonly inputField7: FieldDefinition<BooleanFieldModel> = this.schema.inputField7;
+    readonly inputField8: FieldDefinition<BooleanFieldModel> = this.schema.inputField8;
+    readonly inputField9: FieldDefinition<BooleanFieldModel> = this.schema.inputField9;
     readonly inputField10: FieldDefinition<StringFieldModel> = this.schema.inputField10;
 
     /**
@@ -52,75 +53,75 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
     }
 
     /**
-     * Retrieves the value of the `inputField2` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField2` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField2`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField2`.
      */
     public getInputField2() {
-        return this.get<StringFieldModel>(this.inputField2);
+        return this.get<BooleanFieldModel>(this.inputField2);
     }
 
     /**
-     * Retrieves the value of the `inputField3` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField3` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField3`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField3`.
      */
     public getInputField3() {
-        return this.get<StringFieldModel>(this.inputField3);
+        return this.get<BooleanFieldModel>(this.inputField3);
     }
 
     /**
-     * Retrieves the value of the `inputField4` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField4` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField4`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField4`.
      */
     public getInputField4() {
-        return this.get<StringFieldModel>(this.inputField4);
+        return this.get<BooleanFieldModel>(this.inputField4);
     }
 
     /**
-     * Retrieves the value of the `inputField5` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField5` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField5`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField5`.
      */
     public getInputField5() {
-        return this.get<StringFieldModel>(this.inputField5);
+        return this.get<BooleanFieldModel>(this.inputField5);
     }
 
     /**
-     * Retrieves the value of the `inputField6` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField6` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField6`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField6`.
      */
     public getInputField6() {
-        return this.get<StringFieldModel>(this.inputField6);
+        return this.get<BooleanFieldModel>(this.inputField6);
     }
 
     /**
-     * Retrieves the value of the `inputField7` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField7` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField7`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField7`.
      */
     public getInputField7() {
-        return this.get<StringFieldModel>(this.inputField7);
+        return this.get<BooleanFieldModel>(this.inputField7);
     }
 
     /**
-     * Retrieves the value of the `inputField8` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField8` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField8`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField8`.
      */
     public getInputField8() {
-        return this.get<StringFieldModel>(this.inputField8);
+        return this.get<BooleanFieldModel>(this.inputField8);
     }
 
     /**
-     * Retrieves the value of the `inputField9` as a `StringFieldModel`.
+     * Retrieves the value of the `inputField9` as a `BooleanFieldModel`.
      *
-     * @returns The `StringFieldModel` instance associated with `inputField9`.
+     * @returns The `BooleanFieldModel` instance associated with `inputField9`.
      */
     public getInputField9() {
-        return this.get<StringFieldModel>(this.inputField9);
+        return this.get<BooleanFieldModel>(this.inputField9);
     }
 
     /**

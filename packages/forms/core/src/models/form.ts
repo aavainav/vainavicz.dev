@@ -97,6 +97,14 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         Entity.registerDefinition(ctor, definition);
     }
 
+    /**
+     * Retrieves the schema associated with the specified form model name.
+     * 
+     * @typeParam TSchema - The type of the schema to be retrieved.
+     * @param name - The name of the form model whose schema is to be retrieved.
+     * @returns The schema of the specified form model.
+     * @throws {Error} If a schema for the specified form model does not exist.
+     */
     public static getSchema<TSchema>(name: string): TSchema {
         const schema = FormModel.schema.get(name) as TSchema;
         if (!schema) {
@@ -106,6 +114,15 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         return schema;
     }
 
+    /**
+     * Registers a schema with the specified name.
+     *
+     * This method allows you to associate a schema with a unique name, 
+     * enabling it to be referenced and used within the form model.
+     *
+     * @param name - The unique name to associate with the schema.
+     * @param schema - The schema object to register.
+     */
     public static registerSchema(name: string, schema: ISchema): void {
         FormModel.schema.set(name, schema);
     }

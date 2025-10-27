@@ -11,12 +11,18 @@
             <span class="mb-1 fw-bold fst-italic">Checkboxes</span>
             <f-border class="p-2 mb-2">
                 <f-form-stack-panel direction="horizontal">
-                    <f-field-checkbox id="demo-checkbox" label="Demo Checkbox" label-position="right" />
-                    <f-field-checkbox id="demo-checkbox2" class="ms-2" label="Demo Checkbox2" label-position="left" />
-                    <f-field-checkbox id="demo-checkbox3" class="ms-2" label="Demo Checkbox3" label-position="top" />
-                    <f-field-checkbox id="demo-checkbox4" class="ms-2" label="Demo Checkbox4" label-position="bottom" />
+                    <f-field-checkbox id="demo-checkbox" label="Demo Checkbox" label-position="right" v-model="inputField2.value" />
+                    <f-field-checkbox id="demo-checkbox2" class="ms-2" label="Demo Checkbox2" label-position="left" v-model="inputField3.value" />
+                    <f-field-checkbox id="demo-checkbox3" class="ms-2" label="Demo Checkbox3" label-position="top" v-model="inputField4.value" />
+                    <f-field-checkbox id="demo-checkbox4" class="ms-2" label="Demo Checkbox4" label-position="bottom" v-model="inputField5.value" />
                 </f-form-stack-panel>
             </f-border>
+            <f-form-stack-panel direction="horizontal">
+                <span class="me-2">checkbox: {{ inputField2.value }}</span>
+                <span class="me-2">checkbox2: {{ inputField3.value }}</span>
+                <span class="me-2">checkbox3: {{ inputField4.value }}</span>
+                <span class="me-2">checkbox4: {{ inputField5.value }}</span>
+            </f-form-stack-panel>
             <span class="mb-1 fw-bold fst-italic">Radio</span>
             <f-border class="p-2 mb-2">
                 <f-form-stack-panel direction="horizontal">
@@ -131,4 +137,8 @@ const form = props.model;
 const page = form.getPage1Collection().getFirstPage<ComponentDemoPage>();
 const section = page.getSection1();
 const inputField = section.getInputField1();
+const inputField2 = section.getInputField2();
+const inputField3 = section.getInputField3();
+const inputField4 = section.getInputField4();
+const inputField5 = section.getInputField5();
 </script>

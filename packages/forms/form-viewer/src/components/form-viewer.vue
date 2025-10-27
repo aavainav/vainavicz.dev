@@ -4,7 +4,7 @@
             <div class="row"> 
                 <f-async-loader class="col" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
                     <template v-slot:default="props" v-slot:loading>
-                        <component :is="props.component" v-bind="{ model: props.model, definition: props.definition }" />
+                        <component :is="props.component" v-bind="{ model: reactive(props.model) }" />
                     </template>
                 </f-async-loader>
             </div>
@@ -14,6 +14,7 @@
 </template> 
 
 <script setup lang="ts">
+import { reactive } from "vue";
 import { FAsyncLoader } from "@forms/core";
 import { IFormCatalog } from "@forms/catalog";
 import { ServiceRegistry } from "@forms/services";

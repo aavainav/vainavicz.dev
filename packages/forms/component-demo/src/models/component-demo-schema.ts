@@ -1,5 +1,6 @@
 import { 
     ISchema,
+    BooleanFieldModel,
     FieldDefinition, 
     FormDefinition,
     PageDefinition,  
@@ -33,13 +34,13 @@ export class ComponentDemoSchema implements ISchema {
 
     readonly section1: SectionDefinition<ComponentDemoSection> = new SectionDefinition<ComponentDemoSection>("agency-section", this.page1, ComponentDemoSection);
     readonly inputField1: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-1", this.section1, StringFieldModel);
-    readonly inputField2: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-2", this.section1, StringFieldModel);
-    readonly inputField3: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-3", this.section1, StringFieldModel);
-    readonly inputField4: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-4", this.section1, StringFieldModel);
-    readonly inputField5: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-5", this.section1, StringFieldModel);
-    readonly inputField6: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-6", this.section1, StringFieldModel);
-    readonly inputField7: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-7", this.section1, StringFieldModel);
-    readonly inputField8: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-8", this.section1, StringFieldModel);
-    readonly inputField9: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-9", this.section1, StringFieldModel);
+    readonly inputField2: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-2", this.section1, BooleanFieldModel);
+    readonly inputField3: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-3", this.section1, BooleanFieldModel);
+    readonly inputField4: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-4", this.section1, BooleanFieldModel);
+    readonly inputField5: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-5", this.section1, BooleanFieldModel);
+    readonly inputField6: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-6", this.section1, BooleanFieldModel);
+    readonly inputField7: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-7", this.section1, BooleanFieldModel);
+    readonly inputField8: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-8", this.section1, BooleanFieldModel);
+    readonly inputField9: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-9", this.section1, BooleanFieldModel);
     readonly inputField10: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-10", this.section1, StringFieldModel);
 }
