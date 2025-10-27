@@ -1,5 +1,5 @@
 import { Component } from "vue";
-import { FormDefinition, FormDefinitionConstructor, FormModel, FormModelConstructor } from "@forms/core";
+import { FormModel, FormModelConstructor } from "@forms/core";
 import { IService } from "@forms/services";
 
 type FormCatalogItemInitializer<T> = {
@@ -14,16 +14,12 @@ export interface IFormCatalogItemConfigurationType<T> {
     readonly key: symbol;
 }
 
-export interface IFormCatalogItem<
-    TModel extends FormModel = FormModel,
-    TDefinition extends FormDefinition = FormDefinition
-> {
+export interface IFormCatalogItem<TModel extends FormModel = FormModel> {
     readonly name: string;
     readonly description: string;
     readonly version: string;
 
     readonly ctor: FormModelConstructor<TModel>;
-    readonly definitionCtor: FormDefinitionConstructor<TModel, TDefinition>;
     readonly component: () => Promise<Component>;
     initialize?: (init: IFormCatalogItemInitializer) => void;
 }

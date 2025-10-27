@@ -32,6 +32,7 @@ export interface IFormModel extends IEntity<PageDefinition> {
  * @implements IFormModel - Interface that defines the structure of a form model.
  */
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
+
     public name: string;
     public description?: string;
     public version: string = "";

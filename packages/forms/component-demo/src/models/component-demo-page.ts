@@ -13,8 +13,7 @@ export interface IComponentDemoPage {
  * within a component demo page.
  */
 export class ComponentDemoPage extends PageModel implements IComponentDemoPage {
-    private readonly componentDemoPageDefinition: IComponentDemoPage = this.getDefinition<IComponentDemoPage>();
-    public readonly section1: SectionDefinition<ComponentDemoSection> = this.componentDemoPageDefinition.section1;
+    public readonly section1: SectionDefinition<ComponentDemoSection>;
 
     /**
      * Retrieves the first section of the component demo page.

@@ -1,6 +1,6 @@
 import { FormModel, PageCollection, PageDefinition } from "@forms/core";
 import { ComponentDemoPage } from "./component-demo-page";
-import { ComponentDemoDefinition } from "./component-demo-definition";
+import { ComponentDemoSchema } from "./component-demo-schema";
 import { ComponentDemoPageTwo } from "./component-demo-page-two";
 
 export interface IComponentDemo {
@@ -19,9 +19,13 @@ export interface IComponentDemoModel extends IComponentDemo {
  * @implements IComponentDemo
  */
 export class ComponentDemoModel extends FormModel implements IComponentDemoModel {
-    private readonly componentDefinition: ComponentDemoDefinition<ComponentDemoModel> = this.getDefinition<ComponentDemoDefinition<ComponentDemoModel>>();
-    readonly page1: PageDefinition<ComponentDemoPage> = this.componentDefinition.page1;
-    readonly page2: PageDefinition<ComponentDemoPageTwo> = this.componentDefinition.page2;
+    private static readonly schema: ComponentDemoSchema = new ComponentDemoSchema();
+    readonly page1: PageDefinition<ComponentDemoPage> = ComponentDemoModel.schema.page1;
+    readonly page2: PageDefinition<ComponentDemoPageTwo> = ComponentDemoModel.schema.page2;
+    
+    static {
+        
+    } 
 
     /**
      * Retrieves the PageCollection instance associated with `page1`.

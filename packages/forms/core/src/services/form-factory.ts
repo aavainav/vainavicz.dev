@@ -1,18 +1,12 @@
 //import { Definition } from "../models/definition";
 //import { EntityConstructor, Entity } from "../models/entity";
 import { FormModel, FormModelConstructor } from "../models/form";
-import { FormDefinition, FormDefinitionConstructor } from "../models/form-definition";
 //import { PageDefinition } from "../models/page-definition";
 //import { PageModel } from "../models/page";
 //import { SectionModel } from "../models/section";
 import { Mutable } from "../utilities/mutable";
 
-export interface IFormPackage<TForm, TDefinition> {
-    readonly form: TForm;
-    readonly definition: TDefinition;
-}
-
-export interface IFormFactory<TForm extends FormModel, TDefinition extends FormDefinition> {
+export interface IFormFactory<TForm extends FormModel> {
     readonly name: string;
     readonly version: string;
 
@@ -20,31 +14,17 @@ export interface IFormFactory<TForm extends FormModel, TDefinition extends FormD
     getVersion(): string;
     //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
-    createForm(): IFormPackage<TForm, TDefinition>;
+    createForm(): TForm;
 }
 
-/**
- * A generic factory class for creating and managing form instances.
- * 
- * The `FormFactory` class provides methods to create, initialize, and manage
- * forms of type `TForm` based on a given form definition of type `TDefinition`.
- * It supports setting and retrieving metadata such as the form's name and version.
- * 
- * @template TForm - The type of the form model that this factory creates.
- * @template TDefinition - The type of the form definition associated with the form model.
- * 
- * @implements {IFormFactory<TForm>}
- */
-export  class FormFactory<TForm extends FormModel, TDefinition extends FormDefinition> implements IFormFactory<TForm, TDefinition> {
+export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
     readonly name: string;
     readonly version: string;
 
     private ctor: FormModelConstructor<TForm>;
-    private definitionCtor: FormDefinitionConstructor<TForm, TDefinition>;
- 
-    constructor(ctor: FormModelConstructor<TForm>, definitionCtor: FormDefinitionConstructor<TForm, TDefinition>) {
+
+    constructor(ctor: FormModelConstructor<TForm>) {
         this.ctor = ctor;
-        this.definitionCtor = definitionCtor;
     }
 
     /**
@@ -71,7 +51,7 @@ export  class FormFactory<TForm extends FormModel, TDefinition extends FormDefin
      * @param name - The new name to assign to the form factory.
      */
     public setName(name: string): void {
-        (this as Mutable<FormFactory<TForm, TDefinition>>).name = name;
+        (this as Mutable<FormFactory<TForm>>).name = name;
     }
 
     /**
@@ -80,7 +60,7 @@ export  class FormFactory<TForm extends FormModel, TDefinition extends FormDefin
      * @param version - The version string to set for the form factory.
      */
     public setVersion(version: string): void {
-        (this as Mutable<FormFactory<TForm, TDefinition>>).version = version;
+        (this as Mutable<FormFactory<TForm>>).version = version;
     }
 
     /* public addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel {
@@ -108,8 +88,7 @@ export  class FormFactory<TForm extends FormModel, TDefinition extends FormDefin
      *
      * @returns {TForm} A fully initialized form instance.
      */
-    public createForm(): IFormPackage<TForm, TDefinition> {
-        const formDefinition: TDefinition = new this.definitionCtor("form-definition", this.ctor) as TDefinition;
+    public createForm(): TForm {
         const form: TForm = new this.ctor() as TForm;
 
         this.setName(form.name || "default-form-name");
@@ -117,7 +96,7 @@ export  class FormFactory<TForm extends FormModel, TDefinition extends FormDefin
 
         form.initialize();
         
-        return { form: form, definition: formDefinition };
+        return form;
     }
 
     /* private add<TDefinition extends Definition, TChild>(parent: Entity<TDefinition>, child: TChild, name: string): TChild {
