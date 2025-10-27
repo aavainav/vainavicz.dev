@@ -3,6 +3,7 @@ import { Entity, EntityConstructor, IEntity } from "./entity";
 import { PageModel } from "./page";
 import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
+import { ISchema } from "./schema";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";
@@ -32,7 +33,7 @@ export interface IFormModel extends IEntity<PageDefinition> {
  * @implements IFormModel - Interface that defines the structure of a form model.
  */
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
-
+    public static readonly schema: Map<string, ISchema> = new Map<string, ISchema>();
     public name: string;
     public description?: string;
     public version: string = "";
@@ -94,5 +95,18 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      */
     public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.registerDefinition(ctor, definition);
+    }
+
+    public static getSchema<TSchema>(name: string): TSchema {
+        const schema = FormModel.schema.get(name) as TSchema;
+        if (!schema) {
+            throw new Error(`A schema for the specified form model constructor does not exist.`);
+        }
+
+        return schema;
+    }
+
+    public static registerSchema(name: string, schema: ISchema): void {
+        FormModel.schema.set(name, schema);
     }
 }

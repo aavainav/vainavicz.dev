@@ -41,6 +41,8 @@ export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
+export type { ISchema } from "./models/schema";
+
 export type { IFormFactory } from "./services/form-factory";
 
 export { Entity } from "./models/entity";

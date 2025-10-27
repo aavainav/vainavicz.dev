@@ -1,6 +1,7 @@
 import { Component } from "vue";
 import { IFormCatalogItem } from "@forms/catalog";
 import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, FormModelConstructor } from "@forms/core";
+import { ComponentDemoSchema } from "@forms/component-demo";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<{ model: FormModel, component: Component }> {
@@ -8,7 +9,12 @@ export namespace FormViewerInitializer {
             throw new Error("Catalog item constructor is not a valid EntityConstructor.");
         }
 
+        // TODO: Make this dynamic based on the catalog item.
+        const schema = new ComponentDemoSchema();
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
+
+        // Register the schema with the FormModel system. NOTE: Initializing the schema under the form model was causing circular dependency issues.
+        FormModel.registerSchema(schema.name, schema);
         const form = formFactory.createForm();
 
         return { model: form, component: await catalogItem.component() };

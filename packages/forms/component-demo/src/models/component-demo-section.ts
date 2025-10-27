@@ -1,9 +1,11 @@
 import { 
-    FieldDefinition, 
-    SectionModel, 
     ISection,
-    StringFieldModel 
+    FieldDefinition, 
+    FormModel,
+    SectionModel, 
+    StringFieldModel
 } from "@forms/core";
+import { ComponentDemoSchema } from "./component-demo-schema";
 
 export interface IComponentDemoSection extends ISection {
     readonly inputField1: FieldDefinition<StringFieldModel>;
@@ -27,18 +29,18 @@ export interface IComponentDemoSection extends ISection {
  * @implements IComponentDemoSection
  */
 export class ComponentDemoSection extends SectionModel implements IComponentDemoSection {
-    private readonly componentDemoSectionDefinition: IComponentDemoSection = this.getDefinition<IComponentDemoSection>();
+    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
 
-    readonly inputField1: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField1;
-    readonly inputField2: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField2;
-    readonly inputField3: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField3;
-    readonly inputField4: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField4;
-    readonly inputField5: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField5;
-    readonly inputField6: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField6;
-    readonly inputField7: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField7;
-    readonly inputField8: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField8;
-    readonly inputField9: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField9;
-    readonly inputField10: FieldDefinition<StringFieldModel> = this.componentDemoSectionDefinition.inputField10;
+    readonly inputField1: FieldDefinition<StringFieldModel> = this.schema.inputField1;
+    readonly inputField2: FieldDefinition<StringFieldModel> = this.schema.inputField2;
+    readonly inputField3: FieldDefinition<StringFieldModel> = this.schema.inputField3;
+    readonly inputField4: FieldDefinition<StringFieldModel> = this.schema.inputField4;
+    readonly inputField5: FieldDefinition<StringFieldModel> = this.schema.inputField5;
+    readonly inputField6: FieldDefinition<StringFieldModel> = this.schema.inputField6;
+    readonly inputField7: FieldDefinition<StringFieldModel> = this.schema.inputField7;
+    readonly inputField8: FieldDefinition<StringFieldModel> = this.schema.inputField8;
+    readonly inputField9: FieldDefinition<StringFieldModel> = this.schema.inputField9;
+    readonly inputField10: FieldDefinition<StringFieldModel> = this.schema.inputField10;
 
     /**
      * Retrieves the value of the input field `inputField1` as a `StringFieldModel`.

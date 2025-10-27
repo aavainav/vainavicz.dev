@@ -19,13 +19,9 @@ export interface IComponentDemoModel extends IComponentDemo {
  * @implements IComponentDemo
  */
 export class ComponentDemoModel extends FormModel implements IComponentDemoModel {
-    private static readonly schema: ComponentDemoSchema = new ComponentDemoSchema();
-    readonly page1: PageDefinition<ComponentDemoPage> = ComponentDemoModel.schema.page1;
-    readonly page2: PageDefinition<ComponentDemoPageTwo> = ComponentDemoModel.schema.page2;
-    
-    static {
-        
-    } 
+    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
+    readonly page1: PageDefinition<ComponentDemoPage> = this.schema.page1;
+    readonly page2: PageDefinition<ComponentDemoPageTwo> = this.schema.page2;
 
     /**
      * Retrieves the PageCollection instance associated with `page1`.

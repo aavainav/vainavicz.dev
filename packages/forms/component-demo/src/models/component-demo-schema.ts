@@ -1,7 +1,8 @@
 import { 
+    ISchema,
     FieldDefinition, 
     FormDefinition,
-    PageDefinition, 
+    PageDefinition,  
     SectionDefinition,
     StringFieldModel
 } from "@forms/core"
@@ -22,7 +23,9 @@ import { ComponentDemoSection } from "./component-demo-section";
  * 
  * Each field is strongly typed and associated with its parent section, page, and form.
  */
-export class ComponentDemoSchema {
+export class ComponentDemoSchema implements ISchema {
+    readonly name: string = "component-demo-schema";
+
     readonly formDefinition: FormDefinition<ComponentDemoModel> = new FormDefinition<ComponentDemoModel>("component-demo-form", ComponentDemoModel);
 
     readonly page1: PageDefinition<ComponentDemoPage> = new PageDefinition<ComponentDemoPage>("first-page", this.formDefinition, ComponentDemoPage);
