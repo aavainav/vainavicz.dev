@@ -14,9 +14,9 @@ export interface IEntity<TChildDefinition extends Definition> {
  * Represents an abstract base class for an entity that is defined by a specific definition type.
  * This class provides functionality for managing entity definitions, values, and relationships.
  *
- * @template TDefinition - The type of the definition associated with the entity.
+ * @template TChildDefinition - The type of the child definition associated with the entity.
  * 
- * @implements IEntity<TDefinition>
+ * @implements IEntity<TChildDefinition>
  */
 export abstract class Entity<TChildDefinition extends Definition> implements IEntity<TChildDefinition> {
     readonly id?: string;

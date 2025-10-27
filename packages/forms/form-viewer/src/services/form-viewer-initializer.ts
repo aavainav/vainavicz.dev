@@ -4,8 +4,6 @@ import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, Form
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<{ model: FormModel, definition: FormDefinition, component: Component }> {
-        console.log("Initializing Form Viewer...");
-
         if (!isValidConstructor(catalogItem.ctor)) {
             throw new Error("Catalog item constructor is not a valid EntityConstructor.");
         }
@@ -14,14 +12,9 @@ export namespace FormViewerInitializer {
             throw new Error("Catalog item definition constructor is not a valid FormDefinitionConstructor.");
         }
 
-        const formDefinition = new catalogItem.definitionCtor("form-definition", catalogItem.ctor);
-        const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
+        const formFactory = new FormFactory<FormModel, FormDefinition<FormModel>>(catalogItem.ctor, catalogItem.definitionCtor);
 
-        const form = formFactory.createForm();
-
-        console.log("Created form:", form);
-
-        console.log("Form Viewer initialized successfully.");
+        const { form: form, definition: formDefinition } = formFactory.createForm();
 
         return { model: form, definition: formDefinition, component: await catalogItem.component() };
     }
