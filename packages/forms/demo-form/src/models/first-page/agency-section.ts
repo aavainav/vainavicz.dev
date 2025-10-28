@@ -1,19 +1,26 @@
-import { SectionModel, ISection } from "@forms/core";
+import { ISection, FieldDefinition, FormModel, NumberFieldModel, SectionModel, StringFieldModel } from "@forms/core";
+import { DemoFormSchema } from "../demo-form-schema";
 
 export interface IAgencySection extends ISection {
-
+    readonly agencyName: FieldDefinition<StringFieldModel>;
+    readonly agencyOri: FieldDefinition<StringFieldModel>;
+    readonly agencyCode: FieldDefinition<NumberFieldModel>;
+    readonly agencyAddress: FieldDefinition<StringFieldModel>;
 }
 
-export interface IAgencySectionAttributes extends Omit<IAgencySection, "id" | "revision"> {
+
+export interface IAgencySectionModel extends IAgencySection {
+    readonly agencyName: FieldDefinition<StringFieldModel>;
+    readonly agencyOri: FieldDefinition<StringFieldModel>;
+    readonly agencyCode: FieldDefinition<NumberFieldModel>;
+    readonly agencyAddress: FieldDefinition<StringFieldModel>;
 }
 
-export interface IAgencySectionModelAttributes extends IAgencySection {
-}
+export class AgencySectionModel extends SectionModel implements IAgencySectionModel {
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
 
-export interface IAgencySectionModel extends ISection {
-
-}
-
-export class AgencySectionModel extends SectionModel implements IAgencySection {
-
+    readonly agencyName: FieldDefinition<StringFieldModel> = this.schema.agencyNameField;
+    readonly agencyOri: FieldDefinition<StringFieldModel> = this.schema.agencyOriField;
+    readonly agencyCode: FieldDefinition<NumberFieldModel> = this.schema.agencyCodeField;
+    readonly agencyAddress: FieldDefinition<StringFieldModel> = this.schema.agencyAddressField;
 }

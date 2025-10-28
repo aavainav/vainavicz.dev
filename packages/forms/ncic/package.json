@@ -1,0 +1,44 @@
+{
+    "name": "@forms/ncic",
+    "description": "The NCIC form components library.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "type": "module",
+    "types": "dist/index.d.ts",
+    "typings": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.js"
+        },
+        "./dist/style.css": "./dist/style.css"
+    },
+    "scripts": {
+        "build": "yarn run build-ts && yarn run copy-css && yarn run copy-vue",
+        "build-all": "yarn run build-ts && yarn run copy-vue",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "copy-css": "copyfiles -u 1 ./src/themes/*.css dist",
+        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
+        "test": "vitest --environment jsdom",
+        "vite-build": "vue-tsc -b . && vite build"
+    },
+    "dependencies": {
+        "pinia": "^3.0.3",
+        "vite": "^5.0.0",
+        "vite-plugin-dts": "^3.6.1",
+        "vite-plugin-libcss": "^1.1.2",
+        "vue": "^3.2.20",
+        "vue-tsc": "^3.0.6"
+    },
+    "devDependencies": {
+        "@types/node": "^24.3.1",
+        "@vitejs/plugin-vue": "^6.0.1",
+        "@vue/test-utils": "^2.4.6",
+        "copyfiles": "^2.1.0",
+        "jsdom": "^26.1.0",
+        "vitest": "^3.2.4"
+    }
+}

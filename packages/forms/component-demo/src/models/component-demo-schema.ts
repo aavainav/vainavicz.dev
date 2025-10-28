@@ -12,6 +12,9 @@ import { ComponentDemoPage } from "./component-demo-page";
 import { ComponentDemoPageTwo } from "./component-demo-page-two";
 import { ComponentDemoSection } from "./component-demo-section";
 
+export interface IComponentDemoSchema extends ISchema {
+}
+
 /**
  * Represents the schema definition for the Component Demo form.
  * This class defines the structure of the form, including its pages, sections, and fields.
@@ -24,7 +27,7 @@ import { ComponentDemoSection } from "./component-demo-section";
  * 
  * Each field is strongly typed and associated with its parent section, page, and form.
  */
-export class ComponentDemoSchema implements ISchema {
+export class ComponentDemoSchema implements IComponentDemoSchema {
     readonly name: string = "component-demo-schema";
 
     readonly formDefinition: FormDefinition<ComponentDemoModel> = new FormDefinition<ComponentDemoModel>("component-demo-form", ComponentDemoModel);
