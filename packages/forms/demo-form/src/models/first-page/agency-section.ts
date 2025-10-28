@@ -2,25 +2,60 @@ import { ISection, FieldDefinition, FormModel, NumberFieldModel, SectionModel, S
 import { DemoFormSchema } from "../demo-form-schema";
 
 export interface IAgencySection extends ISection {
-    readonly agencyName: FieldDefinition<StringFieldModel>;
-    readonly agencyOri: FieldDefinition<StringFieldModel>;
-    readonly agencyCode: FieldDefinition<NumberFieldModel>;
-    readonly agencyAddress: FieldDefinition<StringFieldModel>;
 }
-
 
 export interface IAgencySectionModel extends IAgencySection {
-    readonly agencyName: FieldDefinition<StringFieldModel>;
-    readonly agencyOri: FieldDefinition<StringFieldModel>;
-    readonly agencyCode: FieldDefinition<NumberFieldModel>;
-    readonly agencyAddress: FieldDefinition<StringFieldModel>;
 }
 
+/**
+ * Represents the model for the agency section of the first page in the demo form.
+ * This class extends the `SectionModel` and implements the `IAgencySectionModel` interface.
+ * It provides field definitions for various agency-related data.
+ *
+ * @extends SectionModel
+ * @implements IAgencySectionModel
+ */
 export class AgencySectionModel extends SectionModel implements IAgencySectionModel {
     private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
 
-    readonly agencyName: FieldDefinition<StringFieldModel> = this.schema.agencyNameField;
-    readonly agencyOri: FieldDefinition<StringFieldModel> = this.schema.agencyOriField;
-    readonly agencyCode: FieldDefinition<NumberFieldModel> = this.schema.agencyCodeField;
-    readonly agencyAddress: FieldDefinition<StringFieldModel> = this.schema.agencyAddressField;
+    private readonly agencyName: FieldDefinition<StringFieldModel> = this.schema.agencyNameField;
+    private readonly agencyOri: FieldDefinition<StringFieldModel> = this.schema.agencyOriField;
+    private readonly agencyCode: FieldDefinition<NumberFieldModel> = this.schema.agencyCodeField;
+    private readonly agencyAddress: FieldDefinition<StringFieldModel> = this.schema.agencyAddressField;
+
+    /**
+     * Retrieves the agency name as a `StringFieldModel`.
+     *
+     * @returns {StringFieldModel} The `StringFieldModel` instance representing the agency name.
+     */
+    public getAgencyName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.agencyName);
+    }
+
+    /**
+     * Retrieves the agency ORI (Originating Agency Identifier) as a `StringFieldModel`.
+     *
+     * @returns {StringFieldModel} The `StringFieldModel` instance representing the agency ORI.
+     */
+    public getAgencyOri(): StringFieldModel {
+        return this.get<StringFieldModel>(this.agencyOri);
+    }
+
+    /**
+     * Retrieves the agency code as a `NumberFieldModel` instance.
+     *
+     * @returns {NumberFieldModel} The `NumberFieldModel` representing the agency code.
+     */
+    public getAgencyCode(): NumberFieldModel {
+        return this.get<NumberFieldModel>(this.agencyCode);
+    }
+
+    /**
+     * Retrieves the agency address as a `StringFieldModel`.
+     *
+     * @returns {StringFieldModel} The agency address field model.
+     */
+    public getAgencyAddress(): StringFieldModel {
+        return this.get<StringFieldModel>(this.agencyAddress);
+    }
 }

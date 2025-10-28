@@ -1,30 +1,16 @@
-import { defineComponent, h, computed, PropType } from "vue";
-import { IPage } from "../models/page";
-
-export type FormType = "crash" | "citation" | "none";
+import { defineComponent, h, PropType } from "vue";
+import { PageModel } from "../models/page";
 
 export default defineComponent({
     name: "FPage",
     props: {
-        page: { type: Object as () => IPage },
-        formType: { type: String as PropType<FormType>, default: "crash", required: true }
+        page: { type: Object as PropType<PageModel> }
     },
     setup(props, { slots }) {
-
-
-        const formTypeClass = computed(() => props.formType === "citation" ? "citation" : "crash");
-
-        const removePage = () => {
-            if (props.page?.id) {
-                // Emit an event to the parent component to remove the page
-            }
-        };
-
-        // Render function using hyperscript
         return () =>
-            h("div", { class: [ "page", "bg-white", "shadow-sm", "border", "p-4", "mb-3", formTypeClass.value ] },
+            h("div", { class: [ "page", "bg-white", "shadow-flat", "border", "p-4", "mb-3" ] },
                 [h("div", { class: [ "d-flex", "justify-content-end", ] },
-                    [h("button", { type: "button", class: "btn-close", "aria-label": "Close", onClick: removePage } )]),
+                    [h("button", { type: "button", class: "btn-close", "aria-label": "Close", onClick: undefined } )]),
                     slots.default ? slots.default() : undefined,
                 ]
             );

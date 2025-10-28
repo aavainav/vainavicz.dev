@@ -1,22 +1,20 @@
 <template>
-    <f-form>
-        <f-form-stack-panel direction="vertical">
-            <first-page :definition="definition" />
-        </f-form-stack-panel>
+    <f-form :model="props.model">
+        <first-page :first-page="firstPage" />
     </f-form>
 </template>
 
 <script setup lang="ts">
-// @name FDemoForm
-// @description A demo form component for showcasing form functionalities.
-import { FForm, FFormStackPanel, FormDefinition } from "@forms/core";
+import { FForm } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
+import { FirstPageModel } from "../models/first-page/first-page";
 
 import FirstPage from "./first-page/first-page.vue";
 
 interface IDemoFormProps {
-    definition: FormDefinition<DemoFormModel>;
+    model: DemoFormModel;
 }
 
-defineProps<IDemoFormProps>();
+const props = defineProps<IDemoFormProps>();
+const firstPage = props.model.getFirstPageCollection().getFirstPage<FirstPageModel>();
 </script>

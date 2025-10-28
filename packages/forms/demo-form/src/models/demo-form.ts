@@ -1,4 +1,4 @@
-import { IForm, FormModel, PageDefinition } from "@forms/core";
+import { IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
 import { FirstPageModel } from "./first-page/first-page";
 import { DemoFormSchema } from "./demo-form-schema";
 
@@ -28,11 +28,11 @@ export class DemoFormModel extends FormModel implements IDemoFormModel {
      *
      * @returns {PageDefinition<FirstPageModel>} The page definition collection for the first page model.
      */
-    public getFirstPageCollection(): PageDefinition<FirstPageModel> {
-        return this.get<PageDefinition<FirstPageModel>>(this.firstPage);
+    public getFirstPageCollection(): PageCollection {
+        return this.get<PageCollection>(this.firstPage);
     }
 
-    /* public getSecondPageCollection(): PageDefinition<FirstPageModel> {
-        return this.get<PageDefinition<FirstPageModel>>(this.secondPage);
+    /* public getSecondPageCollection(): PageCollection {
+        return this.get<PageCollection>(this.secondPage);
     } */
 }

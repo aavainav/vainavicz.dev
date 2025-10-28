@@ -16,16 +16,10 @@ export interface IComponentDemoSchema extends ISchema {
 }
 
 /**
- * Represents the schema definition for the Component Demo form.
+ * Represents the schema definition for the component demo form.
  * This class defines the structure of the form, including its pages, sections, and fields.
  * 
- * The schema is composed of:
- * - A form definition (`formDefinition`) that serves as the root of the form.
- * - Two pages (`page1` and `page2`) that represent different sections of the form.
- * - A section (`section1`) within the first page that groups related fields.
- * - Multiple input fields (`inputField1` to `inputField10`) within the section.
- * 
- * Each field is strongly typed and associated with its parent section, page, and form.
+ * @implements {IComponentDemoSchema} - The interface that this class implements.
  */
 export class ComponentDemoSchema implements IComponentDemoSchema {
     readonly name: string = "component-demo-schema";

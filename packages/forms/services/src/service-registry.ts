@@ -32,18 +32,35 @@ export class ServiceRegistry implements IServiceRegistry {
         return ServiceRegistry.instance;
     }
 
+    /**
+     * Registers a new service in the service registry.
+     * 
+     * @param name - The unique name of the service to register.
+     * @param service - The service instance to associate with the given name.
+     * @throws {Error} If a service with the specified name is already registered.
+     */
     public registerService(name: string, service: IService): void {
         if (this.services.has(name)) {
             throw new Error(`Service with name ${name} is already registered.`);
         }
+
         this.services.set(name, service);
     }
 
-    public getService<T extends IService>(name: string): T {
+    /**
+     * Retrieves a registered service by its name.
+     * 
+     * @template TService - The type of the service to retrieve, which extends `IService`.
+     * @param name - The name of the service to retrieve.
+     * @returns The service instance cast to the specified type `TService`.
+     * @throws {Error} If no service is registered with the given name.
+     */
+    public getService<TService extends IService>(name: string): TService {
         const service = this.services.get(name);
         if (!service) {
             throw new Error(`Service with name ${name} is not registered.`);
         }
-        return <T>service;
+
+        return <TService>service;
     }   
 }

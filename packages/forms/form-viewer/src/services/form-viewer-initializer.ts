@@ -1,7 +1,8 @@
 import { Component } from "vue";
 import { IFormCatalogItem } from "@forms/catalog";
 import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, FormModelConstructor } from "@forms/core";
-import { ComponentDemoSchema } from "@forms/component-demo";
+//import { ComponentDemoSchema } from "@forms/component-demo";
+import { DemoFormSchema } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
     export async function initialize(catalogItem: IFormCatalogItem): Promise<{ model: FormModel, component: Component }> {
@@ -10,7 +11,7 @@ export namespace FormViewerInitializer {
         }
 
         // TODO: Make this dynamic based on the catalog item.
-        const schema = new ComponentDemoSchema();
+        const schema = new DemoFormSchema();
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
 
         // Register the schema with the FormModel system. NOTE: Initializing the schema under the form model was causing circular dependency issues.

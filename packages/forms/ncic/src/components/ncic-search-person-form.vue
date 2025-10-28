@@ -14,7 +14,7 @@ import { ref } from "vue";
 import { useNcicStore } from "../stores/ncic";
 
 const ncicStore = useNcicStore();
-const searchQuery = ref('');
+const searchQuery = ref("");
 
 const onSubmit = () => {
     // Perform search based on the searchQuery

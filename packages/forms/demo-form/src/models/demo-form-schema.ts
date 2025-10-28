@@ -20,6 +20,12 @@ export interface IDemoFormSchema {
     readonly agencyOriField: FieldDefinition<StringFieldModel>;
 }
 
+/**
+ * Represents the schema definition for the demo form.
+ * This class defines the structure of the form, including its pages, sections, and fields.
+ * 
+ * @implements {IDemoFormSchema} - The interface that this class implements.
+ */
 export class DemoFormSchema implements IDemoFormSchema {
     readonly name: string = "demo-form-schema";
 
