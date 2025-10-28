@@ -40,7 +40,6 @@ export interface IDemoFormSchema {
     readonly vehicleVinField: FieldDefinition<StringFieldModel>;
     readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel>;
     readonly vehicleColorField: FieldDefinition<StringFieldModel>;
-    
 }
 
 /**
