@@ -15,7 +15,7 @@ export default defineComponent({
         return { item: props.item };
     },
     render() {
-        return h("div", { class: "f-form-catalog-item card text-center shadow-sm border", style: "width: 18rem;" }, [
+        return h("div", { class: "f-form-catalog-item card text-center rounded-0 shadow-flat border border-dark", style: "width: 18rem;" }, [
             h("div", { class: "card-body" }, [
                 h("h5", { class: "card-title" }, this.item.name),
                 h("p", { class: "card-subtitle" }, this.item.description || "No description provided."),

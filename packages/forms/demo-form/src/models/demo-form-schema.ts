@@ -6,9 +6,11 @@ import {
     SectionDefinition,
     StringFieldModel
 } from "@forms/core";
+import { DemoFormModel } from "./demo-form";
 import { FirstPageModel } from "./first-page/first-page";
 import { AgencySectionModel } from "./first-page/agency-section";
-import { DemoFormModel } from "./demo-form";
+import { PersonSectionModel } from "./first-page/person-section";
+import { VehicleSectionModel } from "./first-page/vehicle-section";
 
 export interface IDemoFormSchema {
     readonly name: string;
@@ -18,6 +20,27 @@ export interface IDemoFormSchema {
     readonly agencySection: SectionDefinition<AgencySectionModel>;
     readonly agencyNameField: FieldDefinition<StringFieldModel>;
     readonly agencyOriField: FieldDefinition<StringFieldModel>;
+    readonly agencyCodeField: FieldDefinition<NumberFieldModel>;
+    readonly agencyAddressField: FieldDefinition<StringFieldModel>;
+
+    readonly personSection: SectionDefinition<PersonSectionModel>;
+    readonly personFirstNameField: FieldDefinition<StringFieldModel>;
+    readonly personLastNameField: FieldDefinition<StringFieldModel>;
+    readonly personAgeField: FieldDefinition<NumberFieldModel>;
+    readonly personDateOfBirthField: FieldDefinition<StringFieldModel>;
+    readonly personAddressField: FieldDefinition<StringFieldModel>;
+    readonly personCityField: FieldDefinition<StringFieldModel>;
+    readonly personStateField: FieldDefinition<StringFieldModel>;
+    readonly personZipCodeField: FieldDefinition<NumberFieldModel>;
+
+    readonly vehicleSection: SectionDefinition<VehicleSectionModel>;
+    readonly vehicleMakeField: FieldDefinition<StringFieldModel>;
+    readonly vehicleModelField: FieldDefinition<StringFieldModel>;
+    readonly vehicleYearField: FieldDefinition<NumberFieldModel>;
+    readonly vehicleVinField: FieldDefinition<StringFieldModel>;
+    readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel>;
+    readonly vehicleColorField: FieldDefinition<StringFieldModel>;
+    
 }
 
 /**
@@ -38,4 +61,22 @@ export class DemoFormSchema implements IDemoFormSchema {
     readonly agencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", this.agencySection, StringFieldModel);
     readonly agencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", this.agencySection, NumberFieldModel);
     readonly agencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", this.agencySection, StringFieldModel);
+
+    readonly personSection: SectionDefinition<PersonSectionModel> = new SectionDefinition<PersonSectionModel>("person-section", this.firstPage, PersonSectionModel);
+    readonly personFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-first-name", this.personSection, StringFieldModel);
+    readonly personLastNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-last-name", this.personSection, StringFieldModel);
+    readonly personAgeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-age", this.personSection, NumberFieldModel);
+    readonly personDateOfBirthField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-date-of-birth", this.personSection, StringFieldModel);
+    readonly personAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-address", this.personSection, StringFieldModel);
+    readonly personCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-city", this.personSection, StringFieldModel);
+    readonly personStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-state", this.personSection, StringFieldModel);
+    readonly personZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-zip-code", this.personSection, NumberFieldModel);
+
+    readonly vehicleSection: SectionDefinition<VehicleSectionModel> = new SectionDefinition<VehicleSectionModel>("vehicle-section", this.firstPage, VehicleSectionModel);
+    readonly vehicleMakeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-make", this.vehicleSection, StringFieldModel);
+    readonly vehicleModelField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-model", this.vehicleSection, StringFieldModel);
+    readonly vehicleYearField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("vehicle-year", this.vehicleSection, NumberFieldModel);
+    readonly vehicleVinField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-vin", this.vehicleSection, StringFieldModel);
+    readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-plate", this.vehicleSection, StringFieldModel);
+    readonly vehicleColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-color", this.vehicleSection, StringFieldModel);
 }
