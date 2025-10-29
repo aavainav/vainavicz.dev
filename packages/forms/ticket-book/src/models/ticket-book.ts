@@ -1,3 +1,5 @@
+
+
 export enum TicketBookType {
     Traffic,
     Dui,
@@ -20,7 +22,7 @@ export interface ITicketBook {
     readonly threshold: number;
 }
 
-export default class TicketBook implements ITicketBook {
+export class TicketBookModel implements ITicketBook {
     readonly type: TicketBookType;
     readonly ticketNumbers: Array<ITicketNumber>;
     

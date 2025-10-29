@@ -1,18 +1,22 @@
+import { IService } from "@forms/services";
 import { ITicketBook, ITicketNumber } from "../models/ticket-book";
 import { formatDate } from "../utilities/date-formatter";
 
-export interface ITicketBookService {
+export interface ITicketBookService extends IService {
     assignTicketNumber(ticketBook: ITicketBook): ITicketNumber | undefined;
     refreshTicketBook(ticketBook: ITicketBook): Promise<void>;
     recycleTicketNumber(ticketNumber: ITicketNumber): void;
 }
 
-export default class TicketBookService implements ITicketBookService {
+export class TicketBookService implements ITicketBookService {
+    readonly name: string = "ticket-book-service";
+
     assignTicketNumber(ticketBook: ITicketBook): ITicketNumber | undefined {
         if (ticketBook.ticketNumbers.length === 0) {
             console.warn("No ticket numbers available to assign.");
             return undefined;
         }
+        
         return ticketBook.ticketNumbers.pop();
     }
 

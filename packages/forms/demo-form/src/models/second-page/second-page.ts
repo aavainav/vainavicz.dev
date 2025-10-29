@@ -23,6 +23,7 @@ export class SecondPageModel extends PageModel implements ISecondPageModel {
 
     /**
      * Retrieves the first section of the demo form page.
+     * 
      * @returns {AgencySectionModel} The first section of the demo form page.
      */
     public getAgencySection(): AgencySectionModel {
@@ -31,6 +32,7 @@ export class SecondPageModel extends PageModel implements ISecondPageModel {
 
     /**
      * Retrieves the violation section of the demo form page.
+     * 
      * @returns {ViolationSectionModel} The violation section of the demo form page.
      */
     public getViolationSection(): ViolationSectionModel {

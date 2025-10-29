@@ -1,7 +1,7 @@
 <template>
     <div id="form-options" class="position-fixed bottom-0 end-0 m-4 dropup">
-        <!-- <TicketBookButton />
-        <DayNightModeButton class="ms-2" /> -->
+        <ticket-book-button />
+        <day-night-mode-button class="ms-2" />
         <button
             id="form-options-dropdown-button"
             class="btn shadow rounded-circle ms-2"
@@ -31,11 +31,11 @@
 // @name FormViewerOptions
 import { FormModel} from "@forms/core";
 
-//import DayNightModeButton from "./day-night-mode-button.vue";
-//import TicketBookButton from "./ticket-book-button.vue";
+import DayNightModeButton from "./day-night-mode-button.vue";
+import TicketBookButton from "./ticket-book-button.vue";
 
 interface IFormOptionsProps {
-    formModel: FormModel | undefined;
+    model: FormModel;
 }
 
 const props = defineProps<IFormOptionsProps>();

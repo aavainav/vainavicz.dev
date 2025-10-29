@@ -24,6 +24,7 @@
         "@forms/catalog": "1.0.0",
         "@forms/form-viewer": "1.0.0",
         "@forms/services": "1.0.0",
+        "@forms/ticket-book": "1.0.0",
         "vue": "^3.2.20",
         "vue-router": "^4.0.12"
     },

@@ -25,6 +25,7 @@ export class AgencySectionModel extends SectionModel implements IAgencySectionMo
 
     /**
      * Retrieves the agency name as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the agency name.
      */
     public getAgencyName(): StringFieldModel {
@@ -33,6 +34,7 @@ export class AgencySectionModel extends SectionModel implements IAgencySectionMo
 
     /**
      * Retrieves the agency ORI (Originating Agency Identifier) as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the agency ORI.
      */
     public getAgencyOri(): StringFieldModel {
@@ -41,6 +43,7 @@ export class AgencySectionModel extends SectionModel implements IAgencySectionMo
 
     /**
      * Retrieves the agency code as a `NumberFieldModel` instance.
+     * 
      * @returns {NumberFieldModel} The `NumberFieldModel` representing the agency code.
      */
     public getAgencyCode(): NumberFieldModel {
@@ -49,6 +52,7 @@ export class AgencySectionModel extends SectionModel implements IAgencySectionMo
 
     /**
      * Retrieves the agency address as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The agency address field model.
      */
     public getAgencyAddress(): StringFieldModel {

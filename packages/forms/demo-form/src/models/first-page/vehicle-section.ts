@@ -27,6 +27,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the agency name as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the vehicle make.
      */
     public getVehicleMake(): StringFieldModel {
@@ -35,6 +36,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the vehicle model as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` instance representing the vehicle model.
      */
     public getVehicleModel(): StringFieldModel {
@@ -43,6 +45,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the vehicle year as a `NumberFieldModel`.
+     * 
      * @return {NumberFieldModel} The `NumberFieldModel` instance representing the vehicle year.
      */
     public getVehicleYear(): NumberFieldModel {
@@ -51,6 +54,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the vehicle VIN as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` instance representing the vehicle VIN.
      */
     public getVehicleVin(): StringFieldModel {
@@ -59,6 +63,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the vehicle license plate as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` instance representing the vehicle license plate.
      */
     public getVehicleLicensePlate(): StringFieldModel {
@@ -67,6 +72,7 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
 
     /**
      * Retrieves the vehicle color as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` instance representing the vehicle color.
      */
     public getVehicleColor(): StringFieldModel {

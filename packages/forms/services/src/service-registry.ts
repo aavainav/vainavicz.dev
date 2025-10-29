@@ -10,6 +10,40 @@ export interface IServiceRegistry {
     getService<T extends IService>(name: string): T;
 }
 
+/**
+ * A singleton service registry that allows registering and retrieving services by name.
+ * 
+ * The `ServiceRegistry` class is designed to manage a collection of services, ensuring
+ * that each service is uniquely identified by a name. It follows the singleton pattern,
+ * meaning only one instance of the registry exists throughout the application.
+ * 
+ * ## Usage
+ * - Use `ServiceRegistry.create()` to initialize the singleton instance.
+ * - Use `ServiceRegistry.get()` to retrieve the singleton instance.
+ * - Use `registerService()` to add a service to the registry.
+ * - Use `getService()` to retrieve a registered service by its name.
+ * 
+ * ## Example
+ * ```typescript
+ * // Initialize the registry
+ * ServiceRegistry.create();
+ * 
+ * // Retrieve the singleton instance
+ * const registry = ServiceRegistry.get();
+ * 
+ * // Register a service
+ * registry.registerService('myService', new MyService());
+ * 
+ * // Retrieve the registered service
+ * const myService = registry.getService<MyService>('myService');
+ * ```
+ * 
+ * @remarks
+ * - Attempting to register a service with a name that is already in use will throw an error.
+ * - Attempting to retrieve a service that has not been registered will throw an error.
+ * 
+ * @public
+ */
 export class ServiceRegistry implements IServiceRegistry {
     private services: Map<string, IService> = new Map();
     private static instance: ServiceRegistry;

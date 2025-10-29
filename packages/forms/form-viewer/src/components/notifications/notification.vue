@@ -1,14 +1,13 @@
 <template>
     <div 
-        class="alert d-flex justify-content-between rounded-0"
+        class="alert d-flex justify-content-between shadow-flat rounded-0 border-dark"
         :class="[ 
             {
                 'alert-info': props.type === NotificationType.Info,
                 'alert-warning': props.type === NotificationType.Warning,
                 'alert-danger': props.type === NotificationType.Error,
                 'alert-success': props.type === NotificationType.Success,
-            },
-            props.customClasses
+            }
         ]" 
         role="alert">
             <div>{{ props.message }}</div>
@@ -17,13 +16,11 @@
 </template>
 
 <script setup lang="ts">
-// @name Notification
 import { NotificationType } from "../../services/notification-service";
 
 interface INotificationProps {
     message: string;
     type: NotificationType;
-    customClasses?: Array<string>;
 }
 
 const props = withDefaults(defineProps<INotificationProps>(), {

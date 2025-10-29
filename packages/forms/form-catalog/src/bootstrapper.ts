@@ -1,9 +1,10 @@
 import { ComponentDemoModel } from "@forms/component-demo";
 import { DemoFormModel } from "@forms/demo-form";
-import { IFormCatalog, FormCatalogLoader } from "./services/form-catalog";
+import { ServiceRegistry } from "@forms/services";
+import { FormCatalogLoader } from "./services/form-catalog";
 
 export namespace FormCatalogBootstrapper {
-    export async function bootstrap(): Promise<IFormCatalog> {
+    export async function bootstrap(): Promise<void> {
 
         // TODO: Dynamically load catalog items. For now, we manually register a demo form and component demo.
         const formCatalog = await FormCatalogLoader
@@ -24,6 +25,9 @@ export namespace FormCatalogBootstrapper {
             }])
             .load();
 
-        return Promise.resolve(formCatalog);
+        const serviceRegistry = ServiceRegistry.get();
+        serviceRegistry.registerService(formCatalog.name, formCatalog);
+
+        return Promise.resolve();
     }
 }

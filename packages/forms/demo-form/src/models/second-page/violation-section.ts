@@ -23,6 +23,7 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
 
     /**
      * Retrieves the violation code as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the violation code.
      */
     public getViolationCode(): StringFieldModel {
@@ -31,6 +32,7 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
 
     /**
      * Retrieves the violation description as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` instance representing the violation description.
      */
     public getViolationDescription(): StringFieldModel {

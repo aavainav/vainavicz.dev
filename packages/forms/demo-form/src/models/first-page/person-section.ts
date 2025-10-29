@@ -29,6 +29,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the first name as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the first name.
      */
     public getFirstName(): StringFieldModel {
@@ -37,6 +38,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the last name as a `StringFieldModel`.
+     * 
      * @returns {StringFieldModel} The `StringFieldModel` instance representing the last name.
      */
     public getLastName(): StringFieldModel {
@@ -45,6 +47,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the date of birth as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The `StringFieldModel` representing the date of birth.
      */
     public getDateOfBirth(): StringFieldModel {
@@ -53,6 +56,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the age as a `NumberFieldModel` instance.
+     * 
      * @return {NumberFieldModel} The `NumberFieldModel` representing the age.
      */
     public getAge(): NumberFieldModel {
@@ -61,6 +65,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the address as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The address field model.
      */
     public getAddress(): StringFieldModel {
@@ -69,6 +74,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the city as a `StringFieldModel`.
+     * 
      * @return {StringFieldModel} The city field model.
      */
     public getCity(): StringFieldModel {
