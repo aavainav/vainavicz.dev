@@ -1,18 +1,18 @@
 <template>
     <f-section title="Agency Information">
         <f-form-stack-panel direction="horizontal"> 
-            <f-field-control class="w-100" label="Agency Name" name="agencyNameLabel" label-for="agencyName" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-100" :label="agencyName.label" name="agencyNameLabel" :label-for="agencyName.id" :border-edges="['left', 'top', 'right']">
                 <f-field-input :id="agencyName.id" :name="agencyName.name" v-model:value="agencyName.value" />
             </f-field-control>
-            <f-field-control class="w-100" label="Agency Code" name="agencyCodeLabel" label-for="agencyCode" :border-edges="['top', 'right']">
+            <f-field-control class="w-100" :label="agencyCode.label" name="agencyCodeLabel" :label-for="agencyCode.id" :border-edges="['top', 'right']">
                 <f-field-input :id="agencyCode.id" :name="agencyCode.name" v-model:value="agencyCode.value" />
             </f-field-control>
         </f-form-stack-panel>
         <f-form-stack-panel direction="horizontal">
-            <f-field-control class="w-100" label="Agency Ori" name="agencyOriLabel" label-for="agencyOri" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-100" :label="agencyOri.label" name="agencyOriLabel" :label-for="agencyOri.id" :border-edges="['left', 'top', 'right']">
                 <f-field-input :id="agencyOri.id" :name="agencyOri.name" v-model:value="agencyOri.value" />
             </f-field-control>
-            <f-field-control class="w-100" label="Address" name="agencyAddressLabel" label-for="agencyAddress" :border-edges="['top', 'right']">
+            <f-field-control class="w-100" :label="agencyAddress.label" name="agencyAddressLabel" :label-for="agencyAddress.id" :border-edges="['top', 'right']">
                 <f-field-input :id="agencyAddress.id" :name="agencyAddress.name" v-model:value="agencyAddress.value" />
             </f-field-control>
         </f-form-stack-panel> 

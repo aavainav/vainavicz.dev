@@ -6,7 +6,7 @@ import { SectionDefinition } from "./section-definition";
 export type TValueType = string | number | boolean | string[] | number[] | boolean[] | any;
 
 export interface IFieldDefinition extends IDefinition {
-    readonly isEnabled?: boolean; 
+    readonly label: string;
     readonly isDeprecated?: boolean;
 }
 
@@ -20,18 +20,20 @@ export interface IFieldDefinition extends IDefinition {
  * @implements IFieldDefinition
  */
 export class FieldDefinition<TField extends FieldModel<TValueType>> extends Definition implements IFieldDefinition {
-    public readonly isEnabled: boolean = true;
+    public readonly label: string;
     public readonly isDeprecated: boolean = false;
 
     /**
      * Constructs a new instance of the field definition.
      *
      * @param name - The name of the field.
+     * @param label - The label of the field.
      * @param sectionDefinition - The section definition to which this field belongs.
      * @param ctor - The constructor function for creating instances of the field model.
      */
     constructor(
-        name: string, 
+        name: string,
+        label: string,
         sectionDefinition: SectionDefinition<SectionModel>, 
         private readonly ctor: FieldModelConstructor<TField>) {
         super(
@@ -39,6 +41,7 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
             sectionDefinition
         );
 
+        this.label = label;
         sectionDefinition.registerField(this);
     }
 
@@ -49,6 +52,6 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
      *          and an empty string as its value.
      */
     public createNew(): TField {
-        return new this.ctor({ name: this.name, value: "" });
+        return new this.ctor({ name: this.name, label: this.label, value: "" });
     }
 } 

@@ -6,7 +6,7 @@
 </template>
 
 <script setup lang="ts">
-import { FForm } from "@forms/core";
+import { FForm, PageDefinition } from "@forms/core";
 import { DemoFormModel } from "../models/demo-form";
 import { FirstPageModel } from "../models/first-page/first-page";
 import { SecondPageModel } from "../models/second-page/second-page";

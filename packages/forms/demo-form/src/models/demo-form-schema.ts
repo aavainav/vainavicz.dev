@@ -72,37 +72,37 @@ export class DemoFormSchema implements IDemoFormSchema {
     readonly firstPage: PageDefinition<FirstPageModel> = new PageDefinition<FirstPageModel>("first-page", this.formDefinition, FirstPageModel);
 
     readonly agencySection: SectionDefinition<AgencySectionModel> = new SectionDefinition<AgencySectionModel>("agency-section", this.firstPage, AgencySectionModel);
-    readonly agencyNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", this.agencySection, StringFieldModel);
-    readonly agencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", this.agencySection, StringFieldModel);
-    readonly agencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", this.agencySection, NumberFieldModel);
-    readonly agencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", this.agencySection, StringFieldModel);
+    readonly agencyNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", "Agency Name", this.agencySection, StringFieldModel);
+    readonly agencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", "Agency ORI", this.agencySection, StringFieldModel);
+    readonly agencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", "Agency Code", this.agencySection, NumberFieldModel);
+    readonly agencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", "Agency Address", this.agencySection, StringFieldModel);
 
     readonly personSection: SectionDefinition<PersonSectionModel> = new SectionDefinition<PersonSectionModel>("person-section", this.firstPage, PersonSectionModel);
-    readonly personFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-first-name", this.personSection, StringFieldModel);
-    readonly personLastNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-last-name", this.personSection, StringFieldModel);
-    readonly personAgeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-age", this.personSection, NumberFieldModel);
-    readonly personDateOfBirthField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-date-of-birth", this.personSection, StringFieldModel);
-    readonly personAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-address", this.personSection, StringFieldModel);
-    readonly personCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-city", this.personSection, StringFieldModel);
-    readonly personStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-state", this.personSection, StringFieldModel);
-    readonly personZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-zip-code", this.personSection, NumberFieldModel);
+    readonly personFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-first-name", "First Name", this.personSection, StringFieldModel);
+    readonly personLastNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-last-name", "Last Name", this.personSection, StringFieldModel);
+    readonly personAgeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-age", "Age", this.personSection, NumberFieldModel);
+    readonly personDateOfBirthField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-date-of-birth", "Date of Birth", this.personSection, StringFieldModel);
+    readonly personAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-address", "Address", this.personSection, StringFieldModel);
+    readonly personCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-city", "City", this.personSection, StringFieldModel);
+    readonly personStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-state", "State", this.personSection, StringFieldModel);
+    readonly personZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-zip-code", "Zip Code", this.personSection, NumberFieldModel);
 
     readonly vehicleSection: SectionDefinition<VehicleSectionModel> = new SectionDefinition<VehicleSectionModel>("vehicle-section", this.firstPage, VehicleSectionModel);
-    readonly vehicleMakeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-make", this.vehicleSection, StringFieldModel);
-    readonly vehicleModelField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-model", this.vehicleSection, StringFieldModel);
-    readonly vehicleYearField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("vehicle-year", this.vehicleSection, NumberFieldModel);
-    readonly vehicleVinField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-vin", this.vehicleSection, StringFieldModel);
-    readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-plate", this.vehicleSection, StringFieldModel);
-    readonly vehicleColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-color", this.vehicleSection, StringFieldModel);
+    readonly vehicleMakeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-make", "Make", this.vehicleSection, StringFieldModel);
+    readonly vehicleModelField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-model", "Model", this.vehicleSection, StringFieldModel);
+    readonly vehicleYearField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("vehicle-year", "Year", this.vehicleSection, NumberFieldModel);
+    readonly vehicleVinField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-vin", "VIN", this.vehicleSection, StringFieldModel);
+    readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-plate", "License Plate", this.vehicleSection, StringFieldModel);
+    readonly vehicleColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-color", "Color", this.vehicleSection, StringFieldModel);
 
     readonly secondPage: PageDefinition<SecondPageModel> = new PageDefinition<SecondPageModel>("second-page", this.formDefinition, SecondPageModel);
     readonly secondPageAgencySection: SectionDefinition<SecondPageAgencySectionModel> = new SectionDefinition<SecondPageAgencySectionModel>("agency-section", this.secondPage, SecondPageAgencySectionModel);
-    readonly secondPageAgencyNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", this.secondPageAgencySection, StringFieldModel);
-    readonly secondPageAgencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", this.secondPageAgencySection, StringFieldModel)
-    readonly secondPageAgencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", this.secondPageAgencySection, NumberFieldModel);
-    readonly secondPageAgencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", this.secondPageAgencySection, StringFieldModel);
+    readonly secondPageAgencyNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", "Agency Name", this.secondPageAgencySection, StringFieldModel);
+    readonly secondPageAgencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", "Agency ORI", this.secondPageAgencySection, StringFieldModel)
+    readonly secondPageAgencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", "Agency Code", this.secondPageAgencySection, NumberFieldModel);
+    readonly secondPageAgencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", "Agency Address", this.secondPageAgencySection, StringFieldModel);
 
     readonly violationSection: SectionDefinition<ViolationSectionModel> = new SectionDefinition<ViolationSectionModel>("violation-section", this.secondPage, ViolationSectionModel);
-    readonly violationCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-code", this.violationSection, StringFieldModel);
-    readonly violationDescriptionField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-description", this.violationSection, StringFieldModel);
+    readonly violationCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-code", "Violation Code", this.violationSection, StringFieldModel);
+    readonly violationDescriptionField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-description", "Violation Description", this.violationSection, StringFieldModel);
 }

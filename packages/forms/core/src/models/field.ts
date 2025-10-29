@@ -5,16 +5,22 @@ export type TValueType = string | number | boolean | string[] | number[] | boole
 
 export interface IField {
     readonly id?: string;
+    readonly label: string;
     readonly name: string;
     readonly value: TValueType;
+
+    readonly isEnabled?: boolean;
     readonly isDirty?: boolean;
 }
 
 export interface IFieldModel<T extends TValueType> extends IField {
-    id?: string;
-    name: string;
-    value: T;
-    isDirty?: boolean;
+    readonly id?: string;
+    readonly label: string;
+    readonly name: string;
+    readonly value: TValueType;
+
+    readonly isEnabled?: boolean;
+    readonly isDirty?: boolean;
 }
 
 /**
@@ -27,12 +33,16 @@ export interface IFieldModel<T extends TValueType> extends IField {
 export abstract class FieldModel<T extends TValueType> implements IFieldModel<T> {
     public readonly id?: string = crypto.randomUUID();
     public readonly name: string;
+    public readonly label: string;
 
     public readonly value: T;
+
+    public isEnabled?: boolean = true;
     public isDirty?: boolean = false;
 
     constructor(field: IField) {
         this.name = field.name;
+        this.label = field.label;
         this.value = <T>field.value;
     }
 
@@ -46,7 +56,6 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
      * that this method will not return `null` or `undefined`.
      */
     public getIsDirty(): boolean {
-        // It is defaulted to false, so we can safely assert non-null here.
         return this.isDirty!;
     }
 
