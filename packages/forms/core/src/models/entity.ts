@@ -127,7 +127,13 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
         if (Array.isArray(definition)) {
             return definition.map((def) => this.values.get(def)) as TValue[];
         } else {
-            return this.values.get(definition) as TValue;
+            const value = this.values.get(definition) as TValue;
+
+            if (!value) {
+                throw new Error(`A field was not found for definition with name ${definition.name} for section ${definition.parent?.name}.`);
+            }
+
+            return value;
         }
     }
 

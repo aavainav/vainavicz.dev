@@ -8,9 +8,13 @@ import {
 } from "@forms/core";
 import { DemoFormModel } from "./demo-form";
 import { FirstPageModel } from "./first-page/first-page";
+import { SecondPageModel } from "./second-page/second-page";
 import { AgencySectionModel } from "./first-page/agency-section";
 import { PersonSectionModel } from "./first-page/person-section";
 import { VehicleSectionModel } from "./first-page/vehicle-section";
+import { AgencySectionModel as SecondPageAgencySectionModel } from "./second-page/agency-section";
+import { ViolationSectionModel } from "./second-page/violation-section";
+
 
 export interface IDemoFormSchema {
     readonly name: string;
@@ -40,6 +44,18 @@ export interface IDemoFormSchema {
     readonly vehicleVinField: FieldDefinition<StringFieldModel>;
     readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel>;
     readonly vehicleColorField: FieldDefinition<StringFieldModel>;
+
+    readonly secondPage: PageDefinition<SecondPageModel>;
+
+    readonly secondPageAgencySection: SectionDefinition<SecondPageAgencySectionModel>;
+    readonly secondPageAgencyNameField: FieldDefinition<StringFieldModel>;
+    readonly secondPageAgencyOriField: FieldDefinition<StringFieldModel>;
+    readonly secondPageAgencyCodeField: FieldDefinition<NumberFieldModel>;
+    readonly secondPageAgencyAddressField: FieldDefinition<StringFieldModel>;
+
+    readonly violationSection: SectionDefinition<ViolationSectionModel>;
+    readonly violationCodeField: FieldDefinition<StringFieldModel>;
+    readonly violationDescriptionField: FieldDefinition<StringFieldModel>;
 }
 
 /**
@@ -78,4 +94,15 @@ export class DemoFormSchema implements IDemoFormSchema {
     readonly vehicleVinField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-vin", this.vehicleSection, StringFieldModel);
     readonly vehicleLicensePlateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-plate", this.vehicleSection, StringFieldModel);
     readonly vehicleColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-color", this.vehicleSection, StringFieldModel);
+
+    readonly secondPage: PageDefinition<SecondPageModel> = new PageDefinition<SecondPageModel>("second-page", this.formDefinition, SecondPageModel);
+    readonly secondPageAgencySection: SectionDefinition<SecondPageAgencySectionModel> = new SectionDefinition<SecondPageAgencySectionModel>("agency-section", this.secondPage, SecondPageAgencySectionModel);
+    readonly secondPageAgencyNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-name", this.secondPageAgencySection, StringFieldModel);
+    readonly secondPageAgencyOriField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-ori", this.secondPageAgencySection, StringFieldModel)
+    readonly secondPageAgencyCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("agency-code", this.secondPageAgencySection, NumberFieldModel);
+    readonly secondPageAgencyAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("agency-address", this.secondPageAgencySection, StringFieldModel);
+
+    readonly violationSection: SectionDefinition<ViolationSectionModel> = new SectionDefinition<ViolationSectionModel>("violation-section", this.secondPage, ViolationSectionModel);
+    readonly violationCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-code", this.violationSection, StringFieldModel);
+    readonly violationDescriptionField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-description", this.violationSection, StringFieldModel);
 }

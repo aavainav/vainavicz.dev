@@ -1,13 +1,14 @@
 import { IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
-import { FirstPageModel } from "./first-page/first-page";
 import { DemoFormSchema } from "./demo-form-schema";
+import { FirstPageModel } from "./first-page/first-page";
+import { SecondPageModel } from "./second-page/second-page";
 
 export interface IDemoForm extends IForm {
 }
 
 export interface IDemoFormModel extends IDemoForm {
     readonly firstPage: PageDefinition<FirstPageModel>;
-    //readonly secondPage: PageDefinition<FirstPageModel>;
+    readonly secondPage: PageDefinition<SecondPageModel>;
 }
 
 /**
@@ -21,18 +22,21 @@ export interface IDemoFormModel extends IDemoForm {
 export class DemoFormModel extends FormModel implements IDemoFormModel {
     private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
     public readonly firstPage: PageDefinition<FirstPageModel> = this.schema.firstPage;
-    //public readonly secondPage: PageDefinition<FirstPageModel> = this.schema.secondPage;
+    public readonly secondPage: PageDefinition<SecondPageModel> = this.schema.secondPage;
 
     /**
      * Retrieves the collection of page definitions for the first page model.
-     *
      * @returns {PageDefinition<FirstPageModel>} The page definition collection for the first page model.
      */
     public getFirstPageCollection(): PageCollection {
         return this.get<PageCollection>(this.firstPage);
     }
 
-    /* public getSecondPageCollection(): PageCollection {
+    /**
+     * Retrieves the collection of page definitions for the second page model.
+     * @returns {PageDefinition<SecondPageModel>} The page definition collection for the second page model.
+     */
+    public getSecondPageCollection(): PageCollection {
         return this.get<PageCollection>(this.secondPage);
-    } */
+    }
 }

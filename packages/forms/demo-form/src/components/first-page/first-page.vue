@@ -1,8 +1,8 @@
 <template>
     <f-page>
-        <agency-section :model="props.firstPage.getAgencySection()" />
-        <person-section :model="props.firstPage.getPersonSection()" />
-        <vehicle-section :model="props.firstPage.getVehicleSection()" />
+        <agency-section :agency-section="props.firstPage.getAgencySection()" />
+        <person-section :person-section="props.firstPage.getPersonSection()" />
+        <vehicle-section :vehicle-section="props.firstPage.getVehicleSection()" />
     </f-page>
 </template>
 
