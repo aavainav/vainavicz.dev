@@ -1,7 +1,8 @@
 import { FormCatalogBootstrapper} from "@forms/catalog";
 import { IFormModel } from "@forms/core";
-import { ServiceRegistry } from "@forms/services";
 import { FormViewerBootstrapper } from "@forms/form-viewer";
+import { ServiceRegistry } from "@forms/services";
+import { TicketBookBootstrapper } from "@forms/ticket-book";
 
 export interface IWorkbenchBootstrapperOptions {
     // TODO: Figure out how to best handle passing in available forms.
@@ -19,5 +20,6 @@ export namespace WorkbenchBootstrapper {
         // Bootstrap other packages as needed.
         await FormCatalogBootstrapper.bootstrap(); 
         await FormViewerBootstrapper.bootstrap();
+        await TicketBookBootstrapper.bootstrap();
     }
 }

@@ -8,7 +8,6 @@
 </template>
 
 <script setup lang="ts">
-// @name TicketBookItem
 import { ITicketNumber } from "../models/ticket-book";
 
 interface ITicketBookItemProps {

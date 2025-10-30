@@ -1,37 +1,68 @@
 import { IService } from "@forms/services";
-import { ITicketBook, ITicketNumber } from "../models/ticket-book";
+import { ITicketBook, ITicketNumber, TicketBook } from "../models/ticket-book";
 import { formatDate } from "../utilities/date-formatter";
 
 export interface ITicketBookService extends IService {
-    assignTicketNumber(ticketBook: ITicketBook): ITicketNumber | undefined;
+    readonly ticketBook: TicketBook;
+
+    getTicketBook(): TicketBook;
     refreshTicketBook(ticketBook: ITicketBook): Promise<void>;
     recycleTicketNumber(ticketNumber: ITicketNumber): void;
 }
 
+/**
+ * The `TicketBookService` class provides functionality for managing a ticket book,
+ * including assigning ticket numbers, refreshing the ticket book, and recycling ticket numbers.
+ * It implements the `ITicketBookService` interface.
+ */
 export class TicketBookService implements ITicketBookService {
     readonly name: string = "ticket-book-service";
+    readonly ticketBook: TicketBook;
 
-    assignTicketNumber(ticketBook: ITicketBook): ITicketNumber | undefined {
-        if (ticketBook.ticketNumbers.length === 0) {
-            console.warn("No ticket numbers available to assign.");
-            return undefined;
-        }
-        
-        return ticketBook.ticketNumbers.pop();
+    /**
+     * Initializes a new instance of the TicketBookService class.
+     *
+     * @param ticketBook - An instance of the TicketBook class used to manage ticket booking operations.
+     */
+    constructor(ticketBook: TicketBook) {
+        this.ticketBook = ticketBook;
     }
 
-    async refreshTicketBook(ticketBook: ITicketBook): Promise<void> {       
-        console.log("Refreshing ticket book:", ticketBook);
+    /**
+     * Retrieves the current instance of the TicketBook.
+     * 
+     * @returns {TicketBook} The initialized TicketBook instance.
+     * @throws {Error} If the TicketBook instance is not initialized.
+     */
+    getTicketBook(): TicketBook {
+        if (!this.ticketBook) {
+            throw new Error("TicketBook is not initialized.");
+        }
         
-        const ticketCount = ticketBook.ticketNumbers.length;
-        const amountToFetch = ticketBook.size - ticketCount;
+        return this.ticketBook;
+    }
+
+    /**
+     * Refreshes the ticket book by adding new ticket numbers until the ticket book reaches its specified size.
+     * This method simulates asynchronous fetching of ticket numbers, with a delay for each new ticket added.
+     *
+     * @param ticketBook - The ticket book object to be refreshed. It contains the current list of ticket numbers
+     * and the desired size of the ticket book.
+     * 
+     * @returns A promise that resolves once the ticket book has been refreshed.
+     */
+    async refreshTicketBook(): Promise<void> {
+        console.log("Refreshing ticket book:", this.ticketBook);
+        
+        const ticketCount = this.ticketBook.ticketNumbers.length;
+        const amountToFetch = this.ticketBook.size - ticketCount;
 
         for (let i = 0; i < amountToFetch; i++) {
-            if (ticketBook.ticketNumbers.length >= ticketBook.size) break;
+            if (this.ticketBook.ticketNumbers.length >= this.ticketBook.size) break;
 
             // Simulate async fetching of numbers.
             await new Promise((resolve) => setTimeout(resolve, 1000));
-            ticketBook.ticketNumbers.push({ 
+            this.ticketBook.ticketNumbers.push({ 
                 id: crypto.randomUUID(),
                 prefix: `TICKET-`,
                 number: `${Math.floor(Math.random() * 10000)}`,
@@ -40,7 +71,7 @@ export class TicketBookService implements ITicketBookService {
             });
         }
 
-        console.log("Ticket book refreshed:", ticketBook);
+        console.log("Ticket book refreshed:", this.ticketBook);
 
         return Promise.resolve();
     }

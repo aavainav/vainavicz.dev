@@ -1,9 +1,9 @@
 <template>
     <div id="ticket-book-dui-tab-content">
-        <span>Next available ticket: {{ ticketBookStore.getNextAvailableTicketNumber?.formattedNumber }}</span>
-        <ul v-if="ticketBookStore.getTicketCount > 0" class="list-group">
-            <TicketBookItem 
-                v-for="(ticketNumber, index) in ticketBookStore.getTicketBook.ticketNumbers" 
+        <!-- <span>Next available ticket: {{ ticketBookStore.getNextAvailableTicketNumber?.formattedNumber }}</span> -->
+        <ul v-if="ticketBook.ticketNumbers.length > 0" class="list-group">
+            <ticket-book-item
+                v-for="(ticketNumber, index) in ticketBook.ticketNumbers" 
                 :key="index" 
                 :ticket-number="ticketNumber"
             />
@@ -13,9 +13,11 @@
 </template>
 
 <script setup lang="ts">
-// @name TicketBookDuiTabContent
-import { useTicketBookStore } from "../stores/ticket-book";
+import { ServiceRegistry } from "@forms/services";
+import { TicketBookService } from "../services/ticket-book-service";
 import TicketBookItem from "./ticket-book-item.vue";
 
-const ticketBookStore = useTicketBookStore();
+const serviceRegistry = ServiceRegistry.get();
+const ticketBookService = serviceRegistry.getService<TicketBookService>("ticket-book-service");
+const ticketBook = ticketBookService.getTicketBook();
 </script>

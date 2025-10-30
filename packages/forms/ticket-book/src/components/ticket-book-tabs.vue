@@ -3,28 +3,28 @@
         <ul class="nav nav-tabs">
             <li class="nav-item">
                 <button
-                    class="nav-link"
-                    :class="{ 'active': ticketBookStore.getActiveTab === TicketBookType.Traffic }"
+                    class="nav-link rounded-0"
+                    :class="{ 'active': activeTab === TicketBookType.Traffic }"
                     aria-current="page"
-                    @click.prevent="ticketBookStore.setActiveTab(TicketBookType.Traffic)">
+                    @click.prevent="activeTab = TicketBookType.Traffic">
                         <i class="bi bi-car-front"></i>
                 </button>
             </li>
             <li class="nav-item">
                 <button 
-                    class="nav-link" 
-                    :class="{ 'active': ticketBookStore.getActiveTab === TicketBookType.Warning }"
+                    class="nav-link rounded-0" 
+                    :class="{ 'active': activeTab === TicketBookType.Warning }"
                     aria-current="page"
-                    @click.prevent="ticketBookStore.setActiveTab(TicketBookType.Warning)">
+                    @click.prevent="activeTab = TicketBookType.Warning">
                         <i class="bi bi-exclamation-triangle"></i>
                 </button>
             </li>
             <li class="nav-item">
                 <button 
-                    class="nav-link" 
-                    :class="{ 'active': ticketBookStore.getActiveTab === TicketBookType.Dui }"
+                    class="nav-link rounded-0" 
+                    :class="{ 'active': activeTab === TicketBookType.Dui }"
                     aria-current="page"
-                    @click.prevent="ticketBookStore.setActiveTab(TicketBookType.Dui)">
+                    @click.prevent="activeTab = TicketBookType.Dui">
                         <i class="bi bi-capsule-pill"></i>
                 </button>
             </li>
@@ -34,20 +34,17 @@
 </template>
 
 <script setup lang="ts">
-// @name NcicSearchTabs
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { TicketBookType } from "../models/ticket-book";
 
 import TicketBookTrafficTabContent from "./ticket-book-traffic-tab-content.vue";
 import TicketBookWarningTabContent from "./ticket-book-warning-tab-content.vue";
 import TicketBookDuiTabContent from "./ticket-book-dui-tab-content.vue";
 
-import { useTicketBookStore } from "../stores/ticket-book";
-
-const ticketBookStore = useTicketBookStore();
+const activeTab = ref<TicketBookType>(TicketBookType.Traffic);
 
 const activeTabComponent = computed(() => {
-    switch (ticketBookStore.getActiveTab) {
+    switch (activeTab.value) {
         case TicketBookType.Traffic:
             return TicketBookTrafficTabContent;
         case TicketBookType.Warning:
