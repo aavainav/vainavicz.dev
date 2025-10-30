@@ -39,6 +39,12 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public version: string = "";
     public type: TFormType = "none";
     
+    constructor() {
+        super();
+        
+        
+    }
+
     /**
      * Initializes the form by processing its definitions and creating pages
      * for any definitions that are instances of `PageDefinition`.

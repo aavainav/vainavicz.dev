@@ -43,6 +43,7 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     constructor(field: IField) {
         this.name = field.name;
         this.label = field.label;
+        
         this.value = <T>field.value;
     }
 
@@ -57,6 +58,15 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
      */
     public getIsDirty(): boolean {
         return this.isDirty!;
+    }
+
+    /**
+     * Determines whether the field's value is considered empty.
+     * 
+     * @returns {boolean} `true` if the field's value is `null`, `undefined`, or an empty string; otherwise, `false`.
+     */
+    public getIsEmpty(): boolean {
+        return this.value === null || this.value === undefined || this.value === "";
     }
 
     /**

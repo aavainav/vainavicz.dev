@@ -1,4 +1,4 @@
-import { FieldType, FieldTypeMap, IField } from "../field";
+import { IField } from "../field";
 
 export enum RuleViolationSeverity {
     Error = 0,
@@ -6,7 +6,8 @@ export enum RuleViolationSeverity {
 }
 
 export interface IRuleViolation {
-    readonly field: IField<FieldTypeMap[FieldType]>;
+    readonly field: IField;
+    
     readonly message: string;
     readonly severity: RuleViolationSeverity;
 }
