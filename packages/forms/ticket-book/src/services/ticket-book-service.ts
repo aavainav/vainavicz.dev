@@ -1,5 +1,5 @@
 import { IService } from "@forms/services";
-import { ITicketBook, ITicketNumber, TicketBook } from "../models/ticket-book";
+import { ITicketBook, ITicketNumber, TicketBook, TicketNumberType } from "../models/ticket-book";
 import { formatDate } from "../utilities/date-formatter";
 
 export interface ITicketBookService extends IService {
@@ -54,22 +54,23 @@ export class TicketBookService implements ITicketBookService {
     async refreshTicketBook(): Promise<void> {
         console.log("Refreshing ticket book:", this.ticketBook);
         
-        const ticketCount = this.ticketBook.ticketNumbers.length;
-        const amountToFetch = this.ticketBook.size - ticketCount;
+        this.ticketBook.ticketNumbers.forEach((set, type) => {
+            const amountToFetch = set.size - set.numbers.length;
 
-        for (let i = 0; i < amountToFetch; i++) {
-            if (this.ticketBook.ticketNumbers.length >= this.ticketBook.size) break;
+            for (let i = 0; i < amountToFetch; i++) {
+                if (set.numbers.length >= set.size) break;
 
-            // Simulate async fetching of numbers.
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            this.ticketBook.ticketNumbers.push({ 
-                id: crypto.randomUUID(),
-                prefix: `TICKET-`,
-                number: `${Math.floor(Math.random() * 10000)}`,
-                formattedNumber: `TICKET-${Math.floor(Math.random() * 10000)}`,  
-                expirationDate: formatDate(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000))
-            });
-        }
+                // Remove prefix after implementation.
+                const typePrefix = TicketNumberType[type].substring(0, 3).toUpperCase();
+
+                this.ticketBook.addTicketNumber(type, {
+                    prefix: typePrefix,
+                    number: `${Math.floor(Math.random() * 10000)}`,
+                    formattedNumber: `${typePrefix}-${Math.floor(Math.random() * 10000)}`,
+                    expirationDate: formatDate(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000))
+                });
+            }
+        });
 
         console.log("Ticket book refreshed:", this.ticketBook);
 

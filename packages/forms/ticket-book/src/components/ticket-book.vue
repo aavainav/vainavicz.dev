@@ -10,28 +10,25 @@
             </div>
         </div>
         <div class="card-footer border-dark text-muted">
-            <button                 
-                class="btn btn-primary" 
-                :disabled="!ticketBook.isBelowThreshold"
-                @click="ticketBookService.refreshTicketBook()">
-                    Refresh Ticket Book
-            </button>
+            <!-- TODO: Add footer content -->
+             Placeholder
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ServiceRegistry } from "@forms/services";
-import { TicketBookService } from "../services/ticket-book-service";
+/* import { ServiceRegistry } from "@forms/services";
+import { TicketBookService } from "../services/ticket-book-service"; */
 import TicketBookTabs from "./ticket-book-tabs.vue";
 
-const serviceRegistry = ServiceRegistry.get();
+/* const serviceRegistry = ServiceRegistry.get();
 const ticketBookService = serviceRegistry.getService<TicketBookService>("ticket-book-service");
-const ticketBook = ticketBookService.getTicketBook();
+const ticketBook = ticketBookService.getTicketBook(); */
 </script>
 
 <style scoped>
 #ticket-book {
     max-height: 300px;
+    max-width: 400px;
 }
 </style>

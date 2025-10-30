@@ -22,7 +22,6 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
         "copy-css": "copyfiles -u 1 ./src/themes/*.css dist",
         "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
-        "test": "vitest --environment jsdom",
         "vite-build": "vue-tsc -b . && vite build"
     },
     "dependencies": {
@@ -37,8 +36,6 @@
         "@types/node": "^24.3.1",
         "@vitejs/plugin-vue": "^6.0.1",
         "@vue/test-utils": "^2.4.6",
-        "copyfiles": "^2.1.0",
-        "jsdom": "^26.1.0",
-        "vitest": "^3.2.4"
+        "copyfiles": "^2.1.0"
     }
 }
