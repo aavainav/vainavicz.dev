@@ -1,12 +1,15 @@
 import { FormCatalogBootstrapper} from "@forms/catalog";
 import { IFormModel } from "@forms/core";
 import { FormViewerBootstrapper } from "@forms/form-viewer";
+import { NcicBootstrapper } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/services";
 import { TicketBookBootstrapper } from "@forms/ticket-book";
 
 export interface IWorkbenchBootstrapperOptions {
     // TODO: Figure out how to best handle passing in available forms.
-    readonly availableForms?: IFormModel[]; 
+    readonly availableForms?: IFormModel[];
+    readonly useNcic: boolean;
+    readonly useTicketBook: boolean;
 }
 
 export namespace WorkbenchBootstrapper {
@@ -17,9 +20,12 @@ export namespace WorkbenchBootstrapper {
         // Create the service registry.
         ServiceRegistry.create();
 
-        // Bootstrap other packages as needed.
+        // Core packages bootstrapped first.
         await FormCatalogBootstrapper.bootstrap(); 
         await FormViewerBootstrapper.bootstrap();
-        await TicketBookBootstrapper.bootstrap();
+
+        // Optional packages based on workbench needs.
+        if (options.useNcic) await NcicBootstrapper.bootstrap();
+        if (options.useTicketBook) await TicketBookBootstrapper.bootstrap();
     }
 }

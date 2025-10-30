@@ -1,12 +1,11 @@
 <template>
     <div id="ncic-search-window">
-        <NcicSearchTabs />
-        <NcicSearchResults />
+        <ncic-search-tabs />
+        <ncic-search-results />
     </div>
 </template>
 
 <script setup lang="ts">
-// @name NcicSearchWindow
 import NcicSearchTabs from "./ncic-search-tabs.vue";
 import NcicSearchResults from "./ncic-search-results.vue";
 

@@ -20,7 +20,6 @@
 </template>
 
 <script setup lang="ts">
-// @name NcicSearchResultItem
 import { INcicDataItem, NcicDataItemType } from '../models/ncic-data-item';
 
 interface INcicSearchResultItemProps {

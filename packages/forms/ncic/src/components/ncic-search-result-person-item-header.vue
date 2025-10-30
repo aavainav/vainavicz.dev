@@ -8,7 +8,6 @@
 <script setup lang="ts">
 import { IPersonData } from '../models/data/person-data';
 
-// @name NcicSearchResultPersonItemHeader
 interface INcicSearchResultPersonItemHeaderProps {
     personData: IPersonData;
 }

@@ -10,7 +10,6 @@
 <script setup lang="ts">
 import { IVehicleData } from '../models/data/vehicle-data';
 
-// @name NcicSearchResultVehicleItemContent
 interface INcicSearchResultVehicleItemContentProps {
     vehicleData: IVehicleData;
 }

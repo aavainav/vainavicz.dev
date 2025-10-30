@@ -25,7 +25,6 @@
 </template>
 
 <script setup lang="ts">
-// @name NcicSearchTabs
 import { computed } from "vue";
 import { NcicSearchType } from "../models/ncic-data-search";
 import NcicSearchPersonForm from "./ncic-search-person-form.vue";

@@ -10,7 +10,6 @@
 <script setup lang="ts">
 import { IPersonData } from '../models/data/person-data';
 
-// @name NcicSearchResultPersonItemContent
 interface INcicSearchResultPersonItemContentProps {
     personData: IPersonData;
 }
