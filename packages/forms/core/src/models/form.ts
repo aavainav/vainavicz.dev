@@ -4,6 +4,8 @@ import { PageModel } from "./page";
 import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
 import { ISchema } from "./schema";
+import { RuleCollection } from "./validation/rule-collection";
+import { RulesManager } from "./validation/rules-manager";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";
@@ -20,8 +22,14 @@ export interface IFormModel extends IEntity<PageDefinition> {
     readonly description?: string;
     readonly version: string;
     readonly type: TFormType;
+    readonly rulesManager: RulesManager;
 
     initialize(): Promise<void>;
+    addPage(page: PageModel, pageDefinition: PageDefinition): void;
+    get<TPage>(pageDefinition: PageDefinition): TPage;
+    addRuleCollection(ruleCollection: RuleCollection): void;
+    getRulesManager(): RulesManager;
+    getRuleCollection(): RuleCollection;
 }
 
 /**
@@ -36,14 +44,10 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public static readonly schema: Map<string, ISchema> = new Map<string, ISchema>();
     public name: string;
     public description?: string;
-    public version: string = "";
+    public version: string = "2000";
     public type: TFormType = "none";
-    
-    constructor() {
-        super();
-        
-        
-    }
+
+    public rulesManager: RulesManager = new RulesManager(this, this.getRuleCollection());
 
     /**
      * Initializes the form by processing its definitions and creating pages
@@ -90,6 +94,35 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      */
     public get<TPage>(pageDefinition: PageDefinition): TPage {
         return super.get<TPage>(pageDefinition);
+    }
+
+    /**
+     * Adds a collection of rules to the rules manager.
+     *
+     * @param ruleCollection - The collection of rules to be added.
+     */
+    public addRuleCollection(ruleCollection: RuleCollection): void {
+        this.rulesManager.addRuleCollection(ruleCollection);
+    }
+
+    /**
+     * Retrieves the instance of the `RulesManager` associated with this form.
+     * The `RulesManager` is responsible for managing and validating the rules
+     * applied to the form fields.
+     *
+     * @returns {RulesManager} The `RulesManager` instance for this form.
+     */
+    public getRulesManager(): RulesManager {
+        return this.rulesManager;
+    }
+
+    /**
+     * Retrieves the collection of rules associated with this form.
+     *
+     * @returns {RuleCollection} The collection of rules.
+     */
+    public getRuleCollection(): RuleCollection {
+        throw new Error("getRuleCollection() should be implemented in subclasses.");
     }
 
     /**

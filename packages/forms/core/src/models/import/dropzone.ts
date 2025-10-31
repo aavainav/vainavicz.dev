@@ -8,7 +8,15 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     onDrop(event: DragEvent): void;
 }
 
-export default abstract class Dropzone<T = IImportablePerson | IImportableVehicle> implements IDropzone<T> {
+/**
+ * Represents an abstract base class for a dropzone, which handles drag-and-drop functionality
+ * for a specific type of importable item.
+ *
+ * @template T - The type of item that can be handled by the dropzone. Defaults to `IImportablePerson | IImportableVehicle`.
+ * 
+ * @implements IDropzone<T>
+ */
+export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> implements IDropzone<T> {
     readonly id: string;
     abstract readonly type: T;
 

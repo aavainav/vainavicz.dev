@@ -41,6 +41,9 @@ export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
+export type { IRuleViolation } from "./models/validation/rule-violation";
+export type { IRulesManager } from "./models/validation/rules-manager";
+
 export type { ISchema } from "./models/schema";
 
 export type { IFormFactory } from "./services/form-factory";
@@ -60,8 +63,14 @@ export { SectionDefinition } from "./models/section-definition";
 export { PageDefinition } from "./models/page-definition";
 export { FormDefinition } from "./models/form-definition";
 
+export { RuleCollection } from "./models/validation/rule-collection";
+export { RulesManager } from "./models/validation/rules-manager";
+
+export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
+export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
+
 export { FormFactory } from "./services/form-factory";
 
 import "./themes/theme.css";
 import "./themes/day-theme.css";
-import "./themes/night-theme.css";  
+import "./themes/night-theme.css";

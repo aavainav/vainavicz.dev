@@ -4,18 +4,18 @@
             <li class="nav-item">
                 <button
                     class="nav-link"
-                    :class="{ 'active': ncicStore.getActiveTab === NcicSearchType.Person }"
+                    :class="{ 'active': activeTab === NcicSearchType.Person }"
                     aria-current="page"
-                    @click.prevent="ncicStore.setActiveTab(NcicSearchType.Person)">
+                    @click.prevent="activeTab = NcicSearchType.Person">
                         <i class="bi bi-person-vcard"></i>
                 </button>
             </li>
             <li class="nav-item">
                 <button 
                     class="nav-link" 
-                    :class="{ 'active': ncicStore.getActiveTab === NcicSearchType.Vehicle }"
+                    :class="{ 'active': activeTab === NcicSearchType.Vehicle }"
                     aria-current="page"
-                    @click.prevent="ncicStore.setActiveTab(NcicSearchType.Vehicle)">
+                    @click.prevent="activeTab = NcicSearchType.Vehicle">
                         <i class="bi bi-truck"></i>
                 </button>
             </li>
@@ -25,17 +25,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { NcicSearchType } from "../models/ncic-data-search";
+
 import NcicSearchPersonForm from "./ncic-search-person-form.vue";
 import NcicSearchVehicleForm from "./ncic-search-vehicle-form.vue";
 
-import { useNcicStore } from "../stores/ncic";
-
-const ncicStore = useNcicStore();
+const activeTab = ref<NcicSearchType>(NcicSearchType.Person);
 
 const activeTabComponent = computed(() => {
-    switch (ncicStore.getActiveTab) {
+    switch (activeTab.value) {
         case NcicSearchType.Person:
             return NcicSearchPersonForm;
         case NcicSearchType.Vehicle:

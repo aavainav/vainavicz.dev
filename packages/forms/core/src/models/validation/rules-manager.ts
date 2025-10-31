@@ -1,23 +1,15 @@
 import { IForm } from "../../models/form";
-import { IRule } from "./rule";
-import { IRuleViolation } from "./rule-violation";
-
-export interface IRulesCollection {
-    [key: string]: IRule;
-}
+import { RuleCollection } from "./rule-collection";
+import { ViolationCollection } from "./violation-collection";
 
 export interface IRulesManager {
     readonly form: IForm;
-    readonly violations: Array<IRuleViolation>;
-    readonly rules: Array<IRule>;
+    readonly violationCollection: ViolationCollection;
+    readonly ruleCollection: RuleCollection;
 
-    //addViolations(violations: Array<IRuleViolation>): void;
-    //clearViolations(): void;
-    //getViolations(): Array<IRuleViolation>;
-    //getViolationsByFieldId(id: string): Array<IRuleViolation>;
-    //hasViolations(field: IField<any>): boolean;
+    addRuleCollection(ruleCollection: RuleCollection): void;
+    getRuleCollection(): RuleCollection;
     validate(): void;
-    //verify(field: IField<any>, violations: Array<IRuleViolation>): void;
 }
 
 /**
@@ -27,70 +19,49 @@ export interface IRulesManager {
  *
  * @implements {IRulesManager}
  */
-export default class RulesManager implements IRulesManager {
+export class RulesManager implements IRulesManager {
     readonly form: IForm;
-    readonly violations: Array<IRuleViolation>;
-    readonly rules: Array<IRule>;
+
+    readonly violationCollection: ViolationCollection;
+    readonly ruleCollection: RuleCollection;
 
     /**
-     * Initializes a new instance of the RulesManager class.
+     * Creates an instance of the RulesManager class.
      *
-     * @param form - The form instance to which the rules manager is associated.
+     * @param form - The form instance that the rules manager will operate on.
+     * @param ruleCollection - A collection of validation rules to be managed.
      */
-    constructor(form: IForm) {
+    constructor(form: IForm, ruleCollection: RuleCollection) {
         this.form = form;
-
-        this.violations = [];
-        this.rules = [];
-    }
-/* 
-    addViolations(violations: Array<IRuleViolation>): void {
-        // Only add violations that do not already exist.
-        violations.forEach(violation => {
-            const exists = this.violations.some(existing => existing.field.id === violation.field.id);
-            if (!exists) {
-                this.violations.push(violation);
-            }
-        });
+ 
+        this.violationCollection = new ViolationCollection();
+        this.ruleCollection = ruleCollection;
     }
 
-    clearViolations(): void {
-        this.violations.splice(0, this.violations.length);
+    /**
+     * Adds a collection of validation rules to the current rules manager.
+     *
+     * @param ruleCollection - The collection of validation rules to be added.
+     */
+    public addRuleCollection(ruleCollection: RuleCollection): void {
+        this.ruleCollection.addRuleCollection(ruleCollection);
     }
 
-    getViolations(): Array<IRuleViolation> { 
-        return this.violations;
+    /**
+     * Retrieves the collection of validation rules managed by this instance.
+     *
+     * @returns {RuleCollection} The collection of validation rules.
+     */
+    public getRuleCollection(): RuleCollection {
+        return this.ruleCollection;
     }
 
-    getViolationsByFieldId(id: string): Array<IRuleViolation> {
-        return this.violations
-            .filter(violation => violation.field.id === id)
-            .sort((a, b) => a.severity - b.severity);
+    /**
+     * Validates the rules in the rule collection.
+     * This method triggers the validation logic for all the rules
+     * managed by the `ruleCollection` instance.
+     */
+    public validate(): void {
+        this.ruleCollection.validate();
     }
-
-    hasViolations(field: IField<FieldTypeMap[FieldType]>): boolean {
-        return this.violations.some(violation => violation.field.id === field.id);
-    }
- */
-    validate(): void {
-        // To be implemented in the future.
-    }
-
-    /* verify(field: IField<FieldTypeMap[FieldType]>, violations: Array<IRuleViolation>): void {
-        for (let i = this.violations.length - 1; i >= 0; i--) {
-            const violation = this.violations[i];
-            if (violation.field.id === field.id &&
-                !violations.some(newViolation => newViolation.field.id === violation.field.id && newViolation.message === violation.message)) {
-                this.violations.splice(i, 1);
-            }
-        }
-
-        violations.forEach(newViolation => {
-            const exists = this.violations.some(existing =>
-                existing.field.id === newViolation.field.id && existing.message === newViolation.message);
-            if (!exists) {
-                this.addViolations([newViolation]);
-            }
-        });
-    } */
 }
