@@ -4,21 +4,21 @@
             <li class="nav-item" v-for="type in ticketBook.getTicketNumberTypes()" :key="type">
                 <button
                     class="nav-link rounded-0"
-                    :class="{ 'active': activeTab === type }"
+                    :class="{ 'active': activeTicketNumberType === type }"
                     aria-current="page"
-                    @click.prevent="activeTab = type">
+                    @click.prevent="activeTicketNumberType = type">
                         <i class="bi" :class="getTabIcon(type)"></i>
                 </button>
             </li>
         </ul>
         <div class="mt-3">
-            <ticket-book-tab-content :type="activeTab" />
+            <ticket-book-tab-content :type="activeTicketNumberType" :ticketNumberSet="ticketNumberSet" />
         </div>
     </div>  
-</template>
+</template> 
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { ServiceRegistry } from "@forms/services";
 import { TicketNumberType } from "../models/ticket-book";
 import { TicketBookService } from "../services/ticket-book-service";
@@ -29,7 +29,9 @@ const serviceRegistry = ServiceRegistry.get();
 const ticketBookService = serviceRegistry.getService<TicketBookService>("ticket-book-service");
 const ticketBook = ticketBookService.getTicketBook();
 
-const activeTab = ref<TicketNumberType>(TicketNumberType.Traffic);
+// TODO: What if an agency doesn't use traffic numbers? This currently sets the default to traffic.
+const activeTicketNumberType = ref<TicketNumberType>(TicketNumberType.Traffic);
+const ticketNumberSet = computed(() => ticketBook.getTicketNumberSetByType(activeTicketNumberType.value));
 
 const getTabIcon = (type: TicketNumberType): string | null => {
     switch (type) {
@@ -40,6 +42,7 @@ const getTabIcon = (type: TicketNumberType): string | null => {
         case TicketNumberType.Dui:
             return "bi-capsule-pill";
         default:
+            // TODO: handle a default icon.
             console.warn("No active tab component found");
             return null;
     }
