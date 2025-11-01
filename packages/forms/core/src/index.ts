@@ -41,6 +41,7 @@ export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
+export type { IRule, Rule } from "./models/validation/rule";
 export type { IRuleViolation } from "./models/validation/rule-violation";
 export type { IRulesManager } from "./models/validation/rules-manager";
 

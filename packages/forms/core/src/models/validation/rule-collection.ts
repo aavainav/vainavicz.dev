@@ -15,6 +15,15 @@ export abstract class RuleCollection implements IRuleCollection {
     private rules: Array<Rule> = [];
 
     /**
+     * Creates an instance of the RuleCollection class.
+     *
+     * @param rules - An array of `Rule` objects to initialize the collection with.
+     */
+    constructor(rules: Array<Rule>) {
+        this.rules.push(...rules);
+    }
+
+    /**
      * Adds a validation rule to the collection.
      *
      * @param rule - The validation rule to be added.

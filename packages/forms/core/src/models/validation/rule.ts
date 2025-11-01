@@ -1,8 +1,11 @@
 import { IRuleViolation, RuleViolationSeverity } from "./rule-violation";
 
 export interface IRule {
+    readonly name: string;
     readonly message: string;
-    readonly severity: RuleViolationSeverity
+    readonly severity: RuleViolationSeverity;
+
+    validate(value: any): Array<IRuleViolation>;
 }
 
 /**
