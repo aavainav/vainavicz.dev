@@ -1,5 +1,5 @@
 <template>
-    <f-form :model="props.model">
+    <f-form :form="props.form">
         <f-page form-type="crash">
             <f-border class="p-2 mb-2">
                 <span class="mb-1 fw-bold fst-italic">Input</span>
@@ -129,11 +129,11 @@ import { ComponentDemoModel } from "../models/component-demo-model";
 import { ComponentDemoPage } from "../models/component-demo-page";
 
 interface IComponentDemoProps {
-    model: ComponentDemoModel;
+    form: ComponentDemoModel;
 }
 
 const props = defineProps<IComponentDemoProps>();
-const form = props.model;
+const form = props.form;
 const page = form.getPage1Collection().getFirstPage<ComponentDemoPage>();
 const section = page.getSection1();
 const inputField = section.getInputField1();

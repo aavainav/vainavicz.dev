@@ -1,6 +1,6 @@
 <template>
     <ul class="list-group list-group-flush">
-        <ViolationDetails
+        <violation-details
             v-if="violations && violations.length > 0" 
             v-for="(violation, index) in violations" 
             :key="index"
@@ -10,10 +10,15 @@
 </template>
 
 <script setup lang="ts">
-// @name ViolationHelper
-import { useFormStore } from "@forms/core";
+import { FormModel } from "@forms/core";
 import ViolationDetails from "./violation-details.vue";
 
-const formStore = useFormStore();
-const violations = formStore.getRulesManager?.getViolations();
+interface IViolationHelperProps {
+    form: FormModel;
+}
+
+const props = defineProps<IViolationHelperProps>();
+
+const rulesManager = props.form.getRulesManager();
+const violations = rulesManager.getViolationCollection().getViolations();
 </script>

@@ -5,7 +5,7 @@ import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, Form
 import { DemoFormSchema } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
-    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ model: FormModel, component: Component }> {
+    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ form: FormModel, component: Component }> {
         if (!isValidConstructor(catalogItem.ctor)) {
             throw new Error("Catalog item constructor is not a valid EntityConstructor.");
         }
@@ -18,7 +18,7 @@ export namespace FormViewerInitializer {
         FormModel.registerSchema(schema.name, schema);
         const form = formFactory.createForm();
 
-        return { model: form, component: await catalogItem.component() };
+        return { form: form, component: await catalogItem.component() };
     }
 }
 

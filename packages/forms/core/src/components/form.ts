@@ -8,12 +8,12 @@ export default defineComponent({
         FFormStackPanel
     },
     props: {
-        model: { type: Object as PropType<FormModel>, required: true }
+        form: { type: Object as PropType<FormModel>, required: true }
     },
     setup(props, context) {
         const children: VNodeArrayChildren = context.slots.default && context.slots.default() || [];
 
-        const formType = props.model.type;
+        const formType = props.form.type;
         const formTypeClass = computed(() => formType === "citation" ? "citation" : "crash");
 
         children.push(h(FFormStackPanel, { class: formTypeClass.value, direction: "vertical" }));

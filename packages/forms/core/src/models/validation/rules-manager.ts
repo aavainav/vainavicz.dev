@@ -10,6 +10,7 @@ export interface IRulesManager {
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRuleCollection(): RuleCollection;
     validate(): void;
+    getViolationCollection(): ViolationCollection;
 }
 
 /**
@@ -63,5 +64,14 @@ export class RulesManager implements IRulesManager {
      */
     public validate(): void {
         this.ruleCollection.validate();
+    }
+
+    /**
+     * Retrieves the collection of validation rule violations.
+     *
+     * @returns {ViolationCollection} The collection of violations.
+     */
+    public getViolationCollection(): ViolationCollection {
+        return this.violationCollection;
     }
 }

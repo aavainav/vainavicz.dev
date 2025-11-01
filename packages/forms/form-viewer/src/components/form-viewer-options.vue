@@ -13,7 +13,7 @@
         <!-- TODO: Make options dynamic -->
         <!-- TODO: This dropdown seems to not work with the tooltip functionality added. -->
         <ul class="dropdown-menu">
-            <li><a class="dropdown-item" role="button" @click="() => null">Log JSON</a></li>
+            <li><a class="dropdown-item" role="button" @click="() => console.log(JSON.stringify(props.form))">Log JSON</a></li>
             <li><a class="dropdown-item" role="button" @click="null">Validate</a></li>
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
                 <a
@@ -28,14 +28,13 @@
 </template>
 
 <script setup lang="ts">
-// @name FormViewerOptions
-import { FormModel} from "@forms/core";
+import { FormModel } from "@forms/core";
 
 import DayNightModeButton from "./day-night-mode-button.vue";
 import TicketBookButton from "./ticket-book-button.vue";
 
 interface IFormOptionsProps {
-    model: FormModel;
+    form: FormModel;
 }
 
 const props = defineProps<IFormOptionsProps>();
