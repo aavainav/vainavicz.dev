@@ -11,7 +11,7 @@
         "strict": true,
         "stripInternal": true,
         "moduleResolution": "bundler",
-        "module": "commonjs",
+        "module": "es2015",
         "target": "esnext",
         "lib": ["dom", "esnext"]
     }

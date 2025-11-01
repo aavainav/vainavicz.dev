@@ -83,17 +83,17 @@ export class ServiceRegistry implements IServiceRegistry {
     }
 
     /**
-     * Creates and returns a singleton instance of the `ServiceRegistry` class.
-     * If the instance does not already exist, it initializes a new one.
-     *
-     * @returns {ServiceRegistry} The singleton instance of the `ServiceRegistry`.
+     * Creates a new instance of the `ServiceRegistry` class.
+     * 
+     * @throws {Error} If the `ServiceRegistry` instance has already been created.
+     * @returns {ServiceRegistry} A new instance of the `ServiceRegistry`.
      */
     public static create(): ServiceRegistry {
-        if (!ServiceRegistry.instance) {
-            ServiceRegistry.instance = new ServiceRegistry();
+        if (ServiceRegistry.instance) {
+            throw new Error("ServiceRegistry has already been created. Use get() to retrieve the instance.");
         }
 
-        return ServiceRegistry.instance;
+        return new ServiceRegistry();
     }
 
     /**

@@ -32,6 +32,17 @@ export interface ICitation {
     readonly violatorCity: string;
     readonly violatorState: string;
     readonly violatorZip: string;
+    readonly ownerFirstName?: string;
+    readonly ownerLastName?: string;
+    readonly ownerMiddleName?: string;
+    readonly ownerStreet?: string;
+    readonly ownerCity?: string;
+    readonly ownerState?: string;
+    readonly ownerZip?: string;
+    readonly vehicleMake?: string;
+    readonly vehicleModel?: string;
+    readonly vehicleYear?: number;
+    readonly vehicleColor?: string;   
     readonly violations: IViolation[];
     [key: string]: any;
 }

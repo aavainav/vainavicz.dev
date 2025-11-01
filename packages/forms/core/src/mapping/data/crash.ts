@@ -22,6 +22,17 @@ interface IUnit {
     readonly driverDateOfBirth?: string;
     readonly driverAge?: number;
     readonly driverGender?: string;
+    readonly ownerFirstName?: string;
+    readonly ownerLastName?: string;
+    readonly ownerMiddleName?: string;
+    readonly ownerStreet?: string;
+    readonly ownerCity?: string;
+    readonly ownerState?: string;
+    readonly ownerZip?: string;
+    readonly vehicleMake?: string;
+    readonly vehicleModel?: string;
+    readonly vehicleYear?: number;
+    readonly vehicleColor?: string; 
     readonly passengers: IPassenger[];
     [key: string]: any;
 }

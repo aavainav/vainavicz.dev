@@ -73,6 +73,8 @@ export { RequiredFieldRule } from "./models/validation/rules/required-field-rule
 
 export { FormFactory } from "./services/form-factory";
 
+export { CoreBootstrapper } from "./bootstrapper";
+
 import "./themes/theme.css";
 import "./themes/day-theme.css";
 import "./themes/night-theme.css";

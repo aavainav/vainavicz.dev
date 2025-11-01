@@ -1,5 +1,5 @@
 import { FormCatalogBootstrapper} from "@forms/catalog";
-import { IFormModel } from "@forms/core";
+import { IFormModel, CoreBootstrapper } from "@forms/core";
 import { FormViewerBootstrapper } from "@forms/form-viewer";
 import { NcicBootstrapper } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/services";
@@ -21,6 +21,7 @@ export namespace WorkbenchBootstrapper {
         ServiceRegistry.create();
 
         // Core packages bootstrapped first.
+        await CoreBootstrapper.bootstrap();
         await FormCatalogBootstrapper.bootstrap(); 
         await FormViewerBootstrapper.bootstrap();
 
