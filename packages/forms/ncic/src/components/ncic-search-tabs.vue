@@ -3,7 +3,7 @@
         <ul class="nav nav-tabs">
             <li class="nav-item">
                 <button
-                    class="nav-link"
+                    class="nav-link rounded-0"
                     :class="{ 'active': activeTab === NcicSearchType.Person }"
                     aria-current="page"
                     @click.prevent="activeTab = NcicSearchType.Person">
@@ -12,7 +12,7 @@
             </li>
             <li class="nav-item">
                 <button 
-                    class="nav-link" 
+                    class="nav-link rounded-0" 
                     :class="{ 'active': activeTab === NcicSearchType.Vehicle }"
                     aria-current="page"
                     @click.prevent="activeTab = NcicSearchType.Vehicle">

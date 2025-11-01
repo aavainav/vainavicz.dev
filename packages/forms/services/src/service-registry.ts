@@ -50,22 +50,6 @@ export class ServiceRegistry implements IServiceRegistry {
 
     private constructor() {}
 
-    public static create(): ServiceRegistry {
-        if (!ServiceRegistry.instance) {
-            ServiceRegistry.instance = new ServiceRegistry();
-        }
-
-        return ServiceRegistry.instance;
-    }
-
-    public static get(): ServiceRegistry {
-        if (!ServiceRegistry.instance) {
-            throw new Error("ServiceRegistry is not initialized. Call create() first.");
-        }
-        
-        return ServiceRegistry.instance;
-    }
-
     /**
      * Registers a new service in the service registry.
      * 
@@ -96,5 +80,33 @@ export class ServiceRegistry implements IServiceRegistry {
         }
 
         return <TService>service;
-    }   
+    }
+
+    /**
+     * Creates and returns a singleton instance of the `ServiceRegistry` class.
+     * If the instance does not already exist, it initializes a new one.
+     *
+     * @returns {ServiceRegistry} The singleton instance of the `ServiceRegistry`.
+     */
+    public static create(): ServiceRegistry {
+        if (!ServiceRegistry.instance) {
+            ServiceRegistry.instance = new ServiceRegistry();
+        }
+
+        return ServiceRegistry.instance;
+    }
+
+    /**
+     * Retrieves the singleton instance of the ServiceRegistry.
+     * 
+     * @returns The existing instance of the ServiceRegistry.
+     * @throws {Error} If the ServiceRegistry has not been initialized by calling `create()` first.
+     */
+    public static get(): ServiceRegistry {
+        if (!ServiceRegistry.instance) {
+            throw new Error("ServiceRegistry is not initialized. Call create() first.");
+        }
+        
+        return ServiceRegistry.instance;
+    }
 }

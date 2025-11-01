@@ -11,6 +11,5 @@
 </template>
 
 <script setup lang="ts">
-// @name TicketBookButton
 import { TicketBook } from "@forms/ticket-book";
 </script>
