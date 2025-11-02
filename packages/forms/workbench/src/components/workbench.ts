@@ -9,7 +9,7 @@ export default defineComponent({
     async setup() {
         let isLoading = true;
         
-        const serviceRegistry = ServiceRegistry.create();
+        const serviceRegistry = ServiceRegistry.get();
         // TODO: Provide a way to not hardcode the service name.
         const catalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 

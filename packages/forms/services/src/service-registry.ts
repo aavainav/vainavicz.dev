@@ -42,7 +42,7 @@ export interface IServiceRegistry {
  * - Attempting to register a service with a name that is already in use will throw an error.
  * - Attempting to retrieve a service that has not been registered will throw an error.
  * 
- * @public
+ * @internal
  */
 export class ServiceRegistry implements IServiceRegistry {
     private services: Map<string, IService> = new Map();
@@ -86,14 +86,13 @@ export class ServiceRegistry implements IServiceRegistry {
      * Creates a new instance of the `ServiceRegistry` class.
      * 
      * @throws {Error} If the `ServiceRegistry` instance has already been created.
-     * @returns {ServiceRegistry} A new instance of the `ServiceRegistry`.
      */
-    public static create(): ServiceRegistry {
+    public static create(): void {
         if (ServiceRegistry.instance) {
             throw new Error("ServiceRegistry has already been created. Use get() to retrieve the instance.");
         }
 
-        return new ServiceRegistry();
+        ServiceRegistry.instance = new ServiceRegistry();
     }
 
     /**

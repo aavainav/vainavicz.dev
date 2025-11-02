@@ -14,14 +14,10 @@
         }
     },
     "scripts": {
-      "build": "yarn run build-ts && yarn run copy-vue",
+      "build": "yarn run build-ts",
       "build-ts": "tsc -b .",
-      "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-      "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
+      "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-    },
-    "devDependencies": {
-        "copyfiles": "^2.1.0"
     }
 }

@@ -15,4 +15,4 @@ export namespace TicketBookBootstrapper {
 
         return Promise.resolve();
     }
-} 
+}

@@ -31,7 +31,7 @@ import NotificationService, { NotificationType } from "../services/notification-
 
 import FormViewerOptions from "./form-viewer-options.vue";
 import Notification from "./notifications/notification.vue";
-import violationHelper from "./violation-helper/violation-helper.vue";
+import violationHelper from "../../../validation/src/components/violation-helper.vue";
 
 interface IFormViewerProps {
     id: string;

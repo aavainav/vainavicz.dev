@@ -17,6 +17,7 @@ export interface IEntity<TChildDefinition extends Definition> {
  * @template TChildDefinition - The type of the child definition associated with the entity.
  * 
  * @implements IEntity<TChildDefinition>
+ * @abstract
  */
 export abstract class Entity<TChildDefinition extends Definition> implements IEntity<TChildDefinition> {
     readonly id?: string;
