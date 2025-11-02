@@ -7,8 +7,5 @@ export interface IRuleCollectionConfiguration {
 }
 
 export class RuleCollectionConfiguration implements IRuleCollectionConfiguration {
-    field: IField;
-    rules: Array<IRuleConfiguration>;
-    
-    
+
 }
