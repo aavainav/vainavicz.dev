@@ -17,13 +17,13 @@ export interface IServiceRegistry {
  * that each service is uniquely identified by a name. It follows the singleton pattern,
  * meaning only one instance of the registry exists throughout the application.
  * 
- * ## Usage
+ * #### Usage
  * - Use `ServiceRegistry.create()` to initialize the singleton instance.
  * - Use `ServiceRegistry.get()` to retrieve the singleton instance.
  * - Use `registerService()` to add a service to the registry.
  * - Use `getService()` to retrieve a registered service by its name.
  * 
- * ## Example
+ * #### Example
  * ```typescript
  * // Initialize the registry
  * ServiceRegistry.create();
@@ -42,7 +42,6 @@ export interface IServiceRegistry {
  * - Attempting to register a service with a name that is already in use will throw an error.
  * - Attempting to retrieve a service that has not been registered will throw an error.
  * 
- * @internal
  */
 export class ServiceRegistry implements IServiceRegistry {
     private services: Map<string, IService> = new Map();

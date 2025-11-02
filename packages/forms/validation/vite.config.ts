@@ -12,7 +12,7 @@ export default defineConfig({
   build: {
       lib: {
           entry: "src/index.ts",
-          name: "form-services",
+          name: "form-validation",
           fileName: "index",
           formats: ["es", "umd"],
       },

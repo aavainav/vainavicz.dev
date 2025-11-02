@@ -13,7 +13,7 @@ export default defineConfig({
     build: {
         lib: {
             entry: "src/index.ts",
-            name: "Core",
+            name: "form-ticket-book",
             fileName: "index",
             formats: ["es", "umd"],
         },
