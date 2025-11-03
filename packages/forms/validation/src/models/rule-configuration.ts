@@ -1,16 +1,8 @@
-// TODO: Better way than an enum for rule types?
-export enum RuleType {
-    maxLengthRule = "max_length_rule",
-    requiredRule = "required_rule"
-}
+import { Rule } from "@forms/core";
 
-export interface IRuleConfiguration {
-    type: RuleType;
-    [key: string]: any;
-}
+type RuleValueType = string | number | boolean;
 
-export class RuleConfiguration implements IRuleConfiguration {
-    constructor(public type: RuleType, public params: { [key: string]: any } = {}) {
-
-    }
+export interface IRuleConfiguration<TConfig = Record<string, RuleValueType>> {
+    ruleType: typeof Rule;
+    config: TConfig;
 }

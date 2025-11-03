@@ -1,7 +1,3 @@
 {
-    "field": "AgencyName",
-    "rules": [
-        { "type": "Required", "message": "Agency name is required." },
-        { "type": "MaxLength", "maxLength": 100, "message": "Agency name must be less than 100 characters." }
-    ]
+    
 }

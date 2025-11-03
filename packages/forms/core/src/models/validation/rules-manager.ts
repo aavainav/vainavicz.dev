@@ -1,5 +1,7 @@
 import { IForm } from "../../models/form";
+import { Rule } from "./rule";
 import { RuleCollection } from "./rule-collection";
+import { ruleTypeMap } from "./rule-type-map";
 import { ViolationCollection } from "./violation-collection";
 
 export interface IRulesManager {
@@ -9,6 +11,7 @@ export interface IRulesManager {
 
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRuleCollection(): RuleCollection;
+    getRuleTypeByName(name: string): typeof Rule;
     validate(): void;
     getViolationCollection(): ViolationCollection;
 }
@@ -21,6 +24,8 @@ export interface IRulesManager {
  * @implements {IRulesManager}
  */
 export class RulesManager implements IRulesManager {
+    public readonly ruleTypeRegistry: Map<string, typeof Rule> = new Map<string, typeof Rule>();
+
     readonly form: IForm;
 
     readonly violationCollection: ViolationCollection;
@@ -37,6 +42,8 @@ export class RulesManager implements IRulesManager {
  
         this.violationCollection = new ViolationCollection();
         this.ruleCollection = ruleCollection;
+
+        this.registerAllRuleTypes();
     }
 
     /**
@@ -58,6 +65,22 @@ export class RulesManager implements IRulesManager {
     }
 
     /**
+     * Retrieves the rule type associated with the specified name from the rule type registry.
+     *
+     * @param name - The name of the rule type to retrieve.
+     * @returns The constructor of the rule type associated with the given name.
+     * @throws {Error} If no rule type with the specified name is found in the registry.
+     */
+    public getRuleTypeByName(name: string): typeof Rule {
+        const ruleType = this.ruleTypeRegistry.get(name);
+        if (!ruleType) {
+            throw new Error(`Rule type with name '${name}' not found in the registry.`);
+        }
+
+        return ruleType;
+    }
+
+    /**
      * Validates the rules in the rule collection.
      * This method triggers the validation logic for all the rules
      * managed by the `ruleCollection` instance.
@@ -73,5 +96,11 @@ export class RulesManager implements IRulesManager {
      */
     public getViolationCollection(): ViolationCollection {
         return this.violationCollection;
+    }
+
+    private async registerAllRuleTypes(): Promise<void> {
+        for (const ruleType of ruleTypeMap) {
+            this.ruleTypeRegistry.set(ruleType.name, ruleType);
+        }
     }
 }
