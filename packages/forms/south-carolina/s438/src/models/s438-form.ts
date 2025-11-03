@@ -26,17 +26,19 @@ export class S438FormModel extends FormModel implements IS438Form {
 
     /**
      * Retrieves the collection of page definitions for the front page model.
+     * 
      * @returns {PageDefinition<FrontPageModel>} The page definition collection for the front page model.
      */
-    public getFirstPageCollection(): PageCollection {
-        return this.get<PageCollection>(this.firstPage);
+    public getFrontPageCollection(): PageCollection {
+        return this.get<PageCollection>(this.frontPage);
     }
 
     /**
      * Retrieves the collection of page definitions for the notice page model.
+     * 
      * @returns {PageDefinition<NoticePageModel>} The page definition collection for the notice page model.
      */
-    public getSecondPageCollection(): PageCollection {
-        return this.get<PageCollection>(this.secondPage);
+    public getNoticePageCollection(): PageCollection {
+        return this.get<PageCollection>(this.noticePage);
     }
 }

@@ -1,6 +1,5 @@
 import { 
     ISection,
-    BooleanFieldModel,
     FieldDefinition,
     FormModel, 
     NumberFieldModel, 
@@ -15,7 +14,7 @@ export interface ICourtSectionModel extends ICourtSection {
 }
 
 /**
- * Represents the model for the court section of the first page in the s438 form.
+ * Represents the model for the court section of the front page in the s438 form.
  * This class extends the `SectionModel` and implements the `ICourtSectionModel` interface.
  * It provides field definitions for various court-related data.
  *
@@ -25,53 +24,74 @@ export interface ICourtSectionModel extends ICourtSection {
 export class CourtSectionModel extends SectionModel implements ICourtSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
-    get path(): string {
-        return "demoForm.pages.firstPage.sections.courtSection";
+    private readonly courtName: FieldDefinition<StringFieldModel> = this.schema.courtNameField;
+    private readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.courtStreetAddressField;
+    private readonly dateOfTrial: FieldDefinition<StringFieldModel> = this.schema.courtDateOfTrialField;
+    private readonly timeOfTrial: FieldDefinition<StringFieldModel> = this.schema.courtTimeOfTrialField;
+    private readonly city: FieldDefinition<StringFieldModel> = this.schema.courtCityField;
+    private readonly state: FieldDefinition<StringFieldModel> = this.schema.courtStateField;
+    private readonly zipCode: FieldDefinition<NumberFieldModel> = this.schema.courtZipCodeField;
+
+    /**
+     * Retrieves the court name field model.
+     *
+     * @returns {StringFieldModel} The model representing the court name field.
+     */
+    public getCourtName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.courtName);
     }
 
-    get courtName(): FieldModel<FieldType.String> {
-        return this.fields.courtName as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the street address field model.
+     *
+     * @returns {StringFieldModel} The model representing the street address field.
+     */
+    public getStreetAddress(): StringFieldModel {
+        return this.get<StringFieldModel>(this.streetAddress);
     }
 
-    get streetAddress(): FieldModel<FieldType.String> {
-        return this.fields.streetAddress as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the date of trial field model.
+     *
+     * @returns {StringFieldModel} The model representing the date of trial field.
+     */
+    public getDateOfTrial(): StringFieldModel {
+        return this.get<StringFieldModel>(this.dateOfTrial);
     }
 
-    get dateOfTrial(): FieldModel<FieldType.String> {
-        return this.fields.dateOfTrial as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the time of trial field model.
+     *
+     * @returns {StringFieldModel} The model representing the time of trial field.
+     */
+    public getTimeOfTrial(): StringFieldModel {
+        return this.get<StringFieldModel>(this.timeOfTrial);
     }
 
-    get timeOfTrial(): FieldModel<FieldType.String> {
-        return this.fields.timeOfTrial as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the city field model.
+     *
+     * @returns {StringFieldModel} The model representing the city field.
+     */
+    public getCity(): StringFieldModel {
+        return this.get<StringFieldModel>(this.city);
     }
 
-    get city(): FieldModel<FieldType.String> {
-        return this.fields.city as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the state field model.
+     *
+     * @returns {StringFieldModel} The model representing the state field.
+     */
+    public getState(): StringFieldModel {
+        return this.get<StringFieldModel>(this.state);
     }
 
-    get state(): FieldModel<FieldType.String> {
-        return this.fields.state as FieldModel<FieldType.String>;
-    }
-
-    get zipCode(): FieldModel<FieldType.String> {
-        return this.fields.zipCode as FieldModel<FieldType.String>;
-    }
-
-    static create(title: string): CourtSectionModel {
-        return SectionModel.initialize<CourtSectionModel>(
-            CourtSectionModel,
-            {
-                title,
-                fields: {
-                    courtName: FieldModel.initialize<FieldType.String>({ title: "Name of Trial Court", type: FieldType.String }),
-                    streetAddress: FieldModel.initialize<FieldType.String>({ title: "Street", type: FieldType.String }),
-                    dateOfTrial: FieldModel.initialize<FieldType.String>({ title: "Date of Trial", type: FieldType.String }),
-                    timeOfTrial: FieldModel.initialize<FieldType.String>({ title: "Time of Trial", type: FieldType.String }),
-                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
-                    state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
-                    zipCode: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
-                }
-            }
-        );
+    /**
+     * Retrieves the zip code field model.
+     *
+     * @returns {NumberFieldModel} The model representing the zip code field.
+     */
+    public getZipCode(): NumberFieldModel {
+        return this.get<NumberFieldModel>(this.zipCode);
     }
 } 

@@ -1,26 +1,17 @@
-import { IPage, PageModel } from "@forms/core";
+import { PageModel } from "@forms/core";
 
-export interface INoticePage extends IPage {
+export interface INoticePage {
 }
 
-export class NoticePageModel extends PageModel {
-    constructor(page: INoticePage) {
-        super(page);
-    }
+export interface INoticePageModel extends INoticePage {
+}
 
-    get path(): string {
-        return "citationForm.pages.noticePage";
-    }
-
-    static create(title: string, isDefault?: boolean): NoticePageModel {
-        return PageModel.initialize<NoticePageModel>(
-            NoticePageModel,
-            {
-                title: title,
-                isDefault: isDefault,
-                pageNumber: 2,
-                sections: {}
-            }
-        );
-    }
+/**
+ * Represents the notice page model for a s438 form.
+ * Extends the `PageModel` class and implements the `INoticePageModel` interface.
+ * 
+ * This class provides a structure for defining and accessing sections
+ * within a s438 form page.
+ */
+export class NoticePageModel extends PageModel implements INoticePageModel {
 }

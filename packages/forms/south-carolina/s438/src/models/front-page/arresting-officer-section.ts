@@ -1,9 +1,7 @@
 import { 
     ISection,
-    BooleanFieldModel,
     FieldDefinition,
     FormModel, 
-    NumberFieldModel, 
     SectionModel, 
     StringFieldModel } from "@forms/core";
 import { S438FormSchema } from "../s438-form-schema";
@@ -24,45 +22,65 @@ export interface IArrestingOfficerSectionModel extends IArrestingOfficerSection 
  */
 export class ArrestingOfficerSectionModel extends SectionModel implements IArrestingOfficerSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+
+    private readonly officerName: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerNameField;
+    private readonly officerRank: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerRankField;
+    private readonly sccjaOfficerNumber: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerSccjaOfficerNumberField;
+    private readonly bailDeposited: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerBailDepositedField;
+    private readonly dateOfArrest: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerDateOfArrestField;
+    private readonly bondAmountRequested: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerBondAmountRequestedField;
     
-    get name(): FieldModel<FieldType.String> {
-        return this.fields.name as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the officer's name field model.
+     *
+     * @returns {StringFieldModel} The model representing the officer's name.
+     */
+    public getOfficerName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.officerName);
     }
 
-    get rank(): FieldModel<FieldType.String> {
-        return this.fields.rank as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the officer's rank field model.
+     *
+     * @returns {StringFieldModel} The model representing the officer's rank.
+     */
+    public getOfficerRank(): StringFieldModel {
+        return this.get<StringFieldModel>(this.officerRank);
     }
 
-    get sccjaOfficerNumber(): FieldModel<FieldType.String> {
-        return this.fields.sccjaOfficerNumber as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the SCCJA (South Carolina Criminal Justice Academy) officer number field model.
+     *
+     * @returns {StringFieldModel} The model representing the SCCJA officer number field.
+     */
+    public getSccjaOfficerNumber(): StringFieldModel {
+        return this.get<StringFieldModel>(this.sccjaOfficerNumber);
     }
 
-    get bailDeposited(): FieldModel<FieldType.String> {
-        return this.fields.bailDeposited as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the bail deposited field model.
+     *
+     * @returns {StringFieldModel} The model representing the bail deposited field.
+     */
+    public getBailDeposited(): StringFieldModel {
+        return this.get<StringFieldModel>(this.bailDeposited);
     }
 
-    get dateOfArrest(): FieldModel<FieldType.String> {
-        return this.fields.dateOfArrest as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the date of arrest field model.
+     *
+     * @returns {StringFieldModel} The model representing the date of arrest field.
+     */
+    public getDateOfArrest(): StringFieldModel {
+        return this.get<StringFieldModel>(this.dateOfArrest);
     }
 
-    get bondAmountRequested(): FieldModel<FieldType.String> {
-        return this.fields.bondAmountRequested as FieldModel<FieldType.String>;
-    }
-
-    static create(title: string): ArrestingOfficerSectionModel {
-        return SectionModel.initialize<ArrestingOfficerSectionModel>(
-            ArrestingOfficerSectionModel,
-            { 
-                title, 
-                fields: {
-                    name: FieldModel.initialize<FieldType.String>({ title: "Name and Rank of Arresting Officer", type: FieldType.String }),
-                    rank: FieldModel.initialize<FieldType.String>({ title: "", type: FieldType.String }),
-                    sccjaOfficerNumber: FieldModel.initialize<FieldType.String>({ title: "SCCJA Officer Number", type: FieldType.String }),
-                    bailDeposited: FieldModel.initialize<FieldType.String>({ title: "Bail Deposited", type: FieldType.String }),
-                    dateOfArrest: FieldModel.initialize<FieldType.String>({ title: "Date of Arrest", type: FieldType.String }),
-                    bondAmountRequested: FieldModel.initialize<FieldType.String>({ title: "Bond Amount Requested", type: FieldType.String })
-                }
-            }
-        );
+    /**
+     * Retrieves the bond amount requested field model.
+     *
+     * @returns {StringFieldModel} The model representing the bond amount requested field.
+     */
+    public getBondAmountRequested(): StringFieldModel {
+        return this.get<StringFieldModel>(this.bondAmountRequested);
     }
 } 

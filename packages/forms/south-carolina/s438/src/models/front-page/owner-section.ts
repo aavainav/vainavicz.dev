@@ -1,6 +1,5 @@
 import { 
     ISection,
-    BooleanFieldModel,
     FieldDefinition,
     FormModel, 
     NumberFieldModel, 
@@ -15,7 +14,7 @@ export interface IOwnerSectionModel extends IOwnerSection {
 }
 
 /**
- * Represents the model for the owner section of the first page in the s438 form.
+ * Represents the model for the owner section of the front page in the s438 form.
  * This class extends the `SectionModel` and implements the `IOwnerSectionModel` interface.
  * It provides field definitions for various owner-related data.
  *
@@ -25,49 +24,64 @@ export interface IOwnerSectionModel extends IOwnerSection {
 export class OwnerSectionModel extends SectionModel implements IOwnerSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
-    get firstName(): FieldModel<FieldType.String> {
-        return this.fields.firstName as FieldModel<FieldType.String>;
+    private readonly firstName: FieldDefinition<StringFieldModel> = this.schema.ownerFirstNameField;
+    private readonly lastName: FieldDefinition<StringFieldModel> = this.schema.ownerLastNameField;
+    private readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.ownerStreetAddressField;
+    private readonly city: FieldDefinition<StringFieldModel> = this.schema.ownerCityField;
+    private readonly state: FieldDefinition<StringFieldModel> = this.schema.ownerStateField;
+    private readonly zipCode: FieldDefinition<NumberFieldModel> = this.schema.ownerZipCodeField;
+
+    /**
+     * Retrieves the first name field model.
+     *
+     * @returns {StringFieldModel} The model representing the first name field.
+     */
+    public getFirstName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.firstName);
     }
 
-    get middleName(): FieldModel<FieldType.String> {
-        return this.fields.middleName as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the last name field model.
+     *
+     * @returns {StringFieldModel} The model representing the last name field.
+     */
+    public getLastName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.lastName);
     }
 
-    get lastName(): FieldModel<FieldType.String> {
-        return this.fields.lastName as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the street address field model.
+     *
+     * @returns {StringFieldModel} The model representing the street address field.
+     */
+    public getStreetAddress(): StringFieldModel {
+        return this.get<StringFieldModel>(this.streetAddress);
     }
 
-    get streetAddress(): FieldModel<FieldType.String> {
-        return this.fields.streetAddress as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the city field model.
+     *
+     * @returns {StringFieldModel} The model representing the city field.
+     */
+    public getCity(): StringFieldModel {
+        return this.get<StringFieldModel>(this.city);
     }
 
-    get city(): FieldModel<FieldType.String> {
-        return this.fields.city as FieldModel<FieldType.String>;
+    /**
+     * Retrieves the state field model.
+     *
+     * @returns {StringFieldModel} The model representing the state field.
+     */
+    public getState(): StringFieldModel {
+        return this.get<StringFieldModel>(this.state);
     }
 
-    get state(): FieldModel<FieldType.String> {
-        return this.fields.state as FieldModel<FieldType.String>;
-    }
-
-    get zipCode(): FieldModel<FieldType.String> {
-        return this.fields.zipCode as FieldModel<FieldType.String>;
-    }
-
-    static create(title: string): OwnerSectionModel {
-        return SectionModel.initialize<OwnerSectionModel>(
-            OwnerSectionModel,
-            {
-                title,
-                fields: {
-                    firstName: FieldModel.initialize<FieldType.String>({ title: "Vehicle Owner First Name", type: FieldType.String }),
-                    middleName: FieldModel.initialize<FieldType.String>({ title: "Middle Name", type: FieldType.String }),
-                    lastName: FieldModel.initialize<FieldType.String>({ title: "Last Name", type: FieldType.String }),
-                    streetAddress: FieldModel.initialize<FieldType.String>({ title: "Owner Street", type: FieldType.String }),
-                    city: FieldModel.initialize<FieldType.String>({ title: "City", type: FieldType.String }),
-                    state: FieldModel.initialize<FieldType.String>({ title: "State", type: FieldType.String }),
-                    zipCode: FieldModel.initialize<FieldType.String>({ title: "Zip Code", type: FieldType.String })
-                }
-            }
-        );
+    /**
+     * Retrieves the zip code field model.
+     *
+     * @returns {NumberFieldModel} The model representing the zip code field.
+     */
+    public getZipCode(): NumberFieldModel {
+        return this.get<NumberFieldModel>(this.zipCode);
     }
 } 

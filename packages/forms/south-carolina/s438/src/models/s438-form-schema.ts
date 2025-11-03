@@ -86,15 +86,15 @@ export interface IS438FormSchema {
     readonly violationCourtAppearanceRequiredNoField: FieldDefinition<BooleanFieldModel>;
     readonly violationDateOfViolationField: FieldDefinition<StringFieldModel>;
     readonly violationTimeOfViolationField: FieldDefinition<StringFieldModel>;
-    readonly violationScPointsField: FieldDefinition<StringFieldModel>;
+    readonly violationScPointsField: FieldDefinition<NumberFieldModel>;
     readonly violationBloodAlcoholLevelField: FieldDefinition<StringFieldModel>;
 
     readonly violationLocationSection: SectionDefinition<ViolationLocationSectionModel>;
     readonly violationLocationField: FieldDefinition<StringFieldModel>;
-    readonly violationCountyField: FieldDefinition<StringFieldModel>;
-    readonly violationLatitudeField: FieldDefinition<StringFieldModel>;
-    readonly violationLongitudeField: FieldDefinition<StringFieldModel>;
-    readonly violationCityField: FieldDefinition<StringFieldModel>;
+    readonly violationLocationCountyField: FieldDefinition<StringFieldModel>;
+    readonly violationLocationLatitudeField: FieldDefinition<StringFieldModel>;
+    readonly violationLocationLongitudeField: FieldDefinition<StringFieldModel>;
+    readonly violationLocationCityField: FieldDefinition<StringFieldModel>;
 
     readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel>;
     readonly arrestingOfficerNameField: FieldDefinition<StringFieldModel>;
@@ -124,7 +124,6 @@ export class S438FormSchema implements IS438FormSchema {
     readonly frontPage: PageDefinition<FrontPageModel> = new PageDefinition<FrontPageModel>("front-page", this.formDefinition, FrontPageModel);
 
     readonly headerSection: SectionDefinition<HeaderSectionModel> = new SectionDefinition<HeaderSectionModel>("header-section", this.frontPage, HeaderSectionModel);
-
     readonly violatorSection: SectionDefinition<ViolatorSectionModel> = new SectionDefinition<ViolatorSectionModel>("violator-section", this.frontPage, ViolatorSectionModel);
     readonly violatorFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-first-name", "First Name", this.violatorSection, StringFieldModel);
     readonly violatorMiddleNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-middle-name", "Middle Name", this.violatorSection, StringFieldModel);
@@ -186,15 +185,15 @@ export class S438FormSchema implements IS438FormSchema {
     readonly violationCourtAppearanceRequiredNoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violation-court-appearance-required-no", "Court Appearance Required (No)", this.violationSection, BooleanFieldModel);
     readonly violationDateOfViolationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-date-of-violation", "Date of Violation", this.violationSection, StringFieldModel);
     readonly violationTimeOfViolationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-time-of-violation", "Time of Viol.", this.violationSection, StringFieldModel);
-    readonly violationScPointsField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-sc-points", "SC Points", this.violationSection, StringFieldModel);
+    readonly violationScPointsField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("violation-sc-points", "SC Points", this.violationSection, NumberFieldModel);
     readonly violationBloodAlcoholLevelField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-blood-alcohol-level", "Blood Alcohol Level", this.violationSection, StringFieldModel);
 
     readonly violationLocationSection: SectionDefinition<ViolationLocationSectionModel> = new SectionDefinition<ViolationLocationSectionModel>("violation-location-section", this.frontPage, ViolationLocationSectionModel);
     readonly violationLocationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-location", "Violation Location", this.violationLocationSection, StringFieldModel);
-    readonly violationCountyField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-county", "County", this.violationLocationSection, StringFieldModel);
-    readonly violationLatitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-latitude", "Latitude", this.violationLocationSection, StringFieldModel);
-    readonly violationLongitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-longitude", "Longitude", this.violationLocationSection, StringFieldModel);
-    readonly violationCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-city", "City", this.violationLocationSection, StringFieldModel);
+    readonly violationLocationCountyField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-county", "County", this.violationLocationSection, StringFieldModel);
+    readonly violationLocationLatitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-latitude", "Latitude", this.violationLocationSection, StringFieldModel);
+    readonly violationLocationLongitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-longitude", "Longitude", this.violationLocationSection, StringFieldModel);
+    readonly violationLocationCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-city", "City", this.violationLocationSection, StringFieldModel);
     
     readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel> = new SectionDefinition<ArrestingOfficerSectionModel>("arresting-officer-section", this.frontPage, ArrestingOfficerSectionModel);
     readonly arrestingOfficerNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-name", "Name and Rank of Arresting Officer", this.arrestingOfficerSection, StringFieldModel);

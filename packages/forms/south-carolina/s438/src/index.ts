@@ -1,6 +1,5 @@
-export type { ICitationForm } from "./models/s438-form";
+export { default as FDemoForm } from "./components/s438-form.vue";
 
-export { CitationFormModel } from "./models/s438-form";
-export { default as CitationForm } from "./components/citation-form.vue";
+export { S438FormModel } from "./models/s438-form";
 
-export { formConfiguration } from "./services/citation-form-configuration";
+export { S438FormSchema } from "./models/s438-form-schema";

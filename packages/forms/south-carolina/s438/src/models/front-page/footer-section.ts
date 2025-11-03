@@ -1,30 +1,36 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    FieldDefinition,
+    FormModel,
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface IFooterSection extends ISection {
 }
 
-export class FooterSectionModel extends SectionModel implements IFooterSection {
-    constructor(section: IFooterSection) {
-        super(section);
-    }
+export interface IFooterSectionModel extends IFooterSection {
+}
 
-    get ticketNumber(): FieldModel<FieldType.String> {
-        return this.fields.ticketNumber as FieldModel<FieldType.String>;
-    }
+/**
+ * Represents the model for the footer section of the front page in the s438 form.
+ * This class extends the `SectionModel` and implements the `IFooterSectionModel` interface.
+ * It provides field definitions for various footer-related data.
+ *
+ * @extends SectionModel
+ * @implements IFooterSectionModel
+ */
+export class FooterSectionModel extends SectionModel implements IFooterSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
-    static create(title: string): FooterSectionModel {
-        return SectionModel.initialize<FooterSectionModel>(
-            FooterSectionModel,
-            { 
-                title, 
-                fields: {
-                    ticketNumber: FieldModel.initialize<FieldType.String>({ title: "Ticket #", type: FieldType.String })
-                }
-            }
-        );
+    private readonly ticketNumber: FieldDefinition<StringFieldModel> = this.schema.footerTicketNumberField;
+
+    /**
+     * Retrieves the ticket number field model.
+     *
+     * @returns {StringFieldModel} The model representing the ticket number field.
+     */
+    public getTicketNumber(): StringFieldModel {
+        return this.get<StringFieldModel>(this.ticketNumber);
     }
 } 
