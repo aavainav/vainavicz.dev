@@ -1,4 +1,4 @@
-export { default as FDemoForm } from "./components/s438-form.vue";
+export { default as FS438Form } from "./components/s438-form.vue";
 
 export { S438FormModel } from "./models/s438-form";
 
