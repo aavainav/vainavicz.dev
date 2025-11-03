@@ -5,20 +5,17 @@ import { FormModel, FormFactory, FormDefinition, FormDefinitionConstructor, Form
 import { DemoFormSchema } from "@forms/demo-form";
 
 export namespace FormViewerInitializer {
-    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ form: FormModel, factory: FormFactory<FormModel>, component: Component }> {
+    export async function initialize(catalogItem: IFormCatalogItem): Promise<{ form: FormModel, component: Component }> {
         if (!isValidConstructor(catalogItem.ctor)) {
             throw new Error("Catalog item constructor is not a valid EntityConstructor.");
         }
 
-        // TODO: Make this dynamic based on the catalog item.
-        const schema = new DemoFormSchema();
+        // NOTE: Registering the schema needs to come before creating the form.
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
-
-        // Register the schema with the FormModel system. NOTE: Initializing the schema under the form model was causing circular dependency issues.
-        FormModel.registerSchema(schema.name, schema);
+        formFactory.registerSchema<DemoFormSchema>(DemoFormSchema);
         const form = formFactory.createForm();
 
-        return { form: form, factory: formFactory, component: await catalogItem.component() };
+        return { form: form, component: await catalogItem.component() };
     }
 }
 

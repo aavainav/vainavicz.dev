@@ -47,7 +47,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public version: string = "2000";
     public type: TFormType = "none";
 
-    public rulesManager: RulesManager = new RulesManager(this, this.getRuleCollection());
+    public rulesManager: RulesManager = new RulesManager(this);
 
     /**
      * Initializes the form by processing its definitions and creating pages

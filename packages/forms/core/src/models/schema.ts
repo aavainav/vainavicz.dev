@@ -1,3 +1,5 @@
+export type SchemaConstructor<TSchema extends ISchema> = new () => TSchema;
+
 /**
  * Represents a schema with a readonly name property.
  */

@@ -1,6 +1,7 @@
 //import { Definition } from "../models/definition";
 //import { EntityConstructor, Entity } from "../models/entity";
 import { FormModel, FormModelConstructor } from "../models/form";
+import { ISchema, SchemaConstructor } from "../models/schema";
 //import { PageDefinition } from "../models/page-definition";
 //import { PageModel } from "../models/page";
 //import { SectionModel } from "../models/section";
@@ -15,6 +16,7 @@ export interface IFormFactory<TForm extends FormModel> {
     //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
     createForm(): TForm;
+    registerSchema<TSchema extends ISchema>(ctor: SchemaConstructor<TSchema>): void;
 }
 
 export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
@@ -97,6 +99,18 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
         form.initialize();
         
         return form;
+    }
+
+    /**
+     * Registers a schema by creating an instance of the provided schema constructor
+     * and associating it with the schema name in the `FormModel`.
+     *
+     * @template TSchema - The type of the schema that extends `ISchema`.
+     * @param ctor - The constructor function for the schema to be registered.
+     */
+    public registerSchema<TSchema extends ISchema>(ctor: SchemaConstructor<TSchema>): void {
+        const schema = new ctor() as TSchema;
+        FormModel.registerSchema(schema.name, schema);
     }
 
     /* private add<TDefinition extends Definition, TChild>(parent: Entity<TDefinition>, child: TChild, name: string): TChild {

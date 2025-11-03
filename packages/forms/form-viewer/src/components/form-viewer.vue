@@ -12,7 +12,6 @@
                             :type="notification.type" />
                         <component :is="props.component" v-bind="{ form: reactive(props.form) }" />
                     </f-form-stack-panel>
-                    <violation-helper class="col-2" :form="props.form" />
                 </div>
                 <form-viewer-options :form="props.form" />
             </div>
@@ -31,7 +30,6 @@ import NotificationService, { NotificationType } from "../services/notification-
 
 import FormViewerOptions from "./form-viewer-options.vue";
 import Notification from "./notifications/notification.vue";
-import violationHelper from "../../../validation/src/components/violation-helper.vue";
 
 interface IFormViewerProps {
     id: string;

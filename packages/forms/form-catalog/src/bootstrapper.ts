@@ -1,5 +1,6 @@
-import { ComponentDemoModel } from "@forms/component-demo";
-import { DemoFormModel } from "@forms/demo-form";
+import { ComponentDemoModel, ComponentDemoSchema } from "@forms/component-demo";
+import { DemoFormModel, DemoFormSchema } from "@forms/demo-form";
+import { S438FormModel, S438FormSchema } from "@forms/s438";
 import { ServiceRegistry } from "@forms/services";
 import { FormCatalogLoader } from "./services/form-catalog";
 
@@ -11,17 +12,27 @@ export namespace FormCatalogBootstrapper {
             .useCatalogItems([{ 
                 name: "component-demo",
                 description: "A form used for component demonstration purposes.",
-                version: "1.0.0",
+                version: "2025",
                 ctor: ComponentDemoModel,
+                schema: ComponentDemoSchema,
                 component: () => import("@forms/component-demo").then(m => m.FComponentDemo),
                 initialize: () => { /* No initialization needed for component demo */ }
             }, { 
                 name: "demo-form",
                 description: "A form used to demonstrate form features.",
-                version: "1.0.0",
+                version: "2025",
                 ctor: DemoFormModel,
+                schema: DemoFormSchema,
                 component: () => import("@forms/demo-form").then(m => m.FDemoForm),
                 initialize: () => { /* No initialization needed for demo form */ }
+            }, { 
+                name: "s438-form",
+                description: "The South Carolina S438 uniform traffic citation form.",
+                version: "2025",
+                ctor: S438FormModel,
+                schema: S438FormSchema,
+                component: () => import("@forms/s438").then(m => m.FS438Form),
+                initialize: () => { /* No initialization needed for s438 form */ }
             }])
             .load();
 

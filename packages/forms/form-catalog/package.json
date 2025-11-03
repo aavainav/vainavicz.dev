@@ -23,6 +23,7 @@
         "@forms/component-demo": "1.0.0",
         "@forms/core": "1.0.0",
         "@forms/demo-form": "1.0.0",
+        "@forms/s438": "1.0.0",
         "vue": "^3.2.20",
         "vue-router": "^4.0.12"
     },

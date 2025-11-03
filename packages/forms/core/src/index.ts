@@ -45,7 +45,7 @@ export type { IRule, Rule } from "./models/validation/rule";
 export type { IRuleViolation } from "./models/validation/rule-violation";
 export type { IRulesManager } from "./models/validation/rules-manager";
 
-export type { ISchema } from "./models/schema";
+export type { ISchema, SchemaConstructor } from "./models/schema";
 
 export type { IFormFactory } from "./services/form-factory";
 

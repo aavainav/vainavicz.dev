@@ -37,11 +37,10 @@ export class RulesManager implements IRulesManager {
      * @param form - The form instance that the rules manager will operate on.
      * @param ruleCollection - A collection of validation rules to be managed.
      */
-    constructor(form: IForm, ruleCollection: RuleCollection) {
+    constructor(form: IForm) {
         this.form = form;
  
         this.violationCollection = new ViolationCollection();
-        this.ruleCollection = ruleCollection;
 
         this.registerAllRuleTypes();
     }
