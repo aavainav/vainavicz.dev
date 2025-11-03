@@ -67,7 +67,7 @@ export interface IDemoFormSchema {
 export class DemoFormSchema implements IDemoFormSchema {
     readonly name: string = "demo-form-schema";
 
-    readonly formDefinition: FormDefinition<DemoFormModel> = new FormDefinition<DemoFormModel>("component-demo-form", DemoFormModel);
+    readonly formDefinition: FormDefinition<DemoFormModel> = new FormDefinition<DemoFormModel>("demo-form", DemoFormModel);
 
     readonly firstPage: PageDefinition<FirstPageModel> = new PageDefinition<FirstPageModel>("first-page", this.formDefinition, FirstPageModel);
 

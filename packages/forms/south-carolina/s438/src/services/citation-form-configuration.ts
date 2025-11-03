@@ -1,6 +1,6 @@
 import { markRaw } from "vue";
 import { IFormConfiguration } from "@forms/core";
-import { CitationFormModel } from "../models/citation-form";
+import { CitationFormModel } from "../models/s438-form";
 import { FrontPageModel } from "../models/front-page/front-page";
 import { NoticePageModel } from "../models/notice-page/notice-page";
 

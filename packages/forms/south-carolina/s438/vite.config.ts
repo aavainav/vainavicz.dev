@@ -5,14 +5,12 @@ import dts from "vite-plugin-dts";
 export default defineConfig({
   plugins: [
     vue(),
-    dts({
-      insertTypesEntry: true
-    })
+    dts({ insertTypesEntry: true })
   ],
   build: {
     lib: {
       entry: "src/index.ts",
-      name: "CitationForm",
+      name: "sc/s-438",
       fileName: "index",
       formats: ["es", "umd"],
     },

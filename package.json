@@ -5,6 +5,7 @@
     "packages/api/*",
     "packages/app/*",
     "packages/forms/*",
+    "packages/forms/*/*",
     "packages/web/*"
   ],
   "scripts": {
@@ -12,7 +13,7 @@
       "build": "lerna run build --stream",
       "build:app-workbench": "lerna run build --scope @app/workbench --stream",
       "build:forms-catalog": "lerna run build --scope @forms/catalog --stream",
-      "build:forms-citation-form": "lerna run build --scope @forms/citation --stream",
+      "build:forms-sc-s438": "lerna run build --scope @forms/s438 --stream",
       "build:forms-component-demo": "lerna run build --scope @forms/component-demo --stream",
       "build:forms-core": "lerna run build --scope @forms/core --stream",
       "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",

@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { FormContainer } from "@forms/core";
-import { CitationFormModel } from "../models/citation-form";
+import { CitationFormModel } from "../models/s438-form";
 import { pageComponentMap } from "../services/page-component-map";
 
 import { useFormStore } from "@forms/core";
