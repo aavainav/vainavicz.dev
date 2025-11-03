@@ -7,5 +7,5 @@
         "strictPropertyInitialization": false,
         "typeRoots": ["types"]
     },
-    "include": ["src", "../validation/src/components/violation-helper.vue", "../validation/src/components/violation-details.vue"]
+    "include": ["src"]
 }
