@@ -1,20 +1,29 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    BooleanFieldModel,
+    FieldDefinition,
+    FormModel, 
+    NumberFieldModel, 
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface IOwnerSection extends ISection {
 }
 
-export class OwnerSectionModel extends SectionModel implements IOwnerSection {
-    constructor(section: IOwnerSection) {
-        super(section);
-    }
+export interface IOwnerSectionModel extends IOwnerSection {
+}
 
-    get path(): string {
-        return "demoForm.pages.firstPage.sections.ownerSection";
-    }
+/**
+ * Represents the model for the owner section of the first page in the s438 form.
+ * This class extends the `SectionModel` and implements the `IOwnerSectionModel` interface.
+ * It provides field definitions for various owner-related data.
+ *
+ * @extends SectionModel
+ * @implements IOwnerSectionModel
+ */
+export class OwnerSectionModel extends SectionModel implements IOwnerSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
     get firstName(): FieldModel<FieldType.String> {
         return this.fields.firstName as FieldModel<FieldType.String>;

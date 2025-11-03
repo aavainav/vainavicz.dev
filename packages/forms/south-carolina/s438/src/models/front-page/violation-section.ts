@@ -1,16 +1,29 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    BooleanFieldModel,
+    FieldDefinition,
+    FormModel, 
+    NumberFieldModel, 
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface IViolationSection extends ISection {
 }
 
-export class ViolationSectionModel extends SectionModel implements IViolationSection {
-    constructor(section: IViolationSection) {
-        super(section);
-    }
+export interface IViolationSectionModel extends IViolationSection {
+}
+
+/**
+ * Represents the model for the violation section of the first page in the s438 form.
+ * This class extends the `SectionModel` and implements the `IViolationSectionModel` interface.
+ * It provides field definitions for various violation-related data.
+ *
+ * @extends SectionModel
+ * @implements IViolationSectionModel
+ */
+export class ViolationSectionModel extends SectionModel implements IViolationSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
     get path(): string {
         return "demoForm.pages.firstPage.sections.violationSection";

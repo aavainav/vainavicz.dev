@@ -1,20 +1,29 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    BooleanFieldModel,
+    FieldDefinition,
+    FormModel, 
+    NumberFieldModel, 
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface IViolationLocationSection extends ISection {
 }
 
-export class ViolationLocationSectionModel extends SectionModel implements IViolationLocationSection {
-    constructor(section: IViolationLocationSection) {
-        super(section);
-    }
+export interface IViolationLocationSectionModel extends IViolationLocationSection {
+}
 
-    get path(): string {
-        return "demoForm.pages.firstPage.sections.violationLocationSection";
-    }
+/**
+ * Represents the model for the violation location section of the first page in the s438 form.
+ * This class extends the `SectionModel` and implements the `IViolationLocationSectionModel` interface.
+ * It provides field definitions for various violation location-related data.
+ *
+ * @extends SectionModel
+ * @implements IViolationLocationSectionModel
+ */
+export class ViolationLocationSectionModel extends SectionModel implements IViolationLocationSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
     get location(): FieldModel<FieldType.String> {
         return this.fields.location as FieldModel<FieldType.String>;

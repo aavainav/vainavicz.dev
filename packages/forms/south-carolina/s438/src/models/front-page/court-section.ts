@@ -1,16 +1,29 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    BooleanFieldModel,
+    FieldDefinition,
+    FormModel, 
+    NumberFieldModel, 
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface ICourtSection extends ISection {
 }
 
-export class CourtSectionModel extends SectionModel implements ICourtSection {
-    constructor(section: ICourtSection) {
-        super(section);
-    }
+export interface ICourtSectionModel extends ICourtSection {
+}
+
+/**
+ * Represents the model for the court section of the first page in the s438 form.
+ * This class extends the `SectionModel` and implements the `ICourtSectionModel` interface.
+ * It provides field definitions for various court-related data.
+ *
+ * @extends SectionModel
+ * @implements ICourtSectionModel
+ */
+export class CourtSectionModel extends SectionModel implements ICourtSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
     get path(): string {
         return "demoForm.pages.firstPage.sections.courtSection";

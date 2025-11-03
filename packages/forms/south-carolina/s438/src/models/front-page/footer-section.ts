@@ -12,10 +12,6 @@ export class FooterSectionModel extends SectionModel implements IFooterSection {
         super(section);
     }
 
-    get path(): string {
-        return "demoForm.pages.firstPage.sections.footerSection";
-    }
-
     get ticketNumber(): FieldModel<FieldType.String> {
         return this.fields.ticketNumber as FieldModel<FieldType.String>;
     }

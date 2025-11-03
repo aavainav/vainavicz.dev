@@ -1,21 +1,30 @@
 import { 
-    FieldModel, 
-    FieldType,
     ISection,
-    SectionModel } from "@forms/core";
+    BooleanFieldModel,
+    FieldDefinition,
+    FormModel, 
+    NumberFieldModel, 
+    SectionModel, 
+    StringFieldModel } from "@forms/core";
+import { S438FormSchema } from "../s438-form-schema";
 
 export interface IArrestingOfficerSection extends ISection {
 }
 
-export class ArrestingOfficerSectionModel extends SectionModel implements IArrestingOfficerSection {
-    constructor(section: IArrestingOfficerSection) {
-        super(section);
-    }
+export interface IArrestingOfficerSectionModel extends IArrestingOfficerSection {
+}
 
-    get path(): string {
-        return "demoForm.pages.firstPage.sections.arrestingOfficerSection";
-    }
-
+/**
+ * Represents the model for the arresting officer section of the first page in the s438 form.
+ * This class extends the `SectionModel` and implements the `IArrestingOfficerSectionModel` interface.
+ * It provides field definitions for various arresting officer-related data.
+ *
+ * @extends SectionModel
+ * @implements IArrestingOfficerSectionModel
+ */
+export class ArrestingOfficerSectionModel extends SectionModel implements IArrestingOfficerSectionModel {
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    
     get name(): FieldModel<FieldType.String> {
         return this.fields.name as FieldModel<FieldType.String>;
     }
