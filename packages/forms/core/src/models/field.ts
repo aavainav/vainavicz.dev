@@ -21,6 +21,11 @@ export interface IFieldModel<T extends TValueType> extends IField {
 
     readonly isEnabled?: boolean;
     readonly isDirty?: boolean;
+
+    getIsDirty(): boolean;
+    getIsEmpty(): boolean;
+    getValue(): T;
+    setValue(value: T): void;
 }
 
 /**
@@ -70,20 +75,20 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     }
 
     /**
-     * Updates the value of the field model.
-     *
-     * @param value - The new value to set for the field.
-     */
-    public updateValue(value: T): void {
-        (this as Mutable<IFieldModel<T>>).value = value;
-    }
-
-    /**
      * Retrieves the current value of the field.
      *
      * @returns The value of the field cast to the generic type `T`.
      */
     public getValue(): T {
         return <T>this.value;
+    }
+
+    /**
+     * Sets the value of the field model.
+     *
+     * @param value - The new value to set for the field.
+     */
+    public setValue(value: T): void {
+        (this as Mutable<IFieldModel<T>>).value = value;
     }
 }

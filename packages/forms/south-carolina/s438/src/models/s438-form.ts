@@ -1,4 +1,4 @@
-import { IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
+import { ICitation, IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
 import { S438FormSchema } from "./s438-form-schema";
 import { FrontPageModel } from "./front-page/front-page";
 import { NoticePageModel } from "./notice-page/notice-page";
@@ -40,5 +40,54 @@ export class S438FormModel extends FormModel implements IS438Form {
      */
     public getNoticePageCollection(): PageCollection {
         return this.get<PageCollection>(this.noticePage);
+    }
+
+    /**
+     * Retrieves the citation data associated with the form.
+     * 
+     * @returns {ICitation} The citation data object.
+     */
+    public getCitationData(): ICitation {
+        throw new Error("Method not implemented.");
+    }
+
+    /**
+     * Sets the date of violation in the citation form.
+     * 
+     */
+    public setDateOfViolation(): void {
+        this.getFirstField(this.schema.violationDateOfViolationField).setValue(new Date().getDate().toString());
+    }
+
+    /**
+     * Sets the time of violation in the citation form.
+     * 
+     */
+    public setTimeOfViolation(): void {
+        this.getFirstField(this.schema.violationTimeOfViolationField).setValue(new Date().toLocaleTimeString());
+    }
+
+    /**
+     * Sets the issued date in the citation form.
+     * 
+     */
+    public setIssuedDate(): void {
+        throw new Error("Method not implemented.");
+    }
+
+    /**
+     * Sets the issued time in the citation form.
+     * 
+     */
+    public setIssuedTime(): void {
+        throw new Error("Method not implemented.");
+    }
+
+    /**
+     * Sets the ticket number in the citation form.
+     * 
+     */
+    public setTTicketNumber(): void {
+        throw new Error("Method not implemented.");
     }
 }

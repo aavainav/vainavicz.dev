@@ -8,6 +8,10 @@ export interface IComponentDemo {
 
 export interface IComponentDemoModel extends IComponentDemo {
     readonly page1: PageDefinition<ComponentDemoPage>;
+    readonly page2: PageDefinition<ComponentDemoPageTwo>;
+
+    getPage1Collection(): PageCollection;
+    getPage2Collection(): PageCollection;
 }
 
 /**

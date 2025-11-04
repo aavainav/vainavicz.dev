@@ -46,23 +46,52 @@ export class DemoFormModel extends CitationForm implements IDemoFormModel {
         return this.get<PageCollection>(this.secondPage);
     }
 
-    getCitationData(): ICitation {
+    /**
+     * Retrieves the citation data associated with the form.
+     * 
+     * @returns {ICitation} The citation data object.
+     */
+    public getCitationData(): ICitation {
         throw new Error("Method not implemented.");
     }
 
-    setDateOfViolation(): void {
+    /**
+     * Sets the date of violation in the citation form.
+     * 
+     */
+    public setDateOfViolation(): void {
         throw new Error("Method not implemented.");
     }
-    setTimeOfViolation(): void {
+
+    /**
+     * Sets the time of violation in the citation form.
+     * 
+     */
+    public setTimeOfViolation(): void {
         throw new Error("Method not implemented.");
     }
-    setIssuedDate(): void {
+
+    /**
+     * Sets the issued date in the citation form.
+     * 
+     */
+    public setIssuedDate(): void {
         throw new Error("Method not implemented.");
     }
-    setIssuedTime(): void {
+
+    /**
+     * Sets the issued time in the citation form.
+     * 
+     */
+    public setIssuedTime(): void {
         throw new Error("Method not implemented.");
     }
-    setTicketNumber(): void {
+
+    /**
+     * Sets the ticket number in the citation form.
+     * 
+     */
+    public setTicketNumber(): void {
         throw new Error("Method not implemented.");
     }
 }
