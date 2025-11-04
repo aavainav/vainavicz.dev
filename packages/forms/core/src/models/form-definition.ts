@@ -11,6 +11,8 @@ export type FormDefinitionConstructor<
 ) => TDefinition;
 
 export interface IFormDefinition extends IDefinition {
+    registerPage(pageDefinition: IPageDefinition): void;
+    createNew(): FormModel;
 }
 
 export class NotSupportedError extends Error {

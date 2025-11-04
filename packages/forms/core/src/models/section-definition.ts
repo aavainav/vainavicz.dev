@@ -6,6 +6,9 @@ import { PageDefinition } from "./page-definition";
 import { SectionModel, SectionModelConstructor } from "./section";
 
 export interface ISectionDefinition extends IDefinition {
+    getPageDefinition(): PageDefinition<PageModel>;
+    registerField(fieldDefinition: IFieldDefinition): void;
+    createNew(parent: Entity<Definition>): SectionModel;
 }
 
 /**
@@ -37,6 +40,15 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
 
         this.ensureCtorExists();
         SectionModel.registerDefinition(this.ctor, this);
+    }
+
+    /**
+     * Retrieves the PageDefinition associated with this section.
+     * 
+     * @returns The PageDefinition associated with this section.
+     */
+    public getPageDefinition(): PageDefinition<PageModel> {
+        return this.parent as PageDefinition<PageModel>;
     }
 
     /**

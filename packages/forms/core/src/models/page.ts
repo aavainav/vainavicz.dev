@@ -1,7 +1,10 @@
-import { Entity, EntityConstructor, IEntity } from "./entity";
-import { SectionDefinition } from "./section-definition";
-import { Mutable } from "../utilities/mutable"
 import { Definition } from "./definition";
+import { Entity, EntityConstructor, IEntity } from "./entity";
+import { FieldModel, TValueType } from "./field";
+import { FieldDefinition } from "./field-definition";
+import { SectionDefinition } from "./section-definition";
+import { SectionModel } from "./section";
+import { Mutable } from "../utilities/mutable"
 
 export type PageModelConstructor<T> = new () => T;
 
@@ -11,6 +14,10 @@ export interface IPage extends IEntity<Definition> {
 }
 
 export interface IPageModel extends IPage {
+    initialize(): Promise<void>;
+    get<TSection>(sectionDefinition: SectionDefinition): TSection;
+    getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField>;
+    setName(name: string): void;
 }
 
 /**
@@ -37,15 +44,6 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     }
 
     /**
-     * Sets the name of the page.
-     *
-     * @param name - The new name to assign to the page.
-     */
-    public setName(name: string): void {
-        (this as Mutable<IPageModel>).name = name;
-    }
-
-    /**
      * Retrieves a section of the specified type based on the provided section definition.
      *
      * @typeParam TSection - The type of the section to retrieve.
@@ -54,6 +52,26 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
      */
     public get<TSection>(sectionDefinition: SectionDefinition): TSection {
         return super.get<TSection>(sectionDefinition);
+    }
+
+    /**
+     * Retrieves an array of fields of a specified type from the page based on the provided field definition.
+     *
+     * @template TField - The type of the fields to be retrieved.
+     * @param fieldDefinition - The definition of the field, which specifies the criteria for selecting fields.
+     * @returns An array of fields of the specified type that match the given field definition.
+     */
+    public getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField> {
+        return this.getFieldsInPage<TField>(fieldDefinition);
+    }
+
+    /**
+     * Sets the name of the page.
+     *
+     * @param name - The new name to assign to the page.
+     */
+    public setName(name: string): void {
+        (this as Mutable<IPageModel>).name = name;
     }
  
     /**
@@ -65,5 +83,15 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
      */
     public static registerDefinition<TDefinition extends Definition>(ctor: EntityConstructor<TDefinition>, definition: Definition): void {
         Entity.registerDefinition(ctor, definition);
+    }
+
+    private getFieldsInPage<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField> {
+        const fields: Array<TField> = [];
+
+        const section = this.get<SectionModel>(fieldDefinition.getSectionDefinition());
+        if (section) {
+            fields.push(section.get<TField>(fieldDefinition));
+        }
+        return fields;
     }
 }

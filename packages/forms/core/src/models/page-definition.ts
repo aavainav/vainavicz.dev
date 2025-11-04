@@ -7,6 +7,9 @@ import { PageCollection } from "./page-collection";
 import { ISectionDefinition } from "./section-definition";
 
 export interface IPageDefinition extends IDefinition {
+    registerSection(sectionDefinition: ISectionDefinition): void;
+    createNew(): PageCollection;
+    createPage(parent: Entity<Definition>): PageModel;
 }
 
 /**

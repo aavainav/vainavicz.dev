@@ -1,5 +1,7 @@
 import { IDefinition, Definition } from "./definition";
 import { FieldModel, FieldModelConstructor } from "./field";
+import { PageModel } from "./page";
+import { PageDefinition } from "./page-definition";
 import { SectionModel } from "./section";
 import { SectionDefinition } from "./section-definition";
 
@@ -8,6 +10,10 @@ export type TValueType = string | number | boolean | string[] | number[] | boole
 export interface IFieldDefinition extends IDefinition {
     readonly label: string;
     readonly isDeprecated?: boolean;
+
+    getSectionDefinition(): SectionDefinition<SectionModel>;
+    getPageDefinition(): PageDefinition<PageModel>;
+    createNew(): FieldModel<TValueType>;
 }
 
 /**
@@ -43,6 +49,24 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
 
         this.label = label;
         sectionDefinition.registerField(this);
+    }
+
+    /**
+     * Retrieves the section definition associated with this field.
+     * 
+     * @returns The section definition associated with this field.
+     */
+    public getSectionDefinition(): SectionDefinition<SectionModel> {
+        return this.parent as SectionDefinition<SectionModel>;
+    }
+
+    /**
+     * Retrieves the page definition associated with this field.
+     * 
+     * @returns The page definition associated with this field.
+     */
+    public getPageDefinition(): PageDefinition<PageModel> {
+        return this.getSectionDefinition().getPageDefinition();
     }
 
     /**

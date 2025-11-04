@@ -1,5 +1,7 @@
 import { Definition } from "./definition";
 import { Entity, EntityConstructor, IEntity } from "./entity";
+import { FieldModel, TValueType } from "./field";
+import { FieldDefinition } from "./field-definition";
 import { PageModel } from "./page";
 import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
@@ -44,8 +46,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public static readonly schema: Map<string, ISchema> = new Map<string, ISchema>();
     public name: string;
     public description?: string;
-    public version: string = "2000";
-    public type: TFormType = "none";
+    public version: string;
+    public type: TFormType;
 
     public rulesManager: RulesManager = new RulesManager(this);
 
@@ -94,6 +96,65 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      */
     public get<TPage>(pageDefinition: PageDefinition): TPage {
         return super.get<TPage>(pageDefinition);
+    }
+
+    /**
+     * Retrieves the first field that matches the specified field definition.
+     *
+     * @template TField - The type of the field model that extends `FieldModel<TValueType>`.
+     * @param fieldDefinition - The definition of the field to search for.
+     * @returns The first field that matches the specified field definition.
+     * @throws {Error} If no field matching the specified definition is found.
+     */
+    public getFirstField<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): TField {
+        const firstField = this.getFields<TField>(fieldDefinition).entries().next().value?.[1][1];
+        if (!firstField) {
+            throw new Error("No field could be found for the specified field definition.");
+        }
+
+        return firstField;
+    }
+
+    /**
+     * Retrieves a map of pages and their corresponding fields based on the provided field definition.
+     *
+     * @template TField - The type of the field model, extending `FieldModel<TValueType>`.
+     * @param fieldDefinition - The definition of the field to retrieve, which includes the page definition.
+     * @returns A map where the keys are `PageModel` instances and the values are arrays of fields (`TField`) 
+     *          that match the provided field definition.
+     */
+    public getFields<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): Map<PageModel, Array<TField>> {
+        const fields: Map<PageModel, Array<TField>> = new Map<PageModel, Array<TField>>();
+
+        const pageCollection = this.get<PageCollection>(fieldDefinition.getPageDefinition());
+        this.getPages().forEach(page => {
+            if (pageCollection.pages.includes(page)) {
+                fields.set(page, page.getFields<TField>(fieldDefinition));
+            }
+        });
+
+        return fields;
+    }
+
+    /**
+     * Retrieves an array of `PageModel` instances by iterating through the
+     * definitions and extracting pages from `PageDefinition` objects.
+     *
+     * @returns {Array<PageModel>} An array of `PageModel` instances representing
+     * the pages defined in the form.
+     */
+    public getPages(): Array<PageModel> {
+        const pages: Array<PageModel> = [];
+
+        this.getDefinitions().forEach(definition => {
+            if (definition instanceof PageDefinition) {
+                this.get<PageCollection>(definition).pages.forEach(page => {
+                    pages.push(page);
+                });
+            }
+        });
+
+        return pages;
     }
 
     /**

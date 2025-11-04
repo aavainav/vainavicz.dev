@@ -12,6 +12,9 @@ export interface ISection extends IEntity<Definition> {
 
 export interface ISectionModel extends ISection {
     name: string;
+
+    setName(name: string): void;
+    get<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): TField;
 }
 
 /**
