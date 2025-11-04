@@ -1,9 +1,15 @@
-import { IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
+import { 
+    ICitation,
+    ICitationForm, 
+    CitationForm, 
+    FormModel, 
+    PageDefinition, 
+    PageCollection } from "@forms/core";
 import { DemoFormSchema } from "./demo-form-schema";
 import { FirstPageModel } from "./first-page/first-page";
 import { SecondPageModel } from "./second-page/second-page";
 
-export interface IDemoForm extends IForm {
+export interface IDemoForm extends ICitationForm {
 }
 
 export interface IDemoFormModel extends IDemoForm {
@@ -16,10 +22,10 @@ export interface IDemoFormModel extends IDemoForm {
  * and implementing the `IDemoFormModel` interface. This model is responsible for
  * managing the data and behavior of the Demo Form.
  * 
- * @extends FormModel
+ * @extends CitationForm
  * @implements IDemoFormModel
  */
-export class DemoFormModel extends FormModel implements IDemoFormModel {
+export class DemoFormModel extends CitationForm implements IDemoFormModel {
     private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
     public readonly firstPage: PageDefinition<FirstPageModel> = this.schema.firstPage;
     public readonly secondPage: PageDefinition<SecondPageModel> = this.schema.secondPage;
@@ -38,5 +44,25 @@ export class DemoFormModel extends FormModel implements IDemoFormModel {
      */
     public getSecondPageCollection(): PageCollection {
         return this.get<PageCollection>(this.secondPage);
+    }
+
+    getCitationData(): ICitation {
+        throw new Error("Method not implemented.");
+    }
+
+    setDateOfViolation(): void {
+        throw new Error("Method not implemented.");
+    }
+    setTimeOfViolation(): void {
+        throw new Error("Method not implemented.");
+    }
+    setIssuedDate(): void {
+        throw new Error("Method not implemented.");
+    }
+    setIssuedTime(): void {
+        throw new Error("Method not implemented.");
+    }
+    setTicketNumber(): void {
+        throw new Error("Method not implemented.");
     }
 }

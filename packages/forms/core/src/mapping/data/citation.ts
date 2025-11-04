@@ -42,7 +42,7 @@ export interface ICitation {
     readonly vehicleMake?: string;
     readonly vehicleModel?: string;
     readonly vehicleYear?: number;
-    readonly vehicleColor?: string;   
+    readonly vehicleColor?: string;
     readonly violations: IViolation[];
     [key: string]: any;
 }

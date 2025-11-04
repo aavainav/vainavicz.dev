@@ -29,11 +29,17 @@ export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFo
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 
+export type { ICitation } from "./mapping/data/citation";
+export type { ICrash } from "./mapping/data/crash";
+
 export type { IEntity, EntityConstructor } from "./models/entity";
 export type { IFieldModel, IField } from "./models/field";
 export type { ISectionModel, ISection } from "./models/section";
 export type { IPageModel, IPage } from "./models/page";
 export type { IFormModel, IForm, FormModelConstructor } from "./models/form";
+
+export type { ICitationForm } from "./models/citation-form";
+export type { ICrashForm } from "./models/crash-form";
 
 export type { IDefinition } from "./models/definition";
 export type { IFieldDefinition } from "./models/field-definition";
@@ -57,6 +63,9 @@ export { SectionModel } from "./models/section";
 export { PageCollection } from "./models/page-collection";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
+
+export { CitationForm } from "./models/citation-form";
+export { CrashForm } from "./models/crash-form";
 
 export { Definition } from "./models/definition";
 export { FieldDefinition } from "./models/field-definition";
