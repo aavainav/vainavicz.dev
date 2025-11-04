@@ -93,6 +93,15 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
     }
 
     /**
+     * Clears the definition registry for the `Entity` class.
+     * This method removes all entries from the static `definitionRegistry`,
+     * effectively resetting it to an empty state.
+     */
+    public static clearDefinitionRegistry(): void {
+        Entity.definitionRegistry.clear();
+    }
+
+    /**
      * Creates a new instance of an entity using the provided constructor and assigns it the same definition as the parent entity.
      *
      * @template TDefinition - The type of the definition associated with the entity.
