@@ -1,4 +1,4 @@
-import { ICitation, IForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
+import { ICitation, IForm, CitationForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
 import { S438FormSchema } from "./s438-form-schema";
 import { FrontPageModel } from "./front-page/front-page";
 import { NoticePageModel } from "./notice-page/notice-page";
@@ -19,7 +19,7 @@ export interface IS438FormModel extends IS438Form {
  * @extends FormModel
  * @implements IS438Form
  */
-export class S438FormModel extends FormModel implements IS438Form {
+export class S438FormModel extends CitationForm implements IS438Form {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
     public readonly frontPage: PageDefinition<FrontPageModel> = this.schema.frontPage;
     public readonly noticePage: PageDefinition<NoticePageModel> = this.schema.noticePage;
@@ -87,7 +87,7 @@ export class S438FormModel extends FormModel implements IS438Form {
      * Sets the ticket number in the citation form.
      * 
      */
-    public setTTicketNumber(): void {
+    public setTicketNumber(): void {
         throw new Error("Method not implemented.");
     }
 }

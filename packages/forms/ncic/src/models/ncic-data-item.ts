@@ -1,12 +1,11 @@
-import { IPersonData } from "./data/person-data";
-import { IVehicleData } from "./data/vehicle-data";
+import { IImportablePerson, IImportableVehicle } from "@forms/core";
 
 export enum NcicDataItemType {
-    Person,
-    Vehicle
+    person = "person",
+    vehicle = "vehicle",
 }
 
 export interface INcicDataItem {
-    readonly type: NcicDataItemType;
-    readonly data: IPersonData | IVehicleData;
-}
+    readonly type: typeof IImportablePerson | typeof IImportableVehicle;
+    readonly data: IImportablePerson | IImportableVehicle;
+} 

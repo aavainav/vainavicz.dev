@@ -29,6 +29,8 @@ export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFo
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 
+export type { IImportablePerson } from "./models/import/importable-person";
+export type { IImportableVehicle } from "./models/import/importable-vehicle";
 export type { ICitation } from "./mapping/data/citation";
 export type { ICrash } from "./mapping/data/crash";
 

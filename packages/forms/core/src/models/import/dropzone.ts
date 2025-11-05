@@ -20,9 +20,19 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
     readonly id: string;
     abstract readonly type: T;
 
+    /**
+     * Constructs a new instance of the dropzone class.
+     */
     constructor() {
         this.id = crypto.randomUUID();
     }
 
+    /**
+     * Handles the drop event for the dropzone.
+     * This method must be implemented by subclasses to define the specific behavior
+     * when an item is dropped onto the dropzone.
+     *
+     * @param event - The drag event containing information about the dropped item.
+     */
     abstract onDrop(event: DragEvent): void;
 }

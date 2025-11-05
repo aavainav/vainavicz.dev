@@ -16,9 +16,7 @@ export default defineComponent({
         const formType = props.form.type;
         const formTypeClass = computed(() => formType === "citation" ? "citation" : "crash");
 
-        children.push(h(FFormStackPanel, { class: formTypeClass.value, direction: "vertical" }));
-
-        return () => h("div", { id: "f-form", class: "container-fluid min-vh-100" }, [
+        return () => h("div", { id: "f-form", class: ["container-fluid", "min-vh-100", formTypeClass.value] }, [
             h("div", { class: ["d-flex", "flex-column", "align-items-center"] }, children)
         ]);
     }

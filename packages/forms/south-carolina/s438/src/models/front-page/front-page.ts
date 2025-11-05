@@ -3,6 +3,7 @@ import { S438FormSchema } from "../s438-form-schema";
 import { HeaderSectionModel } from "./header-section";
 import { ViolatorSectionModel } from "./violator-section";
 import { VehicleSectionModel } from "./vehicle-section";
+import { ViolationSectionModel } from "./violation-section";
 
 export interface IFrontPage {
 }
@@ -25,6 +26,7 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
 
     /**
      * Retrieves the header section of the s438 front page.
+     * 
      * @returns {HeaderSectionModel} The header section of the s438 front page.
      */
     public getHeaderSection(): HeaderSectionModel {
@@ -33,6 +35,7 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
 
     /**
      * Retrieves the violator section of the s438 front page.
+     * 
      * @returns {ViolatorSectionModel} The violator section of the s438 front page.
      */
     public getViolatorSection(): ViolatorSectionModel {
@@ -41,9 +44,19 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
 
     /**
      * Retrieves the vehicle section of the s438 front page.
+     * 
      * @returns {VehicleSectionModel} The vehicle section of the s438 front page.
      */    
     public getVehicleSection(): VehicleSectionModel {
         return this.get<VehicleSectionModel>(this.vehicleSection);
+    }
+
+    /**
+     * Retrieves the violation section of the s438 front page.
+     * 
+     * @returns {ViolationSectionModel} The violation section of the s438 front page.
+     */
+    public getViolationSection(): ViolationSectionModel {
+        return this.get<ViolationSectionModel>(this.schema.violationSection);
     }
 }
