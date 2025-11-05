@@ -6,6 +6,6 @@ export enum NcicDataItemType {
 }
 
 export interface INcicDataItem {
-    readonly type: typeof IImportablePerson | typeof IImportableVehicle;
+    readonly type: NcicDataItemType;
     readonly data: IImportablePerson | IImportableVehicle;
-} 
+}

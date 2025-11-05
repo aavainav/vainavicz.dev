@@ -1,10 +1,20 @@
 import { IImportablePerson } from "./importable-person";
 import { IImportableVehicle } from "./importable-vehicle";
+import { FieldModel, TValueType } from "../field";
+import { PageModel } from "../page";
+import { SectionModel } from "../section";
 
 export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     readonly id: string;
+    readonly page: PageModel;
+    readonly section: SectionModel;
+    readonly fields: FieldModel<TValueType>[];
+
     readonly type: T;
 
+    getFields(): FieldModel<TValueType>[];
+    getPage(): PageModel;
+    getSection(): SectionModel;
     onDrop(event: DragEvent): void;
 }
 
@@ -18,13 +28,52 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
  */
 export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> implements IDropzone<T> {
     readonly id: string;
+    readonly page: PageModel;
+    readonly section: SectionModel;
+    readonly fields: FieldModel<TValueType>[] = [];
+
     abstract readonly type: T;
+    
+    /**
+     * Constructs a new instance of the Dropzone model.
+     *
+     * @param page - The page model to which this dropzone belongs.
+     * @param section - The section model to which this dropzone belongs.
+     * @param fields - An array of field models representing the fields within this dropzone.
+     */
+    constructor(page: PageModel, section: SectionModel, fields: FieldModel<TValueType>[]) {
+        this.id = crypto.randomUUID();
+
+        this.page = page;
+        this.section = section;
+        this.fields.push(...fields);
+    }
 
     /**
-     * Constructs a new instance of the dropzone class.
+     * Retrieves the fields within this dropzone.
+     *
+     * @returns {FieldModel<TValueType>[]} An array of field models.
      */
-    constructor() {
-        this.id = crypto.randomUUID();
+    getFields(): FieldModel<TValueType>[] {
+        return this.fields;
+    }
+
+    /**
+     * Retrieves the associated page model.
+     *
+     * @returns {PageModel} The page model instance.
+     */
+    getPage(): PageModel {
+        return this.page;
+    }
+
+    /**
+     * Retrieves the associated section model.
+     *
+     * @returns {SectionModel} The section model instance.
+     */
+    getSection(): SectionModel {
+        return this.section;
     }
 
     /**
