@@ -61,11 +61,11 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * @returns A promise that resolves when the initialization process is complete.
      */
     public async initialize(): Promise<void> {
-        this.getDefinitions().forEach(definition => {
+        this.getDefinitions().forEach(async definition => {
             if (definition instanceof PageDefinition) {
                 const page = definition.createPage(this);
 
-                //page.initialize();
+                await page.initialize();
                 this.addPage(page, definition);
             }
         });

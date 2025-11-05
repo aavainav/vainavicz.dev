@@ -30,8 +30,12 @@ export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFo
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 
+export type { IDraggableItem } from "./models/import/draggable-item";
+export type { IPersonDropzone } from "./models/import/person-dropzone";
+export type { IVehicleDropzone } from "./models/import/vehicle-dropzone";
 export type { IImportablePerson } from "./models/import/importable-person";
 export type { IImportableVehicle } from "./models/import/importable-vehicle";
+
 export type { ICitation } from "./mapping/data/citation";
 export type { ICrash } from "./mapping/data/crash";
 
@@ -66,6 +70,9 @@ export { SectionModel } from "./models/section";
 export { PageCollection } from "./models/page-collection";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
+
+export { PersonDropzone } from "./models/import/person-dropzone";
+export { VehicleDropzone } from "./models/import/vehicle-dropzone";
 
 export { CitationForm } from "./models/citation-form";
 export { CrashForm } from "./models/crash-form";

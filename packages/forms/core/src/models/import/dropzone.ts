@@ -5,7 +5,7 @@ import { PageModel } from "../page";
 import { SectionModel } from "../section";
 
 export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
-    readonly id: string;
+    readonly name: string;
     readonly page: PageModel;
     readonly section: SectionModel;
     readonly fields: FieldModel<TValueType>[];
@@ -27,7 +27,7 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
  * @implements IDropzone<T>
  */
 export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> implements IDropzone<T> {
-    readonly id: string;
+    readonly name: string;
     readonly page: PageModel;
     readonly section: SectionModel;
     readonly fields: FieldModel<TValueType>[] = [];
@@ -42,8 +42,6 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      * @param fields - An array of field models representing the fields within this dropzone.
      */
     constructor(page: PageModel, section: SectionModel, fields: FieldModel<TValueType>[]) {
-        this.id = crypto.randomUUID();
-
         this.page = page;
         this.section = section;
         this.fields.push(...fields);

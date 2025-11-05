@@ -57,6 +57,8 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
         if (data) {
             const person: IImportablePerson = JSON.parse(data);
             
+            console.log("Person dropped:", person);
+
             DropzoneHelper.setValue(this.firstName, person.firstName);
             DropzoneHelper.setValue(this.middleName, person.middleName);
             DropzoneHelper.setValue(this.lastName, person.lastName);

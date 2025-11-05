@@ -40,4 +40,6 @@ export class ComponentDemoSchema implements IComponentDemoSchema {
     readonly inputField8: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-8", "Field 8", this.section1, BooleanFieldModel);
     readonly inputField9: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("input-field-9", "Field 9", this.section1, BooleanFieldModel);
     readonly inputField10: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-10", "Field 10", this.section1, StringFieldModel);
+    readonly inputField11: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-11", "Field 11", this.section1, StringFieldModel);
+    readonly inputField12: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-12", "Field 12", this.section1, StringFieldModel);
 }

@@ -19,6 +19,8 @@ export interface IComponentDemoSection extends ISection {
     readonly inputField8: FieldDefinition<BooleanFieldModel>;
     readonly inputField9: FieldDefinition<BooleanFieldModel>;
     readonly inputField10: FieldDefinition<StringFieldModel>;
+    readonly inputField11: FieldDefinition<StringFieldModel>;
+    readonly inputField12: FieldDefinition<StringFieldModel>;
 }
 
 /**
@@ -42,6 +44,8 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
     readonly inputField8: FieldDefinition<BooleanFieldModel> = this.schema.inputField8;
     readonly inputField9: FieldDefinition<BooleanFieldModel> = this.schema.inputField9;
     readonly inputField10: FieldDefinition<StringFieldModel> = this.schema.inputField10;
+    readonly inputField11: FieldDefinition<StringFieldModel> = this.schema.inputField11;
+    readonly inputField12: FieldDefinition<StringFieldModel> = this.schema.inputField12;
 
     /**
      * Retrieves the value of the input field `inputField1` as a `StringFieldModel`.
@@ -131,5 +135,23 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
      */
     public getInputField10() {
         return this.get<StringFieldModel>(this.inputField10);
+    }
+
+    /**
+     * Retrieves the value of the `inputField11` as a `StringFieldModel`.
+     *
+     * @returns The `StringFieldModel` instance associated with `inputField11`.
+     */
+    public getInputField11() {
+        return this.get<StringFieldModel>(this.inputField11);
+    }
+
+    /**
+     * Retrieves the value of the `inputField12` as a `StringFieldModel`.
+     *
+     * @returns The `StringFieldModel` instance associated with `inputField12`.
+     */
+    public getInputField12() {
+        return this.get<StringFieldModel>(this.inputField12);
     }
 }

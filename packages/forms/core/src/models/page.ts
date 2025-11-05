@@ -65,14 +65,18 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
      * Retrieves a dropzone by its unique identifier.
      *
      * @template TDropzone - The specific type of the dropzone to retrieve.
-     * @param dropzoneId - The unique identifier of the dropzone to fetch.
+     * @param name - The name of the dropzone to fetch.
      * @returns The dropzone instance of type `TDropzone`.
-     * @throws {Error} If no dropzone with the specified ID is found.
+     * @throws {Error} If no dropzone with the specified name is found.
      */
-    public getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone {
-        const dropzone = this.dropzones.get(dropzoneId) as TDropzone;
+    public getDropzone<TDropzone extends Dropzone>(name: string): TDropzone {
+        if (!name) {
+            throw new Error(`A dropzone name must be provided when fetching a dropzone from page ${this.name}.`);
+        }
+
+        const dropzone = this.dropzones.get(name) as TDropzone;
         if (!dropzone) {
-            throw new Error(`Dropzone with ID ${dropzoneId} not found.`);
+            throw new Error(`Dropzone with name ${name} not found.`);
         }
 
         return dropzone;
@@ -92,12 +96,12 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     /**
      * Sets a dropzone in the current collection of dropzones.
      *
-     * @template TDropzone - The type of the dropzone to be set.
+     * @template TDropzone - The name of the dropzone to be set.
      * @param dropzoneId - The unique identifier for the dropzone.
      * @param dropzone - The dropzone instance to associate with the given ID.
      */
-    public setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): void {
-        this.dropzones.set(dropzoneId, dropzone);
+    public setDropzone<TDropzone extends Dropzone>(name: string, dropzone: TDropzone): void {
+        this.dropzones.set(name, dropzone);
     }
 
     /**
