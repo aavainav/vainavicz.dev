@@ -1,11 +1,12 @@
 import { TFormType } from "../../models/form";
+import { AdditionalProperties } from "./additional-properties";
 
 interface IViolation {
     readonly violationId: string;
     readonly ticketNumber: string;
     readonly code: string;
     readonly description: string;
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }
 
 /**
@@ -44,5 +45,5 @@ export interface ICitation {
     readonly vehicleYear?: number;
     readonly vehicleColor?: string;
     readonly violations: IViolation[];
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }

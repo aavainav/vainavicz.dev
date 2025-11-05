@@ -4,6 +4,12 @@ import { IImportablePerson } from "./importable-person";
 export interface IPersonDropzone extends IDropzone<IImportablePerson> {
 }
 
+/**
+ * Represents a dropzone specifically designed for handling importable person data.
+ * This class extends the generic `Dropzone` class and implements the `IPersonDropzone` interface.
+ *
+ * @template IImportablePerson - The type of the importable person data.
+ */
 export class PersonDropzone extends Dropzone<IImportablePerson> implements IPersonDropzone {
     readonly type: IImportablePerson;
 

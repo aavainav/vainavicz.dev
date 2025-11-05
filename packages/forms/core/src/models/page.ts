@@ -5,18 +5,23 @@ import { FieldDefinition } from "./field-definition";
 import { SectionDefinition } from "./section-definition";
 import { SectionModel } from "./section";
 import { Mutable } from "../utilities/mutable"
+import { Dropzone } from "./import/dropzone";
 
 export type PageModelConstructor<T> = new () => T;
 
 export interface IPage extends IEntity<Definition> {
     readonly name: string;
     readonly description?: string;
+
+    readonly dropzones: Map<string, Dropzone>;
 }
 
 export interface IPageModel extends IPage {
     initialize(): Promise<void>;
     get<TSection>(sectionDefinition: SectionDefinition): TSection;
+    getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone;
     getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField>;
+    setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): void;
     setName(name: string): void;
 }
 
@@ -28,8 +33,10 @@ export interface IPageModel extends IPage {
  * @implements IPageModel
  */
 export class PageModel extends Entity<SectionDefinition> implements IPageModel {
-    public name: string;
-    public description?: string;
+    public readonly name: string;
+    public readonly description?: string;
+
+    public readonly dropzones: Map<string, Dropzone> = new Map<string, Dropzone>();
 
     /**
      * Asynchronously initializes the page model.
@@ -55,6 +62,23 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     }
 
     /**
+     * Retrieves a dropzone by its unique identifier.
+     *
+     * @template TDropzone - The specific type of the dropzone to retrieve.
+     * @param dropzoneId - The unique identifier of the dropzone to fetch.
+     * @returns The dropzone instance of type `TDropzone`.
+     * @throws {Error} If no dropzone with the specified ID is found.
+     */
+    public getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone {
+        const dropzone = this.dropzones.get(dropzoneId) as TDropzone;
+        if (!dropzone) {
+            throw new Error(`Dropzone with ID ${dropzoneId} not found.`);
+        }
+
+        return dropzone;
+    }
+
+    /**
      * Retrieves an array of fields of a specified type from the page based on the provided field definition.
      *
      * @template TField - The type of the fields to be retrieved.
@@ -63,6 +87,17 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
      */
     public getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField> {
         return this.getFieldsInPage<TField>(fieldDefinition);
+    }
+
+    /**
+     * Sets a dropzone in the current collection of dropzones.
+     *
+     * @template TDropzone - The type of the dropzone to be set.
+     * @param dropzoneId - The unique identifier for the dropzone.
+     * @param dropzone - The dropzone instance to associate with the given ID.
+     */
+    public setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): void {
+        this.dropzones.set(dropzoneId, dropzone);
     }
 
     /**

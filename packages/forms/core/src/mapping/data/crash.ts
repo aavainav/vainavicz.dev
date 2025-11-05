@@ -1,4 +1,5 @@
 import { TFormType } from "../../models/form";
+import { AdditionalProperties } from "./additional-properties";
 
 interface IPassenger {
     readonly passengerId: string;
@@ -7,7 +8,7 @@ interface IPassenger {
     readonly middleName?: string;
     readonly age?: number;
     readonly gender?: string;
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }
 
 interface IUnit {
@@ -34,7 +35,7 @@ interface IUnit {
     readonly vehicleYear?: number;
     readonly vehicleColor?: string; 
     readonly passengers: IPassenger[];
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }
 
 interface IWitness {
@@ -44,7 +45,7 @@ interface IWitness {
     readonly middleName?: string;
     readonly age?: number;
     readonly gender?: string;
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }
 
 /**
@@ -75,6 +76,5 @@ export interface ICrash {
     readonly workZoneRelated: boolean;
     readonly units: IUnit[];
     readonly witnesses: IWitness[];
-    // TODO: Enforce stricter typing for additional properties
-    [key: string]: any;
+    additionalProperties?: AdditionalProperties;
 }

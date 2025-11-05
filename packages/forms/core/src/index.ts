@@ -13,7 +13,8 @@ export { default as FFieldDropdownItem } from "./components/field-dropdown-item"
 import FFieldDropdownList from "./components/field-dropdown-list.vue";
 export { FFieldDropdownList };
 
-export { default as FFieldDropzone } from "./components/dropzone";
+export { default as FPersonDropzone } from "./components/dropzone/person-dropzone";
+export { default as FVehicleDropzone } from "./components/dropzone/vehicle-dropzone";
 export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";
 export { default as FFormStackPanel } from "./components/form-stackpanel";
