@@ -2,7 +2,7 @@
     <div id="ncic-search-results">
         <div v-if="isLoading">Loading...</div>
 
-        <ncic-search-result-item v-for="(item, index) in personResults" :key="index" :ncicDataItem="item">
+        <ncic-search-result-item v-for="(item, index) in personData" :key="index" :ncicDataItem="item">
             <template #ncic-item-header>
                 <ncic-search-result-person-item-header :personData="item.data" />
             </template>
@@ -39,7 +39,6 @@
 import { ref } from "vue";
 
 import { ServiceRegistry } from "@forms/services";
-import { NcicDataItemType } from "../models/ncic-data-item";
 //import { IVehicleData } from '../models/data/vehicle-data';
 import { NcicService } from "../services/ncic-service";
 
@@ -57,7 +56,6 @@ if (!ncicService) throw new Error("The ncic service was not found or is not regi
 const isLoading = ref(true);
 
 const personData = await ncicService.getPersonData("1234");
-const personResults = personData.map(item => ({ type: NcicDataItemType.Person, data: item }));
 
 isLoading.value = false;
 

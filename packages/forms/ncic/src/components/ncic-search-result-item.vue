@@ -5,8 +5,8 @@
                 <i 
                     class="bi me-3"
                     :class="{ 
-                        'bi-person': tabIcon === DraggableItemType.person, 
-                        'bi-car-front': tabIcon === DraggableItemType.vehicle 
+                        'bi-person': tabIcon === 'person', 
+                        'bi-car-front': tabIcon === 'vehicle' 
                     }"></i>
                 <slot name="ncic-item-header" />
             </button>

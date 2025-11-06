@@ -27,10 +27,10 @@ export class NcicService implements INcicService {
         return new Promise((resolve) => {
             setTimeout(() => {
                 resolve([
-                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } },
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "Zap", lastName: "Brannigan", age: 30 } },
                     { id: crypto.randomUUID(), type: "person", data: { firstName: "John", middleName: "Michael", lastName: "Doe", age: 30 } },
-                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } },
-                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } }
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "George", lastName: "Washington", age: 30 } },
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "Philip", middleName: "J", lastName: "Fry", age: 30 } }
                 ]);
             }, 1000);
         });
