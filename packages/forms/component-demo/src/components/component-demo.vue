@@ -69,33 +69,36 @@
                     <f-field-input placeholder="Enter text" id="demo-input8" />
                 </f-field-control>
             </f-form-stack-panel>
-            <span class="mb-2 fw-bold fst-italic">Dropzone</span>
-            <f-person-dropzone :dropzone="personDropzone" />
-            <f-vehicle-dropzone :dropzone="vehicleDropzone" />
-            <span class="mb-2 fw-bold fst-italic">Tooltips</span>
-            <f-form-stack-panel class="mb-2" direction="vertical">
-                <f-tooltip title="This is a top tooltip" placement="top">
-                    <f-field-control class="mb-2" label-for="demo-input9" label="Demo Input9">
-                        <f-field-input label-for="demo-input9" placeholder="First Name" id="demo-input9" />
-                    </f-field-control>
-                </f-tooltip>
+            <span class="mb-2 fw-bold fst-italic">Dropzone & Tooltips</span>
+            <f-person-dropzone 
+                :first-name="inputField10"
+                :middle-name="inputField11"
+                :last-name="inputField12">
                 <f-tooltip title="This is a right tooltip" placement="right">
                     <f-field-control class="mb-2" label-for="demo-input10" label="Demo Input10">
-                        <f-field-input label-for="demo-input10" placeholder="Last Name" id="demo-input10" v-model="inputField10.value" />
+                        <f-field-input label-for="demo-input10" id="demo-input10" :value="inputField10.value" v-model="inputField10.value" />
+                    </f-field-control>
+                </f-tooltip>
+            </f-person-dropzone>
+            <!-- <f-vehicle-dropzone :dropzone="vehicleDropzone" /> -->
+             <f-form-stack-panel class="mb-2" direction="vertical">
+                <f-tooltip title="This is a top tooltip" placement="top">
+                    <f-field-control class="mb-2" label-for="demo-input9" label="Demo Input9">
+                        <f-field-input label-for="demo-input9" id="demo-input9" />
                     </f-field-control>
                 </f-tooltip>
                 <f-tooltip title="This is a bottom tooltip" placement="bottom">
                     <f-field-control class="mb-2" label-for="demo-input11" label="Demo Input11">
-                        <f-field-input label-for="demo-input11" placeholder="First Name" id="demo-input11" v-model="inputField11.value" />
+                        <f-field-input label-for="demo-input11" id="demo-input11" :value="inputField11.value" v-model="inputField11.value" />
                     </f-field-control>
                 </f-tooltip>
                 <f-tooltip title="This is a left tooltip" placement="left">
                     <f-field-control class="mb-2" label-for="demo-input12" label="Demo Input12">
-                        <f-field-input label-for="demo-input12" placeholder="Last Name" id="demo-input12" v-model="inputField12.value" />
+                        <f-field-input label-for="demo-input12" id="demo-input12" :value="inputField12.value" v-model="inputField12.value" />
                     </f-field-control>
                 </f-tooltip>
             </f-form-stack-panel>
-            <span class="mb-1 fw-bold fst-italic">Buttons</span>
+            <span class="mb-1 fw-bold fst-italic">Buttons</span> 
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-button variant="primary">Primary Button</f-button>
                 <f-button variant="secondary" class="ms-2">Secondary Button</f-button>
@@ -113,7 +116,6 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from "vue";
 import { 
     FBorder,
     FButton,  
@@ -130,7 +132,6 @@ import {
 } from "@forms/core";
 import { ComponentDemoModel } from "../models/component-demo-model";
 import { ComponentDemoPage } from "../models/component-demo-page";
-import { ComponentPersonDropzone } from "../models/dropzones/component-person-dropzone";
 
 interface IComponentDemoProps {
     form: ComponentDemoModel;
@@ -149,7 +150,4 @@ const inputField5 = section.getInputField5();
 const inputField10 = section.getInputField10();
 const inputField11 = section.getInputField11();
 const inputField12 = section.getInputField12();
-
-const personDropzone = reactive(page.getDropzone('component-person-dropzone') as ComponentPersonDropzone);
-const vehicleDropzone = reactive(page.getDropzone('component-vehicle-dropzone') as ComponentVehicleDropzone);
 </script>

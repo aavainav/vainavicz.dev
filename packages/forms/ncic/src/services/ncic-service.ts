@@ -1,9 +1,9 @@
-import { IImportablePerson, IImportableVehicle } from "@forms/core";
+import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
 import { IService } from "@forms/services";
 
 export interface INcicService extends IService {
-    getPersonData(ssn: string): Promise<Array< IImportablePerson>>;
-    getVehicleData(vin: string): Promise<Array< IImportableVehicle>>;
+    getPersonData(ssn: string): Promise<Array<IDraggableItem<IImportablePerson>>>;
+    getVehicleData(vin: string): Promise<Array<IDraggableItem<IImportableVehicle>>>;
 }
 
 /**
@@ -20,17 +20,17 @@ export class NcicService implements INcicService {
      * with an array of person data objects.
      *
      * @param ssn - The Social Security Number used to fetch person data.
-     * @returns A promise that resolves to an array of `IImportablePerson` objects.
+     * @returns A promise that resolves to an array of `IDraggableItem<IImportablePerson>` objects.
      */
-    public getPersonData(ssn: string): Promise<Array<IImportablePerson>> {
+    public getPersonData(ssn: string): Promise<Array<IDraggableItem<IImportablePerson>>> {
         // Simulate an API call to fetch person data based on SSN.
         return new Promise((resolve) => {
             setTimeout(() => {
                 resolve([
-                    { id: crypto.randomUUID(), firstName: "John", lastName: "Doe", age: 30 },
-                    { id: crypto.randomUUID(), firstName: "John", middleName: "Michael", lastName: "Doe", age: 30 },
-                    { id: crypto.randomUUID(), firstName: "John", lastName: "Doe", age: 30 },
-                    { id: crypto.randomUUID(), firstName: "John", lastName: "Doe", age: 30 }
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } },
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", middleName: "Michael", lastName: "Doe", age: 30 } },
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } },
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "John", lastName: "Doe", age: 30 } }
                 ]);
             }, 1000);
         });
@@ -41,17 +41,17 @@ export class NcicService implements INcicService {
      * This method simulates an API call and returns a promise that resolves to an array of vehicle data.
      *
      * @param vin - The Vehicle Identification Number (VIN) used to fetch the vehicle data.
-     * @returns A promise that resolves to an array of `IImportableVehicle` objects containing details about the vehicles.
+     * @returns A promise that resolves to an array of `IDraggableItem<IImportableVehicle>` objects containing details about the vehicles.
      */
-    public getVehicleData(vin: string): Promise<Array<IImportableVehicle>> {
+    public getVehicleData(vin: string): Promise<Array<IDraggableItem<IImportableVehicle>>> {
         // Simulate an API call to fetch vehicle data based on VIN.
         return new Promise((resolve) => {
             setTimeout(() => {
                 resolve([
-                    { id: crypto.randomUUID(), make: "Toyota", model: "Camry", year: 2020 },
-                    { id: crypto.randomUUID(), make: "Toyota", model: "Camry", year: 2020 },
-                    { id: crypto.randomUUID(), make: "Toyota", model: "Camry", year: 2020 },
-                    { id: crypto.randomUUID(), make: "Toyota", model: "Camry", year: 2020 }
+                    { id: crypto.randomUUID(), type: "vehicle", data: { make: "Toyota", model: "Camry", year: 2020 } },
+                    { id: crypto.randomUUID(), type: "vehicle", data: { make: "Toyota", model: "Camry", year: 2020 } },
+                    { id: crypto.randomUUID(), type: "vehicle", data: { make: "Toyota", model: "Camry", year: 2020 } },
+                    { id: crypto.randomUUID(), type: "vehicle", data: { make: "Toyota", model: "Camry", year: 2020 } }
                 ]);
             }, 1000);
         });
