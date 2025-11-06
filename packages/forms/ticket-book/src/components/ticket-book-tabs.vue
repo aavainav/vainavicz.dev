@@ -30,16 +30,16 @@ const ticketBookService = serviceRegistry.getService<TicketBookService>("ticket-
 const ticketBook = ticketBookService.getTicketBook();
 
 // TODO: What if an agency doesn't use traffic numbers? This currently sets the default to traffic.
-const activeTicketNumberType = ref<TicketNumberType>(TicketNumberType.Traffic);
+const activeTicketNumberType = ref<TicketNumberType>(TicketNumberType.traffic);
 const ticketNumberSet = computed(() => ticketBook.getTicketNumberSetByType(activeTicketNumberType.value));
 
 const getTabIcon = (type: TicketNumberType): string | null => {
     switch (type) {
-        case TicketNumberType.Traffic:
+        case TicketNumberType.traffic:
             return "bi-car-front";
-        case TicketNumberType.Warning:
+        case TicketNumberType.warning:
             return "bi-exclamation-triangle";
-        case TicketNumberType.Dui:
+        case TicketNumberType.dui:
             return "bi-capsule-pill";
         default:
             // TODO: handle a default icon.

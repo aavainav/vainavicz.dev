@@ -1,10 +1,10 @@
 import { IService } from "@forms/services";
  
 export enum NotificationType {
-    Info,
-    Warning,
-    Error,
-    Success
+    info,
+    warning,
+    error,
+    success
 }
 
 export interface INotification {

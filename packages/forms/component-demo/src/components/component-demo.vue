@@ -70,18 +70,13 @@
                 </f-field-control>
             </f-form-stack-panel>
             <span class="mb-2 fw-bold fst-italic">Dropzone & Tooltips</span>
-            <f-person-dropzone 
-                :first-name="inputField10"
-                :middle-name="inputField11"
-                :last-name="inputField12">
+            <f-person-dropzone :dropzone="page.getDropzone('component-person-dropzone')">
+                <f-form-stack-panel class="mb-2" direction="vertical">
                 <f-tooltip title="This is a right tooltip" placement="right">
                     <f-field-control class="mb-2" label-for="demo-input10" label="Demo Input10">
                         <f-field-input label-for="demo-input10" id="demo-input10" :value="inputField10.value" v-model="inputField10.value" />
                     </f-field-control>
                 </f-tooltip>
-            </f-person-dropzone>
-            <!-- <f-vehicle-dropzone :dropzone="vehicleDropzone" /> -->
-             <f-form-stack-panel class="mb-2" direction="vertical">
                 <f-tooltip title="This is a top tooltip" placement="top">
                     <f-field-control class="mb-2" label-for="demo-input9" label="Demo Input9">
                         <f-field-input label-for="demo-input9" id="demo-input9" />
@@ -98,6 +93,8 @@
                     </f-field-control>
                 </f-tooltip>
             </f-form-stack-panel>
+            </f-person-dropzone>
+            <!-- <f-vehicle-dropzone :dropzone="vehicleDropzone" /> -->
             <span class="mb-1 fw-bold fst-italic">Buttons</span> 
             <f-form-stack-panel class="mb-2" direction="horizontal">
                 <f-button variant="primary">Primary Button</f-button>

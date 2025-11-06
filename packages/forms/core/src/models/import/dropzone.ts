@@ -8,14 +8,14 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     readonly name: string;
     readonly page: PageModel;
     readonly section: SectionModel;
-    readonly fields: FieldModel<TValueType>[];
+    readonly fields: Record<string, FieldModel<TValueType>>;
 
     readonly type: T;
 
-    getFields(): FieldModel<TValueType>[];
+    getFields(): Record<string, FieldModel<TValueType>>;
     getPage(): PageModel;
     getSection(): SectionModel;
-    onDrop(event: DragEvent): void;
+    onDrop(data: IImportablePerson | IImportableVehicle): void;
 }
 
 /**
@@ -30,8 +30,8 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
     readonly name: string;
     readonly page: PageModel;
     readonly section: SectionModel;
-    readonly fields: FieldModel<TValueType>[] = [];
-
+    readonly fields: Record<string, FieldModel<TValueType>> = {};
+ 
     abstract readonly type: T;
     
     /**
@@ -41,18 +41,18 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      * @param section - The section model to which this dropzone belongs.
      * @param fields - An array of field models representing the fields within this dropzone.
      */
-    constructor(page: PageModel, section: SectionModel, fields: FieldModel<TValueType>[]) {
+    constructor(page: PageModel, section: SectionModel, fields: Record<string, FieldModel<TValueType>>) {
         this.page = page;
         this.section = section;
-        this.fields.push(...fields);
+        this.fields = fields;
     }
 
     /**
      * Retrieves the fields within this dropzone.
      *
-     * @returns {FieldModel<TValueType>[]} An array of field models.
+     * @returns {Record<string, FieldModel<TValueType>>} A record of field models.
      */
-    getFields(): FieldModel<TValueType>[] {
+    getFields(): Record<string, FieldModel<TValueType>> {
         return this.fields;
     }
 
@@ -81,5 +81,5 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      *
      * @param event - The drag event containing information about the dropped item.
      */
-    abstract onDrop(event: DragEvent): void;
+    abstract onDrop(data: IImportablePerson | IImportableVehicle): void;
 }

@@ -5,6 +5,12 @@ import { StringFieldModel } from "../string-field";
 import { PageModel } from "../page";
 import { SectionModel } from "../section";
 
+export enum PersonDropzoneFields {
+    firstName = "first_name",
+    middleName = "middle_name",
+    lastName = "last_name",
+}
+
 export interface IPersonDropzone extends IDropzone<IImportablePerson> {
 }
 
@@ -16,10 +22,6 @@ export interface IPersonDropzone extends IDropzone<IImportablePerson> {
  */
 export class PersonDropzone extends Dropzone<IImportablePerson> implements IPersonDropzone {
     readonly type: IImportablePerson;
-
-    private readonly firstName: StringFieldModel;
-    private readonly middleName: StringFieldModel;
-    private readonly lastName: StringFieldModel;
 
     /**
      * Constructs an instance of the PersonDropzone model.
@@ -36,12 +38,12 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
         super(
             page,
             section,
-            [firstName, middleName, lastName]
+            {
+                [PersonDropzoneFields.firstName]: firstName,
+                [PersonDropzoneFields.middleName]: middleName,
+                [PersonDropzoneFields.lastName]: lastName
+            }
         );
-
-        this.firstName = firstName;
-        this.middleName = middleName;
-        this.lastName = lastName;
     }
 
     /**
@@ -49,19 +51,13 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
      *
      * @param event - The drag event containing information about the dropped item.
      */
-    public onDrop(event: DragEvent): void {
-        event.preventDefault();
-
-        // TODO: Implement validation to ensure the dropped data is of type IImportablePerson.
-        const data = event.dataTransfer?.getData("application/json");
+    public onDrop(data: IImportablePerson): void {
         if (data) {
-            const person: IImportablePerson = JSON.parse(data);
-            
-            console.log("Person dropped:", person);
+            const person = data as IImportablePerson;
 
-            DropzoneHelper.setValue(this.firstName, person.firstName);
-            DropzoneHelper.setValue(this.middleName, person.middleName);
-            DropzoneHelper.setValue(this.lastName, person.lastName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.firstName], person.firstName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.middleName], person.middleName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.lastName], person.lastName);
         }
     }
 }

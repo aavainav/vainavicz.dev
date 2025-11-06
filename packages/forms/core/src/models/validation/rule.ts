@@ -33,7 +33,7 @@ export abstract class Rule implements IRule  {
         this.name = name;
         // TODO: 'The field is invalid' doesn't sound like a good default message.
         this.message = message ?? "The field is invalid";
-        this.severity = severity ?? RuleViolationSeverity.Error;
+        this.severity = severity ?? RuleViolationSeverity.error;
     }
 
     /**

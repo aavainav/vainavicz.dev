@@ -30,7 +30,7 @@ export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFo
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 
-export type { IDraggableItem } from "./models/import/draggable-item";
+export type { IDraggableItem, DraggableItemType } from "./models/import/draggable-item";
 export type { IPersonDropzone } from "./models/import/person-dropzone";
 export type { IVehicleDropzone } from "./models/import/vehicle-dropzone";
 export type { IImportablePerson } from "./models/import/importable-person";

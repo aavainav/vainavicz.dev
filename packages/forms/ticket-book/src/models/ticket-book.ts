@@ -1,7 +1,7 @@
 export enum TicketNumberType {
-    Traffic,
-    Dui,
-    Warning
+    traffic,
+    dui,
+    warning
 }
 
 export interface ITicketNumber {
@@ -127,9 +127,9 @@ export class TicketBook implements ITicketBook {
 
         // TODO: Make these configurable via options.
         const ticketNumbers = new Map<TicketNumberType, ITicketNumberSet>();
-        ticketNumbers.set(TicketNumberType.Traffic, { numbers: [], size: 25, threshold: 5 });
-        ticketNumbers.set(TicketNumberType.Dui, { numbers: [], size: 5, threshold: 1 });
-        ticketNumbers.set(TicketNumberType.Warning, { numbers: [], size: 10, threshold: 3 });
+        ticketNumbers.set(TicketNumberType.traffic, { numbers: [], size: 25, threshold: 5 });
+        ticketNumbers.set(TicketNumberType.dui, { numbers: [], size: 5, threshold: 1 });
+        ticketNumbers.set(TicketNumberType.warning, { numbers: [], size: 10, threshold: 3 });
 
         return ticketNumbers;
     }

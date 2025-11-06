@@ -3,10 +3,10 @@
         class="alert d-flex justify-content-between shadow-flat rounded-0 border-dark"
         :class="[ 
             {
-                'alert-info': props.notification.type === NotificationType.Info,
-                'alert-warning': props.notification.type === NotificationType.Warning,
-                'alert-danger': props.notification.type === NotificationType.Error,
-                'alert-success': props.notification.type === NotificationType.Success,
+                'alert-info': props.notification.type === NotificationType.info,
+                'alert-warning': props.notification.type === NotificationType.warning,
+                'alert-danger': props.notification.type === NotificationType.error, 
+                'alert-success': props.notification.type === NotificationType.success,
             }
         ]" 
         role="alert">

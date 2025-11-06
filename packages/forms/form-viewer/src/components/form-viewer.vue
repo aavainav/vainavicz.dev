@@ -48,7 +48,7 @@ function handleNotifications(updatedMessages: INotification[]) {
 
 onMounted(() => {
     notificationService.subscribe(handleNotifications);
-    notificationService.notify("Welcome to the app!", NotificationType.Info);
+    notificationService.notify("Welcome to the app!", NotificationType.info);
 });
 
 onUnmounted(() => { Entity.clearDefinitionRegistry(); });

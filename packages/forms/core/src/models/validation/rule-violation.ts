@@ -1,8 +1,8 @@
 import { IField } from "../field";
 
 export enum RuleViolationSeverity {
-    Error = 0,
-    Warning = 1
+    error = 0,
+    warning = 1
 }
 
 export interface IRuleViolation {
