@@ -14,7 +14,7 @@ export interface IFirstPageVehicleDropzone extends IVehicleDropzone {
  * @implements IFirstPageVehicleDropzone
  */
 export class FirstPageVehicleDropzone extends VehicleDropzone implements IFirstPageVehicleDropzone {
-    static readonly name: string = "first-page-vehicle-dropzone";
+    readonly name: string = "first-page-vehicle-dropzone";
 
     /**
      * Constructs an instance of the FirstPageVehicleDropzone class.

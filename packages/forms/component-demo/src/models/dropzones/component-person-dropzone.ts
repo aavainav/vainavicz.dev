@@ -14,7 +14,7 @@ export interface IComponentPersonDropzone extends IPersonDropzone {
  * @implements IComponentPersonDropzone
  */
 export class ComponentPersonDropzone extends PersonDropzone implements IComponentPersonDropzone {
-    static readonly name: string = "component-person-dropzone";
+    readonly name: string = "component-person-dropzone";
 
     /**
      * Constructs an instance of the ComponentPersonDropzone class.

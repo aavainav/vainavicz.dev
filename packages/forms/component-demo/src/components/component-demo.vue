@@ -70,7 +70,7 @@
                 </f-field-control>
             </f-form-stack-panel>
             <span class="mb-2 fw-bold fst-italic">Dropzone & Tooltips</span>
-            <f-person-dropzone :dropzone="page.getDropzone(ComponentPersonDropzone.name)">
+            <f-person-dropzone :dropzone="page.getDropzone('component-person-dropzone')">
                 <f-form-stack-panel class="mb-2" direction="vertical">
                 <f-tooltip title="This is a right tooltip" placement="right">
                     <f-field-control class="mb-2" label-for="demo-input10" label="Demo Input10">
@@ -129,7 +129,6 @@ import {
 } from "@forms/core";
 import { ComponentDemoModel } from "../models/component-demo-model";
 import { ComponentDemoPage } from "../models/component-demo-page";
-import { ComponentPersonDropzone } from "../models/dropzones/component-person-dropzone";
 
 interface IComponentDemoProps {
     form: ComponentDemoModel;

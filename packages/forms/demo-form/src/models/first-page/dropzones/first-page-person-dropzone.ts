@@ -14,7 +14,7 @@ export interface IFirstPagePersonDropzone extends IPersonDropzone {
  * @implements IFirstPagePersonDropzone
  */
 export class FirstPagePersonDropzone extends PersonDropzone implements IFirstPagePersonDropzone {
-    static readonly name: string = "first-page-person-dropzone";
+    readonly name: string = "first-page-person-dropzone";
 
     /**
      * Constructs an instance of the FirstPagePersonDropzone class.

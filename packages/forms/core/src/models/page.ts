@@ -62,7 +62,7 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     }
 
     /**
-     * Retrieves a dropzone by its unique identifier.
+     * Retrieves a dropzone by its name.
      *
      * @template TDropzone - The specific type of the dropzone to retrieve.
      * @param name - The name of the dropzone to fetch.
