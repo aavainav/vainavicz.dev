@@ -27,4 +27,11 @@ export class BooleanFieldModel extends FieldModel<BooleanValueType> implements I
     constructor(field: IField) {
         super(field);
     }
+
+    /**
+     * Sets the default value for the boolean field model.
+     */
+    public setDefaultValue(): void {
+        this.setValue(false);
+    }
 }

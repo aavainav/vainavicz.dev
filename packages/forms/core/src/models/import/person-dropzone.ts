@@ -53,11 +53,11 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
      */
     public onDrop(data: IImportablePerson): void {
         if (data) {
-            const person = data as IImportablePerson;
+            this.clearFields();
 
-            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.firstName], person.firstName);
-            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.middleName], person.middleName);
-            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.lastName], person.lastName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.firstName], data.firstName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.middleName], data.middleName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.lastName], data.lastName);
         }
     }
 }

@@ -27,4 +27,11 @@ export class NumberFieldModel extends FieldModel<NumberValueType> implements INu
     constructor(field: IField) {
         super(field);
     }
+
+    /**
+     * Sets the default value for the number field model.
+     */
+    public setDefaultValue(): void {
+        this.setValue(0);
+    }
 }

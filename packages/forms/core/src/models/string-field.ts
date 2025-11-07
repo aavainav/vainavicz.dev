@@ -27,4 +27,11 @@ export class StringFieldModel extends FieldModel<StringValueType> implements ISt
     constructor(field: IField) {
         super(field);
     }
+
+    /**
+     * Sets the default value for the string field model.
+     */
+    public setDefaultValue(): void {
+        this.setValue("");
+    }
 }

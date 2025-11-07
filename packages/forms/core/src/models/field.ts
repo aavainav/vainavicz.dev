@@ -25,6 +25,7 @@ export interface IFieldModel<T extends TValueType> extends IField {
     getIsDirty(): boolean;
     getIsEmpty(): boolean;
     getValue(): T;
+    setDefaultValue(): void;
     setValue(value: T): void;
 }
 
@@ -82,6 +83,13 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     public getValue(): T {
         return <T>this.value;
     }
+
+    /**
+     * Sets the default value of the field model.
+     *
+     * @abstract
+     */
+    abstract setDefaultValue(): void;
 
     /**
      * Sets the value of the field model.

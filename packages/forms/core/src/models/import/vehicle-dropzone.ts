@@ -53,6 +53,8 @@ export class VehicleDropzone extends Dropzone<IImportableVehicle> implements IVe
      */
     public onDrop(data: IImportableVehicle): void {
         if (data) {
+            this.clearFields();
+
             DropzoneHelper.setValue(this.fields[VehicleDropzoneFields.make], data.make);
             DropzoneHelper.setValue(this.fields[VehicleDropzoneFields.model], data.model);
             DropzoneHelper.setValue(this.fields[VehicleDropzoneFields.year], data.year);

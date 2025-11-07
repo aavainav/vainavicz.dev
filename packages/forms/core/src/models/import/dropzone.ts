@@ -52,7 +52,7 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      *
      * @returns {Record<string, FieldModel<TValueType>>} A record of field models.
      */
-    getFields(): Record<string, FieldModel<TValueType>> {
+    public getFields(): Record<string, FieldModel<TValueType>> {
         return this.fields;
     }
 
@@ -61,7 +61,7 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      *
      * @returns {PageModel} The page model instance.
      */
-    getPage(): PageModel {
+    public getPage(): PageModel {
         return this.page;
     }
 
@@ -70,7 +70,7 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      *
      * @returns {SectionModel} The section model instance.
      */
-    getSection(): SectionModel {
+    public getSection(): SectionModel {
         return this.section;
     }
 
@@ -82,4 +82,15 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      * @param event - The drag event containing information about the dropped item.
      */
     abstract onDrop(data: IImportablePerson | IImportableVehicle): void;
+
+    /**
+     * Clears all fields by resetting their values to their default state.
+     * Iterates through each field in the `fields` object and invokes the `setDefaultValue` method
+     * to restore the default value for that field.
+     */
+    protected clearFields(): void {
+        for (const key in this.fields) {
+            this.fields[key].setDefaultValue();
+        }
+    }
 }
