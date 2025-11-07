@@ -1,4 +1,7 @@
 import { FieldModel, TValueType } from "../field";
+import { IDraggableItem } from "./draggable-item";
+import { IImportablePerson, schema as ImportablePersonSchema } from "./importable-person";
+import { IImportableVehicle, schema as ImportableVehicleSchema } from "./importable-vehicle";
 
 export interface IDropzoneHelper {
 }
@@ -35,5 +38,24 @@ export class DropzoneHelper implements IDropzoneHelper {
         if (field && value !== undefined) {
             field.setValue(value);
         }
+    }
+
+    /**
+     * Determines if the provided `data` matches the type of the specified `type`.
+     *
+     * @param data - The draggable item to validate. It should contain a `data` property.
+     * @param type - The type to compare against, which can be either `IImportablePerson` or `IImportableVehicle`.
+     * @returns `true` if `data.data` matches the type of `type`, otherwise `false`.
+     */
+    public static isValidType<TData = IImportablePerson | IImportableVehicle>(data: IDraggableItem<TData>): boolean {
+        if (data.type === "person") {
+            return ImportablePersonSchema.safeParse(data.data).success;
+        } 
+
+        if (data.type === "vehicle") {
+            return ImportableVehicleSchema.safeParse(data.data).success;
+        }
+
+        return false;
     }
 }

@@ -40,7 +40,8 @@
         "vite-plugin-dts": "^3.6.1",
         "vite-plugin-libcss": "^1.1.2",
         "vue": "^3.2.20",
-        "vue-tsc": "^3.0.6"
+        "vue-tsc": "^3.0.6",
+        "zod": "4.1.12"
     },
     "devDependencies": {
         "@types/bootstrap": "^5.2.10",

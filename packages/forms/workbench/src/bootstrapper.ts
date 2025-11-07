@@ -15,8 +15,6 @@ export interface IWorkbenchBootstrapperOptions {
 export namespace WorkbenchBootstrapper {
     /** Starts the workbench bootstrapper that will handle initializing and loading the workbench. */
     export async function start(options: IWorkbenchBootstrapperOptions): Promise<void> {
-        console.log("Workbench bootstrapper started with options:", options);
-
         // Create the service registry.
         ServiceRegistry.create();
 

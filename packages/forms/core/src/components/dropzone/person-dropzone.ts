@@ -1,9 +1,7 @@
-import { defineComponent, h, PropType } from "vue";
-/* import { PersonDropzone } from "../../models/import/person-dropzone"; */
-/* import { NumberFieldModel } from "../../models/number-field";
-import { StringFieldModel } from "../../models/string-field"; */
+import { defineComponent, h, PropType, ref } from "vue";
 import { IImportablePerson } from "../../models/import/importable-person";
 import { IDraggableItem } from "../../models/import/draggable-item";
+import { DropzoneHelper } from "../../models/import/dropzone-helper";
 import { PersonDropzone } from "../../models/import/person-dropzone";
 
 export default defineComponent({
@@ -11,18 +9,22 @@ export default defineComponent({
     props: {
         dropzone: { type: Object as PropType<PersonDropzone>, required: true },
     },
+    setup() {
+        const isValid = ref(true);
+        return { isValid };
+    },
     render() {
         return h("div", {
-            class: ["border", "border-dashed", "bg-light"],
+            class: [{ "dropzone-disabled": !this.isValid }],
             ondragover: (event: DragEvent) => event.preventDefault(),
             ondragenter: (event: DragEvent) => {
                 event.preventDefault();
-                const target = event.currentTarget as HTMLElement; // Assert the type
-                target.classList.add("dragging");
+                const dataTransferTypes = event.dataTransfer?.types;
+                this.isValid = dataTransferTypes?.includes("application/f-importable-person") ?? false;
             },
             ondragleave: (event: DragEvent) => {
                 event.preventDefault();
-                //event.currentTarget?.classList.remove("dragging");
+
             },
             ondrop: (event: DragEvent) => {
                 const data = event.dataTransfer?.getData("application/json");
@@ -30,7 +32,9 @@ export default defineComponent({
                 if (data) {
                     const item = JSON.parse(data) as IDraggableItem<IImportablePerson>;
 
-                    this.dropzone.onDrop(item.data);
+                    if (DropzoneHelper.isValidType<IImportablePerson>(item)) {
+                        this.dropzone.onDrop(item.data);
+                    }
                 }
                 //event.currentTarget?.classList.remove("dragging"); // Remove the class on drop
             },

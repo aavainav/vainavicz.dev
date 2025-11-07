@@ -32,7 +32,7 @@ const props = defineProps<INcicSearchResultItemProps>();
 const tabIcon = ref<DraggableItemType>(props.ncicDataItem.type);
 
 function onDragStart(event: DragEvent, item: INcicDataItem) {
-    event.dataTransfer?.setData("application/json", JSON.stringify(item));
+    event.dataTransfer?.setData("application/f-importable-person", JSON.stringify(item));
     console.log('Drag started for item:', item);
 }
 </script>

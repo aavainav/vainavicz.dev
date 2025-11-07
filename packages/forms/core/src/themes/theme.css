@@ -21,3 +21,9 @@
 .shadow-flat {
     box-shadow: 2px 2px 0 rgb(0, 0, 0);
 }
+
+.dropzone-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    background-color: #f8d7da; /* Optional: Add a red tint to indicate invalid state */
+}
