@@ -33,15 +33,15 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
         page: PageModel,
         section: SectionModel,
         firstName: StringFieldModel, 
-        middleName: StringFieldModel, 
-        lastName: StringFieldModel) {
+        lastName: StringFieldModel,
+        middleName?: StringFieldModel) {
         super(
             page,
             section,
             {
-                [PersonDropzoneFields.firstName]: firstName,
+                [PersonDropzoneFields.firstName]: firstName,               
+                [PersonDropzoneFields.lastName]: lastName,
                 [PersonDropzoneFields.middleName]: middleName,
-                [PersonDropzoneFields.lastName]: lastName
             }
         );
     }

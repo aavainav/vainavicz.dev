@@ -1,6 +1,6 @@
 <template>
     <f-async-loader id="f-form-viewer" class="d-flex flex-column" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
-        <template v-slot:default="props: { form: FormModel, component: any }" v-slot:loading>
+        <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }" v-slot:loading>
             <div class="container-fluid">
                 <div class="row">
                     <ncic-search-window class="col-2" />
@@ -14,7 +14,7 @@
                         <component :is="props.component" v-bind="{ form: reactive(props.form) }" />
                     </f-form-stack-panel>
                 </div>
-                <form-viewer-options :form="props.form" />
+                <form-viewer-options :form="props.form" :form-factory="props.formFactory" />
             </div>
         </template>
     </f-async-loader>
@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { Entity, FAsyncLoader, FFormStackPanel, FormModel } from "@forms/core";
+import { Entity, FAsyncLoader, FFormStackPanel, FormModel, FormFactory } from "@forms/core";
 import { NcicSearchWindow } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/services";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";

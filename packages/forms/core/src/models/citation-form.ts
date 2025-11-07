@@ -23,6 +23,16 @@ export interface ICitationForm extends IForm {
 export abstract class CitationForm extends FormModel implements ICitationForm {
     readonly type: TFormType = "citation";
 
+    public async initialize(): Promise<void> {
+        await super.initialize();
+    
+        this.setDateOfViolation();
+        this.setTimeOfViolation();
+        this.setIssuedDate();
+        this.setIssuedTime();
+        this.setTicketNumber();
+    }
+
     /**
      * Retrieves the citation data associated with the form.
      *

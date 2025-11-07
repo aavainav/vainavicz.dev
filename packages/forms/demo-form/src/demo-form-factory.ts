@@ -4,4 +4,5 @@ import { DemoFormModel } from "./models/demo-form";
 export class DemoFormFactory extends FormFactory<DemoFormModel> {
     readonly name: string = "Demo Form";
     readonly version: string = "1.0.0";
+    
 }

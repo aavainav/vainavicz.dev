@@ -1,5 +1,6 @@
-import { IPersonDropzone, PageModel, PersonDropzone } from "@forms/core";
+import { IPersonDropzone, PersonDropzone } from "@forms/core";
 import { ComponentDemoSchema } from "../component-demo-schema";
+import { ComponentDemoPage } from "../component-demo-page";
 import { ComponentDemoSection } from "../component-demo-section";
 
 export interface IComponentPersonDropzone extends IPersonDropzone {
@@ -13,7 +14,7 @@ export interface IComponentPersonDropzone extends IPersonDropzone {
  * @implements IComponentPersonDropzone
  */
 export class ComponentPersonDropzone extends PersonDropzone implements IComponentPersonDropzone {
-    readonly name: string = "component-person-dropzone";
+    static readonly name: string = "component-person-dropzone";
 
     /**
      * Constructs an instance of the ComponentPersonDropzone class.
@@ -21,7 +22,7 @@ export class ComponentPersonDropzone extends PersonDropzone implements IComponen
      * @param page - The PageModel instance representing the current page.
      * @param schema - The ComponentDemoSchema instance containing the schema definitions.
      */
-    constructor(page: PageModel, schema: ComponentDemoSchema) {
+    constructor(page: ComponentDemoPage, schema: ComponentDemoSchema) {
         super(
             page, 
             page.get<ComponentDemoSection>(schema.section1),

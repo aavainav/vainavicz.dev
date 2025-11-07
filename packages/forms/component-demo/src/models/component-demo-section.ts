@@ -3,6 +3,7 @@ import {
     BooleanFieldModel,
     FieldDefinition, 
     FormModel,
+    NumberFieldModel,
     SectionModel, 
     StringFieldModel
 } from "@forms/core";
@@ -21,6 +22,7 @@ export interface IComponentDemoSection extends ISection {
     readonly inputField10: FieldDefinition<StringFieldModel>;
     readonly inputField11: FieldDefinition<StringFieldModel>;
     readonly inputField12: FieldDefinition<StringFieldModel>;
+    readonly inputField13: FieldDefinition<NumberFieldModel>;
 }
 
 /**
@@ -46,6 +48,7 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
     readonly inputField10: FieldDefinition<StringFieldModel> = this.schema.inputField10;
     readonly inputField11: FieldDefinition<StringFieldModel> = this.schema.inputField11;
     readonly inputField12: FieldDefinition<StringFieldModel> = this.schema.inputField12;
+    readonly inputField13: FieldDefinition<NumberFieldModel> = this.schema.inputField13;
 
     /**
      * Retrieves the value of the input field `inputField1` as a `StringFieldModel`.
@@ -153,5 +156,14 @@ export class ComponentDemoSection extends SectionModel implements IComponentDemo
      */
     public getInputField12() {
         return this.get<StringFieldModel>(this.inputField12);
+    }
+
+    /**
+     * Retrieves the value of the `inputField13` as a `NumberFieldModel`.
+     *
+     * @returns The `NumberFieldModel` instance associated with `inputField13`.
+     */
+    public getInputField13() {
+        return this.get<NumberFieldModel>(this.inputField13);
     }
 }

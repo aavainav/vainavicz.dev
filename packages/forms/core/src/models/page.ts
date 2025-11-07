@@ -76,7 +76,7 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
 
         const dropzone = this.dropzones.get(name) as TDropzone;
         if (!dropzone) {
-            throw new Error(`Dropzone with name ${name} not found.`);
+            throw new Error(`Dropzone with name ${name} must be registered before accessing.`);
         }
 
         return dropzone;

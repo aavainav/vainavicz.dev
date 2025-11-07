@@ -4,19 +4,25 @@ export interface IDropzoneHelper {
 }
 
 export class DropzoneHelper implements IDropzoneHelper {
-    // TODO: Implement drop zone data validation.
-    public static validateDropzoneData<T>(data: any, requiredFields: (keyof T)[]): data is T {
-        if (typeof data !== 'object' || data === null) {
-            return false;
-        }
+    /**
+     * Removes undefined values from the given record of fields.
+     * This method iterates over the keys of the provided `fields` object
+     * and deletes any key-value pair where the value is `undefined`.
+     *
+     * @typeParam TField - The type of the field, which extends `FieldModel<TValueType>`.
+     * @param fields - A record of field objects where the keys are strings
+     * and the values are either `TField` or `undefined`.
+     */
+    public static cleanFieldRecord<TField extends FieldModel<TValueType>>(fields: Record<string, TField | undefined>): Record<string, TField | undefined> {
+        for (const key in fields) {
+            const field = fields[key];
 
-        for (const field of requiredFields) {
-            if (!(field in data)) {
-                return false;
+            if (field === undefined) {
+                delete fields[key];
             }
         }
-        
-        return true;
+
+        return fields;
     }
 
     /**

@@ -5,7 +5,8 @@ import {
     FormDefinition,
     PageDefinition,  
     SectionDefinition,
-    StringFieldModel
+    StringFieldModel,
+    NumberFieldModel
 } from "@forms/core"
 import { ComponentDemoModel } from "./component-demo-model";
 import { ComponentDemoPage } from "./component-demo-page";
@@ -42,4 +43,5 @@ export class ComponentDemoSchema implements IComponentDemoSchema {
     readonly inputField10: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-10", "Field 10", this.section1, StringFieldModel);
     readonly inputField11: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-11", "Field 11", this.section1, StringFieldModel);
     readonly inputField12: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("input-field-12", "Field 12", this.section1, StringFieldModel);
+    readonly inputField13: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("input-field-13", "Field 13", this.section1, NumberFieldModel);
 }

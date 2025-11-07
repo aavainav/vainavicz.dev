@@ -25,10 +25,9 @@ export class ComponentVehicleDropzone extends VehicleDropzone implements ICompon
         super(
             page, 
             page.get<ComponentDemoSection>(schema.section1),
-            // TODO: Add fields for vehicle to drop too
             page.get<ComponentDemoSection>(schema.section1).getInputField10(),
             page.get<ComponentDemoSection>(schema.section1).getInputField11(),
-            page.get<ComponentDemoSection>(schema.section1).getInputField12(),
+            page.get<ComponentDemoSection>(schema.section1).getInputField13()
         );
     }
 }

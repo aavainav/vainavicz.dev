@@ -11,10 +11,9 @@
             <i class="bi bi-plus"></i>
         </button>
         <!-- TODO: Make options dynamic -->
-        <!-- TODO: This dropdown seems to not work with the tooltip functionality added. -->
         <ul class="dropdown-menu">
             <li><a class="dropdown-item" role="button" @click="() => console.log(JSON.stringify(props.form))">Log JSON</a></li>
-            <li><a class="dropdown-item" role="button" @click="null">Validate</a></li>
+            <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
                 <a
                     class="dropdown-item"
@@ -28,13 +27,14 @@
 </template>
 
 <script setup lang="ts">
-import { FormModel } from "@forms/core";
+import { FormModel, FormFactory } from "@forms/core";
 
 import DayNightModeButton from "./day-night-mode-button.vue";
 import TicketBookButton from "./ticket-book-button.vue";
 
 interface IFormOptionsProps {
     form: FormModel;
+    formFactory: FormFactory<FormModel>;
 }
 
 const props = defineProps<IFormOptionsProps>();

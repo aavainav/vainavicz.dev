@@ -1,9 +1,9 @@
-//import { Definition } from "../models/definition";
-//import { EntityConstructor, Entity } from "../models/entity";
+import { Definition } from "../models/definition";
+import { EntityConstructor, Entity } from "../models/entity";
 import { FormModel, FormModelConstructor } from "../models/form";
 import { ISchema, SchemaConstructor } from "../models/schema";
-//import { PageDefinition } from "../models/page-definition";
-//import { PageModel } from "../models/page";
+import { PageDefinition } from "../models/page-definition";
+import { PageModel } from "../models/page";
 //import { SectionModel } from "../models/section";
 import { Mutable } from "../utilities/mutable";
 
@@ -13,18 +13,32 @@ export interface IFormFactory<TForm extends FormModel> {
 
     getName(): string;
     getVersion(): string;
-    //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
+    addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
     createForm(): TForm;
     registerSchema<TSchema extends ISchema>(ctor: SchemaConstructor<TSchema>): void;
 }
 
+/**
+ * The `FormFactory` class is a generic factory for creating and managing forms
+ * that extend the `FormModel` class. It provides methods for initializing forms,
+ * managing their metadata (name and version), adding pages, and registering schemas.
+ *
+ * @template TForm - The type of the form that extends `FormModel`.
+ * 
+ * @implements IFormFactory<TForm>
+ */
 export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
     readonly name: string;
     readonly version: string;
 
     private ctor: FormModelConstructor<TForm>;
 
+    /**
+     * Creates an instance of the form factory with the specified form model constructor.
+     *
+     * @param ctor - The constructor function for the form model of type `TForm`.
+     */
     constructor(ctor: FormModelConstructor<TForm>) {
         this.ctor = ctor;
     }
@@ -65,7 +79,7 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
         (this as Mutable<FormFactory<TForm>>).version = version;
     }
 
-    /* public addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel {
+    public addPage<TPageDefinition extends PageDefinition>(form: TForm): PageModel {
         const pageDefinition = form.getDefinition<TPageDefinition>();
         if (!pageDefinition) {
             throw new Error(`PageDefinition not found in form definitions.`);
@@ -73,11 +87,11 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
 
         const page = this.createPage();
         form.addPage(page, pageDefinition);
-
+ 
         return page;
     }
 
-    public addSection(page: PageModel, sectionName: string): SectionModel {
+    /* public addSection(page: PageModel, sectionName: string): SectionModel {
         return this.add(page, this.createSection(), sectionName);
     } */
 
@@ -119,19 +133,19 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
             throw new Error(`Definition with name ${name} not found in entity definitions.`);
         }
 
-        parent.set(definition, child);
+        parent.set(<TDefinition>definition, child);
         return child;
     }  */
 
-    /* private createPage(): PageModel {
+    private createPage(): PageModel {
         return this.create<PageModel>(); 
     }
 
-    private createSection(): SectionModel {
+    /* private createSection(): SectionModel {
         return this.create<SectionModel>();
     } */
 
-    /* private create<TEntity extends Entity<Definition>>(): TEntity {
+    private create<TEntity extends Entity<Definition>>(): TEntity {
         return new (Object.getPrototypeOf(this).constructor as EntityConstructor<Definition>)() as TEntity;
-    } */
+    }
 } 

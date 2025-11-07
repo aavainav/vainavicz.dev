@@ -4,6 +4,7 @@ import { IImportableVehicle } from "./importable-vehicle";
 import { StringFieldModel } from "../string-field";
 import { PageModel } from "../page";
 import { SectionModel } from "../section";
+import { NumberFieldModel } from "../number-field";
 
 export enum VehicleDropzoneFields {
     make = "make",
@@ -34,7 +35,7 @@ export class VehicleDropzone extends Dropzone<IImportableVehicle> implements IVe
         section: SectionModel,
         make: StringFieldModel, 
         model: StringFieldModel, 
-        year: StringFieldModel) {
+        year: NumberFieldModel) {
         super(
             page,
             section,
