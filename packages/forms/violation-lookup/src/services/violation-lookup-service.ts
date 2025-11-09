@@ -4,7 +4,7 @@ import { IViolatonDetails } from "../models/violation-details";
 export interface IViolationLookupService extends IService {
     getViolations(): Promise<IViolatonDetails[]>;
     setViolations(violations: IViolatonDetails[]): Promise<void>;
-    lookupViolation(code: string, description?: string): Promise<IViolatonDetails>;
+    lookupViolation(code: string, description?: string): Promise<IViolatonDetails[]>;
 }
 
 /**
@@ -44,13 +44,11 @@ export class ViolationLookupService implements IViolationLookupService {
      * @returns A promise that resolves to the details of the violation, including
      *          the code, description, fine amount, points, and statute.
      */
-    public async lookupViolation(code: string, description?: string): Promise<IViolatonDetails> {
-        return {
-            code: "123",
-            description: "Speeding",
-            fineAmount: 50,
-            points: 2,
-            statute: "Traffic Law 123"
-        };
+    public async lookupViolation(code: string, description?: string): Promise<IViolatonDetails[]> {
+        const violations = this.violations.filter(violation => 
+            violation.code === code && (description ? violation.description.includes(description) : true)
+        );
+
+        return violations;
     }
 }

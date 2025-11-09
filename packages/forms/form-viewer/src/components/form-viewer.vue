@@ -15,6 +15,7 @@
                     </f-form-stack-panel>
                 </div>
                 <form-viewer-options :form="props.form" :form-factory="props.formFactory" />
+                <violation-lookup-modal />
             </div>
         </template>
     </f-async-loader>
@@ -26,6 +27,7 @@ import { IFormCatalog } from "@forms/catalog";
 import { Entity, FAsyncLoader, FFormStackPanel, FormModel, FormFactory } from "@forms/core";
 import { NcicSearchWindow } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/services";
+import { ViolationLookupModal } from "@forms/violation-lookup";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 import NotificationService, { INotification, NotificationType } from "../services/notification-service";
 

@@ -35,7 +35,7 @@ export default defineComponent({
         size: { type: String as PropType<ModalSize> },
         persistent: { type: Boolean },
         fullScreen: { type: Boolean },
-        show: { type: Boolean, default: false },
+        show: { type: Boolean, default: true },
         backdrop: { type: Boolean, default: true },
         modalIndex: { type: Number, default: 0 },
         close: { type: Object as PropType<IModalCloseAction> },

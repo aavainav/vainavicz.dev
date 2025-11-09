@@ -1,5 +1,5 @@
 <template>
-    <f-modal>
+    <f-modal id="violation-lookup-modal" size="lg">
         <template #title>
             Violation Lookup
         </template>

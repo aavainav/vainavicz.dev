@@ -5,8 +5,8 @@ export namespace NcicBootstrapper {
     export async function bootstrap(): Promise<void> {
         const serviceRegistry = ServiceRegistry.get();
 
-        const ncicService = new NcicService();
-        serviceRegistry.registerService(ncicService.name, ncicService);
+        const violationLookupService = new ViolationLookupService();
+        serviceRegistry.registerService(violationLookupService.name, violationLookupService);
 
         return Promise.resolve();
     }
