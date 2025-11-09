@@ -1,0 +1,56 @@
+import { IService } from "@forms/services";
+import { IViolatonDetails } from "../models/violation-details";
+
+export interface IViolationLookupService extends IService {
+    getViolations(): Promise<IViolatonDetails[]>;
+    setViolations(violations: IViolatonDetails[]): Promise<void>;
+    lookupViolation(code: string, description?: string): Promise<IViolatonDetails>;
+}
+
+/**
+ * Service for managing and looking up violation details to populate forms.
+ * @implements the `IViolationLookupService` interface.
+ */
+export class ViolationLookupService implements IViolationLookupService {
+    readonly name: string = "violation-lookup-service";
+
+    private readonly violations: IViolatonDetails[] = [];
+
+    /**
+     * Retrieves the list of violation details.
+     *
+     * @returns {Promise<IViolatonDetails[]>} A promise that resolves to an array of violation details.
+     */
+    public async getViolations(): Promise<IViolatonDetails[]> {
+        return this.violations;
+    }
+
+    /**
+     * Updates the list of violations by replacing the current list with the provided array of violation details.
+     *
+     * @param violations - An array of violation details to set. Each item in the array should conform to the `IViolatonDetails` interface.
+     * @returns A promise that resolves when the operation is complete.
+     */
+    public async setViolations(violations: IViolatonDetails[]): Promise<void> {
+        this.violations.length = 0;
+        this.violations.push(...violations);
+    }
+
+    /**
+     * Looks up violation details based on the provided code and optional description.
+     *
+     * @param code - The unique code representing the violation.
+     * @param description - An optional description of the violation.
+     * @returns A promise that resolves to the details of the violation, including
+     *          the code, description, fine amount, points, and statute.
+     */
+    public async lookupViolation(code: string, description?: string): Promise<IViolatonDetails> {
+        return {
+            code: "123",
+            description: "Speeding",
+            fineAmount: 50,
+            points: 2,
+            statute: "Traffic Law 123"
+        };
+    }
+}

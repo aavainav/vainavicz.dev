@@ -19,6 +19,10 @@ export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";
 export { default as FFormStackPanel } from "./components/form-stackpanel";
 export { default as FLoadingIndicator } from "./components/loading-indicator";
+
+import FModal from "./components/modal.vue";
+export { FModal };
+
 export { default as FPage } from "./components/page";
 export { default as FSection } from "./components/section";
 import FTooltip, { TooltipPlacement } from "./components/tooltip";
