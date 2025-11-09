@@ -21,7 +21,6 @@
             </div>
         </slot>
     </f-draggable-item>
-    
 </template>
 
 <script setup lang="ts">

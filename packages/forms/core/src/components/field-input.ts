@@ -344,7 +344,7 @@ export default defineComponent({
                 maxlength: typeof props.maxlength === "string" ? parseInt(props.maxlength) : props.maxlength,
                 value: fieldInput.input.value,
                 ref: "input",
-                class: ["form-control", "form-input", "rounded-0", "ps-2", "pt-3", "pe-2", "pb-1", "border-0", "shadow-none", {
+                class: ["form-control", "form-input", "border-0", "bg-transparent", "ps-2", "pt-3", "pe-2", "pb-1", "rounded-0", "shadow-none", {
                     "fw-bold": props.fontWeight === "bold",
                     "fw-normal": props.fontWeight === "normal",
                     "is-invalid": props.invalid,

@@ -52,8 +52,6 @@ export class TicketBookService implements ITicketBookService {
      * @returns A promise that resolves once the ticket book has been refreshed.
      */
     async refreshTicketBook(): Promise<void> {
-        console.log("Refreshing ticket book:", this.ticketBook);
-        
         this.ticketBook.ticketNumbers.forEach((set, type) => {
             const amountToFetch = set.size - set.numbers.length;
 
@@ -71,8 +69,6 @@ export class TicketBookService implements ITicketBookService {
                 });
             }
         });
-
-        console.log("Ticket book refreshed:", this.ticketBook);
 
         return Promise.resolve();
     }

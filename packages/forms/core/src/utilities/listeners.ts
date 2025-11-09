@@ -1,4 +1,3 @@
-
 export interface IListener {
     (...args: any[]): void;
 }

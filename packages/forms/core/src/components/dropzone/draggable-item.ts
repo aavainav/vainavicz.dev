@@ -1,5 +1,5 @@
 import { defineComponent, h, PropType } from "vue";
-import { DragAndDropEvents } from "../../events/drag-and-drop-events";
+import { dragAndDropEventsEmitter } from "../../events/drag-and-drop-events";
 import { IDraggableItem } from "../../models/import/draggable-item";
 import { IImportablePerson } from "../../models/import/importable-person";
 import { IImportableVehicle } from "../../models/import/importable-vehicle";
@@ -10,21 +10,26 @@ export default defineComponent({
         itemData: { type: Object as PropType<IDraggableItem<IImportablePerson | IImportableVehicle>>, required: true },
     },
     setup(props) {
-        const dragAndDropEvents = new DragAndDropEvents();
         const handleDragStart = (event: DragEvent) => {
             if (event.dataTransfer) {
                 const dataType = `application/f-importable-${props.itemData.type}`;
                 event.dataTransfer.setData(dataType, JSON.stringify(props.itemData));
                 
-                dragAndDropEvents.emitDragStart(props.itemData);
+                dragAndDropEventsEmitter.emit("drag-start", props.itemData);
             }
         };
-        return { handleDragStart };
+
+        const handleDragEnd = (event: DragEvent) => {
+            dragAndDropEventsEmitter.emit("drag-end", { success: false });
+        };
+
+        return { handleDragStart, handleDragEnd };
     },
     render() {
         return h("div", {
             draggable: "true",
             ondragstart: this.handleDragStart,
+            ondragend: this.handleDragEnd,
         },
         this.$slots.default && this.$slots.default());
     }

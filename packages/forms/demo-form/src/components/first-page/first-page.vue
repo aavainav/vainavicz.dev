@@ -1,17 +1,17 @@
 <template>
     <f-page :page="props.firstPage">
         <agency-section :agency-section="props.firstPage.getAgencySection()" />
-        <f-person-dropzone :dropzone="props.firstPage.getDropzone('first-page-person-dropzone')">
+        <f-dropzone :dropzone="props.firstPage.getDropzone('first-page-person-dropzone')" type="person">
             <person-section :person-section="props.firstPage.getPersonSection()" />
-        </f-person-dropzone>
-        <f-vehicle-dropzone :dropzone="props.firstPage.getDropzone('first-page-vehicle-dropzone')">
+        </f-dropzone>
+        <f-dropzone :dropzone="props.firstPage.getDropzone('first-page-vehicle-dropzone')" type="vehicle">
             <vehicle-section :vehicle-section="props.firstPage.getVehicleSection()" />
-        </f-vehicle-dropzone>
+        </f-dropzone>
     </f-page>
 </template>
 
 <script setup lang="ts">
-import { FPage, FPersonDropzone, FVehicleDropzone } from "@forms/core";
+import { FDropzone, FPage } from "@forms/core";
 import { FirstPageModel } from "../../models/first-page/first-page";
 
 import AgencySection from "./agency-section.vue";

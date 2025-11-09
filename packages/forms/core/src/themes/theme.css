@@ -22,8 +22,12 @@
     box-shadow: 2px 2px 0 rgb(0, 0, 0);
 }
 
-.dropzone-disabled {
+.dropzone-dragging {
+    pointer-events: auto;
+    background-color: #afffb9;
+}
+
+.dropzone-invalid {
     pointer-events: none;
-    opacity: 0.5;
-    background-color: #f8d7da; /* Optional: Add a red tint to indicate invalid state */
+    background-color: #f8d7da;
 }
