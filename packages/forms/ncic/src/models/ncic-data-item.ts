@@ -1,4 +1,4 @@
-import { IDraggableItem } from "@forms/core";
+import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
 
-export interface INcicDataItem extends IDraggableItem {
+export interface INcicDataItem extends IDraggableItem<IImportablePerson | IImportableVehicle> {
 }

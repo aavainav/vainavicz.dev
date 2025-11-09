@@ -1,5 +1,5 @@
 <template>
-    <f-page>
+    <f-page :page="props.secondPage">
         <agency-section :agency-section="props.secondPage.getAgencySection()" />
         <violation-section :violation-section="props.secondPage.getViolationSection()" />
     </f-page>

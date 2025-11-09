@@ -6,6 +6,7 @@ import { PersonDropzone } from "../../models/import/person-dropzone";
 
 export default defineComponent({
     name: "FPersonDropzone",
+    emits: ["onDragStart"],
     props: {
         dropzone: { type: Object as PropType<PersonDropzone>, required: true },
     },
@@ -17,17 +18,8 @@ export default defineComponent({
         return h("div", {
             class: [{ "dropzone-disabled": !this.isValid }],
             ondragover: (event: DragEvent) => event.preventDefault(),
-            ondragenter: (event: DragEvent) => {
-                event.preventDefault();
-                const dataTransferTypes = event.dataTransfer?.types;
-                this.isValid = dataTransferTypes?.includes("application/f-importable-person") ?? false;
-            },
-            ondragleave: (event: DragEvent) => {
-                event.preventDefault();
-
-            },
             ondrop: (event: DragEvent) => {
-                const data = event.dataTransfer?.getData("application/json");
+                const data = event.dataTransfer?.getData("application/f-importable-person");
 
                 if (data) {
                     const item = JSON.parse(data) as IDraggableItem<IImportablePerson>;

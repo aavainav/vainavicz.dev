@@ -1,6 +1,7 @@
 export { default as FAsyncLoader } from "./components/async-loader";
 export { default as FBorder } from "./components/border";
 export { default as FButton } from "./components/button";
+export { default as FDraggableItem } from "./components/dropzone/draggable-item";
 export { default as FFieldCheckbox } from "./components/field-checkbox";
 export { default as FFieldControl } from "./components/field-control";
 

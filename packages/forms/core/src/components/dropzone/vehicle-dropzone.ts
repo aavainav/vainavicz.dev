@@ -5,17 +5,22 @@ import { VehicleDropzone } from "../../models/import/vehicle-dropzone";
 
 export default defineComponent({
     name: "FVehicleDropzone",
+    emits: ["onDragStart"],
     props: {
         dropzone: { type: Object as PropType<VehicleDropzone>, required: true },
     },
-    setup() {
-        const isValid = ref(true);
-        return { isValid };
+    setup(props, context) {
+        const isValid = ref(true); 
+        return { 
+            isValid, 
+            onDragStart: () => {
+                context.emit("onDragStart", props.dropzone);
+            }
+        }; 
     },
     render() {
         return h("div", {
             class: [{ "dropzone-disabled": !this.isValid }],
-            ondragover: (event: DragEvent) => event.preventDefault(),
             ondragenter: (event: DragEvent) => {
                 event.preventDefault();
                 const dataTransferTypes = event.dataTransfer?.types;
@@ -26,7 +31,7 @@ export default defineComponent({
                 const relatedTarget = event.relatedTarget as HTMLElement | null;
                 const target = event.currentTarget as HTMLElement;
 
-                if (!relatedTarget || !target.contains(relatedTarget)) {
+                if (!relatedTarget || !relatedTarget.contains(target)) {
                     // Only reset validity if the drag is leaving the entire dropzone
                     this.isValid = true;
                 }

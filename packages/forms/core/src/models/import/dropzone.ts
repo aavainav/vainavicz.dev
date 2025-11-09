@@ -4,6 +4,7 @@ import { DropzoneHelper } from "./dropzone-helper";
 import { FieldModel, TValueType } from "../field";
 import { PageModel } from "../page";
 import { SectionModel } from "../section";
+import { Mutable } from "../../utilities/mutable";
 
 export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     readonly name: string;
@@ -14,8 +15,10 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     readonly type: T;
 
     getFields(): Record<string, FieldModel<TValueType> | undefined>;
+    getIsValid(): boolean;
     getPage(): PageModel;
     getSection(): SectionModel;
+    setIsValid(isValid: boolean): void;
     onDrop(data: IImportablePerson | IImportableVehicle): void;
 }
 
@@ -28,12 +31,13 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
  * @implements IDropzone<T>
  */
 export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> implements IDropzone<T> {
-    readonly name: string;
-    readonly page: PageModel;
-    readonly section: SectionModel;
-    readonly fields: Record<string, FieldModel<TValueType> | undefined> = {};
+    public readonly name: string;
+    public readonly page: PageModel;
+    public readonly section: SectionModel;
+    public readonly fields: Record<string, FieldModel<TValueType> | undefined> = {};
  
     abstract readonly type: T;
+    public readonly isValid: boolean = true;
     
     /**
      * Constructs a new instance of the Dropzone model.
@@ -58,6 +62,15 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
     }
 
     /**
+     * Retrieves the validity state of the dropzone.
+     *
+     * @returns {boolean} A boolean indicating whether the dropzone is valid.
+     */
+    public getIsValid(): boolean {
+        return this.isValid;
+    }
+
+    /**
      * Retrieves the associated page model.
      *
      * @returns {PageModel} The page model instance.
@@ -73,6 +86,15 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
      */
     public getSection(): SectionModel {
         return this.section;
+    }
+
+    /**
+     * Sets the validity state of the dropzone.
+     *
+     * @param isValid - A boolean indicating whether the dropzone is valid.
+     */
+    public setIsValid(isValid: boolean): void {
+        (this as Mutable<Dropzone>).isValid = isValid;
     }
 
     /**

@@ -1,5 +1,7 @@
-import { FieldModel, TValueType } from "../field";
 import { IDraggableItem } from "./draggable-item";
+import { IDropzone } from "./dropzone";
+import { FieldModel, TValueType } from "../field";
+import { PageModel } from "../page";
 import { IImportablePerson, schema as ImportablePersonSchema } from "./importable-person";
 import { IImportableVehicle, schema as ImportableVehicleSchema } from "./importable-vehicle";
 
@@ -38,6 +40,16 @@ export class DropzoneHelper implements IDropzoneHelper {
         if (field && value !== undefined) {
             field.setValue(value);
         }
+    }
+
+    public static validateDropzones(currentDropzone: IDropzone, page: PageModel): void {
+        const dropzones = page.getDropzones();
+
+        dropzones.forEach((dropzone) => {
+            if (dropzone.type === currentDropzone.type) {
+                dropzone.setIsValid(true);
+            }
+        });
     }
 
     /**

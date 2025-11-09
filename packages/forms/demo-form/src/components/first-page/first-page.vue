@@ -1,5 +1,5 @@
 <template>
-    <f-page>
+    <f-page :page="props.firstPage">
         <agency-section :agency-section="props.firstPage.getAgencySection()" />
         <f-person-dropzone :dropzone="props.firstPage.getDropzone('first-page-person-dropzone')">
             <person-section :person-section="props.firstPage.getPersonSection()" />

@@ -20,6 +20,7 @@ export interface IPageModel extends IPage {
     initialize(): Promise<void>;
     get<TSection>(sectionDefinition: SectionDefinition): TSection;
     getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone;
+    getDropzones(): Array<Dropzone>;
     getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField>;
     setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): void;
     setName(name: string): void;
@@ -80,6 +81,15 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
         }
 
         return dropzone;
+    }
+
+    /**
+     * Retrieves all dropzones associated with the page.
+     * 
+     * @returns An array of dropzones.
+     */
+    public getDropzones(): Array<Dropzone> {
+        return Array.from(this.dropzones.values());
     }
 
     /**

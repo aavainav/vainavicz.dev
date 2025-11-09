@@ -1,10 +1,17 @@
 import { defineComponent, h, PropType } from "vue";
+import { IDropzone } from "../models/import/dropzone";
+import { DropzoneHelper } from "../models/import/dropzone-helper";
 import { PageModel } from "../models/page";
 
 export default defineComponent({
     name: "FPage",
     props: {
-        page: { type: Object as PropType<PageModel> }
+        page: { type: Object as PropType<PageModel>, required: true },
+    },
+    methods: {
+        validateDropzones(dropzone: IDropzone): void {
+            DropzoneHelper.validateDropzones(dropzone, this.page);
+        },
     },
     setup(props, { slots }) {
         return () =>
