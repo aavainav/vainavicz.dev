@@ -2,7 +2,7 @@
     <div ref="root" class="modal fade" tabindex="-1" :style="getCustomModalStyle()">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" :class="getCustomModalClass()">
             <span tabindex="0"></span>
-            <div class="modal-content">
+            <div class="modal-content rounded-0 border-dark">
                 <header class="modal-header">
                     <h5 class="modal-title">{{ title }}</h5>
                     <button v-if="isCloseVisible()" type="button" class="btn-close" aria-label="Close" @click="invokeClose()"></button>

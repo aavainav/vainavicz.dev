@@ -31,6 +31,7 @@ export { FTooltip };
 export type { IAsyncOperation } from "./components/async-loader";
 export type { DropdownListSearchPredicate, IDropdownListFilterTarget, IDropdownListItem, IDropdownListSelection, IDropdownListTitleProvider } from "./components/field-dropdown-list";
 export type { IAsyncCallback, IFieldInputComponent, IFieldInputFilterTarget, IFormatOptions, IInputFormatter, IValueConverter, InputAutocomplete, InputType } from "./components/field-input";
+export type { IModal, IModalAction, IModalCloseAction, IModalResult, ModalSize } from "./components/modal";
 export type { IndicatorType } from "./components/loading-indicator";
 export type { TooltipPlacement };
 

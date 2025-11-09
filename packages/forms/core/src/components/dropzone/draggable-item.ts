@@ -10,6 +10,7 @@ export default defineComponent({
         itemData: { type: Object as PropType<IDraggableItem<IImportablePerson | IImportableVehicle>>, required: true },
     },
     setup(props) {
+        // TODO: Instead of using an event emitter, consider using services.
         const handleDragStart = (event: DragEvent) => {
             if (event.dataTransfer) {
                 const dataType = `application/f-importable-${props.itemData.type}`;

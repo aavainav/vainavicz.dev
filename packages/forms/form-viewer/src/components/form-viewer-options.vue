@@ -12,7 +12,7 @@
         </button>
         <!-- TODO: Make options dynamic -->
         <ul class="dropdown-menu">
-            <li><a class="dropdown-item" role="button" @click="() => console.log(JSON.stringify(props.form))">Log JSON</a></li>
+            <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal({ content: 'Violation Lookup' })">Add Violation</a></li>
             <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
                 <a
@@ -28,6 +28,8 @@
 
 <script setup lang="ts">
 import { FormModel, FormFactory } from "@forms/core";
+import { ServiceRegistry } from "@forms/services";
+import { ViolationLookupModalService } from "@forms/violation-lookup";
 
 import DayNightModeButton from "./day-night-mode-button.vue";
 import TicketBookButton from "./ticket-book-button.vue";
@@ -38,5 +40,7 @@ interface IFormOptionsProps {
 }
 
 const props = defineProps<IFormOptionsProps>();
+const serviceRegistry = ServiceRegistry.get();
+const violationLookupModalService = serviceRegistry.getService<ViolationLookupModalService>('violation-lookup-modal-service');
 </script>
 
