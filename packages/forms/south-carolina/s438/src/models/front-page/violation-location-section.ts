@@ -34,7 +34,7 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
      *
      * @returns {StringFieldModel} The model representing the violation location.
      */
-    public getViolationLocation(): StringFieldModel {
+    public getLocation(): StringFieldModel {
         return this.get<StringFieldModel>(this.violationLocation);
     }
 
@@ -43,7 +43,7 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
      *
      * @returns {StringFieldModel} The model representing the county of the violation location.
      */
-    public getViolationLocationCounty(): StringFieldModel {
+    public getCounty(): StringFieldModel {
         return this.get<StringFieldModel>(this.violationLocationCounty);
     }
 
@@ -52,7 +52,7 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
      *
      * @returns {StringFieldModel} The latitude of the violation location.
      */
-    public getViolationLocationLatitude(): StringFieldModel {
+    public getLatitude(): StringFieldModel {
         return this.get<StringFieldModel>(this.violationLocationLatitude);
     }
 
@@ -61,7 +61,7 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
      *
      * @returns {StringFieldModel} The longitude of the violation location.
      */
-    public getViolationLocationLongitude(): StringFieldModel {
+    public getLongitude(): StringFieldModel {
         return this.get<StringFieldModel>(this.violationLocationLongitude);
     }
 
@@ -70,7 +70,7 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
      *
      * @returns {StringFieldModel} The model representing the city of the violation location.
      */
-    public getViolationLocationCity(): StringFieldModel {
+    public getCity(): StringFieldModel {
         return this.get<StringFieldModel>(this.violationLocationCity);
     }
 } 

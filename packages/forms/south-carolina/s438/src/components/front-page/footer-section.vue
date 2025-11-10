@@ -1,5 +1,5 @@
 <template>
-    <FormSection>
+    <f-section>
         <div class="row border border-dark border-bottom-0 p-3 g-0">
             <p class="text-uppercase">
                 Present this summons to the trial court shown above <br />
@@ -16,21 +16,28 @@
             </p>
             <p class="text-uppercase m-0">See important information on the reverse side of this ticket.</p>
         </div>
-        <div class="row g-0">
-            <FieldString :fieldModel="props.sectionModel?.ticketNumber" :borderOptions="['border-end-0', 'border-bottom-0']" />
-        </div>
-    </FormSection>
+        <f-form-stack-panel direction="horizontal">
+            <f-field-control class="w-100" :label="ticketNumber.label" name="ticketNumberLabel" :label-for="ticketNumber.id" :border-edges="['left', 'top']">
+                <f-field-input :id="ticketNumber.id" :name="ticketNumber.name" v-model:value="ticketNumber.value" />
+            </f-field-control>
+        </f-form-stack-panel>
+    </f-section>
 </template> 
 
 <script setup lang="ts">
-import { FieldString, FormSection } from "@forms/core";
+import {
+    FFieldControl,
+    FFieldInput,
+    FFormStackPanel,
+    FSection } from "@forms/core";
 import { FooterSectionModel } from "../../models/front-page/footer-section";
 
 interface IFooterSectionProps {
-    sectionModel: FooterSectionModel | undefined;
+    section: FooterSectionModel;
 }
 
 const props = defineProps<IFooterSectionProps>();
+const ticketNumber = props.section.getTicketNumber();
 </script>
 
 <style scoped>

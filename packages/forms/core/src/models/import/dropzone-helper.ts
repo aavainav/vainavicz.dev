@@ -42,6 +42,13 @@ export class DropzoneHelper implements IDropzoneHelper {
         }
     }
 
+    /**
+     * Validates the dropzones on a page by checking if their type matches the type of the current dropzone.
+     * If a match is found, the `isValid` property of the dropzone is set to `true`.
+     *
+     * @param currentDropzone - The dropzone to validate against other dropzones on the page.
+     * @param page - The page model containing the dropzones to be validated.
+     */
     public static validateDropzones(currentDropzone: IDropzone, page: PageModel): void {
         const dropzones = page.getDropzones();
 

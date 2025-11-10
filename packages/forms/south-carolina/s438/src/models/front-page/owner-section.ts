@@ -25,6 +25,7 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSectionMode
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
 
     private readonly firstName: FieldDefinition<StringFieldModel> = this.schema.ownerFirstNameField;
+    private readonly middleName: FieldDefinition<StringFieldModel> = this.schema.ownerMiddleNameField;
     private readonly lastName: FieldDefinition<StringFieldModel> = this.schema.ownerLastNameField;
     private readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.ownerStreetAddressField;
     private readonly city: FieldDefinition<StringFieldModel> = this.schema.ownerCityField;
@@ -38,6 +39,15 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSectionMode
      */
     public getFirstName(): StringFieldModel {
         return this.get<StringFieldModel>(this.firstName);
+    }
+
+    /**
+     * Retrieves the middle name field model.
+     *
+     * @returns {StringFieldModel} The model representing the middle name field.
+     */
+    public getMiddleName(): StringFieldModel {
+        return this.get<StringFieldModel>(this.middleName);
     }
 
     /**

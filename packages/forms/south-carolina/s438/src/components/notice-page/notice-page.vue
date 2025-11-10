@@ -1,5 +1,5 @@
 <template>
-    <Page :page="props.noticePageModel" :formType="FormType.Citation">
+    <f-page :page="props.noticePage">
         <div class="border border-dark p-3">
             <h6 class="text-center ">NOTICE</h6>
             <p class="text-uppercase">
@@ -52,17 +52,15 @@
                 Additionally, a willful failure to appear or post bond is punishable as a separate offense by a fine up to $200.00 or imprisonment for up to 30 days.
             </p>
         </div>
-    </Page>
+    </f-page>
 </template>
 
 <script setup lang="ts">
-// @name NoticePage
-import { FormType } from "@forms/core";
-import { Page } from "@forms/core";
+import { FPage } from "@forms/core";
 import { NoticePageModel } from "../../models/notice-page/notice-page";
 
 interface INoticePageProps {
-    noticePageModel: NoticePageModel | undefined;
+    noticePage: NoticePageModel;
 }
 
 const props = defineProps<INoticePageProps>();

@@ -34,8 +34,8 @@ export class VehicleDropzone extends Dropzone<IImportableVehicle> implements IVe
         page: PageModel,
         section: SectionModel,
         make: StringFieldModel, 
-        model: StringFieldModel, 
-        year: NumberFieldModel) {
+        model?: StringFieldModel, 
+        year?: NumberFieldModel) {
         super(
             page,
             section,

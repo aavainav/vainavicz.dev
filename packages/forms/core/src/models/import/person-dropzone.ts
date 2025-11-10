@@ -32,9 +32,10 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
     constructor(
         page: PageModel,
         section: SectionModel,
-        firstName: StringFieldModel, 
-        lastName: StringFieldModel,
-        middleName?: StringFieldModel) {
+        firstName: StringFieldModel,
+        middleName?: StringFieldModel,
+        lastName?: StringFieldModel,
+        ) {
         super(
             page,
             section,
