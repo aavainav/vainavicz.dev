@@ -13,7 +13,15 @@ export class ViolationLookupModalService implements IViolationLookupModalService
     public async showLookupModal(): Promise<void> {
         await ModalManager.showModal({
             title: "Violation Lookup",
-            content: ViolationLookupModalComponent
+            content: ViolationLookupModalComponent,
+            size: "lg",
+            persistent: false,
+            actions: [
+                {
+                    title: "Cancel",
+                    invoke: () => Promise.resolve({ result: true })
+                }
+            ]
         });
     }
 }

@@ -1,10 +1,15 @@
 import { IService } from "@forms/services";
 import { IViolatonDetails } from "../models/violation-details";
 
+export interface IViolationLookupResult {
+    violations: IViolatonDetails[];
+    totalCount: number;
+}
+
 export interface IViolationLookupService extends IService {
-    getViolations(): Promise<IViolatonDetails[]>;
+    getViolations(): Promise<IViolationLookupResult>;
     setViolations(violations: IViolatonDetails[]): Promise<void>;
-    lookupViolation(code: string, description?: string): Promise<IViolatonDetails[]>;
+    lookupViolation(code: string, description?: string): Promise<IViolationLookupResult>;
 }
 
 /**
@@ -19,10 +24,10 @@ export class ViolationLookupService implements IViolationLookupService {
     /**
      * Retrieves the list of violation details.
      *
-     * @returns {Promise<IViolatonDetails[]>} A promise that resolves to an array of violation details.
+     * @returns {Promise<IViolationLookupResult>} A promise that resolves to an array of violation details.
      */
-    public async getViolations(): Promise<IViolatonDetails[]> {
-        return this.violations;
+    public async getViolations(): Promise<IViolationLookupResult> {
+        return { violations: this.violations, totalCount: this.violations.length };
     }
 
     /**
@@ -44,11 +49,11 @@ export class ViolationLookupService implements IViolationLookupService {
      * @returns A promise that resolves to the details of the violation, including
      *          the code, description, fine amount, points, and statute.
      */
-    public async lookupViolation(code: string, description?: string): Promise<IViolatonDetails[]> {
+    public async lookupViolation(code: string, description?: string): Promise<IViolationLookupResult> {
         const violations = this.violations.filter(violation => 
             violation.code === code && (description ? violation.description.includes(description) : true)
         );
 
-        return violations;
+        return { violations, totalCount: violations.length };
     }
 }

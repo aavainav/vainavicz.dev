@@ -1,22 +1,27 @@
 <template>
-    <f-async-loader :op="async () => violationLookupService.getViolations()" :inject="false">
-        <f-list-group>
-            <template v-slot:default="props" v-slot:loading>
-                    <f-list-group-item
-                        v-for="violation in props.violations"
-                        :key="violation.id"
-                    >
-                        {{ violation.description }}
-                </f-list-group-item>
+    <f-async-loader :op="async () => violationLookupService.getViolations()" :inject="true">
+            <template v-slot:default="props: IViolationLookupResult" v-slot:loading>
+                <f-list-group v-if="props.totalCount === 0">
+                    <f-list-group-item>
+                        No violations were found.
+                    </f-list-group-item>
+                </f-list-group>
+                <f-list-group v-else>
+                        <f-list-group-item
+                            v-for="(violation, index) in props.violations"
+                            :key="index"
+                        >
+                            {{ violation.description }}
+                    </f-list-group-item>
+                </f-list-group>
             </template>
-        </f-list-group>
     </f-async-loader>
 </template>
 
 <script setup lang="ts">
 import { FAsyncLoader, FListGroup, FListGroupItem } from "@forms/core";
 import { ServiceRegistry } from "@forms/services";
-import { ViolationLookupService } from "../services/violation-lookup-service";
+import { IViolationLookupResult,ViolationLookupService } from "../services/violation-lookup-service";
 
 const serviceRegistry = ServiceRegistry.get();
 const violationLookupService = serviceRegistry.getService<ViolationLookupService>('violation-lookup-service');
