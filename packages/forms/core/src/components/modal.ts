@@ -1,5 +1,7 @@
 import "bootstrap/js/dist/modal";
 import { defineComponent, onMounted, PropType, ref } from "vue";
+import { modalEventsEmitter } from "../events/modal-events";
+import { IModalOptions, ModalManager } from "../services/modal-manager";
 
 export type ModalSize = "sm" | "lg" | "xl";
 
@@ -48,6 +50,10 @@ export default defineComponent({
         const root = ref<HTMLElement>();
         const pendingAction = ref(false);
         const isShown = ref(false);
+
+        modalEventsEmitter.on("modal-show", async (options: IModalOptions) => {
+            await ModalManager.showModal(options);
+        });
 
         onMounted(() => {
             if (props.show) {
