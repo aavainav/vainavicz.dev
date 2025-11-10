@@ -1,14 +1,21 @@
 <template>
     <f-page :page="props.frontPage">
         <header-section :section="props.frontPage.getHeaderSection()" />
-        <f-dropzone :dropzone="props.frontPage.getDropzone('front-page-person-dropzone')" type="person">
+        <f-dropzone :dropzone="props.frontPage.getDropzone('front-page-violator-dropzone')" type="person">
             <violator-section :section="props.frontPage.getViolatorSection()" />
         </f-dropzone>
         <violation-section :section="props.frontPage.getViolationSection()" />
         <f-dropzone :dropzone="props.frontPage.getDropzone('front-page-vehicle-dropzone')" type="vehicle">
             <vehicle-section :section="props.frontPage.getVehicleSection()" />
         </f-dropzone>
-        <owner-section :section="props.frontPage.getOwnerSection()" />
+        <f-dropzone :dropzone="props.frontPage.getDropzone('front-page-owner-dropzone')" type="person">
+            <owner-section :section="props.frontPage.getOwnerSection()" />
+        </f-dropzone>
+        <f-form-stack-panel direction="horizontal" class="row g-0">
+            <div class="col-12 text-center border border-dark border-bottom-0">
+                <small class="fw-bold">YOU ARE SUMMONED TO APPEAR BEFORE THE TRIAL COURT</small>
+            </div>
+        </f-form-stack-panel>
         <court-section :section="props.frontPage.getCourtSection()" />
         <violation-location-section :section="props.frontPage.getViolationLocationSection()" />
         <arresting-officer-section :section="props.frontPage.getArrestingOfficerSection()" />
@@ -17,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { FPage, FDropzone } from "@forms/core";
+import { FPage, FDropzone, FFormStackPanel } from "@forms/core";
 import { FrontPageModel } from "../../models/front-page/front-page";
 
 import HeaderSection from "./header-section.vue";

@@ -3,7 +3,7 @@ import { S438FormSchema } from "../../s438-form-schema";
 import { FrontPageModel } from "../front-page";
 import { ViolatorSectionModel } from "../violator-section";
 
-export interface IFrontPagePersonDropzone extends IPersonDropzone {
+export interface IFrontPageViolatorDropzone extends IPersonDropzone {
 }
 
 /**
@@ -11,13 +11,13 @@ export interface IFrontPagePersonDropzone extends IPersonDropzone {
  * within the context of the S438 form.
  * 
  * @extends PersonDropzone
- * @implements IFrontPagePersonDropzone
+ * @implements IFrontPageViolatorDropzone
  */
-export class FrontPagePersonDropzone extends PersonDropzone implements IFrontPagePersonDropzone {
-    readonly name: string = "front-page-person-dropzone";
+export class FrontPageViolatorDropzone extends PersonDropzone implements IFrontPageViolatorDropzone {
+    readonly name: string = "front-page-violator-dropzone";
     
     /**
-     * Constructs an instance of the FrontPagePersonDropzone class.
+     * Constructs an instance of the FrontPageViolatorDropzone class.
      * 
      * @param page - The PageModel instance representing the current page.
      * @param schema - The S438FormSchema instance containing the schema definitions.

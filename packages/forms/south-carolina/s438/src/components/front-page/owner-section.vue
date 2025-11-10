@@ -25,11 +25,7 @@
                 <f-field-input :id="zipCode.id" :name="zipCode.name" v-model:value="zipCode.value" />
             </f-field-control>
         </f-form-stack-panel>
-        <div class="row g-0">
-            <div class="col-12 text-center border border-dark border-bottom-0">
-                <small class="fw-bold">YOU ARE SUMMONED TO APPEAR BEFORE THE TRIAL COURT</small>
-            </div>
-        </div>
+        
     </f-section>
 </template> 
 

@@ -1,7 +1,8 @@
 import { FormModel, PageModel, SectionDefinition } from "@forms/core";
 import { S438FormSchema } from "../s438-form-schema";
+import { FrontPageOwnerDropzone } from "./dropzones/front-page-owner-dropzone";
 import { FrontPageVehicleDropzone } from "./dropzones/front-page-vehicle-dropzone";
-import { FrontPagePersonDropzone } from "./dropzones/front-page-person-dropzone";
+import { FrontPageViolatorDropzone } from "./dropzones/front-page-violator-dropzone";
 import { ArrestingOfficerSectionModel } from "./arresting-officer-section";
 import { CourtSectionModel } from "./court-section";
 import { FooterSectionModel } from "./footer-section";
@@ -129,9 +130,11 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
     }
 
     private registerDropzones(): void {
-        const personDropzone = new FrontPagePersonDropzone(this, this.schema);
+        const violatorDropzone = new FrontPageViolatorDropzone(this, this.schema);
+        const ownerDropzone = new FrontPageOwnerDropzone(this, this.schema);
         const vehicleDropzone = new FrontPageVehicleDropzone(this, this.schema);
-        this.setDropzone(personDropzone.name, personDropzone);
+        this.setDropzone(violatorDropzone.name, violatorDropzone);
+        this.setDropzone(ownerDropzone.name, ownerDropzone);
         this.setDropzone(vehicleDropzone.name, vehicleDropzone);
     }
 }
