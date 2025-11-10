@@ -1,9 +1,9 @@
 .crash {
-    width: 1024px;
+    width: 1024px !important;
 }
 
 .citation {
-    width: 640px;
+    width: 640px !important;
 }
 
 .btn {

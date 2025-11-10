@@ -13,5 +13,8 @@ export interface IImportablePerson {
     readonly firstName: string;
     readonly middleName?: string;
     readonly lastName: string;
-    readonly age: number;
+    readonly address?: string;
+    readonly city?: string;
+    readonly state?: string;
+    readonly zipCode?: string;
 }

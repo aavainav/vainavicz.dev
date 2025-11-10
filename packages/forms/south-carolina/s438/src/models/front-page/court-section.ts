@@ -1,8 +1,7 @@
 import { 
     ISection,
     FieldDefinition,
-    FormModel, 
-    NumberFieldModel, 
+    FormModel,
     SectionModel, 
     StringFieldModel } from "@forms/core";
 import { S438FormSchema } from "../s438-form-schema";
@@ -30,7 +29,7 @@ export class CourtSectionModel extends SectionModel implements ICourtSectionMode
     private readonly timeOfTrial: FieldDefinition<StringFieldModel> = this.schema.courtTimeOfTrialField;
     private readonly city: FieldDefinition<StringFieldModel> = this.schema.courtCityField;
     private readonly state: FieldDefinition<StringFieldModel> = this.schema.courtStateField;
-    private readonly zipCode: FieldDefinition<NumberFieldModel> = this.schema.courtZipCodeField;
+    private readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.courtZipCodeField;
 
     /**
      * Retrieves the court name field model.
@@ -89,9 +88,9 @@ export class CourtSectionModel extends SectionModel implements ICourtSectionMode
     /**
      * Retrieves the zip code field model.
      *
-     * @returns {NumberFieldModel} The model representing the zip code field.
+     * @returns {StringFieldModel} The model representing the zip code field.
      */
-    public getZipCode(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.zipCode);
+    public getZipCode(): StringFieldModel {
+        return this.get<StringFieldModel>(this.zipCode);
     }
 } 

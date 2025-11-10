@@ -32,7 +32,7 @@ export interface IS438FormSchema {
     readonly violatorStreetAddressField: FieldDefinition<StringFieldModel>;
     readonly violatorCityField: FieldDefinition<StringFieldModel>;
     readonly violatorStateField: FieldDefinition<StringFieldModel>;
-    readonly violatorZipCodeField: FieldDefinition<NumberFieldModel>;
+    readonly violatorZipCodeField: FieldDefinition<StringFieldModel>;
     readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel>;
     readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel>;
     readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel>;
@@ -68,7 +68,7 @@ export interface IS438FormSchema {
     readonly ownerStreetAddressField: FieldDefinition<StringFieldModel>;
     readonly ownerCityField: FieldDefinition<StringFieldModel>;
     readonly ownerStateField: FieldDefinition<StringFieldModel>;
-    readonly ownerZipCodeField: FieldDefinition<NumberFieldModel>;
+    readonly ownerZipCodeField: FieldDefinition<StringFieldModel>;
 
     readonly courtSection: SectionDefinition<CourtSectionModel>;
     readonly courtNameField: FieldDefinition<StringFieldModel>;
@@ -77,7 +77,7 @@ export interface IS438FormSchema {
     readonly courtTimeOfTrialField: FieldDefinition<StringFieldModel>;
     readonly courtCityField: FieldDefinition<StringFieldModel>;
     readonly courtStateField: FieldDefinition<StringFieldModel>;
-    readonly courtZipCodeField: FieldDefinition<NumberFieldModel>;
+    readonly courtZipCodeField: FieldDefinition<StringFieldModel>;
 
     readonly violationSection: SectionDefinition<ViolationSectionModel>;
     readonly violationSectionNumberField: FieldDefinition<StringFieldModel>;
@@ -131,7 +131,7 @@ export class S438FormSchema implements IS438FormSchema {
     readonly violatorStreetAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-street-address", "Street Address", this.violatorSection, StringFieldModel);
     readonly violatorCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-city", "City", this.violatorSection, StringFieldModel);
     readonly violatorStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-state", "State", this.violatorSection, StringFieldModel);
-    readonly violatorZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("violator-zip-code", "Zip Code", this.violatorSection, NumberFieldModel);
+    readonly violatorZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-zip-code", "Zip Code", this.violatorSection, StringFieldModel);
     readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-state", "Driver License State", this.violatorSection, StringFieldModel);
     readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-number", "Driver License Number", this.violatorSection, StringFieldModel);
     readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-class", "Driver License Class", this.violatorSection, StringFieldModel);
@@ -167,7 +167,7 @@ export class S438FormSchema implements IS438FormSchema {
     readonly ownerStreetAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-street-address", "Street Address", this.ownerSection, StringFieldModel)
     readonly ownerCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-city", "City", this.ownerSection, StringFieldModel);
     readonly ownerStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-state", "State", this.ownerSection, StringFieldModel);
-    readonly ownerZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("owner-zip-code", "Zip Code", this.ownerSection, NumberFieldModel);
+    readonly ownerZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-zip-code", "Zip Code", this.ownerSection, StringFieldModel);
 
     readonly courtSection: SectionDefinition<CourtSectionModel> = new SectionDefinition<CourtSectionModel>("court-section", this.frontPage, CourtSectionModel);
     readonly courtNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-name", "Name of Trial Court", this.courtSection, StringFieldModel);
@@ -176,7 +176,7 @@ export class S438FormSchema implements IS438FormSchema {
     readonly courtTimeOfTrialField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-time-of-trial", "Time of Trial", this.courtSection, StringFieldModel);
     readonly courtCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-city", "City", this.courtSection, StringFieldModel);
     readonly courtStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-state", "State", this.courtSection, StringFieldModel);
-    readonly courtZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("court-zip-code", "Zip Code", this.courtSection, NumberFieldModel);
+    readonly courtZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-zip-code", "Zip Code", this.courtSection, StringFieldModel);
 
     readonly violationSection: SectionDefinition<ViolationSectionModel> = new SectionDefinition<ViolationSectionModel>("violation-section", this.frontPage, ViolationSectionModel);
     readonly violationSectionNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-section-number", "Violation Section No.", this.violationSection, StringFieldModel);

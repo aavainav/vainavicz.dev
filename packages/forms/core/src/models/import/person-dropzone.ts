@@ -9,6 +9,10 @@ export enum PersonDropzoneFields {
     firstName = "first_name",
     middleName = "middle_name",
     lastName = "last_name",
+    address = "address",
+    city = "city",
+    state = "state",
+    zipCode = "zip_code",
 }
 
 export interface IPersonDropzone extends IDropzone<IImportablePerson> {
@@ -35,6 +39,10 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
         firstName: StringFieldModel,
         middleName?: StringFieldModel,
         lastName?: StringFieldModel,
+        address?: StringFieldModel,
+        city?: StringFieldModel,
+        state?: StringFieldModel,
+        zipCode?: StringFieldModel,
         ) {
         super(
             page,
@@ -43,6 +51,10 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
                 [PersonDropzoneFields.firstName]: firstName,               
                 [PersonDropzoneFields.lastName]: lastName,
                 [PersonDropzoneFields.middleName]: middleName,
+                [PersonDropzoneFields.address]: address,
+                [PersonDropzoneFields.city]: city,
+                [PersonDropzoneFields.state]: state,
+                [PersonDropzoneFields.zipCode]: zipCode,
             }
         );
     }
@@ -59,6 +71,10 @@ export class PersonDropzone extends Dropzone<IImportablePerson> implements IPers
             DropzoneHelper.setValue(this.fields[PersonDropzoneFields.firstName], data.firstName);
             DropzoneHelper.setValue(this.fields[PersonDropzoneFields.middleName], data.middleName);
             DropzoneHelper.setValue(this.fields[PersonDropzoneFields.lastName], data.lastName);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.address], data.address);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.city], data.city);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.state], data.state);
+            DropzoneHelper.setValue(this.fields[PersonDropzoneFields.zipCode], data.zipCode);
         }
     }
 }

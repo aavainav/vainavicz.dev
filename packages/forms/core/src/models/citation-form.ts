@@ -23,14 +23,14 @@ export interface ICitationForm extends IForm {
 export abstract class CitationForm extends FormModel implements ICitationForm {
     readonly type: TFormType = "citation";
 
+    /**
+     * Initializes the citation form by performing any necessary setup.
+     * Calls the parent class's `initialize` method to ensure proper initialization.
+     *
+     * @returns A promise that resolves when the initialization is complete.
+     */
     public async initialize(): Promise<void> {
         await super.initialize();
-    
-        this.setDateOfViolation();
-        this.setTimeOfViolation();
-        this.setIssuedDate();
-        this.setIssuedTime();
-        this.setTicketNumber();
     }
 
     /**

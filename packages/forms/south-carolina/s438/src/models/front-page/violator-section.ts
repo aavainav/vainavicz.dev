@@ -31,7 +31,7 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
     private readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.violatorStreetAddressField;
     private readonly city: FieldDefinition<StringFieldModel> = this.schema.violatorCityField;
     private readonly state: FieldDefinition<StringFieldModel> = this.schema.violatorStateField;
-    private readonly zipCode: FieldDefinition<NumberFieldModel> = this.schema.violatorZipCodeField;
+    private readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.violatorZipCodeField;
     private readonly driverLicenseState: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseStateField;
     private readonly driverLicenseNumber: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseNumberField;
     private readonly driverLicenseClass: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseClassField;
@@ -102,10 +102,10 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
     /**
      * Retrieves the zip code field model.
      *
-     * @returns {NumberFieldModel} The model representing the zip code field.
+     * @returns {StringFieldModel} The model representing the zip code field.
      */
-    public getZipCode(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.zipCode);
+    public getZipCode(): StringFieldModel {
+        return this.get<StringFieldModel>(this.zipCode);
     }
 
     /**

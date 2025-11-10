@@ -27,8 +27,12 @@ export class FrontPagePersonDropzone extends PersonDropzone implements IFrontPag
             page, 
             page.get<ViolatorSectionModel>(schema.violatorSection),
             page.get<ViolatorSectionModel>(schema.violatorSection).getFirstName(),
+            page.get<ViolatorSectionModel>(schema.violatorSection).getMiddleName(),
             page.get<ViolatorSectionModel>(schema.violatorSection).getLastName(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getMiddleName()
+            page.get<ViolatorSectionModel>(schema.violatorSection).getStreetAddress(),
+            page.get<ViolatorSectionModel>(schema.violatorSection).getCity(),
+            page.get<ViolatorSectionModel>(schema.violatorSection).getState(),
+            page.get<ViolatorSectionModel>(schema.violatorSection).getZipCode(),
         );
     }
 }
