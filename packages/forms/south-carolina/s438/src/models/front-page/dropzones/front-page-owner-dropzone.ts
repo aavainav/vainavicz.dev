@@ -1,7 +1,7 @@
 import { IPersonDropzone, PersonDropzone } from "@forms/core";
 import { S438FormSchema } from "../../s438-form-schema";
 import { FrontPageModel } from "../front-page";
-import { ViolatorSectionModel } from "../violator-section";
+import { OwnerSectionModel } from "../owner-section";
 
 export interface IFrontPageOwnerDropzone extends IPersonDropzone {
 }
@@ -25,14 +25,14 @@ export class FrontPageOwnerDropzone extends PersonDropzone implements IFrontPage
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 
-            page.get<ViolatorSectionModel>(schema.violatorSection),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getFirstName(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getMiddleName(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getLastName(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getStreetAddress(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getCity(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getState(),
-            page.get<ViolatorSectionModel>(schema.violatorSection).getZipCode(),
+            page.get<OwnerSectionModel>(schema.ownerSection),
+            page.get<OwnerSectionModel>(schema.ownerSection).getFirstName(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getMiddleName(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getLastName(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getStreetAddress(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getCity(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getState(),
+            page.get<OwnerSectionModel>(schema.ownerSection).getZipCode(),
         );
     }
 }
