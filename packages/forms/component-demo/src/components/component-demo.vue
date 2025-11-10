@@ -73,22 +73,22 @@
             <f-dropzone :dropzone="page.getDropzone('component-person-dropzone')" type="person">
                 <f-form-stack-panel class="mb-2" direction="vertical">
                     <f-tooltip title="This is a right tooltip" placement="right">
-                        <f-field-control class="mb-2" label-for="demo-input10" label="Demo Input10">
+                        <f-field-control label-for="demo-input10" label="Demo Input10">
                             <f-field-input label-for="demo-input10" id="demo-input10" :value="inputField10.value" v-model="inputField10.value" />
                         </f-field-control>
                     </f-tooltip>
                     <f-tooltip title="This is a top tooltip" placement="top">
-                        <f-field-control class="mb-2" label-for="demo-input9" label="Demo Input9">
+                        <f-field-control label-for="demo-input9" label="Demo Input9">
                             <f-field-input label-for="demo-input9" id="demo-input9" />
                         </f-field-control>
                     </f-tooltip>
                     <f-tooltip title="This is a bottom tooltip" placement="bottom">
-                        <f-field-control class="mb-2" label-for="demo-input11" label="Demo Input11">
+                        <f-field-control label-for="demo-input11" label="Demo Input11">
                             <f-field-input label-for="demo-input11" id="demo-input11" :value="inputField11.value" v-model="inputField11.value" />
                         </f-field-control>
                     </f-tooltip>
                     <f-tooltip title="This is a left tooltip" placement="left">
-                        <f-field-control class="mb-2" label-for="demo-input12" label="Demo Input12">
+                        <f-field-control label-for="demo-input12" label="Demo Input12">
                             <f-field-input label-for="demo-input12" id="demo-input12" :value="inputField12.value" v-model="inputField12.value" />
                         </f-field-control>
                     </f-tooltip>
@@ -108,6 +108,12 @@
                 <f-button variant="light" class="ms-2">Light Button</f-button>
                 <f-button variant="dark" class="ms-2">Dark Button</f-button>
             </f-form-stack-panel>
+            <span class="mb-1 fw-bold fst-italic">List group & Items</span>
+            <f-list-group class="mb-2" flush>
+                <f-list-group-item>List Group Item 1</f-list-group-item>
+                <f-list-group-item>List Group Item 2</f-list-group-item>
+                <f-list-group-item>List Group Item 3</f-list-group-item>
+            </f-list-group>
         </f-page>
     </f-form>
 </template>
@@ -123,6 +129,8 @@ import {
     FForm,
     FFieldInput,
     FFormStackPanel,
+    FListGroup,
+    FListGroupItem,
     FPage,
     FTooltip
 } from "@forms/core";

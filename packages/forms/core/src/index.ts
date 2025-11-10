@@ -18,6 +18,8 @@ export { default as FDropzone } from "./components/dropzone/dropzone";
 export { default as FForm } from "./components/form";
 export { default as FFieldInput } from "./components/field-input";
 export { default as FFormStackPanel } from "./components/form-stackpanel";
+export { default as FListGroup } from "./components/list-group";
+export { default as FListGroupItem } from "./components/list-group-item";
 export { default as FLoadingIndicator } from "./components/loading-indicator";
 
 import FModal from "./components/modal.vue";
@@ -94,8 +96,6 @@ export { RuleViolationSeverity } from "./models/validation/rule-violation";
 
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
-
-export { modalEventsEmitter } from "./events/modal-events";
 
 export { FormFactory } from "./services/form-factory";
 export { ModalManager } from "./services/modal-manager";

@@ -12,7 +12,7 @@
         </button>
         <!-- TODO: Make options dynamic -->
         <ul class="dropdown-menu">
-            <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal({ content: 'Violation Lookup' })">Add Violation</a></li>
+            <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal()">Add Violation</a></li>
             <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
                 <a
