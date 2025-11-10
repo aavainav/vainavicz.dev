@@ -6,8 +6,10 @@ export namespace ValidationBootstrapper {
         const serviceRegistry = ServiceRegistry.get();
 
         const validationService = new ValidationService();
-
         serviceRegistry.registerService(validationService.name, validationService);
+
+        await validationService.(json);
+
         return Promise.resolve();
     }
 }

@@ -97,6 +97,8 @@ export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
 
+export { ruleTypeMap } from "./models/validation/rule-type-map";
+
 export { FormFactory } from "./services/form-factory";
 export { ModalManager } from "./services/modal-manager";
 
