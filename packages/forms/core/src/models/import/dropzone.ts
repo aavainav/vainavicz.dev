@@ -49,6 +49,7 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
     constructor(page: PageModel, section: SectionModel, fields: Record<string, FieldModel<TValueType> | undefined>) {
         this.page = page;
         this.section = section;
+        
         this.fields = DropzoneHelper.cleanFieldRecord(fields);
     }
 

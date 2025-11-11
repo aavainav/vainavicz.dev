@@ -14,7 +14,7 @@
         </f-form-stack-panel>
         <f-form-stack-panel direction="horizontal">
             <f-field-control class="w-100" :label="dateOfViolation.label" name="dateOfViolationLabel" :label-for="dateOfViolation.id" :border-edges="['left', 'top']">
-                <f-field-input :id="dateOfViolation.id" :name="dateOfViolation.name" v-model:value="dateOfViolation.value" />
+                <f-field-input :id="dateOfViolation.id" :name="dateOfViolation.name" v-model:value="dateOfViolation.value" :disabled="dateOfViolation.getIsEnabled()" />
             </f-field-control>
             <f-field-control class="w-100" :label="timeOfViolation.label" name="timeOfViolationLabel" :label-for="timeOfViolation.id" :border-edges="['left', 'top']">
                 <f-field-input :id="timeOfViolation.id" :name="timeOfViolation.name" v-model:value="timeOfViolation.value" />

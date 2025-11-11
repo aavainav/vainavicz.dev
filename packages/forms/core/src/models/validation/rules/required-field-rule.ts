@@ -13,7 +13,7 @@ export interface IRequiredFieldRule extends IRule {
  * @extends Rule
  * @implements IRequiredFieldRule
  */
-@RegisterRule("RequiredFieldRule")
+@RegisterRule(RequiredFieldRule.name)
 export class RequiredFieldRule extends Rule implements IRequiredFieldRule  {
     static readonly defaultMessage = "This field is required.";
 

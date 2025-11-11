@@ -24,8 +24,10 @@ export interface IFieldModel<T extends TValueType> extends IField {
 
     getIsDirty(): boolean;
     getIsEmpty(): boolean;
+    getIsEnabled(): boolean;
     getValue(): T;
     setDefaultValue(): void;
+    setIsEnabled(isEnabled: boolean): void;
     setValue(value: T): void;
 }
 
@@ -46,6 +48,12 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     public isEnabled?: boolean = true;
     public isDirty?: boolean = false;
 
+    /**
+     * Creates an instance of a field model.
+     * 
+     * @param field - The field object containing the properties to initialize the field model.
+     * @template T - The type of the field's value.
+     */
     constructor(field: IField) {
         this.name = field.name;
         this.label = field.label;
@@ -76,6 +84,15 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     }
 
     /**
+     * Retrieves the enabled state of the field.
+     *
+     * @returns {boolean} The enabled state of the field.
+     */
+    public getIsEnabled(): boolean {
+        return this.isEnabled!;
+    }
+
+    /**
      * Retrieves the current value of the field.
      *
      * @returns The value of the field cast to the generic type `T`.
@@ -90,6 +107,15 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
      * @abstract
      */
     abstract setDefaultValue(): void;
+
+    /**
+     * Sets the enabled state of the field model.
+     *
+     * @param isEnabled - The new enabled state to set for the field.
+     */
+    public setIsEnabled(isEnabled: boolean): void {
+        (this as Mutable<IFieldModel<T>>).isEnabled = isEnabled;
+    }
 
     /**
      * Sets the value of the field model.

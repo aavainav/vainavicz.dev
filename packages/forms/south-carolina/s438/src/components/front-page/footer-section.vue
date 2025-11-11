@@ -18,7 +18,7 @@
         </div>
         <f-form-stack-panel direction="horizontal">
             <f-field-control class="w-100" :label="ticketNumber.label" name="ticketNumberLabel" :label-for="ticketNumber.id" :border-edges="['left', 'top']">
-                <f-field-input :id="ticketNumber.id" :name="ticketNumber.name" v-model:value="ticketNumber.value" />
+                <f-field-input :id="ticketNumber.id" :name="ticketNumber.name" v-model:value="ticketNumber.value" :disabled="ticketNumber.getIsEnabled()" />
             </f-field-control>
         </f-form-stack-panel>
     </f-section>

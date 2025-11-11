@@ -8,10 +8,10 @@ export interface IRuleCollection {
 
 /**
  * Represents a collection of validation rules that can be managed and validated as a group.
- * This abstract class provides methods to add individual rules, combine rule collections,
+ * This class provides methods to add individual rules, combine rule collections,
  * retrieve the list of rules, and validate all rules in the collection.
  */
-export abstract class RuleCollection implements IRuleCollection {
+export class RuleCollection implements IRuleCollection {
     private rules: Array<Rule> = [];
 
     /**

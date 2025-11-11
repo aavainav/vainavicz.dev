@@ -1,12 +1,13 @@
-import { IForm } from "../models/form";
+import { FormModel } from "../models/form";
 import { Rule } from "../models/validation/rule";
 import { RuleCollection } from "../models/validation/rule-collection";
+import { IRuleCollectionConfiguration } from "../models/validation/rule-collection-configuration";
 import { ViolationCollection } from "../models/validation/violation-collection";
 
 type RuleConstructor<T> = new (...args: any[]) => T;
 
 export interface IRulesManager {
-    readonly form: IForm;
+    readonly form: FormModel;
     readonly violationCollection: ViolationCollection;
     readonly ruleCollection: RuleCollection;
 
@@ -14,6 +15,7 @@ export interface IRulesManager {
     getRuleCollection(): RuleCollection;
     getTypeByName(name: string): RuleConstructor<Rule>;
     getViolationCollection(): ViolationCollection;
+    loadConfiguration(config: IRuleCollectionConfiguration): Promise<void>;
     validate(): void;
 }
 
@@ -42,7 +44,7 @@ export function RegisterRule(name: string) {
 export class RulesManager implements IRulesManager {
     public static readonly typeRegistry: Map<string, RuleConstructor<Rule>> = new Map<string, RuleConstructor<Rule>>();
 
-    readonly form: IForm;
+    readonly form: FormModel;
 
     readonly violationCollection: ViolationCollection;
     readonly ruleCollection: RuleCollection;
@@ -53,7 +55,7 @@ export class RulesManager implements IRulesManager {
      * @param form - The form instance that the rules manager will operate on.
      * @param ruleCollection - A collection of validation rules to be managed.
      */
-    constructor(form: IForm) {
+    constructor(form: FormModel) {
         this.form = form;
  
         this.violationCollection = new ViolationCollection();
@@ -94,15 +96,6 @@ export class RulesManager implements IRulesManager {
     }
 
     /**
-     * Validates the rules in the rule collection.
-     * This method triggers the validation logic for all the rules
-     * managed by the `ruleCollection` instance.
-     */
-    public validate(): void {
-        this.ruleCollection.validate();
-    }
-
-    /**
      * Retrieves the collection of validation rule violations.
      *
      * @returns {ViolationCollection} The collection of violations.
@@ -111,7 +104,15 @@ export class RulesManager implements IRulesManager {
         return this.violationCollection;
     }
 
-    public static loadConfiguration(): void {
-        // Implementation for loading rule configurations can be added here.
+    public async loadConfiguration(config: IRuleCollectionConfiguration): Promise<void> {
+    }
+
+    /**
+     * Validates the rules in the rule collection.
+     * This method triggers the validation logic for all the rules
+     * managed by the `ruleCollection` instance.
+     */
+    public validate(): void {
+        this.ruleCollection.validate();
     }
 }

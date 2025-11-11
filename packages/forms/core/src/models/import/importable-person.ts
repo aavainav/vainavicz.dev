@@ -4,7 +4,10 @@ export const schema = z.object({
     firstName: z.string().min(2).max(100),
     middleName: z.string().min(2).max(100).optional(),
     lastName: z.string().min(2).max(100),
-    age: z.number().min(0).optional()
+    address: z.string().min(5).max(200).optional(),
+    city: z.string().min(2).max(100).optional(),
+    state: z.string().min(2).max(100).optional(),
+    zipCode: z.string().min(5).max(20).optional(),
 });
 
 export type ImportablePerson = z.infer<typeof schema>;

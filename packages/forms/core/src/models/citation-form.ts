@@ -31,6 +31,9 @@ export abstract class CitationForm extends FormModel implements ICitationForm {
      */
     public async initialize(): Promise<void> {
         await super.initialize();
+
+        this.setDateOfViolation();
+        this.setTicketNumber();
     }
 
     /**

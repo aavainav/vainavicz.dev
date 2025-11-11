@@ -65,8 +65,10 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
             if (definition instanceof PageDefinition) {
                 const page = definition.createPage(this);
 
-                await page.initialize();
                 this.addPage(page, definition);
+
+                // Initialize the page after adding it to the form.
+                await page.initialize();
             }
         });
     }
@@ -107,7 +109,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * @throws {Error} If no field matching the specified definition is found.
      */
     public getFirstField<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): TField {
-        const firstField = this.getFields<TField>(fieldDefinition).entries().next().value?.[1][1];
+        const firstField = this.getFields<TField>(fieldDefinition).values().next().value?.[0];
+
         if (!firstField) {
             throw new Error("No field could be found for the specified field definition.");
         }
@@ -126,7 +129,13 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public getFields<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): Map<PageModel, Array<TField>> {
         const fields: Map<PageModel, Array<TField>> = new Map<PageModel, Array<TField>>();
 
-        const pageCollection = this.get<PageCollection>(fieldDefinition.getPageDefinition());
+        const pageDefinition = fieldDefinition.getPageDefinition();
+        const pageCollection = this.get<PageCollection>(pageDefinition);
+
+        if (!pageCollection || pageCollection.pages.length === 0) {
+            throw new Error(`Page collection is missing or empty for ${pageDefinition.name}.`);
+        }
+
         this.getPages().forEach(page => {
             if (pageCollection.pages.includes(page)) {
                 fields.set(page, page.getFields<TField>(fieldDefinition));
