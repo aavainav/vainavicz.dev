@@ -2,7 +2,7 @@
     <TicketBook class="collapse" />
     <button
         id="day-night-mode-button"
-        class="btn shadow rounded-circle"
+        class="btn btn-light"
         data-bs-toggle="collapse"
         data-bs-target="#ticket-book"
         type="button">

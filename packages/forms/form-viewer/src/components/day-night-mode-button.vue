@@ -1,7 +1,7 @@
 <template>
     <button
         id="day-night-mode-button"
-        class="btn shadow rounded-circle"
+        class="btn btn-light"
         type="button">
             <i 
                 class="bi bi-moon-stars"></i>

@@ -3,7 +3,7 @@
         <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }" v-slot:loading>
             <div class="container-fluid">
                 <div class="row">
-                    <ncic-search-window class="col-2" />
+                    <ncic-search-window class="col-2 bg-white border-end h-100 position-fixed" />
                     <f-form-stack-panel direction="vertical" class="col p-4">
                         <div v-if="notificationService.messages.length > 0">
                             <notification 
@@ -53,4 +53,10 @@ onMounted(() => {
 
 // TODO: Move clean up to a more global location.
 onUnmounted(() => { Entity.clearDefinitionRegistry(); });
-</script> 
+</script>
+
+<style scoped>
+#f-form-viewer {
+    background-color: #f4f4f4;
+}
+</style>

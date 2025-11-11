@@ -4,14 +4,14 @@
         <day-night-mode-button class="ms-2" />
         <button
             id="form-options-dropdown-button"
-            class="btn shadow rounded-circle ms-2"
+            class="btn btn-light ms-2"
             type="button"
             data-bs-toggle="dropdown"
             aria-expanded="false">
             <i class="bi bi-plus"></i>
         </button>
         <!-- TODO: Make options dynamic -->
-        <ul class="dropdown-menu">
+        <ul class="dropdown-menu border-dark rounded-0">
             <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal()">Add Violation</a></li>
             <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
@@ -22,7 +22,7 @@
                     {{ action.label }}
                 </a>
             </li>
- -->        </ul> 
+-->     </ul>
     </div>
 </template>
 
