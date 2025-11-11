@@ -1,5 +1,6 @@
 import { FieldModel, TValueType } from "../../field";
 import { IRule, Rule } from "../rule";
+import { RegisterRule } from "../rules-manager";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 export interface IRequiredFieldRule extends IRule {
@@ -12,6 +13,7 @@ export interface IRequiredFieldRule extends IRule {
  * @extends Rule
  * @implements IRequiredFieldRule
  */
+@RegisterRule("RequiredFieldRule")
 export class RequiredFieldRule extends Rule implements IRequiredFieldRule  {
     static readonly defaultMessage = "This field is required.";
 

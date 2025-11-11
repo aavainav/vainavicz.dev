@@ -1,5 +1,6 @@
 import { FieldModel, TValueType } from "../../field";
 import { IRule, Rule } from "../rule";
+import { RegisterRule } from "../rules-manager";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 export interface IMaxLengthFieldRule extends IRule {
@@ -16,6 +17,7 @@ export interface IMaxLengthFieldRule extends IRule {
  * @extends Rule
  * @implements IMaxLengthFieldRule
  */
+@RegisterRule("MaxLengthFieldRule")
 export class MaxLengthFieldRule extends Rule implements IMaxLengthFieldRule  {
     static readonly defaultMessage = "This field exceeds the maximum length of {maxLength} char(s).";
     readonly minimumLength: number;

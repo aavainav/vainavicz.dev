@@ -1,8 +1,9 @@
 import { IForm } from "../../models/form";
 import { Rule } from "./rule";
 import { RuleCollection } from "./rule-collection";
-import { ruleTypeMap } from "./rule-type-map";
 import { ViolationCollection } from "./violation-collection";
+
+type RuleConstructor<T> = new (...args: any[]) => T;
 
 export interface IRulesManager {
     readonly form: IForm;
@@ -11,9 +12,24 @@ export interface IRulesManager {
 
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRuleCollection(): RuleCollection;
-    getRuleTypeByName(name: string): typeof Rule;
+    getTypeByName(name: string): RuleConstructor<Rule>;
     validate(): void;
     getViolationCollection(): ViolationCollection;
+}
+
+/**
+ * A decorator function used to register a validation rule by associating a name with a rule constructor.
+ * This allows the rule to be stored in the `RulesManager` type registry for later retrieval.
+ *
+ * @param name - The unique name to associate with the rule constructor.
+ * @returns A decorator function that registers the given rule constructor in the `RulesManager` type registry.
+ * 
+ * @template T - The type of the rule constructor, which extends `RuleConstructor<Rule>`.
+ */
+export function RegisterRule(name: string) {
+    return function <T extends RuleConstructor<Rule>>(target: T) {
+        RulesManager.typeRegistry.set(name, target);
+    };
 }
 
 /**
@@ -24,7 +40,7 @@ export interface IRulesManager {
  * @implements {IRulesManager}
  */
 export class RulesManager implements IRulesManager {
-    public readonly ruleTypeRegistry: Map<string, typeof Rule> = new Map<string, typeof Rule>();
+    public static readonly typeRegistry: Map<string, RuleConstructor<Rule>> = new Map<string, RuleConstructor<Rule>>();
 
     readonly form: IForm;
 
@@ -41,8 +57,6 @@ export class RulesManager implements IRulesManager {
         this.form = form;
  
         this.violationCollection = new ViolationCollection();
-
-        this.registerAllRuleTypes();
     }
 
     /**
@@ -70,13 +84,13 @@ export class RulesManager implements IRulesManager {
      * @returns The constructor of the rule type associated with the given name.
      * @throws {Error} If no rule type with the specified name is found in the registry.
      */
-    public getRuleTypeByName(name: string): typeof Rule {
-        const ruleType = this.ruleTypeRegistry.get(name);
-        if (!ruleType) {
+    public getTypeByName(name: string): RuleConstructor<Rule> {
+        const type = RulesManager.typeRegistry.get(name);
+        if (!type) {
             throw new Error(`Rule type with name '${name}' not found in the registry.`);
         }
 
-        return ruleType;
+        return type;
     }
 
     /**
@@ -95,11 +109,5 @@ export class RulesManager implements IRulesManager {
      */
     public getViolationCollection(): ViolationCollection {
         return this.violationCollection;
-    }
-
-    private async registerAllRuleTypes(): Promise<void> {
-        for (const ruleType of ruleTypeMap) {
-            this.ruleTypeRegistry.set(ruleType.name, ruleType);
-        }
     }
 }

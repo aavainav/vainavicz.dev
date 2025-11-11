@@ -21,8 +21,8 @@ export class ValidationService implements IValidationService {
         const sampleConfig = {
             field: "agency-name",
             rules: [
-                { ruleType: "required", parameters: {} },
-                { ruleType: "maxLength", parameters: { maxLength: 100 } }
+                { rule: "RequiredFieldRule", parameters: {} },
+                { rule: "MaxLengthFieldRule", parameters: { maxLength: 100 } }
             ]
         }
         const ruleCollectionConfigurationManager = new RuleCollectionConfigurationManager();
