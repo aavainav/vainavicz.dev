@@ -1,6 +1,6 @@
 import { FieldModel, TValueType } from "../../field";
 import { IRule, Rule } from "../rule";
-import { RegisterRule } from "../rules-manager";
+import { RegisterRule } from "../../../services/rules-manager";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 export interface IRequiredFieldRule extends IRule {

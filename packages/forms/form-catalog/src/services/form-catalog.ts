@@ -95,6 +95,8 @@ export class FormCatalogLoader {
             });
         });
 
+        this.isLoaded = true;
+
         return {
             name: "form-catalog",
             catalogItems: this.formCatalog,

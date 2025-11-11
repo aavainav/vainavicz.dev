@@ -5,14 +5,12 @@ import dts from "vite-plugin-dts";
 export default defineConfig({
   plugins: [
       vue(),
-      dts({
-          insertTypesEntry: true
-      })
+      dts({ insertTypesEntry: true })
   ],
   build: {
       lib: {
           entry: "src/index.ts",
-          name: "form-validation",
+          name: "form-validation-helper",
           fileName: "index",
           formats: ["es", "umd"],
       },

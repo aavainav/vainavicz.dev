@@ -7,7 +7,7 @@ import { PageCollection } from "./page-collection";
 import { PageDefinition } from "./page-definition";
 import { ISchema } from "./schema";
 import { RuleCollection } from "./validation/rule-collection";
-import { RulesManager } from "./validation/rules-manager";
+import { RulesManager } from "../services/rules-manager";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type TFormType = "crash" | "citation" | "none";

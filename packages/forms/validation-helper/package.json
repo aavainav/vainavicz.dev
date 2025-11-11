@@ -1,6 +1,6 @@
 {
-    "name": "@forms/validation",
-    "description": "The form validation package to register and provide validation services.",
+    "name": "@forms/validation-helper",
+    "description": "The form validation helper package to provide validation services.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

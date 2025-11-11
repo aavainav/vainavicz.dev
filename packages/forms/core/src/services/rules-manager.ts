@@ -1,7 +1,7 @@
-import { IForm } from "../../models/form";
-import { Rule } from "./rule";
-import { RuleCollection } from "./rule-collection";
-import { ViolationCollection } from "./violation-collection";
+import { IForm } from "../models/form";
+import { Rule } from "../models/validation/rule";
+import { RuleCollection } from "../models/validation/rule-collection";
+import { ViolationCollection } from "../models/validation/violation-collection";
 
 type RuleConstructor<T> = new (...args: any[]) => T;
 
@@ -13,8 +13,8 @@ export interface IRulesManager {
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRuleCollection(): RuleCollection;
     getTypeByName(name: string): RuleConstructor<Rule>;
-    validate(): void;
     getViolationCollection(): ViolationCollection;
+    validate(): void;
 }
 
 /**
@@ -109,5 +109,9 @@ export class RulesManager implements IRulesManager {
      */
     public getViolationCollection(): ViolationCollection {
         return this.violationCollection;
+    }
+
+    public static loadConfiguration(): void {
+        // Implementation for loading rule configurations can be added here.
     }
 }
