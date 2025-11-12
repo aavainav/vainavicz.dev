@@ -1,7 +1,7 @@
 import { ComponentDemoModel, ComponentDemoSchema } from "@forms/component-demo";
 import { DemoFormModel, DemoFormSchema } from "@forms/demo-form";
 import { S438FormModel, S438FormSchema } from "@forms/s438";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { FormCatalogLoader } from "./services/form-catalog";
 
 export namespace FormCatalogBootstrapper {

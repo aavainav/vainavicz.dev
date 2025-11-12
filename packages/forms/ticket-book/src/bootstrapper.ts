@@ -1,4 +1,4 @@
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { TicketBookService } from "./services/ticket-book-service";
 import { TicketBook } from "./models/ticket-book";
 

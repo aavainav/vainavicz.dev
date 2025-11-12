@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { NcicVehicleDataSearch } from "../models/ncic-data-search";
 import { NcicService } from "../services/ncic-service";
 

@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { FAsyncLoader, FListGroup, FListGroupItem } from "@forms/core";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { IViolationLookupResult,ViolationLookupService } from "../services/violation-lookup-service";
 
 const serviceRegistry = ServiceRegistry.get();

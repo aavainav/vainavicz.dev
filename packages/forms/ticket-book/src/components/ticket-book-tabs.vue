@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { TicketNumberType } from "../models/ticket-book";
 import { TicketBookService } from "../services/ticket-book-service";
 

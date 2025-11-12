@@ -1,6 +1,6 @@
 {
-    "name": "@forms/services",
-    "description": "The form services package to register and provide services.",
+    "name": "@forms/service-registry",
+    "description": "The form service registry package to register and provide services.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

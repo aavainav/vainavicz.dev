@@ -19,7 +19,7 @@
       "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",
       "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
       "build:forms-ncic": "lerna run build --scope @forms/ncic --stream",
-      "build:forms-services": "lerna run build --scope @forms/services --stream",
+      "build:forms-services": "lerna run build --scope @forms/service-registry --stream",
       "build:forms-ticket-book": "lerna run build --scope @forms/ticket-book --stream",
       "build:forms-validation-helper": "lerna run build --scope @forms/validation-helper --stream",
       "build:forms-violation-lookup": "lerna run build --scope @forms/violation-lookup --stream",

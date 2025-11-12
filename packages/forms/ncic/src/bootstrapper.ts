@@ -1,4 +1,4 @@
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { NcicService } from "./services/ncic-service";
 
 export namespace NcicBootstrapper {

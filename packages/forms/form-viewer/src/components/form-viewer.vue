@@ -25,7 +25,7 @@ import { onMounted, onUnmounted, reactive } from "vue";
 import { IFormCatalog } from "@forms/catalog";
 import { Entity, FAsyncLoader, FFormStackPanel, FormModel, FormFactory } from "@forms/core";
 import { NcicSearchWindow } from "@forms/ncic";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
 import NotificationService, { INotification, NotificationType } from "../services/notification-service";
 

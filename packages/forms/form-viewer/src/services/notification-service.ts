@@ -1,4 +1,4 @@
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
  
 export enum NotificationType {
     info,

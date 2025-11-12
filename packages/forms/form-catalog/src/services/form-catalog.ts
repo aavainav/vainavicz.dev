@@ -1,6 +1,6 @@
 import { Component } from "vue";
 import { ISchema, FormModel, FormModelConstructor, SchemaConstructor } from "@forms/core";
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
 
 type FormCatalogItemInitializer<T> = {
     readonly register: (callback: (configurator: IFormCatalogItemConfigurator) => T) => void;

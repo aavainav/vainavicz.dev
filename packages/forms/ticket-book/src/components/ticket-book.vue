@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-/* import { ServiceRegistry } from "@forms/services";
+/* import { ServiceRegistry } from "@forms/service-registry";
 import { TicketBookService } from "../services/ticket-book-service"; */
 import TicketBookTabs from "./ticket-book-tabs.vue";
 

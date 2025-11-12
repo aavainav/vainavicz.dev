@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import { FormModel, FormFactory } from "@forms/core";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { ViolationLookupModalService } from "@forms/violation-lookup";
 
 import DayNightModeButton from "./day-night-mode-button.vue";

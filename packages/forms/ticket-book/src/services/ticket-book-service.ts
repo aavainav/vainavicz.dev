@@ -1,4 +1,4 @@
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
 import { ITicketBook, ITicketNumber, TicketBook, TicketNumberType } from "../models/ticket-book";
 import { formatDate } from "../utilities/date-formatter";
 

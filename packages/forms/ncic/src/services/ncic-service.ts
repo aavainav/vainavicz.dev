@@ -1,5 +1,5 @@
 import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
 import { NcicDataItemType } from "../models/ncic-data-item";
 import { NcicPersonDataSearch, NcicVehicleDataSearch, isNcicPersonDataSearch, isNcicVehicleDataSearch } from "../models/ncic-data-search";
 

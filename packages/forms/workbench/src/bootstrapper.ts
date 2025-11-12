@@ -2,7 +2,7 @@ import { FormCatalogBootstrapper} from "@forms/catalog";
 import { IFormModel, CoreBootstrapper } from "@forms/core";
 import { FormViewerBootstrapper } from "@forms/form-viewer";
 import { NcicBootstrapper } from "@forms/ncic";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { TicketBookBootstrapper } from "@forms/ticket-book";
 import { ViolationLookupBootstrapper } from "@forms/violation-lookup";
 

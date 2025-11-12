@@ -1,4 +1,4 @@
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import NotificationService from "./services/notification-service";
 
 export namespace FormViewerBootstrapper {

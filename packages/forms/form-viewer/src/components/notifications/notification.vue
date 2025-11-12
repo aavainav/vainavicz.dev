@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import NotificationService, { INotification, NotificationType } from "../../services/notification-service";
 
 interface INotificationProps {

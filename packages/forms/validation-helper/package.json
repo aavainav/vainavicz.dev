@@ -22,7 +22,7 @@
     },
     "dependencies": {
         "@forms/core": "1.0.0",
-        "@forms/services": "1.0.0",
+        "@forms/service-registry": "1.0.0",
         "vite": "^5.0.0",
         "vite-plugin-dts": "^3.6.1",
         "vite-plugin-libcss": "^1.1.2",

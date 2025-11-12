@@ -1,4 +1,4 @@
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { ViolationLookupService } from "./services/violation-lookup-service";
 import { ViolationLookupModalService } from "./services/violation-lookup-modal-service";
 

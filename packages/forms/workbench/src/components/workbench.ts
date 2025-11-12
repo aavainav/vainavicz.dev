@@ -1,6 +1,6 @@
 import { defineComponent, h } from "vue";
 import { FFormCatalog, IFormCatalog } from "@forms/catalog";
-import { ServiceRegistry } from "@forms/services";
+import { ServiceRegistry } from "@forms/service-registry";
 import { default as FLoadingIndicator } from "./loading-indicator";
 
 export default defineComponent({

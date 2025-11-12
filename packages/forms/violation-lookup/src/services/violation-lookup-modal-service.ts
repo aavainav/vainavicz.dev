@@ -1,5 +1,5 @@
 import { ModalManager } from "@forms/core";
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
 
 import ViolationLookupModalComponent from "../components/violation-lookup-content.vue";
 

@@ -1,4 +1,4 @@
-import { IService } from "@forms/services";
+import { IService } from "@forms/service-registry";
 import { IViolatonDetails } from "../models/violation-details";
 
 export interface IViolationLookupResult {
