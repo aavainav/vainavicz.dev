@@ -5,7 +5,7 @@
             :heading="`Adam Smith`"
             :icon="props.ncicDataItem.type">
             <div class="accordion-body">
-                <p>{{ props.ncicDataItem.data }}</p>
+                <p>{{ getDisplayData(props.ncicDataItem) }}</p>
             </div> 
         </f-accordion>
     </f-draggable-item>
@@ -25,10 +25,10 @@ const getDisplayData = (item: INcicDataItem): string => {
     switch (item.type) {
         case "person":
             const person = ImportablePersonSchema.parse(item.data);
-            return `${person.firstName} ${person.lastName}, DOB: ${person.dateOfBirth}`;
+            return `${person.firstName} ${person.lastName}`;
         case "vehicle":
             const vehicle = ImportableVehicleSchema.parse(item.data);
-            return `${vehicle.make} ${vehicle.model}, Plate: ${vehicle.licensePlate}`;
+            return `${vehicle.make} ${vehicle.model}`;
         default:
             return "Unknown item type";
     }

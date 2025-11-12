@@ -1,13 +1,13 @@
 <template>
     <div id="ncic-search-tabs">
         <ul class="nav nav-tabs">
-            <li class="nav-item">
+            <li class="nav-item" v-for="type in Object.values(NcicSearchType)" :key="type">
                 <button
                     class="nav-link rounded-0"
-                    :class="{ 'active': activeNcicSearchType === NcicSearchType.person }"
+                    :class="{ 'active': activeNcicSearchType === type }"
                     aria-current="page"
-                    @click.prevent="activeNcicSearchType = NcicSearchType.person">
-                        <i class="bi" :class="getTabIcon"></i>
+                    @click.prevent="activeNcicSearchType = type">
+                        <i class="bi" :class="getTabIcon(type)"></i>
                 </button>
             </li>
         </ul>
@@ -17,18 +17,12 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { ServiceRegistry } from "@forms/services";
 import { NcicSearchType } from "../models/ncic-data-search";
-import { NcicService } from "../services/ncic-service";
 
 import NcicSearchPersonTabContent from "./ncic-search-person-tab-content.vue";
 import NcicSearchVehicleTabContent from "./ncic-search-vehicle-tab-content.vue";
 
-const serviceRegistry = ServiceRegistry.get();
-const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
-
 const activeNcicSearchType = ref<NcicSearchType>(NcicSearchType.person);
-const ncicData = computed(() => ncicService.getNcicDataByType(activeNcicSearchType.value));
 
 const activeTabComponent = computed(() => {
     switch (activeNcicSearchType.value) {

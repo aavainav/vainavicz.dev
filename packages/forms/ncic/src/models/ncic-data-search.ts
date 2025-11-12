@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z, ZodSafeParseResult } from "zod";
 
 export enum NcicSearchType {
     person = "person",
@@ -7,7 +7,7 @@ export enum NcicSearchType {
 
 export const NcicPersonDataSearchSchema = z.object({
     firstName: z.string().min(1, "First name is required"),
-    lastName: z.string().min(1, "Last name is required")
+    lastName: z.string().optional()
 });
 
 export type NcicPersonDataSearch = z.infer<typeof NcicPersonDataSearchSchema>;
@@ -31,7 +31,10 @@ export type NcicVehicleDataSearch = z.infer<typeof NcicVehicleDataSearchSchema>;
  * @returns A boolean value indicating whether the data is a valid `NcicPersonDataSearch`.
  */
 export function isNcicPersonDataSearch(data: any): data is NcicPersonDataSearch {
-    return NcicPersonDataSearchSchema.safeParse(data).success;
+    const result = NcicPersonDataSearchSchema.safeParse(data);
+    logValidationErrors(result);
+    
+    return result.success;
 }
 
 /**
@@ -45,5 +48,17 @@ export function isNcicPersonDataSearch(data: any): data is NcicPersonDataSearch 
  * @returns A boolean value indicating whether the data matches the `NcicVehicleDataSearch` type.
  */
 export function isNcicVehicleDataSearch(data: any): data is NcicVehicleDataSearch {
-    return NcicVehicleDataSearchSchema.safeParse(data).success;
+    const result = NcicVehicleDataSearchSchema.safeParse(data);
+    logValidationErrors(result);
+
+    return result.success;
+}
+
+// TODO: display validation errors in UI
+function logValidationErrors<T>(result: ZodSafeParseResult<T>): void {
+    if (result.error && result.error.issues.length > 0) {
+        result.error.issues.forEach((issue) => {
+            throw new Error(`validation error at ${issue.path.join(".")}: ${issue.message}`);
+        });
+    }
 }
