@@ -26,7 +26,9 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { ServiceRegistry } from "@forms/services";
 import { NcicSearchType } from "../models/ncic-data-search";
+import { NcicService } from "../services/ncic-service";
 
 import NcicSearchPersonForm from "./ncic-search-person-form.vue";
 import NcicSearchVehicleForm from "./ncic-search-vehicle-form.vue";
@@ -43,4 +45,26 @@ const activeTabComponent = computed(() => {
             return null;
     }
 });
+
+const serviceRegistry = ServiceRegistry.get();
+const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
+
+// TODO: What if an agency doesn't use traffic numbers? This currently sets the default to traffic.
+const activeTicketNumberType = ref<TicketNumberType>(TicketNumberType.traffic);
+const ticketNumberSet = computed(() => ticketBook.getTicketNumberSetByType(activeTicketNumberType.value));
+
+const getTabIcon = (type: TicketNumberType): string | null => {
+    switch (type) {
+        case TicketNumberType.traffic:
+            return "bi-car-front";
+        case TicketNumberType.warning:
+            return "bi-exclamation-triangle";
+        case TicketNumberType.dui:
+            return "bi-capsule-pill";
+        default:
+            // TODO: handle a default icon.
+            console.warn("No active tab component found");
+            return null;
+    }
+};
 </script>
