@@ -1,19 +1,14 @@
 <template>
     <div id="ncic-search-results">
         <div v-if="isLoading">Loading...</div>
-
-        <f-draggable-item v-for="(item, index) in personData" :key="index" :item-data="item">
-            <ncic-search-result-item :ncicDataItem="item">
-            </ncic-search-result-item>
-        </f-draggable-item>
+        <ncic-search-result-item v-else v-for="(item, index) in personData" :key="index" :ncicDataItem="item" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { FDraggableItem } from "@forms/core";
 import { ServiceRegistry } from "@forms/services";
-//import { IVehicleData } from '../models/data/vehicle-data';
+
 import { NcicService } from "../services/ncic-service";
 
 import NcicSearchResultItem from "./ncic-search-result-item.vue";
