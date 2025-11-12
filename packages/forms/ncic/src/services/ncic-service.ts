@@ -57,7 +57,7 @@ export class NcicService implements INcicService {
                     { id: crypto.randomUUID(), type: "person", data: { firstName: "Zap", lastName: "Brannigan", address: "123 Main St", city: "Springfield", state: "IL", zipCode: "62704" } },
                     { id: crypto.randomUUID(), type: "person", data: { firstName: "John", middleName: "Michael", lastName: "Doe", address: "456 Elm St", city: "Springfield", state: "IL", zipCode: "62704" } },
                     { id: crypto.randomUUID(), type: "person", data: { firstName: "George", lastName: "Washington", address: "789 Oak St", city: "Springfield", state: "IL", zipCode: "62704" } },
-                    { id: crypto.randomUUID(), type: "person", data: { firstName: "Philip", middleName: "J", lastName: "Fry", address: "101 Pine St", city: "Springfield", state: "IL", zipCode: "62704" } }
+                    { id: crypto.randomUUID(), type: "person", data: { firstName: "Philip", middleName: "J.", lastName: "Fry", address: "101 Pine St", city: "Springfield", state: "IL", zipCode: "62704" } }
                 ]);
             }, 1000);
         });

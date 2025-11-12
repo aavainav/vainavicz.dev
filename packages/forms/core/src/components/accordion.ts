@@ -15,18 +15,18 @@ export default defineComponent({
                         class: "accordion-button collapsed",
                         type: "button",
                         "data-bs-toggle": "collapse",   
-                        "data-bs-target": "#collapseExample",
+                        "data-bs-target": `#accordion-collapse-${this.$props.id}`,
                         "aria-expanded": "false",
-                        "aria-controls": "collapseExample"
+                        "aria-controls": `accordion-collapse-${this.$props.id}`
                     }, [
                         this.icon ? h("i", { class: `bi bi-${this.icon} me-2` }) : null,
                         this.heading ? h("span", this.heading) : null
                     ])
                 ]),
                 h("div", {
-                    id: "collapseExample",
+                    id: `accordion-collapse-${this.$props.id}`,
                     class: "accordion-collapse collapse",
-                    "aria-labelledby": "headingExample",
+                    "aria-labelledby": `heading-${this.$props.id}`,
                     "data-bs-parent": ".accordion"
                 }, [
                     h("div", { class: "accordion-body" }, this.$slots.default ? this.$slots.default() : undefined)   

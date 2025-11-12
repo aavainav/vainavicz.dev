@@ -1,36 +1,11 @@
--1. Update UI.
--.5 Add day/night mode
-0. Css styles seem to be not working in production. [DONE]
-1. Add validation window to navigate the violation to the correct field. [DONE]
-2. Implement South Carolina citation form.
-3. Fix page alignment. [DONE]
-4. Add unit tests to demo form.
-5. Add unit tests to South Carolina citation form.
-6. Add unit tests to the form viewer package.
-7. In the form collection page where we display form cards, dynamically load them based on pulling each formConfiguration.
-8. ~~Make offcanvas dynamic for form json/validation~~ [NOT DOING]
-9. Add CLI to unit test pushes to the main branch.
-10. Add main config for unit tests.
-11. Add logging
-12. Rework the form-viewer to have use router-view and have the path dictate between forms list and data capture
-13. Look into vue plugin error in the vite config.
-14. Add modal when deleting a page.
-15. Fix mobile styles.
-16. Run validate when a new page is added.
-17. Register input fields on new page added.
-18. When a new page is added, focus the first field.
-19. Update dropdown lists to show either code, code-description, or description.
-20. Adding print pdfs.
-21. Add mapping for each report.
-22. Add watermarks.
-23. Add side by side.
-24. Think about a centeralized css stylesheet.
-25. Work on notifications.
-26. Redo the state form file structure.
+1. Fix NCIC
+2. Implement violation lookup
+3. Implement validation
+4. Implement add/remove page functionality
+5. Fix S438 layout
+6. Fix drop down functionality
+7. Implement day/night mode
+8. Fix ticket book popup style
+9. Add mapping logic
 
-LOW PRIORITY
-1. Fix tooltips
-2. Rework routing
-3. Fix dropdown warning icon
-4. When adding a page, focus on the first field in the added page.
-5. Focus the first page field when deleting a page.
+99. Add unit tests for all packages
