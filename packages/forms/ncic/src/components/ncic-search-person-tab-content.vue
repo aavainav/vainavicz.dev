@@ -13,6 +13,8 @@ import { ref } from "vue";
 import { ServiceRegistry } from "@forms/services";
 import { NcicService } from "../services/ncic-service";
 
+import NcicSearchResults from "./ncic-search-results.vue";
+
 const serviceRegistry = ServiceRegistry.get();
 const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
 

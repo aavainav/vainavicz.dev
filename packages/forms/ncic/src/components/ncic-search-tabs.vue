@@ -4,19 +4,10 @@
             <li class="nav-item">
                 <button
                     class="nav-link rounded-0"
-                    :class="{ 'active': activeTab === NcicSearchType.Person }"
+                    :class="{ 'active': activeNcicSearchType === NcicSearchType.person }"
                     aria-current="page"
-                    @click.prevent="activeTab = NcicSearchType.Person">
-                        <i class="bi bi-person-vcard"></i>
-                </button>
-            </li>
-            <li class="nav-item">
-                <button 
-                    class="nav-link rounded-0" 
-                    :class="{ 'active': activeTab === NcicSearchType.Vehicle }"
-                    aria-current="page"
-                    @click.prevent="activeTab = NcicSearchType.Vehicle">
-                        <i class="bi bi-truck"></i>
+                    @click.prevent="activeNcicSearchType = NcicSearchType.person">
+                        <i class="bi" :class="getTabIcon"></i>
                 </button>
             </li>
         </ul>
@@ -30,37 +21,32 @@ import { ServiceRegistry } from "@forms/services";
 import { NcicSearchType } from "../models/ncic-data-search";
 import { NcicService } from "../services/ncic-service";
 
-import NcicSearchPersonForm from "./ncic-search-person-form.vue";
-import NcicSearchVehicleForm from "./ncic-search-vehicle-form.vue";
+import NcicSearchPersonTabContent from "./ncic-search-person-tab-content.vue";
+import NcicSearchVehicleTabContent from "./ncic-search-vehicle-tab-content.vue";
 
-const activeTab = ref<NcicSearchType>(NcicSearchType.Person);
+const serviceRegistry = ServiceRegistry.get();
+const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
+
+const activeNcicSearchType = ref<NcicSearchType>(NcicSearchType.person);
+const ncicData = computed(() => ncicService.getNcicDataByType(activeNcicSearchType.value));
 
 const activeTabComponent = computed(() => {
-    switch (activeTab.value) {
-        case NcicSearchType.Person:
-            return NcicSearchPersonForm;
-        case NcicSearchType.Vehicle:
-            return NcicSearchVehicleForm;
+    switch (activeNcicSearchType.value) {
+        case NcicSearchType.person:
+            return NcicSearchPersonTabContent;
+        case NcicSearchType.vehicle:
+            return NcicSearchVehicleTabContent;
         default:
             return null;
     }
 });
 
-const serviceRegistry = ServiceRegistry.get();
-const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
-
-// TODO: What if an agency doesn't use traffic numbers? This currently sets the default to traffic.
-const activeTicketNumberType = ref<TicketNumberType>(TicketNumberType.traffic);
-const ticketNumberSet = computed(() => ticketBook.getTicketNumberSetByType(activeTicketNumberType.value));
-
-const getTabIcon = (type: TicketNumberType): string | null => {
+const getTabIcon = (type: NcicSearchType): string | null => {
     switch (type) {
-        case TicketNumberType.traffic:
-            return "bi-car-front";
-        case TicketNumberType.warning:
-            return "bi-exclamation-triangle";
-        case TicketNumberType.dui:
-            return "bi-capsule-pill";
+        case NcicSearchType.person:
+            return "bi-person-vcard";
+        case NcicSearchType.vehicle:
+            return "bi-truck";
         default:
             // TODO: handle a default icon.
             console.warn("No active tab component found");

@@ -1,12 +1,11 @@
 import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
 import { IService } from "@forms/services";
 import { NcicDataItemType } from "../models/ncic-data-item";
+import { NcicPersonDataSearch, NcicVehicleDataSearch, isNcicPersonDataSearch, isNcicVehicleDataSearch } from "../models/ncic-data-search";
 
 export interface INcicService extends IService {
-    getNcicDataByType(type: NcicDataItemType): Array<IImportablePerson | IImportableVehicle>;
-
-    fetchPersonData(ssn: string): Promise<Array<IDraggableItem<IImportablePerson>>>;
-    fetchVehicleData(vin: string): Promise<Array<IDraggableItem<IImportableVehicle>>>;
+    getNcicDataByType(type: NcicDataItemType): Promise<Array<IImportablePerson | IImportableVehicle>>;
+    search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(data: T): Promise<Array<IDraggableItem<IImportablePerson | IImportableVehicle>>>;
 }
 
 /**
@@ -26,19 +25,31 @@ export class NcicService implements INcicService {
      * @returns An array of importable persons or vehicles associated with the specified type.
      *          If no data is found for the given type, an empty array is returned.
      */
-    getNcicDataByType(type: NcicDataItemType): Array<IImportablePerson | IImportableVehicle> {
+    public async getNcicDataByType(type: NcicDataItemType): Promise<Array<IImportablePerson | IImportableVehicle>> {
         return this.ncicData.get(type) || [];
     }
 
     /**
-     * Fetches person data based on the provided Social Security Number (SSN).
-     * This method simulates an API call and returns a promise that resolves 
-     * with an array of person data objects.
+     * Performs a search based on the provided NCIC data type and returns a list of draggable items
+     * containing either importable person or vehicle data.
      *
-     * @param ssn - The Social Security Number used to fetch person data.
-     * @returns A promise that resolves to an array of `IDraggableItem<IImportablePerson>` objects.
+     * @template T - The type of NCIC data to search, which can be either `NcicPersonDataSearch` or `NcicVehicleDataSearch`.
+     * @param data - The search criteria, which determines whether to fetch person or vehicle data.
+     * @returns A promise that resolves to an array of draggable items containing either importable person or vehicle data.
      */
-    public async fetchPersonData(ssn: string): Promise<Array<IDraggableItem<IImportablePerson>>> {
+    public async search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(data: T): Promise<Array<IDraggableItem<IImportablePerson | IImportableVehicle>>> {
+        let results: Array<IDraggableItem<IImportablePerson | IImportableVehicle>> = [];
+
+        if (isNcicPersonDataSearch(data)) {
+            results = await this.fetchPersonData();
+        } else if (isNcicVehicleDataSearch(data)) {
+            results = await this.fetchVehicleData();
+        }
+
+        return results;
+    }
+
+    private async fetchPersonData(): Promise<Array<IDraggableItem<IImportablePerson>>> {
         // Simulate an API call to fetch person data based on SSN.
         return new Promise((resolve) => {
             setTimeout(() => {
@@ -52,14 +63,7 @@ export class NcicService implements INcicService {
         });
     }
 
-    /**
-     * Fetches vehicle data based on the provided VIN (Vehicle Identification Number).
-     * This method simulates an API call and returns a promise that resolves to an array of vehicle data.
-     *
-     * @param vin - The Vehicle Identification Number (VIN) used to fetch the vehicle data.
-     * @returns A promise that resolves to an array of `IDraggableItem<IImportableVehicle>` objects containing details about the vehicles.
-     */
-    public async fetchVehicleData(vin: string): Promise<Array<IDraggableItem<IImportableVehicle>>> {
+    private async fetchVehicleData(): Promise<Array<IDraggableItem<IImportableVehicle>>> {
         // Simulate an API call to fetch vehicle data based on VIN.
         return new Promise((resolve) => {
             setTimeout(() => {
