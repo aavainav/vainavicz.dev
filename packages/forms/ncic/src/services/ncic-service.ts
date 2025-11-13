@@ -1,11 +1,16 @@
 import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
 import { IService } from "@forms/service-registry";
-import { NcicDataItemType } from "../models/ncic-data-item";
-import { NcicPersonDataSearch, NcicVehicleDataSearch, isNcicPersonDataSearch, isNcicVehicleDataSearch } from "../models/ncic-data-search";
+import { 
+    INcicDataSearchResults, 
+    NcicPersonDataSearch, 
+    NcicPersonDataSearchSchema,
+    NcicSearchType, 
+    NcicVehicleDataSearch,
+    NcicVehicleDataSearchSchema
+} from "../models/ncic-data-search";
 
 export interface INcicService extends IService {
-    getNcicDataByType(type: NcicDataItemType): Promise<Array<IImportablePerson | IImportableVehicle>>;
-    search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(data: T): Promise<Array<IDraggableItem<IImportablePerson | IImportableVehicle>>>;
+    search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): Promise<INcicDataSearchResults>;
 }
 
 /**
@@ -16,37 +21,36 @@ export interface INcicService extends IService {
 export class NcicService implements INcicService {
     public readonly name: string = "ncic-service";
 
-    private readonly ncicData: Map<NcicDataItemType, Array<IImportablePerson | IImportableVehicle>> = new Map<NcicDataItemType, Array<IImportablePerson | IImportableVehicle>>();
-
     /**
-     * Get NCIC (National Crime Information Center) data based on the specified type.
-     *
-     * @param type - The type of ncic data item, which determines the category of NCIC data to retrieve.
-     * @returns An array of importable persons or vehicles associated with the specified type.
-     *          If no data is found for the given type, an empty array is returned.
-     */
-    public async getNcicDataByType(type: NcicDataItemType): Promise<Array<IImportablePerson | IImportableVehicle>> {
-        return this.ncicData.get(type) || [];
-    }
-
-    /**
-     * Performs a search based on the provided NCIC data type and returns a list of draggable items
+     * Performs a search based on the provided NCIC data type and returns a list of search results.
      * containing either importable person or vehicle data.
      *
      * @template T - The type of NCIC data to search, which can be either `NcicPersonDataSearch` or `NcicVehicleDataSearch`.
      * @param data - The search criteria, which determines whether to fetch person or vehicle data.
-     * @returns A promise that resolves to an array of draggable items containing either importable person or vehicle data.
+     * @returns A promise that resolves to an array of search results containing either importable person or vehicle data.
      */
-    public async search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(data: T): Promise<Array<IDraggableItem<IImportablePerson | IImportableVehicle>>> {
-        let results: Array<IDraggableItem<IImportablePerson | IImportableVehicle>> = [];
+    public async search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): Promise<INcicDataSearchResults> {
+        if (type === NcicSearchType.person) {
+            const validationResult = this.validateNcicDataSearch<NcicPersonDataSearch>(type, <NcicPersonDataSearch>data);
+            if (!validationResult.success) {
+                return { success: false, errors: validationResult.errors, results: [] };
+            }
 
-        if (isNcicPersonDataSearch(data)) {
-            results = await this.fetchPersonData();
-        } else if (isNcicVehicleDataSearch(data)) {
-            results = await this.fetchVehicleData();
+            const persons = await this.fetchPersonData();
+            return { success: true, errors: [], results: persons };
         }
 
-        return results;
+        if (type === NcicSearchType.vehicle) {
+            const validationResult = this.validateNcicDataSearch<NcicVehicleDataSearch>(type, <NcicVehicleDataSearch>data);
+            if (!validationResult.success) {
+                return { success: false, errors: validationResult.errors, results: [] };
+            }
+
+            const vehicles = await this.fetchVehicleData();
+            return { success: true, errors: [], results: vehicles };
+        }
+
+        return { success: false, errors: ["Invalid search type"], results: [] };
     }
 
     private async fetchPersonData(): Promise<Array<IDraggableItem<IImportablePerson>>> {
@@ -76,4 +80,22 @@ export class NcicService implements INcicService {
             }, 1000);
         });
     }
+
+    private validateNcicDataSearch<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): { success: boolean, errors: string[] } {
+        if (type === NcicSearchType.person) {
+            const result = NcicPersonDataSearchSchema.safeParse(data);
+            if (!result.success) {
+                return { success: false, errors: result.error.issues.map(issue => issue.message) };
+            }
+        }
+
+        if (type === NcicSearchType.vehicle) {
+            const result = NcicVehicleDataSearchSchema.safeParse(data);
+            if (!result.success) {
+                return { success: false, errors: result.error.issues.map(issue => issue.message) };
+            }
+        }
+
+        return { success: true, errors: [] };
+    };
 } 

@@ -1,12 +1,12 @@
 <template>
-    <f-draggable-item :item-data="props.ncicDataItem">
+    <f-draggable-item :item-data="props.item">
         <f-accordion 
-            :id="`ncic-search-results-accordion-${props.ncicDataItem.id}`"
+            :id="`ncic-search-results-accordion-${props.item.id}`"
             :heading="`Adam Smith`"
-            :icon="props.ncicDataItem.type">
+            :icon="props.item.type">
             <div class="accordion-body">
-                <p>{{ getDisplayData(props.ncicDataItem) }}</p>
-            </div> 
+                <p>{{ getDisplayData(props.item) }}</p>
+            </div>
         </f-accordion>
     </f-draggable-item>
 </template>
@@ -16,7 +16,7 @@ import { FAccordion, FDraggableItem, ImportablePersonSchema, ImportableVehicleSc
 import { INcicDataItem } from "../models/ncic-data-item";
 
 interface INcicSearchResultItemProps {
-    ncicDataItem: INcicDataItem;
+    item: INcicDataItem;
 }
 
 const props = defineProps<INcicSearchResultItemProps>();
