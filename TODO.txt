@@ -7,5 +7,6 @@
 7. Implement day/night mode
 8. Fix ticket book popup style
 9. Add mapping logic
+10. Switch service identification from hardcoded names to symbols.
 
 99. Add unit tests for all packages

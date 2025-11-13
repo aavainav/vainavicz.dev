@@ -11,18 +11,26 @@
                 </button>
             </li>
         </ul>
-        <component :is="activeTabComponent" :type="activeNcicSearchType" />
+        <component :is="activeTabComponent" :type="activeNcicSearchType" :results="result" @update-results="setPersonSearchResults" />
+        <ncic-search-result-item v-for="result in result?.results" :key="result.id" :item="result" />
     </div>  
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
-import { NcicSearchType } from "../models/ncic-data-search";
+import { computed, ref } from "vue";
+import { INcicDataSearchResults, NcicSearchType } from "../models/ncic-data-search";
 
+import NcicSearchResultItem from "./ncic-search-result-item.vue";
 import NcicSearchPersonTabContent from "./ncic-search-person-tab-content.vue";
 import NcicSearchVehicleTabContent from "./ncic-search-vehicle-tab-content.vue";
 
 const activeNcicSearchType = ref<NcicSearchType>(NcicSearchType.person);
+
+const result = ref<INcicDataSearchResults | undefined>(undefined);
+
+const setPersonSearchResults = (results: INcicDataSearchResults) => {
+    result.value = results;
+};
 
 const activeTabComponent = computed(() => {
     switch (activeNcicSearchType.value) {
@@ -33,11 +41,6 @@ const activeTabComponent = computed(() => {
         default:
             return null;
     }
-});
-
-const results = ref([]);
-const newResults = watch(results, (newVal) => {
-    console.log("Results updated in ncic-search-window:", newVal);
 });
 
 const getTabIcon = (type: NcicSearchType): string | null => {
