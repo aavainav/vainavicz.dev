@@ -2,11 +2,11 @@
     <f-draggable-item :item-data="props.item">
         <f-accordion 
             :id="`ncic-search-results-accordion-${props.item.id}`"
-            :heading="`Adam Smith`"
-            :icon="props.item.type">
-            <div class="accordion-body">
-                <p>{{ getDisplayData(props.item) }}</p>
-            </div>
+            :heading="getHeading(props.item)"
+            :icon="getIcon(props.item.type)">
+                <component 
+                    :is="getContentComponent(props.item)" 
+                    :data="props.item.data" />
         </f-accordion>
     </f-draggable-item>
 </template>
@@ -14,6 +14,10 @@
 <script setup lang="ts">
 import { FAccordion, FDraggableItem, ImportablePersonSchema, ImportableVehicleSchema } from "@forms/core";
 import { INcicDataItem } from "../models/ncic-data-item";
+import { getIcon } from "../utilities/get-icon";
+
+import NcicSearchPersonResultItemContent from "./ncic-search-person-result-item-content.vue";
+import NcicSearchVehicleResultItemContent from "./ncic-search-vehicle-result-item-content.vue";
 
 interface INcicSearchResultItemProps {
     item: INcicDataItem;
@@ -21,7 +25,18 @@ interface INcicSearchResultItemProps {
 
 const props = defineProps<INcicSearchResultItemProps>();
 
-const getDisplayData = (item: INcicDataItem): string => {
+const getContentComponent = (item: INcicDataItem) => {
+    switch (item.type) {
+        case "person":
+            return NcicSearchPersonResultItemContent;
+        case "vehicle":
+            return NcicSearchVehicleResultItemContent;
+        default:
+            return "div"; // Fallback to a simple div if type is unknown
+    }
+};
+
+const getHeading = (item: INcicDataItem): string => {
     switch (item.type) {
         case "person":
             const person = ImportablePersonSchema.parse(item.data);

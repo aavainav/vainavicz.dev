@@ -35,7 +35,7 @@ export interface IDemoFormSchema {
     readonly personAddressField: FieldDefinition<StringFieldModel>;
     readonly personCityField: FieldDefinition<StringFieldModel>;
     readonly personStateField: FieldDefinition<StringFieldModel>;
-    readonly personZipCodeField: FieldDefinition<NumberFieldModel>;
+    readonly personZipCodeField: FieldDefinition<StringFieldModel>;
 
     readonly vehicleSection: SectionDefinition<VehicleSectionModel>;
     readonly vehicleMakeField: FieldDefinition<StringFieldModel>;
@@ -85,7 +85,7 @@ export class DemoFormSchema implements IDemoFormSchema {
     readonly personAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-address", "Address", this.personSection, StringFieldModel);
     readonly personCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-city", "City", this.personSection, StringFieldModel);
     readonly personStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-state", "State", this.personSection, StringFieldModel);
-    readonly personZipCodeField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("person-zip-code", "Zip Code", this.personSection, NumberFieldModel);
+    readonly personZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("person-zip-code", "Zip Code", this.personSection, StringFieldModel);
 
     readonly vehicleSection: SectionDefinition<VehicleSectionModel> = new SectionDefinition<VehicleSectionModel>("vehicle-section", this.firstPage, VehicleSectionModel);
     readonly vehicleMakeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-make", "Make", this.vehicleSection, StringFieldModel);

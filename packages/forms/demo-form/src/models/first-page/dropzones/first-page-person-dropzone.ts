@@ -27,8 +27,12 @@ export class FirstPagePersonDropzone extends PersonDropzone implements IFirstPag
             page, 
             page.get<PersonSectionModel>(schema.personSection),
             page.get<PersonSectionModel>(schema.personSection).getFirstName(),
+            undefined,
             page.get<PersonSectionModel>(schema.personSection).getLastName(),
-            undefined
+            page.get<PersonSectionModel>(schema.personSection).getAddress(),
+            page.get<PersonSectionModel>(schema.personSection).getCity(),
+            page.get<PersonSectionModel>(schema.personSection).getState(),
+            page.get<PersonSectionModel>(schema.personSection).getZipCode()
         );
     }
 }

@@ -7,7 +7,7 @@
                     :class="{ 'active': activeNcicSearchType === type }"
                     aria-current="page"
                     @click.prevent="() => onTabChange(type)">
-                        <i class="bi" :class="getTabIcon(type)"></i>
+                        <i class="bi" :class="`bi-${getIcon(type)}`"></i>
                 </button>
             </li>
         </ul>
@@ -21,6 +21,7 @@ import { computed, ref } from "vue";
 import { ServiceRegistry } from "@forms/service-registry";
 import { INcicDataSearchResults, NcicSearchType } from "../models/ncic-data-search";
 import { NcicService } from "../services/ncic-service";
+import { getIcon } from "../utilities/get-icon";
 
 import NcicSearchResultItem from "./ncic-search-result-item.vue";
 import NcicSearchPersonTabContent from "./ncic-search-person-tab-content.vue";
@@ -49,19 +50,6 @@ const activeTabComponent = computed(() => {
             return null;
     }
 });
-
-const getTabIcon = (type: NcicSearchType): string | null => {
-    switch (type) {
-        case NcicSearchType.person:
-            return "bi-person-vcard";
-        case NcicSearchType.vehicle:
-            return "bi-truck";
-        default:
-            // TODO: handle a default icon.
-            console.warn("No active tab component found");
-            return null;
-    }
-};
 
 async function onTabChange(type: NcicSearchType) {
     result.value = await ncicService.getLastResultsByType(type);

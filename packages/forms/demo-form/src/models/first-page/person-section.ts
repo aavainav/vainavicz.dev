@@ -25,7 +25,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
     private readonly address: FieldDefinition<StringFieldModel> = this.schema.personAddressField;
     private readonly city: FieldDefinition<StringFieldModel> = this.schema.personCityField;
     private readonly state: FieldDefinition<StringFieldModel> = this.schema.personStateField;
-    private readonly zipCode: FieldDefinition<NumberFieldModel> = this.schema.personZipCodeField;
+    private readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.personZipCodeField;
 
     /**
      * Retrieves the first name as a `StringFieldModel`.
@@ -91,9 +91,9 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
 
     /**
      * Retrieves the zip code as a `NumberFieldModel`.
-     * @return {NumberFieldModel} The `NumberFieldModel` representing the zip code.
+     * @return {StringFieldModel} The `StringFieldModel` representing the zip code.
      */
-    public getZipCode(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.zipCode);
+    public getZipCode(): StringFieldModel {
+        return this.get<StringFieldModel>(this.zipCode);
     }
 }
