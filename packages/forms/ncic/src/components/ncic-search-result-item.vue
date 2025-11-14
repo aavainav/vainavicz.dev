@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { FAccordion, FDraggableItem, ImportablePersonSchema, ImportableVehicleSchema } from "@forms/core";
+import { FAccordion, FDraggableItem, IImportablePerson, IImportableVehicle, validateImportablePerson, validateImportableVehicle } from "@forms/core";
 import { INcicDataItem } from "../models/ncic-data-item";
 import { getIcon } from "../utilities/get-icon";
 
@@ -25,6 +25,19 @@ interface INcicSearchResultItemProps {
 
 const props = defineProps<INcicSearchResultItemProps>();
 
+const getHeading = (item: INcicDataItem): string => {
+    switch (item.type) {
+        case "person":
+            const person = validateImportablePerson(item.data as IImportablePerson);
+            return `${person.firstName} ${person.lastName}`;
+        case "vehicle":
+            const vehicle = validateImportableVehicle(item.data as IImportableVehicle);
+            return `${vehicle.make} ${vehicle.model}`;
+        default:
+            return "Unknown item type";
+    }
+};
+
 const getContentComponent = (item: INcicDataItem) => {
     switch (item.type) {
         case "person":
@@ -33,19 +46,6 @@ const getContentComponent = (item: INcicDataItem) => {
             return NcicSearchVehicleResultItemContent;
         default:
             return "div"; // Fallback to a simple div if type is unknown
-    }
-};
-
-const getHeading = (item: INcicDataItem): string => {
-    switch (item.type) {
-        case "person":
-            const person = ImportablePersonSchema.parse(item.data);
-            return `${person.firstName} ${person.lastName}`;
-        case "vehicle":
-            const vehicle = ImportableVehicleSchema.parse(item.data);
-            return `${vehicle.make} ${vehicle.model}`;
-        default:
-            return "Unknown item type";
     }
 };
 </script>

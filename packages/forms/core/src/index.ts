@@ -82,8 +82,8 @@ export { FormModel } from "./models/form";
 export { PersonDropzone } from "./models/import/person-dropzone";
 export { VehicleDropzone } from "./models/import/vehicle-dropzone";
 
-export { schema as ImportablePersonSchema } from "./models/import/importable-person";
-export { schema as ImportableVehicleSchema } from "./models/import/importable-vehicle";
+export { schema as ImportablePersonSchema, validateImportablePerson } from "./models/import/importable-person";
+export { schema as ImportableVehicleSchema, validateImportableVehicle } from "./models/import/importable-vehicle";
 
 export { CitationForm } from "./models/citation-form";
 export { CrashForm } from "./models/crash-form";

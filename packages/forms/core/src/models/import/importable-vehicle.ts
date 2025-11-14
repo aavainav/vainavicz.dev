@@ -13,3 +13,20 @@ export interface IImportableVehicle {
     readonly model: string;
     readonly year: number;
 }
+
+/**
+ * Validates the provided `ImportableVehicle` data against the defined schema.
+ * If the validation fails, an error is thrown with details about the validation failure.
+ * 
+ * @param data - The `ImportableVehicle` object to validate.
+ * @returns The validated `ImportableVehicle` object.
+ * @throws {Error} If the validation fails, an error is thrown with the validation error message.
+ */
+export function validateImportableVehicle(data: ImportableVehicle): ImportableVehicle {
+    const result = schema.safeParse(data);
+    if (!result.success) {
+        throw new Error(`Invalid ImportableVehicle data: ${result.error.message}`);
+    }
+
+    return result.data;
+}
