@@ -3,12 +3,12 @@
         <form @submit.prevent="onSubmit" class="mt-3 mb-3">
             <div class="mb-3">
                 <label for="searchVin" class="form-label">VIN</label>
-                <input type="text" class="form-control" id="searchVin" v-model="searchVinQuery" placeholder="Enter VIN..." />
-                
-                <label for="searchMake" class="form-label">Make</label>
-                <input type="text" class="form-control" id="searchMake" v-model="searchMakeQuery" placeholder="Enter Make..." />
+                <input type="text" class="form-control" id="searchVin" :class="{ 'is-invalid': !props.results?.success && fieldError('vin') }" v-model="searchVinQuery" placeholder="Enter VIN..." />
+                <span class="invalid-feedback" v-if="!props.results?.success && fieldError('vin')">{{ fieldError('vin')?.message }}</span>
 
-                <span v-if="!props.results?.success">{{ props.results?.errors.join(", ") }}</span>
+                <label for="searchMake" class="form-label">Make</label>
+                <input type="text" class="form-control" id="searchMake" :class="{ 'is-invalid': !props.results?.success && fieldError('make') }" v-model="searchMakeQuery" placeholder="Enter Make..." />
+                <span class="invalid-feedback" v-if="!props.results?.success && fieldError('make')">{{ fieldError('make')?.message }}</span>
             </div>
             <button type="submit" class="btn btn-primary w-100">Search</button>
         </form>
@@ -40,6 +40,11 @@ if (!ncicService) throw new Error("The ncic service was not found or is not regi
 
 const searchVinQuery = ref("");
 const searchMakeQuery = ref("");
+
+const fieldError = computed(() => {
+    const errors = props.results?.errors || [];
+    return (field: string) => errors.find(error => error.field === field);
+});
 
 const onSubmit = computed(() => {
     return async () => {

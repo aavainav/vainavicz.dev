@@ -1,6 +1,7 @@
 import { IDraggableItem, IImportablePerson, IImportableVehicle } from "@forms/core";
 import { IService } from "@forms/service-registry";
 import { 
+    INcicDataSearchResultError,
     INcicDataSearchResults, 
     NcicPersonDataSearch, 
     NcicPersonDataSearchSchema,
@@ -10,6 +11,7 @@ import {
 } from "../models/ncic-data-search";
 
 export interface INcicService extends IService {
+    getLastResultsByType(type: NcicSearchType): Promise<INcicDataSearchResults>;
     search<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): Promise<INcicDataSearchResults>;
 }
 
@@ -20,6 +22,18 @@ export interface INcicService extends IService {
  */
 export class NcicService implements INcicService {
     public readonly name: string = "ncic-service";
+
+    private lastResults: Map<NcicSearchType, Array<IDraggableItem<IImportablePerson | IImportableVehicle>>> = new Map();
+
+    /**
+     * Retrieves the results of a specific NCIC search type.
+     *
+     * @param type - The type of NCIC search to retrieve results for.
+     * @returns An array of draggable items containing either importable persons or vehicles.
+     */
+    public async getLastResultsByType(type: NcicSearchType): Promise<INcicDataSearchResults> {
+        return { success: true, errors: [], results: this.getResultsByType(type) };
+    }
 
     /**
      * Performs a search based on the provided NCIC data type and returns a list of search results.
@@ -33,24 +47,26 @@ export class NcicService implements INcicService {
         if (type === NcicSearchType.person) {
             const validationResult = this.validateNcicDataSearch<NcicPersonDataSearch>(type, <NcicPersonDataSearch>data);
             if (!validationResult.success) {
-                return { success: false, errors: validationResult.errors, results: [] };
+                return { success: false, errors: validationResult.errors, results: this.getResultsByType(type) };
             }
 
             const persons = await this.fetchPersonData();
+            this.lastResults.set(type, persons);
             return { success: true, errors: [], results: persons };
         }
 
         if (type === NcicSearchType.vehicle) {
             const validationResult = this.validateNcicDataSearch<NcicVehicleDataSearch>(type, <NcicVehicleDataSearch>data);
             if (!validationResult.success) {
-                return { success: false, errors: validationResult.errors, results: [] };
+                return { success: false, errors: validationResult.errors, results: this.getResultsByType(type) };
             }
 
             const vehicles = await this.fetchVehicleData();
+            this.lastResults.set(type, vehicles);
             return { success: true, errors: [], results: vehicles };
         }
 
-        return { success: false, errors: ["Invalid search type"], results: [] };
+        return { success: false, errors: [], results: [] };
     }
 
     private async fetchPersonData(): Promise<Array<IDraggableItem<IImportablePerson>>> {
@@ -81,21 +97,25 @@ export class NcicService implements INcicService {
         });
     }
 
-    private validateNcicDataSearch<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): { success: boolean, errors: string[] } {
+    private validateNcicDataSearch<T extends NcicPersonDataSearch | NcicVehicleDataSearch>(type: NcicSearchType, data: T): { success: boolean, errors: INcicDataSearchResultError[] } {
         if (type === NcicSearchType.person) {
             const result = NcicPersonDataSearchSchema.safeParse(data);
             if (!result.success) {
-                return { success: false, errors: result.error.issues.map(issue => issue.message) };
+                return { success: false, errors: result.error.issues.map(issue => ({ field: issue.path.join("."), message: issue.message })) };
             }
         }
 
         if (type === NcicSearchType.vehicle) {
             const result = NcicVehicleDataSearchSchema.safeParse(data);
             if (!result.success) {
-                return { success: false, errors: result.error.issues.map(issue => issue.message) };
+                return { success: false, errors: result.error.issues.map(issue => ({ field: issue.path.join("."), message: issue.message })) };
             }
         }
 
         return { success: true, errors: [] };
     };
+
+    private getResultsByType(type: NcicSearchType): Array<IDraggableItem<IImportablePerson | IImportableVehicle>> {
+        return this.lastResults.get(type) || [];
+    }
 } 

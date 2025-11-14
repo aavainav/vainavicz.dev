@@ -6,9 +6,14 @@ export enum NcicSearchType {
     vehicle = "vehicle"
 }
 
+export interface INcicDataSearchResultError {
+    field: string;
+    message: string;
+}
+
 export interface INcicDataSearchResults {
     success: boolean;
-    errors: string[];
+    errors: INcicDataSearchResultError[];
     results: INcicDataItem[];
 }
 

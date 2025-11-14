@@ -6,7 +6,7 @@
                     class="nav-link rounded-0"
                     :class="{ 'active': activeNcicSearchType === type }"
                     aria-current="page"
-                    @click.prevent="activeNcicSearchType = type">
+                    @click.prevent="() => onTabChange(type)">
                         <i class="bi" :class="getTabIcon(type)"></i>
                 </button>
             </li>
@@ -18,11 +18,18 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { ServiceRegistry } from "@forms/service-registry";
 import { INcicDataSearchResults, NcicSearchType } from "../models/ncic-data-search";
+import { NcicService } from "../services/ncic-service";
 
 import NcicSearchResultItem from "./ncic-search-result-item.vue";
 import NcicSearchPersonTabContent from "./ncic-search-person-tab-content.vue";
 import NcicSearchVehicleTabContent from "./ncic-search-vehicle-tab-content.vue";
+
+const serviceRegistry = ServiceRegistry.get();
+const ncicService = serviceRegistry.getService<NcicService>("ncic-service");
+
+if (!ncicService) { throw new Error("NCIC Service not found in Service Registry");}
 
 const activeNcicSearchType = ref<NcicSearchType>(NcicSearchType.person);
 
@@ -55,4 +62,9 @@ const getTabIcon = (type: NcicSearchType): string | null => {
             return null;
     }
 };
+
+async function onTabChange(type: NcicSearchType) {
+    result.value = await ncicService.getLastResultsByType(type);
+    activeNcicSearchType.value = type;
+}
 </script>

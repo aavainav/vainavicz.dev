@@ -8,8 +8,8 @@ export default defineComponent({
         icon: { type: String, required: false }
     },
     render() {
-        return h("div", { class: "accordion" }, [
-            h("div", { class: "accordion-item border-0 border-top rounded-0" }, [
+        return h("div", { class: "accordion mt-3" }, [
+            h("div", { class: "accordion-item border-dark rounded-0" }, [
                 h("h2", { id: this.$props.id, class: "accordion-header" }, [
                     h("button", {
                         class: "accordion-button collapsed",
