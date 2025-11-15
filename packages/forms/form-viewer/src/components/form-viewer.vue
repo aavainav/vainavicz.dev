@@ -1,6 +1,11 @@
 <template>
     <f-async-loader id="f-form-viewer" class="d-flex flex-column" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
-        <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }" v-slot:loading>
+        <template v-slot:loading>
+            <div class="col-12 vh-100 d-flex justify-content-center align-items-center">
+                <f-loading-indicator />
+            </div>
+        </template>
+        <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }">
             <div class="container-fluid">
                 <div class="row">
                     <ncic-search-window class="col-2 bg-white border-end h-100 position-fixed" />
@@ -23,7 +28,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { Entity, FAsyncLoader, FFormStackPanel, FormModel, FormFactory } from "@forms/core";
+import { Entity, FAsyncLoader, FFormStackPanel, FLoadingIndicator, FormModel, FormFactory } from "@forms/core";
 import { NcicSearchWindow } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/service-registry";
 import { FormViewerInitializer } from "../services/form-viewer-initializer";
@@ -46,12 +51,13 @@ function handleNotifications(updatedMessages: INotification[]) {
     notificationService.messages.splice(0, notificationService.messages.length, ...updatedMessages);
 }
 
+// TODO: Move loading/unloading to a higher level component.
 onMounted(() => {
     notificationService.subscribe(handleNotifications);
     notificationService.notify("Welcome to the app!", NotificationType.info);
 });
 
-// TODO: Move clean up to a more global location.
+// TODO: Move clean up to the report manager.
 onUnmounted(() => { Entity.clearDefinitionRegistry(); });
 </script>
 

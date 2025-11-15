@@ -1,5 +1,5 @@
 import { ComponentPublicInstance, createApp, defineComponent, DefineComponent, h } from "vue";
-import { FModal, IModal, IModalAction, IModalCloseAction, ModalSize } from "@forms/core";
+import FModal, { IModal, IModalAction, IModalCloseAction, ModalSize } from "../components/modal";
 
 export interface IModalOptions {
     /** An optional title for the modal. */
@@ -22,6 +22,7 @@ export interface IModalOptions {
 
 interface IModalInstance {
     readonly instance: ComponentPublicInstance;
+    readonly element: Element;
 }
 
 export interface IModalManager {
@@ -114,7 +115,7 @@ export class ModalManager implements IModalManager {
                 }
             }
 
-            return element && instance && ({ instance });
+            return element && instance && ({ element, instance });
         };
 
         const modal = mount();

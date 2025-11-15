@@ -8,6 +8,7 @@
 8. Fix ticket book popup style
 9. Add mapping logic
 10. Switch service identification from hardcoded names to symbols.
-11. Fix loading indicator
+11. Fix loading indicator.
+12. Build for production
 
 99. Add unit tests for all packages

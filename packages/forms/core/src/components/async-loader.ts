@@ -59,10 +59,13 @@ export default defineComponent({
             // TODO: handle catch
             isLoaded.value = false;
             isLoading.value = true;
-            props.op().then(r => result = r).finally(() => {
-                isLoaded.value = true;
-                isLoading.value = false;
-            });
+            // Add a 3-second delay before resolving the operation
+            setTimeout(() => {
+                props.op().then(r => result = r).finally(() => {
+                    isLoaded.value = true;
+                    isLoading.value = false;
+                });
+            }, 2000);
         }
 
         const controller: IAsyncLoaderController = {
