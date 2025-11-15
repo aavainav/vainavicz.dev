@@ -1,5 +1,7 @@
 import { ComponentPublicInstance, createApp, defineComponent, DefineComponent, h } from "vue";
-import FModal, { IModal, IModalAction, IModalCloseAction, ModalSize } from "../components/modal";
+import { IModal, IModalAction, IModalCloseAction, ModalSize } from "../components/modal";
+
+import FModal from "../components/modal.vue";
 
 export interface IModalOptions {
     /** An optional title for the modal. */
@@ -23,6 +25,7 @@ export interface IModalOptions {
 interface IModalInstance {
     readonly instance: ComponentPublicInstance;
     readonly element: Element;
+    readonly app?: ReturnType<typeof createApp>;
 }
 
 export interface IModalManager {
@@ -73,7 +76,10 @@ export class ModalManager implements IModalManager {
                 (<any>modal.instance).hide();
                 modal.element.remove();
 
-                modal.instance.$options.unmount(); // Unmount the Vue app
+                if (modal.app) {
+                    modal.app.unmount();
+                }
+
                 container.remove(); // Remove the container element
             }
         };
@@ -82,15 +88,17 @@ export class ModalManager implements IModalManager {
         const mount = (): IModalInstance | undefined => {
             let instance: ComponentPublicInstance | undefined;
             let element: Element | undefined;
+            let app: ReturnType<typeof createApp> | undefined;
 
             if (typeof document !== undefined) {
-                const parent = document.querySelector("[workbench-root]");
+                const parent = document.querySelector("#app");
     
                 if (parent) {
                     element = document.createElement("div");
                     parent.appendChild(element);
 
                     const app = createApp(defineComponent({
+                        components: { FModal },
                         methods: {
                             hide: function () {
                                 (<IModal>this.$refs.modal).hideModal();
@@ -115,7 +123,7 @@ export class ModalManager implements IModalManager {
                 }
             }
 
-            return element && instance && ({ element, instance });
+            return element && instance && ({ element, instance, app });
         };
 
         const modal = mount();
