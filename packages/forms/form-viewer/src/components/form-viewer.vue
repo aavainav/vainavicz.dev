@@ -1,10 +1,10 @@
 <template>
     <f-async-loader id="f-form-viewer" class="d-flex flex-column" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
-        <template v-slot:loading>
+        <!-- <template v-slot:loading>
             <div class="col-12 vh-100 d-flex justify-content-center align-items-center">
                 <f-loading-indicator />
             </div>
-        </template>
+        </template> -->
         <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }">
             <div class="container-fluid">
                 <div class="row">
