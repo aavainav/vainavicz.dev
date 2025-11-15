@@ -25,12 +25,12 @@ export default defineComponent({
             : context.attrs.class ? [context.attrs.class] : []);
 
         return () => h(props.href ? "a" : "div", {
-            ...context.attrs,
+            ...context.attrs, 
             href: props.href,
             class: [...classObj.value, "list-group-item", {
                 "active": props.active,
                 "disabled": props.disabled,
-                "list-group-item-action": !!props.href,
+                "list-group-item-action": !!props.href || typeof onClick === "function",
             }],
             onClick
         }, 

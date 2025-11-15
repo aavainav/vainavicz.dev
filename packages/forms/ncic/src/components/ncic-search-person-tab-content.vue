@@ -22,6 +22,7 @@ interface INcicSearchPersonTabContentProps {
 
 interface INcicSearchPersonTabContentEmits {
     (event: "update-results", results: INcicDataSearchResults): void;
+    (event: "set-is-loading", loading: boolean): void;
 }
 
 const props = defineProps<INcicSearchPersonTabContentProps>();
@@ -41,11 +42,11 @@ const fieldError = computed(() => {
 
 // TODO: Implement error handling and loading states
 const onSubmit = async () => {
-    try {
-        const results = await ncicService.search<NcicPersonDataSearch>(props.type, { firstName: searchQuery.value });
-        emits("update-results", results);
-    } catch (error) {
-        console.error("Error during search:", error);
-    }
+    emits("set-is-loading", true);
+
+    const results = await ncicService.search<NcicPersonDataSearch>(props.type, { firstName: searchQuery.value });
+    
+    emits("update-results", results);
+    emits("set-is-loading", false);
 };
 </script>

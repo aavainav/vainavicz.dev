@@ -1,4 +1,4 @@
-import { createApp, defineComponent, DefineComponent, h } from "vue";
+import { ComponentPublicInstance, createApp, defineComponent, DefineComponent, h } from "vue";
 import { FModal, IModal, IModalAction, IModalCloseAction, ModalSize } from "@forms/core";
 
 export interface IModalOptions {
@@ -18,6 +18,10 @@ export interface IModalOptions {
     readonly size?: ModalSize;
     /** True if the modal should remain open if clicking outside of the box; otherwise false to indicate the modal should close automatically. */
     readonly persistent?: boolean;
+}
+
+interface IModalInstance {
+    readonly instance: ComponentPublicInstance;
 }
 
 export interface IModalManager {
@@ -64,37 +68,56 @@ export class ModalManager implements IModalManager {
 
         // Define the close function
         const close = () => {
-            if (app) {
-                app.unmount(); // Unmount the Vue app
+            if (modal) {
+                (<any>modal.instance).hide();
+                modal.element.remove();
+
+                modal.instance.$options.unmount(); // Unmount the Vue app
                 container.remove(); // Remove the container element
             }
         };
 
         // Define the modal component
-        const modal = defineComponent({
-            methods: {
-                hide: function () {
-                    (<IModal>this.$refs.modal).hideModal();
-                }
-            },
-            setup: () => () => h(FModal, {
-                ref: "modal",
-                title: options.title,
-                size: options.size,
-                fullScreen: options.fullScreen,
-                persistent: options.persistent,
-                show: true,
-                close: options.close,
-                actions: options.actions,
-                onClose: () => close()
-            }, {
-                default: () => h(content, options.contentProps || {})
-            })
-        });
+        const mount = (): IModalInstance | undefined => {
+            let instance: ComponentPublicInstance | undefined;
+            let element: Element | undefined;
 
-        // Create and mount the Vue app
-        const app = createApp(modal);
-        app.mount(container);
+            if (typeof document !== undefined) {
+                const parent = document.querySelector("[workbench-root]");
+    
+                if (parent) {
+                    element = document.createElement("div");
+                    parent.appendChild(element);
+
+                    const app = createApp(defineComponent({
+                        methods: {
+                            hide: function () {
+                                (<IModal>this.$refs.modal).hideModal();
+                            }
+                        },
+                        setup: () => () => h(FModal, {
+                            ref: "modal",
+                            title: options.title,
+                            size: options.size,
+                            fullScreen: options.fullScreen,
+                            persistent: options.persistent,
+                            show: true,
+                            close: options.close,
+                            actions: options.actions,
+                            onClose: () => close()
+                        }, {
+                            default: () => h(content, options.contentProps || {})
+                        })
+                    }));
+
+                    instance = app.mount(element);
+                }
+            }
+
+            return element && instance && ({ instance });
+        };
+
+        const modal = mount();
 
         return Promise.resolve();
     }

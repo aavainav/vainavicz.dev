@@ -1,4 +1,4 @@
-1. Fix NCIC
+1. Fix NCIC -- DONE
 2. Implement violation lookup
 3. Implement validation
 4. Implement add/remove page functionality

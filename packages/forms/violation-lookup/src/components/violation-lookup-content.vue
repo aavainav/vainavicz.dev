@@ -10,8 +10,9 @@
                         <f-list-group-item
                             v-for="(violation, index) in props.violations"
                             :key="index"
+                            :onClick="() => console.log('test')"
                         >
-                            {{ violation.description }}
+                            {{ violation.code }} - {{ violation.description }}
                     </f-list-group-item>
                 </f-list-group>
             </template>

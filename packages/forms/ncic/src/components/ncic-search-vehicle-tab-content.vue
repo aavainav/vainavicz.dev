@@ -28,6 +28,7 @@ interface INcicSearchVehicleTabContentProps {
 
 interface INcicSearchVehicleTabContentEmits {
     (event: "update-results", results: INcicDataSearchResults): void;
+    (event: "set-is-loading", loading: boolean): void;
 }
 
 const props = defineProps<INcicSearchVehicleTabContentProps>();
@@ -46,14 +47,13 @@ const fieldError = computed(() => {
     return (field: string) => errors.find(error => error.field === field);
 });
 
-const onSubmit = computed(() => {
-    return async () => {
-        try {
-            const results = await ncicService.search<NcicVehicleDataSearch>(props.type, { vin: searchVinQuery.value, make: searchMakeQuery.value });
-            emits("update-results", results);
-        } catch (error) {
-            console.error("Error during search:", error);
-        }       
-    }
-});
+// TODO: Implement error handling and loading states
+const onSubmit = async () => {
+    emits("set-is-loading", true);
+
+    const results = await ncicService.search<NcicVehicleDataSearch>(props.type, { vin: searchVinQuery.value, make: searchMakeQuery.value });
+    
+    emits("update-results", results);
+    emits("set-is-loading", false);
+};
 </script>

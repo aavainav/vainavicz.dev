@@ -11,13 +11,15 @@
                 </button>
             </li>
         </ul>
-        <component :is="activeTabComponent" :type="activeNcicSearchType" :results="result" @update-results="setPersonSearchResults" />
+        <component :is="activeTabComponent" :type="activeNcicSearchType" :results="result" @update-results="setSearchResults" @set-is-loading="setIsLoading" />
+        <f-loading-indicator v-if="isLoading" class="ncic-loading my-3" />
         <ncic-search-result-item v-for="result in result?.results" :key="result.id" :item="result" />
     </div>  
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { FLoadingIndicator } from "@forms/core";
 import { ServiceRegistry } from "@forms/service-registry";
 import { INcicDataSearchResults, NcicSearchType } from "../models/ncic-data-search";
 import { NcicService } from "../services/ncic-service";
@@ -34,9 +36,14 @@ if (!ncicService) { throw new Error("NCIC Service not found in Service Registry"
 
 const activeNcicSearchType = ref<NcicSearchType>(NcicSearchType.person);
 
+const isLoading = ref(false);
 const result = ref<INcicDataSearchResults | undefined>(undefined);
 
-const setPersonSearchResults = (results: INcicDataSearchResults) => {
+const setIsLoading = (loading: boolean) => {
+    isLoading.value = loading;
+};
+
+const setSearchResults = (results: INcicDataSearchResults) => {
     result.value = results;
 };
 
