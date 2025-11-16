@@ -10,8 +10,6 @@ export interface IViolationLookupService extends IService {
     getViolations(): Promise<IViolationLookupResult>;
     getViolationByCodeOrDescription(code: string, description?: string): Promise<IViolationLookupResult>;
     setViolations(violations: IViolationDetail[]): Promise<void>;
-    lookupViolation(searchQuery: string): Promise<IViolationLookupResult>;
-    lookupViolationsByCategory(category: string): Promise<IViolationLookupResult>;
 }
 
 /**

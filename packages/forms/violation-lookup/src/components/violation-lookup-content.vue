@@ -22,7 +22,7 @@
                                 v-for="(violation, index) in filteredViolations"
                                 :key="index"
                                 :active="selectedViolation?.code === violation.code"
-                                :onClick="() => { selectedViolation = violation }"
+                                :onClick="() => onClickViolation(violation)"
                             >
                                 {{ violation.code }} - {{ violation.description }}
                         </f-list-group-item>
@@ -37,7 +37,7 @@ import { ref, watch } from "vue";
 import { FAsyncLoader, FListGroup, FListGroupItem } from "@forms/core";
 import { ServiceRegistry } from "@forms/service-registry";
 import { IViolationDetail, ViolationCategory } from "../models/violation-details";
-import { IViolationLookupResult, ViolationLookupService } from "../services/violation-lookup-service";
+import { ViolationLookupService } from "../services/violation-lookup-service";
 
 const serviceRegistry = ServiceRegistry.get();
 const violationLookupService = serviceRegistry.getService<ViolationLookupService>('violation-lookup-service');
@@ -46,22 +46,33 @@ const searchQuery = ref<string>("");
 // Setting the value here is to default the select to show the placeholder text.
 const selectedCategory = ref<string | undefined>("Select category...");
 const selectedViolation = ref<IViolationDetail | undefined>(undefined);
-const violations = ref<IViolationLookupResult>({ violations: [], totalCount: 0 });
 const filteredViolations = ref<IViolationDetail[]>([]);
 
 const loadViolations = async () => {
-    violations.value = await violationLookupService.getViolations();
+    filteredViolations.value = (await violationLookupService.getViolations()).violations;
 };
 
-watch([searchQuery, selectedCategory], async ([newSearchQuery, newCategory]) => {
+const onClickViolation = (violation: IViolationDetail) => {
+    const matchedViolation = filteredViolations.value.find(v => v.code === violation.code);
+    console.log("Clicked violation:", violation);
+    selectedViolation.value = matchedViolation;
+};
+
+watch([searchQuery, selectedCategory], async ([newSearchQuery, newCategory]) => {   
     if (newCategory === "Select category..." && (!newSearchQuery || newSearchQuery.trim() === "")) {
-        filteredViolations.value = violations.value.violations;
-    } else if (newCategory) {
+        filteredViolations.value = (await violationLookupService.getViolations()).violations;
+    } else if (newCategory && newCategory !== "Select category...") {
         const result = await violationLookupService.lookupViolationsByCategory(newCategory as ViolationCategory);
-        filteredViolations.value = result.violations;
+        filteredViolations.value = result.violations.filter(v =>
+            v.code.toLowerCase().includes(newSearchQuery.toLowerCase()) ||
+            v.description.toLowerCase().includes(newSearchQuery.toLowerCase())
+        );
     } else {
-        const result = await violationLookupService.lookupViolation(newSearchQuery);
-        filteredViolations.value = result.violations;
+        const result = await violationLookupService.getViolations();
+        filteredViolations.value = result.violations.filter(v =>
+            v.code.toLowerCase().includes(newSearchQuery.toLowerCase()) ||
+            v.description.toLowerCase().includes(newSearchQuery.toLowerCase())
+        );
     }
 });
 </script>
