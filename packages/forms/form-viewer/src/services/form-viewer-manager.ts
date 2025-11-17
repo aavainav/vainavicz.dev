@@ -1,6 +1,6 @@
 import { Component } from "vue";
 import { IFormCatalogItem } from "@forms/catalog";
-import { ISchema, FormFactory, FormManager, FormModel, FormModelConstructor, SchemaConstructor } from "@forms/core";
+import { ISchema, Entity, FormFactory, FormManager, FormModel, FormModelConstructor, SchemaConstructor } from "@forms/core";
 
 export interface IFormPackage {
     form: FormModel;
@@ -43,9 +43,17 @@ export namespace FormViewerManager {
         return { form: form, formFactory: formFactory, component: await catalogItem.component() };
     }
 
+    /**
+     * Unloads the form viewer manager by clearing the entity definition registry.
+     *
+     * This function ensures that all entity definitions are removed from the registry,
+     * effectively resetting the state. It is an asynchronous operation that returns
+     * a resolved promise once the registry has been cleared.
+     *
+     * @returns {Promise<void>} A promise that resolves when the entity definition registry is cleared.
+     */
     export async function unload(): Promise<void> {
-        // Implementation for unloading the form viewer and cleaning up resources
-        return Promise.resolve();
+        return Promise.resolve(Entity.clearDefinitionRegistry());
     }
 
     function isValidConstructor<TModel extends FormModel, TSchema extends ISchema>(ctor: any): ctor is FormModelConstructor<TModel> | SchemaConstructor<TSchema> {
