@@ -1,11 +1,6 @@
 <template>
-    <f-async-loader id="f-form-viewer" class="d-flex flex-column" :op="async () => await FormViewerInitializer.initialize(await formCatalog.get(props.id))" :inject="false">
-        <!-- <template v-slot:loading>
-            <div class="col-12 vh-100 d-flex justify-content-center align-items-center">
-                <f-loading-indicator />
-            </div>
-        </template> -->
-        <template v-slot:default="props: { form: FormModel, formFactory: FormFactory<FormModel>, component: any }">
+    <f-async-loader id="f-form-viewer" class="d-flex flex-column" :op="async () => await FormViewerManager.load(await formCatalog.get(props.id))" :inject="false">
+        <template v-slot:default="props: IFormPackage">
             <div class="container-fluid">
                 <div class="row">
                     <ncic-search-window class="col-2 bg-white border-end h-100 position-fixed" />
@@ -28,10 +23,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive } from "vue";
 import { IFormCatalog } from "@forms/catalog";
-import { Entity, FAsyncLoader, FFormStackPanel, FLoadingIndicator, FormModel, FormFactory } from "@forms/core";
+import { Entity, FAsyncLoader, FFormStackPanel } from "@forms/core";
 import { NcicSearchWindow } from "@forms/ncic";
 import { ServiceRegistry } from "@forms/service-registry";
-import { FormViewerInitializer } from "../services/form-viewer-initializer";
+import { FormViewerManager, IFormPackage } from "../services/form-viewer-manager";
 import NotificationService, { INotification, NotificationType } from "../services/notification-service";
 
 import FormViewerOptions from "./form-viewer-options.vue";

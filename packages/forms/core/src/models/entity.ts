@@ -8,6 +8,11 @@ export interface IEntity<TChildDefinition extends Definition> {
     readonly revision?: number;
 
     readonly definition: Definition;
+
+    getDefinition<TDefinition>(): TDefinition;
+    getChildDefinitions(): TChildDefinition[];
+    getDefinitionByName(name: string): Definition;
+    set<TValue>(definition: TChildDefinition, value: TValue): void;
 };
 
 /**
@@ -58,7 +63,7 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
      *
      * @returns {TChildDefinition[]} An array of child definitions cast to the `TChildDefinition` type.
      */
-    public getDefinitions(): TChildDefinition[] {
+    public getChildDefinitions(): TChildDefinition[] {
         return this.definition.children as TChildDefinition[];
     }
 
@@ -70,7 +75,7 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
      * @throws {Error} If no definition with the specified name is found.
      */
     public getDefinitionByName(name: string): Definition {
-        const definition = this.getDefinitions().find((def) => def.name === name);
+        const definition = this.getChildDefinitions().find((def) => def.name === name);
 
         if (!definition) {
             throw new Error(`Definition with name ${name} not found in entity definitions.`);
@@ -176,7 +181,7 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
     }
 
     private initializeDefinitionValues(): void {
-        this.getDefinitions().forEach((definition) => {
+        this.getChildDefinitions().forEach((definition) => {
             this.set(definition, definition.createNew(this));
         });
     }

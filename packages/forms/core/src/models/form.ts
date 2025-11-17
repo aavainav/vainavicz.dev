@@ -32,6 +32,8 @@ export interface IFormModel extends IEntity<PageDefinition> {
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRulesManager(): RulesManager;
     getRuleCollection(): RuleCollection;
+    clean(): void;
+    dispose(): void;
 }
 
 /**
@@ -61,7 +63,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * @returns A promise that resolves when the initialization process is complete.
      */
     public async initialize(): Promise<void> {
-        this.getDefinitions().forEach(async definition => {
+        this.getChildDefinitions().forEach(async definition => {
             if (definition instanceof PageDefinition) {
                 const page = definition.createPage(this);
 
@@ -155,7 +157,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public getPages(): Array<PageModel> {
         const pages: Array<PageModel> = [];
 
-        this.getDefinitions().forEach(definition => {
+        this.getChildDefinitions().forEach(definition => {
             if (definition instanceof PageDefinition) {
                 this.get<PageCollection>(definition).pages.forEach(page => {
                     pages.push(page);
@@ -193,6 +195,35 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      */
     public getRuleCollection(): RuleCollection {
         throw new Error("getRuleCollection() should be implemented in subclasses.");
+    }
+
+    /**
+     * Cleans the form by resetting all fields to their initial state.
+     */
+    public clean(): void {
+        this.getChildDefinitions().forEach(definition => {
+            definition.children.forEach(childDef => {
+                childDef.children.forEach(fieldDef => {
+                    if (fieldDef instanceof FieldDefinition) {
+                        const fields = this.getFields<FieldModel<TValueType>>(fieldDef);
+                        fields.forEach(fieldArray => {
+                            fieldArray.forEach(field => field.isDirty = false);
+                        });
+                    }
+                });
+            });
+        });
+    }
+
+    /**
+     * Disposes of the current form model instance by performing cleanup operations.
+     * 
+     * This method removes the form model's schema entry from the global schema registry
+     * and clears the entity definition registry to ensure no lingering references remain.
+     */
+    public dispose(): void {
+        FormModel.schema.delete(this.name);
+        Entity.clearDefinitionRegistry(); 
     }
 
     /**

@@ -95,14 +95,14 @@ export { PageDefinition } from "./models/page-definition";
 export { FormDefinition } from "./models/form-definition";
 
 export { RuleCollection } from "./models/validation/rule-collection";
-export { RulesManager } from "./services/rules-manager";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
-
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
 
 export { FormFactory } from "./services/form-factory";
+export { FormManager } from "./services/form-manager";
 export { ModalManager } from "./services/modal-manager";
+export { RulesManager } from "./services/rules-manager";
 
 export { CoreBootstrapper } from "./bootstrapper";
 
