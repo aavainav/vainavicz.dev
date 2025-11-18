@@ -23,7 +23,7 @@ export interface IViolatorSectionModel extends IViolatorSection {
  * @implements IViolatorSectionModel
  */
 export class ViolatorSectionModel extends SectionModel implements IViolatorSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
     
     private readonly firstName: FieldDefinition<StringFieldModel> = this.schema.violatorFirstNameField;
     private readonly middleName: FieldDefinition<StringFieldModel> = this.schema.violatorMiddleNameField;

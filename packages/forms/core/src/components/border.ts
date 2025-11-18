@@ -43,9 +43,9 @@ export default defineComponent({
                 "border-0": props.border === "hidden",
                 "border": props.border === "visible" && props.borderEdges === "all",
                 "border-top": borderEdgesMap.top,
-                "border-right": borderEdgesMap.right,
+                "border-end": borderEdgesMap.right,
                 "border-bottom": borderEdgesMap.bottom,
-                "border-left": borderEdgesMap.left
+                "border-start": borderEdgesMap.left
             }]
         },
         children);

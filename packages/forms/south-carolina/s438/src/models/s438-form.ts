@@ -20,7 +20,7 @@ export interface IS438FormModel extends IS438Form {
  * @implements IS438Form
  */
 export class S438FormModel extends CitationForm implements IS438Form {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
     public readonly frontPage: PageDefinition<FrontPageModel> = this.schema.frontPage;
     public readonly noticePage: PageDefinition<NoticePageModel> = this.schema.noticePage;
 

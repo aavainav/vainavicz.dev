@@ -1,9 +1,11 @@
 import {
+    ISchema,
     BooleanFieldModel,
     FieldDefinition, 
     FormDefinition,
     NumberFieldModel,
-    PageDefinition, 
+    PageDefinition,
+    Schema,
     SectionDefinition,
     StringFieldModel
 } from "@forms/core";
@@ -20,9 +22,7 @@ import { ViolationLocationSectionModel } from "./front-page/violation-location-s
 import { ArrestingOfficerSectionModel } from "./front-page/arresting-officer-section";
 import { FooterSectionModel } from "./front-page/footer-section";
 
-export interface IS438FormSchema {
-    readonly name: string;
-
+export interface IS438FormSchema extends ISchema {
     readonly frontPage: PageDefinition<FrontPageModel>;
     readonly headerSection: SectionDefinition<HeaderSectionModel>;
     readonly violatorSection: SectionDefinition<ViolatorSectionModel>;
@@ -116,9 +116,7 @@ export interface IS438FormSchema {
  * 
  * @implements {IS438FormSchema} - The interface that this class implements.
  */
-export class S438FormSchema implements IS438FormSchema {
-    readonly name: string = "s438-form-schema";
-
+export class S438FormSchema extends Schema implements IS438FormSchema {
     readonly formDefinition: FormDefinition<S438FormModel> = new FormDefinition<S438FormModel>("s438-form", S438FormModel);
 
     readonly frontPage: PageDefinition<FrontPageModel> = new PageDefinition<FrontPageModel>("front-page", this.formDefinition, FrontPageModel);
@@ -132,11 +130,11 @@ export class S438FormSchema implements IS438FormSchema {
     readonly violatorCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-city", "City", this.violatorSection, StringFieldModel);
     readonly violatorStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-state", "State", this.violatorSection, StringFieldModel);
     readonly violatorZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-zip-code", "Zip Code", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-state", "Driver License State", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-number", "Driver License Number", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-class", "Driver License Class", this.violatorSection, StringFieldModel);
-    readonly violatorCommercialDriverLicenseYesField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-yes", "Commercial Driver License (Yes)", this.violatorSection, BooleanFieldModel);
-    readonly violatorCommercialDriverLicenseNoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-no", "Commercial Driver License (No)", this.violatorSection, BooleanFieldModel);
+    readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-state", "DL State", this.violatorSection, StringFieldModel);
+    readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-number", "Driver License No.", this.violatorSection, StringFieldModel);
+    readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-class", "Class", this.violatorSection, StringFieldModel);
+    readonly violatorCommercialDriverLicenseYesField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-yes", "Yes", this.violatorSection, BooleanFieldModel);
+    readonly violatorCommercialDriverLicenseNoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-no", "No", this.violatorSection, BooleanFieldModel);
     readonly violatorRaceField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-race", "Race", this.violatorSection, StringFieldModel);
     readonly violatorSexField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-sex", "Sex", this.violatorSection, StringFieldModel);
     readonly violatorDateOfBirthField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-date-of-birth", "Date of Birth", this.violatorSection, StringFieldModel);

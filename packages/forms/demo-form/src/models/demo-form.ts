@@ -26,7 +26,7 @@ export interface IDemoFormModel extends IDemoForm {
  * @implements IDemoFormModel
  */
 export class DemoFormModel extends CitationForm implements IDemoFormModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
     public readonly firstPage: PageDefinition<FirstPageModel> = this.schema.firstPage;
     public readonly secondPage: PageDefinition<SecondPageModel> = this.schema.secondPage;
 

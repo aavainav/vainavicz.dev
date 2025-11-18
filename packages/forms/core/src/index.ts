@@ -94,6 +94,8 @@ export { SectionDefinition } from "./models/section-definition";
 export { PageDefinition } from "./models/page-definition";
 export { FormDefinition } from "./models/form-definition";
 
+export { Schema } from "./models/schema";
+
 export { RuleCollection } from "./models/validation/rule-collection";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";

@@ -21,7 +21,7 @@ export interface IArrestingOfficerSectionModel extends IArrestingOfficerSection 
  * @implements IArrestingOfficerSectionModel
  */
 export class ArrestingOfficerSectionModel extends SectionModel implements IArrestingOfficerSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly officerName: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerNameField;
     private readonly officerRank: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerRankField;

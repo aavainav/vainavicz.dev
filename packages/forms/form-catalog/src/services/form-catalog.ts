@@ -1,5 +1,5 @@
 import { Component } from "vue";
-import { ISchema, FormModel, FormModelConstructor, SchemaConstructor } from "@forms/core";
+import { FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
 import { IService } from "@forms/service-registry";
 
 type FormCatalogItemInitializer<T> = {
@@ -14,7 +14,7 @@ export interface IFormCatalogItemConfigurationType<T> {
     readonly key: symbol;
 }
 
-export interface IFormCatalogItem<TModel extends FormModel = FormModel, TSchema extends ISchema = ISchema> {
+export interface IFormCatalogItem<TModel extends FormModel = FormModel, TSchema extends Schema = Schema> {
     readonly name: string;
     readonly description: string;
     readonly version: string;

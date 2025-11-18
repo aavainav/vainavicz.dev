@@ -1,8 +1,14 @@
-export type SchemaConstructor<TSchema extends ISchema> = new () => TSchema;
+export type SchemaConstructor<TSchema extends Schema> = new () => TSchema;
+
+export interface ISchema {
+}
 
 /**
- * Represents a schema with a readonly name property.
+ * Represents an abstract base class for defining schemas.
+ *
+ * @implements ISchema
  */
-export interface ISchema {
-    readonly name: string;
+export abstract class Schema implements ISchema {
+    // A unique symbol to identify the Schema class
+    public static symbol: Symbol = Symbol();
 }

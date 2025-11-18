@@ -45,13 +45,14 @@ export interface IFormModel extends IEntity<PageDefinition> {
  * @implements IFormModel - Interface that defines the structure of a form model.
  */
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
-    public static readonly schema: Map<string, ISchema> = new Map<string, ISchema>();
     public name: string;
     public description?: string;
     public version: string;
     public type: TFormType;
 
     public rulesManager: RulesManager = new RulesManager(this);
+
+    private static readonly schema: Map<Symbol, ISchema> = new Map<Symbol, ISchema>();
 
     /**
      * Initializes the form by processing its definitions and creating pages
@@ -222,7 +223,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * and clears the entity definition registry to ensure no lingering references remain.
      */
     public dispose(): void {
-        FormModel.schema.delete(this.name);
+        FormModel.schema.delete(Symbol(this.name));
         Entity.clearDefinitionRegistry(); 
     }
 
@@ -245,8 +246,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
      * @returns The schema of the specified form model.
      * @throws {Error} If a schema for the specified form model does not exist.
      */
-    public static getSchema<TSchema>(name: string): TSchema {
-        const schema = FormModel.schema.get(name) as TSchema;
+    public static getSchema<TSchema>(key: Symbol): TSchema {
+        const schema = FormModel.schema.get(key) as TSchema;
         if (!schema) {
             throw new Error(`A schema for the specified form model constructor does not exist.`);
         }
@@ -255,15 +256,12 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     }
 
     /**
-     * Registers a schema with the specified name.
+     * Registers a schema in the `FormModel` by associating it with a unique key.
      *
-     * This method allows you to associate a schema with a unique name, 
-     * enabling it to be referenced and used within the form model.
-     *
-     * @param name - The unique name to associate with the schema.
-     * @param schema - The schema object to register.
+     * @param key - A unique `Symbol` used to identify the schema.
+     * @param schema - The schema object to be registered, implementing the `ISchema` interface.
      */
-    public static registerSchema(name: string, schema: ISchema): void {
-        FormModel.schema.set(name, schema);
+    public static registerSchema(key: Symbol, schema: ISchema): void {
+        FormModel.schema.set(key, schema);
     }
 }

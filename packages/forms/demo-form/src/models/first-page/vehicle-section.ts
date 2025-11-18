@@ -16,7 +16,7 @@ export interface IVehicleSectionModel extends IVehicleSection {
  * @implements IVehicleSectionModel
  */
 export class VehicleSectionModel extends SectionModel implements IVehicleSectionModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
 
     private readonly vehicleMake: FieldDefinition<StringFieldModel> = this.schema.vehicleMakeField;
     private readonly vehicleModel: FieldDefinition<StringFieldModel> = this.schema.vehicleModelField;

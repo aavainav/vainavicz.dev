@@ -16,7 +16,7 @@ export interface IAgencySectionModel extends IAgencySection {
  * @implements IAgencySectionModel
  */
 export class AgencySectionModel extends SectionModel implements IAgencySectionModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
 
     private readonly agencyName: FieldDefinition<StringFieldModel> = this.schema.secondPageAgencyNameField;
     private readonly agencyOri: FieldDefinition<StringFieldModel> = this.schema.secondPageAgencyOriField;

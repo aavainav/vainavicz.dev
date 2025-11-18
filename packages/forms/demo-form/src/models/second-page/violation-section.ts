@@ -16,7 +16,7 @@ export interface IViolationSectionModel extends IViolationSection {
  * @implements IViolationSectionModel
  */
 export class ViolationSectionModel extends SectionModel implements IViolationSectionModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
 
     private readonly violationCode: FieldDefinition<StringFieldModel> = this.schema.violationCodeField;
     private readonly violationDescription: FieldDefinition<StringFieldModel> = this.schema.violationDescriptionField;

@@ -4,10 +4,10 @@
             <f-field-control class="w-100" :label="firstName.label" name="firstNameLabel" :label-for="firstName.id" :border-edges="['left', 'top']">
                 <f-field-input :id="firstName.id" :name="firstName.name" v-model:value="firstName.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="middleName.label" name="middleNameLabel" :label-for="middleName.id" :border-edges="['left', 'top']">
+            <f-field-control class="w-100" :label="middleName.label" name="middleNameLabel" :label-for="middleName.id" :border-edges="['top']">
                 <f-field-input :id="middleName.id" :name="middleName.name" v-model:value="middleName.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="lastName.label" name="lastNameLabel" :label-for="lastName.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-100" :label="lastName.label" name="lastNameLabel" :label-for="lastName.id" :border-edges="['top', 'right']">
                 <f-field-input :id="lastName.id" :name="lastName.name" v-model:value="lastName.value" />
             </f-field-control>
         </f-form-stack-panel>
@@ -17,33 +17,34 @@
             </f-field-control>
         </f-form-stack-panel>
         <f-form-stack-panel direction="horizontal">
-            <f-field-control class="w-100" :label="city.label" name="cityLabel" :label-for="city.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-100" :label="city.label" name="cityLabel" :label-for="city.id" :border-edges="['left', 'top']">
                 <f-field-input :id="city.id" :name="city.name" v-model:value="city.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="state.label" name="stateLabel" :label-for="state.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-50" :label="state.label" name="stateLabel" :label-for="state.id" :border-edges="['top']">
                 <f-field-input :id="state.id" :name="state.name" v-model:value="state.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="zipCode.label" name="zipCodeLabel" :label-for="zipCode.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-50" :label="zipCode.label" name="zipCodeLabel" :label-for="zipCode.id" :border-edges="['top', 'right']">
                 <f-field-input :id="zipCode.id" :name="zipCode.name" v-model:value="zipCode.value" />
             </f-field-control>
         </f-form-stack-panel>
         <f-form-stack-panel direction="horizontal">
-            <f-field-control class="w-100" :label="driverLicenseState.label" name="driverLicenseStateLabel" :label-for="driverLicenseState.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-25" :label="driverLicenseState.label" name="driverLicenseStateLabel" :label-for="driverLicenseState.id" :border-edges="['left', 'top']">
                 <f-field-input :id="driverLicenseState.id" :name="driverLicenseState.name" v-model:value="driverLicenseState.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="driverLicenseNumber.label" name="driverLicenseNumberLabel" :label-for="driverLicenseNumber.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-100" :label="driverLicenseNumber.label" name="driverLicenseNumberLabel" :label-for="driverLicenseNumber.id" :border-edges="['left', 'top']">
                 <f-field-input :id="driverLicenseNumber.id" :name="driverLicenseNumber.name" v-model:value="driverLicenseNumber.value" />
             </f-field-control>
-            <f-field-control class="w-100" :label="driverLicenseClass.label" name="driverLicenseClassLabel" :label-for="driverLicenseClass.id" :border-edges="['left', 'top', 'right']">
+            <f-field-control class="w-25" :label="driverLicenseClass.label" name="driverLicenseClassLabel" :label-for="driverLicenseClass.id" :border-edges="['left', 'top']">
                 <f-field-input :id="driverLicenseClass.id" :name="driverLicenseClass.name" v-model:value="driverLicenseClass.value" />
             </f-field-control>
-            <!-- <div class="col-2 border border-bottom-0 border-dark">
+            <f-border :border-edges="['left', 'top', 'right']">
                 <span class="fs-6">CDL</span>
                 <div class="d-flex justify-content-evenly">
-                    <FieldBoolean :fieldModel="props.sectionModel?.commercialDriverLicenseYes" :borderOptions="['border-0']" />
-                    <FieldBoolean :fieldModel="props.sectionModel?.commercialDriverLicenseNo" :borderOptions="['border-0']" />
+                    <f-field-checkbox :fieldModel="commercialDriverLicenseYes" :label="commercialDriverLicenseYes.label" v-model="commercialDriverLicenseYes.value" />
+                    <f-field-checkbox :fieldModel="commercialDriverLicenseNo" :label="commercialDriverLicenseNo.label" v-model="commercialDriverLicenseNo.value" />
+
                 </div>
-            </div> -->
+            </f-border>
         </f-form-stack-panel>
         <f-form-stack-panel direction="horizontal">
             <!-- <FieldDropdown :fieldModel="props.sectionModel?.race" :borderOptions="['col-2', 'border-end-0', 'border-bottom-0']" />
@@ -69,7 +70,8 @@
 
 <script setup lang="ts">
 import {
-    //FFieldCheckbox,
+    FBorder,
+    FFieldCheckbox,
     FFieldControl,
     FFieldInput,
     FFormStackPanel,
@@ -91,10 +93,10 @@ const zipCode = props.section.getZipCode();
 const driverLicenseState = props.section.getDriverLicenseState();
 const driverLicenseNumber = props.section.getDriverLicenseNumber();
 const driverLicenseClass = props.section.getDriverLicenseClass();
-/* const commercialDriverLicenseYes = props.section.getCommercialDriverLicenseYes();
+const commercialDriverLicenseYes = props.section.getCommercialDriverLicenseYes();
 const commercialDriverLicenseNo = props.section.getCommercialDriverLicenseNo();
 const race = props.section.getRace();
-const sex = props.section.getSex(); */
+const sex = props.section.getSex();
 const dateOfBirth = props.section.getDateOfBirth();
 const height = props.section.getHeight();
 const weight = props.section.getWeight();

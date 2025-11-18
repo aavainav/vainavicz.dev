@@ -21,7 +21,7 @@ export interface IOwnerSectionModel extends IOwnerSection {
  * @implements IOwnerSectionModel
  */
 export class OwnerSectionModel extends SectionModel implements IOwnerSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly firstName: FieldDefinition<StringFieldModel> = this.schema.ownerFirstNameField;
     private readonly middleName: FieldDefinition<StringFieldModel> = this.schema.ownerMiddleNameField;

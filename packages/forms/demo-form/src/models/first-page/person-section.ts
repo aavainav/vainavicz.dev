@@ -16,7 +16,7 @@ export interface IPersonSectionModel extends IPersonSection {
  * @implements IPersonSectionModel
  */
 export class PersonSectionModel extends SectionModel implements IPersonSectionModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
 
     private readonly firstName: FieldDefinition<StringFieldModel> = this.schema.personFirstNameField;
     private readonly lastName: FieldDefinition<StringFieldModel> = this.schema.personLastNameField;

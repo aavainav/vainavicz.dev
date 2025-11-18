@@ -3,7 +3,8 @@ import {
     BooleanFieldModel,
     FieldDefinition, 
     FormDefinition,
-    PageDefinition,  
+    PageDefinition,
+    Schema,
     SectionDefinition,
     StringFieldModel,
     NumberFieldModel
@@ -14,6 +15,25 @@ import { ComponentDemoPageTwo } from "./component-demo-page-two";
 import { ComponentDemoSection } from "./component-demo-section";
 
 export interface IComponentDemoSchema extends ISchema {
+    readonly formDefinition: FormDefinition<ComponentDemoModel>;
+
+    readonly page1: PageDefinition<ComponentDemoPage>;
+    readonly page2: PageDefinition<ComponentDemoPageTwo>;
+
+    readonly section1: SectionDefinition<ComponentDemoSection>;
+    readonly inputField1: FieldDefinition<StringFieldModel>;
+    readonly inputField2: FieldDefinition<BooleanFieldModel>;
+    readonly inputField3: FieldDefinition<BooleanFieldModel>;
+    readonly inputField4: FieldDefinition<BooleanFieldModel>;
+    readonly inputField5: FieldDefinition<BooleanFieldModel>;
+    readonly inputField6: FieldDefinition<BooleanFieldModel>;
+    readonly inputField7: FieldDefinition<BooleanFieldModel>;
+    readonly inputField8: FieldDefinition<BooleanFieldModel>;
+    readonly inputField9: FieldDefinition<BooleanFieldModel>;
+    readonly inputField10: FieldDefinition<StringFieldModel>;
+    readonly inputField11: FieldDefinition<StringFieldModel>;
+    readonly inputField12: FieldDefinition<StringFieldModel>;
+    readonly inputField13: FieldDefinition<NumberFieldModel>;
 }
 
 /**
@@ -22,9 +42,7 @@ export interface IComponentDemoSchema extends ISchema {
  * 
  * @implements {IComponentDemoSchema} - The interface that this class implements.
  */
-export class ComponentDemoSchema implements IComponentDemoSchema {
-    readonly name: string = "component-demo-schema";
-
+export class ComponentDemoSchema extends Schema implements IComponentDemoSchema {
     readonly formDefinition: FormDefinition<ComponentDemoModel> = new FormDefinition<ComponentDemoModel>("component-demo-form", ComponentDemoModel);
 
     readonly page1: PageDefinition<ComponentDemoPage> = new PageDefinition<ComponentDemoPage>("first-page", this.formDefinition, ComponentDemoPage);

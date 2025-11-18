@@ -21,7 +21,7 @@ export interface IFooterSectionModel extends IFooterSection {
  * @implements IFooterSectionModel
  */
 export class FooterSectionModel extends SectionModel implements IFooterSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly ticketNumber: FieldDefinition<StringFieldModel> = this.schema.footerTicketNumberField;
 

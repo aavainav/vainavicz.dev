@@ -23,7 +23,7 @@ export interface IVehicleSectionModel extends IVehicleSection {
  * @implements IVehicleSectionModel
  */
 export class VehicleSectionModel extends SectionModel implements IVehicleSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly licenseNumber: FieldDefinition<StringFieldModel> = this.schema.vehicleLicenseNumberField;
     private readonly licenseState: FieldDefinition<StringFieldModel> = this.schema.vehicleLicenseStateField;

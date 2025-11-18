@@ -21,7 +21,7 @@ export interface IViolationLocationSectionModel extends IViolationLocationSectio
  * @implements IViolationLocationSectionModel
  */
 export class ViolationLocationSectionModel extends SectionModel implements IViolationLocationSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly violationLocation: FieldDefinition<StringFieldModel> = this.schema.violationLocationField;
     private readonly violationLocationCounty: FieldDefinition<StringFieldModel> = this.schema.violationLocationCountyField;

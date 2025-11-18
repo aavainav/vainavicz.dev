@@ -21,7 +21,7 @@ export interface ICourtSectionModel extends ICourtSection {
  * @implements ICourtSectionModel
  */
 export class CourtSectionModel extends SectionModel implements ICourtSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly courtName: FieldDefinition<StringFieldModel> = this.schema.courtNameField;
     private readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.courtStreetAddressField;

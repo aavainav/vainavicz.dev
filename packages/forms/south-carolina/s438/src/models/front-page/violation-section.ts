@@ -23,7 +23,7 @@ export interface IViolationSectionModel extends IViolationSection {
  * @implements IViolationSectionModel
  */
 export class ViolationSectionModel extends SectionModel implements IViolationSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>("s438-form-schema");
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
     private readonly sectionNumber: FieldDefinition<StringFieldModel> = this.schema.violationSectionNumberField;
     private readonly description: FieldDefinition<StringFieldModel> = this.schema.violationDescriptionField;

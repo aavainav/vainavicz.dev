@@ -16,7 +16,7 @@ export interface IComponentDemoPage {
  * within a component demo page.
  */
 export class ComponentDemoPage extends PageModel implements IComponentDemoPage {
-    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
+    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>(ComponentDemoSchema.symbol);
     public readonly section1: SectionDefinition<ComponentDemoSection> = this.schema.section1;
 
     /**

@@ -2,7 +2,8 @@ import {
     FieldDefinition, 
     FormDefinition,
     NumberFieldModel,
-    PageDefinition, 
+    PageDefinition,
+    Schema,
     SectionDefinition,
     StringFieldModel
 } from "@forms/core";
@@ -17,7 +18,7 @@ import { ViolationSectionModel } from "./second-page/violation-section";
 
 
 export interface IDemoFormSchema {
-    readonly name: string;
+    readonly formDefinition: FormDefinition<DemoFormModel>;
 
     readonly firstPage: PageDefinition<FirstPageModel>;
 
@@ -64,9 +65,7 @@ export interface IDemoFormSchema {
  * 
  * @implements {IDemoFormSchema} - The interface that this class implements.
  */
-export class DemoFormSchema implements IDemoFormSchema {
-    readonly name: string = "demo-form-schema";
-
+export class DemoFormSchema extends Schema implements IDemoFormSchema {
     readonly formDefinition: FormDefinition<DemoFormModel> = new FormDefinition<DemoFormModel>("demo-form", DemoFormModel);
 
     readonly firstPage: PageDefinition<FirstPageModel> = new PageDefinition<FirstPageModel>("first-page", this.formDefinition, FirstPageModel);

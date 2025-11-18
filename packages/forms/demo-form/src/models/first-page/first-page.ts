@@ -20,7 +20,7 @@ export interface IFirstPageModel extends IFirstPage {
  * within a demo form page.
  */
 export class FirstPageModel extends PageModel implements IFirstPageModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
     private readonly agencySection: SectionDefinition<AgencySectionModel> = this.schema.agencySection;
     private readonly personSection: SectionDefinition<PersonSectionModel> = this.schema.personSection;
     private readonly vehicleSection: SectionDefinition<VehicleSectionModel> = this.schema.vehicleSection;

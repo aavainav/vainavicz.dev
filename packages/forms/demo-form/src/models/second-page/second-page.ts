@@ -17,7 +17,7 @@ export interface ISecondPageModel extends ISecondPage {
  * within a demo form page.
  */
 export class SecondPageModel extends PageModel implements ISecondPageModel {
-    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>("demo-form-schema");
+    private schema: DemoFormSchema = FormModel.getSchema<DemoFormSchema>(DemoFormSchema.symbol);
     private readonly agencySection: SectionDefinition<AgencySectionModel> = this.schema.secondPageAgencySection;
     private readonly violationSection: SectionDefinition<ViolationSectionModel> = this.schema.violationSection;
 

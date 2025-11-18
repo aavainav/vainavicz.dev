@@ -23,7 +23,7 @@ export interface IComponentDemoModel extends IComponentDemo {
  * @implements IComponentDemo
  */
 export class ComponentDemoModel extends CrashForm implements IComponentDemoModel {
-    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
+    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>(ComponentDemoSchema.symbol);
     readonly page1: PageDefinition<ComponentDemoPage> = this.schema.page1;
     readonly page2: PageDefinition<ComponentDemoPageTwo> = this.schema.page2;
 

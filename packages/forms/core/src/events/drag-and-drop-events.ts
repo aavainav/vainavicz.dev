@@ -5,7 +5,6 @@ import { IImportableVehicle } from "../models/import/importable-vehicle";
 
 export interface DragAndDropEvents {
     "drag-start": IDraggableItem<IImportablePerson | IImportableVehicle>;
-    // TODO: use a more specific type for drag-end event?
     "drag-end": { success: boolean };
 }
 

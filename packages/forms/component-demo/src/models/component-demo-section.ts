@@ -34,7 +34,7 @@ export interface IComponentDemoSection extends ISection {
  * @implements IComponentDemoSection
  */
 export class ComponentDemoSection extends SectionModel implements IComponentDemoSection {
-    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>("component-demo-schema");
+    private schema: ComponentDemoSchema = FormModel.getSchema<ComponentDemoSchema>(ComponentDemoSchema.symbol);
 
     readonly inputField1: FieldDefinition<StringFieldModel> = this.schema.inputField1;
     readonly inputField2: FieldDefinition<BooleanFieldModel> = this.schema.inputField2;
