@@ -77,6 +77,14 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
         (this as Mutable<FormFactory<TForm>>).version = version;
     }
 
+    /**
+     * Adds a new page to the specified form using the provided page definition.
+     *
+     * @template TPageDefinition - The type of the page definition, extending `PageDefinition`.
+     * @param form - The form to which the page will be added.
+     * @returns The newly created and initialized `PageModel` instance.
+     * @throws {Error} If the page definition is not found in the form definitions.
+     */
     public addPage<TPageDefinition extends PageDefinition>(form: TForm): PageModel {
         const pageDefinition = form.getDefinition<TPageDefinition>();
         if (!pageDefinition) {

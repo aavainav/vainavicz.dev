@@ -28,6 +28,7 @@ export interface IFormModel extends IEntity<PageDefinition> {
 
     initialize(): Promise<void>;
     addPage(page: PageModel, pageDefinition: PageDefinition): void;
+    removePage(page: PageModel, pageDefinition: PageDefinition): void;
     get<TPage>(pageDefinition: PageDefinition): TPage;
     addRuleCollection(ruleCollection: RuleCollection): void;
     getRulesManager(): RulesManager;
@@ -90,6 +91,22 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         }
 
         pageCollection.add(page);
+    }
+
+    /**
+     * Removes a page from the specified page collection.
+     *
+     * @param page - The page to be removed, represented as an instance of `PageModel`.
+     * @param pageDefinition - The definition of the page collection from which the page will be removed.
+     * @throws {Error} Throws an error if the page collection for the specified page definition does not exist.
+     */
+    public removePage(page: PageModel, pageDefinition: PageDefinition): void {
+        const pageCollection = this.get<PageCollection>(pageDefinition);
+        if (!pageCollection) {
+            throw new Error("A page collection for the specified page definition does not exist.");
+        }
+
+        pageCollection.remove(page);
     }
 
     /**
