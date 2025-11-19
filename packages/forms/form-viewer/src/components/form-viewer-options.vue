@@ -10,7 +10,6 @@
             aria-expanded="false">
             <i class="bi bi-plus"></i>
         </button>
-        <!-- TODO: Make options dynamic -->
         <ul class="dropdown-menu border-dark rounded-0">
             <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal()">Add Violation</a></li>
             <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
@@ -41,6 +40,6 @@ interface IFormOptionsProps {
 
 const props = defineProps<IFormOptionsProps>();
 const serviceRegistry = ServiceRegistry.get();
-const violationLookupModalService = serviceRegistry.getService<ViolationLookupModalService>('violation-lookup-modal-service');
+const violationLookupModalService = serviceRegistry.getService<ViolationLookupModalService>("violation-lookup-modal-service");
 </script>
 

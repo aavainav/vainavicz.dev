@@ -11,10 +11,10 @@
                                 :key="index"
                                 :notification="notification" />
                         </div>
-                        <component :is="props.component" v-bind="{ form: reactive(props.form) }" />
+                        <component :is="props.component" v-bind="{ form: reactive(props.formManager.form) }" />
                     </f-form-stack-panel>
                 </div>
-                <form-viewer-options :form="props.form" :form-factory="props.formFactory" />
+                <form-viewer-options :form="props.formManager.form" :form-factory="props.formManager.formFactory" />
             </div>
         </template>
     </f-async-loader>
@@ -42,16 +42,16 @@ const serviceRegistry = ServiceRegistry.get();
 const formCatalog = serviceRegistry.getService<IFormCatalog>("form-catalog");
 const notificationService = reactive(serviceRegistry.getService<NotificationService>("notification-service"));
 
-function handleNotifications(updatedMessages: INotification[]) {
-    notificationService.messages.splice(0, notificationService.messages.length, ...updatedMessages);
-}
-
 onMounted(() => {
     notificationService.subscribe(handleNotifications);
     notificationService.notify("Welcome to the app!", NotificationType.info);
 });
 
 onUnmounted(() => { FormViewerManager.unload(); });
+
+function handleNotifications(updatedMessages: INotification[]) {
+    notificationService.messages.splice(0, notificationService.messages.length, ...updatedMessages);
+}
 </script>
 
 <style scoped>

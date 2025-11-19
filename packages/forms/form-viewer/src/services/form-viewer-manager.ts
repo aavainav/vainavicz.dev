@@ -3,8 +3,7 @@ import { IFormCatalogItem } from "@forms/catalog";
 import { FormFactory, FormManager, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
 
 export interface IFormPackage {
-    form: FormModel;
-    formFactory: FormFactory<FormModel>;
+    formManager: FormManager<FormModel>;
     component: Component;
 }
 
@@ -36,11 +35,11 @@ export namespace FormViewerManager {
 
         const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
         const form = formFactory.createForm();
-        const formManager = new FormManager<FormModel>(form);
+        const formManager = new FormManager<FormModel>(form, formFactory);
 
         await formManager.prefillForm({});
 
-        return { form: form, formFactory: formFactory, component: await catalogItem.component() };
+        return { formManager: formManager, component: await catalogItem.component() };
     }
 
     export async function unload(): Promise<void> {
