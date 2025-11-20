@@ -68,7 +68,7 @@ export type { IRulesManager } from "./services/rules-manager";
 
 export type { ISchema, SchemaConstructor } from "./models/schema";
 
-export type { IFormFactory } from "./services/form-factory";
+export type { IFormFactory, FormFactoryConstructor } from "./services/form-factory";
 
 export { Entity } from "./models/entity";
 export { BooleanFieldModel } from "./models/boolean-field";

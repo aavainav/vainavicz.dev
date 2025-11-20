@@ -1,6 +1,6 @@
 import { Component } from "vue";
 import { IFormCatalogItem } from "@forms/catalog";
-import { FormFactory, FormManager, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
+import { FormManager, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
 
 export interface IFormPackage {
     formManager: FormManager<FormModel>;
@@ -33,7 +33,7 @@ export namespace FormViewerManager {
         const schema = new catalogItem.schema();
         FormModel.registerSchema(Schema.symbol, schema);
 
-        const formFactory = new FormFactory<FormModel>(catalogItem.ctor);
+        const formFactory = new catalogItem.formFactory(catalogItem.ctor);
         const form = formFactory.createForm();
         const formManager = new FormManager<FormModel>(form, formFactory);
 

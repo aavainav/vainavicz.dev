@@ -5,7 +5,7 @@ import { PageDefinition } from "../models/page-definition";
 import { PageModel, PageModelConstructor } from "../models/page";
 //import { SectionModel } from "../models/section";
 
-export type FormFactoryConstructor<TForm extends FormModel> = new () => FormFactory<TForm>;
+export type FormFactoryConstructor<TForm extends FormModel> = new (ctor: FormModelConstructor<TForm>) => FormFactory<TForm>;
 
 export interface IFormFactory<TForm extends FormModel> {
     readonly name: string;
@@ -16,7 +16,7 @@ export interface IFormFactory<TForm extends FormModel> {
     getPageTypes(): Map<string, PageModelConstructor<PageModel>>;
     //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
-    createForm(): Promise<TForm>;
+    createForm(): TForm;
 }
 
 /**
@@ -74,16 +74,16 @@ export abstract class FormFactory<TForm extends FormModel> implements IFormFacto
      * @returns The newly created and initialized `PageModel` instance.
      * @throws {Error} If the page definition is not found in the form definitions.
      */
-    public addPage<TPage extends PageModel, TPageDefinition extends PageDefinition>(form: TForm): TPage {
-        const pageDefinition = form.getDefinition<TPageDefinition>();
+    public addPage(name: string, form: TForm): PageModel {
+        const pageDefinition = form.getDefinitionByName(name) as PageDefinition;
         if (!pageDefinition) {
-            throw new Error(`PageDefinition not found in form definitions.`);
+            throw new Error(`PageDefinition with name ${name} not found in form definitions.`);
         }
 
-        const page = this.createPage();
+        const page = this.createPage(name);
         form.addPage(page, pageDefinition);
  
-        return <TPage>page;
+        return page;
     }
 
     /* public addSection(page: PageModel, sectionName: string): SectionModel {
@@ -99,10 +99,10 @@ export abstract class FormFactory<TForm extends FormModel> implements IFormFacto
      *
      * @returns {TForm} A fully initialized form instance.
      */
-    public async createForm(): Promise<TForm> {
+    public createForm(): TForm {
         const form: TForm = new this.ctor() as TForm;
 
-        await form.initialize();
+        form.initialize();
         
         return form;
     }
@@ -117,15 +117,20 @@ export abstract class FormFactory<TForm extends FormModel> implements IFormFacto
         return child;
     }  */
 
-    private createPage(): PageModel {
-        return this.create<PageModel>(); 
+    private createPage(name: string): PageModel {
+        const ctor = this.getPageTypes().get(name);
+        if (!ctor) {
+            throw new Error(`PageModelConstructor with name ${name} not found in page types.`);
+        }
+
+        return this.create<PageModel>(ctor); 
     }
 
     /* private createSection(): SectionModel {
         return this.create<SectionModel>();
     } */
 
-    private create<TEntity extends Entity<Definition>>(): TEntity {
-        return new (Object.getPrototypeOf(this).constructor as EntityConstructor<Definition>)() as TEntity;
+    private create<TEntity extends Entity<Definition>>(ctor: EntityConstructor<Definition>): TEntity {
+        return new (ctor)() as TEntity;
     }
 } 

@@ -1,6 +1,6 @@
-import { ComponentDemoModel, ComponentDemoSchema } from "@forms/component-demo";
-import { DemoFormModel, DemoFormSchema } from "@forms/demo-form";
-import { S438FormModel, S438FormSchema } from "@forms/s438";
+import { ComponentDemoModel, ComponentDemoSchema, ComponentDemoFormFactory } from "@forms/component-demo";
+import { DemoFormModel, DemoFormSchema, DemoFormFactory } from "@forms/demo-form";
+import { S438FormModel, S438FormSchema, S438FormFactory } from "@forms/s438";
 import { ServiceRegistry } from "@forms/service-registry";
 import { FormCatalogLoader } from "./services/form-catalog";
 
@@ -15,6 +15,7 @@ export namespace FormCatalogBootstrapper {
                 version: "2025",
                 ctor: ComponentDemoModel,
                 schema: ComponentDemoSchema,
+                formFactory: ComponentDemoFormFactory,
                 component: () => import("@forms/component-demo").then(m => m.FComponentDemo),
                 initialize: () => { /* No initialization needed for component demo */ }
             }, { 
@@ -23,6 +24,7 @@ export namespace FormCatalogBootstrapper {
                 version: "2025",
                 ctor: DemoFormModel,
                 schema: DemoFormSchema,
+                formFactory: DemoFormFactory,
                 component: () => import("@forms/demo-form").then(m => m.FDemoForm),
                 initialize: () => { /* No initialization needed for demo form */ }
             }, { 
@@ -31,6 +33,7 @@ export namespace FormCatalogBootstrapper {
                 version: "2025",
                 ctor: S438FormModel,
                 schema: S438FormSchema,
+                formFactory: S438FormFactory,
                 component: () => import("@forms/s438").then(m => m.FS438Form),
                 initialize: () => { /* No initialization needed for s438 form */ }
             }])

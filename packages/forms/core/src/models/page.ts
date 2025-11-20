@@ -72,7 +72,7 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
      */
     public getDropzone<TDropzone extends Dropzone>(name: string): TDropzone {
         if (!name) {
-            throw new Error(`A dropzone name must be provided when fetching a dropzone from page ${this.name}.`);
+            throw new Error(`A dropzone name must be provided when fetching a dropzone from page ${name}.`);
         }
 
         const dropzone = this.dropzones.get(name) as TDropzone;

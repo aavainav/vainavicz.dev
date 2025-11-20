@@ -72,7 +72,11 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
      */
     public createPage(parent: Entity<Definition>): TPage {
         this.ensureCtorExists();
-        return Entity.create(this.ctor, parent);
+        const page = <TPage>Entity.create(this.ctor, parent);
+        
+        page.setName(this.name);
+
+        return page;
     }
 
     private ensureCtorExists(): void {

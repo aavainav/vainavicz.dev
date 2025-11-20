@@ -12,7 +12,7 @@
         </button>
         <ul class="dropdown-menu border-dark rounded-0">
             <li><a class="dropdown-item" role="button" @click="() => violationLookupModalService.showLookupModal()">Add Violation</a></li>
-            <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li>
+            <!-- <li><a class="dropdown-item" role="button" @click="props.formFactory.addPage(props.form)">Add Page</a></li> -->
 <!--             <li v-for="(action, index) in formOptionActions" :key="index">
                 <a
                     class="dropdown-item"
@@ -35,7 +35,6 @@ import TicketBookButton from "./ticket-book-button.vue";
 
 interface IFormOptionsProps {
     form: FormModel;
-    formFactory: FormFactory<FormModel>;
 }
 
 const props = defineProps<IFormOptionsProps>();
