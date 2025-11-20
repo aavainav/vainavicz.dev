@@ -1,7 +1,7 @@
 <template>
     <f-form :form="props.form">
-        <first-page :first-page="firstPage" :form-manager="props.formManager" />
-        <second-page :second-page="secondPage" :form-manager="props.formManager" />
+        <first-page v-for="page in firstPageCollection" :first-page="page" :form-manager="props.formManager" />
+        <second-page v-for="page in secondPageCollection" :second-page="page" :form-manager="props.formManager" />
     </f-form>
 </template>
 
@@ -20,6 +20,6 @@ interface IDemoFormProps {
 }
 
 const props = defineProps<IDemoFormProps>();
-const firstPage = props.form.getFirstPageCollection().getFirstPage<FirstPageModel>();
-const secondPage = props.form.getSecondPageCollection().getFirstPage<SecondPageModel>();
+const firstPageCollection = props.form.getFirstPageCollection().getPages<FirstPageModel>();
+const secondPageCollection = props.form.getSecondPageCollection().getPages<SecondPageModel>();
 </script>

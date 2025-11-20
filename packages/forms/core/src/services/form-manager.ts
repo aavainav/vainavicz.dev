@@ -1,5 +1,5 @@
 import { FormModel } from "../models/form";
-import { PageModel } from "../models/page";
+import { PageCollection } from "../models/page-collection";
 import { PageDefinition } from "../models/page-definition";
 import { FormFactory } from "./form-factory";
 
@@ -10,7 +10,7 @@ export interface IFormManager<TForm extends FormModel> {
     getForm(): TForm;
     addPage(name: string): Promise<void>;
     cleanForm(): Promise<void>;
-    deletePage(pageDefinition: PageDefinition): Promise<void>;
+    deletePage(name: string): Promise<void>;
     prefillForm(data: any): Promise<void>;
 }
 
@@ -71,13 +71,19 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
     }
 
     /**
-     * Deletes a page from the form based on the provided page definition.
+     * Deletes a page from the form by its name.
      *
-     * @param pageDefinition - The definition of the page to be deleted.
-     *                          This is used to locate and remove the corresponding page.
+     * This method retrieves the page definition and the corresponding page model
+     * using the provided name, and then removes the page from the form.
+     *
+     * @param name - The name of the page to be deleted.
+     * @returns A promise that resolves when the page has been successfully deleted.
      */
-    public async deletePage(pageDefinition: PageDefinition): Promise<void> {
-        const page = this.form.get<PageModel>(pageDefinition);
+    public async deletePage(name: string): Promise<void> {
+        const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
+
+        const pageCollection = this.form.get<PageCollection>(pageDefinition);
+        const page = pageCollection.findPageById(pageDefinition.id);
 
         this.form.removePage(page, pageDefinition);
     }

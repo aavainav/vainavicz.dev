@@ -17,13 +17,11 @@ export default defineComponent({
         },
     },
     setup(props, { slots }) {
-        const page = props.page;
-        console.log("Rendering page:", page);
         return () =>
             h("div", { class: [ "page", "bg-white", "shadow-flat", "border", "border-dark", "p-4", "mb-3" ] },
                 [
                     h("div", { class: [ "d-flex", "justify-content-end", "mb-2" ] },
-                        h("button", { type: "button", class: [ "btn", "btn-light" ], onClick: undefined },
+                        h("button", { type: "button", class: [ "btn", "btn-light" ], onClick: () => props.formManager.deletePage(props.page.name) },
                             h("i", { class: [ "bi", "bi-x" ] })
                         )
                     ),

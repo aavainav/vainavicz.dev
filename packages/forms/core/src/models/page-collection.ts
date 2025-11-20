@@ -5,8 +5,10 @@ type Mutable<T> = { -readonly[P in keyof T]: T[P] };
 export interface IPageCollection {
     readonly pages: PageModel[];
 
+    getPages<TPage extends PageModel>(): TPage[];
     getFirstPage<TPage extends PageModel>(): TPage;
     add(page: PageModel): void;
+    findPageById(pageId: string): PageModel;
     remove(page: PageModel): void;
     clear(): void;
 }
@@ -21,6 +23,16 @@ export interface IPageCollection {
  */
 export class PageCollection implements Iterable<PageModel>, IPageCollection {
     readonly pages: PageModel[] = [];
+
+    /**
+     * Retrieves the collection of pages cast to the specified type.
+     *
+     * @typeParam TPage - The type to which the pages should be cast. This type must extend `PageModel`.
+     * @returns An array of pages cast to the specified type `TPage`.
+     */
+    public getPages<TPage extends PageModel>(): TPage[] {
+        return this.pages as TPage[];
+    }
 
     /**
      * Retrieves the first page from the collection and casts it to the specified type.
@@ -45,6 +57,22 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
      */
     public add(page: PageModel): void {
         this.pages.push(page);
+    }
+
+    /**
+     * Finds a page in the collection by its unique identifier.
+     *
+     * @param pageId - The unique identifier of the page to find.
+     * @returns The page model corresponding to the given ID.
+     * @throws {Error} If no page with the specified ID is found in the collection.
+     */
+    public findPageById(pageId: string): PageModel {
+        const page = this.pages.find(p => p.id === pageId);
+        if (!page) {
+            throw new Error(`Page with ID ${pageId} not found in the collection.`);
+        }
+
+        return page;
     }
 
     /**
