@@ -7,9 +7,10 @@ export interface IFormManager<TForm extends FormModel> {
     readonly form: TForm;
     readonly formFactory: FormFactory<TForm>;
 
-    addPage(pageDefinition: PageDefinition): void;
+    getForm(): TForm;
+    addPage(pageDefinition: PageDefinition): Promise<void>;
     cleanForm(): Promise<void>;
-    deletePage(pageDefinition: PageDefinition): void;
+    deletePage(pageDefinition: PageDefinition): Promise<void>;
     prefillForm(data: any): Promise<void>;
 }
 
@@ -36,11 +37,14 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
         this.formFactory = formFactory;
     }
 
+    public getForm(): TForm {
+        return this.form;
+    }
+
     /**
      * Adds a new page to the form and initializes it.
      *
      * @template TPageDefinition - The type of the page definition to be added.
-     * @returns {void}
      */
     public async addPage<TPageDefinition extends PageDefinition>(): Promise<void> {
         const page = this.formFactory.addPage<TPageDefinition>(this.form);

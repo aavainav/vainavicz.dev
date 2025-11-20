@@ -49,8 +49,8 @@ export type { ICrash } from "./mapping/data/crash";
 
 export type { IEntity, EntityConstructor } from "./models/entity";
 export type { IFieldModel, IField } from "./models/field";
-export type { ISectionModel, ISection } from "./models/section";
-export type { IPageModel, IPage } from "./models/page";
+export type { ISectionModel, ISection, SectionModelConstructor } from "./models/section";
+export type { IPageModel, IPage, PageModelConstructor } from "./models/page";
 export type { IFormModel, IForm, FormModelConstructor } from "./models/form";
 
 export type { ICitationForm } from "./models/citation-form";

@@ -7,7 +7,7 @@ import { FormCatalogLoader } from "./services/form-catalog";
 export namespace FormCatalogBootstrapper {
     export async function bootstrap(): Promise<void> {
 
-        // TODO: Dynamically load catalog items. For now, we manually register a demo form and component demo.
+        // TODO: Dynamically load catalog items. For now, we manually register forms.
         const formCatalog = await FormCatalogLoader
             .useCatalogItems([{ 
                 name: "component-demo",

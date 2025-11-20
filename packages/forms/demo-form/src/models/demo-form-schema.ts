@@ -7,7 +7,7 @@ import {
     SectionDefinition,
     StringFieldModel
 } from "@forms/core";
-import { DemoFormModel } from "./demo-form";
+import { DemoFormModel } from "./demo-form-model";
 import { FirstPageModel } from "./first-page/first-page";
 import { SecondPageModel } from "./second-page/second-page";
 import { AgencySectionModel } from "./first-page/agency-section";

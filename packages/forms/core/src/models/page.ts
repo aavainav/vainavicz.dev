@@ -7,7 +7,7 @@ import { SectionModel } from "./section";
 import { Mutable } from "../utilities/mutable"
 import { Dropzone } from "./import/dropzone";
 
-export type PageModelConstructor<T> = new () => T;
+export type PageModelConstructor<T extends PageModel> = new () => T;
 
 export interface IPage extends IEntity<Definition> {
     readonly name: string;

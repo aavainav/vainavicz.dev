@@ -2,9 +2,10 @@ import { Definition } from "../models/definition";
 import { EntityConstructor, Entity } from "../models/entity";
 import { FormModel, FormModelConstructor } from "../models/form";
 import { PageDefinition } from "../models/page-definition";
-import { PageModel } from "../models/page";
+import { PageModel, PageModelConstructor } from "../models/page";
 //import { SectionModel } from "../models/section";
-import { Mutable } from "../utilities/mutable";
+
+export type FormFactoryConstructor<TForm extends FormModel> = new () => FormFactory<TForm>;
 
 export interface IFormFactory<TForm extends FormModel> {
     readonly name: string;
@@ -12,13 +13,14 @@ export interface IFormFactory<TForm extends FormModel> {
 
     getName(): string;
     getVersion(): string;
-    addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
+    getPageTypes(): Map<string, PageModelConstructor<PageModel>>;
+    //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
-    createForm(): TForm;
+    createForm(): Promise<TForm>;
 }
 
 /**
- * The `FormFactory` class is a generic factory for creating and managing forms
+ * The `FormFactory` class is an abstract generic factory for creating and managing forms
  * that extend the `FormModel` class. It provides methods for initializing forms,
  * managing their metadata (name and version), adding pages, and registering schemas.
  *
@@ -26,7 +28,7 @@ export interface IFormFactory<TForm extends FormModel> {
  * 
  * @implements IFormFactory<TForm>
  */
-export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
+export abstract class FormFactory<TForm extends FormModel> implements IFormFactory<TForm> {
     readonly name: string;
     readonly version: string;
 
@@ -46,36 +48,23 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
      *
      * @returns {string} The name of the form factory.
      */
-    public getName(): string {
-        return this.name;
-    }
+    public abstract getName(): string;
 
     /**
      * Retrieves the version of the form.
      *
      * @returns {string} The version of the form as a string.
      */
-    public getVersion(): string {
-        return this.version;
-    }
+    public abstract getVersion(): string;
 
     /**
-     * Sets the name of the form factory.
+     * Retrieves a map of page types, where each key is a string identifier
+     * and the value is a constructor for a specific page model.
      *
-     * @param name - The new name to assign to the form factory.
+     * @returns A `Map` object containing string keys representing page type identifiers
+     * and their corresponding `PageModelConstructor` values.
      */
-    public setName(name: string): void {
-        (this as Mutable<FormFactory<TForm>>).name = name;
-    }
-
-    /**
-     * Sets the version of the form factory.
-     *
-     * @param version - The version string to set for the form factory.
-     */
-    public setVersion(version: string): void {
-        (this as Mutable<FormFactory<TForm>>).version = version;
-    }
+    public abstract getPageTypes(): Map<string, PageModelConstructor<PageModel>>;
 
     /**
      * Adds a new page to the specified form using the provided page definition.
@@ -85,7 +74,7 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
      * @returns The newly created and initialized `PageModel` instance.
      * @throws {Error} If the page definition is not found in the form definitions.
      */
-    public addPage<TPageDefinition extends PageDefinition>(form: TForm): PageModel {
+    public addPage<TPage extends PageModel, TPageDefinition extends PageDefinition>(form: TForm): TPage {
         const pageDefinition = form.getDefinition<TPageDefinition>();
         if (!pageDefinition) {
             throw new Error(`PageDefinition not found in form definitions.`);
@@ -94,7 +83,7 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
         const page = this.createPage();
         form.addPage(page, pageDefinition);
  
-        return page;
+        return <TPage>page;
     }
 
     /* public addSection(page: PageModel, sectionName: string): SectionModel {
@@ -110,13 +99,10 @@ export  class FormFactory<TForm extends FormModel> implements IFormFactory<TForm
      *
      * @returns {TForm} A fully initialized form instance.
      */
-    public createForm(): TForm {
+    public async createForm(): Promise<TForm> {
         const form: TForm = new this.ctor() as TForm;
 
-        this.setName(form.name || "default-form-factory");
-        this.setVersion(form.version || "2000");
-
-        form.initialize();
+        await form.initialize();
         
         return form;
     }

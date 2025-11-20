@@ -23,7 +23,7 @@ export namespace FormViewerManager {
      */
     export async function load(catalogItem: IFormCatalogItem): Promise<IFormPackage> {
         if (!isValidConstructor(catalogItem.ctor)) {
-            throw new Error("Catalog item constructor is not a valid EntityConstructor.");
+            throw new Error("Catalog item constructor is not a valid FormModelConstructor.");
         }
 
         if (!isValidConstructor(catalogItem.schema)) {

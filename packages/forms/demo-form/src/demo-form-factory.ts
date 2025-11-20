@@ -1,5 +1,5 @@
 import { FormFactory } from "@forms/core";
-import { DemoFormModel } from "./models/demo-form";
+import { DemoFormModel } from "./models/demo-form-model";
 
 export class DemoFormFactory extends FormFactory<DemoFormModel> {
     readonly name: string = "Demo Form";
