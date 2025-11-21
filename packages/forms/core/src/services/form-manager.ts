@@ -2,6 +2,7 @@ import { FormModel } from "../models/form";
 import { PageCollection } from "../models/page-collection";
 import { PageDefinition } from "../models/page-definition";
 import { FormFactory } from "./form-factory";
+import { ModalManager } from "./modal-manager";
 
 export interface IFormManager<TForm extends FormModel> {
     readonly form: TForm;
@@ -80,12 +81,31 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
      * @returns A promise that resolves when the page has been successfully deleted.
      */
     public async deletePage(name: string): Promise<void> {
-        const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
+        ModalManager.showModal({
+            title: "Delete Page",
+            content: `Are you sure you want to delete the page "${name}"? This action cannot be undone.`,
+            size: "lg",
+            actions: [
+                {
+                    title: "Cancel",
+                    invoke: () => Promise.resolve({ result: true })
+                },
+                {
+                    title: "Delete",
+                    primary: true,
+                    invoke: async () => {
+                        const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
 
-        const pageCollection = this.form.get<PageCollection>(pageDefinition);
-        const page = pageCollection.findPageById(pageDefinition.id);
+                        const pageCollection = this.form.get<PageCollection>(pageDefinition);
+                        const page = pageCollection.findPageById(pageDefinition.id);
 
-        this.form.removePage(page, pageDefinition);
+                        this.form.removePage(page, pageDefinition);
+
+                        return { result: true };
+                    }
+                }
+            ],
+        });
     }
 
     /**

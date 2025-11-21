@@ -1,6 +1,6 @@
 <template>
-    <f-form :form="props.form">
-        <f-page :page="page">
+    <f-form :form="form">
+        <f-page :page="page" :form-manager="props.formManager">
             <f-border class="p-2 mb-2">
                 <span class="mb-1 fw-bold fst-italic">Input</span>
                 <f-field-control class="mb-2" label-for="demo-input" label="Demo Input" :required="true" description="This is a demo description">
@@ -132,17 +132,18 @@ import {
     FListGroup,
     FListGroupItem,
     FPage,
-    FTooltip
+    FTooltip,
+    FormManager
 } from "@forms/core";
 import { ComponentDemoModel } from "../models/component-demo-model";
 import { ComponentDemoPage } from "../models/component-demo-page";
 
 interface IComponentDemoProps {
-    form: ComponentDemoModel;
+    formManager: FormManager<ComponentDemoModel>;
 }
 
 const props = defineProps<IComponentDemoProps>();
-const form = props.form;
+const form = props.formManager.form;
 const page = form.getPage1Collection().getFirstPage<ComponentDemoPage>();
 const section = page.getSection1();
 const inputField = section.getInputField1();
