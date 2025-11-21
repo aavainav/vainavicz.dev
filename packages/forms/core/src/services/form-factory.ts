@@ -14,7 +14,7 @@ export interface IFormFactory<TForm extends FormModel> {
     getName(): string;
     getVersion(): string;
     getPageTypes(): Map<string, PageModelConstructor<PageModel>>;
-    //addPage<TPageDefinition extends PageDefinition>(form: FormModel): PageModel;
+    addPage(name: string, form: TForm): PageModel;
     //addSection(page: PageModel, sectionName: string): SectionModel;
     createForm(): TForm;
 }
@@ -102,20 +102,13 @@ export abstract class FormFactory<TForm extends FormModel> implements IFormFacto
     public createForm(): TForm {
         const form: TForm = new this.ctor() as TForm;
 
+        form.name = this.getName();
+        form.version = this.getVersion();
+
         form.initialize();
         
         return form;
     }
-
-    /* private add<TDefinition extends Definition, TChild>(parent: Entity<TDefinition>, child: TChild, name: string): TChild {
-        const definition = parent.getDefinitionByName(name);
-        if (!definition) {
-            throw new Error(`Definition with name ${name} not found in entity definitions.`);
-        }
-
-        parent.set(<TDefinition>definition, child);
-        return child;
-    }  */
 
     private createPage(name: string): PageModel {
         const ctor = this.getPageTypes().get(name);
