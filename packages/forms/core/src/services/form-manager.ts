@@ -72,13 +72,13 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
     }
 
     /**
-     * Deletes a page from the form by its name.
+     * Deletes a page from the form after user confirmation through a modal dialog.
      *
-     * This method retrieves the page definition and the corresponding page model
-     * using the provided name, and then removes the page from the form.
+     * This method displays a modal dialog to confirm the deletion of a page. 
+     * If the user confirms the deletion, the page is removed from the form along with its definition.
      *
      * @param name - The name of the page to be deleted.
-     * @returns A promise that resolves when the page has been successfully deleted.
+     * @returns A promise that resolves when the operation is complete.
      */
     public async deletePage(name: string): Promise<void> {
         ModalManager.showModal({
@@ -97,7 +97,7 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
                         const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
 
                         const pageCollection = this.form.get<PageCollection>(pageDefinition);
-                        const page = pageCollection.findPageById(pageDefinition.id);
+                        const page = pageCollection.findPageByName(name);
 
                         this.form.removePage(page, pageDefinition);
 

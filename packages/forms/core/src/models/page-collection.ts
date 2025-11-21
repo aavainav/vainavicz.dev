@@ -8,7 +8,7 @@ export interface IPageCollection {
     getPages<TPage extends PageModel>(): TPage[];
     getFirstPage<TPage extends PageModel>(): TPage;
     add(page: PageModel): void;
-    findPageById(pageId: string): PageModel;
+    findPageByName(name: string): PageModel;
     remove(page: PageModel): void;
     clear(): void;
 }
@@ -60,16 +60,16 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
     }
 
     /**
-     * Finds a page in the collection by its unique identifier.
+     * Finds a page in the collection by its name.
      *
-     * @param pageId - The unique identifier of the page to find.
-     * @returns The page model corresponding to the given ID.
-     * @throws {Error} If no page with the specified ID is found in the collection.
+     * @param name - The name of the page to find.
+     * @returns The page model corresponding to the given name.
+     * @throws {Error} If no page with the specified name is found in the collection.
      */
-    public findPageById(pageId: string): PageModel {
-        const page = this.pages.find(p => p.id === pageId);
+    public findPageByName(name: string): PageModel {
+        const page = this.pages.find(p => p.name === name);
         if (!page) {
-            throw new Error(`Page with ID ${pageId} not found in the collection.`);
+            throw new Error(`Page with name ${name} not found in the collection.`);
         }
 
         return page;
