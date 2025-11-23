@@ -21,7 +21,7 @@ export default defineComponent({
             h("div", { class: [ "page", "bg-white", "shadow-flat", "border", "border-dark", "p-4", "mb-3" ] },
                 [
                     h("div", { class: [ "d-flex", "justify-content-end", "mb-2" ] },
-                        h("button", { type: "button", class: [ "btn", "btn-danger" ], onClick: () => props.formManager.deletePage(props.page.name) },
+                        h("button", { type: "button", class: [ "btn", "btn-danger" ], onClick: undefined },
                             h("i", { class: [ "bi", "bi-x" ] })
                         )
                     ),

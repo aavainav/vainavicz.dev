@@ -2,7 +2,6 @@ import { FormModel } from "../models/form";
 import { PageCollection } from "../models/page-collection";
 import { PageDefinition } from "../models/page-definition";
 import { FormFactory } from "./form-factory";
-import { ModalManager } from "./modal-manager";
 
 export interface IFormManager<TForm extends FormModel> {
     readonly form: TForm;
@@ -11,7 +10,7 @@ export interface IFormManager<TForm extends FormModel> {
     getForm(): TForm;
     addPage(name: string): Promise<void>;
     cleanForm(): Promise<void>;
-    deletePage(name: string): Promise<void>;
+    deletePage(index: number, name: string): Promise<void>;
     prefillForm(data: any): Promise<void>;
 }
 
@@ -80,32 +79,18 @@ export class FormManager<TForm extends FormModel> implements IFormManager<TForm>
      * @param name - The name of the page to be deleted.
      * @returns A promise that resolves when the operation is complete.
      */
-    public async deletePage(name: string): Promise<void> {
-        ModalManager.showModal({
-            title: "Delete Page",
-            content: `Are you sure you want to delete the page "${name}"? This action cannot be undone.`,
-            size: "lg",
-            actions: [
-                {
-                    title: "Cancel",
-                    invoke: () => Promise.resolve({ result: true })
-                },
-                {
-                    title: "Delete",
-                    primary: true,
-                    invoke: async () => {
-                        const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
+    public async deletePage(index: number, name: string): Promise<void> {
+        const pageDefinition = <PageDefinition>this.form.getDefinitionByName(name);
 
-                        const pageCollection = this.form.get<PageCollection>(pageDefinition);
-                        const page = pageCollection.findPageByName(name);
+        const pageCollection = this.form.get<PageCollection>(pageDefinition);
+        console.log("before delete:", pageCollection);
+        const page = pageCollection.findPageByIndex(index);
 
-                        this.form.removePage(page, pageDefinition);
+        this.form.removePage(page, pageDefinition);
 
-                        return { result: true };
-                    }
-                }
-            ],
-        });
+        console.log("after delete:", pageCollection);
+
+        return Promise.resolve();
     }
 
     /**

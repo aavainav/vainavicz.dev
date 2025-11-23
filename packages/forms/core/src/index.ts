@@ -27,6 +27,7 @@ import FModal from "./components/modal.vue";
 export { FModal };
 
 export { default as FPage } from "./components/page";
+export { default as FPageCollection } from "./components/page-collection";
 export { default as FSection } from "./components/section";
 import FTooltip, { TooltipPlacement } from "./components/tooltip";
 export { FTooltip };

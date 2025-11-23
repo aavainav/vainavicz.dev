@@ -47,11 +47,10 @@ export class ViolationLookupModalService implements IViolationLookupModalService
                     title: "Select",
                     primary: true,
                     invoke: async () => {
-                        Promise.resolve({ result: true });
-
+                        
                         // TODO: Implement the logic for selecting a violation
 
-                        return { result: true };
+                        return Promise.resolve({ result: true });
                     }
                 }
             ]

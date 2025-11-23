@@ -1,12 +1,11 @@
 <template>
-    <f-page :page="props.secondPage">
+    <div>
         <agency-section :agency-section="props.secondPage.getAgencySection()" />
         <violation-section :violation-section="props.secondPage.getViolationSection()" />
-    </f-page>
+    </div>
 </template>
 
 <script setup lang="ts">
-import { FPage } from "@forms/core";
 import { SecondPageModel } from "../../models/second-page/second-page";
 
 import AgencySection from "./agency-section.vue";
