@@ -1,5 +1,5 @@
 <template>
-    <f-page :page="props.frontPage" :form-manager="props.formManager">
+    <div>
         <header-section :section="props.frontPage.getHeaderSection()" />
         <f-dropzone :dropzone="props.frontPage.getDropzone('front-page-violator-dropzone')" type="person">
             <violator-section :section="props.frontPage.getViolatorSection()" />
@@ -20,11 +20,11 @@
         <violation-location-section :section="props.frontPage.getViolationLocationSection()" />
         <arresting-officer-section :section="props.frontPage.getArrestingOfficerSection()" />
         <footer-section :section="props.frontPage.getFooterSection()" />
-    </f-page>
+    </div>
 </template>
 
 <script setup lang="ts">
-import { FPage, FDropzone, FFormStackPanel, FormManager, FormModel } from "@forms/core";
+import { FDropzone, FFormStackPanel } from "@forms/core";
 import { FrontPageModel } from "../../models/front-page/front-page";
 
 import HeaderSection from "./header-section.vue";
@@ -39,7 +39,6 @@ import FooterSection from "./footer-section.vue";
 
 interface IFrontPageProps {
     frontPage: FrontPageModel;
-    formManager: FormManager<FormModel>;
 }
 
 const props = defineProps<IFrontPageProps>();

@@ -29,7 +29,7 @@ export class S438FormModel extends CitationForm implements IS438Form {
      * 
      * @returns {PageDefinition<FrontPageModel>} The page definition collection for the front page model.
      */
-    public getFrontPageCollection(): PageCollection {
+    public async getFrontPageCollection(): Promise<PageCollection> {
         return this.get<PageCollection>(this.frontPage);
     }
 
@@ -38,7 +38,7 @@ export class S438FormModel extends CitationForm implements IS438Form {
      * 
      * @returns {PageDefinition<NoticePageModel>} The page definition collection for the notice page model.
      */
-    public getNoticePageCollection(): PageCollection {
+    public async getNoticePageCollection(): Promise<PageCollection> {
         return this.get<PageCollection>(this.noticePage);
     }
 

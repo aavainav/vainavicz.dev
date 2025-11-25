@@ -42,6 +42,11 @@ export namespace FormViewerManager {
         return { formManager: formManager, component: await catalogItem.component() };
     }
 
+    /**
+     * Unloads resources or performs cleanup operations for the form viewer manager.
+     *
+     * @returns A promise that resolves when the unload operation is complete.
+     */
     export async function unload(): Promise<void> {
         return Promise.resolve();
     }

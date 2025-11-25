@@ -27,7 +27,7 @@ export default defineComponent({
                     ),
                     ...(slots.default ? [slots.default()] : []),
                     h("div", { class: [ "d-flex", "justify-content-end", "mt-2" ] },
-                        h("button", { type: "button", class: [ "btn", "btn-light" ], onClick: () => props.formManager.addPage(props.page.name) },
+                        h("button", { type: "button", class: [ "btn", "btn-light" ], onClick: () => undefined },
                             h("i", { class: [ "bi", "bi-plus" ] }, "Add Page")
                         )
                     ),

@@ -11,10 +11,10 @@
                                 :key="index"
                                 :notification="notification" />
                         </div>
-                        <component :is="props.component" v-bind="{ formManager: reactive(props.formManager) }" />
+                        <component :is="props.component" v-bind="{ form: reactive(props.formManager.form) }" />
                     </f-form-stack-panel>
                 </div>
-                <!-- <form-viewer-options :form="props.formManager.form" /> -->
+                <form-viewer-options :form="props.formManager.form" :formFactory="props.formManager.formFactory" />
             </div>
         </template>
     </f-async-loader>

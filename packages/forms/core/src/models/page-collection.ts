@@ -9,7 +9,7 @@ export interface IPageCollection {
     getFirstPage<TPage extends PageModel>(): TPage;
     add(page: PageModel): void;
     findPageByIndex(index: number): PageModel;
-    remove(page: PageModel): void;
+    remove(index: number): void;
     clear(): void;
 }
 
@@ -78,11 +78,11 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
     /**
      * Removes the specified page from the collection.
      *
-     * @param page - The page to be removed from the collection.
+     * @param index - The index of the page to be removed from the collection.
      *               If the page does not exist in the collection, no action is taken.
      */
-    public remove(page: PageModel): void {
-        (this.pages as Mutable<PageModel[]>).splice(this.pages.indexOf(page), 1);
+    public remove(index: number): void {
+        (this.pages as Mutable<PageModel[]>).splice(index, 1);
     }
 
     /**
