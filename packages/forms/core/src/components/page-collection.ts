@@ -1,4 +1,5 @@
 import { defineComponent, h, PropType } from "vue";
+import { formAddDeletePagesEventsEmitter } from "../events/form-add-delete-pages-events";
 import { PageCollection } from "../models/page-collection";
 import { ModalManager } from "../services/modal-manager";
 
@@ -8,6 +9,10 @@ export default defineComponent({
         pageCollection: { type: Object as PropType<PageCollection>, required: true },
     },
     setup(props) {
+        formAddDeletePagesEventsEmitter.on("add-page", ({ page }) => {
+            props.pageCollection.add(page);
+        });
+
         return { 
             onDeletePage: async (index: number) => {
                 await ModalManager.showModal({

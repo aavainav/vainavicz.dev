@@ -107,6 +107,8 @@ export { FormManager } from "./services/form-manager";
 export { ModalManager } from "./services/modal-manager";
 export { RulesManager } from "./services/rules-manager";
 
+export { formAddDeletePagesEventsEmitter } from "./events/form-add-delete-pages-events";
+
 export { CoreBootstrapper } from "./bootstrapper";
 
 import "./themes/theme.css";

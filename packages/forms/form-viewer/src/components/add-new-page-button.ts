@@ -1,4 +1,4 @@
-import { FormFactory, FormModel } from "@forms/core";
+import { formAddDeletePagesEventsEmitter, FormFactory, FormModel } from "@forms/core";
 import { defineComponent, h, PropType } from "vue";
 
 export default defineComponent({
@@ -13,7 +13,8 @@ export default defineComponent({
         return { 
             pageTypeKeys,
             onAddPage: (name: string) => {
-                props.formFactory.addPage(name, props.form);
+                const newPage = props.formFactory.addPage(name, props.form);
+                formAddDeletePagesEventsEmitter.emit("add-page", { page: newPage });
             }
         };
     },
@@ -30,7 +31,7 @@ export default defineComponent({
                 [h("i", { class: ["bi", "bi-plus"] }, "Add Page")]
             ),
             h("ul", { class: ["dropdown-menu", "border-dark", "rounded-0"] }, [
-                this.pageTypeKeys.forEach((key) => 
+                this.pageTypeKeys.map((key) => 
                     h(
                         "li",
                         null,
