@@ -2,15 +2,13 @@
   "name": "root",
   "private": true,
   "workspaces": [
-    "packages/api/*",
     "packages/app/*",
-    "packages/forms/*",
-    "packages/forms/*/*",
     "packages/web/*"
   ],
   "scripts": {
       "bootstrap": "yarn install",
       "build": "lerna run build --stream",
+      "clean": "lerna run clean --stream --parallel",
       "dev": "cd ./packages/web/mission-control && yarn run dev",
       "preview": "cd ./packages/web/mission-control && yarn run preview"
   },
