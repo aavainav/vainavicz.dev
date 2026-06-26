@@ -11,40 +11,13 @@
   "scripts": {
       "bootstrap": "yarn install",
       "build": "lerna run build --stream",
-      "build:app-workbench": "lerna run build --scope @app/workbench --stream",
-      "build:forms-catalog": "lerna run build --scope @forms/catalog --stream",
-      "build:forms-s438": "lerna run build --scope @forms/s438 --stream",
-      "build:forms-component-demo": "lerna run build --scope @forms/component-demo --stream",
-      "build:forms-core": "lerna run build --scope @forms/core --stream",
-      "build:forms-demo-form": "lerna run build --scope @forms/demo-form --stream",
-      "build:forms-form-viewer": "lerna run build --scope @forms/form-viewer --stream",
-      "build:forms-ncic": "lerna run build --scope @forms/ncic --stream",
-      "build:forms-services": "lerna run build --scope @forms/service-registry --stream",
-      "build:forms-ticket-book": "lerna run build --scope @forms/ticket-book --stream",
-      "build:forms-validation-helper": "lerna run build --scope @forms/validation-helper --stream",
-      "build:forms-violation-lookup": "lerna run build --scope @forms/violation-lookup --stream",
-      "build:forms-workbench": "lerna run build --scope @forms/workbench --stream",
-      "build:mission-control": "lerna run build --scope @web/mission-control --stream",
-      "build:production": "yarn clean && lerna run vite-build --stream",
-      "build:production:app-workbench": "cd ./packages/app/workbench && yarn run vite-build",
-      "build:production:forms-core": "cd ./packages/forms/core && yarn run vite-build",
-      "build:production:forms-citation": "cd ./packages/forms/citation && yarn run vite-build",
-      "build:production:forms-demo-form": "cd ./packages/forms/demo-form && yarn run vite-build",
-      "build:production:forms-form-viewer": "cd ./packages/forms/form-viewer && yarn run vite-build",
-      "build:production:forms-ncic": "cd ./packages/forms/ncic && yarn run vite-build",
-      "build:production:forms-ticket-book": "cd ./packages/forms/ticket-book && yarn run vite-build",
-      "build:production:mission-control": "cd ./packages/web/mission-control && yarn run vite-build",
-      "clean": "lerna run clean --stream --parallel",
-      "clean:forms-core": "lerna run clean --scope @forms/core --stream --parallel",
-      "clean:forms-demo-form": "lerna run clean --scope @forms/demo-form --stream --parallel",
-      "clean:mission-control": "lerna run clean --scope @web/mission-control --stream --parallel",
       "dev": "cd ./packages/web/mission-control && yarn run dev",
       "preview": "cd ./packages/web/mission-control && yarn run preview"
   },
   "dependencies": {
-     "typescript": "^5.9.3"
+     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "lerna": "^8.2.3"
+    "lerna": "^9.0.7"
   }
 }

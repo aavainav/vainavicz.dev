@@ -1,34 +1,29 @@
 {
     "name": "@app/workbench",
-    "description": "A container app component for hosting form packages.",
+    "description": "The app workbench package to manage the main application workspace.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
     "module": "dist/index.js",
     "typings": "dist/index.d.ts",
     "type": "module",
-    "exports": {
-        ".": {
-            "import": "./dist/index.js",
-            "require": "./dist/index.js"
-        }
-    },
     "scripts": {
         "build": "yarn run build-ts && yarn run copy-vue",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist",
-        "vite-build": "tsc -b . && vue-tsc -b . && vite build"
+        "copy-vue": "copyfiles -u 1 ./src/components/**/*.vue dist"
     },
-    "dependencies": {
-        "@forms/form-viewer": "^1.0.0",
-        "vue": "^3.2.20",
-        "vue-router": "^4.0.12",
-        "vue-tsc": "^3.0.6",
-        "vite": "^4.0.0",
-        "vite-plugin-dts": "^3.6.1"
-    },
-    "devDependencies": {
-        "copyfiles": "^2.1.0"
+    "dependencies": {    
+        "@app/ui": "^1.0.0",
+        "@common/event-emitter": "*",
+        "@common/modal": "^1.0.0",
+        "@common/module": "^1.0.0",
+        "@common/request-client": "^1.0.0",
+        "@common/vue": "^1.0.0",
+        "@common/vue-router": "^1.0.0",
+        "lodash.clonedeep": "^4.5.0",
+        "lodash.includes": "^4.3.0",
+        "lodash.isequalwith": "^4.4.0",
+        "lodash.omitby": "^4.6.0"
     }
 }

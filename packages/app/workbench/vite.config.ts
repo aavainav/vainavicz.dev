@@ -1,21 +1,27 @@
-import vue from "@vitejs/plugin-vue";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [vue(), dts()],
+  plugins: [
+    react(), 
+    dts({ insertTypesEntry: true })
+  ],
   build: {
     lib: {
-      entry: "src/index.ts",
+      entry: "src/index.ts", 
       name: "Workbench",
       fileName: "index",
       formats: ["es", "umd"],
     },
     rollupOptions: {
-      external: ["vue"],
+      external: ["react", "react-dom"],
       output: {
-        globals: { vue: "Vue" }
-      }
-    }
-  }
+        globals: {
+          react: "React",
+          "react-dom": "ReactDOM",
+        },
+      },
+    },
+  },
 });

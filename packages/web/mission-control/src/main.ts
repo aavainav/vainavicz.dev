@@ -1,24 +1,16 @@
-import { createApp } from "vue";
-import App from "./components/app.vue";
-import router from "./router";
+import { AdminBootstrapper } from "@app/admin";
+import { DashboardBootstrapper } from "@app/dashboard";
+import { SearchBootstrapper } from "@app/search";
+import { SupportBootstrapper } from "@app/support";
+import { IModuleBootstrapper, WorkbenchBootstrapper } from "@app/workbench";
+import { LaunchpadBootstrapper } from "@forms/launchpad";
 
-import { WorkbenchBootstrapper } from "@forms/workbench";
+const bootstrappers: IModuleBootstrapper[] = [
+    AdminBootstrapper,
+    DashboardBootstrapper,
+    LaunchpadBootstrapper,
+    SearchBootstrapper,
+    SupportBootstrapper
+];
 
-// Add the necessary CSS/JS imports for Bootstrap
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import "bootstrap/dist/css/bootstrap.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
-
-await WorkbenchBootstrapper.start({ useNcic: true, useTicketBook: true, useViolationLookup: true });
-
-// Import forms packages styles
-// TODO: Configure dev environment to handle CSS imports from packages
-// Or, create a separate CSS file that imports all necessary styles
-//import "@forms/core/dist/style.css";
-//import "@forms/form-viewer/dist/style.css";
-
-//import "@forms/citation/dist/style.css";
- 
-createApp(App)
-  .use(router)
-  .mount("#app");
+WorkbenchBootstrapper.start({ bootstrappers, settings: {} });
