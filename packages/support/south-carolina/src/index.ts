@@ -1,0 +1,1 @@
+export { default as SouthCarolina } from "./components";
