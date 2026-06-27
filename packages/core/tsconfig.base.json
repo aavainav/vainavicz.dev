@@ -2,7 +2,8 @@
     "extends": "../tsconfig.base.json",
     "compilerOptions": {
         "composite": true,
-        "declaration": true,       
+        "declaration": true,
+        "jsx": "react-jsx",       
         "module": "esnext",
         "target": "esnext",
         "lib": ["dom", "esnext"]

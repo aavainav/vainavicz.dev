@@ -1,6 +1,6 @@
 {
     "name": "@core/model",
-    "description": "This package contains the core data models for the application.",
+    "description": "This package contains the core model class for the application.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
