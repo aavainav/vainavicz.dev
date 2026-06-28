@@ -2,6 +2,8 @@ import React from "react";
 import CNavTabs from "@core/ui/dist/components/nav-tabs";
 import CPanel from "@core/ui/dist/components/nav-tabs/panel";
 import CTab from "@core/ui/dist/components/nav-tabs/tab";
+import { General } from "@support/general";
+
 import { IWorkbenchModel } from "../models";
 
 interface IWorkbenchProps {
@@ -21,7 +23,7 @@ export default class Workbench extends React.Component<IWorkbenchProps, IWorkben
                 <CTab title="Tab 3" />
                 <CPanel active>
                     <h1>Tab 1 Content</h1>
-                    <p>This is the content for Tab 1.</p>
+                    <General />
                 </CPanel>
                 <CPanel>
                     <h1>Tab 2 Content</h1>

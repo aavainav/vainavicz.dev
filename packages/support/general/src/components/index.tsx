@@ -1,4 +1,5 @@
 import React from "react";
+import CPage from "@core/ui/dist/components/page";
 
 interface IGeneralProps {
     
@@ -12,6 +13,7 @@ export default class General extends React.Component<IGeneralProps, IGeneralStat
         return (
             <div>
                 <h1>General</h1>
+                <CPage />
             </div>
         );
     }
