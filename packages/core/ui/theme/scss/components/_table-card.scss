@@ -1,0 +1,21 @@
+@use "../variables";
+
+.table-card {
+    th:first-child,
+    td:first-child {
+        padding-left: variables.$card-spacer-x;
+    }
+
+    th:last-child,
+    td:last-child {
+        padding-right: variables.$card-spacer-x;
+    }
+
+    tbody {
+        tr:last-child {
+            td {
+                border-bottom-width: 0px;
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+@use "../variables";
+
+.toolbar {
+    height: variables.$toolbar-height;
+    width: 100%;
+    // Set the z-index so drop down menus in the toolbar stay on top of sticky elements
+    z-index: variables.$zindex-sticky + 1;
+}
+
+.toolbar-bottom-border {
+    border-bottom: variables.$toolbar-border-bottom;
+}
+
+.toolbar-form-input {
+    min-width: variables.$toolbar-form-input-width;
+}
+
+.toolbar-form-dropdown-list {
+    min-width: variables.$toolbar-form-dropdown-list-width;
+}

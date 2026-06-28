@@ -1,0 +1,18 @@
+@use "../variables";
+
+.icon-btn {
+    font-size: variables.$font-size-lg;
+
+    &:disabled,
+    &.disabled,
+    fieldset:disabled & {
+        pointer-events: none;
+        opacity: variables.$btn-disabled-opacity;
+    }
+}
+
+@each $color, $value in variables.$theme-colors {
+    .icon-btn-#{$color}:active, .icon-btn-#{$color}:hover {
+        color: $value !important;
+    }
+}

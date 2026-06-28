@@ -1,0 +1,49 @@
+@use "../variables";
+
+.treeview-group {
+    border-bottom: variables.$treeview-group-border-width solid variables.$treeview-group-border-color;
+}
+
+.treeview-group:last-child {
+    border-bottom-width: 0 !important;
+}
+
+.treeview-item:nth-last-child(2).collapsed {
+    border-bottom-width: 0 !important;
+}
+
+.tv-1 {
+    padding-left: variables.$treeview-spacer * 1;
+}
+
+.tv-2 {
+    padding-left: variables.$treeview-spacer * 2;
+}
+
+.tv-3 {
+    padding-left: variables.$treeview-spacer * 3;
+}
+
+.tv-4 {
+    padding-left: variables.$treeview-spacer * 4;
+}
+
+.tv-5 {
+    padding-left: variables.$treeview-spacer * 5;
+}
+
+.tv-6 {
+    padding-left: variables.$treeview-spacer * 6;
+}
+
+.tv-7 {
+    padding-left: variables.$treeview-spacer * 7;
+}
+
+.tv-8 {
+    padding-left: variables.$treeview-spacer * 8;
+}
+
+.tv-9 {
+    padding-left: variables.$treeview-spacer * 9;
+}
