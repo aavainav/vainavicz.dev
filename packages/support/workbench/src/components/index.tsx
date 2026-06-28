@@ -17,25 +17,36 @@ interface IWorkbenchProps {
 }
 
 interface IWorkbenchState {
+    activeTabIndex: number;
 }
 
 /** The workbench component */
 export default class Workbench extends React.Component<IWorkbenchProps, IWorkbenchState> {
+    state: IWorkbenchState = {
+        activeTabIndex: 0,
+    };
+
+    private handleTabSelect = (index: number) => {
+        this.setState({ activeTabIndex: index });
+    };
+
     render() {
+        const { activeTabIndex } = this.state;
+
         return (
             <CContainer>
                 <CPage>
                     <CPageHeader title="Title" subtitle="This is a subtitle"></CPageHeader>
                     <CPageContent>
-                        <CNavTabs id="workbench-nav-tabs" style="tabs">
-                            <CTab id="common-tab" title="Common" active />
+                        <CNavTabs id="workbench-nav-tabs" style="tabs" activeTabIndex={activeTabIndex} onTabSelect={this.handleTabSelect}>
+                            <CTab id="common-tab" title="Common" />
                             <CTab id="south-carolina-tab" title="SC" />
                             <CTab id="tbd-tab" title="TBD" disabled />
                         </CNavTabs>
                         <CTabPaneContent>
-                            <CTabPane active><General /></CTabPane>
-                            <CTabPane><SouthCarolina /></CTabPane>
-                            <CTabPane><p>TBD</p></CTabPane>
+                            <CTabPane active={activeTabIndex === 0}><General /></CTabPane>
+                            <CTabPane active={activeTabIndex === 1}><SouthCarolina /></CTabPane>
+                            <CTabPane active={activeTabIndex === 2}><p>TBD</p></CTabPane>
                         </CTabPaneContent>
                     </CPageContent>
                 </CPage>

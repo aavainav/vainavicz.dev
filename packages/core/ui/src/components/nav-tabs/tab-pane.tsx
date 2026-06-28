@@ -17,10 +17,10 @@ export default class CTabPane extends React.Component<ICTabPaneProps, ICTabPaneS
     };
 
     render() {
-        const { children } = this.props;
+        const { active, children } = this.props;
 
         return (
-            <div className="c-tab-pane pt-4" role="tabpanel">
+            <div className="c-tab-pane pt-4" hidden={!active} role="tabpanel">
                 {children}
             </div>
         );
