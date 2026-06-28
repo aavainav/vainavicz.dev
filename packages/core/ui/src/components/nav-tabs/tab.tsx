@@ -1,6 +1,8 @@
 import * as React from "react";
 
 interface ICTabProps {
+    /** The unique identifier for the tab component. */
+    readonly id: string;
     /** Whether the tab is currently active. Default is false. */
     readonly active?: boolean;
     /** The title of the tab. */
@@ -21,12 +23,14 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
     };
 
     render() {
+        const { id } = this.props;
+
         return (
             <li className="c-tab nav-item">
-                <a className="nav-link" href="#" role="tab" aria-selected="true">
+                <button id={id} className="nav-link" type="button" role="tab" aria-selected="true">
                     {this.props.icon && <i className={`c-tab__icon ${this.props.icon}`} />}
                     {this.props.title}
-                </a>
+                </button>
             </li>
         );
     }

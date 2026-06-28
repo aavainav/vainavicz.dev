@@ -22,7 +22,8 @@ export default class CContainer extends React.Component<ICContainerProps, ICCont
         const { children } = this.props;
 
         return (
-            <div className="container">
+            // TODO: handle fluid container style as well.
+            <div className="c-container container">
                 {children}
             </div>
         );

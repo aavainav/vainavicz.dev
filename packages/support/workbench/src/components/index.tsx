@@ -1,9 +1,14 @@
 import React from "react";
 import CContainer from "@core/ui/dist/components/container";
 import CNavTabs from "@core/ui/dist/components/nav-tabs";
-import CPanel from "@core/ui/dist/components/nav-tabs/panel";
+import CPage from "@core/ui/dist/components/page";
+import CPageContent from "@core/ui/dist/components/page/page-content";
+import CPageHeader from "@core/ui/dist/components/page/page-header";
+import CTabPane from "@core/ui/dist/components/nav-tabs/tab-pane";
+import CTabPaneContent from "@core/ui/dist/components/nav-tabs/tab-pane-content";
 import CTab from "@core/ui/dist/components/nav-tabs/tab";
 import { General } from "@support/general";
+import { SouthCarolina } from "@support/south-carolina";
 
 import { IWorkbenchModel } from "../models";
 
@@ -14,27 +19,26 @@ interface IWorkbenchProps {
 interface IWorkbenchState {
 }
 
+/** The workbench component */
 export default class Workbench extends React.Component<IWorkbenchProps, IWorkbenchState> {
     render() {
         return (
             <CContainer>
-                <CNavTabs style="tabs">
-                    <CTab title="Tab 1" active />
-                    <CTab title="Tab 2" />
-                    <CTab title="Tab 3" />
-                    <CPanel active>
-                        <h1>Tab 1 Content</h1>
-                        <General />
-                    </CPanel>
-                    <CPanel>
-                        <h1>Tab 2 Content</h1>
-                        <p>This is the content for Tab 2.</p>
-                    </CPanel>
-                    <CPanel>
-                        <h1>Tab 3 Content</h1>
-                        <p>This is the content for Tab 3.</p>
-                    </CPanel>
-                </CNavTabs>
+                <CPage>
+                    <CPageHeader title="Title" subtitle="This is a subtitle"></CPageHeader>
+                    <CPageContent>
+                        <CNavTabs id="workbench-nav-tabs" style="tabs">
+                            <CTab id="common-tab" title="Common" active />
+                            <CTab id="south-carolina-tab" title="SC" />
+                            <CTab id="tbd-tab" title="TBD" disabled />
+                        </CNavTabs>
+                        <CTabPaneContent>
+                            <CTabPane active><General /></CTabPane>
+                            <CTabPane><SouthCarolina /></CTabPane>
+                            <CTabPane><p>TBD</p></CTabPane>
+                        </CTabPaneContent>
+                    </CPageContent>
+                </CPage>
             </CContainer>
         );
     }

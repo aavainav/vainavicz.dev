@@ -1,9 +1,4 @@
 import * as React from "react";
-import CPageBanner from "./page-banner";
-import CPageContent from "./page-content";
-import CPageHeader from "./page-header";
-
-export { CPageBanner, CPageContent, CPageHeader };
 
 interface ICPageProps {
     /** The content to be displayed within the page. */

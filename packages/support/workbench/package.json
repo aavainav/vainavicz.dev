@@ -17,6 +17,7 @@
         "@core/ui": "1.0.0",
         "@shrub/core": "0.5.91",
         "@support/general": "1.0.0",
+        "@support/south-carolina": "1.0.0",
         "zod": "4.3.6"
     }
 }
