@@ -44,8 +44,8 @@ export default class Workbench extends React.Component<IWorkbenchProps, IWorkben
                             <CTab id="tbd-tab" title="TBD" disabled />
                         </CNavTabs>
                         <CTabPaneContent>
-                            <CTabPane active={activeTabIndex === 0}><General /></CTabPane>
-                            <CTabPane active={activeTabIndex === 1}><SouthCarolina /></CTabPane>
+                            <CTabPane active={activeTabIndex === 0}><General title="General" subtitle="Use this tab for general related support." /></CTabPane>
+                            <CTabPane active={activeTabIndex === 1}><SouthCarolina title="South Carolina" subtitle="Use this tab for south carolina related support." /></CTabPane>
                             <CTabPane active={activeTabIndex === 2}><p>TBD</p></CTabPane>
                         </CTabPaneContent>
                     </CPageContent>

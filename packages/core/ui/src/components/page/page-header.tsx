@@ -19,27 +19,20 @@ export default class CPageHeader extends React.Component<ICPageHeaderProps, ICPa
     };
 
     render() {
-        let { title, subtitle, children } = this.props;
+        const { title, subtitle, children } = this.props;
+        const childrenArray = this.props.children ? React.Children.toArray(children) : [];
 
         if (title) {
-            children = (
-                <div className="c-page__header__title">
-                    {title}
-                </div>
-            );
+            childrenArray.push(<div className="c-page__header__title"><h2>{title}</h2></div>);
         }
 
         if (subtitle) {
-            children = (
-                <div className="c-page__header__subtitle">
-                    {subtitle}
-                </div>
-            );
+            childrenArray.push(<div className="c-page__header__subtitle"><h5>{subtitle}</h5></div>);
         }
 
         return (
             <div className="c-page__header">
-                {children}
+                {childrenArray}
             </div>
         );
     }
