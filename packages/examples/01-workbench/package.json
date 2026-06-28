@@ -9,7 +9,9 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@support/workbench": "1.0.0"
+        "@core/ui": "1.0.0",
+        "@support/workbench": "1.0.0",
+        "sass-embedded": "1.100.0"
     },
     "devDependencies": {
         "@types/node": "^24.13.2",

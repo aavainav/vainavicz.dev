@@ -1,4 +1,5 @@
 @import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins";
 @import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
 
@@ -72,10 +73,6 @@ $padding-lg:                                    3rem;
 $padding-xl:                                    4rem;
 $padding-xxl:                                   5rem;
 $padding-xxxl:                                  8rem;
-
-@import "bootstrap/scss/variables";
-
-// Component Variables
 
 // Breakpoints
 $device-breakpoint-xs:                          575.98px;
