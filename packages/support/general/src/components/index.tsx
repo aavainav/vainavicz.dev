@@ -18,17 +18,14 @@ export default class General extends React.Component<IGeneralProps, IGeneralStat
         const { title, subtitle } = this.props;
 
         return (
-            <div>
-                <h1>General</h1>
-                <CPage>
-                    <CPageHeader title={title} subtitle={subtitle} />
-                    <CPageContent>
-                        <CForm>
-                            <CFormInput id="formId" label="Form Instance Id: " />
-                        </CForm>
-                    </CPageContent>
-                </CPage>
-            </div>
+            <CPage>
+                <CPageHeader title={title} subtitle={subtitle} />
+                <CPageContent>
+                    <CForm>
+                        <CFormInput id="formId" label="Form Instance Id: " />
+                    </CForm>
+                </CPageContent>
+            </CPage>
         );
     }
 }
