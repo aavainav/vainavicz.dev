@@ -2,17 +2,18 @@
     "name": "root",
     "private": true,
     "workspaces": [
-        "examples/*",
+        "packages/api/*",
         "packages/core/*",
-        "packages/support/*",
-        "packages/ui/*"
+        "packages/examples/*",
+        "packages/support/*"
     ],
     "scripts": {
         "bootstrap": "yarn install",
         "build": "lerna run build --stream",
+        "build-example": "lerna run build-example --stream",
         "clean": "lerna run clean --stream --parallel",
-        "dev": "cd ./packages/web/mission-control && yarn run dev",
-        "preview": "cd ./packages/web/mission-control && yarn run preview"
+        "dev-workbench": "cd ./packages/examples/01-workbench && yarn run dev",
+        "preview": "cd ./packages/examples/01-workbench && yarn run preview"
     },
     "dependencies": {
         "react": "^19.2.7",
