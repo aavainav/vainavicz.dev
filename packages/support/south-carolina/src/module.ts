@@ -1,6 +1,6 @@
+import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration } from "@support/workbench";
-import SouthCarolina from "./components";
 import { ISouthCarolinaService, SouthCarolinaService } from "./services";
 
 export class SouthCarolinaModule implements IModule {
@@ -30,7 +30,7 @@ export class SouthCarolinaModule implements IModule {
                 pane: {
                     title: "South Carolina",
                     subtitle: "Use this tab for South Carolina related support.",
-                    content: new SouthCarolina({ title: "", subtitle: ""})
+                    component: lazy(() => import("./components"))
                 }
         });
     }

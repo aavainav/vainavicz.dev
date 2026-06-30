@@ -1,6 +1,6 @@
+import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration } from "@support/workbench";
-import General from "./components";
 import { IGeneralService, GeneralService } from "./services";
 
 export class GeneralModule implements IModule {
@@ -30,7 +30,7 @@ export class GeneralModule implements IModule {
                 pane: {
                     title: "General",
                     subtitle: "Use this tab for general Ethos related support.",
-                    content: new General({ title: "", subtitle: ""})
+                    component: lazy(() => import("./components"))
                 }
         });
     }

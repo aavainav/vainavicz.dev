@@ -1,5 +1,5 @@
-import { createService, Singleton } from "@shrub/core";
 import React from "react";
+import { createService, Singleton } from "@shrub/core";
 
 export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");
 
@@ -17,7 +17,7 @@ export interface ITabPanePair {
     /** The tab details for the Tab/Pane pair. */
     readonly tab: ITab;
     /** The pane details, which has the component to display when a tab is selected. */
-    readonly pane: IPane<any, any>;
+    readonly pane: IPane<any>;
 }
 
 /** The nav tab component. */
@@ -37,13 +37,13 @@ export interface ITab {
     readonly disabled: boolean;
 }
 
-export interface IPane<TProps, TState> {
+export interface IPane<TComponentType extends React.ComponentType<any>> {
     /** A title to display for the nav tab. */
     readonly title: string;
     /** A subtitle to display for the nav tab. */
     readonly subtitle: string;
-    /** The content to display inside the pane for the nav tab. */
-    readonly content: React.Component<TProps, TState>;
+    /** The component to display inside the pane for the nav tab. */
+    readonly component: React.LazyExoticComponent<TComponentType>;
 }
 
 @Singleton
