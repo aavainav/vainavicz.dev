@@ -9,6 +9,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@core/react": "1.0.0",
         "@core/ui": "1.0.0",
         "@support/search": "1.0.0",
         "@support/workbench": "1.0.0",

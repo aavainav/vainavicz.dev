@@ -16,8 +16,6 @@ interface IWorkbenchState {
 
 /** The workbench component */
 export default class Workbench extends React.Component<IWorkbenchProps, IWorkbenchState> {
-
-
     render() {
         return (
             <CContainer>
