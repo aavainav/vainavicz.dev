@@ -4,9 +4,6 @@ import CNavTabs from "@core/ui/dist/components/nav-tabs";
 import CPage from "@core/ui/dist/components/page";
 import CPageContent from "@core/ui/dist/components/page/page-content";
 import CPageHeader from "@core/ui/dist/components/page/page-header";
-import CTabPane from "@core/ui/dist/components/nav-tabs/tab-pane";
-import CTabPaneContent from "@core/ui/dist/components/nav-tabs/tab-pane-content";
-import CTab from "@core/ui/dist/components/nav-tabs/tab";
 
 import { IWorkbenchModel } from "../models";
 
@@ -15,37 +12,22 @@ interface IWorkbenchProps {
 }
 
 interface IWorkbenchState {
-    activeTabIndex: number;
 }
 
 /** The workbench component */
 export default class Workbench extends React.Component<IWorkbenchProps, IWorkbenchState> {
-    state: IWorkbenchState = {
-        activeTabIndex: 0,
-    };
 
-    private handleTabSelect = (index: number) => {
-        this.setState({ activeTabIndex: index });
-    };
 
     render() {
-        const { activeTabIndex } = this.state;
-
         return (
             <CContainer>
                 <CPage>
-                    <CPageHeader title="Title" subtitle="This is a subtitle"></CPageHeader>
+                    <CPageHeader title="Support" subtitle="Use the tabs below to "></CPageHeader>
                     <CPageContent>
-                        <CNavTabs id="workbench-nav-tabs" style="tabs" activeTabIndex={activeTabIndex} onTabSelect={this.handleTabSelect}>
-                            <CTab id="general-tab" title="General" />
-                            <CTab id="south-carolina-tab" title="SC" />
-                            <CTab id="tbd-tab" title="TBD" disabled />
-                        </CNavTabs>
-                        <CTabPaneContent>
-                            <CTabPane active={activeTabIndex === 0}><General title="General" subtitle="Use this tab for general related support." /></CTabPane>
-                            <CTabPane active={activeTabIndex === 1}><SouthCarolina title="South Carolina" subtitle="Use this tab for south carolina related support." /></CTabPane>
-                            <CTabPane active={activeTabIndex === 2}><p>TBD</p></CTabPane>
-                        </CTabPaneContent>
+                        <CNavTabs 
+                            id="workbench-nav-tabs" 
+                            style="tabs"
+                            pairs={[]} />
                     </CPageContent>
                 </CPage>
             </CContainer>

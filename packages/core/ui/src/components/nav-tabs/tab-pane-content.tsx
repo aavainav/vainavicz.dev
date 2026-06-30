@@ -11,7 +11,7 @@ interface ICTabPaneContentState {
 }
 
 /** The tab pane content component for each tab in the navigation tabs */
-export default class CTabPaneContentP extends React.Component<ICTabPaneContentProps, ICTabPaneContentState> {
+export default class CTabPaneContent extends React.Component<ICTabPaneContentProps, ICTabPaneContentState> {
     static defaultProps = {
         active: false
     };
