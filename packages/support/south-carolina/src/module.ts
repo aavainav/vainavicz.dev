@@ -1,5 +1,6 @@
-import { IModule, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { ISouthCarolinaService, SouthCarolinaService } from "./services";
+import { IWorkbenchConfiguration } from "@support/workbench";
 
 export class SouthCarolinaModule implements IModule {
     readonly name = "south-carolina";
@@ -11,5 +12,14 @@ export class SouthCarolinaModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<ISouthCarolinaService, SouthCarolinaService>(ISouthCarolinaService, SouthCarolinaService);
+    }
+
+    configure({ config }: IModuleConfigurator): void {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+
+        workbench.registerTab({
+            name: "south-carolina",
+            title: "SC"
+        });
     }
 }

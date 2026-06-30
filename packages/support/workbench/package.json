@@ -1,6 +1,6 @@
 {
     "name": "@support/workbench",
-    "description": "This package contains a workbench for support functionality.",
+    "description": "The package that contains the workbench component and components for supporting a report.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
@@ -16,8 +16,6 @@
         "@core/model": "1.0.0",
         "@core/ui": "1.0.0",
         "@shrub/core": "0.5.91",
-        "@support/general": "1.0.0",
-        "@support/south-carolina": "1.0.0",
         "zod": "4.3.6"
     }
 }

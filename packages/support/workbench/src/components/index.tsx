@@ -39,7 +39,7 @@ export default class Workbench extends React.Component<IWorkbenchProps, IWorkben
                     <CPageHeader title="Title" subtitle="This is a subtitle"></CPageHeader>
                     <CPageContent>
                         <CNavTabs id="workbench-nav-tabs" style="tabs" activeTabIndex={activeTabIndex} onTabSelect={this.handleTabSelect}>
-                            <CTab id="common-tab" title="Common" />
+                            <CTab id="general-tab" title="General" />
                             <CTab id="south-carolina-tab" title="SC" />
                             <CTab id="tbd-tab" title="TBD" disabled />
                         </CNavTabs>
