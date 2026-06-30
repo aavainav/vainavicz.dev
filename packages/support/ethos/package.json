@@ -1,6 +1,6 @@
 {
-    "name": "@support/general",
-    "description": "This package contains the support functionality for general use.",
+    "name": "@support/ethos",
+    "description": "This package contains the support functionality for reports in the ethos system.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

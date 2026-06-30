@@ -5,15 +5,15 @@ import CPage from "@core/ui/dist/components/page";
 import CPageContent from "@core/ui/dist/components/page/page-content";
 import CPageHeader from "@core/ui/dist/components/page/page-header";
 
-interface IGeneralProps {
+interface IEthosProps {
     readonly title?: string;
     readonly subtitle?: string;
 }
 
-interface IGeneralState {
+interface IEthosState {
 }
 
-export default class General extends React.Component<IGeneralProps, IGeneralState> {
+export default class Ethos extends React.Component<IEthosProps, IEthosState> {
     render() {
         const { title, subtitle } = this.props;
 

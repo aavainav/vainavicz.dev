@@ -1,10 +1,10 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration } from "@support/workbench";
-import { IGeneralService, GeneralService } from "./services";
+import { IEthosService, EthosService } from "./services";
 
-export class GeneralModule implements IModule {
-    readonly name = "general";
+export class EthosModule implements IModule {
+    readonly name = "ethos";
     readonly dependencies = [];
 
     initialize({ settings }: IModuleInitializer): void {
@@ -12,24 +12,24 @@ export class GeneralModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
-        registration.register<IGeneralService, GeneralService>(IGeneralService, GeneralService);
+        registration.register<IEthosService, EthosService>(IEthosService, EthosService);
     }
 
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
 
         workbench.registerTab(
-            "general-tab",
+            "ethos-tab",
             {
                 tab: {
-                    name: "general",
-                    title: "General",
+                    name: "ethos",
+                    title: "Ethos",
                     // TODO: Default this in the nav tab service.
                     disabled: false,
                 },
                 pane: {
-                    title: "General",
-                    subtitle: "Use this tab for general Ethos related support.",
+                    title: "Ethos",
+                    subtitle: "Use this tab for Ethos related support.",
                     component: lazy(() => import("./components"))
                 }
         });

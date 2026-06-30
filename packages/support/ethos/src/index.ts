@@ -1,0 +1,1 @@
+export { default as Ethos } from "./components";

@@ -22,7 +22,7 @@ export default class Search extends React.Component<ISearchProps, ISearchState> 
                 <CPageHeader title={title} subtitle={subtitle} />
                 <CPageContent>
                     <CForm>
-                        <CFormInput id="formId" placeholder="" />
+                        <CFormInput id="report-search" placeholder="Report Identifier" />
                     </CForm>
                 </CPageContent>
             </CPage>

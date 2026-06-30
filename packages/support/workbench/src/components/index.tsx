@@ -7,8 +7,6 @@ import CPageHeader from "@core/ui/dist/components/page/page-header";
 import CTabPane from "@core/ui/dist/components/nav-tabs/tab-pane";
 import CTabPaneContent from "@core/ui/dist/components/nav-tabs/tab-pane-content";
 import CTab from "@core/ui/dist/components/nav-tabs/tab";
-import { General } from "@support/general";
-import { SouthCarolina } from "@support/south-carolina";
 
 import { IWorkbenchModel } from "../models";
 
