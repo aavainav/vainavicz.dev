@@ -35,15 +35,6 @@ export function useService<T>(service: IService<T>): T {
     return context.get<T>(service);
 }
 
-/** Gets a service from the service collection. Use this in class components with contextType. */
-export function getService<T>(services: IServiceCollection | undefined, service: IService<T>): T {
-    if (!services) {
-        throw new Error('Services not available');
-    }
-
-    return services.get<T>(service);
-}
-
 export class ReactModule implements IModule {
     readonly name = "react";
 
