@@ -1,7 +1,9 @@
+import { IReactConfiguration, ReactModule } from "@core/react";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import Workbench from "./components";
+import { IWorkbenchOptions } from "./options";
 import { IWorkbenchService, WorkbenchService } from "./services";
 import { INavTabService, ITabPanePair, NavTabService } from "./services/nav-tab";
-import { IWorkbenchOptions } from "./options";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -10,7 +12,7 @@ export interface IWorkbenchConfiguration {
 
 export class WorkbenchModule implements IModule {
     readonly name = "workbench";
-    readonly dependencies = [];
+    readonly dependencies = [ReactModule];
 
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
@@ -23,4 +25,11 @@ export class WorkbenchModule implements IModule {
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
+
+    async configure({ config, next }: IModuleConfigurator): Promise<void> {
+        // allow other modules the ability to configure the workbench before attempting to render
+        await next();
+
+        config.get<IReactConfiguration>(IReactConfiguration).render(Workbench);
+    }   
 }

@@ -28,7 +28,7 @@ export default class CAsyncLoader extends React.Component<ICAsyncLoaderProps, IC
         inject: true,
     };
 
-    static defaultState: ICAsyncLoaderState = {
+    state: ICAsyncLoaderState = {
         loading: false,
     };
 

@@ -1,14 +1,14 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { IWorkbenchConfiguration } from "@support/workbench";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { ISouthCarolinaService, SouthCarolinaService } from "./services";
 
 export class SouthCarolinaModule implements IModule {
     readonly name = "south-carolina";
-    readonly dependencies = [];
+    readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
-        //settings.bindToOptions(IS438CitationWorkerPoolOptions);
+        //settings.bindToOptions(ISouthCarolinaOptions);
     }
 
     configureServices(registration: IServiceRegistration): void {

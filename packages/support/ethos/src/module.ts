@@ -1,11 +1,11 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { IWorkbenchConfiguration } from "@support/workbench";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IEthosService, EthosService } from "./services";
 
 export class EthosModule implements IModule {
     readonly name = "ethos";
-    readonly dependencies = [];
+    readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
         //settings.bindToOptions(IS438CitationWorkerPoolOptions);

@@ -11,7 +11,7 @@ interface ICNavTabsProps {
     /** The style of the navigation tabs. Can be either "tabs" or "pills". */
     readonly style: NavTabStyle;
     /** The collection of tab/pane pairs to display in the nav-tab. */
-    readonly pairs: ICNavTabPair[];
+    readonly pairs: Array<ICNavTabPair>;
 }
 
 interface ICNavTabPair {
@@ -45,11 +45,10 @@ interface ICNavTabsState {
 }
 
 export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsState> {
-    static defaultState: Partial<ICNavTabsState> = {
+    state: ICNavTabsState = {
         activeTabIndex: 0
     };
 
-    
     private handleTabSelect = (index: number) => {
         this.setState({ activeTabIndex: index });
     };
@@ -63,7 +62,7 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
                 {pairs.map((pair, index) => {
                     return (
                         <CTab 
-                            key={pair.tab.name}
+                            key={index}
                             id={pair.tab.name} 
                             title={pair.tab.title} 
                             onSelect={(event) => this.handleTabSelect(index)}
@@ -73,7 +72,7 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
                 <CTabPaneContent>
                     {pairs.map((pair, index) => {
                         return (
-                            <CTabPane key={pair.tab.name} active={activeTabIndex === index}>
+                            <CTabPane key={index} active={activeTabIndex === index}>
                                 <React.Suspense fallback={<div>Loading...</div>}>
                                     {React.createElement(pair.pane.component as React.ComponentType<any>, {
                                         title: pair.pane.title,
