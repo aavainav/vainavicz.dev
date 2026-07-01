@@ -46,7 +46,7 @@ export class ReactModule implements IModule {
         config(IReactConfiguration).register(({ settings }) => ({
             render: (component, props) => {
                 if (this.component) {
-                    throw new Error("A component has already been mounted.");
+                    throw new Error("A component has already been rendered.");
                 }
 
                 this.component = component;
@@ -60,7 +60,7 @@ export class ReactModule implements IModule {
             throw new Error(`An element with the id of 'root' must be defined in order for the react app to render.`)
         }
 
-        // Render the element after all dependents have had a chance to configure.
+        // Render the element after all dependencies have had a chance to configure.
         await next();
 
         const root = createRoot(document.getElementById("root")!);

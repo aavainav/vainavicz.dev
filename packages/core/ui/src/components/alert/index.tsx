@@ -1,9 +1,9 @@
 import * as React from "react";
 
-export type AlertType = "danger" | "info" | "success" | "warning";
+export type CAlertType = "danger" | "info" | "success" | "warning";
 
 interface ICAlertProps {
-    readonly type: AlertType;
+    readonly type: CAlertType;
     readonly dismissible?: boolean;
 }
 
