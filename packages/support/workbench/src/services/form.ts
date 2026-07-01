@@ -2,10 +2,8 @@ import cloneDeep from "lodash.clonedeep";
 import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
-import { isReactive, onBeforeUnmount, reactive, watch, WatchStopHandle } from "vue";
-import { IModalService } from "@common/modal";
+import { IModalService } from "./modal";
 import { createService, Transient } from "@shrub/core";
-import { INavigationService } from "./navigation";
 
 export const IFormService = createService<IFormService>("workbench-form-service");
 
@@ -84,46 +82,34 @@ function compare(lhs: any, rhs: any): boolean | undefined {
 
 @Transient
 export class FormService implements IFormService {
-    constructor(
-        @IModalService private readonly modalService: IModalService,
-        @INavigationService private readonly navigationService: INavigationService) {
+    constructor(@IModalService private readonly modalService: IModalService) {
     }
 
     createEditableForm<TData extends object, TResult>(options: IEditableFormOptions<TData, TResult>): IEditableForm<TData, TResult> {
-        if (!isReactive(options.data)) {
-            throw new Error("data is expected to be reactive.");
-        }
-        
-        let snapshot: TData;
+        let snapshot: TData | undefined;
         let closing: Promise<boolean> | undefined;
 
-        // make the state reactive so that Vue components can use the properties and be reactive
-        const state: IEditableFormState = reactive({
+        const state: IEditableFormState = {
             hasPendingChanges: false,
             isDisposed: false,
             isSaving: false
-        });
+        };
 
-        const checkForPendingChanges = () => state.hasPendingChanges = snapshot !== undefined && !isEqualWith(options.data, snapshot, compare);
+        const checkForPendingChanges = () => {
+            state.hasPendingChanges = snapshot !== undefined && !isEqualWith(options.data, snapshot, compare);
+        };
+
         const close = (navigateTo?: string, discardChanges?: boolean) => closing = closing || new Promise(async resolve => {
             let result = true;
-            
-            if (discardChanges) {
-                // simply reset hasPendingChanges to false if discarding
-                state.hasPendingChanges = false;    
-            }
 
-            if (navigateTo) {
-                // the navigation guard will handle if there are pending changes or not
-                // if the route navigation fails (e.g. canceled) then an error will be returned
-                result = await router.push(navigateTo).then(err => !err);
+            if (discardChanges) {
+                state.hasPendingChanges = false;
             }
             else if (state.hasPendingChanges) {
-                result = await new Promise(resolve => this.modalService.showSaveChangesModal({
-                    onCancel: async () => resolve(false),
-                    onDiscard: async () => resolve(true),
-                    // TODO: catch error?
-                    onSave: () => saveChanges().then(result => resolve(result))
+                result = await new Promise<boolean>(resolveModal => this.modalService.showSaveChangesModal({
+                    onCancel: async () => resolveModal(false),
+                    onDiscard: async () => resolveModal(true),
+                    onSave: () => saveChanges().then(result => resolveModal(result))
                 }));
             }
 
@@ -131,23 +117,18 @@ export class FormService implements IFormService {
                 dispose();
             }
             else {
-                // set closing back to undefined if the operation is being aborted
                 closing = undefined;
             }
 
             resolve(result);
         });
+
         const dispose = () => {
             if (!state.isDisposed) {
-                routeChangingHook.remove();
-
-                if (removeWatch) {
-                    removeWatch();
-                }
-
                 state.isDisposed = true;
             }
         };
+
         const saveChanges = async (navigateTo?: string | ((result: TResult | boolean) => string)) => {
             if (options.validate && !options.validate(options.data)) {
                 return false;
@@ -155,64 +136,24 @@ export class FormService implements IFormService {
 
             state.isSaving = true;
 
-            // TODO: handle catch
             const result = await options.save(options.data);
             state.isSaving = false;
-            
+
             if (result !== false) {
                 state.hasPendingChanges = false;
                 snapshot = cloneDeep(options.data);
-
-                if (navigateTo) {
-                    navigateTo = typeof navigateTo === "function" ? navigateTo(result) : navigateTo;
-                    await router.push(navigateTo);
-                }
             }
-    
+
             return result !== false;
         };
-        
+
         const trackChanges = () => {
-            if (!removeWatch) {
-                snapshot = cloneDeep(options.data);
-                removeWatch = watch(() => options.data, checkForPendingChanges, { deep: true });
-            }
+            snapshot = cloneDeep(options.data);
+            checkForPendingChanges();
         };
-
-        let removeWatch: WatchStopHandle | undefined;
-
-        const router = this.navigationService.router;
-        const routeChangingHook = this.navigationService.onRouteChanging.on(args => new Promise<void>(resolve => {
-            if (state.hasPendingChanges) {
-                this.modalService.showSaveChangesModal({
-                    onCancel: async () => {
-                        // prevent navigating away if the user cancels the save request
-                        args.prevent = true;
-                        resolve();
-                    },
-                    onDiscard: async () => {
-                        // simply resolve and navigate away
-                        resolve();
-                    },
-                    // save the changes and then navigate away
-                    // TODO: catch error?
-                    onSave: () => saveChanges().then(result => {
-                        args.prevent = !result;
-                        resolve();
-                    })
-                });
-            }
-            else {
-                resolve();
-            }
-        }));
 
         if (!options.disableChangeTracking) {
             trackChanges();
-        }
-
-        if (!options.disableAutoDispose) {
-            onBeforeUnmount(() => dispose());
         }
 
         return {

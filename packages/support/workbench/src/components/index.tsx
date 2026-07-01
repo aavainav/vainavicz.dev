@@ -8,6 +8,7 @@ import CPageHeader from "@core/ui/dist/components/page/page-header";
 import { IWorkbenchModel } from "../models";
 import { useService } from "@core/react";
 import { INavTabService } from "../services/nav-tab";
+import ModalHost from "./modal-host";
 
 interface IWorkbenchProps {
     model: IWorkbenchModel;
@@ -19,6 +20,7 @@ export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element
 
     return (
         <CContainer>
+            <ModalHost />
             <CPage>
                 <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>

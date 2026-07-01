@@ -1,5 +1,5 @@
-import { IEvent, EventEmitter } from "@common/event-emitter";
-import { createService, Singleton } from "@common/module";
+import { IEvent, EventEmitter } from "@core/event-emitter";
+import { createService, Singleton } from "@shrub/core";
 
 export const IAlertService = createService<IAlertService>("workbench.alert-service");
 
