@@ -1,3 +1,4 @@
+import * as React from "react";
 import CContainer from "@core/ui/dist/components/container";
 import CNavTabs from "@core/ui/dist/components/nav-tabs";
 import CPage from "@core/ui/dist/components/page";
@@ -7,19 +8,17 @@ import CPageHeader from "@core/ui/dist/components/page/page-header";
 import { IWorkbenchModel } from "../models";
 import { useService } from "@core/react";
 import { INavTabService } from "../services/nav-tab";
-import { Search } from "@support/search";
 
 interface IWorkbenchProps {
     model: IWorkbenchModel;
 }
 
 /** The workbench component */
-export default function Workbench({ model }: IWorkbenchProps) {
+export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element {
     const navTabService = useService<INavTabService>(INavTabService);
 
     return (
         <CContainer>
-            <Search />
             <CPage>
                 <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>

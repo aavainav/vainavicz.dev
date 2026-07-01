@@ -2,48 +2,48 @@ import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@core/model";
 
 export interface ISearch {
+    /** The unique identifier for the search model. */
     readonly id: string;
-    readonly name: string;
+    /** The report identifier used to search for reports. */
+    readonly reportIdentifier: string;
 }
 
 export interface ICreateSearchOptions {
     id?: string;
-    name: string;
+    reportIdentifier: string;
 }
 
 export interface ISearchModel extends IModel<ISearch>, ISearch {
-    name: string;
-
+    reportIdentifier: string;
     getSnapshot(): ISearch;
 }
 
 export class SearchModel extends Model<ISearch> implements ISearchModel {
-    public name: string;
+    public reportIdentifier: string;
 
     constructor(options: ICreateSearchOptions) {
         super(options.id);
 
-        this.name = options.name;
+        this.reportIdentifier = options.reportIdentifier;
     }
 
     public getSnapshot(): ISearch {
         return {
             id: this.id,
-            name: this.name
+            reportIdentifier: this.reportIdentifier
         };
     }
 
     static create(options: ICreateSearchOptions): SearchModel {
         return new SearchModel({
-            id: crypto.randomUUID(),
-            name: options.name
+            reportIdentifier: options.reportIdentifier
         });
     }
 
     protected getValidation(): IModelValidation<ISearch, this> {
         return createValidation(zod.object({
-            id: zod.string().min(1, "ID is required."),
-            name: zod.string().min(1, "Agency name is required.")
+            id: zod.string(),
+            reportIdentifier: zod.string().min(1, "Report identifier is required.")
         }));
     }
 }
