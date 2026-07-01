@@ -1,14 +1,16 @@
 import * as React from "react";
+import { useService } from "@core/react";
 import CContainer from "@core/ui/dist/components/container";
 import CNavTabs from "@core/ui/dist/components/nav-tabs";
 import CPage from "@core/ui/dist/components/page";
 import CPageContent from "@core/ui/dist/components/page/page-content";
 import CPageHeader from "@core/ui/dist/components/page/page-header";
 
-import { IWorkbenchModel } from "../models";
-import { useService } from "@core/react";
-import { INavTabService } from "../services/nav-tab";
 import ModalHost from "./modal-host";
+import Search from "./search";
+import { IWorkbenchModel } from "../models";
+import { INavTabService } from "../services/nav-tab";
+import { IModalService } from "../services/modal";
 
 interface IWorkbenchProps {
     model: IWorkbenchModel;
@@ -17,13 +19,33 @@ interface IWorkbenchProps {
 /** The workbench component */
 export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element {
     const navTabService = useService<INavTabService>(INavTabService);
+    const modalService = useService<IModalService>(IModalService);
+
+    const handleOpenModal = () => {
+        modalService.showModal({
+            title: "Test modal",
+            content: "This is a test modal opened from the workbench.",
+            actions: [
+                {
+                    title: "Close",
+                    primary: true,
+                    invoke: async () => ({ result: true })
+                }
+            ],
+            persistent: false
+        });
+    };
 
     return (
         <CContainer>
             <ModalHost />
+            <Search />
             <CPage>
                 <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>
+                    <button type="button" onClick={handleOpenModal} style={{ marginBottom: "1rem", padding: "0.5rem 0.9rem" }}>
+                        Open test modal
+                    </button>
                     <CNavTabs 
                         id="workbench-nav-tabs" 
                         style="tabs"

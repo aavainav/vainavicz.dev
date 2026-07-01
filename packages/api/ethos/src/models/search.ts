@@ -1,0 +1,39 @@
+import { ReportStatus } from "./report-status";
+
+export interface ISearchResult {
+    /** The search results. */
+    readonly data: ISearchReport[];
+    /** Indicates if there are more records available. */
+    readonly hasMoreRecords: boolean;
+}
+
+export interface ISearchReport {
+    /** The author of the report. */
+    readonly author: string;
+    /** The date of the incident. */
+    readonly dateOfIncident: string;
+    /** The form associated with the report. */
+    readonly form: string;
+    /** The ID of the form. */
+    readonly formId: string;
+    /** The instance ID of the form. */
+    readonly formInstanceId: number;
+    /** The type of the form. */
+    readonly formType: string;
+    /** The street where the incident occurred. */
+    readonly incidentStreet: string;
+    /** The city where the incident occurred. */
+    readonly incidentCity: string;
+    /** The county where the incident occurred. */
+    readonly incidentCounty: string;
+    /** The state where the incident occurred. */
+    readonly incidentState: string;
+    /** Indicates if the report is a supplement. */
+    readonly isSupplement: boolean;
+    /** The identifier of the linked report. */
+    readonly linkReportIdentifier: string;
+    /** The identifier of the report. */
+    readonly reportIdentifier: string;
+    /** The status of the report. */
+    readonly status: ReportStatus;
+}

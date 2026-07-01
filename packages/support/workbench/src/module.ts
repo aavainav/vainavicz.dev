@@ -2,8 +2,12 @@ import { IReactConfiguration, ReactModule } from "@core/react";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import Workbench from "./components";
 import { IWorkbenchOptions } from "./options";
-import { IWorkbenchService, WorkbenchService } from "./services";
+import { IAlertService, AlertService } from "./services/alert";
+import { IFormService, FormService } from "./services/form";
+import { IModalService, ModalService } from "./services/modal";
+import { ISearchService, SearchService } from "./services/search";
 import { INavTabService, ITabPanePair, NavTabService } from "./services/nav-tab";
+import { IWorkbenchService, WorkbenchService } from "./services";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -22,7 +26,11 @@ export class WorkbenchModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
+        registration.register<IAlertService, AlertService>(IAlertService, AlertService);
+        registration.register<IFormService, FormService>(IFormService, FormService);
+        registration.register<IModalService, ModalService>(IModalService, ModalService);
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
+        registration.register<ISearchService, SearchService>(ISearchService, SearchService);
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 

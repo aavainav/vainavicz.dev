@@ -7,7 +7,7 @@ import { SearchModel } from "../models/search";
 interface ISearchProps {
     readonly title?: string;
     readonly subtitle?: string;
-    readonly model: SearchModel;
+    readonly model?: SearchModel;
 }
 
 export default function Search({ title, subtitle, model }: ISearchProps): React.JSX.Element {
@@ -16,7 +16,7 @@ export default function Search({ title, subtitle, model }: ISearchProps): React.
             <CFormInput 
                 id="report-search" 
                 placeholder="Report Identifier" 
-                value={model.reportIdentifier} 
+                value={model?.reportIdentifier} 
             />
         </CForm>
     );
