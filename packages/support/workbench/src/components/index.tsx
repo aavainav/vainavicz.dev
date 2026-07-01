@@ -7,6 +7,7 @@ import CPageHeader from "@core/ui/dist/components/page/page-header";
 import { IWorkbenchModel } from "../models";
 import { useService } from "@core/react";
 import { INavTabService } from "../services/nav-tab";
+import { Search } from "@support/search";
 
 interface IWorkbenchProps {
     model: IWorkbenchModel;
@@ -18,8 +19,9 @@ export default function Workbench({ model }: IWorkbenchProps) {
 
     return (
         <CContainer>
+            <Search />
             <CPage>
-                <CPageHeader title="Support" subtitle="Use the tabs below to "></CPageHeader>
+                <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>
                     <CNavTabs 
                         id="workbench-nav-tabs" 

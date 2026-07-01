@@ -20,7 +20,7 @@ export default class CTabPaneContent extends React.Component<ICTabPaneContentPro
         const { children } = this.props;
 
         return (
-            <div className="c-tab-pane__content">
+            <div className="c-tab-pane__content tab-content">
                 {children}
             </div>
         );

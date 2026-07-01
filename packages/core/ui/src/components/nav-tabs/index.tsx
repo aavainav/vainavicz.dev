@@ -57,26 +57,29 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
         const { id, style, pairs } = this.props;
         const { activeTabIndex } = this.state;
 
+        const tabs = pairs.map((pair) => pair.tab);
+        const panes = pairs.map((pair) => pair.pane);
+
         return (
             <ul id={id} className={`nav nav-${style}`} role="tablist">
-                {pairs.map((pair, index) => {
+                {tabs.map((tab, index) => {
                     return (
                         <CTab 
                             key={index}
-                            id={pair.tab.name} 
-                            title={pair.tab.title} 
-                            onSelect={(event) => this.handleTabSelect(index)}
+                            id={tab.name} 
+                            title={tab.title} 
+                            onSelect={() => this.handleTabSelect(index)}
                         />
                     );
                 })}
                 <CTabPaneContent>
-                    {pairs.map((pair, index) => {
+                    {panes.map((pane, index) => {
                         return (
                             <CTabPane key={index} active={activeTabIndex === index}>
                                 <React.Suspense fallback={<div>Loading...</div>}>
-                                    {React.createElement(pair.pane.component as React.ComponentType<any>, {
-                                        title: pair.pane.title,
-                                        subtitle: pair.pane.subtitle
+                                    {React.createElement(pane.component as React.ComponentType<any>, {
+                                        title: pane.title,
+                                        subtitle: pane.subtitle
                                     })}
                                 </React.Suspense>
                             </CTabPane>

@@ -17,6 +17,7 @@
         "@core/react": "1.0.0",
         "@core/ui": "1.0.0",
         "@shrub/core": "0.5.91",
+        "@support/search": "1.0.0",
         "zod": "4.3.6"
     }
 }
