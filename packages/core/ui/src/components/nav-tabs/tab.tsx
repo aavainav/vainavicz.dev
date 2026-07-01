@@ -2,16 +2,16 @@ import * as React from "react";
 
 interface ICTabProps {
     /** The unique identifier for the tab component. */
-    readonly id: string;
-    /** Whether the tab is currently active. Default is false. */
-    readonly active?: boolean;
+    readonly id: string; 
     /** The title of the tab. */
     readonly title: string;
     /** The icon for the tab. Optional. */
     readonly icon?: string;
     /** Whether the tab is disabled. Default is false. */
     readonly disabled?: boolean;
-    /** Triggered when the tab is selected. */
+    /** Whether the tab is currently active. */
+    readonly active?: boolean;
+    /** Callback when the tab is selected. */
     readonly onSelect?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
@@ -20,8 +20,8 @@ interface ICTabState {
 
 export default class CTab extends React.Component<ICTabProps, ICTabState> {
     static defaultProps = {
-        active: false,
         disabled: false,
+        active: false,
     };
 
     private handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -33,7 +33,7 @@ export default class CTab extends React.Component<ICTabProps, ICTabState> {
     };
 
     render() {
-        const { id, active, title, icon, disabled } = this.props;
+        const { id, title, icon, disabled, active } = this.props;
 
         return (
             <li className="c-tab nav-item">
