@@ -9,8 +9,8 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@core/react": "1.0.0",
-        "@core/ui": "1.0.0",
+        "@common/react": "1.0.0",
+        "@common/ui": "1.0.0",
         "@support/ethos": "1.0.0",
         "@support/south-carolina": "1.0.0",
         "@support/workbench": "1.0.0",

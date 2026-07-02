@@ -1,9 +1,9 @@
 import React from "react";
-import CForm from "@core/ui/dist/components/form";
-import CFormInput from "@core/ui/dist/components/form-input";
-import CPage from "@core/ui/dist/components/page";
-import CPageContent from "@core/ui/dist/components/page/page-content";
-import CPageHeader from "@core/ui/dist/components/page/page-header";
+import CForm from "@common/ui/dist/components/form";
+import CFormInput from "@common/ui/dist/components/form-input";
+import CPage from "@common/ui/dist/components/page";
+import CPageContent from "@common/ui/dist/components/page/page-content";
+import CPageHeader from "@common/ui/dist/components/page/page-header";
 
 interface ISouthCarolinaProps {
     readonly title?: string;

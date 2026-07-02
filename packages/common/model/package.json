@@ -1,5 +1,5 @@
 {
-    "name": "@core/model",
+    "name": "@common/model",
     "description": "This package contains the core model class for the application.",
     "version": "1.0.0",
     "private": true,

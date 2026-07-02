@@ -1,5 +1,5 @@
 import * as zod from "zod";
-import { createValidation, IModel, IModelValidation, Model } from "@core/model";
+import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
 export interface IWorkbench {
     readonly id: string;

@@ -1,4 +1,4 @@
-import { IReactConfiguration, ReactModule } from "@core/react";
+import { IReactConfiguration, ReactModule } from "@common/react";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import Workbench from "./components";
 import { IWorkbenchOptions } from "./options";

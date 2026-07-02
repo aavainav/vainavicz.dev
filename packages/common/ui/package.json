@@ -1,5 +1,5 @@
 {
-    "name": "@core/ui",
+    "name": "@common/ui",
     "description": "This package contains the core UI components for the application.",
     "version": "1.0.0",
     "private": true,

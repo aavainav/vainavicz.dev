@@ -1,10 +1,10 @@
 import * as React from "react";
-import { useService } from "@core/react";
-import CContainer from "@core/ui/dist/components/container";
-import CNavTabs from "@core/ui/dist/components/nav-tabs";
-import CPage from "@core/ui/dist/components/page";
-import CPageContent from "@core/ui/dist/components/page/page-content";
-import CPageHeader from "@core/ui/dist/components/page/page-header";
+import { useService } from "@common/react";
+import CContainer from "@common/ui/dist/components/container";
+import CNavTabs from "@common/ui/dist/components/nav-tabs";
+import CPage from "@common/ui/dist/components/page";
+import CPageContent from "@common/ui/dist/components/page/page-content";
+import CPageHeader from "@common/ui/dist/components/page/page-header";
 
 import ModalHost from "./modal-host";
 import Search from "./search";

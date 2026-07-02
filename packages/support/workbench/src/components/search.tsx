@@ -1,6 +1,6 @@
 import * as React from "react";
-import CForm from "@core/ui/dist/components/form";
-import CFormInput from "@core/ui/dist/components/form-input";
+import CForm from "@common/ui/dist/components/form";
+import CFormInput from "@common/ui/dist/components/form-input";
 
 import { SearchModel } from "../models/search";
 

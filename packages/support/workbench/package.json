@@ -13,10 +13,10 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "@core/event-emitter": "1.0.0",
-        "@core/model": "1.0.0",
-        "@core/react": "1.0.0",
-        "@core/ui": "1.0.0",
+        "@common/event-emitter": "1.0.0",
+        "@common/model": "1.0.0",
+        "@common/react": "1.0.0",
+        "@common/ui": "1.0.0",
         "@shrub/core": "0.5.91",
         "lodash.clonedeep": "^4.5.0",
         "lodash.includes": "^4.3.0",
