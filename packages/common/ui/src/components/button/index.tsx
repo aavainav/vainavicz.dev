@@ -1,8 +1,7 @@
 import * as React from "react";
 
 export type ButtonSize = "large" | "normal" | "small";
-export type ButtonStyle = "default" | "muted";
-export type ButtonType = "button" | "default" | "link" | "reset" | "submit";
+export type ButtonType = "button" | "reset" | "submit" | undefined;
 export type ButtonVariant = 
     "primary" | 
     "secondary" | 
@@ -24,10 +23,8 @@ export type ButtonVariant =
     "outline-dark";
 
 interface ICButtonProps {
-    /** The style of the button. */
-    readonly buttonStyle: ButtonStyle | string;
     /** The type of the button. */
-    readonly type: ButtonType | string;
+    readonly type: ButtonType;
     /** The variant of the button. */
     readonly variant: ButtonVariant | string;
     /** The size of the button. */
@@ -38,6 +35,8 @@ interface ICButtonProps {
     readonly link?: string;
     /** The text to be displayed inside the button. */
     readonly text?: string;
+    /** Click handler (React style). */
+    readonly onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
     /** Whether the button is disabled. */
     readonly disabled: boolean;
 }
@@ -47,7 +46,6 @@ interface ICButtonState {
 
 export default class CButton extends React.Component<ICButtonProps, ICButtonState> {
     static defaultProps: Partial<ICButtonProps> = {
-        buttonStyle: "default",
         type: "button",
         variant: "primary",
         size: "normal",
@@ -55,13 +53,17 @@ export default class CButton extends React.Component<ICButtonProps, ICButtonStat
     };
 
     render() {
-        const { buttonStyle, variant, size, icon, text, disabled } = this.props;
+        const { variant, size, icon, text, type, disabled, onClick } = this.props;
 
         return (
-            <div className={`c-button ${buttonStyle} ${variant} ${size} ${disabled ? "disabled" : ""}`}>
+            <button
+                type={type}
+                className={`c-button btn btn-${variant} ${size} ${disabled ? "disabled" : ""}`}
+                onClick={onClick}
+                disabled={disabled}>
                 {icon && <i className={`fa fa-${icon}`}></i>}
                 {text}
-            </div>
+            </button>
         );
     }
 }

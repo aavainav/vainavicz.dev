@@ -1,7 +1,7 @@
 import { IEvent, EventEmitter } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
 
-export const IAlertService = createService<IAlertService>("workbench.alert-service");
+export const IAlertService = createService<IAlertService>("workbench-alert-service");
 
 export interface IAlertService {
     readonly onShowAlert: IEvent<IWorkbenchAlert>;

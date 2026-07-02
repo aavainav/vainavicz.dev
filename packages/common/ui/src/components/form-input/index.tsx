@@ -59,12 +59,28 @@ interface ICFormInputProps {
     readonly type?: InputType;
     /** The value of the input element. */
     readonly value?: any;
+    /** Change handler for the input. */
+    readonly onChange?: (value: string) => void;
 }
 
 interface ICFormInputState {
+    /** The value of the input element. */
+    readonly value: any;
 }
 
 export default class CFormInput extends React.Component<ICFormInputProps, ICFormInputState> {
+    state: ICFormInputState = {
+        value: this.props.value ?? ""
+    };
+
+    private handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        event.preventDefault();
+        
+        const value = event.target.value;
+        this.setState({ value });
+        this.props.onChange?.(value);
+    };
+
     render() {
         return (
             <div>
@@ -76,8 +92,9 @@ export default class CFormInput extends React.Component<ICFormInputProps, ICForm
                     className="form-control"
                     placeholder={this.props.placeholder}
                     type={this.props.type} 
-                    value={this.props.value} 
-                    disabled={this.props.disabled} />
+                    value={this.state.value} 
+                    disabled={this.props.disabled}
+                    onChange={this.handleChange} />
             </div>
         );
     }

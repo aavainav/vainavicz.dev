@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useService } from "@common/react";
+import CButton from "@common/ui/dist/components/button";
 import CContainer from "@common/ui/dist/components/container";
 import CNavTabs from "@common/ui/dist/components/nav-tabs";
 import CPage from "@common/ui/dist/components/page";
@@ -8,7 +9,9 @@ import CPageHeader from "@common/ui/dist/components/page/page-header";
 
 import ModalHost from "./modal-host";
 import Search from "./search";
+
 import { IWorkbenchModel } from "../models";
+import { SearchModel } from "../models/search";
 import { INavTabService } from "../services/nav-tab";
 import { IModalService } from "../services/modal";
 
@@ -39,13 +42,11 @@ export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element
     return (
         <CContainer>
             <ModalHost />
-            <Search />
+            <Search model={SearchModel.create({ reportIdentifier: "" })} />
             <CPage>
                 <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>
-                    <button type="button" onClick={handleOpenModal} style={{ marginBottom: "1rem", padding: "0.5rem 0.9rem" }}>
-                        Open test modal
-                    </button>
+                    <CButton text="Open Modal" onClick={handleOpenModal} />
                     <CNavTabs 
                         id="workbench-nav-tabs" 
                         style="tabs"
