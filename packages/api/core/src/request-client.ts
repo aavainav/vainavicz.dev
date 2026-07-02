@@ -1,6 +1,29 @@
 import axios, { type ResponseType } from "axios";
 
 export type ResponseHeaders = { [key: string]: string | string[] | null };
+export type RequestErrorArgs = {
+    readonly code: RequestErrorCode;
+    readonly message: string;
+    readonly request: IRequest;
+    readonly response?: IResponse;
+    readonly data?: any;
+};
+
+/** Represents an error while attempting to make a request. */
+export enum RequestErrorCode {
+    /** Indicates that an invalid response was received. */
+    invalidResponse = "invalid-response",
+    /** Indicates that the response for a request returned an http error status. */
+    httpError = "http-error",
+	/** Indicates that a request failed due to an error in the request client. */
+    clientError = "client-error",
+    /** Indicates that the request could not be made because the network is currently unavailable. */
+    networkUnavailable = "network-unavailable",
+    /** Indicates that the request could not be made because the target service is currently unavailable. */
+	serviceUnavailable = "service-unavailable",    
+	/** A request has timed out while waiting for a response. */
+	timeout = "timeout"
+}
 
 export interface IRequestClient {
     readonly request: IRequestBuilder;
@@ -72,6 +95,29 @@ export function isExpectedStatus(request: IRequest, status: number): boolean {
     return Array.isArray(request.options.expectedStatus)
         ? request.options.expectedStatus.indexOf(status) > -1
         : request.options.expectedStatus(status);
+}
+
+export class RequestError extends Error {
+    private readonly __isRequestError = true;
+
+    readonly code: RequestErrorCode;
+    readonly request: IRequest;
+    readonly response?: IResponse;
+    readonly data?: any;
+
+    constructor(args: RequestErrorArgs) {
+        super(args.message);
+        Object.setPrototypeOf(this, RequestError.prototype);
+        this.name = "RequestError";
+        this.code = args.code;
+        this.request = args.request;
+        this.response = args.response;
+        this.data = args.data;
+    }
+
+    static isRequestError(err: Error): err is RequestError {
+        return (<RequestError>err).__isRequestError;
+    }
 }
 
 function toResponseHeaders(headers: unknown): ResponseHeaders {

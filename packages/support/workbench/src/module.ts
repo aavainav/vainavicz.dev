@@ -1,8 +1,11 @@
+import { EthosModule } from "@api/ethos";
 import { IReactConfiguration, ReactModule } from "@common/react";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+
 import Workbench from "./components";
 import { IWorkbenchOptions } from "./options";
 import { IAlertService, AlertService } from "./services/alert";
+import { ICacheService, CacheService } from "./services/cache";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
 import { ISearchService, SearchService } from "./services/search";
@@ -16,7 +19,10 @@ export interface IWorkbenchConfiguration {
 
 export class WorkbenchModule implements IModule {
     readonly name = "workbench";
-    readonly dependencies = [ReactModule];
+    readonly dependencies = [
+        EthosModule,
+        ReactModule
+    ];
 
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
@@ -27,6 +33,7 @@ export class WorkbenchModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAlertService, AlertService>(IAlertService, AlertService);
+        registration.register<ICacheService, CacheService>(ICacheService, CacheService);
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);

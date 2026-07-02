@@ -20,6 +20,7 @@ export default function ModalHost(): React.JSX.Element | null {
             showListener.remove();
             closeListener.remove();
         };
+        
     }, [modalService]);
 
     if (!modals.length) {
