@@ -23,25 +23,31 @@ export class SearchClientService implements ISearchClientService {
         @IClientService private readonly clientService: IClientService) {
     }
 
-    public async getReportByIdentifier<TData>(reportIdentifier: string): Promise<ISearchResult<TData>> {
-        const data = this.cacheService.get<TData>(reportIdentifier);
+    public async getReportByIdentifier<TData>(reportIdentifier: string): Promise<ISearchResult<TData>>  {
+        const data = this.cacheService.tryGet<TData>(reportIdentifier);
 
         if (data) {
-            return Promise.resolve({ 
+            return { 
                 success: true, 
                 data
-            });
+            };
         }
 
         return await this.clientService.get({ url: `/api/search/reports/${reportIdentifier}` })
             .then(result => {
                 if (!result.response || result.response.status !== 200) {
-                    return undefined;
+                    return {
+                        success: false,
+                        error: "not_found"
+                    };
                 }
 
                 // Cache the result for 1 minute. TODO: Make this configurable.
                 this.cacheService.set(reportIdentifier, result.response.data, 60 * 1000);
-                return result.response.data;
+                return {
+                    success: true,
+                    data: result.response.data
+                };
             });
     }
 }

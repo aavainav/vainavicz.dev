@@ -185,7 +185,7 @@ export class ClientService implements IClientService {
     }
 
     private absoluteUrl(url: string): string {
-        return new URL(url, this.options.apiUrl).href;
+        return new URL(url, this.options.ethosUrl).href;
     }
 
     private async request(options: IRequestOptions): Promise<IRequestResult> {
@@ -210,7 +210,6 @@ export class ClientService implements IClientService {
                     if (error.code === RequestErrorCode.networkUnavailable ||
                         error.code === RequestErrorCode.serviceUnavailable ||
                         error.code === RequestErrorCode.timeout) {
-                            // TODO: come up with a strategy for dealing with network issues
                             code = ResultCode.networkError;
                             this.alertService.showAlert({
                                 type: "danger",
