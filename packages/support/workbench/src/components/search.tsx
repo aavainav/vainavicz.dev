@@ -19,9 +19,7 @@ export default function Search({ title, subtitle, model }: ISearchProps): React.
 
     const handleSearch = async () => {   
         const response = await searchService.searchReport(reportIdentifier);
-        if (response) {
-            alert(`Report found: ${JSON.stringify(response)}`);
-        }
+        
     };
 
     return (

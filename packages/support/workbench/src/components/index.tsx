@@ -24,6 +24,8 @@ export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element
     const navTabService = useService<INavTabService>(INavTabService);
     const modalService = useService<IModalService>(IModalService);
 
+    const [workbenchModel, setWorkbenchModel] = React.useState(model);
+
     const handleOpenModal = () => {
         modalService.showModal({
             title: "Test modal",
