@@ -1,4 +1,4 @@
-import { RouteObject } from "react-router";
+import { createBrowserRouter, RouteObject } from "react-router";
 import { createConfig, createService, IModule, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 export const IReactRouterService = createService<IReactRouterService>("react-router-service");
@@ -11,8 +11,7 @@ export interface IReactRouterConfiguration {
 }
 
 export interface IReactRouterService {
-    /** A collection of routes used for the application. */
-    readonly routes: Array<RouteObject>;
+    readonly router: any;
 }
 
 export class ReactRouterModule implements IModule {
