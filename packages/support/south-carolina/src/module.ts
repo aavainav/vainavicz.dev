@@ -32,6 +32,6 @@ export class SouthCarolinaModule implements IModule {
                     subtitle: "Use this tab for South Carolina related support.",
                     component: lazy(() => import("./components"))
                 }
-        });
+            });
     }
 }

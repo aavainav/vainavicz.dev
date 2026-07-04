@@ -1,6 +1,8 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
+
+import { IEthosProps } from "./components";
 import { IEthosService, EthosService } from "./services";
 
 export class EthosModule implements IModule {
@@ -30,8 +32,9 @@ export class EthosModule implements IModule {
                 pane: {
                     title: "Ethos",
                     subtitle: "Use this tab for Ethos related support.",
-                    component: lazy(() => import("./components"))
+                    component: lazy(() => import("./components")),
+                    props: typeof IEthosProps
                 }
-        });
+            });
     }
 }

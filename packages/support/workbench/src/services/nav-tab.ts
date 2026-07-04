@@ -44,6 +44,8 @@ export interface IPane<TComponentType extends React.ComponentType<any>> {
     readonly subtitle: string;
     /** The component to display inside the pane for the nav tab. */
     readonly component: React.LazyExoticComponent<TComponentType>;
+    /** The props to pass to the pane component. */
+    readonly props?: React.ComponentProps<TComponentType>;
 }
 
 @Singleton

@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import { useService } from "@common/react";
 import CButton from "@common/ui/dist/components/button";
 import CContainer from "@common/ui/dist/components/container";
@@ -11,6 +11,7 @@ import ModalHost from "./modal-host";
 import Search from "./search";
 
 import { IWorkbenchModel } from "../models";
+import { ReportModel } from "../models/report";
 import { SearchModel } from "../models/search";
 import { INavTabService } from "../services/nav-tab";
 import { IModalService } from "../services/modal";
@@ -24,7 +25,7 @@ export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element
     const navTabService = useService<INavTabService>(INavTabService);
     const modalService = useService<IModalService>(IModalService);
 
-    const [workbenchModel, setWorkbenchModel] = React.useState(model);
+    const [currentReport, setCurrentReport] = useState<ReportModel | undefined>(undefined);
 
     const handleOpenModal = () => {
         modalService.showModal({
@@ -44,15 +45,19 @@ export default function Workbench({ model }: IWorkbenchProps): React.JSX.Element
     return (
         <CContainer>
             <ModalHost />
-            <Search model={SearchModel.create({ reportIdentifier: "" })} />
+            <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} />
             <CPage>
                 <CPageHeader title="Support" subtitle="Use the tabs below for ethos or state specific functionality."></CPageHeader>
                 <CPageContent>
                     <CButton text="Open Modal" onClick={handleOpenModal} />
-                    <CNavTabs 
-                        id="workbench-nav-tabs" 
-                        style="tabs"
-                        pairs={Array.from(navTabService.getTabs())} />
+                    {currentReport ? (
+                        <CNavTabs 
+                            id="workbench-nav-tabs" 
+                            style="tabs"
+                            pairs={Array.from(navTabService.getTabs())} />
+                    ) : (
+                        <h1>No report was found.</h1>
+                    )}
                 </CPageContent>
             </CPage>
         </CContainer>

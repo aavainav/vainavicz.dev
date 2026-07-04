@@ -37,6 +37,8 @@ interface ICPane<TComponentType extends React.ComponentType<any>> {
     readonly subtitle: string;
     /** The component to display inside the pane for the nav tab. */
     readonly component: React.LazyExoticComponent<TComponentType>;
+    /** The props to pass to the pane component. */
+    readonly props?: React.ComponentProps<TComponentType>;
 }
 
 interface ICNavTabsState {
@@ -79,7 +81,8 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
                                 <React.Suspense fallback={<div>Loading...</div>}>
                                     {React.createElement(pair.pane.component as React.ComponentType<any>, {
                                         title: pair.pane.title,
-                                        subtitle: pair.pane.subtitle
+                                        subtitle: pair.pane.subtitle,
+                                        ...(pair.pane.props ?? {})
                                     })}
                                 </React.Suspense>
                             </CTabPane>
