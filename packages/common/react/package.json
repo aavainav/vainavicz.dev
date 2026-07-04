@@ -1,6 +1,6 @@
 {
     "name": "@common/react",
-    "description": "A module that adds support for React based apps.",
+    "description": "A module that adds support for react based apps.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
@@ -15,6 +15,7 @@
     "dependencies": {
         "@shrub/core": "0.5.91",
         "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "react-dom": "19.2.7",
+        "react-router": "8.1.0"
     }
 }

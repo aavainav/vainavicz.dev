@@ -1,5 +1,6 @@
 import React, { createContext, useContext, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IService, IServiceCollection } from "@shrub/core";
 
 export const IReactConfiguration = createConfig<IReactConfiguration>();
@@ -63,11 +64,15 @@ export class ReactModule implements IModule {
         // Render the element after all dependencies have had a chance to configure.
         await next();
 
+        // TODO: Is there a way to make using routing configurable? Also, to not make this package dependant on react-router package?
+        // Right now we will just wrap the app component in <BrowserRouter>
         const root = createRoot(document.getElementById("root")!);
         root.render(
-            <StrictMode>
+            <StrictMode>       
                 <ServicesContext.Provider value={services}>
-                    {React.createElement(this.component, this.props)}
+                    <BrowserRouter useTransitions>
+                        {React.createElement(this.component, this.props)}
+                    </BrowserRouter>
                 </ServicesContext.Provider>
             </StrictMode>
         );
