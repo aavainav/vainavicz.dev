@@ -5,7 +5,7 @@ import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
 
 import { ReportModel, ReportStatus } from "../models/report";
-import { SearchModel } from "../models/search";
+import { SearchModel } from "../../../search/src/models/search";
 //import { ISearchService } from "../services/search";
 
 interface ISearchProps {

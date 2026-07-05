@@ -1,5 +1,8 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { EthosModule } from "@api/ethos";
-import { IReactConfiguration, ReactModule } from "@common/react";
+import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
+import { IReactRouterService, ReactRouterModule } from "@common/react-router";
+
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import Workbench from "./components";
@@ -9,10 +12,11 @@ import { ICacheService, CacheService } from "./services/cache";
 import { IClientService, ClientService } from "./services/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
-import { INavTabService, ITabPanePair, NavTabService } from "./services/nav-tab";
+import { INavTabService, ITabPanePair, NavTabService } from "../../report/src/services/nav-tab";
 import { ISearchService, SearchService } from "./services/search";
 import { ISearchClientService, SearchClientService } from "./services/search-client";
 import { IWorkbenchService, WorkbenchService } from "./services";
+import { createElement, StrictMode } from "react";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -23,7 +27,8 @@ export class WorkbenchModule implements IModule {
     readonly name = "workbench";
     readonly dependencies = [
         EthosModule,
-        ReactModule
+        ReactModule,
+        ReactRouterModule
     ];
 
     initialize(init: IModuleInitializer): void {
@@ -45,11 +50,18 @@ export class WorkbenchModule implements IModule {
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 
-    async configure({ config, next }: IModuleConfigurator): Promise<void> {
+    async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
         // allow other modules the ability to configure the workbench before attempting to render
         await next();
 
-        // render the workbench at the root of the react application.
-        config.get<IReactConfiguration>(IReactConfiguration).render(Workbench);
+        const routes = services.get<IReactRouterService>(IReactRouterService).routes;
+
+        // TODO: Pass props to workbench.
+        const workbench = createElement(Workbench);
+        const router = createElement(RouterProvider, { router: createBrowserRouter(routes) }, workbench);
+        const servicesProvider = createElement(ServicesContext.Provider, { value: services }, router);
+        const app = createElement(StrictMode, undefined, servicesProvider);
+
+        config.get<IReactConfiguration>(IReactConfiguration).render(app);
     }   
 }

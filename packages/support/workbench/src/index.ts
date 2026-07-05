@@ -6,5 +6,5 @@ export { default as Workbench } from "./components";
 
 export * from "./models";
 export * from "./models/report";
-export * from "./models/search";
+export * from "../../search/src/models/search";
 export * from "./models/user";

@@ -12,8 +12,8 @@ import Search from "./search";
 
 import { IWorkbenchModel } from "../models";
 import { ReportModel } from "../models/report";
-import { SearchModel } from "../models/search";
-import { INavTabService } from "../services/nav-tab";
+import { SearchModel } from "../../../search/src/models/search";
+import { INavTabService } from "../../../report/src/services/nav-tab";
 import { IModalService } from "../services/modal";
 
 interface IWorkbenchProps {

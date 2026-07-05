@@ -1,5 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
-import { ISearchClientService } from "./search-client";
+import { ISearchClientService } from "./client";
 
 import { ISearch, SearchModel } from "../models/search";
 
