@@ -7,5 +7,5 @@
         "strictPropertyInitialization": false,
         "typeRoots": ["types"]
     },
-    "include": ["src", "types", "../report/src/services/nav-tab.ts", "../search/src/models/search.ts"]
+    "include": ["src", "types"]
 }

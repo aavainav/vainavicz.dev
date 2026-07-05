@@ -1,6 +1,5 @@
-import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
+import { WorkbenchModule } from "@support/workbench";
 import { IAgencyService, AgencyService } from "./services";
 
 export class AgencyModule implements IModule {
@@ -16,9 +15,9 @@ export class AgencyModule implements IModule {
     }
 
     configure({ config }: IModuleConfigurator): void {
-        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        //const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
 
-        workbench.registerTab(
+        /* workbench.registerTab(
             "south-carolina-tab",
             {
                 tab: {
@@ -32,6 +31,6 @@ export class AgencyModule implements IModule {
                     subtitle: "Use this tab for South Carolina related support.",
                     component: lazy(() => import("./components"))
                 }
-            });
+            }); */
     }
 }

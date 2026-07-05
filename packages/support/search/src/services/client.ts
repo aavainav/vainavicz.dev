@@ -1,7 +1,7 @@
 import { IEthosResponse, ISearchResult, ResponseMessage, ReportStatus } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 
-import { ICacheService } from "./cache";
+//import { ICacheService } from "./cache";
 //import { IClientService } from "./client";
 
 export const ISearchClientService = createService<ISearchClientService>("support-search-client-service");
@@ -13,14 +13,10 @@ export interface ISearchClientService {
 
 @Transient
 export class SearchClientService implements ISearchClientService {
-    constructor(
-        @ICacheService private readonly cacheService: ICacheService) {
-    }
-
     public async getReportByIdentifier(reportIdentifier: string): Promise<IEthosResponse<ISearchResult>>  {
-        const data = this.cacheService.tryGet<IEthosResponse<ISearchResult>>(reportIdentifier);
+        //const data = this.cacheService.tryGet<IEthosResponse<ISearchResult>>(reportIdentifier);
 
-        if (data) return data;
+        //if (data) return data;
         
         /* return await this.clientService.get({ url: `/api/search/reports/${reportIdentifier}` })
             .then(result => {
@@ -67,7 +63,7 @@ export class SearchClientService implements ISearchClientService {
             }
         };
 
-        this.cacheService.set(reportIdentifier, result, 60 * 1000);
+        //this.cacheService.set(reportIdentifier, result, 60 * 1000);
 
         return result;
     }

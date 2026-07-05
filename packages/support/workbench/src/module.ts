@@ -12,13 +12,12 @@ import { ICacheService, CacheService } from "./services/cache";
 import { IClientService, ClientService } from "./services/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
-import { INavTabService, ITabPanePair, NavTabService } from "../../report/src/services/nav-tab";
 import { IWorkbenchService, WorkbenchService } from "./services";
 import { createElement, StrictMode } from "react";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
-    registerTab(name: string, pair: ITabPanePair): void;
+    
 }
 
 export class WorkbenchModule implements IModule {
@@ -32,7 +31,7 @@ export class WorkbenchModule implements IModule {
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
         init.config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
-            registerTab: (name, pair) => services.get(INavTabService).registerTab(name, pair),
+            
         }));
     }
 
@@ -42,7 +41,6 @@ export class WorkbenchModule implements IModule {
         registration.register<IClientService, ClientService>(IClientService, ClientService);
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
-        registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 
