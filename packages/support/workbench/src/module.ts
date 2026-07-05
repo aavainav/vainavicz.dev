@@ -13,8 +13,6 @@ import { IClientService, ClientService } from "./services/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
 import { INavTabService, ITabPanePair, NavTabService } from "../../report/src/services/nav-tab";
-import { ISearchService, SearchService } from "./services/search";
-import { ISearchClientService, SearchClientService } from "./services/search-client";
 import { IWorkbenchService, WorkbenchService } from "./services";
 import { createElement, StrictMode } from "react";
 
@@ -45,8 +43,6 @@ export class WorkbenchModule implements IModule {
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
-        registration.register<ISearchService, SearchService>(ISearchService, SearchService);
-        registration.register<ISearchClientService, SearchClientService>(ISearchClientService, SearchClientService);
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 
