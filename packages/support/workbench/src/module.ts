@@ -1,4 +1,5 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createElement, StrictMode } from "react";
+import { RouterProvider } from "react-router";
 import { EthosModule } from "@api/ethos";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
@@ -8,16 +9,18 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 import Workbench from "./components";
 import { IWorkbenchOptions } from "./options";
 import { IAlertService, AlertService } from "./services/alert";
+import { IAreaService, IWorkbenchArea } from "./services/area";
 import { ICacheService, CacheService } from "./services/cache";
 import { IClientService, ClientService } from "./services/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
+import { INavigationRegistrationService, IWorkbenchRoute } from "./services/navigation";
 import { IWorkbenchService, WorkbenchService } from "./services";
-import { createElement, StrictMode } from "react";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
-    
+    registerArea(area: IWorkbenchArea): void;
+    registerRoute(route: IWorkbenchRoute): void;
 }
 
 export class WorkbenchModule implements IModule {
@@ -31,7 +34,8 @@ export class WorkbenchModule implements IModule {
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
         init.config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
-            
+            registerArea: area => services.get(IAreaService).registerArea(area),
+            registerRoute: route => services.get(INavigationRegistrationService).registerRoute(route)
         }));
     }
 
@@ -48,11 +52,11 @@ export class WorkbenchModule implements IModule {
         // allow other modules the ability to configure the workbench before attempting to render
         await next();
 
-        const routes = services.get<IReactRouterService>(IReactRouterService).routes;
+        const routerService = services.get<IReactRouterService>(IReactRouterService);
 
         // TODO: Pass props to workbench.
         const workbench = createElement(Workbench);
-        const router = createElement(RouterProvider, { router: createBrowserRouter(routes) }, workbench);
+        const router = createElement(RouterProvider, { router: routerService.router }, workbench);
         const servicesProvider = createElement(ServicesContext.Provider, { value: services }, router);
         const app = createElement(StrictMode, undefined, servicesProvider);
 

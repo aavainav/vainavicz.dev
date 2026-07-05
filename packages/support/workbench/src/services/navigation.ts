@@ -1,5 +1,5 @@
 import type { BaseRouteObject, LazyRouteFunction } from "react-router";
-import { DataRouteObject, To } from "react-router-dom";
+import { DataRouteObject, To } from "react-router";
 import { BrowserRouterType, IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
 
