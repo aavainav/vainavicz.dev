@@ -1,5 +1,5 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { WorkbenchModule } from "@support/workbench";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IReportService, ReportService } from "./services";
 
 export class ReportModule implements IModule {
@@ -15,5 +15,14 @@ export class ReportModule implements IModule {
     }
 
     configure({ config }: IModuleConfigurator): void {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerChildRoute(
+            "workbench",
+            {
+                id: "report",
+                path: "/report",
+                lazy: () => import("./components").then(m => ({ Component: m.default }))
+            }
+        )
     }
 }

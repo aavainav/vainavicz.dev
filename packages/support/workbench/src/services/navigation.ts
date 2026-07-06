@@ -8,12 +8,16 @@ export const INavigationRegistrationService = createService<INavigationRegistrat
 
 /** Defines the workbench navigation services used for routing. */
 export interface INavigationService {
+    /** Programmatically navigate to the desired path. */
     navigateTo(link: string | IWorkbenchNavigationLink): void;
 }
 
 /** Defines the workbench navigation route registration. */
 export interface INavigationRegistrationService {
+    /** Registers a route with the react module. This is mainly used for top level routes. If a route is a child, use `registerChildRoute()`. */
     registerRoute(route: IWorkbenchRoute): void;
+    /** Registers a child route for the provided name. The name should match the id for the top level route. */
+    registerChildRoute(name: string, route: IWorkbenchRoute): void;
 }
 
 /** The route object that is used for registering routes with workbench. */
@@ -51,11 +55,11 @@ export class NavigationService implements INavigationService, INavigationRegistr
     }
 
     registerRoute(route: IWorkbenchRoute): void {
-        this.routerService.addRoute({
-            id: route.id ?? crypto.randomUUID(),
-            path: route.path,
-            lazy: route.lazy
-        });
+        this.routerService.addRoute(route);
+    }
+
+    registerChildRoute(name: string, route: IWorkbenchRoute): void {
+        this.routerService.addChildRoute(name, route);
     }
 
     private asNavigationTo(link: IWorkbenchNavigationLink): To {

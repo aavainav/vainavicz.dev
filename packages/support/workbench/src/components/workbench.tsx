@@ -4,6 +4,7 @@ import { Outlet } from "react-router";
 import CContainer from "@common/ui/dist/components/container";
 
 import ModalHost from "./modal-host";
+import SideBar from "./side-bar";
 
 //import { IWorkbenchModel } from "../models";
 //import { IModalService } from "../services/modal";
@@ -34,11 +35,14 @@ export default function Workbench(): React.JSX.Element {
     }; */
 
     return (
-        <CContainer>
+        <div id="workbench">
             <ModalHost />
-            {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
-            <h1>Workbench</h1>
-            <Outlet></Outlet>
-        </CContainer>
+            <SideBar />
+            <CContainer>
+                {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
+                <h1>Workbench</h1>
+                <Outlet></Outlet>
+            </CContainer>
+        </div>
     );
 }

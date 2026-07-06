@@ -20,6 +20,7 @@ export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
     registerArea(area: IWorkbenchArea): void;
     registerRoute(route: IWorkbenchRoute): void;
+    registerChildRoute(name: string, route: IWorkbenchRoute): void;
 }
 
 /** Defines the workbench module. This module hosts and renders all the areas of the support app. */
@@ -35,7 +36,8 @@ export class WorkbenchModule implements IModule {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
         init.config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerArea: area => services.get(IAreaService).registerArea(area),
-            registerRoute: route => services.get(INavigationRegistrationService).registerRoute(route)
+            registerRoute: route => services.get(INavigationRegistrationService).registerRoute(route),
+            registerChildRoute: (name, route) => services.get(INavigationRegistrationService).registerChildRoute(name, route)
         }));
     }
 
@@ -52,19 +54,20 @@ export class WorkbenchModule implements IModule {
     }
 
     async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
+        const routerService = services.get<IReactRouterService>(IReactRouterService);
+
+        // We need to initialize the top level workbench route so that the modules can register their child routes.
+        const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
+        registration.registerRoute({ id: "workbench", path: "/", lazy: () => import("./components/workbench").then(m => ({ Component: m.default })) });
+        registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(m => ({ Component: m.default })) });
+
         // allow other modules the ability to configure the workbench before attempting to render.
         await next();
 
-        // Register a catch all 
-        const navigationService = services.get<INavigationRegistrationService>(INavigationRegistrationService);
-        navigationService.registerRoute({ id: "workbench", path: "/", lazy: () => import("./components/workbench").then(m => ({ Component: m.default })) });
-        navigationService.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(m => ({ Component: m.default })) });
-
         // We want to create the router instance after modules have had time to register their routes with the workbench.
         // This is because when initializing the react router, the router expects a non-empty array of routes, so we can't
-        // just initialize a router object with an empty array of routes and then patch them. We will just gather all the routes first 
-        // and then pass them into the router during creation.
-        const routerService = services.get<IReactRouterService>(IReactRouterService);
+        // just initialize a router object with an empty array and then patch them. We will just gather all the routes first 
+        // and then set them during creation.
         routerService.createRouter();
 
         // Programmatically wrap the workbench app component with the following two elements:
