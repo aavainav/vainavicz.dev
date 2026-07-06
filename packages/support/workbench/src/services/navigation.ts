@@ -1,5 +1,5 @@
 import type { BaseRouteObject, LazyRouteFunction } from "react-router";
-import { DataRouteObject, To } from "react-router";
+import { To } from "react-router";
 import { BrowserRouterType, IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
 
@@ -19,7 +19,7 @@ export interface INavigationRegistrationService {
 /** The route object that is used for registering routes with workbench. */
 export interface IWorkbenchRoute {
     /** An id for the route. In react router the DataRouteObject requires a unique id. */
-    readonly id: string;
+    readonly id?: string;
     /** A route path. */
     readonly path: string;
     /** 
@@ -46,16 +46,12 @@ export class NavigationService implements INavigationService, INavigationRegistr
         return this.routerService.router;
     }
 
-    get routes(): Array<DataRouteObject> {
-        return this.routerService.routes;
-    }
-
     navigateTo(link: string | IWorkbenchNavigationLink): void {
         this.router.navigate(typeof link === "string" ? link : this.asNavigationTo(link));
     }
 
     registerRoute(route: IWorkbenchRoute): void {
-        this.routerService.routes.push({
+        this.routerService.addRoute({
             id: route.id ?? crypto.randomUUID(),
             path: route.path,
             lazy: route.lazy
