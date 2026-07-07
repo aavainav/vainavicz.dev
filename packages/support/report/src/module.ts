@@ -26,7 +26,7 @@ export class ReportModule implements IModule {
                 icon: "bi-file-earmark-text",
                 title: "Report",
                 route: {
-                    path: "/report",
+                    path: "/report/:id?",
                     lazy: () => import("./components/").then(m => ({ Component: m.default }))
                 }
             }
@@ -40,7 +40,6 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Ethos",
                     subtitle: "Use this tab for ethos related report support.",
-                    // TODO: Is this the best way to do lazy loading?
                     component: lazy(() => import("./components/tabs/ethos"))
                 }
             }
@@ -53,7 +52,6 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "South Carolina",
                     subtitle: "Use this tab for South Carolina related report support.",
-                    // TODO: Is this the best way to do lazy loading?
                     component: lazy(() => import("./components/tabs/south-carolina"))
                 }
             }

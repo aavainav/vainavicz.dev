@@ -11,6 +11,8 @@ interface ICAsyncLoaderProps {
     readonly inject: boolean;
     /** The async operation to be executed. */
     readonly op: IAsyncOperation;
+    /** The content to be rendered inside the async-loader. */
+    readonly children?: React.ReactNode;
 }
 
 interface ICAsyncLoaderState {
@@ -32,9 +34,18 @@ export default class CAsyncLoader extends React.Component<ICAsyncLoaderProps, IC
         loading: false,
     };
 
-    load = async () => {
-        this.setState({ loading: true });
+    componentDidMount() {
+        this.load();
+    }
 
+    componentDidUpdate(prevProps: ICAsyncLoaderProps) {
+        if (prevProps.op !== this.props.op) {
+            this.load();
+        }
+    }
+
+    load = async () => {
+        this.setState({ loading: true, error: undefined });
         const { op } = this.props;
 
         op().then((result) => {
@@ -46,20 +57,31 @@ export default class CAsyncLoader extends React.Component<ICAsyncLoaderProps, IC
     }
 
     public render() {
-        const { inject } = this.props;
+        const { inject, children } = this.props;
         const { loading, result, error } = this.state;
-
-        this.load();
 
         if (loading) {
             return <div>Loading...</div>;
         }
 
-        return (
-            <div>
-                {error && <div>Error: {error.message}</div>}
-                {inject && result && <div>Result: {JSON.stringify(result)}</div>}
-            </div>
-        );
+        if (error) {
+            return <div>Error: {error.message || String(error)}</div>;
+        }
+
+        if (inject && result) {
+            return (
+                <div>
+                    {React.Children.map(children, child => {
+                        if (React.isValidElement(child)) {
+                            // This injects a prop named 'result' into child components.
+                            return React.cloneElement(child, { result } as any);
+                        }
+                        return child;
+                    })}
+                </div>
+            );
+        }
+
+        return <div>{children}</div>;
     }
 }

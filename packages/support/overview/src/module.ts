@@ -22,6 +22,7 @@ export class OverviewModule implements IModule {
             menu: {
                 icon: "bi-house",
                 title: "Overview",
+                order: 1,
                 route: {
                     index: true,
                     lazy: () => import("./components/").then(m => ({ Component: m.default }))

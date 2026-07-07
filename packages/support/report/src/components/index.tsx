@@ -1,31 +1,41 @@
 import React from "react";
+import { useParams } from "react-router";
 
-import CNavTab from "@common/ui/dist/components/nav-tabs";
-import CPage from "@common/ui/dist/components/page";
-import CPageContent from "@common/ui/dist/components/page/page-content";
-import CPageHeader from "@common/ui/dist/components/page/page-header";
 import { useService } from "@common/react";
-import { INavTabService } from "../services/nav-tab";
+import CAsyncLoader, { IAsyncOperation } from "@common/ui/dist/components/async-loader";
 
-/* interface IReportProps {
-    readonly title?: string;
-    readonly subtitle?: string;
-    readonly currentReport: ReportModel;
-} */
+import { ReportModel } from "../models";
+import { IReportClientService } from "../services/client";
+import ReportDetails from "./report-details";
 
-export default function Report(): React.JSX.Element {
-    const navTabService = useService<INavTabService>(INavTabService);
+type IReportParams = {
+    readonly reportIdentifier: string;
+}
+
+function loadReport(client: IReportClientService, id: string): IAsyncOperation {
+    return async () => {
+        const report = await client.getReportByIdentifier(id);
+        
+        if (report) return ReportModel.create();
+        else {
+            // TODO: redirect to 404?
+            return { };
+        } 
+    };
+}
+
+export default function ReportLoader(): React.JSX.Element | null {
+    const { reportIdentifier } = useParams<IReportParams>();
+    const clientService = useService<IReportClientService>(IReportClientService);
+
+    // TODO: return a search component if the route doesn't include an id.
+    if (!reportIdentifier) {
+        return null;
+    }
 
     return (
-        <CPage>
-            <CPageHeader title="Report" subtitle="Use this page for any report related support." />
-            <CPageContent>
-                <CNavTab 
-                    id="workbench-nav-tabs"
-                    style="tabs"
-                    pairs={Array.from(navTabService.getTabs())}
-                />
-            </CPageContent>
-        </CPage>
+        <CAsyncLoader op={loadReport(clientService, reportIdentifier)}>
+            <ReportDetails />
+        </CAsyncLoader>
     );
 }
