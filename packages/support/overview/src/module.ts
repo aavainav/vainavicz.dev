@@ -1,5 +1,5 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { WorkbenchModule } from "@support/workbench";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IOverviewService, OverviewService } from "./services";
 
 export class OverviewModule implements IModule {
@@ -15,5 +15,17 @@ export class OverviewModule implements IModule {
     }
 
     configure({ config }: IModuleConfigurator): void {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerArea({
+            name: "overview",
+            title: "Overview",
+            menu: {
+                title: "Overview",
+                route: {
+                    index: true,
+                    lazy: () => import("./components/").then(m => ({ Component: m.default }))
+                }
+            }
+        });
     }
 }

@@ -22,13 +22,15 @@ export interface INavigationRegistrationService {
 
 /** The route object that is used for registering routes with workbench. */
 export interface IWorkbenchRoute {
-    /** An id for the route. In react router the DataRouteObject requires a unique id. */
+    /** An optional id for the route. */
     readonly id?: string;
     /** A route path. */
-    readonly path: string;
+    readonly path?: string;
+    /** Whether this is an index route. */
+    readonly index?: boolean;
     /** 
-     * Lazily resolves the route definition when the route is first matched.
-     * Should return route props like `Component`, `element`, `loader`, `errorElement`, etc.
+     * A function that returns a promise that resolves to the route object.
+     * Used for code-splitting routes.
      */
     readonly lazy: LazyRouteFunction<BaseRouteObject>;
 }
@@ -55,10 +57,14 @@ export class NavigationService implements INavigationService, INavigationRegistr
     }
 
     registerRoute(route: IWorkbenchRoute): void {
+        this.validateRoute(route);
+
         this.routerService.addRoute(route);
     }
 
     registerChildRoute(name: string, route: IWorkbenchRoute): void {
+        this.validateRoute(route);
+
         this.routerService.addChildRoute(name, route);
     }
 
@@ -67,6 +73,13 @@ export class NavigationService implements INavigationService, INavigationRegistr
             pathname: link.path,
             hash: link.hash,
             search: undefined
+        }
+    }
+
+    private validateRoute(route: IWorkbenchRoute): void {
+        // These properties need to be optional but we need at least one to be populated for the route to work properly.
+        if (!route.index && !route.path) {
+            throw new Error("A route index or path is required for registering a route.");
         }
     }
 }

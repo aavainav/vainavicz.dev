@@ -18,8 +18,19 @@ import { IWorkbenchService, WorkbenchService } from "./services";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
+    /** 
+     * Registers an area as a child route of the workbench, and any child routes of the area being registered. 
+     * For example, the `report` module would be an area registered as a child route under the `workbench` module.
+     * The `workbench` is a top level route registered to `/` and the `report` module would be a child route registered
+     * to `/report` and then any route with props `/report/:id`.
+     */
     registerArea(area: IWorkbenchArea): void;
+    /** Registers a top level route, along with any nested routes set with the top level route. */
     registerRoute(route: IWorkbenchRoute): void;
+    /**
+     * Registers a child route for the specified parent route. The name is the id of the parent route. 
+     * For example, the `workbench` route is register with the id of `id: "workbench"`. Then when registering a child route you would pass in `workbench` as the name.
+     */
     registerChildRoute(name: string, route: IWorkbenchRoute): void;
 }
 

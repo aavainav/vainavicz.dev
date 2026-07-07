@@ -1,6 +1,6 @@
 import kebabCase from "lodash.kebabcase";
 import { createService, Singleton } from "@shrub/core";
-import { IWorkbenchRoute } from "./navigation";
+import { INavigationRegistrationService, IWorkbenchRoute } from "./navigation";
 
 export const IAreaService = createService<IAreaService>("workbench-area-service");
 
@@ -31,7 +31,7 @@ export interface IWorkbenchMenu {
     /** The title for the menu. */
     readonly title: string;
     /** An icon name for the menu. */
-    readonly icon: string;
+    readonly icon?: string;
     /** A route for the menu. */
     readonly route: IWorkbenchRoute;
     /** Optional set of menu items. */
@@ -67,6 +67,10 @@ export interface IWorkbenchMenuItemGroup {
 export class AreaService implements IAreaService {
     private readonly areas: Map<string, IWorkbenchArea> = new Map<string, IWorkbenchArea>();
 
+    constructor(
+        @INavigationRegistrationService private readonly navigationRegistrationService: INavigationRegistrationService) { 
+    }
+
     getMenus(): IWorkbenchMenu[] {
         throw new Error("Method not implemented.");
     }
@@ -84,6 +88,18 @@ export class AreaService implements IAreaService {
         if (this.areas.has(area.name)) {
             throw new Error(`An area has already been registered with the name: (${area.name}).`);
         }
+
+        // TODO: Construct the whole route tree from the workbench area object and then register it with the navigation service.
+        // Also, do not hardcore workbench.
+        this.navigationRegistrationService.registerChildRoute("workbench", area.menu.route);
+
+        /* if (area.menu.items) {
+            area.menu.items.forEach(group => group.items.forEach(item => {
+                if (item) {
+                    this.navigationRegistrationService.registerChildRoute("workbench", item.route);
+                }
+            }));
+        } */
 
         this.areas.set(area.name, area);
     }

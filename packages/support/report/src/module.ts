@@ -16,13 +16,16 @@ export class ReportModule implements IModule {
 
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
-        workbench.registerChildRoute(
-            "workbench",
-            {
-                id: "report",
-                path: "/report",
-                lazy: () => import("./components").then(m => ({ Component: m.default }))
+        workbench.registerArea({
+            name: "report",
+            title: "Report",
+            menu: {
+                title: "Report",
+                route: {
+                    path: "/report",
+                    lazy: () => import("./components/").then(m => ({ Component: m.default }))
+                }
             }
-        )
+        });
     }
 }
