@@ -54,7 +54,6 @@ export default function Workbench(): React.JSX.Element {
             <CSidebar items={getItems()} />
             <CContainer>
                 {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
-                <h1>Workbench</h1>
                 <Outlet></Outlet>
             </CContainer>
         </div>

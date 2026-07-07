@@ -13,13 +13,13 @@ export interface IEthosProps {
     readonly currentReport: ReportModel;
 }
 
-export default function Ethos({ title, subtitle, currentReport }: IEthosProps): React.JSX.Element {
+export default function Ethos(): React.JSX.Element {
     return (
         <CPage>
-            <CPageHeader title={title} subtitle={subtitle} />
+            <CPageHeader title="TODO" subtitle="PASS PROPS THROUGH" />
             <CPageContent>
                 <CForm>
-                    <CFormInput id="formId" label="Report Identifier" value={currentReport.uniqueIdentifier} />
+                    <CFormInput id="formId" label="Report Identifier" />
                 </CForm>
             </CPageContent>
         </CPage>
