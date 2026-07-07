@@ -9,7 +9,8 @@ import { IReportClientService } from "../services/client";
 import ReportDetails from "./report-details";
 
 type IReportParams = {
-    readonly reportIdentifier: string;
+    /** The report identifier, this is usually the ticket number, crash report number etc. */
+    readonly id: string;
 }
 
 function loadReport(client: IReportClientService, id: string): IAsyncOperation {
@@ -25,16 +26,16 @@ function loadReport(client: IReportClientService, id: string): IAsyncOperation {
 }
 
 export default function ReportLoader(): React.JSX.Element | null {
-    const { reportIdentifier } = useParams<IReportParams>();
+    const { id } = useParams<IReportParams>();
     const clientService = useService<IReportClientService>(IReportClientService);
 
-    // TODO: return a search component if the route doesn't include an id.
-    if (!reportIdentifier) {
-        return null;
+    // TODO: return a search component if the route doesn't include an id OR just return a message saying report id is required in the url?
+    if (!id) {
+        return (<p>A report identifier is required to search through the url, e.g `/report/1234`</p>);
     }
 
     return (
-        <CAsyncLoader op={loadReport(clientService, reportIdentifier)}>
+        <CAsyncLoader op={loadReport(clientService, id)}>
             <ReportDetails />
         </CAsyncLoader>
     );
