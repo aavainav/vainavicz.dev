@@ -20,6 +20,7 @@ export class OverviewModule implements IModule {
             name: "overview",
             title: "Overview",
             menu: {
+                icon: "bi-house",
                 title: "Overview",
                 route: {
                     index: true,

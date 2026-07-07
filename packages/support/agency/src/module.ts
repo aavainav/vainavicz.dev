@@ -1,5 +1,5 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { WorkbenchModule } from "@support/workbench";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IAgencyService, AgencyService } from "./services";
 
 export class AgencyModule implements IModule {
@@ -15,22 +15,18 @@ export class AgencyModule implements IModule {
     }
 
     configure({ config }: IModuleConfigurator): void {
-        //const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
-
-        /* workbench.registerTab(
-            "south-carolina-tab",
-            {
-                tab: {
-                    name: "south-carolina",
-                    title: "SC",
-                    // TODO: Default this in the nav tab service.
-                    disabled: false,
-                },
-                pane: {
-                    title: "South Carolina",
-                    subtitle: "Use this tab for South Carolina related support.",
-                    component: lazy(() => import("./components"))
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerArea({
+            name: "agency",
+            title: "Agency",
+            menu: {
+                icon: "bi-buildings",
+                title: "Agency",
+                route: {
+                    path: "/agency",
+                    lazy: () => import("./components/").then(m => ({ Component: m.default }))
                 }
-            }); */
+            }
+        });
     }
 }

@@ -1,5 +1,5 @@
-import { IModule, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { WorkbenchModule } from "@support/workbench";
+import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { ITicketNumberService, TicketNumberService } from "./services";
 
 export class TicketNumberModule implements IModule {
@@ -12,5 +12,21 @@ export class TicketNumberModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<ITicketNumberService, TicketNumberService>(ITicketNumberService, TicketNumberService);
+    }
+
+    configure({ config }: IModuleConfigurator): void {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerArea({
+            name: "ticket-number",
+            title: "Ticket Number",
+            menu: {
+                icon: "bi-buildings",
+                title: "Ticket Number",
+                route: {
+                    path: "/ticket-number",
+                    lazy: () => import("./components/").then(m => ({ Component: m.default }))
+                }
+            }
+        });
     }
 }

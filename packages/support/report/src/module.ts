@@ -20,6 +20,7 @@ export class ReportModule implements IModule {
             name: "report",
             title: "Report",
             menu: {
+                icon: "bi-file-earmark-text",
                 title: "Report",
                 route: {
                     path: "/report",

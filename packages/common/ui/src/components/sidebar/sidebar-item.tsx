@@ -26,7 +26,7 @@ export default class CCSidebarItem extends React.Component<ICSidebarItemProps, I
 
         return (
             <div className="c-sidebar-item">
-                {item.icon && (<i className={item.icon} />)} 
+                {item.icon && (<i className={`bi ${item.icon}`} />)} 
                 <NavLink className="c-sidebar-item-link" to={item.path}>{item.label && (item.label)}</NavLink>
             </div>
         );

@@ -39,7 +39,6 @@ export default function Workbench(): React.JSX.Element {
 
     const getItems = (): Array<ICSidebarItem> => {
         const items = areaService.getMenus()
-            .filter(menu => menu.href || menu.route?.path)
             .map(menu => ({
                 icon: menu.icon,
                 label: menu.title,
