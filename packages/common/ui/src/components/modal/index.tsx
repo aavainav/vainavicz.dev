@@ -80,6 +80,7 @@ const CModal = React.forwardRef<ICModal, ICModalProps>((props, ref) => {
         props.onClose?.();
     };
 
+    // TODO: clean up the styling on the html elements.
     return (
         <div
             role="presentation"

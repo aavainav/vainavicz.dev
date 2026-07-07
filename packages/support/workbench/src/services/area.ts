@@ -63,6 +63,17 @@ export interface IWorkbenchMenuItemGroup {
     readonly items: IWorkbenchMenuItem[];
 }
 
+interface IOrderable {
+    readonly order?: number;
+}
+
+const orderComparer = (lhs: IOrderable, rhs: IOrderable): number => {
+    const left = lhs.order ?? Infinity;
+    const right = rhs.order ?? Infinity;
+    
+    return left - right;
+};
+
 @Singleton
 export class AreaService implements IAreaService {
     private readonly areas: Map<string, IWorkbenchArea> = new Map<string, IWorkbenchArea>();
@@ -71,8 +82,15 @@ export class AreaService implements IAreaService {
         @INavigationRegistrationService private readonly navigationRegistrationService: INavigationRegistrationService) { 
     }
 
-    getMenus(): IWorkbenchMenu[] {
-        throw new Error("Method not implemented.");
+    getMenus(): Array<IWorkbenchMenu> {
+        const menus: Array<IWorkbenchMenu> = []; 
+
+        for (const kvp of this.areas) {
+            menus.push(kvp[1].menu);
+        }
+
+        menus.sort(orderComparer);
+        return menus;
     }
 
     getArea(name: string): IWorkbenchArea | undefined {

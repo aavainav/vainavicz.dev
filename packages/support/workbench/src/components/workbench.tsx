@@ -1,12 +1,14 @@
 import React from "react";
 import { Outlet } from "react-router";
-//import { useService } from "@common/react";
+import { useService } from "@common/react";
 import CContainer from "@common/ui/dist/components/container";
+import CSidebar from "@common/ui/dist/components/sidebar";
 
 import ModalHost from "./modal-host";
-import SideBar from "./side-bar";
 
 //import { IWorkbenchModel } from "../models";
+import { IAreaService } from "../services/area";
+import { ICSidebarItem } from "@common/ui/dist/components/sidebar/sidebar-item";
 //import { IModalService } from "../services/modal";
 
 /* interface IWorkbenchProps {
@@ -15,6 +17,7 @@ import SideBar from "./side-bar";
 
 /** The workbench component */
 export default function Workbench(): React.JSX.Element {
+    const areaService = useService<IAreaService>(IAreaService);
     //const modalService = useService<IModalService>(IModalService);
 
     //const [currentReport, setCurrentReport] = useState<ReportModel | undefined>(undefined);
@@ -34,10 +37,22 @@ export default function Workbench(): React.JSX.Element {
         });
     }; */
 
+    const getItems = (): Array<ICSidebarItem> => {
+        const items = areaService.getMenus()
+            .filter(menu => menu.href || menu.route?.path)
+            .map(menu => ({
+                icon: menu.icon,
+                label: menu.title,
+                path: (menu.href || menu.route?.path)! 
+            }));
+
+        return items;
+    };
+
     return (
-        <div id="workbench">
+        <div id="workbench" className="d-flex flex-row">
             <ModalHost />
-            <SideBar />
+            <CSidebar items={getItems()} />
             <CContainer>
                 {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
                 <h1>Workbench</h1>
