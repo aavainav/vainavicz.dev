@@ -14,20 +14,18 @@ $search-input-max-height: 200px;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 1050; // Aligns with Bootstrap's fixed-top/bottom z-index
+    z-index: 1050;
     padding: 2.5rem 1rem 1.5rem 1rem;
-    // Smooth gradient transition from page content to dark background
-    background: linear-gradient(to top, $search-input-bg-dark, $search-input-bg-dark 60%, transparent);
 }
 
 .search-input-input-pill {
     width: 100%;
-    max-width: 48rem; // Equivalent to max-w-3xl
+    max-width: 48rem;
     margin: 0 auto;
     background-color: $search-input-surface;
     border: 1px solid $search-input-border;
-    border-radius: 2rem; // Generous rounding for the pill shape
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175); // Bootstrap shadow-lg
+    border-radius: 2rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
     transition: border-color 0.2s ease-in-out;
 
     &:hover,
