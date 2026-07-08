@@ -10,7 +10,7 @@ export interface IFormInstance {
     readonly authorGroupId: number;
     readonly authorUser: IUser;
     /** The date and time when the form instance was created. */
-    readonly created: Date;
+    readonly created: string;
     readonly createdByUser: IUser;
     /** The form configuration id. */
     readonly formConfigurationId: number;
@@ -23,9 +23,9 @@ export interface IFormInstance {
     /** Indicates if the form instance is a supplement. */
     readonly isSupplement: boolean;
     /** The date and time when the form instance was last updated. */
-    readonly lastUpdated: Date;
+    readonly lastUpdated: string;
     /** The id of the user who last updated the form instance. */
-    readonly lastUpdatedBy: IUser;
+    readonly lastUpdatedByUser: IUser;
     readonly reviewerUser: IUser;
     readonly reviewerUserId: number;
     readonly serializedDate: string;

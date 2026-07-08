@@ -18,7 +18,7 @@ function loadReport(client: IReportClientService, id: string): IAsyncOperation {
         const response = await client.getReportByIdentifier(id);
         
         // TODO: handle if there was an error returned in the result.
-        if (response && response.result) return ReportModel.create(response.result);
+        if (response && response.payload) return ReportModel.create(response.payload);
         else {
             // TODO: redirect to 404?
             return { };

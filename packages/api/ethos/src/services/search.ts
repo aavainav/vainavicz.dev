@@ -18,7 +18,7 @@ export class SearchService implements ISearchService {
         return {
             status: 200,
             message: ResponseMessage.success,
-            result: {
+            payload: {
                 data: [
                     {
                         author: "Jane Doe",

@@ -13,23 +13,23 @@ export enum ResponseMessage {
 }
 
 /** The structure of an Ethos API response. */
-export interface IEthosResponse<TResult> {
+export interface IEthosResponse<TPayload> {
     /** The HTTP status code of the API response. */
     readonly status: number;
     /** A message describing the result of the API request. */
     readonly message: ResponseMessage;
     /** The result of the API request, if successful. */
-    readonly result?: TResult;
+    readonly payload?: TPayload;
     /** Error message(s), if the API request was not successful. */
     readonly errors?: string[];
 }
 
 /** Create a new Ethos API response object. */
-export function createResponse<TResult>(status: number, message: ResponseMessage, result?: TResult, errors?: string[]): IEthosResponse<TResult> {
+export function createResponse<TPayload>(status: number, message: ResponseMessage, payload?: TPayload, errors?: string[]): IEthosResponse<TPayload> {
     return {
         status,
         message,
-        result,
+        payload,
         errors
     };
 }
