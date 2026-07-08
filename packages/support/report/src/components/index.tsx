@@ -15,9 +15,10 @@ type IReportParams = {
 
 function loadReport(client: IReportClientService, id: string): IAsyncOperation {
     return async () => {
-        const report = await client.getReportByIdentifier(id);
+        const response = await client.getReportByIdentifier(id);
         
-        if (report) return ReportModel.create();
+        // TODO: handle if there was an error returned in the result.
+        if (response && response.result) return ReportModel.create(response.result);
         else {
             // TODO: redirect to 404?
             return { };

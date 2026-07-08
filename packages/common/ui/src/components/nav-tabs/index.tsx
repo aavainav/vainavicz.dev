@@ -12,6 +12,8 @@ interface ICNavTabsProps {
     readonly style: NavTabStyle;
     /** The collection of tab/pane pairs to display in the nav-tab. */
     readonly pairs: Array<ICNavTabPair>;
+    /** An optional props at the root of the component, which can be merged into the pane props. */
+    readonly props?: Record<string, any>;
 }
 
 interface ICNavTabPair {
@@ -56,7 +58,7 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
     };
 
     render() {
-        const { id, style, pairs } = this.props;
+        const { id, style, pairs, props } = this.props;
         const { activeTabIndex } = this.state;
 
         return (
@@ -76,13 +78,19 @@ export default class CNavTabs extends React.Component<ICNavTabsProps, ICNavTabsS
                 </ul>
                 <CTabPaneContent>
                     {pairs.map((pair, index) => {
+                        // merge the props from the navtab component along with the panes props.
+                        const mergedProps = {
+                            ...(pair.pane.props ?? {}),
+                            ...props
+                        };
+
                         return (
                             <CTabPane key={pair.tab.name} active={activeTabIndex === index}>
                                 <React.Suspense fallback={<div>Loading...</div>}>
                                     {React.createElement(pair.pane.component as React.ComponentType<any>, {
                                         title: pair.pane.title,
                                         subtitle: pair.pane.subtitle,
-                                        ...(pair.pane.props ?? {})
+                                        mergedProps
                                     })}
                                 </React.Suspense>
                             </CTabPane>

@@ -5,8 +5,8 @@ import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
 
-import { INavTabService } from "../services/nav-tab";
 import { ReportModel } from "../models";
+import { INavTabService } from "../services/nav-tab";
 
 interface IReportDetailsProps {
     readonly report?: ReportModel;
@@ -23,6 +23,7 @@ export default function ReportDetails({ report }: IReportDetailsProps): React.JS
                     id="workbench-nav-tabs"
                     style="tabs"
                     pairs={Array.from(navTabService.getTabs())}
+                    props={report}
                 />
             </CPageContent>
         </CPage>
