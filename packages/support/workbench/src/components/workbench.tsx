@@ -2,6 +2,7 @@ import React from "react";
 import { Outlet } from "react-router";
 import { useService } from "@common/react";
 import CContainer from "@common/ui/dist/components/container";
+import CSearchInput from "@common/ui/dist/components/search-input";
 import CSidebar from "@common/ui/dist/components/sidebar";
 
 import ModalHost from "./modal-host";
@@ -52,6 +53,7 @@ export default function Workbench(): React.JSX.Element {
         <div id="workbench" className="d-flex flex-row">
             <ModalHost />
             <CSidebar items={getItems()} />
+            <CSearchInput />
             <CContainer>
                 {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
                 <Outlet></Outlet>

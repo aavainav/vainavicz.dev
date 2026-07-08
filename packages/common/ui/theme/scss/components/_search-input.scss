@@ -1,0 +1,88 @@
+$search-input-bg-dark: #131314;
+$search-input-surface: #1e1f20;
+$search-input-border: #303132;
+$search-input-border-hover: #424344;
+$search-input-text: #e3e3e3;
+$search-input-placeholder: #8e9194;
+$search-input-icon-muted: #c4c7c5;
+$search-input-icon-active: #a8c7fa;
+$search-input-icon-disabled: #444746;
+$search-input-max-height: 200px;
+
+.search-input-sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050; // Aligns with Bootstrap's fixed-top/bottom z-index
+    padding: 2.5rem 1rem 1.5rem 1rem;
+    // Smooth gradient transition from page content to dark background
+    background: linear-gradient(to top, $search-input-bg-dark, $search-input-bg-dark 60%, transparent);
+}
+
+.search-input-input-pill {
+    width: 100%;
+    max-width: 48rem; // Equivalent to max-w-3xl
+    margin: 0 auto;
+    background-color: $search-input-surface;
+    border: 1px solid $search-input-border;
+    border-radius: 2rem; // Generous rounding for the pill shape
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175); // Bootstrap shadow-lg
+    transition: border-color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-within {
+        border-color: $search-input-border-hover;
+    }
+}
+
+.search-input-textarea {
+    background: transparent;
+    border: none;
+    color: $search-input-text;
+    resize: none;
+    max-height: $search-input-max-height;
+    overflow-y: auto;
+
+    &::placeholder {
+        color: $search-input-placeholder;
+        opacity: 1;
+    }
+
+    &:focus {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        color: $search-input-text;
+    }
+}
+
+.btn-search-input-icon {
+    color: $search-input-icon-muted;
+    border: none;
+    border-radius: 50%;
+    padding: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: $search-input-text;
+    }
+
+    &.btn-submit-active {
+        color: $search-input-icon-active;
+        
+        &:hover {
+        background-color: rgba(168, 199, 250, 0.1);
+        }
+    }
+
+    &:disabled {
+        color: $search-input-icon-disabled;
+        background-color: transparent;
+        cursor: not-allowed;
+    }
+}

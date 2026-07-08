@@ -173,8 +173,8 @@ export class ReportModel extends Model<IReport> implements IReportModel {
         };
     }
 
-    static create(options?: ICreateReportOptions): ReportModel | null {
-        return null;
+    static create(options?: ICreateReportOptions): ReportModel | any {
+        return {};
     }
 
     protected getValidation(): IModelValidation<IReport, this> {
