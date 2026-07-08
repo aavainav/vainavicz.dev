@@ -10,16 +10,14 @@ interface ICSearchInputProps {
     readonly rows: number;
     /** The value of the textarea component. */
     readonly value: string;
+    /** The function be called when a value has changed. */
+    onValueChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
 interface ICSearchInputState {
 }
 
 export default class CSearchInput extends React.Component<ICSearchInputProps, ICSearchInputState> {
-    private onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        this.setState({ value: event.target.value });
-    };
-
     private onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
@@ -39,7 +37,7 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
     };
 
     render() {
-        const { id, placeholder, rows, value } = this.props;
+        const { id, placeholder, rows, value, onValueChange } = this.props;
         const isEmpty = value === "";
 
         return (
@@ -54,7 +52,7 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
                                 rows={rows}
                                 value={value}
                                 onKeyDown={this.onKeyDown}
-                                onValueChange={this.onValueChange}
+                                onValueChange={onValueChange}
                             />
                         </div>
 

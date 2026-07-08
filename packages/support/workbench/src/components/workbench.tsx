@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Outlet } from "react-router";
 import { useService } from "@common/react";
 import CContainer from "@common/ui/dist/components/container";
@@ -7,18 +7,18 @@ import CSidebar from "@common/ui/dist/components/sidebar";
 
 import ModalHost from "./modal-host";
 
-//import { IWorkbenchModel } from "../models";
 import { IAreaService } from "../services/area";
-import { ICSidebarItem } from "@common/ui/dist/components/sidebar/sidebar-item";
 //import { IModalService } from "../services/modal";
 
-/* interface IWorkbenchProps {
-    model: IWorkbenchModel;
-} */
+interface IWorkbenchState {
+    /** The search value used to find the currently supported item in the workbench. */
+    searchValue: string;
+}
 
 /** The workbench component */
 export default function Workbench(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
+    const [workbenchState, setWorkbenchState] = useState<IWorkbenchState>({ searchValue: "" });
     //const modalService = useService<IModalService>(IModalService);
 
     //const [currentReport, setCurrentReport] = useState<ReportModel | undefined>(undefined);
@@ -49,13 +49,22 @@ export default function Workbench(): React.JSX.Element {
         return items;
     };
 
+    const onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+        setWorkbenchState({ searchValue: event.target.value });
+    };
+
     return (
         <div id="workbench" className="d-flex flex-row">
             <ModalHost />
             <CSidebar items={getItems()} />
-            <CSearchInput />
+            <CSearchInput
+                id="workbench-search-input"
+                placeholder="Search..."
+                rows={1}
+                value={workbenchState.searchValue}
+                onValueChange={onValueChange}
+            />
             <CContainer>
-                {/* <Search model={SearchModel.create({ reportIdentifier: "" })} setCurrentReport={setCurrentReport} /> */}
                 <Outlet></Outlet>
             </CContainer>
         </div>
