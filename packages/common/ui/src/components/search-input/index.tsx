@@ -10,6 +10,11 @@ interface ICSearchInputProps {
     readonly rows: number;
     /** The value of the textarea component. */
     readonly value: string;
+
+    /** The function to be called when a key has been pressed down on the keyboard. */
+    onKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => void;
+    /** The function to be called when submitting the search value. */
+    onSubmit: (event?: React.SubmitEvent<HTMLFormElement>) => void;
     /** The function be called when a value has changed. */
     onValueChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
@@ -18,32 +23,14 @@ interface ICSearchInputState {
 }
 
 export default class CSearchInput extends React.Component<ICSearchInputProps, ICSearchInputState> {
-    private onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        if (event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-
-            this.onSubmit();
-        }
-    };
-
-    private onSubmit = (event?: React.SubmitEvent<HTMLFormElement>) => {
-        if (event) event.preventDefault();
-        
-        const { value } = this.props;
-        
-        if (!value.trim()) return;
-        
-        this.setState({ value: "" });
-    };
-
     render() {
-        const { id, placeholder, rows, value, onValueChange } = this.props;
+        const { id, placeholder, rows, value, onKeyDown, onSubmit, onValueChange } = this.props;
         const isEmpty = value === "";
 
         return (
             <div className="search-input-sticky-footer d-flex justify-content-center">
                 <div className="search-input-input-pill w-100">
-                    <form onSubmit={this.onSubmit} className="d-flex flex-column p-2 ps-4 pe-3">
+                    <form onSubmit={onSubmit} className="d-flex flex-column p-2 ps-4 pe-3">
                         
                         <div className="d-flex align-items-start w-100">
                             <CTextArea
@@ -51,7 +38,7 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
                                 placeholder={placeholder}
                                 rows={rows}
                                 value={value}
-                                onKeyDown={this.onKeyDown}
+                                onKeyDown={onKeyDown}
                                 onValueChange={onValueChange}
                             />
                         </div>

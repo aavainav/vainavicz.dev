@@ -38,7 +38,8 @@ export default function Workbench(): React.JSX.Element {
         });
     }; */
 
-    const getItems = (): Array<ICSidebarItem> => {
+    // TODO: create a type for the returned items.
+    const getItems = (): Array<any> => {
         const items = areaService.getMenus()
             .map(menu => ({
                 icon: menu.icon,
@@ -47,6 +48,24 @@ export default function Workbench(): React.JSX.Element {
             }));
 
         return items;
+    };
+
+    const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+
+            onSubmit();
+        }
+    };
+
+    const onSubmit = (event?: React.SubmitEvent<HTMLFormElement>) => {
+        if (event) event.preventDefault();
+        
+        const value = workbenchState.searchValue;
+        
+        if (!value.trim()) return;
+        
+        setWorkbenchState({ searchValue: "" });
     };
 
     const onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -62,6 +81,8 @@ export default function Workbench(): React.JSX.Element {
                 placeholder="Search..."
                 rows={1}
                 value={workbenchState.searchValue}
+                onKeyDown={onKeyDown}
+                onSubmit={onSubmit}
                 onValueChange={onValueChange}
             />
             <CContainer>

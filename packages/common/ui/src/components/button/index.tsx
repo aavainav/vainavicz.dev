@@ -35,10 +35,10 @@ interface ICButtonProps {
     readonly link?: string;
     /** The text to be displayed inside the button. */
     readonly text?: string;
-    /** Click handler (React style). */
-    readonly onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
     /** Whether the button is disabled. */
     readonly disabled: boolean;
+    /** The button on click handler. */
+    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 interface ICButtonState {

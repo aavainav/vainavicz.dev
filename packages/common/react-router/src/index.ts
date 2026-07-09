@@ -45,7 +45,7 @@ export class ReactRouterModule implements IModule {
                     if (!route) throw new Error(`No top level route could be found for key: ${name} in the route collection.`);
 
                     if (route.index) {
-                        throw new Error(`Cannot add a child route to index route.`);
+                        throw new Error(`Cannot add a child route to an index route.`);
                     }
 
                     const updatedRoute: RouteObject = {
