@@ -23,6 +23,8 @@ export type ButtonVariant =
     "outline-dark";
 
 interface ICButtonProps {
+    /** The unique identifier used for the dropdown. */
+    readonly id: string;
     /** The type of the button. */
     readonly type: ButtonType;
     /** The variant of the button. */
@@ -44,6 +46,7 @@ interface ICButtonProps {
 interface ICButtonState {
 }
 
+/** Defines the button component. */
 export default class CButton extends React.Component<ICButtonProps, ICButtonState> {
     static defaultProps: Partial<ICButtonProps> = {
         type: "button",
@@ -53,10 +56,11 @@ export default class CButton extends React.Component<ICButtonProps, ICButtonStat
     };
 
     render() {
-        const { variant, size, icon, text, type, disabled, onClick } = this.props;
+        const { id, variant, size, icon, text, type, disabled, onClick } = this.props;
 
         return (
             <button
+                id={id}
                 type={type}
                 className={`c-button btn btn-${variant} ${size} ${disabled ? "disabled" : ""}`}
                 onClick={onClick}

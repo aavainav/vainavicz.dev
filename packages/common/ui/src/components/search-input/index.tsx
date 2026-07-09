@@ -1,4 +1,6 @@
 import * as React from "react";
+import CDropdown from "../dropdown/dropdown";
+import { ICDropdownItem } from "../dropdown/dropdown-item";
 import CTextArea from "../form-textarea";
 
 interface ICSearchInputProps {
@@ -20,11 +22,20 @@ interface ICSearchInputProps {
 }
 
 interface ICSearchInputState {
+    selectedItem: ICDropdownItem<any>;
 }
 
 export default class CSearchInput extends React.Component<ICSearchInputProps, ICSearchInputState> {
+    state: ICSearchInputState = {
+        selectedItem: {
+            name: "Report",
+            value: ""
+        }
+    };
+
     render() {
         const { id, placeholder, rows, value, onKeyDown, onSubmit, onValueChange } = this.props;
+        const { selectedItem } = this.state;
         const isEmpty = value === "";
 
         return (
@@ -34,7 +45,7 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
                         
                         <div className="d-flex align-items-start w-100">
                             <CTextArea
-                                id={id}
+                                id={`search-input-textarea-${id}`}
                                 placeholder={placeholder}
                                 rows={rows}
                                 value={value}
@@ -44,7 +55,15 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
                         </div>
 
                         <div className="d-flex align-items-center justify-content-between mt-2 pt-1">
-                            <div className="d-flex align-items-center gap-1">                            
+                            <div className="d-flex align-items-center gap-1">
+                                <CDropdown
+                                    id={`search-input-dropdown-${id}`}
+                                    items={[]}
+                                    selectedItem={selectedItem}
+                                    type="button"
+                                />
+                                 
+                                {/* TODO: Make this button a CButton component */}                           
                                 <button
                                     type="submit"
                                     disabled={isEmpty}

@@ -4,17 +4,19 @@ import CDropdownItem, { ICDropdownItem } from "./dropdown-item";
 
 interface ICDropdownMenuProps {
     readonly items: Array<ICDropdownItem<any>>;
+    readonly show: boolean;
 }
 
 interface ICDropdownMenuState {
+    
 }
 
 export default class CDropdownMenu extends React.Component<ICDropdownMenuProps, ICDropdownMenuState> {
     render() {
-        const { items } = this.props;
+        const { items, show } = this.props;
 
         return (
-            <ul className="dropdown-menu">
+            <ul className={`dropdown-menu ${show ? 'show' : ''}`}>
                 {items.map(item => {
                     return <CDropdownItem
                         id={item.name}

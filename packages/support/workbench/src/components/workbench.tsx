@@ -77,7 +77,7 @@ export default function Workbench(): React.JSX.Element {
             <ModalHost />
             <CSidebar items={getItems()} />
             <CSearchInput
-                id="workbench-search-input"
+                id="workbench"
                 placeholder="Search..."
                 rows={1}
                 value={workbenchState.searchValue}

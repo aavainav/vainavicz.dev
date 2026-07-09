@@ -59,13 +59,14 @@ interface ICFormInputProps {
     readonly type?: InputType;
     /** The value of the input element. */
     readonly value?: any;
-    /** Change handler for the input. */
-    readonly onChange?: (value: string) => void;
+    /** Change handler for the form input. */
+    onChange?: (value: string) => void;
+    /** Focus handler for the form input. */
+    onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
+
 }
 
 interface ICFormInputState {
-    /** The value of the input element. */
-    readonly value: any;
 }
 
 export default class CFormInput extends React.Component<ICFormInputProps, ICFormInputState> {
@@ -82,19 +83,23 @@ export default class CFormInput extends React.Component<ICFormInputProps, ICForm
     };
 
     render() {
+        const { id, disabled, label, placeholder, type, value, onFocus } = this.props;
+
         return (
             <div>
-                <label htmlFor={this.props.id} className="form-label">
-                    {this.props.label}
+                <label htmlFor={id} className="form-label">
+                    {label}
                 </label>
                 <input 
-                    id={this.props.id} 
+                    id={id} 
                     className="form-control"
-                    placeholder={this.props.placeholder}
-                    type={this.props.type} 
-                    value={this.state.value} 
-                    disabled={this.props.disabled}
-                    onChange={this.handleChange} />
+                    placeholder={placeholder}
+                    type={type} 
+                    value={value} 
+                    disabled={disabled}
+                    onChange={this.handleChange} 
+                    onFocus={onFocus}
+                />
             </div>
         );
     }
