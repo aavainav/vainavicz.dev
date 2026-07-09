@@ -39,7 +39,7 @@ export interface IWorkbenchNavigationLink {
     /** The navigate path name, beginning with `/`. */
     readonly path: string;
     /** The navigation fragment identifier, beginning with #. */
-    readonly hash: string;
+    readonly hash?: string;
     /** Represents url query string arguments. */
     readonly query?: { [key: string]: string | string[] };
 }

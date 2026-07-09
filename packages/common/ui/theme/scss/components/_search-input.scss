@@ -1,8 +1,7 @@
-$search-input-bg-dark: #131314;
 $search-input-surface: #1e1f20;
 $search-input-border: #303132;
 $search-input-border-hover: #424344;
-$search-input-text: #e3e3e3;
+$search-input-text: #1e1f20;
 $search-input-placeholder: #8e9194;
 $search-input-icon-muted: #c4c7c5;
 $search-input-icon-active: #a8c7fa;
@@ -22,10 +21,8 @@ $search-input-max-height: 200px;
     width: 100%;
     max-width: 48rem;
     margin: 0 auto;
-    background-color: $search-input-surface;
     border: 1px solid $search-input-border;
     border-radius: 2rem;
-    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
     transition: border-color 0.2s ease-in-out;
 
     &:hover,

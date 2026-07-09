@@ -6,6 +6,8 @@ import CTextArea from "../form-textarea";
 interface ICSearchInputProps {
     /** The id to be set for the textarea. */
     readonly id: string;
+    /** If a list of items is provided then a dropdown will be rendered in the search input. */
+    readonly items?: Array<ICDropdownItem<any>>;
     /** An optional placeholder for the textarea. */
     readonly placeholder?: string;
     /** The default number of rows to display before the textarea needs to scroll. */
@@ -34,14 +36,14 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
     };
 
     render() {
-        const { id, placeholder, rows, value, onKeyDown, onSubmit, onValueChange } = this.props;
+        const { id, items, placeholder, rows, value, onKeyDown, onSubmit, onValueChange } = this.props;
         const { selectedItem } = this.state;
         const isEmpty = value === "";
 
         return (
             <div className="search-input-sticky-footer d-flex justify-content-center">
                 <div className="search-input-input-pill w-100">
-                    <form onSubmit={onSubmit} className="d-flex flex-column p-2 ps-4 pe-3">
+                    <form onSubmit={onSubmit} className="d-flex flex-row p-2 ps-4 pe-3">
                         
                         <div className="d-flex align-items-start w-100">
                             <CTextArea
@@ -54,14 +56,16 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
                             />
                         </div>
 
-                        <div className="d-flex align-items-center justify-content-between mt-2 pt-1">
+                        <div className="d-flex align-items-center justify-content-between">
                             <div className="d-flex align-items-center gap-1">
-                                <CDropdown
-                                    id={`search-input-dropdown-${id}`}
-                                    items={[]}
-                                    selectedItem={selectedItem}
-                                    type="button"
-                                />
+                                {items && 
+                                    <CDropdown
+                                        id={`search-input-dropdown-${id}`}
+                                        items={items}
+                                        selectedItem={selectedItem}
+                                        type="button"
+                                    />
+                                }
                                  
                                 {/* TODO: Make this button a CButton component */}                           
                                 <button
