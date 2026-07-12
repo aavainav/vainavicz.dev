@@ -2,6 +2,7 @@ import React from "react";
 import { Outlet } from "react-router";
 import CContainer from "@common/ui/dist/components/container";
 
+
 import ModalHost from "./modal-host";
 import Search from "./search";
 //import { IModalService } from "../services/modal";
@@ -9,8 +10,6 @@ import Search from "./search";
 /** The workbench component */
 export default function Workbench(): React.JSX.Element {
     //const modalService = useService<IModalService>(IModalService);
-
-    //const [currentReport, setCurrentReport] = useState<ReportModel | undefined>(undefined);
 
     /* const handleOpenModal = () => {
         modalService.showModal({

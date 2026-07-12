@@ -1,6 +1,6 @@
 {
-    "name": "@areas/reports",
-    "description": "This package contains the support functionality for reports.",
+    "name": "@areas/agency",
+    "description": "This package contains the support functionality for an agency.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
@@ -16,7 +16,6 @@
         "@common/ui": "1.0.0",
         "@shrub/core": "^0.5.91",
         "@support/workbench": "1.0.0",
-        "react-router": "8.1.0",
         "zod": "4.3.6"
     }
 }

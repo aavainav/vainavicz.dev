@@ -1,6 +1,6 @@
 {
-    "name": "@areas/queues",
-    "description": "This package contains the support functionality for queues.",
+    "name": "@areas/user",
+    "description": "This package contains the support functionality for a user.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

@@ -1,6 +1,6 @@
 {
-    "name": "@areas/users",
-    "description": "This package contains the support functionality for users.",
+    "name": "@areas/code-list",
+    "description": "This package contains the support functionality for a code list.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

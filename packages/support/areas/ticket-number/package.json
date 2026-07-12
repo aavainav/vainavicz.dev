@@ -1,6 +1,6 @@
 {
-    "name": "@areas/ticket-numbers",
-    "description": "This package contains the support functionality for ticket numbers.",
+    "name": "@areas/ticket-number",
+    "description": "This package contains the support functionality for a ticket number.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
