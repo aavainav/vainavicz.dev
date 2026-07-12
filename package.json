@@ -5,7 +5,8 @@
         "packages/api/*",
         "packages/common/*",
         "packages/examples/*",
-        "packages/support/*"
+        "packages/support/*",
+        "packages/support/*/**"
     ],
     "scripts": {
         "bootstrap": "yarn install",

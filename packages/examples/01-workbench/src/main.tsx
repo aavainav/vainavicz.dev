@@ -1,10 +1,10 @@
-import { AgencyBootstrapper } from "@support/agency";
-import { CodeListBootstrapper } from "@support/code-list";
-import { OverviewBootstrapper } from "@support/overview";
-import { QueueBootstrapper } from "@support/queue";
-import { ReportBootstrapper } from "@support/report";
-import { TicketNumberBootstrapper } from "@support/ticket-number";
-import { UserBootstrapper } from "@support/user";
+import { AgencyBootstrapper } from "@areas/agencies";
+import { CodeListBootstrapper } from "@areas/code-lists";
+import { OverviewBootstrapper } from "@areas/overview";
+import { QueueBootstrapper } from "@areas/queues";
+import { ReportBootstrapper } from "@areas/reports";
+import { TicketNumberBootstrapper } from "@areas/ticket-numbers";
+import { UserBootstrapper } from "@areas/users";
 import { WorkbenchBootstrapper } from "@support/workbench";
 
 import "@common/ui/theme/scss/_app.scss";

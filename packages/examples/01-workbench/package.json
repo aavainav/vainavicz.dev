@@ -9,15 +9,15 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@areas/agencies": "1.0.0",
+        "@areas/code-lists": "1.0.0",
+        "@areas/overview": "1.0.0",
+        "@areas/queues": "1.0.0",
+        "@areas/reports": "1.0.0",
+        "@areas/ticket-numbers": "1.0.0",
+        "@areas/users": "1.0.0",
         "@common/react": "1.0.0",
         "@common/ui": "1.0.0",
-        "@support/agency": "1.0.0",
-        "@support/code-list": "1.0.0",
-        "@support/overview": "1.0.0",
-        "@support/queue": "1.0.0",
-        "@support/report": "1.0.0",
-        "@support/ticket-number": "1.0.0",
-        "@support/user": "1.0.0",
         "@support/workbench": "1.0.0",
         "sass-embedded": "1.100.0"
     },
