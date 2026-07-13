@@ -1,5 +1,5 @@
 import type { BaseRouteObject, LazyRouteFunction } from "react-router";
-import { To } from "react-router";
+import { Location, To } from "react-router";
 import { BrowserRouterType, IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
 
@@ -8,6 +8,10 @@ export const INavigationRegistrationService = createService<INavigationRegistrat
 
 /** Defines the workbench navigation services used for routing. */
 export interface INavigationService {
+    /** Gets the current route location for the workbench. */
+    readonly currentRoute: IWorkbenchRouteLocation;
+    /** Gets the current instance of the route for the workbench. */
+    readonly router: BrowserRouterType;
     /** Programmatically navigate to the desired path. */
     navigateTo(link: string | IWorkbenchNavigationLink): void;
 }
@@ -35,6 +39,12 @@ export interface IWorkbenchRoute {
     readonly lazy: LazyRouteFunction<BaseRouteObject>;
 }
 
+/** The route object that is the current route location of the workbench. */
+export interface IWorkbenchRouteLocation {
+    /** A route path. */
+    readonly path: string;
+}
+
 export interface IWorkbenchNavigationLink {
     /** The navigate path name, beginning with `/`. */
     readonly path: string;
@@ -46,7 +56,14 @@ export interface IWorkbenchNavigationLink {
 
 @Singleton
 export class NavigationService implements INavigationService, INavigationRegistrationService {
-    constructor(@IReactRouterService private readonly routerService: IReactRouterService) { }
+    constructor(
+        @IReactRouterService private readonly routerService: IReactRouterService) {
+
+    }
+
+    get currentRoute(): IWorkbenchRouteLocation {
+        return this.asWorkbenchRouteLocation(this.routerService.router.state.location);
+    }
 
     get router(): BrowserRouterType {
         return this.routerService.router;
@@ -74,6 +91,12 @@ export class NavigationService implements INavigationService, INavigationRegistr
             hash: link.hash,
             search: undefined
         }
+    }
+
+    private asWorkbenchRouteLocation(location: Location<any>): IWorkbenchRouteLocation {
+        return {
+            path: location.pathname
+        };
     }
 
     private validateRoute(route: IWorkbenchRoute): void {

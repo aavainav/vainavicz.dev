@@ -13,13 +13,14 @@ export default function Search(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
     const navigationService = useService<INavigationService>(INavigationService);
 
-    const [model, setModel] = useState<ISearchModel>(SearchModel.create());
+    // Set the area to the current route location.
+    const [model, setModel] = useState<ISearchModel>(SearchModel.create({ area: navigationService.currentRoute.path }));
 
     const getItems = (): Array<ICDropdownItem<any>> => {
         const items = areaService.getMenus()
             .map(menu => ({
                 name: menu.title,
-                value: (menu.href || menu.route?.path)! 
+                value: menu.route 
             }));
 
         return items;
@@ -64,6 +65,7 @@ export default function Search(): React.JSX.Element {
             items={getItems()}
             placeholder="Search..."
             rows={1}
+            selectedItem={model.area}
             value={model.value}
             onKeyDown={onKeyDown}
             onSubmit={onSubmit}

@@ -45,7 +45,8 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
     static create(options?: ICreateSearchOptions): SearchModel {
         return new SearchModel({
             id: crypto.randomUUID(),
-            value: options?.value
+            value: options?.value,
+            area: options?.area
         });
     }
 
