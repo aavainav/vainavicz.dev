@@ -1,9 +1,9 @@
 import * as React from "react";
-import CDropdown from "../dropdown/dropdown";
-import { ICDropdownItem } from "../dropdown/dropdown-item";
-import CTextArea from "../form-textarea";
+import CDropdown from "@common/ui/dist/components/dropdown/dropdown";
+import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
+import CTextArea from "@common/ui/dist/components/form-textarea";
 
-interface ICSearchInputProps {
+interface ISearchInputProps {
     /** The id to be set for the textarea. */
     readonly id: string;
     /** If a list of items is provided then a dropdown will be rendered in the search input. */
@@ -23,12 +23,13 @@ interface ICSearchInputProps {
     onValueChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
-interface ICSearchInputState {
+interface ISearchInputState {
     selectedItem: ICDropdownItem<any>;
 }
 
-export default class CSearchInput extends React.Component<ICSearchInputProps, ICSearchInputState> {
-    state: ICSearchInputState = {
+// TODO: Convert to functional component.
+export default class SearchInput extends React.Component<ISearchInputProps, ISearchInputState> {
+    state: ISearchInputState = {
         selectedItem: {
             name: "Report",
             value: ""
@@ -42,7 +43,7 @@ export default class CSearchInput extends React.Component<ICSearchInputProps, IC
 
         return (
             <div className="search-input-sticky-footer d-flex justify-content-center">
-                <div className="search-input-input-pill w-100">
+                <div className="search-input-input-pill w-100 shadow">
                     <form onSubmit={onSubmit} className="d-flex flex-row p-2 ps-4 pe-3">
                         
                         <div className="d-flex align-items-start w-100">

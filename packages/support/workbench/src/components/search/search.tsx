@@ -1,27 +1,19 @@
 import React, { useState } from "react";
 import { useService } from "@common/react";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
-import CSearchInput from "@common/ui/dist/components/search-input";
 
-import { ISearchModel } from "../models/search";
-import { IAreaService } from "../services/area";
-import { INavigationService } from "../services/navigation";
+import SearchInput from "./search-input";
 
-interface ISearchProps {
-    readonly model: ISearchModel;
-}
-
-interface ISearchState {
-    area: object;
-    value: string;
-}
+import { ISearchModel, SearchModel } from "../../models/search";
+import { IAreaService } from "../../services/area";
+import { INavigationService } from "../../services/navigation";
 
 /** The search component */
-export default function Search({ model }: ISearchProps): React.JSX.Element {
+export default function Search(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
     const navigationService = useService<INavigationService>(INavigationService);
 
-    const [searchState, setSearchState] = useState<ISearchState>({ area: model.area, value: model.value });
+    const [model, setModel] = useState<ISearchModel>(SearchModel.create());
 
     const getItems = (): Array<ICDropdownItem<any>> => {
         const items = areaService.getMenus()
@@ -44,8 +36,8 @@ export default function Search({ model }: ISearchProps): React.JSX.Element {
     const onSubmit = (event?: React.SubmitEvent<HTMLFormElement>) => {
         if (event) event.preventDefault();
         
-        const area = searchState.area;
-        const value = searchState.value;
+        const area = model.area;
+        const value = model.value;
         
         if (!value.trim()) return;
 
@@ -53,20 +45,26 @@ export default function Search({ model }: ISearchProps): React.JSX.Element {
         // TODO: build the url from the dropdown selection + search input.
         navigationService.navigateTo({ path: `/${area}/${value}` });
         
-        setSearchState({ area: searchState.area, value: "" });
+        setModel(prevModel => ({
+            ...prevModel,
+            value: ""
+        }));
     };
 
     const onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setSearchState({ area: searchState.area, value: event.target.value });
+        setModel(prevModel => ({
+            ...prevModel,
+            value: event.target.value
+        }));
     };
 
     return (
-        <CSearchInput
+        <SearchInput
             id="workbench"
             items={getItems()}
             placeholder="Search..."
             rows={1}
-            value={searchState.value}
+            value={model.value}
             onKeyDown={onKeyDown}
             onSubmit={onSubmit}
             onValueChange={onValueChange}
