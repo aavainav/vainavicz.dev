@@ -2,7 +2,7 @@ export * from "./bootstrapper";
 export * from "./module";
 export * from "./options";
 
-export * from "./models";
+export * from "./models/search";
 
 export * from "./services/alert";
 export * from "./services/area";

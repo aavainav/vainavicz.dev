@@ -2,9 +2,10 @@ import React from "react";
 import { Outlet } from "react-router";
 import CContainer from "@common/ui/dist/components/container";
 
-
 import ModalHost from "./modal-host";
+import { SearchModel } from "../models/search";
 import Search from "./search";
+
 //import { IModalService } from "../services/modal";
 
 /** The workbench component */
@@ -29,7 +30,7 @@ export default function Workbench(): React.JSX.Element {
     return (
         <div id="workbench" className="d-flex flex-row">
             <ModalHost />
-            <Search />
+            <Search model={SearchModel.create()} />
             <CContainer>
                 <Outlet></Outlet>
             </CContainer>
