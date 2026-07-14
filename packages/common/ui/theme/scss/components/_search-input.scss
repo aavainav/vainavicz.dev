@@ -1,6 +1,7 @@
 $search-input-surface: #1e1f20;
 $search-input-border: #d8d8d8;
 $search-input-border-hover: #424344;
+$search-input-invalid-border: #eb6565;
 $search-input-text: #1e1f20;
 $search-input-placeholder: #8e9194;
 $search-input-icon-muted: #c4c7c5;
@@ -28,6 +29,10 @@ $search-input-max-height: 200px;
     &:hover,
     &:focus-within {
         border-color: $search-input-border-hover;
+    }
+
+    &.is-invalid {
+        border-color: $search-input-invalid-border;
     }
 }
 

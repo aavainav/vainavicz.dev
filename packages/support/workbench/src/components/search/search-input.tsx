@@ -6,6 +6,8 @@ import CTextArea from "@common/ui/dist/components/form-textarea";
 interface ISearchInputProps {
     /** The id to be set for the textarea. */
     readonly id: string;
+    /** A condition to determine if the input value is valid. */
+    readonly isValid: boolean;
     /** If a list of items is provided then a dropdown will be rendered in the search input. */
     readonly items?: Array<ICDropdownItem<any>>;
     /** An optional placeholder for the textarea. */
@@ -26,12 +28,12 @@ interface ISearchInputProps {
 }
 
 // TODO: Convert to functional component.
-export default function SearchInput({ id, items, placeholder, rows, selectedItem, value, onKeyDown, onSubmit, onValueChange }: ISearchInputProps): React.JSX.Element {
+export default function SearchInput({ id, isValid, items, placeholder, rows, selectedItem, value, onKeyDown, onSubmit, onValueChange }: ISearchInputProps): React.JSX.Element {
     const isEmpty = value === "";
 
     return (
         <div className="search-input-sticky-footer d-flex justify-content-center">
-            <div className="search-input-input-pill w-100 shadow">
+            <div className={`search-input-input-pill w-100 shadow ${!isValid ? "is-invalid" : ""}`}>
                 <form onSubmit={onSubmit} className="d-flex flex-row p-2 ps-4 pe-3">
                     
                     <div className="d-flex align-items-start w-100">

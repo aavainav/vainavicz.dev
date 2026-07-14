@@ -6,7 +6,6 @@ import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-ite
 import SearchInput from "./search-input";
 
 import { INameValuePair, SearchModel } from "../../models/search";
-import { IAlertService } from "../../services/alert";
 import { IAreaService } from "../../services/area";
 import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
 
@@ -27,7 +26,6 @@ function toArea(path: string): INameValuePair {
 
 /** The search component */
 export default function Search(): React.JSX.Element {
-    const alertService = useService<IAlertService>(IAlertService);
     const areaService = useService<IAreaService>(IAreaService);
     const navigationService = useService<INavigationService>(INavigationService);
 
@@ -59,16 +57,11 @@ export default function Search(): React.JSX.Element {
         
         if (!value.trim()) return;
 
-        if (!model.validate()) {
-            alertService.showAlert({
-                message: "There was an error validating the search input",
-                type: "danger"
-            });
+        if (model.validate()) {
+            navigationService.navigateTo({ path: `/${area}/${value}` });
+
+            setModel(prevModel => prevModel.copy({ value: "" }));
         }
-
-        navigationService.navigateTo({ path: `/${area}/${value}` });
-
-        setModel(prevModel => prevModel.copy({ value: "" }));
     };
 
     const onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -78,6 +71,7 @@ export default function Search(): React.JSX.Element {
     return (
         <SearchInput
             id="workbench"
+            isValid={!model.hasError()}
             items={getItems()}
             placeholder="Search..."
             rows={1}
