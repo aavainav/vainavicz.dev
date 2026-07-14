@@ -4,9 +4,18 @@ import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-ite
 
 import SearchInput from "./search-input";
 
-import { ISearchModel, SearchModel } from "../../models/search";
+import { INameValuePair, ISearchModel, SearchModel } from "../../models/search";
 import { IAreaService } from "../../services/area";
 import { INavigationService } from "../../services/navigation";
+
+function toArea(path: string): INameValuePair {
+    const area = path.split("/")[1];
+
+    return {
+        name: area.toUpperCase(),
+        value: area
+    };
+}
 
 /** The search component */
 export default function Search(): React.JSX.Element {
@@ -14,7 +23,7 @@ export default function Search(): React.JSX.Element {
     const navigationService = useService<INavigationService>(INavigationService);
 
     // Set the area to the current route location.
-    const [model, setModel] = useState<ISearchModel>(SearchModel.create({ area: navigationService.currentRoute.path }));
+    const [model, setModel] = useState<ISearchModel>(SearchModel.create({ area: toArea(navigationService.currentLocation.pathname) }));
 
     const getItems = (): Array<ICDropdownItem<any>> => {
         const items = areaService.getMenus()

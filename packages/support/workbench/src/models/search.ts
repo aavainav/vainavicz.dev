@@ -7,25 +7,32 @@ export interface ISearch {
     /** The value to search for. */
     readonly value: string;
     /** The area of the app to search. */
-    readonly area: any;
+    readonly area: INameValuePair;
+}
+
+// TODO: Move this to model package or common code?
+/** The data object for a name value pair. */
+export interface INameValuePair {
+    name: string;
+    value: string;
 }
 
 export interface ICreateSearchOptions {
     id?: string;
     value?: string;
-    area?: any;
+    area?: INameValuePair;
 }
 
 export interface ISearchModel extends IModel<ISearch>, ISearch {
     value: string;
-    area: any;
+    area: INameValuePair;
 
     getSnapshot(): ISearch;
 }
 
 export class SearchModel extends Model<ISearch> implements ISearchModel {
     readonly value: string;
-    readonly area: any;
+    readonly area: INameValuePair;
 
     constructor(options: ICreateSearchOptions) {
         super(options.id);
