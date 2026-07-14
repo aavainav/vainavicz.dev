@@ -7,10 +7,12 @@ import SearchInput from "./search-input";
 
 import { INameValuePair, ISearchModel, SearchModel } from "../../models/search";
 import { IAreaService } from "../../services/area";
+import { IFormService } from "../../services/form";
 import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
 
 // TODO: better way to do this? To get the area we are pulling it out of the url pathname from the router location.
 function toArea(path: string): INameValuePair {
+    // since we are splitting using the '/' as the separator, the first element in the array will be empty.
     const area = path.split("/")[1];
 
     if (!area) {
@@ -26,10 +28,27 @@ function toArea(path: string): INameValuePair {
 /** The search component */
 export default function Search(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
+    const formService = useService<IFormService>(IFormService);
     const navigationService = useService<INavigationService>(INavigationService);
 
-    // Set the area to the current route location.
     const [model, setModel] = useState<ISearchModel>(SearchModel.create({ area: toArea(navigationService.currentLocation.pathname) }));
+
+    // Set the area to the current route location.
+    const editableForm = formService.createEditableForm<ISearchModel, any>({
+        data: model,
+        validate: data => {
+            const result = data.validate();
+            return result;
+        },
+        save: data => {
+            const area = data.area;
+            const value = data.value;
+            
+            if (!value.trim()) return;
+
+            navigationService.navigateTo({ path: `/${area}/${value}` });
+        }
+    });
 
     const getItems = (): Array<ICDropdownItem<IWorkbenchRoute>> => {
         const items = areaService.getMenus()
@@ -52,19 +71,13 @@ export default function Search(): React.JSX.Element {
     const onSubmit = (event?: React.SubmitEvent<HTMLFormElement>) => {
         if (event) event.preventDefault();
         
-        const area = model.area;
-        const value = model.value;
-        
-        if (!value.trim()) return;
+        editableForm.saveChanges();
 
-        // TODO: validate the search input.
-        // TODO: build the url from the dropdown selection + search input.
-        navigationService.navigateTo({ path: `/${area}/${value}` });
-        
         setModel(prevModel => ({
             ...prevModel,
             value: ""
         }));
+        
     };
 
     const onValueChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -80,8 +93,8 @@ export default function Search(): React.JSX.Element {
             items={getItems()}
             placeholder="Search..."
             rows={1}
-            selectedItem={model.area}
-            value={model.value}
+            selectedItem={editableForm.data.area}
+            value={editableForm.data.value}
             onKeyDown={onKeyDown}
             onSubmit={onSubmit}
             onValueChange={onValueChange}
