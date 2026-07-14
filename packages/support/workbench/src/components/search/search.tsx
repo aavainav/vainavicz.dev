@@ -1,3 +1,4 @@
+import startCase from "lodash.startcase";
 import React, { useState } from "react";
 import { useService } from "@common/react";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
@@ -6,13 +7,18 @@ import SearchInput from "./search-input";
 
 import { INameValuePair, ISearchModel, SearchModel } from "../../models/search";
 import { IAreaService } from "../../services/area";
-import { INavigationService } from "../../services/navigation";
+import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
 
+// TODO: better way to do this? To get the area we are pulling it out of the url pathname from the router location.
 function toArea(path: string): INameValuePair {
     const area = path.split("/")[1];
 
+    if (!area) {
+        throw new Error(`No area could be found in the current url path: ${path}.`);
+    }
+
     return {
-        name: area.toUpperCase(),
+        name: startCase(area),
         value: area
     };
 }
@@ -25,7 +31,7 @@ export default function Search(): React.JSX.Element {
     // Set the area to the current route location.
     const [model, setModel] = useState<ISearchModel>(SearchModel.create({ area: toArea(navigationService.currentLocation.pathname) }));
 
-    const getItems = (): Array<ICDropdownItem<any>> => {
+    const getItems = (): Array<ICDropdownItem<IWorkbenchRoute>> => {
         const items = areaService.getMenus()
             .map(menu => ({
                 name: menu.title,
