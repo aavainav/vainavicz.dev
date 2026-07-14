@@ -49,9 +49,16 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         };
     }
 
+    public copy(changes: Partial<SearchModel>): SearchModel {
+        return SearchModel.create({
+            ...this,
+            ...changes
+        });
+    }
+
     static create(options?: ICreateSearchOptions): SearchModel {
         return new SearchModel({
-            id: crypto.randomUUID(),
+            id: options?.id ?? crypto.randomUUID(),
             value: options?.value,
             area: options?.area
         });
@@ -60,7 +67,10 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
     protected getValidation(): IModelValidation<ISearch, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            value: zod.string().min(1, "Agency name is required.")
+            // TODO: This needs to handle multiple different formats
+            value: zod.string().regex(/^\d{14}$/, {
+                message: "Must be exactly 14 digits long and contain no spaces or dashes"
+            })
         }));
     }
 }
