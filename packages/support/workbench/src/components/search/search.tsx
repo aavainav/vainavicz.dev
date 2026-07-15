@@ -9,14 +9,9 @@ import { INameValuePair, SearchModel } from "../../models/search";
 import { IAreaService } from "../../services/area";
 import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
 
-// TODO: better way to do this? To get the area we are pulling it out of the url pathname from the router location.
-function toArea(path: string): INameValuePair {
-    // since we are splitting using the '/' as the separator, the first element in the array will be empty.
-    const area = path.split("/")[1];
-
-    if (!area) {
-        throw new Error(`No area could be found in the current url path: ${path}.`);
-    }
+function getAreaFromPath(path: string): INameValuePair {
+    // Fallback to the overview page if no path can be determined from the url.
+    const area = path.split("/").filter(Boolean)[0] || "overview";
 
     return {
         name: startCase(area),
@@ -29,7 +24,7 @@ export default function Search(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
     const navigationService = useService<INavigationService>(INavigationService);
 
-    const [model, setModel] = useState<SearchModel>(SearchModel.create({ area: toArea(navigationService.currentLocation.pathname) }));
+    const [model, setModel] = useState<SearchModel>(SearchModel.create({ area: getAreaFromPath(navigationService.currentLocation.pathname) }));
 
     const getItems = (): Array<ICDropdownItem<IWorkbenchRoute>> => {
         const items = areaService.getMenus()
@@ -52,15 +47,15 @@ export default function Search(): React.JSX.Element {
     const onSubmit = (event?: React.SubmitEvent<HTMLFormElement>) => {
         if (event) event.preventDefault();
         
-        const area = model.area.value;
-        const value = model.value;
+        if (!model.value.trim()) return;
+
+        const clone = model.copy();
         
-        if (!value.trim()) return;
-
-        if (model.validate()) {
-            navigationService.navigateTo({ path: `/${area}/${value}` });
-
-            setModel(prevModel => prevModel.copy({ value: "" }));
+        if (clone.validate()) {
+            navigationService.navigateTo({ path: `/${clone.area.value}/${clone.value}` });
+            setModel(prev => prev.copy({ value: "" }));
+        } else {
+            setModel(clone);
         }
     };
 

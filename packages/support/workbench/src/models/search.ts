@@ -49,7 +49,8 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         };
     }
 
-    public copy(changes: Partial<SearchModel>): SearchModel {
+    /** Gets a copy of the current instance of the search model. */
+    public copy(changes?: Partial<SearchModel>): SearchModel {
         return SearchModel.create({
             ...this,
             ...changes
