@@ -4,11 +4,13 @@ import CContainer from "@common/ui/dist/components/container";
 
 import { ModalHost } from "./modal";
 import { Search } from "./search";
+import ToastHost from "./toast/toast-host";
 
 //import { IModalService } from "../services/modal";
 
 /** The workbench component */
 export default function Workbench(): React.JSX.Element {
+    
     //const modalService = useService<IModalService>(IModalService);
 
     /* const handleOpenModal = () => {
@@ -28,6 +30,7 @@ export default function Workbench(): React.JSX.Element {
 
     return (
         <div id="workbench" className="d-flex flex-row">
+            <ToastHost />
             <ModalHost />
             <Search />
             <CContainer>

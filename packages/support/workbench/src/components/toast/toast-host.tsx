@@ -1,4 +1,5 @@
-import React, { useRef } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import Toast from "bootstrap/js/dist/toast";
 import { useService } from "@common/react";
 import { useDisposables } from "@common/ui/dist/utils/disposable";
 
@@ -23,13 +24,25 @@ export default function ToastHost(): React.JSX.Element | null {
     const disposables = useDisposables();
     const toastService = useService<IToastService>(IToastService);
 
-    const toasts = useRef<Array<IWorkbenchToastItem>>([]);
-    const toastElements = new Map<string, Element>();
+    const [toasts, setToasts] = useState<Array<IWorkbenchToastItem>>([]);
+    const toastElements = useRef(new Map<string, HTMLElement>());
 
-    disposables.add(toastService.onShowToast(toast => toasts.current.push(toToastItem(toast))));
+    disposables.add(toastService.onShowToast(toast => {
+        setToasts(prev => [...prev, toToastItem(toast)]);
+    }));
+    
+    useLayoutEffect(() => { toastElements.current.clear(); }, []);
+
+    useLayoutEffect(() => {
+        for (const element of toastElements.current.values()) {
+            if (element.classList.contains("hide")) {
+                showToast(element);
+            }
+        }
+    });
 
     const closeToast = (item: IWorkbenchToastItem): void => {
-        const element = toastElements.get(getDOMId(item));
+        const element = toastElements.current.get(getDOMId(item));
         if (element) {
             const toast = Toast.getInstance(element);
 
@@ -40,7 +53,7 @@ export default function ToastHost(): React.JSX.Element | null {
     }
 
     const getToastIconClass = (item: IWorkbenchToastItem): string => {
-        return {
+        const classes = {
             "bi-exclamation-circle": item.type === "danger",
             "bi-exclamation-triangle": item.type === "warning",
             "bi-check-circle": item.type === "success",
@@ -51,38 +64,38 @@ export default function ToastHost(): React.JSX.Element | null {
             "text-success": item.type === "success",
             "text-warning": item.type === "warning"
         };
-    }
+
+        return Object.entries(classes)
+            .filter(([_, isEnabled]) => isEnabled)
+            .map(([className]) => className)
+            .join(" ");
+    };
 
     const getDOMId = (item: IWorkbenchToastItem): string => {
         return "__toast" + item.id;
     }
 
     const hasToasts = (): boolean => {
-        return !!toasts.current.length;
+        return !!toasts.length;
     }
 
-    const removeToast = (toast: IWorkbenchToastItem): void => {
-        for (let i = 0; i < toasts.current.length; i++) {
-            if (toasts.current[i].id === toast.id) {
-                toasts.current.splice(i, 1);
-                break;
-            }
-        }
-    }
+    const removeToast = (toastToRemove: IWorkbenchToastItem): void => {
+        setToasts(prev => prev.filter(toast => toast.id !== toastToRemove.id));
+    };
 
-    const setToastElement = (element: Element): void => {
+    const setToastElement = (element: HTMLElement | null): void => {
         if (element) {
-            toastElements.set(element.id, element);
+            toastElements.current.set(element.id, element);
         }
     }
 
-    const showToast = (element: Element): void => {
+    const showToast = (element: HTMLElement): void => {
         const toast = Toast.getOrCreateInstance(element);
         
         element.addEventListener("hidden.bs.toast", () => {
-            for (const alert of toasts.current) {
-                if (element.id === getDOMId(alert)) {
-                    removeToast(alert);
+            for (const toast of toasts) {
+                if (element.id === getDOMId(toast)) {
+                    removeToast(toast);
                     break;
                 }
             }
@@ -95,7 +108,7 @@ export default function ToastHost(): React.JSX.Element | null {
         <>
             {hasToasts() && (
                 <div className="toast-container workbench-toast-container position-fixed p-3 bottom-0 end-0">
-                    {toasts.current.map((toast) => (
+                    {toasts.map((toast) => (
                         <div
                             key={toast.id}
                             id={getDOMId(toast)}
