@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const ITicketNumberService = createService<ITicketNumberService>("support-ticket-number-service");
+export const ITicketNumberService = createService<ITicketNumberService>("area-ticket-number-service");
 
 export interface ITicketNumberService {
 

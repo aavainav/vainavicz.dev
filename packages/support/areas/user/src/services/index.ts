@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const IUserService = createService<IUserService>("support-user-service");
+export const IUserService = createService<IUserService>("area-user-service");
 
 export interface IUserService {
 

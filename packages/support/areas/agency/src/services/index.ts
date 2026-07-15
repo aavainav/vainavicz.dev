@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const IAgencyService = createService<IAgencyService>("support-agency-service");
+export const IAgencyService = createService<IAgencyService>("area-agency-service");
 
 export interface IAgencyService {
 

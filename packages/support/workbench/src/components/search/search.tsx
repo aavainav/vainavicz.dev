@@ -8,6 +8,7 @@ import SearchInput from "./search-input";
 import { INameValuePair, SearchModel } from "../../models/search";
 import { IAreaService } from "../../services/area";
 import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
+import { IToastService } from "../../services/toast";
 
 function getAreaFromPath(path: string): INameValuePair {
     // Fallback to the overview page if no path can be determined from the url.
@@ -23,6 +24,7 @@ function getAreaFromPath(path: string): INameValuePair {
 export default function Search(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
     const navigationService = useService<INavigationService>(INavigationService);
+    const toastService = useService<IToastService>(IToastService);
 
     const [model, setModel] = useState<SearchModel>(SearchModel.create({ area: getAreaFromPath(navigationService.currentLocation.pathname) }));
 
@@ -56,6 +58,7 @@ export default function Search(): React.JSX.Element {
             setModel(prev => prev.copy({ value: "" }));
         } else {
             setModel(clone);
+            toastService.showToast({ message: clone.errors.value ?? "", type: "danger" });
         }
     };
 

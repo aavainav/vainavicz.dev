@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const ICodeListService = createService<ICodeListService>("support-code-list-service");
+export const ICodeListService = createService<ICodeListService>("area-code-list-service");
 
 export interface ICodeListService {
 

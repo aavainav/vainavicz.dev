@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const IOverviewService = createService<IOverviewService>("support-overview-service");
+export const IOverviewService = createService<IOverviewService>("area-overview-service");
 
 export interface IOverviewService {
 

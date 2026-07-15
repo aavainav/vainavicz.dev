@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const IQueueService = createService<IQueueService>("support-queue-service");
+export const IQueueService = createService<IQueueService>("area-queue-service");
 
 export interface IQueueService {
 

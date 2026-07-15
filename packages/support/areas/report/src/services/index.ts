@@ -1,6 +1,6 @@
 import { createService, Singleton } from "@shrub/core";
 
-export const IReportService = createService<IReportService>("support-report-service");
+export const IReportService = createService<IReportService>("area-report-service");
 
 export interface IReportService {
 

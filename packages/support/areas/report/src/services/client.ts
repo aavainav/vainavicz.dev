@@ -2,7 +2,7 @@ import { IAttachment, IEthosResponse, IFormInstance, ReportStatus, ResponseMessa
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "@support/workbench";
 
-export const IReportClientService = createService<IReportClientService>("support-report-client-service");
+export const IReportClientService = createService<IReportClientService>("area-report-client-service");
 
 export interface IReportClientService {
     getReportByIdentifier(id: string): Promise<IEthosResponse<IGetReportResponse>>;

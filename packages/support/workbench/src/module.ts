@@ -15,6 +15,7 @@ import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
 import { INavigationService, INavigationRegistrationService, IWorkbenchRoute, NavigationService } from "./services/navigation";
 import { IWorkbenchService, WorkbenchService } from "./services";
+import { IToastService, ToastService } from "./services/toast";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -61,6 +62,7 @@ export class WorkbenchModule implements IModule {
         registration.register<IModalService, ModalService>(IModalService, ModalService);
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
+        registration.register<IToastService, ToastService>(IToastService, ToastService);
         registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 

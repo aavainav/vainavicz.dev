@@ -7,7 +7,7 @@ import { IModalService, IModalEvent } from "../../services/modal";
 /** Defines a host component for displaying modals in the window. */
 export default function ModalHost(): React.JSX.Element | null {
     const modalService = useService<IModalService>(IModalService);
-    const [modals, setModals] = React.useState<IModalEvent[]>([]);
+    const [modals, setModals] = React.useState<Array<IModalEvent>>([]);
 
     React.useEffect(() => {
         const showListener = modalService.onShowModal((modal) => {

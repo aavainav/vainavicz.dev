@@ -21,7 +21,9 @@ export type ToastVariant =
     "outline-dark";
 
 interface ICToastProps {
+    /** The text to display inside the toast. */
     readonly text: string;
+    /** The variant for the toast. */
     readonly variant: ToastVariant;
 }
 
