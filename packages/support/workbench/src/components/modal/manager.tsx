@@ -4,8 +4,8 @@ import CModal from "@common/ui/dist/components/modal";
 
 import { IModalService, IModalEvent } from "../../services/modal";
 
-/** Defines a host component for displaying modals in the window. */
-export default function ModalHost(): React.JSX.Element | null {
+/** Defines a manager component for displaying modals in the window. */
+export default function ModalManager(): React.JSX.Element | null {
     const modalService = useService<IModalService>(IModalService);
     const [modals, setModals] = React.useState<Array<IModalEvent>>([]);
 

@@ -40,7 +40,7 @@ export function useDisposables(): IDisposableCollection {
             }
 
             // Assumes object has a .remove() method
-            list.push(disposable.remove);
+            list.push(() => disposable.remove());
         }
     };
 }

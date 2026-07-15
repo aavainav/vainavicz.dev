@@ -2,9 +2,9 @@ import React from "react";
 import { Outlet } from "react-router";
 import CContainer from "@common/ui/dist/components/container";
 
-import { ModalHost } from "./modal";
+import { ModalManager } from "./modal";
 import { Search } from "./search";
-import ToastHost from "./toast/toast-host";
+import { ToastManager } from "./toast/";
 
 //import { IModalService } from "../services/modal";
 
@@ -30,8 +30,8 @@ export default function Workbench(): React.JSX.Element {
 
     return (
         <div id="workbench" className="d-flex flex-row">
-            <ToastHost />
-            <ModalHost />
+            <ToastManager />
+            <ModalManager />
             <Search />
             <CContainer>
                 <Outlet></Outlet>

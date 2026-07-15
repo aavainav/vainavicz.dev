@@ -1,1 +1,1 @@
-export { default as ModalHost } from "./modal-host";
+export { default as ModalManager } from "./manager";
