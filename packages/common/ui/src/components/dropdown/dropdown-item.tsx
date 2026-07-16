@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useCDropdownContext } from "./dropdown-context";
 
 export interface ICDropdownItem<T> {
     /** Determines if the item should be disabled. Default to false. */
@@ -18,11 +19,18 @@ export interface ICDropdownItemProps {
     readonly id: string;
     /** The dropdown item model. */
     readonly item: ICDropdownItem<any>;
-    /** The button on click handler. */
-    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-export const CDropdownItem = ({ id, item, onClick }: ICDropdownItemProps): React.JSX.Element => {
+export const CDropdownItem = ({ id, item }: ICDropdownItemProps): React.JSX.Element => {
+    const context = useCDropdownContext();
+
+    const onClick = (): void => {
+        context.onSelect(item);
+        // TODO: making this configurable?
+        // close the menu after selecting an item.
+        context.onClose();
+    }
+
     return (
         <li id={id.toLowerCase()} className="c-dropdown-item w-100">
             {/* Can I refactor the CButton to handle full width? */}

@@ -48,11 +48,15 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
                     type="button"
                     variant="none"
                     size="md"
-                    text={selectedItem?.title}
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
-                    onClick={toggleMenu}
-                />
+                    onClick={toggleMenu}>
+
+                        <div className="d-flex">
+                            <span className="me-1">{selectedItem?.title}</span>
+                            <i className="bi bi-chevron-down"></i>
+                        </div>
+                </CButton>
                 <CDropdown.Menu placement={menuPlacement}>
                     {items.map(item => (
                         <CDropdownItem

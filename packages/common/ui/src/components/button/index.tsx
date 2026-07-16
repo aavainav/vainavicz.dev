@@ -31,16 +31,12 @@ interface ICButtonProps {
     readonly variant: ButtonVariant | string;
     /** The size of the button. */
     readonly size: ButtonSize | string;
-    /** The icon to be displayed inside the button. */
-    readonly icon?: string;
     /** The link URL for the button (if it's a link). */
     readonly link?: string;
-    /** The text to be displayed inside the button. */
-    readonly text?: string;
-    /** An optional subtext to be displayed under the text. */
-    readonly subtext?: string;
     /** Whether the button is disabled. Default to false. */
     readonly disabled?: boolean;
+    /** Optional children to render inside the button. If not provided then the text property will be used. */
+    readonly children?: React.ReactNode;
     /** The button on click handler. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
@@ -49,12 +45,10 @@ interface ICButtonProps {
 export default function CButton({ 
     id, 
     disabled = false,
-    icon, 
     size = "normal",
-    subtext,
-    text, 
     variant = "primary", 
     type = "button", 
+    children,
     onClick }: ICButtonProps): React.JSX.Element {
 
     return (
@@ -64,13 +58,8 @@ export default function CButton({
             className={`c-button btn btn-${variant} ${size} ${disabled ? "disabled" : ""}`}
             onClick={onClick}
             disabled={disabled}>
-            <div className="d-flex align-items-center">
-                {icon && <div className="p-2"><i className={`bi ${icon}`}></i></div>}
-                <div className="d-flex flex-column align-items-start">
-                    <span className="fw-bold">{text}</span>
-                    {subtext && <small className="text-muted">{subtext}</small>}
-                </div>
-            </div>
+
+            {children}
         </button>
     );
 }

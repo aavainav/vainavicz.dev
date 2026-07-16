@@ -26,11 +26,6 @@ $search-input-max-height: 200px;
     border-radius: 2rem;
     transition: border-color 0.2s ease-in-out;
 
-    &:hover,
-    &:focus-within {
-        border-color: $search-input-border-hover;
-    }
-
     &.is-invalid {
         border-color: $search-input-invalid-border;
     }
