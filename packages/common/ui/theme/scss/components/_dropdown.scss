@@ -1,9 +1,18 @@
 .dropdown-menu {
+    min-width: 15rem;
+
     &.dropdown-menu__top {
         position: absolute;
         bottom: 100%; 
         left: 0;
         z-index: 1050; 
         margin-bottom: 8px; 
+    }
+    // TODO: Handle the other positions, e.g. right, bottom, left
+
+    .c-dropdown-item__button {
+        &:hover {
+            background-color: #f0f0f0;
+        }
     }
 }

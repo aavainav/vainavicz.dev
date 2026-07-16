@@ -2,7 +2,7 @@ import React, { createContext, useContext } from "react";
 import { createRoot, Root } from "react-dom/client";
 import { createConfig, createService, IModule, IModuleConfigurator, IModuleInitializer, IService, IServiceCollection, IServiceRegistration } from "@shrub/core";
 
-export const IReactRootService = createService<IReactRootService>("react-root-service")
+export const IReactRootService = createService<IReactRootService>("react-root-service");
 export const IReactConfiguration = createConfig<IReactConfiguration>();
 
 /** Defines configuration for the react module. */

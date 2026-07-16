@@ -1,4 +1,5 @@
-import * as React from "react";
+import React, { useState } from "react";
+
 import CDropdown from "@common/ui/dist/components/dropdown/dropdown";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
 import CTextArea from "@common/ui/dist/components/form-textarea";
@@ -27,8 +28,13 @@ interface ISearchInputProps {
     onValueChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
-// TODO: Convert to functional component.
 export default function SearchInput({ id, isValid, items, placeholder, rows, selectedItem, value, onKeyDown, onSubmit, onValueChange }: ISearchInputProps): React.JSX.Element {
+    const [selected, setSelected] = useState(selectedItem);
+
+    const handleSelect = (item: ICDropdownItem<any>) => {
+        setSelected(item);
+    };
+
     const isEmpty = value === "";
 
     return (
@@ -54,8 +60,8 @@ export default function SearchInput({ id, isValid, items, placeholder, rows, sel
                                     id={`${id}`}
                                     items={items}
                                     menuPlacement="top"
-                                    selectedItem={selectedItem}
-                                    type="button"
+                                    selectedItem={selected}
+                                    onSelect={handleSelect}
                                 />
                             }
                                 

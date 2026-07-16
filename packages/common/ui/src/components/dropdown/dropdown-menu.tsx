@@ -1,21 +1,19 @@
 import * as React from "react";
 import { useEffect, useRef } from "react";
-import CDropdownItem, { ICDropdownItem } from "./dropdown-item";
+
+import { useCDropdownContext } from "./dropdown-context";
 
 export type CDropdownMenuPlacement = "top" | "right" | "bottom" | "left";
 
-interface ICDropdownMenuProps {
-    /** The collection of items to display in the menu. */
-    readonly items: Array<ICDropdownItem<any>>;
+export interface ICDropdownMenuProps {
+    /** The children nodes to display inside of the dropdown component. */
+    readonly children: React.ReactNode
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly placement?: CDropdownMenuPlacement;
-    /** Indicates whether to show the menu or not. */
-    readonly show: boolean;
-    /** The on close event handler. */
-    readonly onClose: () => void;
 }
 
-const CDropdownMenu: React.FC<ICDropdownMenuProps> = ({ items, placement = "bottom", show, onClose }) => {
+export const CDropdownMenu = ({ children, placement = "bottom" }: ICDropdownMenuProps): React.JSX.Element => {
+    const { show, onClose } = useCDropdownContext();
     const menuRef = useRef<HTMLUListElement>(null);
 
     useEffect(() => {
@@ -50,17 +48,9 @@ const CDropdownMenu: React.FC<ICDropdownMenuProps> = ({ items, placement = "bott
     return (
         <ul 
             ref={menuRef} 
-            className={`dropdown-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""}`}
+            className={`dropdown-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
         >
-            {items.map(item => (
-                <CDropdownItem
-                    id={item.title}
-                    item={item}
-                    key={item.title}
-                />
-            ))}
+            {children}
         </ul>
     );
 };
-
-export default CDropdownMenu;

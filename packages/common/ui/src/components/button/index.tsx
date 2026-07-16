@@ -65,9 +65,9 @@ export default function CButton({
             onClick={onClick}
             disabled={disabled}>
             <div className="d-flex align-items-center">
-                {icon && <i className={`bi ${icon}`}></i>}
-                <div className="d-flex flex-column align-content-start">
-                    {text}
+                {icon && <div className="p-2"><i className={`bi ${icon}`}></i></div>}
+                <div className="d-flex flex-column align-items-start">
+                    <span className="fw-bold">{text}</span>
                     {subtext && <small className="text-muted">{subtext}</small>}
                 </div>
             </div>

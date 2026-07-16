@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 
 import CButton from "../button";
-import { ICDropdownItem } from "./dropdown-item";
-import CDropdownMenu, { CDropdownMenuPlacement } from "./dropdown-menu";
-import CFormInput from "../form-input";
+import { CDropdownContext } from "./dropdown-context";
+import { ICDropdownItem, CDropdownItem } from "./dropdown-item";
+import { CDropdownMenu, CDropdownMenuPlacement } from "./dropdown-menu";
 
 export type ICDropdownType = "button" | "input";
 
@@ -15,11 +15,9 @@ interface ICDropdownProps {
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownMenuPlacement;
     /** The item that is currently selected from the dropdown menu. */
-    readonly selectedItem: ICDropdownItem<any>;
-    /** An optional text to display. */
-    readonly text?: string;
-    /** The type of dropdown the component represents. */
-    readonly type: ICDropdownType;
+    readonly selectedItem?: ICDropdownItem<any>;
+    /** The select handler for when a menu item is selected. */
+    onSelect: (item: ICDropdownItem<any>) => void;
 }
 
 interface ICDropdownState {
@@ -28,10 +26,13 @@ interface ICDropdownState {
 }
 
 /** Defines the dropdown component. */
-export default function CDropdown({ id, items, menuPlacement, selectedItem, type }: ICDropdownProps): React.JSX.Element {
+export default function CDropdown({ id, items, menuPlacement, selectedItem, onSelect }: ICDropdownProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownState>({ show: false });
+    
+    // TODO: do I need to do this?
+    const show = state.show;
 
-    const handleClose = () => {
+    const onClose = () => {
         setState({ show: false });
     };
 
@@ -40,29 +41,30 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, type
     };
 
     return (
-        <div id={`${id}-search-input-dropdown`} className="dropdown">
-            {type === "button" ? 
+        <CDropdownContext.Provider value={{ show, onClose, onSelect, toggleMenu }}>
+            <div id={`${id}-dropdown`} className="dropdown">
                 <CButton 
-                    id={`${id}-search-input-dropdown__button`}
+                    id={`${id}-dropdown__button`}
                     type="button"
                     variant="none"
                     size="md"
-                    text={selectedItem.title}
+                    text={selectedItem?.title}
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                     onClick={toggleMenu}
-                /> : 
-                <CFormInput
-                    id={`${id}-search-input-dropdown__input`}
-                    onFocus={toggleMenu}
                 />
-            }
-            <CDropdownMenu 
-                items={items}
-                placement={menuPlacement} 
-                show={state.show} 
-                onClose={handleClose} 
-            />
-        </div>
+                <CDropdown.Menu placement={menuPlacement}>
+                    {items.map(item => (
+                        <CDropdownItem
+                            id={item.title}
+                            item={item}
+                            key={item.title}
+                        />
+                    ))}
+                </CDropdown.Menu>               
+            </div>
+        </CDropdownContext.Provider>
     );
 }
+
+CDropdown.Menu = CDropdownMenu;
