@@ -37,37 +37,40 @@ interface ICButtonProps {
     readonly link?: string;
     /** The text to be displayed inside the button. */
     readonly text?: string;
-    /** Whether the button is disabled. */
-    readonly disabled: boolean;
+    /** An optional subtext to be displayed under the text. */
+    readonly subtext?: string;
+    /** Whether the button is disabled. Default to false. */
+    readonly disabled?: boolean;
     /** The button on click handler. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-interface ICButtonState {
-}
-
 /** Defines the button component. */
-export default class CButton extends React.Component<ICButtonProps, ICButtonState> {
-    static defaultProps: Partial<ICButtonProps> = {
-        type: "button",
-        variant: "primary",
-        size: "normal",
-        disabled: false,
-    };
+export default function CButton({ 
+    id, 
+    disabled = false,
+    icon, 
+    size = "normal",
+    subtext,
+    text, 
+    variant = "primary", 
+    type = "button", 
+    onClick }: ICButtonProps): React.JSX.Element {
 
-    render() {
-        const { id, variant, size, icon, text, type, disabled, onClick } = this.props;
-
-        return (
-            <button
-                id={id}
-                type={type}
-                className={`c-button btn btn-${variant} ${size} ${disabled ? "disabled" : ""}`}
-                onClick={onClick}
-                disabled={disabled}>
-                {icon && <i className={`fa fa-${icon}`}></i>}
-                {text}
-            </button>
-        );
-    }
+    return (
+        <button
+            id={id}
+            type={type}
+            className={`c-button btn btn-${variant} ${size} ${disabled ? "disabled" : ""}`}
+            onClick={onClick}
+            disabled={disabled}>
+            <div className="d-flex align-items-center">
+                {icon && <i className={`bi ${icon}`}></i>}
+                <div className="d-flex flex-column align-content-start">
+                    {text}
+                    {subtext && <small className="text-muted">{subtext}</small>}
+                </div>
+            </div>
+        </button>
+    );
 }

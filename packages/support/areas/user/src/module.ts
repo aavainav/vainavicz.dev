@@ -18,7 +18,6 @@ export class UserModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "user",
-            title: "User",
             menu: {
                 icon: "bi-buildings",
                 title: "User",

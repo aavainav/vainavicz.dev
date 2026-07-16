@@ -53,6 +53,7 @@ export default function SearchInput({ id, isValid, items, placeholder, rows, sel
                                 <CDropdown
                                     id={`${id}`}
                                     items={items}
+                                    menuPlacement="top"
                                     selectedItem={selectedItem}
                                     type="button"
                                 />

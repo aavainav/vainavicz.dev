@@ -24,10 +24,10 @@ export class ReportModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "report",
-            title: "Report",
             menu: {
                 icon: "bi-file-earmark-text",
                 title: "Report",
+                subtitle: "Modify the report data",
                 route: {
                     path: "/report/:id?",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))

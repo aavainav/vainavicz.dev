@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import CButton from "../button";
 import { ICDropdownItem } from "./dropdown-item";
-import CDropdownMenu from "./dropdown-menu";
+import CDropdownMenu, { CDropdownMenuPlacement } from "./dropdown-menu";
 import CFormInput from "../form-input";
 
 export type ICDropdownType = "button" | "input";
@@ -12,6 +12,8 @@ interface ICDropdownProps {
     readonly id: string;
     /** The collection of items for the drop down. */
     readonly items: Array<ICDropdownItem<any>>;
+    /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
+    readonly menuPlacement?: CDropdownMenuPlacement;
     /** The item that is currently selected from the dropdown menu. */
     readonly selectedItem: ICDropdownItem<any>;
     /** An optional text to display. */
@@ -26,7 +28,7 @@ interface ICDropdownState {
 }
 
 /** Defines the dropdown component. */
-export default function CDropdown({ id, items, selectedItem, type }: ICDropdownProps): React.JSX.Element {
+export default function CDropdown({ id, items, menuPlacement, selectedItem, type }: ICDropdownProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownState>({ show: false });
 
     const handleClose = () => {
@@ -45,7 +47,7 @@ export default function CDropdown({ id, items, selectedItem, type }: ICDropdownP
                     type="button"
                     variant="none"
                     size="md"
-                    text={selectedItem.name}
+                    text={selectedItem.title}
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                     onClick={toggleMenu}
@@ -55,7 +57,12 @@ export default function CDropdown({ id, items, selectedItem, type }: ICDropdownP
                     onFocus={toggleMenu}
                 />
             }
-            <CDropdownMenu items={items} show={state.show} onClose={handleClose} />
+            <CDropdownMenu 
+                items={items}
+                placement={menuPlacement} 
+                show={state.show} 
+                onClose={handleClose} 
+            />
         </div>
     );
 }

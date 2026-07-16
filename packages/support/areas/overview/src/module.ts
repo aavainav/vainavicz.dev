@@ -18,7 +18,6 @@ export class OverviewModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "overview",
-            title: "Overview",
             menu: {
                 icon: "bi-house",
                 title: "Overview",

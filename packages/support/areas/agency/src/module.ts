@@ -18,7 +18,6 @@ export class AgencyModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "agency",
-            title: "Agency",
             menu: {
                 icon: "bi-buildings",
                 title: "Agency",

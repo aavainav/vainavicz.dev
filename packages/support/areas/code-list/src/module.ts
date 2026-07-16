@@ -18,7 +18,6 @@ export class CodeListModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "code-list",
-            title: "Code List",
             menu: {
                 icon: "bi-buildings",
                 title: "Code List",

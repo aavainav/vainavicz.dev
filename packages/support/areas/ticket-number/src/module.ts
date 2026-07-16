@@ -18,7 +18,6 @@ export class TicketNumberModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "ticket-number",
-            title: "Ticket Number",
             menu: {
                 icon: "bi-buildings",
                 title: "Ticket Number",

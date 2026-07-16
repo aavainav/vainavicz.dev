@@ -18,7 +18,6 @@ export class QueueModule implements IModule {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "queue",
-            title: "Queue",
             menu: {
                 icon: "bi-buildings",
                 title: "Queue",

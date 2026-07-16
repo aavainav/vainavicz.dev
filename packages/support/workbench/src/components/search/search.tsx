@@ -1,23 +1,27 @@
-import startCase from "lodash.startcase";
 import React, { useState } from "react";
 import { useService } from "@common/react";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
 
 import SearchInput from "./search-input";
 
-import { INameValuePair, SearchModel } from "../../models/search";
-import { IAreaService } from "../../services/area";
+import { SearchModel } from "../../models/search";
+import { IAreaService, IWorkbenchArea, IWorkbenchMenu } from "../../services/area";
 import { INavigationService, IWorkbenchRoute } from "../../services/navigation";
 import { IToastService } from "../../services/toast";
 
-function getAreaFromPath(path: string): INameValuePair {
+function getAreaFromPath(path: string, areaService: IAreaService): IWorkbenchArea {
     // Fallback to the overview page if no path can be determined from the url.
-    const area = path.split("/").filter(Boolean)[0] || "overview";
+    const areaName = path.split("/").filter(Boolean)[0] || "overview";
+    return areaService.getArea(areaName);
+}
 
+function toDropdownItem(menu: IWorkbenchMenu): ICDropdownItem<IWorkbenchRoute> {
     return {
-        name: startCase(area),
-        value: area
-    };
+        icon: menu.icon,
+        title:menu.title,
+        subtitle: menu.subtitle,
+        value: menu.route
+    }
 }
 
 /** The search component */
@@ -26,14 +30,14 @@ export default function Search(): React.JSX.Element {
     const navigationService = useService<INavigationService>(INavigationService);
     const toastService = useService<IToastService>(IToastService);
 
-    const [model, setModel] = useState<SearchModel>(SearchModel.create({ area: getAreaFromPath(navigationService.currentLocation.pathname) }));
+    const [model, setModel] = useState<SearchModel>(
+        SearchModel.create({ 
+            area: getAreaFromPath(navigationService.currentLocation.pathname, areaService)
+    }));
 
     const getItems = (): Array<ICDropdownItem<IWorkbenchRoute>> => {
         const items = areaService.getMenus()
-            .map(menu => ({
-                name: menu.title,
-                value: menu.route 
-            }));
+            .map(menu => toDropdownItem(menu));
 
         return items;
     };
@@ -54,7 +58,7 @@ export default function Search(): React.JSX.Element {
         const clone = model.copy();
         
         if (clone.validate()) {
-            navigationService.navigateTo({ path: `/${clone.area.value}/${clone.value}` });
+            navigationService.navigateTo({ path: `/${clone.area.name}/${clone.value}` });
             setModel(prev => prev.copy({ value: "" }));
         } else {
             setModel(clone);
@@ -73,7 +77,7 @@ export default function Search(): React.JSX.Element {
             items={getItems()}
             placeholder="Search..."
             rows={1}
-            selectedItem={model.area}
+            selectedItem={toDropdownItem(model.area.menu)}
             value={model.value}
             onKeyDown={onKeyDown}
             onSubmit={onSubmit}

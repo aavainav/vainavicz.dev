@@ -1,5 +1,6 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
+import { IWorkbenchArea } from "../services/area";
 
 export interface ISearch {
     /** The unique identifier for the search model. */
@@ -7,38 +8,32 @@ export interface ISearch {
     /** The value to search for. */
     readonly value: string;
     /** The area of the app to search. */
-    readonly area: INameValuePair;
-}
-
-// TODO: Move this to model package or common code?
-/** The data object for a name value pair. */
-export interface INameValuePair {
-    name: string;
-    value: string;
+    readonly area: IWorkbenchArea;
 }
 
 export interface ICreateSearchOptions {
     id?: string;
     value?: string;
-    area?: INameValuePair;
+    area: IWorkbenchArea;
 }
 
 export interface ISearchModel extends IModel<ISearch>, ISearch {
     value: string;
-    area: INameValuePair;
+    area: IWorkbenchArea;
 
     getSnapshot(): ISearch;
 }
 
+/** The search model. */
 export class SearchModel extends Model<ISearch> implements ISearchModel {
     readonly value: string;
-    readonly area: INameValuePair;
+    readonly area: IWorkbenchArea;
 
     constructor(options: ICreateSearchOptions) {
         super(options.id);
 
-        this.value = options.value || "";
-        this.area = options.area || { name: "", value: "" };
+        this.value = options.value ?? "";
+        this.area = options.area;
     }
 
     public getSnapshot(): ISearch {
@@ -57,11 +52,11 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         });
     }
 
-    static create(options?: ICreateSearchOptions): SearchModel {
+    static create(options: ICreateSearchOptions): SearchModel {
         return new SearchModel({
             id: options?.id ?? crypto.randomUUID(),
             value: options?.value,
-            area: options?.area
+            area: options.area
         });
     }
 

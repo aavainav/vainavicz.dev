@@ -9,7 +9,7 @@ export interface IAreaService {
     /** Gets a sorted list of menus for the workbench. */
     getMenus(): IWorkbenchMenu[];
     /** Gets an area with the specified name. */
-    getArea(name: string): IWorkbenchArea | undefined;
+    getArea(name: string): IWorkbenchArea;
     /** Gets an iterable list of areas for the workbench. */
     getAreas(): Iterable<IWorkbenchArea>;
     /** Registers a workbench area. */
@@ -20,47 +20,24 @@ export interface IAreaService {
 export interface IWorkbenchArea {
     /** A unique name for the workbench part. */
     readonly name: string;
-    /** A title to display for the workbench. */
-    readonly title: string;
     /** A menu for the workbench part. */
     readonly menu: IWorkbenchMenu;
 }
 
 /** Represents the menu for the workbench. */
 export interface IWorkbenchMenu {
-    /** The title for the menu. */
-    readonly title: string;
     /** An icon name for the menu. */
     readonly icon?: string;
+    /** The title for the menu. */
+    readonly title: string;
+    /** The title for the menu. */
+    readonly subtitle?: string;
     /** A route for the menu. */
     readonly route: IWorkbenchRoute;
-    /** Optional set of menu items. */
-    readonly items?: IWorkbenchMenuItemGroup[];
     /** The url or path to use for the workbench menu item; if not specified the menu's route path will be used. */
     readonly href?: string;
     /** Optionally sets an order index to provide some control over the menu's location. */
     readonly order?: number;
-    /** 
-     * Determines if the current path is a match for the current item when determining if it should be active in the sidebar. 
-     * The default behavior is to compare with the current item's path and all of it's sidebar panel links.
-     */
-     readonly isMatch?: (currentPath: string) => boolean;
-}
-
-/** Represents an item in a menu if the menu supports one or more sub resources. */
-export interface IWorkbenchMenuItem {
-    /** A label for the menu item. */
-    readonly label: string;
-    /** A route for the menu item. */
-    readonly route: IWorkbenchRoute;
-}
-
-/** Represents a group of menu items. */
-export interface IWorkbenchMenuItemGroup {
-    /** A title for the group. */
-    readonly title: string;
-    /** A set of items for the group. */
-    readonly items: IWorkbenchMenuItem[];
 }
 
 interface IOrderable {
@@ -93,8 +70,12 @@ export class AreaService implements IAreaService {
         return menus;
     }
 
-    getArea(name: string): IWorkbenchArea | undefined {
-        throw new Error("Method not implemented.");
+    getArea(name: string): IWorkbenchArea {
+        if (!this.areas.has(name)) {
+            throw new Error(`No area was registered with the workbench with the following name: ${name}`);
+        }
+
+        return this.areas.get(name)!;
     }
 
     getAreas(): Iterable<IWorkbenchArea> {
