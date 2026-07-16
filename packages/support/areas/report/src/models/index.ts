@@ -1,4 +1,5 @@
 import * as zod from "zod";
+import { IUser } from "@api/ethos";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
 /** The report statuses. This is based on form statuses in ethos. */
@@ -11,7 +12,7 @@ export enum ReportStatus {
     inReview = 7,
     archived = 9,
     supplemented = 10,
-    void = 11,
+    voided = 11,
     issued = 12,
     pending_notes = 13
 }
@@ -24,13 +25,13 @@ export interface IReport {
     /** The unique identifier of the report. */
     readonly uniqueIdentifier: string;
     /** The form configuration ID. */
-    readonly configurationId: string;
+    readonly configurationId: number;
     /** The form type of the report. */
     readonly type: string;
     /** The agency ORI of the report. */
     readonly agencyOri: string;
     /** The version of the report. */
-    readonly version: string;
+    readonly version: number;
     /** The status of the report. */
     readonly status: ReportStatus;
     /** The author ID of the report. */
@@ -40,7 +41,7 @@ export interface IReport {
     /** The parent instance ID of the report, if applicable. */
     readonly parentInstanceId?: number;
     /** The ID of the report in ElasticSearch. Usually the same as the unique identifier. */
-    readonly elasticSearchId: string;
+    //readonly elasticSearchId: string;
     /** Additional information about the report. TODO: Define a more specific type for the additional info. */
     readonly additionalInfo: any;
     /** Server metadata for the report. TODO: Define a more specific type for the server metadata. */
@@ -48,13 +49,13 @@ export interface IReport {
     /** The data associated with the report. TODO: Define a more specific type for the data. */
     readonly data: any;
     /** The date and time the report was created. */
-    readonly created: Date;
+    readonly created: string;
     /** The ID of the user who created the report. */
-    readonly createdBy: number;
+    readonly createdBy: IUser;
     /** The date and time the report was last updated. */
-    readonly lastUpdated: Date;
+    readonly lastUpdated: string;
     /** The ID of the user who last updated the report. */
-    readonly lastUpdatedBy: number;
+    readonly lastUpdatedBy: IUser;
 }
 
 export interface IReportAttributes extends Omit<IReport, "id" | "revision"> {
@@ -64,43 +65,43 @@ export interface ICreateReportOptions {
     id: string;
     reportId: number;
     uniqueIdentifier: string;
-    configurationId: string;
+    configurationId: number;
     type: string;
     agencyOri: string;
-    version: string;
+    version: number;
     status: ReportStatus;
     authorId: number;
     isSupplement: boolean;
     parentInstanceId?: number;
-    elasticSearchId: string;
+    //elasticSearchId: string;
     additionalInfo: any;
     serverMetadata: any;
     data: any;
-    created: Date;
-    createdBy: number;
-    lastUpdated: Date;
-    lastUpdatedBy: number;
+    created: string;
+    createdBy: IUser;
+    lastUpdated: string;
+    lastUpdatedBy: IUser;
 }
 
 export interface IReportModel extends IModel<IReport>, IReport {
     reportId: number;
     uniqueIdentifier: string;
-    configurationId: string;
+    configurationId: number;
     type: string;
     agencyOri: string;
-    version: string;
+    version: number;
     status: ReportStatus;
     authorId: number;
     isSupplement: boolean;
     parentInstanceId?: number;
-    elasticSearchId: string;
+    //elasticSearchId: string;
     additionalInfo: any;
     serverMetadata: any;
     data: any;
-    created: Date;
-    createdBy: number;
-    lastUpdated: Date;
-    lastUpdatedBy: number;
+    created: string;
+    createdBy: IUser;
+    lastUpdated: string;
+    lastUpdatedBy: IUser;
 
     getSnapshot(): IReport;
 }
@@ -108,22 +109,22 @@ export interface IReportModel extends IModel<IReport>, IReport {
 export class ReportModel extends Model<IReport> implements IReportModel {
     reportId: number;
     uniqueIdentifier: string;
-    configurationId: string;
+    configurationId: number;
     type: string;
     agencyOri: string;
-    version: string;
+    version: number;
     status: ReportStatus;
     authorId: number;
     isSupplement: boolean;
     parentInstanceId?: number;
-    elasticSearchId: string;
+    //elasticSearchId: string;
     additionalInfo: any;
     serverMetadata: any;
     data: any;
-    created: Date;
-    createdBy: number;
-    lastUpdated: Date;
-    lastUpdatedBy: number;
+    created: string;
+    createdBy: IUser;
+    lastUpdated: string;
+    lastUpdatedBy: IUser;
 
     constructor(options: ICreateReportOptions) {
         super(options.id);
@@ -138,7 +139,7 @@ export class ReportModel extends Model<IReport> implements IReportModel {
         this.authorId = options.authorId;
         this.isSupplement = options.isSupplement;
         this.parentInstanceId = options.parentInstanceId;
-        this.elasticSearchId = options.elasticSearchId;
+        //this.elasticSearchId = options.elasticSearchId;
         this.additionalInfo = options.additionalInfo;
         this.serverMetadata = options.serverMetadata;
         this.data = options.data;
@@ -162,7 +163,7 @@ export class ReportModel extends Model<IReport> implements IReportModel {
             authorId: this.authorId,
             isSupplement: this.isSupplement,
             parentInstanceId: this.parentInstanceId,
-            elasticSearchId: this.elasticSearchId,
+            //elasticSearchId: this.elasticSearchId,
             additionalInfo: this.additionalInfo,
             serverMetadata: this.serverMetadata,
             data: this.data,
@@ -173,8 +174,8 @@ export class ReportModel extends Model<IReport> implements IReportModel {
         };
     }
 
-    static create(options?: ICreateReportOptions): ReportModel | any {
-        return {};
+    static create(options: ICreateReportOptions): ReportModel | any {
+        return new ReportModel(options);
     }
 
     protected getValidation(): IModelValidation<IReport, this> {
@@ -182,22 +183,18 @@ export class ReportModel extends Model<IReport> implements IReportModel {
             id: zod.string().min(1, "id is required."),
             reportId: zod.number().min(1, "reportId is required."),
             uniqueIdentifier: zod.string().min(1, "uniqueIdentifier is required."),
-            configurationId: zod.string().min(1, "configurationId is required."),
+            configurationId: zod.number().min(1, "configurationId is required."),
             type: zod.string().min(1, "type is required."),
             agencyOri: zod.string().min(1, "agencyOri is required."),
-            version: zod.string().min(1, "version is required."),
+            version: zod.number().min(1, "version is required."),
             status: zod.enum(ReportStatus),
             authorId: zod.number(),
             isSupplement: zod.boolean(),
             parentInstanceId: zod.number().optional(),
-            elasticSearchId: zod.string(),
+            //elasticSearchId: zod.string(),
             additionalInfo: zod.any(),
             serverMetadata: zod.any(),
-            data: zod.any(),
-            created: zod.instanceof(Date),
-            createdBy: zod.number(),
-            lastUpdated: zod.instanceof(Date),
-            lastUpdatedBy: zod.number()
+            data: zod.any()
         }));
     }
 }
