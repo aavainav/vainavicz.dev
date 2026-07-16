@@ -1,87 +1,62 @@
-import * as React from "react";
+import React, { useEffect, useState } from "react";
+
+export const AsyncResultContext = React.createContext<IInjectedResult | undefined>(undefined);
+
+export interface IInjectedResult<TResult = any> {
+    /** The result of the async operation. */
+    readonly result: TResult;
+}
 
 export interface IAsyncOperation<TReturn = any> {
     (): Promise<TReturn>;
 }
 
 interface ICAsyncLoaderProps {
-    /** Whether to disable caching of the async operation result. Defaults to false. */
-    readonly disableCache: boolean;
-    /** Whether to inject the async operation result into the component's props. Defaults to true. */
-    readonly inject: boolean;
-    /** The async operation to be executed. */
+    readonly inject?: boolean;
     readonly op: IAsyncOperation;
-    /** The content to be rendered inside the async-loader. */
     readonly children?: React.ReactNode;
 }
 
-interface ICAsyncLoaderState {
-    /** Whether the async operation is currently loading. */
-    readonly loading: boolean;
-    /** The result of the async operation, if successful. */
-    readonly result?: any;
-    /** The error message, if the async operation failed. */
-    readonly error?: any;
-}
+export default function CAsyncLoader({ children, inject = true, op }: ICAsyncLoaderProps): React.JSX.Element {
+    const [loading, setLoading] = useState(false);
+    const [result, setResult] = useState<IInjectedResult | undefined>(undefined);
+    const [error, setError] = useState<any>(null);
 
-export default class CAsyncLoader extends React.Component<ICAsyncLoaderProps, ICAsyncLoaderState> {
-    static defaultProps: Partial<ICAsyncLoaderProps> = {
-        disableCache: false,
-        inject: true,
-    };
+    useEffect(() => {
+        // Prevent state updates if component unmounts
+        let isMounted = true; 
 
-    state: ICAsyncLoaderState = {
-        loading: false,
-    };
+        const load = async () => {
+            setLoading(true);
+            setError(null);
 
-    componentDidMount() {
-        this.load();
-    }
+            try {
+                const data = await op();
+                if (isMounted) setResult({ result: data });
+            } catch (err) {
+                if (isMounted) setError(err);
+            } finally {
+                if (isMounted) setLoading(false);
+            }
+        };
 
-    componentDidUpdate(prevProps: ICAsyncLoaderProps) {
-        if (prevProps.op !== this.props.op) {
-            this.load();
-        }
-    }
+        load();
 
-    load = async () => {
-        this.setState({ loading: true, error: undefined });
-        const { op } = this.props;
+        return () => { isMounted = false; };
+    }, [op]);
 
-        op().then((result) => {
-            this.setState({ loading: false, result });
-        })
-        .catch((error) => {
-            this.setState({ loading: false, error });
-        });
-    }
+    // If inject is true, we provide the result to the context
+    // If inject is false, we provide null or just don't wrap in Provider
+    const content = inject ? (
+        <AsyncResultContext.Provider value={result}>
+            {children}
+        </AsyncResultContext.Provider>
+    ) : (
+        <>{children}</>
+    );
 
-    public render() {
-        const { inject, children } = this.props;
-        const { loading, result, error } = this.state;
+    if (loading) return <div>Loading...</div>;
+    if (error) return <div>Error: {error.message || String(error)}</div>;
 
-        if (loading) {
-            return <div>Loading...</div>;
-        }
-
-        if (error) {
-            return <div>Error: {error.message || String(error)}</div>;
-        }
-
-        if (inject && result) {
-            return (
-                <div>
-                    {React.Children.map(children, child => {
-                        if (React.isValidElement(child)) {
-                            // This injects a prop named 'result' into child components.
-                            return React.cloneElement(child, { result } as any);
-                        }
-                        return child;
-                    })}
-                </div>
-            );
-        }
-
-        return <div>{children}</div>;
-    }
-}
+    return <>{content}</>;
+};
