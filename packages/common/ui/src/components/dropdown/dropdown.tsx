@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 
 import CButton from "../button";
 import { ICDropdownItem } from "./dropdown-item";
@@ -26,35 +26,36 @@ interface ICDropdownState {
 }
 
 /** Defines the dropdown component. */
-export default class CDropdown extends React.Component<ICDropdownProps, ICDropdownState> {
-    state: ICDropdownState = {
-        show: false
+export default function CDropdown({ id, items, selectedItem, type }: ICDropdownProps): React.JSX.Element {
+    const [state, setState] = useState<ICDropdownState>({ show: false });
+
+    const handleClose = () => {
+        setState({ show: false });
     };
 
-    render() {
-        const {  id, items, selectedItem, type } = this.props;
-        const { show } = this.state;
+    const toggleMenu = () => {
+        setState({ show: !state.show });
+    };
 
-        return (
-            <div id={id} className="dropdown">
-                {type === "button" ? 
-                    <CButton 
-                        id={`dropdown-button-${id}`}
-                        type="button"
-                        variant="none"
-                        size="md"
-                        text={selectedItem.name}
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        onClick={() => { this.setState({ show: !show })}}
-                    /> : 
-                    <CFormInput
-                        id={`dropdown-input-${id}`}
-                        onFocus={() => { this.setState({ show: !show })}}
-                    />
-                }
-                <CDropdownMenu items={items} show={show} />
-            </div>
-        );
-    }
+    return (
+        <div id={`${id}-search-input-dropdown`} className="dropdown">
+            {type === "button" ? 
+                <CButton 
+                    id={`${id}-search-input-dropdown__button`}
+                    type="button"
+                    variant="none"
+                    size="md"
+                    text={selectedItem.name}
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    onClick={toggleMenu}
+                /> : 
+                <CFormInput
+                    id={`${id}-search-input-dropdown__input`}
+                    onFocus={toggleMenu}
+                />
+            }
+            <CDropdownMenu items={items} show={state.show} onClose={handleClose} />
+        </div>
+    );
 }

@@ -30,7 +30,7 @@ export default function ToastManager(): React.JSX.Element | null {
         disposables.add(toastService.onShowToast(toast => {
             setToasts(prev => [...prev, toToastItem(toast)]);
         }));
-    }, [disposables, toastService]);
+    }, [toastService]);
 
     const removeToast = (id: number) => {
         setToasts(prev => prev.filter(toast => toast.id !== id));

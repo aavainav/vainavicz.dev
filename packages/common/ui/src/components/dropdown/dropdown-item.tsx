@@ -1,4 +1,5 @@
 import * as React from "react";
+import CButton from "../button";
 
 export interface ICDropdownItem<T> {
     /** The name for the value. */
@@ -11,7 +12,7 @@ interface ICDropdownItemProps {
     readonly id: string;
     readonly item: ICDropdownItem<any>;
     /** The button on click handler. */
-    onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 interface ICDropdownItemState {
@@ -23,14 +24,16 @@ export default class CDropdownItem extends React.Component<ICDropdownItemProps, 
 
         return (
             <li id={id}>
-                <a 
-                    className="dropdown-item" 
-                    href="#" 
-                    onClick={onClick} 
+                <CButton 
+                    id={`dropdown-button__item-${id}`}
                     type="button"
-                >
-                        {item.name}
-                </a>
+                    variant="none"
+                    size="md"
+                    text={item.name}
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    onClick={onClick}
+                />
             </li>
         );
     }

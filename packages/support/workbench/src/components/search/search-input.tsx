@@ -51,7 +51,7 @@ export default function SearchInput({ id, isValid, items, placeholder, rows, sel
                         <div className="d-flex align-items-center gap-1">
                             {items && 
                                 <CDropdown
-                                    id={`search-input-dropdown-${id}`}
+                                    id={`${id}`}
                                     items={items}
                                     selectedItem={selectedItem}
                                     type="button"

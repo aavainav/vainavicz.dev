@@ -29,7 +29,7 @@ export default function Workbench(): React.JSX.Element {
     }; */
 
     return (
-        <div id="workbench" className="d-flex flex-row">
+        <div id="workbench" className="d-flex flex-row align-items-center">
             <ToastManager />
             <ModalManager />
             <Search />
