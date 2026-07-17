@@ -26,11 +26,8 @@ export interface ICPane<TProps extends ICPaneContentProps<any, any>> {
     readonly props?: TProps;
 }
 
+// TODO: This will be the base prop. Figure out a way to allow tabs to have their own set of props if they need it.
 export interface ICPaneContentProps<TModel, TOptions> {
-    /** The title for the cpane content. */
-    readonly title: string;
-    /** The subtitle for the cpane content. */
-    readonly subtitle: string;
     /** A function to handle creating the model for the pane content. */
     create: (options: TOptions) => TModel;
 }
@@ -65,6 +62,7 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
                             key={pair.tab.name} 
                             id={pair.tab.name} 
                             title={pair.tab.title} 
+                            disabled={pair.tab.disabled}
                         />
                     ))}
                 </ul>

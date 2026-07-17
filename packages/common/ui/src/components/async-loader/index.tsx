@@ -12,8 +12,11 @@ export interface IAsyncOperation<TReturn = any> {
 }
 
 interface ICAsyncLoaderProps {
+    /** An indicator on whether to inject the result of the async op into the child component. Default to true. */
     readonly inject?: boolean;
+    /** The async operation. */
     readonly op: IAsyncOperation;
+    /** The children nodes. */
     readonly children?: React.ReactNode;
 }
 

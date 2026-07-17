@@ -5,12 +5,12 @@ import { createService, Singleton } from "@shrub/core";
 export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");
 
 export interface INavTabService {
-    /** Gets a tab/pane pair with the specified name. */
-    getTab(name: string): ITabPanePair | undefined;
-    /** Gets a filtered list of tabs based on the current report's agency details. */
-    getTabs(): Iterable<ITabPanePair>;
-    /** Registers a tab/pane pair for the nav tab component. */
-    registerTab(name: string, pair: ITabPanePair): void;
+    /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
+    getTabs(name?: string): Iterable<ITabPanePair>;
+    /** Registers a tab/pane pair for the provided name. */
+    registerTab: (name: string, pair: ITabPanePair) => void;
+    /** Registers a list of tab/pane pairs for the provided name. */
+    registerTabs: (name: string, pairs: Array<ITabPanePair>) => void;
 }
 
 /** An object for pairing a tab with its pane content to display. */
@@ -25,8 +25,8 @@ export interface ITabPanePair {
 export interface INavTab {
     /** The unique identifier for the nav tab component. */
     readonly id: string;
-    /** A collection of tab/pane pairs where the key is the name of the tab. */
-    readonly tabs: Map<string, ITabPanePair>;
+    /** A collection of tab/pane pairs where the key is the state the tabs are associated with. */
+    readonly tabs: Map<string, Array<ITabPanePair>>;
 }
 
 @Singleton
@@ -37,27 +37,38 @@ export class NavTabService implements INavTabService {
     constructor() {
         this.navTab = {
             id: "workbench-nav-tab",
-            tabs: new Map<string, ITabPanePair>()
+            tabs: new Map<string, Array<ITabPanePair>>()
         };
     }
-
-    getTab(name: string): ITabPanePair | undefined {
-        if (!this.navTab.tabs.has(name)) {
-            throw new Error(`A tab/pane pair was not found with the following name: ${name}`);
+    
+    getTabs(name?: string): Iterable<ITabPanePair> {
+        if (!name) {
+            return [...this.navTab.tabs.values()].flat();
         }
 
-        return this.navTab.tabs.get(name);
-    }
-    
-    getTabs(): Iterable<ITabPanePair> {
-        return this.navTab.tabs.values();
+        const tabs = this.navTab.tabs.get(name);
+        if (!tabs) throw new Error(`No tab collection has been registered for the provided name: ${name}.`);
+
+        const defaultTabs = this.navTab.tabs.get("default") ?? []; // Fallback to empty array
+        
+        return [...defaultTabs, ...tabs];
     }
 
     registerTab(name: string, pair: ITabPanePair): void {
-        if (this.navTab.tabs.has(name)) {
-            throw new Error(`Duplicate tab being registered with the nav-tab service: ${name}`);
+        this.registerTabs(name, [pair]);
+    }
+
+    registerTabs(name: string, pairs: Array<ITabPanePair>): void {
+        let tabs = this.navTab.tabs.get(name);
+        
+        if (tabs) {
+            tabs.forEach((tab) => {
+                if (tab.tab.name === name) {
+                    throw new Error(`A tab/pane pair has already been registered to the name: ${name}`);
+                }
+            });
         }
 
-        this.navTab.tabs.set(name, pair);
+        this.navTab.tabs.set(name, pairs);
     }
 }

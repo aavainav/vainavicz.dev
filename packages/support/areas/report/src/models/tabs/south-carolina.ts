@@ -1,35 +1,43 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
+/** The south carolina report status. This is based on the statuses used at SCUTTIES. */
+export enum SouthCarolinaStatus {
+    pending = "PENDING",
+    saved = "SAVED",
+    voided = "VOIDED",
+    delivered = "DELIVERED",
+}
+
 export interface ISouthCarolinaTab {
     readonly id: string;
-    readonly name: string;
+    readonly status: SouthCarolinaStatus;
 }
 
 export interface ICreateSouthCarolinaTabModelOptions {
     id?: string;
-    name: string;
+    status: SouthCarolinaStatus;
 }
 
 export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISouthCarolinaTab {
-    name: string;
+    status: SouthCarolinaStatus;
 
     getSnapshot(): ISouthCarolinaTab;
 }
 
 export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements ISouthCarolinaTabModel {
-    public name: string;
+    status: SouthCarolinaStatus;
 
     constructor(options: ICreateSouthCarolinaTabModelOptions) {
         super(options.id);
 
-        this.name = options.name;
+        this.status = options.status;
     }
 
     public getSnapshot(): ISouthCarolinaTab {
         return {
             id: this.id,
-            name: this.name
+            status: this.status
         };
     }
 
@@ -37,14 +45,14 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     static create(options: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
         return new SouthCarolinaTabModel({
             id: crypto.randomUUID(),
-            name: options.name
+            status: options.status
         });
     }
 
     protected getValidation(): IModelValidation<ISouthCarolinaTab, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            name: zod.string().min(1, "Agency name is required.")
+            status: zod.enum(SouthCarolinaStatus, { error: "Status must be one of: PENDING, SAVED, DELIVERED, VOIDED."})
         }));
     }
 }

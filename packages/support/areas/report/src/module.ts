@@ -2,10 +2,11 @@ import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
+import { EthosTabModel, ScionTabModel, SouthCarolinaTabModel } from "./models/tabs";
+
 import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportClientService, ReportClientService } from "./services/client";
-import { EthosTabModel } from "./models/tabs/ethos";
 
 export class ReportModule implements IModule {
     readonly name = "report";
@@ -36,27 +37,23 @@ export class ReportModule implements IModule {
             }
         });
 
-        // TODO: Is there a better way to do this?
+        // Default tabs will always render in the navtabs.
         const navTabService = services.get<INavTabService>(INavTabService);
         navTabService.registerTab(
-            "ethos",
+            "default",
             {
                 tab: { name: "ethos", title: "Ethos", disabled: false },
                 pane: {
                     title: "Ethos",
                     subtitle: "Use this tab for ethos related report support.",
                     content: lazy(() => import("./components/tabs/ethos")),
-                    props: {
-                        title: "TeST",
-                        subtitle: "TEST",
-                        create: (options) => EthosTabModel.create(options)
-                    }
+                    props: { create: (options) => EthosTabModel.create(options) }
                 }
             }
         );
 
         navTabService.registerTab(
-            "oklahoma",
+            "ok",
             {
                 tab: { name: "oklahoma", title: "OK", disabled: true },
                 pane: {
@@ -67,16 +64,28 @@ export class ReportModule implements IModule {
             }
         );
 
-        navTabService.registerTab(
-            "south-carolina",
-            {
-                tab: { name: "south-carolina", title: "SC", disabled: false },
-                pane: {
-                    title: "South Carolina",
-                    subtitle: "Use this tab for South Carolina related report support.",
-                    content: lazy(() => import("./components/tabs/south-carolina"))
+        navTabService.registerTabs(
+            "sc",
+            [
+                {
+                    tab: { name: "south-carolina", title: "SC", disabled: false },
+                    pane: {
+                        title: "South Carolina",
+                        subtitle: "The south carolina SCUTTIES tab.",
+                        content: lazy(() => import("./components/tabs/south-carolina")),
+                        props: { create: (options) => SouthCarolinaTabModel.create(options) }
+                    }
+                },
+                {
+                    tab: { name: "scion", title: "Scion", disabled: false },
+                    pane: {
+                        title: "Scion",
+                        subtitle: "The scion RMS support tab.",
+                        content: lazy(() => import("./components/tabs/scion")),
+                        props: { create: (options) => ScionTabModel.create(options) }
+                    }
                 }
-            }
+            ]
         );
     }
 }
