@@ -174,7 +174,7 @@ export class ReportModel extends Model<IReport> implements IReportModel {
         };
     }
 
-    static create(options: ICreateReportOptions): ReportModel | any {
+    static create(options: ICreateReportOptions): ReportModel {
         return new ReportModel(options);
     }
 

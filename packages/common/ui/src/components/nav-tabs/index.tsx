@@ -15,7 +15,7 @@ export interface ICTab {
     readonly disabled: boolean;
 }
 
-export interface ICPane<TProps extends ICPaneProps> {
+export interface ICPane<TProps = ICPaneContentProps<any, any>> {
     /** A title to display for the nav tab. */
     readonly title: string;
     /** A subtitle to display for the nav tab. */
@@ -24,6 +24,15 @@ export interface ICPane<TProps extends ICPaneProps> {
     readonly content: React.LazyExoticComponent<React.ComponentType<TProps>>;
     /** The props to pass to the pane component. */
     readonly props?: TProps;
+}
+
+export interface ICPaneContentProps<TModel, TOptions> {
+    /** The title for the cpane content. */
+    readonly title: string;
+    /** The subtitle for the cpane content. */
+    readonly subtitle: string;
+    /** A function to handle creating the model for the pane content. */
+    create: (options: TOptions) => TModel;
 }
 
 interface ICNavTabsProps {
@@ -42,11 +51,6 @@ interface ICNavTabPair {
     readonly tab: ICTab;
     /** The pane part of the nav tabs component. */
     readonly pane: ICPane<any>;
-}
-
-interface ICPaneProps {
-    readonly title: string;
-    readonly subtitle: string;
 }
 
 export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNavTabsProps): React.JSX.Element {
@@ -69,8 +73,9 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
                         <CNavTabs.Pane key={pair.tab.name} id={pair.tab.name}>
                             <React.Suspense fallback={<div>Loading...</div>}>
                                 {React.createElement(pair.pane.content, {
-                                    title: pair.pane.title,
-                                    subtitle: pair.pane.subtitle
+                                    title: pair.pane.props.title,
+                                    subtitle: pair.pane.props.subtitle,
+                                    create: pair.pane.props.create({ name: pair.tab.name })
                                 })}
                             </React.Suspense>
                         </CNavTabs.Pane>
