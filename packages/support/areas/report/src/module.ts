@@ -44,7 +44,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Ethos",
                     subtitle: "Use this tab for ethos related report support.",
-                    component: lazy(() => import("./components/tabs/ethos"))
+                    content: lazy(() => import("./components/tabs/ethos"))
                 }
             }
         );
@@ -56,7 +56,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Oklahoma",
                     subtitle: "Use this tab for ethos related report support.",
-                    component: lazy(() => import("./components/tabs/ethos"))
+                    content: lazy(() => import("./components/tabs/ethos"))
                 }
             }
         );
@@ -68,7 +68,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "South Carolina",
                     subtitle: "Use this tab for South Carolina related report support.",
-                    component: lazy(() => import("./components/tabs/south-carolina"))
+                    content: lazy(() => import("./components/tabs/south-carolina"))
                 }
             }
         );

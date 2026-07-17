@@ -1,28 +1,25 @@
 import * as React from "react";
+import { useNavTabs } from "./context";
 
-interface ICTabPaneProps {
-    /** Whether the pane is currently active. Default is false. */
-    readonly active?: boolean;
-    /** The content to be displayed within the panel. */
-    readonly children?: React.ReactNode;
+export interface ICPaneProps {
+    /** The unique identifier for the tab component. */
+    readonly id: string; 
+    /** The children nodes to display inside the pane. */
+    readonly children: React.ReactNode;
 }
 
-interface ICTabPaneState {
-}
+export const CPane = ({ id, children }: ICPaneProps): React.JSX.Element => {
+    const { activeTab } = useNavTabs();
 
-/** The tab pane component for each tab in the navigation tabs */
-export default class CTabPane extends React.Component<ICTabPaneProps, ICTabPaneState> {
-    static defaultProps = {
-        active: false
-    };
-
-    render() {
-        const { active, children } = this.props;
-
+    if (activeTab !== id) {
         return (
-            <div className="c-tab-pane pt-4" hidden={!active} role="tabpanel">
-                {children}
-            </div>
+            <div></div>
         );
     }
+
+    return (
+        <div className="tab-pane active">
+            {children}
+        </div>
+    );
 }

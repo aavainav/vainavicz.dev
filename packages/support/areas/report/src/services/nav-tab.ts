@@ -1,4 +1,5 @@
-import React from "react";
+
+import { ICPane, ICTab } from "@common/ui/dist/components/nav-tabs";
 import { createService, Singleton } from "@shrub/core";
 
 export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");
@@ -15,9 +16,9 @@ export interface INavTabService {
 /** An object for pairing a tab with its pane content to display. */
 export interface ITabPanePair {
     /** The tab details for the Tab/Pane pair. */
-    readonly tab: ITab;
+    readonly tab: ICTab;
     /** The pane details, which has the component to display when a tab is selected. */
-    readonly pane: IPane<any>;
+    readonly pane: ICPane<any>;
 }
 
 /** The nav tab component. */
@@ -26,26 +27,6 @@ export interface INavTab {
     readonly id: string;
     /** A collection of tab/pane pairs where the key is the name of the tab. */
     readonly tabs: Map<string, ITabPanePair>;
-}
-
-export interface ITab {
-    /** A unique name for the tab. */
-    readonly name: string;
-    /** A title to display for the tab. */
-    readonly title: string;
-    /** A flag to indicate if the tab should be disabled or not. Default to false. */
-    readonly disabled: boolean;
-}
-
-export interface IPane<TComponentType extends React.ComponentType<any>> {
-    /** A title to display for the nav tab. */
-    readonly title: string;
-    /** A subtitle to display for the nav tab. */
-    readonly subtitle: string;
-    /** The component to display inside the pane for the nav tab. */
-    readonly component: React.LazyExoticComponent<TComponentType>;
-    /** The props to pass to the pane component. */
-    readonly props?: React.ComponentProps<TComponentType>;
 }
 
 @Singleton

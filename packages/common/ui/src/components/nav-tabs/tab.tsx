@@ -1,55 +1,29 @@
 import * as React from "react";
+import { useNavTabs } from "./context";
 
-interface ICTabProps {
+export interface ICTabProps {
     /** The unique identifier for the tab component. */
     readonly id: string; 
     /** The title of the tab. */
     readonly title: string;
-    /** The icon for the tab. Optional. */
-    readonly icon?: string;
     /** Whether the tab is disabled. Default is false. */
     readonly disabled?: boolean;
     /** Whether the tab is currently active. */
     readonly active?: boolean;
-    /** Callback when the tab is selected. */
-    readonly onSelect?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-interface ICTabState {
-}
+export const CTab = ({ id, title, disabled = false }: ICTabProps): React.JSX.Element => {
+    const { activeTab, setActiveTab } = useNavTabs();
+    const isActive = activeTab === id;
 
-export default class CTab extends React.Component<ICTabProps, ICTabState> {
-    static defaultProps = {
-        disabled: false,
-        active: false,
-    };
-
-    private handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-        if (this.props.disabled) {
-            return;
-        }
-
-        this.props.onSelect?.(event);
-    };
-
-    render() {
-        const { id, title, icon, disabled, active } = this.props;
-
-        return (
-            <li className="c-tab nav-item">
-                <button
-                    id={id}
-                    className={`nav-link ${active ? 'active' : ''}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active ? 'true' : 'false'}
-                    aria-disabled={disabled ? 'true' : 'false'}
-                    disabled={disabled}
-                    onClick={this.handleClick}>
-                    {icon && <i className={`c-tab__icon bi-${icon}`} />}
-                    {title}
-                </button>
-            </li>
-        );
-    }
+    return (
+        <li className="nav-item">
+            <button 
+                className={`nav-link ${isActive ? "active" : ""}`} 
+                onClick={() => !disabled && setActiveTab(id)}
+            >
+                {title}
+            </button>
+        </li>
+    );
 }
