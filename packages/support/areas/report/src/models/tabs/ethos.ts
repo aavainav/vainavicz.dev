@@ -1,7 +1,7 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
-export interface IEthos {
+export interface IEthosTab {
     readonly id: string;
     readonly name: string;
 }
@@ -11,13 +11,13 @@ export interface ICreateEthosOptions {
     name: string;
 }
 
-export interface IEthosModel extends IModel<IEthos>, IEthos {
+export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
     name: string;
 
-    getSnapshot(): IEthos;
+    getSnapshot(): IEthosTab;
 }
 
-export class EthosModel extends Model<IEthos> implements IEthosModel {
+export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     public name: string;
 
     constructor(options: ICreateEthosOptions) {
@@ -26,21 +26,22 @@ export class EthosModel extends Model<IEthos> implements IEthosModel {
         this.name = options.name;
     }
 
-    public getSnapshot(): IEthos {
+    public getSnapshot(): IEthosTab {
         return {
             id: this.id,
             name: this.name
         };
     }
 
-    static create(options: ICreateEthosOptions): EthosModel {
-        return new EthosModel({
+    /** A factory function to create a new instance of the ethos tab model. */
+    static create(options: ICreateEthosOptions): EthosTabModel {
+        return new EthosTabModel({
             id: crypto.randomUUID(),
             name: options.name
         });
     }
 
-    protected getValidation(): IModelValidation<IEthos, this> {
+    protected getValidation(): IModelValidation<IEthosTab, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
             name: zod.string().min(1, "Agency name is required.")

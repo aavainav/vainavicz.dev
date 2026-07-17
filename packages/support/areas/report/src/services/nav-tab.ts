@@ -1,5 +1,5 @@
 
-import { ICPane, ICTab } from "@common/ui/dist/components/nav-tabs";
+import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tabs";
 import { createService, Singleton } from "@shrub/core";
 
 export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");
@@ -18,7 +18,7 @@ export interface ITabPanePair {
     /** The tab details for the Tab/Pane pair. */
     readonly tab: ICTab;
     /** The pane details, which has the component to display when a tab is selected. */
-    readonly pane: ICPane<any>;
+    readonly pane: ICPane<ICPaneContentProps<any, any>>;
 }
 
 /** The nav tab component. */

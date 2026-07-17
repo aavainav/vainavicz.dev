@@ -15,7 +15,7 @@ export interface ICTab {
     readonly disabled: boolean;
 }
 
-export interface ICPane<TProps = ICPaneContentProps<any, any>> {
+export interface ICPane<TProps extends ICPaneContentProps<any, any>> {
     /** A title to display for the nav tab. */
     readonly title: string;
     /** A subtitle to display for the nav tab. */
@@ -50,7 +50,7 @@ interface ICNavTabPair {
     /** The tab part of the nav tabs component. */
     readonly tab: ICTab;
     /** The pane part of the nav tabs component. */
-    readonly pane: ICPane<any>;
+    readonly pane: ICPane<ICPaneContentProps<any, any>>;
 }
 
 export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNavTabsProps): React.JSX.Element {
@@ -72,11 +72,7 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
                     {pairs.map(pair => (
                         <CNavTabs.Pane key={pair.tab.name} id={pair.tab.name}>
                             <React.Suspense fallback={<div>Loading...</div>}>
-                                {React.createElement(pair.pane.content, {
-                                    title: pair.pane.props.title,
-                                    subtitle: pair.pane.props.subtitle,
-                                    create: pair.pane.props.create({ name: pair.tab.name })
-                                })}
+                                {React.createElement(pair.pane.content, pair.pane.props)}
                             </React.Suspense>
                         </CNavTabs.Pane>
                     ))}

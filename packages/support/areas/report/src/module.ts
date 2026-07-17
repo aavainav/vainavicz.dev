@@ -5,7 +5,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportClientService, ReportClientService } from "./services/client";
-import { EthosModel, ICreateEthosOptions } from "./models/tabs/ethos";
+import { EthosTabModel } from "./models/tabs/ethos";
 
 export class ReportModule implements IModule {
     readonly name = "report";
@@ -47,9 +47,9 @@ export class ReportModule implements IModule {
                     subtitle: "Use this tab for ethos related report support.",
                     content: lazy(() => import("./components/tabs/ethos")),
                     props: {
-                        title: "TEST",
+                        title: "TeST",
                         subtitle: "TEST",
-                        create: (options: ICreateEthosOptions) => EthosModel.create(options)
+                        create: (options) => EthosTabModel.create(options)
                     }
                 }
             }
@@ -62,12 +62,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Oklahoma",
                     subtitle: "Use this tab for ethos related report support.",
-                    content: lazy(() => import("./components/tabs/ethos")),
-                    props: {
-                        title: "TEST",
-                        subtitle: "TEST",
-                        create: (options: ICreateEthosOptions) => EthosModel.create(options)
-                    }
+                    content: lazy(() => import("./components/tabs/ethos"))
                 }
             }
         );
@@ -79,12 +74,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "South Carolina",
                     subtitle: "Use this tab for South Carolina related report support.",
-                    content: lazy(() => import("./components/tabs/south-carolina")),
-                    props: {
-                        title: "TEST",
-                        subtitle: "TEST",
-                        create: (options: ICreateEthosOptions) => EthosModel.create(options)
-                    }
+                    content: lazy(() => import("./components/tabs/south-carolina"))
                 }
             }
         );

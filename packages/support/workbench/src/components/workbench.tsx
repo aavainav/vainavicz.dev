@@ -33,7 +33,7 @@ export default function Workbench(): React.JSX.Element {
             <ToastManager />
             <ModalManager />
             <Search />
-            <CContainer>
+            <CContainer fill>
                 <Outlet></Outlet>
             </CContainer>
         </div>

@@ -1,31 +1,21 @@
 import * as React from "react";
 
-export type ContainerType = "default" | "fluid";
+export type ContainerType = "normal" | "fluid";
 
 interface ICContainerProps {
-    /** */
+    /** An indicator on whether the container should fill the full height of the viewport. Default to false. */
+    readonly fill?: boolean;
+    /** The type of container, normal spacing, or span the entire width (fluid). Default to normal. */
     readonly type?: ContainerType;
     /** The content to be rendered inside the card body. */
     readonly children?: React.ReactNode;
 }
 
-interface ICContainerState {
-}
-
-/** The basic container for layouts. The default container type is not fluid. */
-export default class CContainer extends React.Component<ICContainerProps, ICContainerState> {
-    static defaultProps: Partial<ICContainerProps> = {
-        type: "default"
-    };
-
-    render() {
-        const { children } = this.props;
-
-        return (
-            // TODO: handle fluid container style as well.
-            <div className="c-container container">
-                {children}
-            </div>
-        );
-    }
+/** The basic container for layouts. The default container type is normal, and not to fill. */
+export default function CContainer({ fill = false, type = "normal", children }: ICContainerProps): React.JSX.Element {
+    return (
+        <div className={`c-container ${type === "fluid" ? "container-fluid" : "container"} ${fill ? "h-100" : ""}`}>
+            {children}
+        </div>
+    );
 }

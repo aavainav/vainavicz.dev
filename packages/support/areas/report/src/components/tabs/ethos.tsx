@@ -6,7 +6,7 @@ import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
 
-export default function Ethos(): React.JSX.Element {
+export default function EthosTab(): React.JSX.Element {
     return (
         <CPage>
             <CPageHeader title="Ethos" subtitle="PASS PROPS THROUGH" />
