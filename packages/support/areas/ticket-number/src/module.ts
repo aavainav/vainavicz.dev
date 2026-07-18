@@ -21,6 +21,7 @@ export class TicketNumberModule implements IModule {
             menu: {
                 icon: "bi-buildings",
                 title: "Ticket Number",
+                subtitle: "View agency ticket numbers",
                 route: {
                     path: "/ticket-number",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
