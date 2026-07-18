@@ -19,7 +19,7 @@ export default function ReportDetails(): React.JSX.Element {
             <CPageContent>
                 <CNavTab 
                     id="workbench-nav-tabs"
-                    defaultTab={tabs[0].tab.name}              
+                    defaultTab={tabs[0].tab.name}
                     pairs={tabs}
                     style="tabs"
                 />

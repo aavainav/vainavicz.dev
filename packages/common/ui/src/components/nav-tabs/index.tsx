@@ -15,7 +15,7 @@ export interface ICTab {
     readonly disabled: boolean;
 }
 
-export interface ICPane<TProps extends ICPaneContentProps<any, any>> {
+export interface ICPane<TProps extends ICPaneContentProps<any>> {
     /** A title to display for the nav tab. */
     readonly title: string;
     /** A subtitle to display for the nav tab. */
@@ -27,9 +27,9 @@ export interface ICPane<TProps extends ICPaneContentProps<any, any>> {
 }
 
 // TODO: This will be the base prop. Figure out a way to allow tabs to have their own set of props if they need it.
-export interface ICPaneContentProps<TModel, TOptions> {
-    /** A function to handle creating the model for the pane content. */
-    create: (options: TOptions) => TModel;
+export interface ICPaneContentProps<TReport> {
+    /** The report that is currently loaded into the nav tabs. */
+    readonly report: TReport;
 }
 
 interface ICNavTabsProps {
@@ -47,7 +47,7 @@ interface ICNavTabPair {
     /** The tab part of the nav tabs component. */
     readonly tab: ICTab;
     /** The pane part of the nav tabs component. */
-    readonly pane: ICPane<ICPaneContentProps<any, any>>;
+    readonly pane: ICPane<ICPaneContentProps<any>>;
 }
 
 export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNavTabsProps): React.JSX.Element {

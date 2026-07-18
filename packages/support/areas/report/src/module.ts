@@ -2,8 +2,6 @@ import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
-import { EthosTabModel, ScionTabModel, SouthCarolinaTabModel } from "./models/tabs";
-
 import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportClientService, ReportClientService } from "./services/client";
@@ -47,7 +45,6 @@ export class ReportModule implements IModule {
                     title: "Ethos",
                     subtitle: "Use this tab for ethos related report support.",
                     content: lazy(() => import("./components/tabs/ethos")),
-                    props: { create: (options) => EthosTabModel.create(options) }
                 }
             }
         );
@@ -72,8 +69,7 @@ export class ReportModule implements IModule {
                     pane: {
                         title: "South Carolina",
                         subtitle: "The south carolina SCUTTIES tab.",
-                        content: lazy(() => import("./components/tabs/south-carolina")),
-                        props: { create: (options) => SouthCarolinaTabModel.create(options) }
+                        content: lazy(() => import("./components/tabs/south-carolina"))
                     }
                 },
                 {
@@ -81,8 +77,7 @@ export class ReportModule implements IModule {
                     pane: {
                         title: "Scion",
                         subtitle: "The scion RMS support tab.",
-                        content: lazy(() => import("./components/tabs/scion")),
-                        props: { create: (options) => ScionTabModel.create(options) }
+                        content: lazy(() => import("./components/tabs/scion"))
                     }
                 }
             ]

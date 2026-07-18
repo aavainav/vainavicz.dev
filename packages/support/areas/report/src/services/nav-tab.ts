@@ -6,7 +6,7 @@ export const INavTabService = createService<INavTabService>("workbench-nav-tab-s
 
 export interface INavTabService {
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
-    getTabs(name?: string): Iterable<ITabPanePair>;
+    getTabs: (name?: string) => Iterable<ITabPanePair>;
     /** Registers a tab/pane pair for the provided name. */
     registerTab: (name: string, pair: ITabPanePair) => void;
     /** Registers a list of tab/pane pairs for the provided name. */
@@ -14,11 +14,11 @@ export interface INavTabService {
 }
 
 /** An object for pairing a tab with its pane content to display. */
-export interface ITabPanePair {
+export interface ITabPanePair<TProps extends ICPaneContentProps<any> = ICPaneContentProps<any>> {
     /** The tab details for the Tab/Pane pair. */
     readonly tab: ICTab;
     /** The pane details, which has the component to display when a tab is selected. */
-    readonly pane: ICPane<ICPaneContentProps<any, any>>;
+    readonly pane: ICPane<TProps>;
 }
 
 /** The nav tab component. */
