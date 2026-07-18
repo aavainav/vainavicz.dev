@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useEffect, useRef } from "react";
 
-import { useCDropdownContext } from "./dropdown-context";
+import { useCDropdownContext } from "./context";
 
 export type CDropdownMenuPlacement = "top" | "right" | "bottom" | "left";
 

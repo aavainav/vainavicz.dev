@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import CButton from "@common/ui/dist/components/button";
+import { CCard } from "@common/ui/dist/components/card";
 import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
 import CIcon from "@common/ui/dist/components/icon";
@@ -8,7 +9,9 @@ import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
 import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
+import CTooltip from "@common/ui/dist/components/tooltip";
 
+import AuditHistory from "../audit-history";
 import { IReport, EthosTabModel } from "../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<IReport> {
@@ -20,10 +23,21 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
         name: report.agencyOri
     }));
 
+    const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
+
+    const handleShowAuditHistory = (): void => {
+        setShowAuditHistory(!showAuditHistory);
+    }
+
     return (
         <CPage>
+            <AuditHistory show={showAuditHistory} />
             <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
-                <CButton id="page-header-audit-history__button" type="button" variant="primary" size="lg"><CIcon icon="clock-history" /></CButton>
+                <CTooltip text="View audit history">
+                    <CButton id="page-header-audit-history__button" type="button" variant="primary" size="lg" onClick={handleShowAuditHistory}>
+                        <CIcon icon="clock-history" />
+                    </CButton>
+                </CTooltip>
                 <CButton id="page-header-save__button" type="button" variant="primary" size="lg">Save</CButton>
                 <CButton id="page-header-cancel__button" type="button" variant="secondary" size="lg">Cancel</CButton>
             </CPageHeader>
@@ -31,11 +45,11 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 <CForm>
                     <CFormInput id="formId" label="Report Identifier" value={model.name} />
                 </CForm>
-                <div>
+                <CCard>
                     <small>{report.createdBy.fullName}</small>
                     <small>{report.createdBy.agency.name}</small>
                     <small>{report.id}</small>
-                </div>
+                </CCard>
             </CPageContent>
         </CPage>
     );

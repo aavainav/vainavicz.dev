@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-export const AsyncResultContext = React.createContext<IInjectedResult | undefined>(undefined);
+export const CAsyncResultContext = React.createContext<IInjectedResult | undefined>(undefined);
 
 export interface IInjectedResult<TResult = any> {
     /** The result of the async operation. */
@@ -51,9 +51,9 @@ export default function CAsyncLoader({ children, inject = true, op }: ICAsyncLoa
     // If inject is true, we provide the result to the context
     // If inject is false, we provide null or just don't wrap in Provider
     const content = inject ? (
-        <AsyncResultContext.Provider value={result}>
+        <CAsyncResultContext.Provider value={result}>
             {children}
-        </AsyncResultContext.Provider>
+        </CAsyncResultContext.Provider>
     ) : (
         <>{children}</>
     );

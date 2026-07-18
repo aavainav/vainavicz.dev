@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { useService } from "@common/react";
 
-import { IInjectedResult, AsyncResultContext } from "@common/ui/dist/components/async-loader";
+import { IInjectedResult, CAsyncResultContext } from "@common/ui/dist/components/async-loader";
 import CNavTab from "@common/ui/dist/components/nav-tabs";
 import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
@@ -19,7 +19,7 @@ function getStateFromOri(id: string, ori: string): string {
 }
 
 export default function ReportDetails(): React.JSX.Element {
-    const asyncContext = useContext<IInjectedResult<IReport> | undefined>(AsyncResultContext);
+    const asyncContext = useContext<IInjectedResult<IReport> | undefined>(CAsyncResultContext);
     const navTabService = useService<INavTabService>(INavTabService);
     
     // TODO: add a loader?

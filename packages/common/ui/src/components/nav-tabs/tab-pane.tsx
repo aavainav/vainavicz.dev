@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useNavTabs } from "./context";
+import { useCNavTabs } from "./context";
 
 export interface ICPaneProps {
     /** The unique identifier for the tab component. */
@@ -9,8 +9,9 @@ export interface ICPaneProps {
 }
 
 export const CPane = ({ id, children }: ICPaneProps): React.JSX.Element => {
-    const { activeTab } = useNavTabs();
+    const { activeTab } = useCNavTabs();
 
+    // TODO: Show a message saying no active tab content to display?
     if (activeTab !== id) {
         return (
             <div></div>

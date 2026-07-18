@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useNavTabs } from "./context";
+import { useCNavTabs } from "./context";
 
 export interface ICTabProps {
     /** The unique identifier for the tab component. */
@@ -13,7 +13,7 @@ export interface ICTabProps {
 }
 
 export const CTab = ({ id, title, disabled = false }: ICTabProps): React.JSX.Element => {
-    const { activeTab, setActiveTab } = useNavTabs();
+    const { activeTab, setActiveTab } = useCNavTabs();
     const isActive = activeTab === id;
 
     return (

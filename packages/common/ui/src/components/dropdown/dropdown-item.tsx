@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useCDropdownContext } from "./dropdown-context";
+import { useCDropdownContext } from "./context";
 
 export interface ICDropdownItem<T> {
     /** Determines if the item should be disabled. Default to false. */

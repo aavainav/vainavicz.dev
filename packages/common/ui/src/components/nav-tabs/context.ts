@@ -7,13 +7,13 @@ interface INavTabsContext {
     setActiveTab: (name: string) => void;
 }
 
-export const NavTabsContext = createContext<INavTabsContext | undefined>(undefined);
+export const CNavTabsContext = createContext<INavTabsContext | undefined>(undefined);
 
-export const useNavTabs = () => {
-    const context = useContext(NavTabsContext);
+export const useCNavTabs = () => {
+    const context = useContext(CNavTabsContext);
 
     if (!context) {
-        throw new Error("Tabs components must be used within <NavTabs>");
+        throw new Error("Tabs components must be used within <CNavTabs>");
     }
 
     return context;

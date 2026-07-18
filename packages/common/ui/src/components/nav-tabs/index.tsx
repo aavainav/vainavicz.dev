@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavTabsContext } from "./context";
+import { CNavTabsContext } from "./context";
 
 import CSpinner from "../spinner";
 import { CTab } from "./tab";
@@ -55,7 +55,7 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
     const [activeTab, setActiveTab] = useState(defaultTab ?? "");
 
     return (
-        <NavTabsContext.Provider value={{ activeTab, setActiveTab }}>
+        <CNavTabsContext.Provider value={{ activeTab, setActiveTab }}>
             <div id={id}>
                 <ul className={`nav nav-${style}`}>
                     {pairs.map(pair => (
@@ -77,7 +77,7 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
                     ))}
                 </div>
             </div>
-        </NavTabsContext.Provider>
+        </CNavTabsContext.Provider>
     );
 }
 

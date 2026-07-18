@@ -1,15 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { COffCanvasBody } from "./off-canvas-body";
 import { COffCanvasHeader } from "./off-canvas-header";
 
 interface ICOffCanvasProps {
+    /** The unique identifier for the off canvas. */
     readonly id: string;
+    /** An indicator of whether or not to show the off canvas component. */
+    readonly show: boolean;
+    /** The children nodes to display inside the off canvas. */
     readonly children: React.ReactNode;
 }
 
-function COffCanvas({ id, children }: ICOffCanvasProps): React.JSX.Element {
-    const [show] = useState<boolean>(false);
-
+function COffCanvas({ id, show, children }: ICOffCanvasProps): React.JSX.Element {
     return (
         <div id={`${id}__offcanvas`} className={`offcanvas offcanvas-start ${show ? "show" : ""}`} tabIndex={-1}  aria-labelledby="offcanvasLabel">
             {children}

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import CButton from "../button";
-import { CDropdownContext } from "./dropdown-context";
+import { CDropdownContext } from "./context";
 import { ICDropdownItem, CDropdownItem } from "./dropdown-item";
 import { CDropdownMenu, CDropdownMenuPlacement } from "./dropdown-menu";
 
