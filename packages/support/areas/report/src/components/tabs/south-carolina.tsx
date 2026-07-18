@@ -13,7 +13,7 @@ interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
 }
 
 export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): React.JSX.Element {
-    const [model, setModel] = useState<SouthCarolinaTabModel>(SouthCarolinaTabModel.create({ 
+    const [model] = useState<SouthCarolinaTabModel>(SouthCarolinaTabModel.create({ 
         status: SouthCarolinaStatus.pending
     }));
 
@@ -22,7 +22,7 @@ export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): Re
             <CPageHeader title="South Carolina" subtitle="Use this for SC related stuff" />
             <CPageContent>
                 <CForm>
-                    <CFormInput id="formId" label="Report Identifier" />
+                    <CFormInput id="formId" label="Report Identifier" value={model.status} />
                 </CForm>
             </CPageContent>
         </CPage>

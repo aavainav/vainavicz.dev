@@ -6,6 +6,7 @@ import CAsyncLoader, { IAsyncOperation } from "@common/ui/dist/components/async-
 
 import ReportDetails from "./report-details";
 import { IReportClientService } from "../services/client";
+import { IReport } from "../models";
 
 type IReportParams = {
     /** The report identifier, this is usually the ticket number, crash report number etc. */
@@ -17,8 +18,31 @@ function loadReport(client: IReportClientService, id: string): IAsyncOperation {
         const response = await client.getReportByIdentifier(id);
         
         // TODO: handle if there was an error returned in the result.
-        if (response && response.payload) return response.payload;
-        else {
+        if (response && response.payload) {
+            const formInstance = response.payload.formInstance;
+            const report: IReport = {
+                id: formInstance.id.toString(),
+                reportId: formInstance.id,
+                uniqueIdentifier: formInstance.uniqueIdentifier,
+                configurationId: formInstance.formConfigurationId,
+                type: formInstance.formType,
+                agencyOri: formInstance.agencyOri,
+                version: formInstance.version,
+                status: formInstance.status,
+                authorId: formInstance.authorUser.id,
+                isSupplement: formInstance.isSupplement,
+                parentInstanceId: undefined,
+                additionalInfo: formInstance.additionalInfo,
+                serverMetadata: formInstance.serverMetadata,
+                data: undefined,
+                created: formInstance.created,
+                createdBy: formInstance.createdByUser,
+                lastUpdated: formInstance.lastUpdated,
+                lastUpdatedBy: formInstance.lastUpdatedByUser
+            };
+
+            return report;
+        } else {
             // TODO: redirect to 404?
             return { };
         } 

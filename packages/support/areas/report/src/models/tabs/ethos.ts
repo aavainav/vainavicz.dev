@@ -7,7 +7,7 @@ export interface IEthosTab {
 }
 
 export interface ICreateEthosOptions {
-    id: string;
+    id?: string;
     name: string;
 }
 

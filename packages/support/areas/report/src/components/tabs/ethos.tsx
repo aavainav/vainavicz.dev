@@ -1,18 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 
 import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
+import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
 import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
 
-export default function EthosTab(): React.JSX.Element {
+import { IReport, EthosTabModel } from "../../models";
+
+interface IEthosTabProps extends ICPaneContentProps<IReport> {
+}
+
+export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element {
+    const [model] = useState<EthosTabModel>(EthosTabModel.create({ 
+        name: "1234"
+    }));
+
     return (
         <CPage>
-            <CPageHeader title="Ethos" subtitle="PASS PROPS THROUGH" />
+            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos." />
             <CPageContent>
                 <CForm>
-                    <CFormInput id="formId" label="Report Identifier" />
+                    <CFormInput id="formId" label="Report Identifier" value={model.name} />
                 </CForm>
             </CPageContent>
         </CPage>
