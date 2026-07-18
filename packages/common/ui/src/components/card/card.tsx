@@ -5,17 +5,10 @@ interface ICCardProps {
     readonly children?: React.ReactNode;
 }
 
-interface ICCardState {
-}
-
-export default class CCard extends React.Component<ICCardProps, ICCardState> {
-    render() {
-        const { children } = this.props;
-
-        return (
-            <div className="c-card card shadow-sm">
-                {children}
-            </div>
-        );
-    }
+export default function CCard({ children }: ICCardProps ): React.JSX.Element {
+    return (
+        <div className="c-card card shadow-sm">
+            {children}
+        </div>
+    );
 }

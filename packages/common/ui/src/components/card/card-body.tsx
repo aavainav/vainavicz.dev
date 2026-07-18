@@ -9,19 +9,12 @@ interface ICCardBodyProps {
     readonly children?: React.ReactNode;
 }
 
-interface ICCardBodyState {
-}
-
-export default class CCardBody extends React.Component<ICCardBodyProps, ICCardBodyState> {
-    render() {
-        const { title, subtitle, children } = this.props;
-
-        return (
-            <div className="c-card-body card-body">
-                {title && <h5 className="card-title">{title}</h5>}
-                {subtitle && <p className="card-subtitle">{subtitle}</p>}
-                {children}
-            </div>
-        );
-    }
+export default function CCardBody({ title, subtitle, children }: ICCardBodyProps ): React.JSX.Element {
+    return (
+        <div className="c-card__body card-body">
+            {title && <h5 className="c-card__title card-title">{title}</h5>}
+            {subtitle && <p className="c-card__subtitle card-subtitle">{subtitle}</p>}
+            {children}
+        </div>
+    );
 }

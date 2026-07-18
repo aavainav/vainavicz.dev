@@ -5,15 +5,10 @@ interface ICPageBannerProps {
     readonly children?: React.ReactNode;
 }
 
-interface ICPageBannerState {
-}
-
-export default class CPageBanner extends React.Component<ICPageBannerProps, ICPageBannerState> {
-    render() {
-        return (
-            <div className="c-page__banner">
-                {this.props.children}
-            </div>
-        );
-    }
+export default function CPageBanner({ children }: ICPageBannerProps): React.JSX.Element {
+    return (
+        <div className="c-page__banner">
+            {children}
+        </div>
+    );
 }

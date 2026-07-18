@@ -13,8 +13,8 @@ export type SpinnerVariant =
     "none";
 
 interface ICSpinnerProps {
-    /** The variant of the spinner. */
-    readonly variant: SpinnerVariant | string;
+    /** The variant of the spinner. Default to primary. */
+    readonly variant?: SpinnerVariant | string;
 }
 
 /** Defines the spinner component. */

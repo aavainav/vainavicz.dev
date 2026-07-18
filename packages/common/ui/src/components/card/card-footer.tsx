@@ -5,17 +5,10 @@ interface ICCardFooterProps {
     readonly children?: React.ReactNode;
 }
 
-interface ICCardFooterState {
-}
-
-export default class CCardFooter extends React.Component<ICCardFooterProps, ICCardFooterState> {
-    render() {
-        const { children } = this.props;
-
-        return (
-            <div className="c-card-footer card-footer text-muted">
-                {children}
-            </div>
-        );
-    }
+export default function CCardFooter({ children }: ICCardFooterProps ): React.JSX.Element {
+    return (
+        <div className="c-card-footer card-footer text-muted">
+            {children}
+        </div>
+    );
 }

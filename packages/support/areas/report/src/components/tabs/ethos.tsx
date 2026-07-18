@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+import CButton from "@common/ui/dist/components/button";
 import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
@@ -19,7 +20,10 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
 
     return (
         <CPage>
-            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos." />
+            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
+                <CButton id="page-header-save__button" type="button" variant="primary" size="lg">Save</CButton>
+                <CButton id="page-header-cancel__button" type="button" variant="secondary" size="lg">Cancel</CButton>
+            </CPageHeader>
             <CPageContent>
                 <CForm>
                     <CFormInput id="formId" label="Report Identifier" value={model.name} />

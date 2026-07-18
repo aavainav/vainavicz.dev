@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NavTabsContext } from "./context";
 
+import CSpinner from "../spinner";
 import { CTab } from "./tab";
 import { CPane } from "./tab-pane";
 
@@ -69,7 +70,7 @@ export default function CNavTabs({ id, defaultTab, pairs, style = "tabs" }: ICNa
                 <div className="tab-content">
                     {pairs.map(pair => (
                         <CNavTabs.Pane key={pair.tab.name} id={pair.tab.name}>
-                            <React.Suspense fallback={<div>Loading...</div>}>
+                            <React.Suspense fallback={<CSpinner variant="secondary" />}>
                                 {React.createElement(pair.pane.content, pair.pane.props)}
                             </React.Suspense>
                         </CNavTabs.Pane>
