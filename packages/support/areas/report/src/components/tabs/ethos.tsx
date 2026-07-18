@@ -14,7 +14,7 @@ interface IEthosTabProps extends ICPaneContentProps<IReport> {
 
 export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element {
     const [model] = useState<EthosTabModel>(EthosTabModel.create({ 
-        name: "1234"
+        name: report.agencyOri
     }));
 
     return (
@@ -24,6 +24,11 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 <CForm>
                     <CFormInput id="formId" label="Report Identifier" value={model.name} />
                 </CForm>
+                <div>
+                    <small>{report.createdBy.fullName}</small>
+                    <small>{report.createdBy.agency.name}</small>
+                    <small>{report.id}</small>
+                </div>
             </CPageContent>
         </CPage>
     );

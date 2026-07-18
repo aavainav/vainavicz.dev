@@ -6,7 +6,7 @@ export const INavTabService = createService<INavTabService>("workbench-nav-tab-s
 
 export interface INavTabService {
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
-    getTabs: (name?: string) => Iterable<ITabPanePair>;
+    getTabs: (name?: string) => Array<ITabPanePair>;
     /** Registers a tab/pane pair for the provided name. */
     registerTab: (name: string, pair: ITabPanePair) => void;
     /** Registers a list of tab/pane pairs for the provided name. */
@@ -41,7 +41,7 @@ export class NavTabService implements INavTabService {
         };
     }
     
-    getTabs(name?: string): Iterable<ITabPanePair> {
+    getTabs(name?: string): Array<ITabPanePair> {
         if (!name) {
             return [...this.navTab.tabs.values()].flat();
         }
