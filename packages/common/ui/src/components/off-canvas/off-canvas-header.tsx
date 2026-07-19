@@ -1,13 +1,14 @@
 import * as React from "react";
+import { useCOffCanvas } from "./context";
 
 export interface ICOffCanvasHeaderProps {
      /** The optional children to display inside off canvas body. */
     readonly children?: React.ReactNode;
-    /** An event handler for handling closing the off canvas component. */
-    readonly handleClose: () => void;
 }
 
-export const COffCanvasHeader = ({ children, handleClose }: ICOffCanvasHeaderProps): React.JSX.Element => {
+export const COffCanvasHeader = ({ children }: ICOffCanvasHeaderProps): React.JSX.Element => {
+     const context = useCOffCanvas();
+
     return (
         <div className="c-offcanvas__header offcanvas-header">
             {children}
@@ -17,7 +18,7 @@ export const COffCanvasHeader = ({ children, handleClose }: ICOffCanvasHeaderPro
                 className="btn-close" 
                 data-bs-dismiss="offcanvas" 
                 aria-label="Close"
-                onClick={handleClose}
+                onClick={context.handleClose}
             />
         </div>
     );

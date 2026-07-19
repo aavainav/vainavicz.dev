@@ -5,6 +5,7 @@ import { CCard } from "@common/ui/dist/components/card";
 import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
 import CIcon from "@common/ui/dist/components/icon";
+import { COffCanvas, COffCanvasContext } from "@common/ui/dist/components/off-canvas";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
 import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
@@ -31,7 +32,9 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
 
     return (
         <CPage>
-            <AuditHistory show={showAuditHistory} />
+            <COffCanvasContext.Provider value={{ showCanvas: showAuditHistory, handleShowAuditHistory }}>
+                <AuditHistory />
+            </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
                 <CTooltip text="View audit history">
                     <CButton id="page-header-audit-history__button" type="button" variant="primary" size="lg" onClick={handleShowAuditHistory}>

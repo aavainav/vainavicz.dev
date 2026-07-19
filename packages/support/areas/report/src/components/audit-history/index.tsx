@@ -1,14 +1,12 @@
 import React from "react";
-import COffCanvas from "@common/ui/dist/components/off-canvas";
+import { COffCanvas } from "@common/ui/dist/components/off-canvas";
 
 interface IAuditHistoryProps {
-    /** An indicator whether to show the audit history or not. */
-    readonly show: boolean;
 }
 
-export default function AuditHistory({ show }: IAuditHistoryProps): React.JSX.Element {
+export default function AuditHistory({ }: IAuditHistoryProps): React.JSX.Element {
     return (
-        <COffCanvas id="ethos" show={show}>
+        <COffCanvas id="ethos">
             <COffCanvas.Header>
                 Header
             </COffCanvas.Header>
