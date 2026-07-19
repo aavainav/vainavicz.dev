@@ -1,6 +1,6 @@
 import React from "react";
 import { Outlet } from "react-router";
-import CContainer from "@common/ui/dist/components/container";
+import { CContainer } from "@common/ui/dist/components/container";
 
 import { ModalManager } from "./modal";
 import { Search } from "./search";

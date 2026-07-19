@@ -4,6 +4,7 @@ import CButton from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
 import CForm from "@common/ui/dist/components/form";
 import CFormInput from "@common/ui/dist/components/form-input";
+import { CGrid } from "@common/ui/dist/components/grid";
 import CIcon from "@common/ui/dist/components/icon";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
@@ -49,12 +50,30 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 </CForm>
                 <CCard>
                     <CCard.Header>
-                        <h5>Report Info</h5>
+                        <h5>Author Info</h5>
                     </CCard.Header>
                     <CCard.Body>
-                        <small>{report.createdBy.fullName}</small>
-                        <small>{report.createdBy.agency.name}</small>
-                        <small>{report.id}</small>
+                        <CGrid>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Name: </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6>Agency: </h6><small>{report.createdBy.agency.name}</small></CGrid.Column>
+                                <CGrid.Column><h6>Officer Id: </h6><small>{report.id}</small></CGrid.Column>
+                            </CGrid.Row>
+                        </CGrid>
+                    </CCard.Body>
+                </CCard>
+                <CCard>
+                    <CCard.Header>
+                        <h5>Report Details</h5>
+                    </CCard.Header>
+                    <CCard.Body>
+                        <CGrid>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Name: </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6>Agency: </h6><small>{report.createdBy.agency.name}</small></CGrid.Column>
+                                <CGrid.Column><h6>Officer Id: </h6><small>{report.id}</small></CGrid.Column>
+                            </CGrid.Row>
+                        </CGrid>
                     </CCard.Body>
                 </CCard>
             </CPageContent>
