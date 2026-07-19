@@ -28,9 +28,6 @@ interface ICDropdownState {
 /** Defines the dropdown component. */
 export default function CDropdown({ id, items, menuPlacement, selectedItem, onSelect }: ICDropdownProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownState>({ show: false });
-    
-    // TODO: do I need to do this?
-    const show = state.show;
 
     const onClose = () => {
         setState({ show: false });
@@ -41,7 +38,7 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
     };
 
     return (
-        <CDropdownContext.Provider value={{ show, onClose, onSelect, toggleMenu }}>
+        <CDropdownContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
             <div id={`${id}-dropdown`} className="dropdown">
                 <CButton 
                     id={`${id}-dropdown__button`}

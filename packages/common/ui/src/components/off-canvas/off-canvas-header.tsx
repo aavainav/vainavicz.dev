@@ -18,7 +18,7 @@ export const COffCanvasHeader = ({ children }: ICOffCanvasHeaderProps): React.JS
                 className="btn-close" 
                 data-bs-dismiss="offcanvas" 
                 aria-label="Close"
-                onClick={context.handleClose}
+                onClick={context.hideOffCanvas}
             />
         </div>
     );
