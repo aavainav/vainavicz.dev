@@ -1,0 +1,1 @@
+export { default as CFormTextArea } from "./form-textarea";

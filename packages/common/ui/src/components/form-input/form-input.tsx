@@ -66,41 +66,43 @@ interface ICFormInputProps {
 
 }
 
-interface ICFormInputState {
-}
+export default function CFormInput({ 
+    id, 
+    asyncCallback, 
+    autocomplete, 
+    borderVisibility, 
+    disabled, 
+    filterTarget,
+    label, 
+    placeholder, 
+    placeholderItalics, 
+    type, 
+    value = "", 
+    onChange, 
+    onFocus 
+}: ICFormInputProps): React.JSX.Element {
 
-export default class CFormInput extends React.Component<ICFormInputProps, ICFormInputState> {
-    state: ICFormInputState = {
-        value: this.props.value ?? ""
-    };
-
-    private handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
         event.preventDefault();
         
-        const value = event.target.value;
-        this.setState({ value });
-        this.props.onChange?.(value);
+        onChange?.(event.target.value);
     };
 
-    render() {
-        const { id, disabled, label, placeholder, type, value, onFocus } = this.props;
-
-        return (
-            <div>
-                <label htmlFor={id} className="form-label">
-                    {label}
-                </label>
-                <input 
-                    id={id} 
-                    className="form-control"
-                    placeholder={placeholder}
-                    type={type} 
-                    value={value} 
-                    disabled={disabled}
-                    onChange={this.handleChange} 
-                    onFocus={onFocus}
-                />
-            </div>
-        );
-    }
+    return (
+        <div>
+            <label htmlFor={id} className="form-label">
+                {label}
+            </label>
+            <input 
+                id={id} 
+                className="form-control"
+                placeholder={placeholder}
+                type={type} 
+                value={value} 
+                disabled={disabled}
+                onChange={handleChange} 
+                onFocus={onFocus}
+            />
+        </div>
+    );
 }
