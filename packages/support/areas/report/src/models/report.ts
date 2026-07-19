@@ -1,4 +1,4 @@
-import { IUser } from "@api/ethos";
+import { IReportHistory, IUser } from "@api/ethos";
 
 /** The report statuses. This is based on form statuses in ethos. */
 export enum ReportStatus {
@@ -54,4 +54,6 @@ export interface IReport {
     readonly lastUpdated: string;
     /** The ID of the user who last updated the report. */
     readonly lastUpdatedBy: IUser;
+    /** A collection of report history entries where each entry is an action performed on the report. */
+    readonly historyEntries: Array<IReportHistory>;
 }

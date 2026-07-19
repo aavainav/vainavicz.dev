@@ -7,7 +7,7 @@ import CPage from "@common/ui/dist/components/page";
 import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
 
-import { IReport, SouthCarolinaStatus, SouthCarolinaTabModel } from "../../models";
+import { IReport, SouthCarolinaStatus, SouthCarolinaTabModel } from "../../../models";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
 }

@@ -1,22 +1,16 @@
-import { IAttachment, IEthosResponse, IFormInstance, ReportStatus, ResponseMessage } from "@api/ethos";
+import { IAttachment, IEthosResponse, IFormInstance, IReportHistory, ReportStatus, ResponseMessage } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "@support/workbench";
 
-import { SouthCarolinaStatus } from "../models";
-
 export const IReportClientService = createService<IReportClientService>("area-report-client-service");
 
-// TODO: Seperate services? If this starts to get too big I will move it.
 export interface IReportClientService {
     /** Gets a report from the client unique identifier. */
-    getReportByIdentifier(id: string): Promise<IEthosResponse<IGetReportResponse>>;
-}
-
-export interface ISouthCarolinaClientService {
-    /** Gets the report status at SCUTTIES. */
-    getReportStatus(id: string): Promise<IEthosResponse<IGetReportStatusResponse>>;
-    /** Update the report status at SCUTTIES with the passed in status. */
-    updateReportStatus(id: string, status: SouthCarolinaStatus): Promise<IEthosResponse<IUpdateReportStatusResponse>>;
+    getReportByIdentifier: (uniqueIdentifier: string) => Promise<IEthosResponse<IGetReportResponse>>;
+    /** Gets the history of the report from the provided form instance id. */
+    getReportHistory: (id: string) => Promise<IEthosResponse<IGetReportHistoryResponse>>;
+    /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
+    search: (reportIdentifier: string) => Promise<IEthosResponse<any>>;
 }
 
 /** The get report response model. */
@@ -27,31 +21,26 @@ export interface IGetReportResponse {
     readonly formInstance: IFormInstance;
 }
 
-export interface IUpdateReportStatusResponse {
-    /** Indicates whether updating was successful or not. */
-    readonly result: boolean;
-    /** A list of messages returned if the update was unsuccessful. */
-    readonly messages?: Array<string>;
-}
-
-export interface IGetReportStatusResponse {
-    /** The status of the report at SCUTTIES. NOTE: we are calling the ethos backend to get the status from SCUTTIES. Ethos returns a string. */
-    readonly status: string;
+export interface IGetReportHistoryResponse {
+    /** The total count of history logs. */
+    readonly totalCount: number;
+    /** A collection of report history logs. */
+    readonly reportHistories: Array<IReportHistory>;
 }
 
 @Transient
-export class ReportClientService implements IReportClientService, ISouthCarolinaClientService {
+export class ReportClientService implements IReportClientService {
     constructor(
         @ICacheService private readonly cacheService: ICacheService) {
     }
 
-    public async getReportByIdentifier(reportIdentifier: string): Promise<IEthosResponse<IGetReportResponse>>  {
-        const data = this.cacheService.tryGet<IEthosResponse<IGetReportResponse>>(reportIdentifier);
+    public async getReportByIdentifier(uniqueIdentifier: string): Promise<IEthosResponse<IGetReportResponse>>  {
+        const key = `${uniqueIdentifier}__report-data`;
+        const data = this.cacheService.tryGet<IEthosResponse<IGetReportResponse>>(key);
 
-        //return await this.clientService.get({ url: `/api/search/reports/${reportIdentifier}` })
         if (data) return data;
         
-        /* return await this.clientService.get({ url: `/api/search/reports/${reportIdentifier}` })
+        /* return await this.clientService.get({ url: `/FormInstance/GetFormInstance` })
             .then(result => {
                 if (!result.response || result.response.status !== 200) {
                     return {
@@ -235,16 +224,68 @@ export class ReportClientService implements IReportClientService, ISouthCarolina
         };
 
         // TODO: make the duration configurable.
-        this.cacheService.set(reportIdentifier, result, 60 * 1000);
+        this.cacheService.set(key, result, 60 * 1000);
 
         return result;
     }
 
-    public async getReportStatus(id: string): Promise<IEthosResponse<IGetReportStatusResponse>> {
-        throw new Error("Method not implemented.");
+    public async getReportHistory(id: string): Promise<IEthosResponse<IGetReportHistoryResponse>> {
+        const key = `${id}__report-history`;
+        const data = this.cacheService.tryGet<IEthosResponse<IGetReportHistoryResponse>>(key);
+
+        if (data) return data;
+
+        //const response = await this.clientService.get({ url: `/Audit/GetReportHistory` })
+
+        const result: IEthosResponse<IGetReportHistoryResponse> = {
+            status: 200,
+            message: ResponseMessage.success,
+            payload: {
+                totalCount: 3,
+                reportHistories: [
+                    {
+                        userName: "AutomationUser",
+                        officerId: "0000-0000",
+                        inboxName: "Issued",
+                        actionPerformed: "issued QA Copylogic eCitation SC v1.555 20269990000000, report status issued.",
+                        logDate: "2026-07-17T06:51:27.399484+00:00",
+                        hasError: false
+                    },
+                    {
+                        userName: "AutomationUser",
+                        officerId: "0000-0000",
+                        inboxName: "Draft",
+                        actionPerformed: "printed QA Copylogic eCitation SC v1.555 20269990000000, report status draft.",
+                        logDate: "2026-07-17T05:51:27.399484+00:00",
+                        hasError: false
+                    },
+                    {
+                        userName: "AutomationUser",
+                        officerId: "0000-0000",
+                        inboxName: "Draft",
+                        actionPerformed: "created QA Copylogic eCitation SC v1.555 20269990000000, report status draft",
+                        logDate: "2026-07-17T04:51:27.399484+00:00",
+                        hasError: false
+                    }
+                ]
+            }
+        }
+
+        // TODO: make the duration configurable.
+        this.cacheService.set(key, result, 60 * 1000);
+        return result;
     }
-    
-    public async updateReportStatus(id: string, status: SouthCarolinaStatus): Promise<IEthosResponse<IUpdateReportStatusResponse>> {
-        throw new Error("Method not implemented.");
+
+    public async search(reportIdentifier: string): Promise<IEthosResponse<any>> {
+        const data = this.cacheService.tryGet<IEthosResponse<IGetReportHistoryResponse>>(reportIdentifier);
+
+        if (data) return data;
+
+        const result: IEthosResponse<any> = {
+            status: 200,
+            message: ResponseMessage.success
+        };
+
+        return result;
     }
 }

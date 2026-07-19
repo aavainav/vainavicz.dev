@@ -15,7 +15,7 @@ export default function COffCanvas({ id, children }: ICOffCanvasProps): React.JS
     const context = useCOffCanvas();
 
     return (
-        <div id={`${id}__offcanvas`} className={`offcanvas offcanvas-start ${context.showOffCanvas ? "show" : ""}`} tabIndex={-1}  aria-labelledby="offcanvasLabel">
+        <div id={`${id}__offcanvas`} className={`offcanvas offcanvas-start ${context.showOffCanvas ? "show" : ""}`} tabIndex={-1} aria-labelledby="offcanvasLabel">
             {children}
         </div>
     );

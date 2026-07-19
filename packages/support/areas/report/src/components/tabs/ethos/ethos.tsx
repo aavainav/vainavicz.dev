@@ -12,8 +12,8 @@ import CPageContent from "@common/ui/dist/components/page/page-content";
 import CPageHeader from "@common/ui/dist/components/page/page-header";
 import CTooltip from "@common/ui/dist/components/tooltip";
 
-import AuditHistory from "../audit-history";
-import { IReport, EthosTabModel } from "../../models";
+import AuditHistory from "../../audit-history";
+import { IReport, EthosTabModel } from "../../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<IReport> {
 }
@@ -32,7 +32,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
     return (
         <CPage>
             <COffCanvasContext.Provider value={{ showOffCanvas: _showAuditHistory, hideOffCanvas: hideAuditHistory }}>
-                <AuditHistory />
+                <AuditHistory entries={report.historyEntries} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
                 <CTooltip text="View audit history">
@@ -48,9 +48,14 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CFormInput id="formId" label="Report Identifier" value={model.name} />
                 </CForm>
                 <CCard>
-                    <small>{report.createdBy.fullName}</small>
-                    <small>{report.createdBy.agency.name}</small>
-                    <small>{report.id}</small>
+                    <CCard.Header>
+                        <h5>Report Info</h5>
+                    </CCard.Header>
+                    <CCard.Body>
+                        <small>{report.createdBy.fullName}</small>
+                        <small>{report.createdBy.agency.name}</small>
+                        <small>{report.id}</small>
+                    </CCard.Body>
                 </CCard>
             </CPageContent>
         </CPage>

@@ -4,7 +4,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
-import { IReportClientService, ReportClientService } from "./services/client";
+import { IReportClientService, ReportClientService } from "./services/clients/client";
 
 export class ReportModule implements IModule {
     readonly name = "report";
@@ -44,7 +44,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Ethos",
                     subtitle: "Use this tab for ethos related report support.",
-                    content: lazy(() => import("./components/tabs/ethos")),
+                    content: lazy(() => import("./components/tabs/ethos").then(module => ({ default: module.EthosTab }))),
                 }
             }
         );
@@ -56,7 +56,7 @@ export class ReportModule implements IModule {
                 pane: {
                     title: "Oklahoma",
                     subtitle: "Use this tab for ethos related report support.",
-                    content: lazy(() => import("./components/tabs/ethos"))
+                    content: lazy(() => import("./components/tabs/oklahoma").then(module => ({ default: module.OklahomaTab })))
                 }
             }
         );
@@ -69,7 +69,7 @@ export class ReportModule implements IModule {
                     pane: {
                         title: "South Carolina",
                         subtitle: "The south carolina SCUTTIES tab.",
-                        content: lazy(() => import("./components/tabs/south-carolina"))
+                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.SouthCarolinaTab })))
                     }
                 },
                 {
@@ -77,7 +77,7 @@ export class ReportModule implements IModule {
                     pane: {
                         title: "Scion",
                         subtitle: "The scion RMS support tab.",
-                        content: lazy(() => import("./components/tabs/scion"))
+                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.ScionTab })))
                     }
                 }
             ]

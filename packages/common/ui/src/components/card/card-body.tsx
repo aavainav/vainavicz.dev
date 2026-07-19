@@ -1,6 +1,6 @@
 import * as React from "react";
 
-interface ICCardBodyProps {
+export interface ICCardBodyProps {
     /** The title to be displayed in the card body. */
     readonly title?: string;
     /** The subtitle to be displayed in the card body. */
@@ -9,7 +9,7 @@ interface ICCardBodyProps {
     readonly children?: React.ReactNode;
 }
 
-export default function CCardBody({ title, subtitle, children }: ICCardBodyProps ): React.JSX.Element {
+export const CCardBody = ({ title, subtitle, children }: ICCardBodyProps ): React.JSX.Element => {
     return (
         <div className="c-card__body card-body">
             {title && <h5 className="c-card__title card-title">{title}</h5>}
