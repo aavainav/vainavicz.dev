@@ -1,4 +1,5 @@
 $search-input-surface: #1e1f20;
+$search-input-background: #fff;
 $search-input-border: #d8d8d8;
 $search-input-border-hover: #424344;
 $search-input-invalid-border: #eb6565;
@@ -22,6 +23,7 @@ $search-input-max-height: 200px;
     width: 100%;
     max-width: 48rem;
     margin: 0 auto;
+    background-color: $search-input-background;
     border: 1px solid $search-input-border;
     border-radius: 2rem;
     transition: border-color 0.2s ease-in-out;

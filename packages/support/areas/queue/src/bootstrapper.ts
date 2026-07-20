@@ -1,3 +1,3 @@
 import { IModuleBootstrapper } from "@support/workbench";
 
-export const bootstrapper: IModuleBootstrapper = () => () => import(/* webpackChunkName: "queue" */ "./module").then(m => m.QueueModule);
+export const bootstrapper: IModuleBootstrapper = () => () => import(/* webpackChunkName: "queue" */ "./module").then(module => module.QueueModule);

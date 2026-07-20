@@ -55,9 +55,9 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Name: </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
-                                <CGrid.Column><h6>Agency: </h6><small>{report.createdBy.agency.name}</small></CGrid.Column>
-                                <CGrid.Column><h6>Officer Id: </h6><small>{report.id}</small></CGrid.Column>
+                                <CGrid.Column><h6>Id: </h6><small>{report.authorId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Name:  </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6>Officer Id: </h6><small>{report.createdBy.officerId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -69,9 +69,31 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Name: </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
-                                <CGrid.Column><h6>Agency: </h6><small>{report.createdBy.agency.name}</small></CGrid.Column>
-                                <CGrid.Column><h6>Officer Id: </h6><small>{report.id}</small></CGrid.Column>
+                                <CGrid.Column><h6>Id: </h6><small>{report.reportId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Client Unique Identifier: </h6><small>{report.uniqueIdentifier}</small></CGrid.Column>
+                                <CGrid.Column><h6>Configuration Id: </h6><small>{report.configurationId}</small></CGrid.Column>
+                            </CGrid.Row>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Type: </h6><small>{report.type}</small></CGrid.Column>
+                                <CGrid.Column><h6>Version: </h6><small>{report.version}</small></CGrid.Column>
+                                <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
+                            </CGrid.Row>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Supplement?: </h6><small>{report.isSupplement}</small></CGrid.Column>
+                                <CGrid.Column><h6>Parent Instance Id: </h6><small>{report.parentInstanceId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
+                            </CGrid.Row>
+                        </CGrid>
+                    </CCard.Body>
+                </CCard>
+                <CCard>
+                    <CCard.Header>
+                        <h5>Serialized Data</h5>
+                    </CCard.Header>
+                    <CCard.Body>
+                        <CGrid>
+                            <CGrid.Row>
+                                {report.data ? report.data : "No report data could be found."}
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

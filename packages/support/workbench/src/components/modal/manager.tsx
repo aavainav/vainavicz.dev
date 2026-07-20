@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { createElement, useEffect } from "react";
 import { useService } from "@common/react";
 import { CModal } from "@common/ui/dist/components/modal";
 
@@ -9,7 +9,7 @@ export default function ModalManager(): React.JSX.Element | null {
     const modalService = useService<IModalService>(IModalService);
     const [modals, setModals] = React.useState<Array<IModalEvent>>([]);
 
-    React.useEffect(() => {
+    useEffect(() => {
         const showListener = modalService.onShowModal((modal) => {
             setModals(current => [...current, modal]);
         });
@@ -33,8 +33,8 @@ export default function ModalManager(): React.JSX.Element | null {
         <>
             {modals.map(modal => {
                 const content = typeof modal.options.content === "string"
-                    ? React.createElement("div", null, modal.options.content)
-                    : React.createElement(modal.options.content as React.ComponentType<any>, modal.options.contentProps || {});
+                    ? createElement("div", null, modal.options.content)
+                    : createElement(modal.options.content as React.ComponentType<any>, modal.options.contentProps || {});
 
                 return (
                     <CModal

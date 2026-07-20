@@ -71,8 +71,8 @@ export class WorkbenchModule implements IModule {
 
         // We need to initialize the top level workbench route so that the modules can register their child routes.
         const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
-        registration.registerRoute({ id: "workbench", path: "/", lazy: () => import("./components/workbench").then(m => ({ Component: m.default })) });
-        registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(m => ({ Component: m.default })) });
+        registration.registerRoute({ id: "workbench", path: "/", lazy: () => import("./components/workbench").then(module => ({ Component: module.default })) });
+        registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(module => ({ Component: module.default })) });
 
         // allow other modules the ability to configure the workbench before attempting to render.
         await next();
