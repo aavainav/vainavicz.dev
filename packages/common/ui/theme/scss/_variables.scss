@@ -14,13 +14,13 @@
 // https://getbootstrap.com/docs/5.0/customize/color/#theme-colors
 
 // Color System
-$primary:                                       #e94444;
+$primary:                                       #d2d4db;
 $secondary:                                     #2c3e50;
 $success:                                       #3ab881;
 $danger:                                        #db5860;
 $info:                                          #0397d7;
 $warning:                                       #ffc067;
-$light:                                         #edecee;
+$light:                                         #f8fbfd;
 $dark:                                          #262626;
 
 // Font              
@@ -166,6 +166,12 @@ $sidebar-panel-z-index:                         10;
 
 // Table
 $table-cell-height:                             50px;
+
+// Theme
+$theme-colors: (
+    "primary": $primary,
+    "danger": $danger
+);
 
 // Toast
 $toast-z-index:                                 1090;

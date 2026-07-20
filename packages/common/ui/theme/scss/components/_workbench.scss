@@ -1,6 +1,9 @@
+@use "../variables";
+
 html, body {
     height: 100%;
     width: 100%;
+    background-color: variables.$light;
     display: flex;
     padding: 0;
     margin: 0;

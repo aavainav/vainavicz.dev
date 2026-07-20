@@ -11,7 +11,7 @@ interface IAuditHistoryProps {
 
 export default function AuditHistory({ entries }: IAuditHistoryProps): React.JSX.Element {
     return (
-        <COffCanvas id="ethos">
+        <COffCanvas id="audit-history">
             <COffCanvas.Header>Audit History</COffCanvas.Header>
             <COffCanvas.Body>
                 {entries.length > 0 ? entries.map((entry, index) => <AuditHistoryEntry key={index} entry={entry} />) : <p>No history entries for the report.</p>}
