@@ -1,1 +1,1 @@
-export { default as CAsyncLoader } from "./async-loader";
+export { default as CAsyncLoader, IAsyncOperation, IInjectedResult, CAsyncResultContext } from "./async-loader";

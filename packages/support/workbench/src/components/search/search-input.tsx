@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import CDropdown from "@common/ui/dist/components/dropdown/dropdown";
+import { CDropdown } from "@common/ui/dist/components/dropdown/";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
-import CTextArea from "@common/ui/dist/components/form-textarea";
+import { CTextArea } from "@common/ui/dist/components/form-textarea";
 
 interface ISearchInputProps {
     /** The id to be set for the textarea. */

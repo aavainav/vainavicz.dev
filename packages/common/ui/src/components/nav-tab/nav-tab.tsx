@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { CNavTabsContext } from "./context";
 
-import CSpinner from "../spinner";
+import { CSpinner } from "../spinner";
 import { CTab } from "./tab";
 import { CPane } from "./tab-pane";
 

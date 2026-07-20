@@ -2,10 +2,10 @@ import React, { useContext } from "react";
 import { useService } from "@common/react";
 
 import { IInjectedResult, CAsyncResultContext } from "@common/ui/dist/components/async-loader";
-import CNavTab from "@common/ui/dist/components/nav-tabs";
-import CPage from "@common/ui/dist/components/page";
-import CPageContent from "@common/ui/dist/components/page/page-content";
-import CPageHeader from "@common/ui/dist/components/page/page-header";
+import { CNavTab } from "@common/ui/dist/components/nav-tab";
+import { CPage } from "@common/ui/dist/components/page";
+import { CPageContent } from "@common/ui/dist/components/page/page-content";
+import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport } from "../models";
 import { INavTabService } from "../services/nav-tab";

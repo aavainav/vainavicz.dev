@@ -2,7 +2,12 @@ import * as React from "react";
 import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
 
-import { ICModalAction as IModalAction, ICModalCloseAction as IModalCloseAction, CModalSize, ICModalResult as IModalResult } from "@common/ui/dist/components/modal";
+import { 
+    ICModalAction as IModalAction, 
+    ICModalCloseAction as IModalCloseAction,
+    ICModalResult as IModalResult,
+    CModalSize 
+} from "@common/ui/dist/components/modal";
 
 // re-export the modal types for other modules to import
 export { IModalAction, IModalCloseAction, IModalResult, CModalSize as ModalSize };

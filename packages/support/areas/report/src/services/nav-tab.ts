@@ -1,5 +1,5 @@
 
-import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tabs";
+import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
 import { createService, Singleton } from "@shrub/core";
 
 export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");

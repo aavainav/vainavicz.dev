@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router";
 
 import { useService } from "@common/react";
-import CAsyncLoader, { IAsyncOperation } from "@common/ui/dist/components/async-loader";
+import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-loader";
 
 import ReportDetails from "./report-details";
 import { IReport } from "../models";

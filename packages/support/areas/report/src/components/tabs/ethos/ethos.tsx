@@ -1,17 +1,17 @@
 import React, { useState } from "react";
 
-import CButton from "@common/ui/dist/components/button";
+import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
-import CForm from "@common/ui/dist/components/form";
-import CFormInput from "@common/ui/dist/components/form-input";
+import { CForm } from "@common/ui/dist/components/form";
+import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
-import CIcon from "@common/ui/dist/components/icon";
+import { CIcon } from "@common/ui/dist/components/icon";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
-import { ICPaneContentProps } from "@common/ui/dist/components/nav-tabs";
-import CPage from "@common/ui/dist/components/page";
-import CPageContent from "@common/ui/dist/components/page/page-content";
-import CPageHeader from "@common/ui/dist/components/page/page-header";
-import CTooltip from "@common/ui/dist/components/tooltip";
+import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
+import { CPage } from "@common/ui/dist/components/page";
+import { CPageContent } from "@common/ui/dist/components/page/page-content";
+import { CPageHeader } from "@common/ui/dist/components/page/page-header";
+import { CTooltip } from "@common/ui/dist/components/tooltip";
 
 import AuditHistory from "../../audit-history";
 import { IReport, EthosTabModel } from "../../../models";

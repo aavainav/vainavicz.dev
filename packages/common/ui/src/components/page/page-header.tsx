@@ -2,7 +2,7 @@ import * as React from "react";
 
 export type PageHeaderBorderVisibility = "hidden" | "visible" | "auto";
 
-interface ICPageHeaderProps {
+export interface ICPageHeaderProps {
     readonly title: string;
     readonly subtitle?: string;
     readonly borderVisibility?: PageHeaderBorderVisibility;
@@ -10,7 +10,7 @@ interface ICPageHeaderProps {
     readonly children?: React.ReactNode;
 }
 
-export default function CPageHeader({ title, subtitle, borderVisibility = "auto", children }: ICPageHeaderProps): React.JSX.Element {
+export const CPageHeader = ({ title, subtitle, borderVisibility = "auto", children }: ICPageHeaderProps): React.JSX.Element => {
     const childrenArray = children ? React.Children.toArray(children) : [];
 
     if (subtitle) {

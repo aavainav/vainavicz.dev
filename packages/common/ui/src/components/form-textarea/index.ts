@@ -1,1 +1,1 @@
-export { default as CFormTextArea } from "./form-textarea";
+export { default as CTextArea } from "./form-textarea";

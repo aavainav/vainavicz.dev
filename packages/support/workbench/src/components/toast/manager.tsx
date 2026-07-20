@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
 import { useDisposables } from "@common/ui/dist/utils/disposable";
-import CToast from "@common/ui/dist/components/toast";
+import { CToast } from "@common/ui/dist/components/toast";
 
 import { IToastService, IWorkbenchToast } from "../../services/toast";
 
