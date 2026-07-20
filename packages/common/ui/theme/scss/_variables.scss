@@ -1,7 +1,9 @@
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins";
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 // General Variables
 
@@ -24,27 +26,11 @@ $light:                                         #f8fbfd;
 $dark:                                          #262626;
 
 // Font              
-$font-family-base:                              "Google Sans", sans-serif, Arial, helvetica;
+$font-family-base:                              "Roboto", sans-serif, Arial, helvetica;
 $font-size-base:                                .9375rem;
 $font-size-sm:                                  $font-size-base * .88;
 $font-weight-bold:                              700;
 $font-weight-normal:                            300;
-
-// Badge
-$badge-font-weight:                             $font-weight-bold;
-
-// Borders
-$border-radius:                                 .15rem;
-$border-radius-lg:                              .2rem;
-$border-radius-sm:                              .1rem;
-
-// Form Labels
-$form-label-color:                              $secondary;
-$form-label-font-weight:                        $font-weight-bold;
-
-// Headings
-$headings-color:                                $secondary;
-$headings-font-weight:                          $font-weight-bold;
 
 // Links
 $link-decoration:                               none;
@@ -80,97 +66,11 @@ $device-breakpoint-sm:                          767.98px;
 $device-breakpoint-md:                          991.98px;
 $device-breakpoint-lg:                          1199.98px;
 
-// Buttons
-$btn-border-radius:                             1.2em;
-$btn-border-radius-lg:                          1.2em;
-$btn-border-radius-sm:                          1.2em;
-
-// TODO: override/modify border radius for button groups so they use the border-radius instead of btn-border-radius?
-
-// Button
-$btn-icon-font-size:                            $font-size-lg;
-$btn-min-width:                                 120px;
-
-// Dropdown List
-$dropdown-list-placeholder-color:               $input-placeholder-color;
-$dropdown-list-btn-border:                      $input-border-width solid $input-border-color;
-$dropdown-list-btn-border-radius:               $border-radius;
-$dropdown-list-btn-padding-y:                   $input-padding-y; 
-$dropdown-list-btn-padding-x:                   $input-padding-x;
-
-// TODO: regenerate the label colors to match the theme colors above
-
-// Labels
-$label-black:                                  #000000;
-$label-blue:                                   #5959ff;
-$label-gray:                                   #595959;
-$label-green:                                  #1da61d;
-$label-lime:                                   #59ff59;
-$label-orange:                                 #ffc099;
-$label-purple:                                 #cd4793;
-$label-red:                                    #ff5959;
-$label-sky:                                    #48b0ff;
-$label-yellow:                                 #ffed3c;
-
-// List View
-$list-view-color:                               $gray-900;
-$list-view-bg:                                  $white;
-$list-view-border-color:                        $list-group-border-color;
-$list-view-border-width:                        $border-width;
-$list-view-border-radius:                       $border-radius;
-$list-view-highlighted-bg:                      $gray-100;
-
-$list-view-active-border-color:                 $component-active-bg;
-
-$list-view-shadow-bg:                           $light;
-$list-view-shadow-border-radius:                $border-radius;
-
-// Modal
-$modal-min-btn-width:                           100px;
-
-// Page
-$page-background-color:                         $gray-100;
-
-$page-footer-background-color:                  $page-background-color;
-$page-footer-top-border-width:                  $border-width;
-$page-footer-top-border:                        $page-footer-top-border-width solid $gray-200;
-
-$page-header-background-color:                  $page-background-color;
-$page-header-bottom-border-width:               $border-width;
-$page-header-bottom-border:                     $page-header-bottom-border-width solid $gray-200;
-$page-header-padding-top:                       24px;
-
-// Search Field
-$search-field-list-bg:                          $white;
-$search-field-list-box-shadow:                  0 0 5px rgba(0, 0, 0, .25);
-$search-field-list-item-border:                 1px solid $list-group-border-color;
-
-// Sidebar
-$sidebar-primary-bg:                            $primary;
-
-$sidebar-item-active-background-color:          $sidebar-primary-bg;
-
-$sidebar-items-width:                           60px;
-$sidebar-items-z-index:                         11;
-
-$sidebar-panel-border:                          1px solid $gray-300;
-$sidebar-panel-link-active-background-color:    $gray-200;
-$sidebar-panel-link-active-color:               $sidebar-primary-bg;
-$sidebar-panel-link-color:                      $sidebar-primary-bg;
-$sidebar-panel-link-hover-background-color:     $gray-200;
-$sidebar-panel-link-hover-color:                $sidebar-primary-bg;
-$sidebar-panel-group-title-color:               $dark;
-$sidebar-panel-group-title-border:              1px solid $gray-300;
-$sidebar-panel-width:                           230px;
-$sidebar-panel-z-index:                         10;
-
-// Table
-$table-cell-height:                             50px;
-
 // Theme
 $theme-colors: (
     "primary": $primary,
-    "danger": $danger
+    "secondary": $secondary,
+    "danger": $danger 
 );
 
 // Toast

@@ -1,25 +1,30 @@
 @use "./variables" as v;
-//@use "bootstrap/scss/bootstrap";
-@use "bootstrap-icons/font/bootstrap-icons.css";
 
 @use "bootstrap/scss/bootstrap" with (
-  $font-family-base: v.$font-family-base
+    $primary: v.$primary,
+    $secondary: v.$secondary,
+    $success: v.$success,
+    $danger: v.$danger,
+    $info: v.$info,
+    $warning: v.$warning,
+    $light: v.$light,
+    $dark: v.$dark,
+    $font-family-base: v.$font-family-base
 );
+
+@use "bootstrap-icons/font/bootstrap-icons.css";
+
+/* @use "bootstrap/scss/bootstrap" with (
+  $font-family-base: v.$font-family-base
+); */
 
 @use "./components/workbench";
 
 @use "./components/accordion";
 @use "./components/alert";
-@use "./components/badge";
 @use "./components/button";
 @use "./components/cursor";
 @use "./components/dropdown";
 @use "./components/form-checkbox";
 @use "./components/form-input";
-@use "./components/heading";
-@use "./components/icon-button";
-@use "./components/label";
-@use "./components/page";
 @use "./components/search-input";
-@use "./components/table-card";
-@use "./components/table";
