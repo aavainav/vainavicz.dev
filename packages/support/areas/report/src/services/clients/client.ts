@@ -1,4 +1,4 @@
-import { IAttachment, IEthosResponse, IFormInstance, IReportHistory, ReportStatus, ResponseMessage } from "@api/ethos";
+import { IAttachment, IEthosResponse, IFormInstance, IReportHistory, ISearchReport, ReportStatus, ResponseMessage } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "@support/workbench";
 
@@ -26,6 +26,22 @@ export interface IGetReportHistoryResponse {
     readonly totalCount: number;
     /** A collection of report history logs. */
     readonly reportHistories: Array<IReportHistory>;
+}
+
+export interface ISearchRequest {
+    /** An indicator to return the results of only locked reports. */
+    readonly onlyShowLockedReports: boolean;
+    /** The state specific report identifier, e.g. a ticket number, violation number, collision number etc. */
+    readonly reportIdentifier: string;
+    /** The search mode. Default to strict. */
+    readonly searchMode: "strict";
+}
+
+export interface ISearchResponse {
+    /** The search results. */
+    readonly data: Array<ISearchReport>;
+    /** Indicates if there are more records available. */
+    readonly hasMoreRecords: boolean;
 }
 
 @Transient
@@ -276,14 +292,36 @@ export class ReportClientService implements IReportClientService {
         return result;
     }
 
-    public async search(reportIdentifier: string): Promise<IEthosResponse<any>> {
-        const data = this.cacheService.tryGet<IEthosResponse<IGetReportHistoryResponse>>(reportIdentifier);
+    public async search(reportIdentifier: string): Promise<IEthosResponse<ISearchResponse>> {
+        const key = `${reportIdentifier}__search-data`;
+        const data = this.cacheService.tryGet<IEthosResponse<ISearchResponse>>(key);
 
         if (data) return data;
 
-        const result: IEthosResponse<any> = {
+        const result: IEthosResponse<ISearchResponse> = {
             status: 200,
-            message: ResponseMessage.success
+            message: ResponseMessage.success,
+            payload: {
+                data: [
+                    {
+                        status: ReportStatus.inProgress,
+                        reportIdentifier: "",
+                        linkReportIdentifier: "",
+                        form: "QA Coplogic eCrash SC TR 310",
+                        dateOfIncident: "2026-07-09",
+                        incidentStreet: "STREETNAME99",
+                        incidentCounty: "ABBEVILLE",
+                        incidentCity: "ABBEVILLE",
+                        incidentState: "SOUTH CAROLINA",
+                        author: "AutomationUser",
+                        isSupplement: false,
+                        formInstanceId: 12345,
+                        formId: crypto.randomUUID(),
+                        formType: "SC3999999-qaCoplogicECrashScTr310-3-434"
+                    }
+                ],
+                hasMoreRecords: false
+            }
         };
 
         return result;

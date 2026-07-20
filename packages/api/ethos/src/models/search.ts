@@ -2,7 +2,7 @@ import { ReportStatus } from "./report-status";
 
 export interface ISearchResult {
     /** The search results. */
-    readonly data: ISearchReport[];
+    readonly data:Array<ISearchReport>;
     /** Indicates if there are more records available. */
     readonly hasMoreRecords: boolean;
 }
