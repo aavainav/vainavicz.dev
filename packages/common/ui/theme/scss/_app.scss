@@ -1,6 +1,10 @@
-@use "./variables";
-@use "bootstrap/scss/bootstrap";
+@use "./variables" as v;
+//@use "bootstrap/scss/bootstrap";
 @use "bootstrap-icons/font/bootstrap-icons.css";
+
+@use "bootstrap/scss/bootstrap" with (
+  $font-family-base: v.$font-family-base
+);
 
 @use "./components/workbench";
 
@@ -15,11 +19,7 @@
 @use "./components/heading";
 @use "./components/icon-button";
 @use "./components/label";
-@use "./components/list-group";
-@use "./components/loading-indicator";
 @use "./components/page";
 @use "./components/search-input";
 @use "./components/table-card";
 @use "./components/table";
-@use "./components/toolbar";
-@use "./components/treeview";

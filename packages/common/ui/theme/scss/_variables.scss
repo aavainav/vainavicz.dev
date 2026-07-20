@@ -1,7 +1,7 @@
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins";
-@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
 // General Variables
 
@@ -24,7 +24,7 @@ $light:                                         #f8fbfd;
 $dark:                                          #262626;
 
 // Font              
-$font-family-base:                              "Raleway", sans-serif, Arial, helvetica;
+$font-family-base:                              "Google Sans", sans-serif, Arial, helvetica;
 $font-size-base:                                .9375rem;
 $font-size-sm:                                  $font-size-base * .88;
 $font-weight-bold:                              700;
@@ -176,17 +176,6 @@ $theme-colors: (
 // Toast
 $toast-z-index:                                 1090;
 
-// Toolbar
-$toolbar-border-bottom:                         1px solid $gray-200;
-$toolbar-form-dropdown-list-width:              180px;
-$toolbar-form-input-width:                      222px;
-$toolbar-height:                                52px;
-
 // Tooltip
 $tooltip-bg:                                    rgba(44, 62, 80, 1);
 $tooltip-arrow-color:                           $tooltip-bg;
-
-// Treeview
-$treeview-spacer:                               $spacer * 1.5;
-$treeview-group-border-width:                   $list-group-border-width;
-$treeview-group-border-color:                   $list-group-border-color;
