@@ -6,7 +6,8 @@ import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-
 
 import ReportDetails from "./report-details";
 import { IReport } from "../models";
-import { IReportClientService } from "../services/clients/client";
+import { IReportClientService, ISouthCarolinaClientService } from "../services/clients";
+import { getStateFromOri } from "../utils/ori";
 
 type IReportParams = {
     /** 
@@ -18,16 +19,22 @@ type IReportParams = {
     readonly id: string;
 }
 
-function loadReport(client: IReportClientService, id: string): IAsyncOperation {
+interface LoadReportResult<TReport> {
+    /** The data returned from fetching the details. */
+    readonly data?: TReport;
+    /** Errors returned from fetching the report details, if any. */
+    readonly error?: string; 
+};
+
+function loadReportDetails(
+    id: string, 
+    client: IReportClientService,
+    southCarolinaClient: ISouthCarolinaClientService
+): IAsyncOperation<LoadReportResult<any>> {
     return async () => {
-        // TODO: Need to handle 3 scenarios, if they use cui, forminstance id, or report identifier.
-        // 1. CUI won't be able to get report history.
-        // 2. Form Instance id can get report history.
-        // 3. Report Identifier we will need to search for the report first and then get the data.
         const response = await client.getReportByIdentifier(id);
         const reportHistoryResponse = await client.getReportHistory(id);
         
-        // TODO: handle if there was an error returned in the result.
         if (response && response.payload) {
             const formInstance = response.payload.formInstance;
             const report: IReport = {
@@ -52,17 +59,32 @@ function loadReport(client: IReportClientService, id: string): IAsyncOperation {
                 historyEntries: reportHistoryResponse.payload?.reportHistories ?? []
             };
 
-            return report;
+            const stateAbbr = getStateFromOri(report.id, report.agencyOri);
+            const fetchMap: Record<string, Promise<any> | null> = {};
+
+            if (stateAbbr === "SC") {
+                fetchMap.scutties = southCarolinaClient.getReportStatus(report.uniqueIdentifier);
+                fetchMap.scion = null;
+            }
+
+            const keys = Object.keys(fetchMap);
+            const results = await Promise.all(Object.values(fetchMap));
+
+            console.log(keys);
+            console.log(results);
+
+            return { data: report };
         } else {
-            // TODO: redirect to 404?
-            return { };
+            // TODO: display an error message and retry functionality if a tab/service doesn't return data.
+            return { error: "There was an issue calling the ethos service." };
         } 
     };
 }
 
 export default function ReportLoader(): React.JSX.Element | null {
     const { id } = useParams<IReportParams>();
-    const clientService = useService<IReportClientService>(IReportClientService);
+    const clientService: IReportClientService = useService<IReportClientService>(IReportClientService);
+    const southCarolinaClientService: ISouthCarolinaClientService = useService<ISouthCarolinaClientService>(ISouthCarolinaClientService);
 
     // TODO: return a search component if the route doesn't include an id OR just return a message saying report id is required in the url?
     if (!id) {
@@ -70,7 +92,7 @@ export default function ReportLoader(): React.JSX.Element | null {
     }
 
     return (
-        <CAsyncLoader op={loadReport(clientService, id)}>
+        <CAsyncLoader op={loadReportDetails(id, clientService, southCarolinaClientService)}>
             <ReportDetails />
         </CAsyncLoader>
     );

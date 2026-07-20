@@ -18,6 +18,7 @@ export class ReportModule implements IModule {
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IReportService, ReportService>(IReportService, ReportService);
         registration.register<IReportClientService, ReportClientService>(IReportClientService, ReportClientService);
+        registration.register<IReportClientService, ReportClientService>(IReportClientService, ReportClientService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {

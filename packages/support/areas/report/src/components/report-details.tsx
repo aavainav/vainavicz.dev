@@ -9,14 +9,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport } from "../models";
 import { INavTabService } from "../services/nav-tab";
-
-function getStateFromOri(id: string, ori: string): string {
-    if (!ori) {
-        throw new Error (`Report with form instance id: ${id} is missing their agency ori.`)
-    }
-
-    return ori.slice(0, 2).toLowerCase();
-}
+import { getStateFromOri } from "../utils/ori";
 
 export default function ReportDetails(): React.JSX.Element {
     const asyncContext = useContext<IInjectedResult<IReport> | undefined>(CAsyncResultContext);

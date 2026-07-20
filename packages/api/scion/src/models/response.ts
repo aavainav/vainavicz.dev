@@ -1,0 +1,35 @@
+/** Enum representing possible response messages from the API. */
+export enum ResponseMessage {
+    /** An error occurred during the API request. */
+    error = "error",
+    /** The API request failed. */
+    failure = "failure",
+    /** The API request was invalid. */
+    invalidRequest = "invalid_request",
+    /** The requested form was not found. */
+    formNotFound = "form_not_found",
+    /** The API request was successful. */
+    success = "success"
+}
+
+/** The structure of an Ethos API response. */
+export interface IEthosResponse<TPayload> {
+    /** The HTTP status code of the API response. */
+    readonly status: number;
+    /** A message describing the result of the API request. */
+    readonly message: ResponseMessage;
+    /** The result of the API request, if successful. */
+    readonly payload?: TPayload;
+    /** Error message(s), if the API request was not successful. */
+    readonly errors?: string[];
+}
+
+/** Create a new Ethos API response object. */
+export function createResponse<TPayload>(status: number, message: ResponseMessage, payload?: TPayload, errors?: string[]): IEthosResponse<TPayload> {
+    return {
+        status,
+        message,
+        payload,
+        errors
+    };
+}

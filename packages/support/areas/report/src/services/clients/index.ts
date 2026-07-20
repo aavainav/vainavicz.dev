@@ -1,2 +1,2 @@
 export * from "./client";
-export * from "./south-carolina-client";
+export * from "./scutties-client";
