@@ -1,6 +1,15 @@
 import { ReportStatus } from "./report-status";
 
-export interface ISearchResult {
+export interface IFindAReportSearchRequest {
+    /** An indicator to return the results of only locked reports. */
+    readonly onlyShowLockedReports: boolean;
+    /** The state specific report identifier, e.g. a ticket number, violation number, collision number etc. */
+    readonly reportIdentifier: string;
+    /** The search mode. Default to strict. */
+    readonly searchMode: "strict";
+}
+
+export interface IFindAReportSearchResponse {
     /** The search results. */
     readonly data:Array<ISearchReport>;
     /** Indicates if there are more records available. */

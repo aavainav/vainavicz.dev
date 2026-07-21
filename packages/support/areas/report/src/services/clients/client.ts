@@ -13,37 +13,6 @@ export interface IReportClientService {
     search: (reportIdentifier: string) => Promise<IEthosResponse<any>>;
 }
 
-/** The get report response model. */
-export interface IGetReportResponse {
-    /** A collection of attachments for the report. */
-    readonly attachments: Array<IAttachment>;
-    /** The form instance. */
-    readonly formInstance: IFormInstance;
-}
-
-export interface IGetReportHistoryResponse {
-    /** The total count of history logs. */
-    readonly totalCount: number;
-    /** A collection of report history logs. */
-    readonly reportHistories: Array<IReportHistory>;
-}
-
-export interface ISearchRequest {
-    /** An indicator to return the results of only locked reports. */
-    readonly onlyShowLockedReports: boolean;
-    /** The state specific report identifier, e.g. a ticket number, violation number, collision number etc. */
-    readonly reportIdentifier: string;
-    /** The search mode. Default to strict. */
-    readonly searchMode: "strict";
-}
-
-export interface ISearchResponse {
-    /** The search results. */
-    readonly data: Array<ISearchReport>;
-    /** Indicates if there are more records available. */
-    readonly hasMoreRecords: boolean;
-}
-
 @Transient
 export class ReportClientService implements IReportClientService {
     constructor(

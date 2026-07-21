@@ -1,3 +1,22 @@
+/** Defines the get report history request model. */
+export interface IGetReportHistoryRequest {
+    readonly formInstanceId: number;
+    readonly externalInstanceId: string;
+    readonly userId?: number;
+    readonly searchText: string;
+    readonly skip?: number;
+    readonly take?: number;
+    readonly showErrors: boolean;
+}
+
+/** Defines the get report history response model. */
+export interface IGetReportHistoryResponse {
+    /** The total count of history logs. */
+    readonly totalCount: number;
+    /** A collection of report history logs. */
+    readonly reportHistories: Array<IReportHistory>;
+}
+
 export interface IReportHistory {
     /** The user who performed the action. */
     readonly userName: string;
