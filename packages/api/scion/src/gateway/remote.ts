@@ -1,27 +1,39 @@
 import { createClient, IRequestClientOptions, ClientFactory, RequestClient } from "@api/core";
 import { Singleton } from "@shrub/core";
 
-import { IEthosResponse } from "../models/response";
-import { ISearchResult } from "../models/search";
+import { IExecuteRequest, IExecuteResponse } from "../models/execute";
+import { ISearchRequest, ISearchResponse } from "../models/search";
 
-export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
+export const IScionRemoteGatewayClient = createClient<IScionRemoteGatewayClient>("api-scion-remote-gateway-client");
 
-export function remoteEthosClientFactory(options: IRequestClientOptions): ClientFactory<IEthosRemoteGatewayClient> {
-    return () => new EthosRequestClient(options);
+export function remoteScionClientFactory(options: IRequestClientOptions): ClientFactory<IScionRemoteGatewayClient> {
+    return () => new ScionRequestClient(options);
 }
 
-export interface IEthosRemoteGatewayClient {
-    /** Search for a report based on the provided query. */
-    search(query: string): Promise<IEthosResponse<ISearchResult>>;
+export interface IScionRemoteGatewayClient {
+    /** Extract the report with the provided master report number. */
+    extract: (request: IExecuteRequest) => Promise<IExecuteResponse>; 
+    /** Search for a report based on the provided request. */
+    search: (request: ISearchRequest) => Promise<ISearchResponse>;
 }
 
 @Singleton
-export class EthosRequestClient extends RequestClient implements IEthosRemoteGatewayClient {
-    async search(query: string): Promise<IEthosResponse<ISearchResult>> {
-        return this.invokeRequest<IEthosResponse<ISearchResult>>({
-            method: "GET",
-            url: `${this.url}/forminstance/id`,
-            data: { query },
+export class ScionRequestClient extends RequestClient implements IScionRemoteGatewayClient {
+    async extract(request: IExecuteRequest): Promise<IExecuteResponse> {
+        return this.invokeRequest<IExecuteResponse>({
+            method: "POST",
+            url: `${this.url}/Ticket/Extract`,
+            data: { request },
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async search(request: ISearchRequest): Promise<ISearchResponse> {
+        return this.invokeRequest<ISearchResponse>({
+            method: "POST",
+            url: `${this.url}/Ticket/Search`,
+            data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);

@@ -12,12 +12,12 @@ export function remoteEthosClientFactory(options: IRequestClientOptions): Client
 
 export interface IEthosRemoteGatewayClient {
     /** Search for a report based on the provided query. */
-    search(query: string): Promise<IEthosResponse<ISearchResult>>;
+    getFormInstance(query: string): Promise<IEthosResponse<ISearchResult>>;
 }
 
 @Singleton
 export class EthosRequestClient extends RequestClient implements IEthosRemoteGatewayClient {
-    async search(query: string): Promise<IEthosResponse<ISearchResult>> {
+    async getFormInstance(query: string): Promise<IEthosResponse<ISearchResult>> {
         return this.invokeRequest<IEthosResponse<ISearchResult>>({
             method: "GET",
             url: `${this.url}/forminstance/id`,
