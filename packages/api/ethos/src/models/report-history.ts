@@ -1,9 +1,9 @@
 /** Defines the get report history request model. */
 export interface IGetReportHistoryRequest {
     readonly formInstanceId: number;
-    readonly externalInstanceId: string;
+    readonly externalInstanceId?: string;
     readonly userId?: number;
-    readonly searchText: string;
+    readonly searchText?: string;
     readonly skip?: number;
     readonly take?: number;
     readonly showErrors: boolean;

@@ -1,25 +1,33 @@
-import { IEthosRemoteGatewayClient, IReportHistory, ISearchReport, ReportStatus, ResponseMessage } from "@api/ethos";
+import { IEthosRemoteGatewayClient, IReportHistory, ISearchReport, ResponseStatus } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
-import { ICacheService, IRequestResult } from "@support/workbench";
+import { ICacheService } from "@support/workbench";
 import { IReport } from "../../models";
 
 export const IReportClientService = createService<IReportClientService>("area-report-client-service");
 
 export interface IReportClientService {
     /** Gets a full report. A full report is a report that has collected data from multiple sources. */
-    getFullReport: () => Promise<IRequestResult>;
+    getFullReport: () => Promise<any>;
     /** Gets a report from the client unique identifier. */
-    getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IRequestResult>;
+    getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IReport>>;
     /** Gets the history of the report from the provided form instance id. */
-    getReportHistory: (id: string) => Promise<IRequestResult>;
+    getReportHistory: (id: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
-    search: (reportIdentifier: string) => Promise<IRequestResult>;
+    search: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
 
 export interface IGetReportByIdentifierOptions {
     readonly id?: number | never;
     readonly uniqueIdentifier?: string | never;
 }
+
+export interface IGetResult<TResult> {
+    readonly success: boolean;
+    readonly result?: TResult;
+    readonly error?: string; 
+}
+
+export interface ISearchResult<TResult> extends IGetResult<TResult> { }
 
 @Transient
 export class ReportClientService implements IReportClientService {
@@ -32,13 +40,15 @@ export class ReportClientService implements IReportClientService {
 
     }
 
-    public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IRequestResult> {
+    public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IReport>> {
         const { id, uniqueIdentifier } = options;
 
-        const data = this.cacheService.tryGet<IReport>(`${uniqueIdentifier}__report-data`);
+        const key = `${uniqueIdentifier}__report-data`;
+        const data = this.cacheService.tryGet<IReport>(key);
 
-        if (data) return {  };
+        if (data) return { success: true, result: data };
         
+        // TODO: figure out way to not have to pass in the base info for each request.
         const response = await this.clientService.getFormInstance({ 
             userId: 3,
             applicationId: 20,
@@ -51,93 +61,102 @@ export class ReportClientService implements IReportClientService {
         });
 
         if (response.status === 2 && response.errors && response.errors.length > 0) {
-            
+            return { success: false, error: response.errors.join(" ") }
         }
 
-        // TODO: make the duration configurable.
-        this.cacheService.set(key, result, 60 * 1000);
+        if (response.status === ResponseStatus.success && response.payload) {
+            const formInstance = response.payload.formInstance;
+            const report: IReport = {
+                id: formInstance.id.toString(),
+                reportId: formInstance.id,
+                uniqueIdentifier: formInstance.uniqueIdentifier,
+                configurationId: formInstance.formConfigurationId,
+                type: formInstance.formType,
+                agencyOri: formInstance.agencyOri,
+                version: formInstance.version,
+                status: formInstance.status,
+                authorId: formInstance.authorUser.id,
+                isSupplement: formInstance.isSupplement,
+                parentInstanceId: undefined,
+                additionalInfo: formInstance.additionalInfo,
+                serverMetadata: formInstance.serverMetadata,
+                data: undefined,
+                created: formInstance.created,
+                createdBy: formInstance.createdByUser,
+                lastUpdated: formInstance.lastUpdated,
+                lastUpdatedBy: formInstance.lastUpdatedByUser,
+                historyEntries: []
+            };
 
-        return result;
+            // TODO: make the duration configurable.
+            this.cacheService.set<IReport>(key, report, 60 * 1000);
+        }
+
+        return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`}
     }
 
-    public async getReportHistory(id: string): Promise<IReportHistory> {
-        const data = this.cacheService.tryGet<IReportHistory>(`${id}__report-history`);
+    public async getReportHistory(id: number): Promise<IGetResult<Array<IReportHistory>>> {
+        const key = `${id}__report-history`;
+        const data = this.cacheService.tryGet<Array<IReportHistory>>(key);
 
-        if (data) return data;
+        if (data) return { success: true, result: data };
 
-        //const response = await this.clientService.get({ url: `/Audit/GetReportHistory` })
-
-        const result: IEthosResponse<IGetReportHistoryResponse> = {
-            status: 200,
-            message: ResponseMessage.success,
+        // TODO: figure out way to not have to pass in the base info for each request.
+        const response = await this.clientService.getReportHistory({ 
+            userId: 3,
+            applicationId: 20,
+            agencyori: "SC3999999",
             payload: {
-                totalCount: 3,
-                reportHistories: [
-                    {
-                        userName: "AutomationUser",
-                        officerId: "0000-0000",
-                        inboxName: "Issued",
-                        actionPerformed: "issued QA Copylogic eCitation SC v1.555 20269990000000, report status issued.",
-                        logDate: "2026-07-17T06:51:27.399484+00:00",
-                        hasError: false
-                    },
-                    {
-                        userName: "AutomationUser",
-                        officerId: "0000-0000",
-                        inboxName: "Draft",
-                        actionPerformed: "printed QA Copylogic eCitation SC v1.555 20269990000000, report status draft.",
-                        logDate: "2026-07-17T05:51:27.399484+00:00",
-                        hasError: false
-                    },
-                    {
-                        userName: "AutomationUser",
-                        officerId: "0000-0000",
-                        inboxName: "Draft",
-                        actionPerformed: "created QA Copylogic eCitation SC v1.555 20269990000000, report status draft",
-                        logDate: "2026-07-17T04:51:27.399484+00:00",
-                        hasError: false
-                    }
-                ]
+                formInstanceId: id,
+                showErrors: false
             }
+        });
+
+        if (response.status === 2 && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors.join(" ") }
         }
 
-        // TODO: make the duration configurable.
-        this.cacheService.set(key, result, 60 * 1000);
-        return result;
+        if (response.status === ResponseStatus.success && response.payload) {
+            // TODO: make the duration configurable.
+            const histories = response.payload.reportHistories;
+            this.cacheService.set<Array<IReportHistory>>(key, histories, 60 * 1000);
+
+            return { success: true, result: histories };
+        }
+
+        return { success: false, error: `Could not fetch the report history for report id: ${id}`}
     }
 
-    public async search(reportIdentifier: string): Promise<ISearchReport> {
+    public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
         const key = `${reportIdentifier}__search-data`;
-        const data = this.cacheService.tryGet<IEthosResponse<ISearchResponse>>(key);
+        const data = this.cacheService.tryGet<Array<ISearchReport>>(key);
 
-        if (data) return data;
+        if (data) return { success: true, result: data };
 
-        const result: IEthosResponse<ISearchResponse> = {
-            status: 200,
-            message: ResponseMessage.success,
+        // TODO: figure out way to not have to pass in the base info for each request.
+        const response = await this.clientService.findAReportSearch({ 
+            userId: 3,
+            applicationId: 20,
+            agencyori: "SC3999999",
             payload: {
-                data: [
-                    {
-                        status: ReportStatus.inProgress,
-                        reportIdentifier: "",
-                        linkReportIdentifier: "",
-                        form: "QA Coplogic eCrash SC TR 310",
-                        dateOfIncident: "2026-07-09",
-                        incidentStreet: "STREETNAME99",
-                        incidentCounty: "ABBEVILLE",
-                        incidentCity: "ABBEVILLE",
-                        incidentState: "SOUTH CAROLINA",
-                        author: "AutomationUser",
-                        isSupplement: false,
-                        formInstanceId: 12345,
-                        formId: crypto.randomUUID(),
-                        formType: "SC3999999-qaCoplogicECrashScTr310-3-434"
-                    }
-                ],
-                hasMoreRecords: false
+                onlyShowLockedReports: false,
+                reportIdentifier: reportIdentifier,
+                searchMode: "strict"
             }
-        };
+        });
 
-        return result;
+        if (response.status === 2 && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors.join(" ") }
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            // TODO: make the duration configurable.
+            const results = response.payload.data;
+            this.cacheService.set<Array<ISearchReport>>(key, results, 60 * 1000);
+
+            return { success: true, result: results };
+        }
+
+        return { success: false, error: `Failed to search for report identifier: ${reportIdentifier}`}
     }
 }
