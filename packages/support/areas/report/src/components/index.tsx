@@ -5,7 +5,7 @@ import { useService } from "@common/react";
 import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-loader";
 
 import ReportDetails from "./report-details";
-import { IReportClientService } from "../services/clients";
+import { IReportClientService } from "../services/client";
 //import { getStateFromOri } from "../utils/ori";
 
 type IReportParams = {
@@ -16,7 +16,7 @@ interface LoadReportResult<TReport> {
     /** The data returned from fetching the details. */
     readonly data?: TReport;
     /** Errors returned from fetching the report details, if any. */
-    readonly error?: string; 
+    readonly error?: string;
 };
 
 function loadReportDetails(
@@ -24,7 +24,7 @@ function loadReportDetails(
     client: IReportClientService
 ): IAsyncOperation<LoadReportResult<any>> {
     return async () => {
-        const response = await client.getReportByIdentifier({ id: parseInt(id) });
+        const response = await client.getFullReport();
         if (response.success) {
             /* const stateAbbr = getStateFromOri(report.id, report.agencyOri);
             const fetchMap: Record<string, Promise<any> | null> = {};
