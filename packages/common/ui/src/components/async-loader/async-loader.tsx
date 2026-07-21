@@ -11,16 +11,24 @@ export interface IAsyncOperation<TReturn = any> {
     (): Promise<TReturn>;
 }
 
-interface ICAsyncLoaderProps {
+type CAsyncRenderFunction<TResult = any> = (result: TResult) => React.ReactNode;
+
+interface ICAsyncLoaderProps<TResult = any> {
     /** An indicator on whether to inject the result of the async op into the child component. Default to true. */
     readonly inject?: boolean;
     /** The async operation. */
     readonly op: IAsyncOperation;
     /** The children nodes. */
-    readonly children?: React.ReactNode;
+    readonly children?: React.ReactNode | CAsyncRenderFunction;
 }
 
-export default function CAsyncLoader({ children, inject = true, op }: ICAsyncLoaderProps): React.JSX.Element {
+function resolveComponent<TResult>(children: React.ReactNode | CAsyncRenderFunction, result: IInjectedResult<TResult> | undefined): React.ReactNode {
+    return typeof children === "function" 
+        ? children(result?.result) 
+        : children;
+}
+
+export default function CAsyncLoader<TResult = any>({ children, inject = false, op }: ICAsyncLoaderProps): React.JSX.Element {
     const [loading, setLoading] = useState(false);
     const [result, setResult] = useState<IInjectedResult | undefined>(undefined);
     const [error, setError] = useState<any>(null);
@@ -48,14 +56,16 @@ export default function CAsyncLoader({ children, inject = true, op }: ICAsyncLoa
         return () => { isMounted = false; };
     }, [op]);
 
+    const resolvedChildren = resolveComponent<TResult>(children, result);
+
     // If inject is true, we provide the result to the context
     // If inject is false, we provide null or just don't wrap in Provider
     const content = inject ? (
         <CAsyncResultContext.Provider value={result}>
-            {children}
+            {resolvedChildren}
         </CAsyncResultContext.Provider>
     ) : (
-        <>{children}</>
+        <>{resolvedChildren}</>
     );
 
     if (loading) return <div>Loading...</div>;

@@ -6,6 +6,7 @@ import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-
 
 import ReportDetails from "./report-details";
 import { IReportClientService } from "../services/client";
+import { IReport } from "../models";
 //import { getStateFromOri } from "../utils/ori";
 
 type IReportParams = {
@@ -19,10 +20,10 @@ interface LoadReportResult<TReport> {
     readonly error?: string;
 };
 
-function loadReportDetails(
+function loadReportDetails<TReport>(
     id: string, 
     client: IReportClientService
-): IAsyncOperation<LoadReportResult<any>> {
+): IAsyncOperation<LoadReportResult<TReport>> {
     return async () => {
         const response = await client.getFullReport();
         if (response.success) {
@@ -58,8 +59,15 @@ export default function ReportLoader(): React.JSX.Element | null {
     }
 
     return (
-        <CAsyncLoader op={loadReportDetails(id, clientService)}>
-            <ReportDetails />
+        <CAsyncLoader op={loadReportDetails<Array<IReport>>(id, clientService)}>
+            {(reports) => {
+                // 'reports' is fully typed based on your async function return type
+                if (Array.isArray(reports) && reports.length > 1) {
+                    return <Reports data={reports} />;
+                }
+
+                return <ReportDetails data={reports} />;
+            }}
         </CAsyncLoader>
     );
 }
