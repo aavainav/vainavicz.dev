@@ -12,10 +12,18 @@ export enum ResponseMessage {
     success = "success"
 }
 
+/** Defines the status returned with the response. */
+export enum ResponseStatus {
+    success = 1,
+    error = 2,
+    serverError = 3,
+    operationFailed = 4
+}
+
 /** The structure of an Ethos API response. */
 export interface IEthosResponse<TPayload> {
     /** The HTTP status code of the API response. */
-    readonly status: number;
+    readonly status: ResponseStatus;
     /** A message describing the result of the API request. */
     readonly message: ResponseMessage;
     /** The result of the API request, if successful. */

@@ -6,6 +6,7 @@ import { IGetReportHistoryRequest, IGetReportHistoryResponse } from "../models/r
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
+import { ILoginRequest, ILoginResponse } from "../models/login";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -14,10 +15,14 @@ export function remoteEthosClientFactory(options: IRequestClientOptions): Client
 }
 
 export interface IEthosRemoteGatewayClient {
+    /** Find a report in the ethos system. */
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
+    /** Get the specified report history. */
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<IGetReportHistoryResponse>>;
+    /** Login to the ethos system. */
+    login: (request: ILoginRequest) => Promise<ILoginResponse>;
 }
 
 @Singleton
@@ -46,6 +51,16 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<IEthosResponse<IGetReportHistoryResponse>>({
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,
+            data: { request },
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async login (request: ILoginRequest): Promise<ILoginResponse> {
+        return this.invokeRequest<ILoginResponse>({
+            method: "POST",
+            url: `${this.url}/Account/Login`,
             data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },

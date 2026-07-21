@@ -5,10 +5,10 @@ import { IUser } from "./user";
 /** The get form instance request model. */
 export interface IGetFormInstanceRequest {
     readonly id?: number;
-    readonly formId: number;
+    readonly formId?: number;
     readonly includeAttachments: boolean;
-    readonly configurationId: number;
-    readonly formUniqueIdentifier: string;
+    readonly configurationId?: number;
+    readonly formUniqueIdentifier?: string;
 }
 
 /** The get form instance response model. */
