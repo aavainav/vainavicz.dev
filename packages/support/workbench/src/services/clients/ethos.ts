@@ -1,15 +1,12 @@
-import { IEthosRemoteGatewayClient, IReportHistory, ISearchReport, ResponseStatus } from "@api/ethos";
+import { IEthosRemoteGatewayClient, IFormInstance, IReportHistory, ISearchReport, ResponseStatus } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
-import { ICacheService } from "@support/workbench";
-import { IReport } from "../../models";
+import { ICacheService } from "../cache";
 
-export const IReportClientService = createService<IReportClientService>("area-report-client-service");
+export const IEthosClientService = createService<IEthosClientService>("area-report-ethos-client-service");
 
-export interface IReportClientService {
-    /** Gets a full report. A full report is a report that has collected data from multiple sources. */
-    getFullReport: () => Promise<any>;
+export interface IEthosClientService {
     /** Gets a report from the client unique identifier. */
-    getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IReport>>;
+    getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
     getReportHistory: (id: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
@@ -30,21 +27,17 @@ export interface IGetResult<TResult> {
 export interface ISearchResult<TResult> extends IGetResult<TResult> { }
 
 @Transient
-export class ReportClientService implements IReportClientService {
+export class EthosClientService implements IEthosClientService {
     constructor(
         @ICacheService private readonly cacheService: ICacheService,
         @IEthosRemoteGatewayClient private readonly clientService: IEthosRemoteGatewayClient) {
     }
 
-    public async getFullReport(): Promise<any> {
-
-    }
-
-    public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IReport>> {
+    public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IFormInstance>> {
         const { id, uniqueIdentifier } = options;
 
-        const key = `${uniqueIdentifier}__report-data`;
-        const data = this.cacheService.tryGet<IReport>(key);
+        const key = `${uniqueIdentifier}__form-instance-data`;
+        const data = this.cacheService.tryGet<IFormInstance>(key);
 
         if (data) return { success: true, result: data };
         
@@ -65,31 +58,12 @@ export class ReportClientService implements IReportClientService {
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
+            // TODO: handle attachments.
             const formInstance = response.payload.formInstance;
-            const report: IReport = {
-                id: formInstance.id.toString(),
-                reportId: formInstance.id,
-                uniqueIdentifier: formInstance.uniqueIdentifier,
-                configurationId: formInstance.formConfigurationId,
-                type: formInstance.formType,
-                agencyOri: formInstance.agencyOri,
-                version: formInstance.version,
-                status: formInstance.status,
-                authorId: formInstance.authorUser.id,
-                isSupplement: formInstance.isSupplement,
-                parentInstanceId: undefined,
-                additionalInfo: formInstance.additionalInfo,
-                serverMetadata: formInstance.serverMetadata,
-                data: undefined,
-                created: formInstance.created,
-                createdBy: formInstance.createdByUser,
-                lastUpdated: formInstance.lastUpdated,
-                lastUpdatedBy: formInstance.lastUpdatedByUser,
-                historyEntries: []
-            };
-
             // TODO: make the duration configurable.
-            this.cacheService.set<IReport>(key, report, 60 * 1000);
+            this.cacheService.set<IFormInstance>(key, formInstance, 60 * 1000);
+
+            return { success: true, result: formInstance }
         }
 
         return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`}

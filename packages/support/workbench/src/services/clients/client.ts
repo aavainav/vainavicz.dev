@@ -1,9 +1,9 @@
 import client, { IRequestOptions, IResponse, RequestError, RequestErrorCode } from "@api/core";
 import { createService, Transient } from "@shrub/core";
 
-import { IAlertService } from "./alert";
-import { ICacheService } from "./cache";
-import { IWorkbenchOptions } from "../options";
+import { IAlertService } from "../alert";
+import { ICacheService } from "../cache";
+import { IWorkbenchOptions } from "../../options";
 
 export const IClientService = createService<IClientService>("workbench-client-service");
 

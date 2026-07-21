@@ -4,7 +4,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
-import { IReportClientService, ReportClientService } from "./services/clients/client";
+import { IReportClientService, ReportClientService } from "./services/client";
 
 export class ReportModule implements IModule {
     readonly name = "report";

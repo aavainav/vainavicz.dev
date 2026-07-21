@@ -10,7 +10,7 @@ import { IWorkbenchOptions } from "./options";
 import { IAlertService, AlertService } from "./services/alert";
 import { IAreaService, IWorkbenchArea, AreaService } from "./services/area";
 import { ICacheService, CacheService } from "./services/cache";
-import { IClientService, ClientService } from "./services/client";
+import { IClientService, ClientService } from "./services/clients/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
 import { INavigationService, INavigationRegistrationService, IWorkbenchRoute, NavigationService } from "./services/navigation";
