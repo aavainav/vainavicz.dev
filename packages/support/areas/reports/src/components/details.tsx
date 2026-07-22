@@ -2,10 +2,10 @@ import React, { useContext } from "react";
 import { useService } from "@common/react";
 
 import { IInjectedResult, CAsyncResultContext } from "@common/ui/dist/components/async-loader";
+import { CContainer } from "@common/ui/dist/components/container";
 import { CNavTab } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
-import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport } from "../models";
 import { INavTabService } from "../services/nav-tab";
@@ -34,16 +34,17 @@ export default function ReportDetails(): React.JSX.Element {
     }));
 
     return (
-        <CPage>
-            <CPageHeader title="Report" subtitle="Use this page for any report related support." />
-            <CPageContent>
-                <CNavTab 
-                    id="workbench-nav-tabs"
-                    defaultTab={tabsWithProps[0].tab.name}
-                    pairs={tabsWithProps}
-                    style="tabs"
-                />
-            </CPageContent>
-        </CPage>
+        <CContainer orientation="vertical">
+            <CPage>
+                <CPageContent>
+                    <CNavTab 
+                        id="workbench-nav-tabs"
+                        defaultTab={tabsWithProps[0].tab.name}
+                        pairs={tabsWithProps}
+                        style="tabs"
+                    />
+                </CPageContent>
+            </CPage>
+        </CContainer>
     );
 }

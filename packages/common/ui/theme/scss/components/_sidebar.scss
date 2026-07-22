@@ -8,6 +8,7 @@
         height: 75px;
 
         &.active {
+            background-color: variables.$light;
             color: variables.$secondary;
         }
 

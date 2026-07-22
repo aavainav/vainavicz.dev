@@ -1,6 +1,6 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
-import { IWorkbenchArea } from "../services/area";
+import { IWorkbenchArea } from "@support/workbench/src/services/area";
 
 export interface ISearch {
     /** The unique identifier for the search model. */
