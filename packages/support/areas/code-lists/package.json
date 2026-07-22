@@ -1,6 +1,6 @@
 {
-    "name": "@areas/code-list",
-    "description": "This package contains the support functionality for a code list.",
+    "name": "@areas/code-lists",
+    "description": "This package contains the support functionality for managing code lists.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

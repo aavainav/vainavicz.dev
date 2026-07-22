@@ -1,6 +1,6 @@
 {
-    "name": "@areas/user",
-    "description": "This package contains the support functionality for a user.",
+    "name": "@areas/agencies",
+    "description": "This package contains the support functionality for agencies information.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

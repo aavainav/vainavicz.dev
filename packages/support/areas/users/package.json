@@ -1,6 +1,6 @@
 {
-    "name": "@areas/report",
-    "description": "This package contains the support functionality for a report.",
+    "name": "@areas/users",
+    "description": "This package contains the support functionality for managing users.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
@@ -13,12 +13,9 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "@api/ethos": "1.0.0",
-        "@api/scion": "1.0.0",
         "@common/ui": "1.0.0",
         "@shrub/core": "^0.5.91",
         "@support/workbench": "1.0.0",
-        "react-router": "8.1.0",
         "zod": "4.3.6"
     }
 }

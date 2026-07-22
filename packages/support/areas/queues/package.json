@@ -1,6 +1,6 @@
 {
-    "name": "@areas/agency",
-    "description": "This package contains the support functionality for an agency.",
+    "name": "@areas/queues",
+    "description": "This package contains the support functionality for managing queues.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

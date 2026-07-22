@@ -1,28 +1,28 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
-import { IUserService, UserService } from "./services";
+import { ICodeListService, CodeListService } from "./services";
 
-export class UserModule implements IModule {
-    readonly name = "user";
+export class CodeListModule implements IModule {
+    readonly name = "code-list";
     readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
-        //settings.bindToOptions(IUserOptions);
+        //settings.bindToOptions(ICodeListOptions);
     }
 
     configureServices(registration: IServiceRegistration): void {
-        registration.register<IUserService, UserService>(IUserService, UserService);
+        registration.register<ICodeListService, CodeListService>(ICodeListService, CodeListService);
     }
 
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
-            name: "user",
+            name: "code-lists",
             menu: {
-                icon: "buildings",
-                title: "User",
+                icon: "card-list",
+                title: "Code Lists",
                 route: {
-                    path: "/user",
+                    path: "/code-list",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

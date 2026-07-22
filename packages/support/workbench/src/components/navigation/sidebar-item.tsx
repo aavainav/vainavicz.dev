@@ -23,7 +23,8 @@ export const SideBarItem = ({ item }: ISidebarItemProps): React.JSX.Element => {
     return (
         <CTooltip text={item.label} placement="right">
             <NavLink className="sidebar-item__link" to={item.path}>
-                {<i className={`bi bi-${item.icon}`} />}
+                {/* TODO: handle different font sizes for the icons? */}
+                {<i className={`bi bi-${item.icon} fs-4`} />}
             </NavLink>
         </CTooltip>
     );

@@ -1,28 +1,28 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
-import { IAgencyService, AgencyService } from "./services";
+import { IQueueService, QueueService } from "./services";
 
-export class AgencyModule implements IModule {
-    readonly name = "agency";
+export class QueueModule implements IModule {
+    readonly name = "queue";
     readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
-        //settings.bindToOptions(IAgencyOptions);
+        //settings.bindToOptions(IQueueOptions);
     }
 
     configureServices(registration: IServiceRegistration): void {
-        registration.register<IAgencyService, AgencyService>(IAgencyService, AgencyService);
+        registration.register<IQueueService, QueueService>(IQueueService, QueueService);
     }
 
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
-            name: "agency",
+            name: "queues",
             menu: {
                 icon: "buildings",
-                title: "Agency",
+                title: "Queues",
                 route: {
-                    path: "/agency",
+                    path: "/queue",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

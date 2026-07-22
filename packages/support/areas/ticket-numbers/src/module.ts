@@ -17,10 +17,10 @@ export class TicketNumberModule implements IModule {
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
-            name: "ticket-number",
+            name: "ticket-numbers",
             menu: {
                 icon: "buildings",
-                title: "Ticket Number",
+                title: "Ticket Numbers",
                 subtitle: "View agency ticket numbers",
                 route: {
                     path: "/ticket-number",

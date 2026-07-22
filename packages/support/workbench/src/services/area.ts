@@ -88,18 +88,7 @@ export class AreaService implements IAreaService {
             throw new Error(`An area has already been registered with the name: (${area.name}).`);
         }
 
-        // TODO: Construct the whole route tree from the workbench area object and then register it with the navigation service.
-        // Also, do not hardcore workbench.
         this.navigationRegistrationService.registerChildRoute("workbench", area.menu.route);
-
-        /* if (area.menu.items) {
-            area.menu.items.forEach(group => group.items.forEach(item => {
-                if (item) {
-                    this.navigationRegistrationService.registerChildRoute("workbench", item.route);
-                }
-            }));
-        } */
-
         this.areas.set(area.name, area);
     }
 }

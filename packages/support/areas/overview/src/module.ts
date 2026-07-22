@@ -19,7 +19,7 @@ export class OverviewModule implements IModule {
         workbench.registerArea({
             name: "overview",
             menu: {
-                icon: "bi-house",
+                icon: "house",
                 title: "Overview",
                 order: 1,
                 route: {
