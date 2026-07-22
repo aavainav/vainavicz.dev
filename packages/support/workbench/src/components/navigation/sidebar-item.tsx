@@ -22,9 +22,15 @@ export interface ISidebarItem {
 export const SideBarItem = ({ item }: ISidebarItemProps): React.JSX.Element => {
     return (
         <CTooltip text={item.label} placement="right">
-            <NavLink className="sidebar-item__link" to={item.path}>
-                {/* TODO: handle different font sizes for the icons? */}
-                {<i className={`bi bi-${item.icon} fs-4`} />}
+            <NavLink className="sidebar-item__link d-flex justify-content-center align-items-center" to={item.path}>
+                {({ isActive }) => (
+                    <>
+                        <div className="d-flex flex-column align-items-center">
+                            <i className={`bi bi-${item.icon} fs-4`} />
+                            {isActive && <span className="rounded-circle active-indicator" />}
+                        </div>
+                    </>
+                )}
             </NavLink>
         </CTooltip>
     );

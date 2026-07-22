@@ -70,7 +70,12 @@ $device-breakpoint-lg:                          1199.98px;
 $theme-colors: (
     "primary": $primary,
     "secondary": $secondary,
-    "danger": $danger 
+    "success": $success,
+    "danger": $danger,
+    "info": $info,
+    "warning": $warning,
+    "light": $light,
+    "dark": $dark
 );
 
 // Toast

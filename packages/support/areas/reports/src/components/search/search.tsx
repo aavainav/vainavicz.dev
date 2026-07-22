@@ -6,9 +6,9 @@ import { CFormInput } from "@common/ui/dist/components/form-input";
 /** Defines the report search component. */
 export default function ReportSearch(): React.JSX.Element {
     return (
-        <CContainer>
+        <CContainer id="report-search__container" type="fluid" fill>
             <CForm>
-                <CFormInput id="report-identifier" placeholder="Report Identifier" placeholderItalics />
+                <CFormInput id="report-identifier" label="Report Identifier" placeholder="#" />
             </CForm>
         </CContainer>
     );

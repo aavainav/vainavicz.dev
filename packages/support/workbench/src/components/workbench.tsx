@@ -46,7 +46,7 @@ export default function Workbench(): React.JSX.Element {
         <div id="workbench" className="d-flex flex-row align-items-center">
             <ToastManager />
             <ModalManager />
-            <CContainer orientation="horizontal" type="fluid" fill>
+            <CContainer orientation="horizontal" type="fluid" gutters={false} fill>
                 <Sidebar>
                     {menuItems && menuItems.map((item, index) => {
                         return <Sidebar.Item key={index} item={item} />

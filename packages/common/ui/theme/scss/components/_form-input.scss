@@ -1,25 +1,8 @@
 @use "../variables";
 
-.form-input-group i {
-    &::before {
-        vertical-align: middle !important;
-    }
-}
+$form-control-background-color: #edf0f3;
 
-.form-input.italic {
-    &:placeholder-shown {
-        font-style: italic !important;
-    }
-}
-
-.form-input {
-    &.interactive {
-        border: variables.$border-width solid transparent !important;
-    }
-
-    &.interactive:focus,
-    &.interactive:focus-within,
-    &.interactive:hover {
-        border: variables.$border-width solid variables.$border-color !important;
-    }
+.form-control {
+    background-color: $form-control-background-color;
+    border: none;
 }

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { buildClasses } from "../../utils/class-names";
 
 interface ICFormProps {
     /** Whether the form should be displayed inline. */
@@ -12,7 +13,11 @@ interface ICFormProps {
 /** Defines the form component. */
 export default function CForm({ inline = false, validated = false, children }: ICFormProps): React.JSX.Element {
     return (
-        <div className={`c-form ${inline ? "c-form__inline" : ""} ${validated ? "c-form__validated" : ""}`}>
+        <div className={buildClasses(
+            "c-form",
+            inline ? "c-form__inline" : "" ,
+            validated ? "c-form__validated" : ""
+        )}>
             {children}
         </div>
     );
