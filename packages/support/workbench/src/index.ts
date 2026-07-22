@@ -2,8 +2,6 @@ export * from "./bootstrapper";
 export * from "./module";
 export * from "./options";
 
-export * from "./models/search";
-
 export * from "./services/alert";
 export * from "./services/area";
 export * from "./services/cache";

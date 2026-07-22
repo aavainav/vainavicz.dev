@@ -1,46 +1,38 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
-import { IWorkbenchArea } from "@support/workbench/src/services/area";
 
 export interface ISearch {
     /** The unique identifier for the search model. */
     readonly id: string;
-    /** The value to search for. */
-    readonly value: string;
-    /** The area of the app to search. */
-    readonly area: IWorkbenchArea;
+    /** The report identifier used to look up a report. */
+    readonly reportIdentifier: string;
 }
 
 export interface ICreateSearchOptions {
     id?: string;
-    value?: string;
-    area: IWorkbenchArea;
+    reportIdentifier: string;
 }
 
 export interface ISearchModel extends IModel<ISearch>, ISearch {
-    value: string;
-    area: IWorkbenchArea;
+    reportIdentifier: string;
 
     getSnapshot(): ISearch;
 }
 
 /** The search model. */
 export class SearchModel extends Model<ISearch> implements ISearchModel {
-    readonly value: string;
-    readonly area: IWorkbenchArea;
+    readonly reportIdentifier: string;
 
     constructor(options: ICreateSearchOptions) {
         super(options.id);
 
-        this.value = options.value ?? "";
-        this.area = options.area;
+        this.reportIdentifier = options.reportIdentifier;
     }
 
     public getSnapshot(): ISearch {
         return {
             id: this.id,
-            value: this.value,
-            area: this.area
+            reportIdentifier: this.reportIdentifier
         };
     }
 
@@ -52,11 +44,11 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         });
     }
 
-    static create(options: ICreateSearchOptions): SearchModel {
+    /** A factory function for creating new search models. */
+    static create(options?: ICreateSearchOptions): SearchModel {
         return new SearchModel({
             id: options?.id ?? crypto.randomUUID(),
-            value: options?.value,
-            area: options.area
+            reportIdentifier: options?.reportIdentifier ?? ""
         });
     }
 
@@ -64,7 +56,7 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
             // TODO: This needs to handle multiple different formats
-            value: zod.string().regex(/^\d{14}$/, {
+            reportIdentifier: zod.string().regex(/^\d{14}$/, {
                 message: "Must be exactly 14 digits long and contain no spaces or dashes"
             })
         }));
