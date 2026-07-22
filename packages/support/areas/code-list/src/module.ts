@@ -19,7 +19,7 @@ export class CodeListModule implements IModule {
         workbench.registerArea({
             name: "code-list",
             menu: {
-                icon: "bi-buildings",
+                icon: "buildings",
                 title: "Code List",
                 route: {
                     path: "/code-list",

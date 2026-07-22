@@ -26,7 +26,7 @@ export class ReportModule implements IModule {
         workbench.registerArea({
             name: "report",
             menu: {
-                icon: "bi-file-earmark-text",
+                icon: "file-earmark-text",
                 title: "Report",
                 subtitle: "Modify the report data",
                 route: {

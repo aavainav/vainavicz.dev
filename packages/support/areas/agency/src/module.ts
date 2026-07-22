@@ -19,7 +19,7 @@ export class AgencyModule implements IModule {
         workbench.registerArea({
             name: "agency",
             menu: {
-                icon: "bi-buildings",
+                icon: "buildings",
                 title: "Agency",
                 route: {
                     path: "/agency",

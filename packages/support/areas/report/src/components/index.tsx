@@ -4,7 +4,6 @@ import { useParams } from "react-router";
 import { useService } from "@common/react";
 import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-loader";
 
-import ReportDetails from "./report-details";
 import { IReportClientService } from "../services/client";
 import { IReport } from "../models";
 //import { getStateFromOri } from "../utils/ori";
@@ -20,27 +19,10 @@ interface LoadReportResult<TReport> {
     readonly error?: string;
 };
 
-function loadReportDetails<TReport>(
-    id: string, 
-    client: IReportClientService
-): IAsyncOperation<LoadReportResult<TReport>> {
+function loadReportDetails<TReport>(id: string, client: IReportClientService): IAsyncOperation<LoadReportResult<TReport>> {
     return async () => {
         const response = await client.getFullReport();
         if (response.success) {
-            /* const stateAbbr = getStateFromOri(report.id, report.agencyOri);
-            const fetchMap: Record<string, Promise<any> | null> = {};
-
-            if (stateAbbr === "SC") {
-                fetchMap.scutties = southCarolinaClient.getReportStatus(report.uniqueIdentifier);
-                fetchMap.scion = null;
-            }
-
-            const keys = Object.keys(fetchMap);
-            const results = await Promise.all(Object.values(fetchMap));
-
-            console.log(keys);
-            console.log(results); */
-
             return { data: response.result };
         } else {
             // TODO: display an error message and retry functionality if a tab/service doesn't return data.
@@ -63,10 +45,10 @@ export default function ReportLoader(): React.JSX.Element | null {
             {(reports) => {
                 // 'reports' is fully typed based on your async function return type
                 if (Array.isArray(reports) && reports.length > 1) {
-                    return <Reports data={reports} />;
+                    return <p>test</p>;
                 }
 
-                return <ReportDetails data={reports} />;
+                return <p>test</p>;
             }}
         </CAsyncLoader>
     );

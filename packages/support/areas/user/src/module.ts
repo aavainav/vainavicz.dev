@@ -19,7 +19,7 @@ export class UserModule implements IModule {
         workbench.registerArea({
             name: "user",
             menu: {
-                icon: "bi-buildings",
+                icon: "buildings",
                 title: "User",
                 route: {
                     path: "/user",

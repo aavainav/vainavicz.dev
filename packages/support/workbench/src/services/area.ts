@@ -27,7 +27,7 @@ export interface IWorkbenchArea {
 /** Represents the menu for the workbench. */
 export interface IWorkbenchMenu {
     /** An icon name for the menu. */
-    readonly icon?: string;
+    readonly icon: string;
     /** The title for the menu. */
     readonly title: string;
     /** The title for the menu. */
