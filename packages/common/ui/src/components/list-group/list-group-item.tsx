@@ -3,7 +3,8 @@ import * as React from "react";
 export interface ICListGroupItemProps {
     /** The children nodes to display inside the list group item. */
     readonly children?: React.ReactNode;
-    readonly onClick: () => void;
+    /** An optional on click event handler for the list group item. */
+    readonly onClick?: () => void;
 }
 
 /** A list group component. */

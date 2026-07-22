@@ -37,12 +37,12 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
                 <CTooltip text="View audit history">
-                    <CButton id="page-header-audit-history__button" type="button" variant="primary" size="lg" onClick={showAuditHistory}>
+                    <CButton id="page-header-audit-history__button" type="button" variant="primary" onClick={showAuditHistory}>
                         <CIcon icon="clock-history" />
                     </CButton>
                 </CTooltip>
-                <CButton id="page-header-save__button" type="button" variant="primary" size="lg">Save</CButton>
-                <CButton id="page-header-cancel__button" type="button" variant="secondary" size="lg">Cancel</CButton>
+                <CButton id="page-header-save__button" type="button" variant="primary">Save</CButton>
+                <CButton id="page-header-cancel__button" type="button" variant="secondary">Cancel</CButton>
             </CPageHeader>
             <CPageContent>
                 <CForm>

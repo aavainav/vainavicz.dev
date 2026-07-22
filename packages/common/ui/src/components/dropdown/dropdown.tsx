@@ -44,7 +44,6 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
                     id={`${id}-dropdown__button`}
                     type="button"
                     variant="none"
-                    size="md"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                     onClick={toggleMenu}>
