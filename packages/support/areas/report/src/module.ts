@@ -30,11 +30,13 @@ export class ReportModule implements IModule {
                 title: "Report",
                 subtitle: "Modify the report data",
                 route: {
-                    path: "/report/:id?",
+                    path: "/report",
                     lazy: () => import("./components").then(module => ({ Component: module.default }))
                 }
             }
         });
+
+        workbench.registerChildRoute("report", { path: "/report/:id", lazy: () => import("./components/loader").then(module => ({ Component: module.default }))});
 
         // Default tabs will always render in the navtabs.
         const navTabService = services.get<INavTabService>(INavTabService);

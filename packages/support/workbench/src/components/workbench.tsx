@@ -16,7 +16,7 @@ function toSidebarItem(menu: IWorkbenchMenu): ISidebarItem {
     return {
         icon: menu.icon,
         label: menu.title,
-        path: menu.route.path
+        path: menu.route.path ?? ""
     }
 }
 

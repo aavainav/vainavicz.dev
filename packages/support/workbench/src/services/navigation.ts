@@ -29,7 +29,7 @@ export interface IWorkbenchRoute {
     /** An optional id for the route. */
     readonly id?: string;
     /** A route path. */
-    readonly path: string;
+    readonly path?: string;
     /** Whether this is an index route. */
     readonly index?: boolean;
     /** 

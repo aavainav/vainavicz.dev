@@ -56,8 +56,8 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                         <CGrid>
                             <CGrid.Row>
                                 <CGrid.Column><h6>Id: </h6><small>{report.authorId}</small></CGrid.Column>
-                                <CGrid.Column><h6>Name:  </h6><small>{report.createdBy.fullName}</small></CGrid.Column>
-                                <CGrid.Column><h6>Officer Id: </h6><small>{report.createdBy.officerId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Name:  </h6><small></small></CGrid.Column>
+                                <CGrid.Column><h6>Officer Id: </h6><small></small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

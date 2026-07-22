@@ -9,7 +9,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport } from "../models";
 import { INavTabService } from "../services/nav-tab";
-import { getStateFromOri } from "../utils/ori";
+//import { getStateFromOri } from "../utils/ori";
 
 export default function ReportDetails(): React.JSX.Element {
     const asyncContext = useContext<IInjectedResult<IReport> | undefined>(CAsyncResultContext);
@@ -18,7 +18,8 @@ export default function ReportDetails(): React.JSX.Element {
     // TODO: add a loader?
     if (!asyncContext?.result) return <div />;
 
-    const stateAbbr = getStateFromOri(asyncContext?.result.id, asyncContext?.result.agencyOri);
+    //const stateAbbr = getStateFromOri(asyncContext?.result.id, asyncContext?.result.agencyOri);
+    const stateAbbr = "sc";
 
     // Use the state abbreviation from the report's agency ori to get the filtered list of tabs.
     const tabsWithProps = navTabService.getTabs(stateAbbr).map((tab) => ({
