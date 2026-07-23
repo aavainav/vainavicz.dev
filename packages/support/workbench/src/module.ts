@@ -14,8 +14,8 @@ import { IClientService, ClientService } from "./services/clients/client";
 import { IFormService, FormService } from "./services/form";
 import { IModalService, ModalService } from "./services/modal";
 import { INavigationService, INavigationRegistrationService, IWorkbenchRoute, NavigationService } from "./services/navigation";
-import { IWorkbenchService, WorkbenchService } from "./services";
 import { IToastService, ToastService } from "./services/toast";
+import { EthosClientService, IEthosClientService, IScionClientService, ScionClientService } from "./services";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -58,12 +58,13 @@ export class WorkbenchModule implements IModule {
         registration.register<IAreaService, AreaService>(IAreaService, AreaService);
         registration.register<ICacheService, CacheService>(ICacheService, CacheService);
         registration.register<IClientService, ClientService>(IClientService, ClientService);
+        registration.register<IEthosClientService, EthosClientService>(IEthosClientService, EthosClientService);
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
+        registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
         registration.register<IToastService, ToastService>(IToastService, ToastService);
-        registration.register<IWorkbenchService, WorkbenchService>(IWorkbenchService, WorkbenchService);
     }
 
     async configure({ config, services, next }: IModuleConfigurator): Promise<void> {

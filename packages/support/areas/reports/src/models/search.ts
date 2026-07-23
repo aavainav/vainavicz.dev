@@ -1,6 +1,7 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
+/** Defines the model for searching for a report. */
 export interface ISearch {
     /** The unique identifier for the search model. */
     readonly id: string;

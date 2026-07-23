@@ -2,7 +2,7 @@ import { IEthosRemoteGatewayClient, IFormInstance, IReportHistory, ISearchReport
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "../cache";
 
-export const IEthosClientService = createService<IEthosClientService>("area-report-ethos-client-service");
+export const IEthosClientService = createService<IEthosClientService>("workbench-ethos-client-service");
 
 export interface IEthosClientService {
     /** Gets a report from the client unique identifier. */

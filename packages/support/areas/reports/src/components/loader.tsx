@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { useService } from "@common/react";
 import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-loader";
 
-import { IReportClientService } from "../services/client";
+import { IReportService } from "../services/report";
 import { IReport } from "../models";
 import ReportDetails from "./details";
 //import { getStateFromOri } from "../utils/ori";
@@ -13,7 +13,7 @@ type IReportParams = {
     readonly id: string;
 }
 
-function loadReportDetails(id: string, client: IReportClientService): IAsyncOperation<any> {
+function loadReportDetails(id: string, client: IReportService): IAsyncOperation<any> {
     return async () => {
         //const response = await client.getFullReport();
 
@@ -99,7 +99,7 @@ function loadReportDetails(id: string, client: IReportClientService): IAsyncOper
 
 export default function ReportLoader(): React.JSX.Element | null {
     const { id } = useParams<IReportParams>();
-    const clientService: IReportClientService = useService<IReportClientService>(IReportClientService);
+    const reportService: IReportService = useService<IReportService>(IReportService);
 
     // TODO: return a search component if the route doesn't include an id OR just return a message saying report id is required in the url?
     if (!id) {
@@ -107,7 +107,7 @@ export default function ReportLoader(): React.JSX.Element | null {
     }
 
     return (
-        <CAsyncLoader op={loadReportDetails(id, clientService)} inject>
+        <CAsyncLoader op={loadReportDetails(id, reportService)} inject>
             {(reports) => {
                 if (Array.isArray(reports) && reports.length > 1) {
                     return <ReportDetails />;

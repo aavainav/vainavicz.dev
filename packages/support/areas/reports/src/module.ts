@@ -2,9 +2,8 @@ import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
-import { IReportService, ReportService } from "./services";
 import { INavTabService, NavTabService } from "./services/nav-tab";
-import { IReportClientService, ReportClientService } from "./services/client";
+import { IReportService, ReportService } from "./services/report";
 
 export class ReportModule implements IModule {
     readonly name = "report";
@@ -17,8 +16,6 @@ export class ReportModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IReportService, ReportService>(IReportService, ReportService);
-        registration.register<IReportClientService, ReportClientService>(IReportClientService, ReportClientService);
-        registration.register<IReportClientService, ReportClientService>(IReportClientService, ReportClientService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {

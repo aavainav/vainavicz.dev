@@ -1,13 +1,8 @@
-import { createService, Singleton } from "@shrub/core";
-
-//type Mutable<T> = { -readonly [P in keyof T]: T[P] };
-
-export const IWorkbenchService = createService<IWorkbenchService>("area-workbench-service");
-
-export interface IWorkbenchService {
-
-}
-
-@Singleton
-export class WorkbenchService implements IWorkbenchService {
-}
+export * from "./alert";
+export * from "./area";
+export * from "./cache";
+export * from "./clients";
+export * from "./form";
+export * from "./modal";
+export * from "./navigation";
+export * from "./toast";

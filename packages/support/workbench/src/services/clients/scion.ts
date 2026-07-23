@@ -1,6 +1,6 @@
 import { createService, Transient } from "@shrub/core";
 
-export const IScionClientService = createService<IScionClientService>("area-report-scion-client-service");
+export const IScionClientService = createService<IScionClientService>("workbench-scion-client-service");
 
 export interface IScionClientService {
 }

@@ -1,15 +1,20 @@
+import { ISearchReport } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
+import { IEthosClientService, ISearchResult } from "@support/workbench";
 
-export const IReportClientService = createService<IReportClientService>("area-report-client-service");
+export const IReportService = createService<IReportService>("area-report-service");
 
-export interface IReportClientService {
+export interface IReportService {
     /** Gets a full report. A full report is a report that has collected data from multiple sources. */
     getFullReport: () => Promise<any>;
+    /** Searches for a report based on the provided report identifier. */
+    searchReport: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
 
 @Transient
-export class ReportClientService implements IReportClientService {
-    constructor() {
+export class ReportService implements IReportService {
+    constructor(
+        @IEthosClientService private readonly ethosClientService: IEthosClientService) {
     }
 
     public async getFullReport(): Promise<any> {
@@ -35,5 +40,9 @@ export class ReportClientService implements IReportClientService {
                 lastUpdatedBy: formInstance.lastUpdatedByUser,
                 historyEntries: []
             }; */
+    }
+
+    public async searchReport(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
+        return this.ethosClientService.search(reportIdentifier);
     }
 }
