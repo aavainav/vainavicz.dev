@@ -60,7 +60,7 @@ interface ICFormInputProps {
     /** The value of the input element. */
     readonly value?: any;
     /** Change handler for the form input. */
-    onChange?: (value: string) => void;
+    onChange: (value: string) => void;
     /** Focus handler for the form input. */
     onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
 

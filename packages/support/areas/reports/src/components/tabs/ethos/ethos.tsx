@@ -2,8 +2,6 @@ import React, { useState } from "react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
-import { CForm } from "@common/ui/dist/components/form";
-import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
@@ -14,16 +12,16 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
 import AuditHistory from "../../audit-history";
-import { IReport, EthosTabModel } from "../../../models";
+import { IReport } from "../../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<IReport> {
 }
 
 /** Defines the ethos tab in the nav tab. */
 export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element {
-    const [model] = useState<EthosTabModel>(EthosTabModel.create({ 
+/*     const [model] = useState<EthosTabModel>(EthosTabModel.create({ 
         name: report.agencyOri
-    }));
+    })); */
 
     const [_showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
 
@@ -45,9 +43,6 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 <CButton id="page-header-cancel__button" type="button" variant="secondary">Cancel</CButton>
             </CPageHeader>
             <CPageContent>
-                <CForm>
-                    <CFormInput id="formId" label="Report Identifier" value={model.name} />
-                </CForm>
                 <CCard>
                     <CCard.Header>
                         <h5>Author Info</h5>
