@@ -107,15 +107,20 @@ export class EthosClientService implements IEthosClientService {
 
         if (data) return { success: true, result: data };
 
-        const authentication = await this.clientService.tokenAuthenticate({ 
+        const loginResponse = await this.clientService.tokenAuthenticate({ 
             providerId: "sudo-key",
             token: "",
             applicationId: 20
         });
 
+        // An unauthorized response will come back as a string.
+        if (typeof loginResponse === "string") {
+            return { success: false, error: `Unable to authenticate with ethos: ${loginResponse}`}
+        }
+
         // TODO: figure out way to not have to pass in the base info for each request.
-        const response = await this.clientService.findAReportSearch(authentication.token, { 
-            userId: 3,
+        const response = await this.clientService.findAReportSearch(loginResponse.token, { 
+            userId: 8,
             applicationId: 20,
             agencyori: "SC3999999",
             payload: {

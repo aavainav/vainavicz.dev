@@ -25,7 +25,7 @@ export interface IEthosRemoteGatewayClient {
     /** Login to the ethos system. */
     login: (request: ILoginRequest) => Promise<ILoginResponse>;
     /** Authenticates with the ethos system. */
-    tokenAuthenticate: (request: ITokenAuthenticateRequest) => Promise<ILoginResponse>;
+    tokenAuthenticate: (request: ITokenAuthenticateRequest) => Promise<ILoginResponse | string>;
 }
 
 @Singleton
@@ -35,7 +35,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             method: "POST",
             url: `${this.url}/Search/FindAReportSearch`,
             headers: { "Authorization": `Bearer ${token}` },
-            data: { request },
+            data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
@@ -45,7 +45,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<IEthosResponse<IGetFormInstanceResponse>>({
             method: "POST",
             url: `${this.url}/FormInstance/GetFormInstance`,
-            data: { request },
+            data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
@@ -55,7 +55,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<IEthosResponse<IGetReportHistoryResponse>>({
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,
-            data: { request },
+            data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
@@ -65,17 +65,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<ILoginResponse>({
             method: "POST",
             url: `${this.url}/Account/Login`,
-            data: { request },
+            data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
     }
 
-    async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse> {
+    async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse | string> {
         return this.invokeRequest<ILoginResponse>({
             method: "POST",
             url: `${this.url}/Account/TokenAuthenticate`,
-            data: { request },
+            data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
