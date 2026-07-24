@@ -17,7 +17,7 @@ export function remoteEthosClientFactory(options: IRequestClientOptions): Client
 
 export interface IEthosRemoteGatewayClient {
     /** Find a report in the ethos system. */
-    findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
+    findAReportSearch: (token: string, request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Get the specified report history. */
@@ -30,10 +30,11 @@ export interface IEthosRemoteGatewayClient {
 
 @Singleton
 export class EthosRequestClient extends RequestClient implements IEthosRemoteGatewayClient {
-    async findAReportSearch(request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
+    async findAReportSearch(token: string, request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
         return this.invokeRequest<IEthosResponse<IFindAReportSearchResponse>>({
             method: "POST",
             url: `${this.url}/Search/FindAReportSearch`,
+            headers: { "Authorization": `Bearer ${token}` },
             data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },
