@@ -22,7 +22,7 @@ export class QueueModule implements IModule {
                 icon: "buildings",
                 title: "Queues",
                 route: {
-                    path: "/queue",
+                    path: "/queues",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

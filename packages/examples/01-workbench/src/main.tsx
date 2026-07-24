@@ -1,5 +1,6 @@
 import { AgencyBootstrapper } from "@areas/agencies";
 import { CodeListBootstrapper } from "@areas/code-lists";
+import { LoginBootstrapper } from "@support/login";
 import { OverviewBootstrapper } from "@areas/overview";
 import { QueueBootstrapper } from "@areas/queues";
 import { ReportBootstrapper } from "@areas/reports";
@@ -14,6 +15,7 @@ await WorkbenchBootstrapper.start({
     bootstrappers: [
         AgencyBootstrapper,
         CodeListBootstrapper,
+        LoginBootstrapper,
         OverviewBootstrapper,
         QueueBootstrapper,
         ReportBootstrapper,

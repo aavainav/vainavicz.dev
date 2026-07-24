@@ -102,17 +102,19 @@ export class EthosClientService implements IEthosClientService {
     }
 
     public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
-        const key = `${reportIdentifier}__search-data`;
-        const data = this.cacheService.tryGet<Array<ISearchReport>>(key);
+        let loginResponse;
 
-        if (data) return { success: true, result: data };
-
-        const loginResponse = await this.clientService.tokenAuthenticate({ 
-            providerId: "sudo-key",
-            token: "",
-            applicationId: 20
-        });
-
+        try {
+            loginResponse = await this.clientService.tokenAuthenticate({ 
+                providerId: "sudo-key",
+                token: "",
+                applicationId: 20
+            });
+        } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            return { success: false, error: errorMessage };
+        }
+        
         // An unauthorized response will come back as a string.
         if (typeof loginResponse === "string") {
             return { success: false, error: `Unable to authenticate with ethos: ${loginResponse}`}
@@ -135,11 +137,7 @@ export class EthosClientService implements IEthosClientService {
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
-            // TODO: make the duration configurable.
-            const results = response.payload.data;
-            this.cacheService.set<Array<ISearchReport>>(key, results, 60 * 1000);
-
-            return { success: true, result: results };
+            return { success: true, result: response.payload.data };
         }
 
         return { success: false, error: `Failed to search for report identifier: ${reportIdentifier}`}

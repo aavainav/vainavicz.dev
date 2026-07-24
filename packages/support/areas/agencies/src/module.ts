@@ -22,7 +22,7 @@ export class AgencyModule implements IModule {
                 icon: "buildings",
                 title: "Agencies",
                 route: {
-                    path: "/agency",
+                    path: "/agencies",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

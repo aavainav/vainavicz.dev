@@ -5,6 +5,7 @@ import { CContainer } from "@common/ui/dist/components/container";
 import { CForm } from "@common/ui/dist/components/form";
 //import { CFormFieldGroup } from "@common/ui/dist/components/form-field-group";
 import { CFormInput } from "@common/ui/dist/components/form-input";
+import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { SearchModel } from "../../models/search";
 
@@ -16,12 +17,19 @@ interface IReportSearchProps {
 /** Defines the report search component. */
 export default function ReportSearch({ onSearch }: IReportSearchProps): React.JSX.Element {
     const [model, setModel] = useState<SearchModel>(SearchModel.create());
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    const onSubmit = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const onSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
 
         if (model.reportIdentifier.trim()) {
-            onSearch(model.reportIdentifier);
+            setIsLoading(true);
+
+            try {
+                await onSearch(model.reportIdentifier);
+            } finally {
+                setIsLoading(false);
+            }
         }
     };
 
@@ -43,6 +51,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                     block
                 >
                     Search
+                    {isLoading && <CSpinner />}
                 </CButton>
             </CForm>
         </CContainer>

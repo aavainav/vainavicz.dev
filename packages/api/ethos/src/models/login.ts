@@ -14,16 +14,16 @@ export enum LoginStatus {
 export interface ILoginRequest {
     readonly agencyOri: string;
     readonly applicationId: string;
-    readonly clientVersion: string;
-    readonly devideId: string;
-    readonly fingerprint: string;
-    readonly ipAddress: string;
+    readonly clientVersion?: string;
+    readonly devideId?: string;
+    readonly fingerprint?: string;
+    readonly ipAddress?: string;
     readonly password: string;
-    readonly passwordTypeCode: string;
-    readonly sessionID: string;
+    readonly passwordTypeCode?: string;
+    readonly sessionID?: string;
     readonly userId: null;
     readonly userName: string;
-    readonly versionId: string;
+    readonly versionId?: string;
 }
 
 /** Defines the login response model. */

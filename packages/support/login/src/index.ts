@@ -1,4 +1,4 @@
 export * from "./module";
 
-export { bootstrapper as AgencyBootstrapper } from "./bootstrapper";
-export { default as Agency } from "./components";
+export { bootstrapper as LoginBootstrapper } from "./bootstrapper";
+export { default as Login } from "./components";

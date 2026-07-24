@@ -22,7 +22,7 @@ export class CodeListModule implements IModule {
                 icon: "card-list",
                 title: "Code Lists",
                 route: {
-                    path: "/code-list",
+                    path: "/code-lists",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

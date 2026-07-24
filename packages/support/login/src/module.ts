@@ -1,8 +1,9 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 export class LoginModule implements IModule {
     readonly name = "login";
-    readonly dependencies = [];
+    readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
         //settings.bindToOptions(IAgencyOptions);
@@ -13,5 +14,7 @@ export class LoginModule implements IModule {
     }
 
     configure({ config }: IModuleConfigurator): void {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerRoute({ id: "login", path: "/login", lazy: () => import("./components").then(module => ({ Component: module.default }))});
     }
 }

@@ -22,7 +22,7 @@ export class UserModule implements IModule {
                 icon: "people",
                 title: "Users",
                 route: {
-                    path: "/user",
+                    path: "/users",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }

@@ -23,7 +23,7 @@ export class TicketNumberModule implements IModule {
                 title: "Ticket Numbers",
                 subtitle: "View agency ticket numbers",
                 route: {
-                    path: "/ticket-number",
+                    path: "/ticket-numbers",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))
                 }
             }
