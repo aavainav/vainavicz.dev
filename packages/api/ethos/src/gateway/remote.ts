@@ -7,6 +7,7 @@ import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
 import { ILoginRequest, ILoginResponse } from "../models/login";
+import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -23,6 +24,8 @@ export interface IEthosRemoteGatewayClient {
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<IGetReportHistoryResponse>>;
     /** Login to the ethos system. */
     login: (request: ILoginRequest) => Promise<ILoginResponse>;
+    /** Authenticates with the ethos system. */
+    tokenAuthenticate: (request: ITokenAuthenticateRequest) => Promise<ILoginResponse>;
 }
 
 @Singleton
@@ -57,10 +60,20 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async login (request: ILoginRequest): Promise<ILoginResponse> {
+    async login(request: ILoginRequest): Promise<ILoginResponse> {
         return this.invokeRequest<ILoginResponse>({
             method: "POST",
             url: `${this.url}/Account/Login`,
+            data: { request },
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse> {
+        return this.invokeRequest<ILoginResponse>({
+            method: "POST",
+            url: `${this.url}/Account/TokenAuthenticate`,
             data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },
