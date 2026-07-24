@@ -1,4 +1,4 @@
-import { IEthosRemoteGatewayClient, IFormInstance, IReportHistory, ISearchReport, ResponseStatus } from "@api/ethos";
+import { IEthosRemoteGatewayClient, IFormInstance, ILoginResponse, IReportHistory, ISearchReport, LoginStatus, ResponseStatus } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "../cache";
 
@@ -9,6 +9,8 @@ export interface IEthosClientService {
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
     getReportHistory: (id: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    /** Log into the ethos system. */
+    login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
     search: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
@@ -23,6 +25,19 @@ export interface IGetResult<TResult> {
     readonly result?: TResult;
     readonly error?: string; 
 }
+
+/** The option for logging in. */
+export interface ILoginOptions {
+    /** The agencyori used to login to the specific agency. */
+    readonly agencyOri: string;
+    /** The username. */
+    readonly username: string;
+    /** The password. */
+    readonly password: string;
+}
+
+/** The result of logging in. */
+export interface ILoginResult<TResult> extends IGetResult<TResult> { }
 
 export interface ISearchResult<TResult> extends IGetResult<TResult> { }
 
@@ -101,27 +116,21 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: `Could not fetch the report history for report id: ${id}`}
     }
 
+    public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {
+        const response = await this.clientService.login({ agencyOri: options.agencyOri, userName: options.username, password: options.password });
+
+        if (response.loginStatus === LoginStatus.error && response.errors && response.errors.length > 0) {
+            // TODO: the error message from ethos isn't user friendly.
+            return { success: false, error: response.errors[0].errorDescription }
+        }
+
+        return { success: true, result: response }
+    }
+
     public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
-        let loginResponse;
-
-        try {
-            loginResponse = await this.clientService.tokenAuthenticate({ 
-                providerId: "sudo-key",
-                token: "",
-                applicationId: 20
-            });
-        } catch (error) {
-            const errorMessage = error instanceof Error ? error.message : String(error);
-            return { success: false, error: errorMessage };
-        }
-        
-        // An unauthorized response will come back as a string.
-        if (typeof loginResponse === "string") {
-            return { success: false, error: `Unable to authenticate with ethos: ${loginResponse}`}
-        }
-
         // TODO: figure out way to not have to pass in the base info for each request.
-        const response = await this.clientService.findAReportSearch(loginResponse.token, { 
+        // TODO: add login implementation to get user session details.
+        const response = await this.clientService.findAReportSearch("", { 
             userId: 8,
             applicationId: 20,
             agencyori: "SC3999999",

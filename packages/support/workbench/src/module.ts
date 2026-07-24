@@ -16,6 +16,8 @@ import { IModalService, ModalService } from "./services/modal";
 import { INavigationService, INavigationRegistrationService, IWorkbenchRoute, NavigationService } from "./services/navigation";
 import { IToastService, ToastService } from "./services/toast";
 import { EthosClientService, IEthosClientService, IScionClientService, ScionClientService } from "./services";
+import { AuthorizationService, IAuthorizationService } from "./services/authorization";
+import { ISessionService, SessionService } from "./services/session";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -56,6 +58,7 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAlertService, AlertService>(IAlertService, AlertService);
         registration.register<IAreaService, AreaService>(IAreaService, AreaService);
+        registration.register<IAuthorizationService, AuthorizationService>(IAuthorizationService, AuthorizationService);
         registration.register<ICacheService, CacheService>(ICacheService, CacheService);
         registration.register<IClientService, ClientService>(IClientService, ClientService);
         registration.register<IEthosClientService, EthosClientService>(IEthosClientService, EthosClientService);
@@ -64,6 +67,7 @@ export class WorkbenchModule implements IModule {
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
         registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
+        registration.register<ISessionService, SessionService>(ISessionService, SessionService);
         registration.register<IToastService, ToastService>(IToastService, ToastService);
     }
 

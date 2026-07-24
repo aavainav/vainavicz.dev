@@ -1,16 +1,14 @@
-import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IModule, IModuleConfigurator, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
+
+import { ILoginService, LoginService } from "./services";
 
 export class LoginModule implements IModule {
     readonly name = "login";
     readonly dependencies = [WorkbenchModule];
 
-    initialize({ settings }: IModuleInitializer): void {
-        //settings.bindToOptions(IAgencyOptions);
-    }
-
     configureServices(registration: IServiceRegistration): void {
-        //registration.register<IAgencyService, AgencyService>(IAgencyService, AgencyService);
+        registration.register<ILoginService, LoginService>(ILoginService, LoginService);
     }
 
     configure({ config }: IModuleConfigurator): void {

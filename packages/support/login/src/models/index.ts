@@ -3,20 +3,20 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface ILogin {
     readonly id: string;
-    readonly agency: string;
+    readonly agencyOri: string;
     readonly username: string;
     readonly password: string;
 }
 
 export interface ICreateLoginOptions {
     id?: string;
-    agency?: string;
+    agencyOri?: string;
     username?: string;
     password?: string;
 }
 
 export interface ILoginModel extends IModel<ILogin>, ILogin {
-    agency: string;
+    agencyOri: string;
     username: string;
     password: string;
 
@@ -25,14 +25,14 @@ export interface ILoginModel extends IModel<ILogin>, ILogin {
 
 /** Defines the login model, used to validate and login to the app. */
 export class LoginModel extends Model<ILogin> implements ILoginModel {
-    public agency: string;
+    public agencyOri: string;
     public username: string;
     public password: string;
 
     constructor(options: ICreateLoginOptions) {
         super(options.id);
 
-        this.agency = options.agency ?? "";
+        this.agencyOri = options.agencyOri ?? "";
         this.username = options.username ?? "";
         this.password = options.password ?? "";
     }
@@ -40,7 +40,7 @@ export class LoginModel extends Model<ILogin> implements ILoginModel {
     public getSnapshot(): ILogin {
         return {
             id: this.id,
-            agency: this.agency,
+            agencyOri: this.agencyOri,
             username: this.username,
             password: this.password
         };
@@ -57,7 +57,7 @@ export class LoginModel extends Model<ILogin> implements ILoginModel {
     static create(options?: ICreateLoginOptions): LoginModel {
         return new LoginModel({
             id: crypto.randomUUID(),
-            agency: options?.agency,
+            agencyOri: options?.agencyOri,
             username: options?.username,
             password: options?.password
         });
@@ -66,7 +66,7 @@ export class LoginModel extends Model<ILogin> implements ILoginModel {
     protected getValidation(): IModelValidation<ILogin, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            agency: zod.string().min(1, "Agency is required."),
+            agencyOri: zod.string().min(1, "Agency Ori is required."),
             username: zod.string().min(1, "Username is required."),
             password: zod.string().min(1, "Password agency is required.")
         }));

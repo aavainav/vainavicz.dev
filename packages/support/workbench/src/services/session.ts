@@ -1,11 +1,11 @@
-import { createService, Transient } from "@shrub/core";
+import { createService, Singleton } from "@shrub/core";
 
 export const ISessionService = createService<ISessionService>("workbench-session-service");
 
 export interface ISessionService {
 }
 
-@Transient
+@Singleton
 export class SessionService implements ISessionService {
 
 }

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useService } from "@common/react";
+import { INavigationService } from "@support/workbench";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
@@ -7,33 +9,53 @@ import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 
 import { LoginModel } from "../models";
+import { ILoginService } from "../services";
 
 /** Defines the login component. */
 export default function Login(): React.JSX.Element {
+    const loginService = useService<ILoginService>(ILoginService);
+    const navigationService = useService<INavigationService>(INavigationService);
+
+    const [error, setError] = useState<string>("");
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
-    const onSubmit = (): void => {
-        model.validate();
-        console.log(model.errors);
+    const handleLogin = async (): Promise<void> => {
+        const validatedModel = model.copy();
+        if (!validatedModel.validate()) {
+            setModel(validatedModel);
+            return;
+        }
+        
+        const response = await loginService.login({  agencyOri: model.agencyOri, username: model.username, password: model.password });
+
+        if (!response.success && response.error) {
+            setError(response.error);
+        } else {
+            navigationService.navigateTo("/");
+        }
     }
 
     return (
-        <CGrid>
+        <CGrid orientation="vertical">
             <CGrid.Row>
-                <CGrid.Column />
                 <CGrid.Column>
                     <CContainer backgroundColor="white" orientation="vertical" padding={[4, 4, 4, 4]}>
-                        <h2>Sign In</h2>
+                        <h2>Log In</h2>
+                        <small>Welcome back! Please enter your details below.</small>
                         <hr />
+                        {error && <span>{error}</span>}
                         <CForm>
-                            <CFormInput id="agency" label="Agency ORI" value={model.agency} onChange={(newValue) => setModel(prev => prev.copy({ agency: newValue }))} />
+                            <CFormInput id="agency" label="Agency ORI" value={model.agencyOri} onChange={(newValue) => setModel(prev => prev.copy({ agencyOri: newValue }))} />
+                            <small>{model.errors["agencyOri"]}</small>
                             <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
+                            <small>{model.errors["username"]}</small>
                             <CFormInput id="password" label="Password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                            <small>{model.errors["password"]}</small>
                             <CButton
                                 id="login"
                                 type="submit"
                                 variant="outline-secondary"
-                                onClick={onSubmit}
+                                onClick={handleLogin}
                                 block
                             >
                                 Sign In
@@ -41,6 +63,7 @@ export default function Login(): React.JSX.Element {
                         </CForm>
                     </CContainer>
                 </CGrid.Column>
+                <CGrid.Column />
             </CGrid.Row>
         </CGrid>
     );

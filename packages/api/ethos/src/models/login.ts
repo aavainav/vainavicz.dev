@@ -10,10 +10,15 @@ export enum LoginStatus {
     mfaRequired = 4
 }
 
+export interface ILoginError {
+    readonly level: number;
+    readonly errorDescription: string;
+}
+
 /** Defines the login request model. */
 export interface ILoginRequest {
     readonly agencyOri: string;
-    readonly applicationId: string;
+    readonly applicationId?: string;
     readonly clientVersion?: string;
     readonly devideId?: string;
     readonly fingerprint?: string;
@@ -21,7 +26,7 @@ export interface ILoginRequest {
     readonly password: string;
     readonly passwordTypeCode?: string;
     readonly sessionID?: string;
-    readonly userId: null;
+    readonly userId?: number;
     readonly userName: string;
     readonly versionId?: string;
 }
@@ -33,7 +38,7 @@ export interface ILoginResponse {
     readonly applicationId: number;
     readonly authenticationType: AuthenticationType;
     readonly email: string;
-    readonly errors?: Array<string>;
+    readonly errors?: Array<ILoginError>;
     readonly externalUserId: string;
     readonly firstName: string;
     readonly fullName: string;
