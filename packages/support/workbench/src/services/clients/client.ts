@@ -3,7 +3,7 @@ import { createService, Transient } from "@shrub/core";
 
 import { IAlertService } from "../alert";
 import { ICacheService } from "../cache";
-import { IWorkbenchOptions } from "../../options";
+//import { IWorkbenchOptions } from "../../options";
 
 export const IClientService = createService<IClientService>("workbench-client-service");
 
@@ -95,8 +95,7 @@ export interface IRequestResult {
 export class ClientService implements IClientService {
     constructor(
         @IAlertService private readonly alertService: IAlertService,
-        @ICacheService private readonly cacheService: ICacheService,
-        @IWorkbenchOptions private readonly options: IWorkbenchOptions
+        @ICacheService private readonly cacheService: ICacheService
     ) { }
 
     async delete(options: IDeleteOptions): Promise<IRequestResult> {
@@ -184,8 +183,9 @@ export class ClientService implements IClientService {
         });
     }
 
+    //TODO: add base path url from the workbench options?
     private absoluteUrl(url: string): string {
-        return new URL(url, this.options.ethosUrl).href;
+        return new URL(url, "").href;
     }
 
     private async request(options: IRequestOptions): Promise<IRequestResult> {

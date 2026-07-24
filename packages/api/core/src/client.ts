@@ -11,6 +11,6 @@ export function createClient<TClient>(key: string): IClientType<TClient> {
     return createInjectable({ 
         key, 
         configurable: true,
-        factory: () => { throw new Error(`Client for key (${key}) not registered, client types must be registered with the workbench module to be used.`); }
+        factory: () => { throw new Error(`Client for key (${key}) not registered, client types must be registered with the api core module to be used.`); }
     });
 }
