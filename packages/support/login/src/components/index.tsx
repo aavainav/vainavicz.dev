@@ -4,6 +4,7 @@ import { INavigationService } from "@support/workbench";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
+import { CDropdown } from "@common/ui/dist/components/dropdown";
 import { CForm } from "@common/ui/dist/components/form";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
@@ -11,6 +12,8 @@ import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { LoginModel } from "../models";
 import { ILoginService } from "../services";
+import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
+import { IAgency } from "@api/ethos";
 
 /** Defines the login component. */
 export default function Login(): React.JSX.Element {
@@ -20,6 +23,18 @@ export default function Login(): React.JSX.Element {
     const [error, setError] = useState<string>("");
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
+
+    const getAgencyDropdownItems = async (): Array<ICDropdownItem<Pick<IAgency, "name" | "ori">>> => {
+        return loginService.getAgencies()
+            .then((agencies) => {
+                return agencies.map((agency) => {
+                    return {
+                        name: agency.name,
+                        ori: agency.ori
+                    }
+                })
+            });
+    }
 
     const handleLogin = async (): Promise<void> => {
         const validatedModel = model.copy();
@@ -51,6 +66,10 @@ export default function Login(): React.JSX.Element {
                         <hr />
                         {error && <span>{error}</span>}
                         <CForm>
+                            <CDropdown
+                                id="login-agency-dropdown"
+                                items={getAgencyDropdownItems}
+                            />
                             <CFormInput id="agency" label="Agency ORI" value={model.agencyOri} onChange={(newValue) => setModel(prev => prev.copy({ agencyOri: newValue }))} />
                             <small>{model.errors["agencyOri"]}</small>
                             <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
