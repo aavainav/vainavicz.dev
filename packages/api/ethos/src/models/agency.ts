@@ -1,3 +1,5 @@
+import { ResponseStatus } from "./response";
+
 /** Defines the model of an agency. */
 export interface IAgency {
     readonly additionalInfo: { readonly hideHistoricNCICResponses: boolean; }
@@ -14,5 +16,7 @@ export interface IAgency {
 
 /** Defines the get agencies response model. */
 export interface IGetAgenciesResponse {
+    readonly status: ResponseStatus;
     readonly agencies: Array<Pick<IAgency, "name" | "ori">>;
+    readonly errors: Array<string>;
 }

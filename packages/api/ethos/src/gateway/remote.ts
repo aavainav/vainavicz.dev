@@ -20,7 +20,7 @@ export interface IEthosRemoteGatewayClient {
     /** Find a report in the ethos system. */
     findAReportSearch: (token: string, request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
-    getAgencies: (request: IEthosRequest<any>) => Promise<IEthosResponse<IGetAgenciesResponse>>;
+    getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Get the specified report history. */
@@ -44,8 +44,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getAgencies(request: IEthosRequest<any>): Promise<IEthosResponse<IGetAgenciesResponse>> {
-        return this.invokeRequest<IEthosResponse<IGetAgenciesResponse>>({
+    async getAgencies(request: IEthosRequest<any>): Promise<IGetAgenciesResponse> {
+        return this.invokeRequest<IGetAgenciesResponse>({
             method: "POST",
             url: `${this.url}/Agency/GetAgencies`,
             data: request,

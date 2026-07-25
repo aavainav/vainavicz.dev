@@ -78,7 +78,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: true, result: [] };
         }
 
-        return { success: true, result: response.payload?.agencies };
+        return { success: true, result: response.agencies };
     }
 
     public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IFormInstance>> {

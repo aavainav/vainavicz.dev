@@ -10,10 +10,9 @@ import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { LoginModel } from "../models";
+import { INameValue, LoginModel } from "../models";
 import { ILoginService } from "../services";
 import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
-import { IAgency } from "@api/ethos";
 
 /** Defines the login component. */
 export default function Login(): React.JSX.Element {
@@ -24,17 +23,18 @@ export default function Login(): React.JSX.Element {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
-    const getAgencyDropdownItems = async (): Array<ICDropdownItem<Pick<IAgency, "name" | "ori">>> => {
-        return loginService.getAgencies()
-            .then((agencies) => {
-                return agencies.map((agency) => {
-                    return {
-                        name: agency.name,
-                        ori: agency.ori
-                    }
-                })
-            });
-    }
+    const getAgenciesList = async (): Promise<Array<ICDropdownItem<INameValue>>> => {
+        const agencies = await loginService.getAgencies();
+
+        return agencies.map((agency) => ({
+            title: agency.name,
+            subtitle: agency.ori,
+            value: {
+                name: agency.name,
+                value: agency.ori
+            }
+        }));
+    }; 
 
     const handleLogin = async (): Promise<void> => {
         const validatedModel = model.copy();
@@ -45,7 +45,7 @@ export default function Login(): React.JSX.Element {
         
         setIsLoading(true);
 
-        const response = await loginService.login({  agencyOri: model.agencyOri, username: model.username, password: model.password });
+        const response = await loginService.login({  agencyOri: model.agency.value, username: model.username, password: model.password });
 
         if (!response.success && response.error) {
             setError(response.error);
@@ -68,10 +68,11 @@ export default function Login(): React.JSX.Element {
                         <CForm>
                             <CDropdown
                                 id="login-agency-dropdown"
-                                items={getAgencyDropdownItems}
+                                items={getAgenciesList}
+                                onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue.value.value } }))}
                             />
-                            <CFormInput id="agency" label="Agency ORI" value={model.agencyOri} onChange={(newValue) => setModel(prev => prev.copy({ agencyOri: newValue }))} />
-                            <small>{model.errors["agencyOri"]}</small>
+                            <CFormInput id="agency" label="Agency ORI" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue } }))} />
+                            <small>{model.errors["agency"]}</small>
                             <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
                             <small>{model.errors["username"]}</small>
                             <CFormInput id="password" label="Password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CButton } from "../button";
 import { CDropdownContext } from "./context";
@@ -11,7 +11,7 @@ interface ICDropdownProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
     /** The collection of items for the drop down. */
-    readonly items: Array<ICDropdownItem<any>>;
+    readonly items: Array<ICDropdownItem<any>> | (() => Promise<Array<ICDropdownItem<any>>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownMenuPlacement;
     /** The item that is currently selected from the dropdown menu. */
@@ -28,6 +28,21 @@ interface ICDropdownState {
 /** Defines the dropdown component. */
 export default function CDropdown({ id, items, menuPlacement, selectedItem, onSelect }: ICDropdownProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownState>({ show: false });
+    const [resolvedItems, setResolvedItems] = useState<Array<ICDropdownItem<any>>>([]);
+
+    useEffect(() => {
+        const resolveItems = async () => {
+            if (typeof items === "function") {
+                const result = items();
+
+                setResolvedItems(result instanceof Promise ? await result : result);
+            } else {
+                setResolvedItems(items ?? []);
+            }
+        };
+
+        resolveItems();
+    }, [items]);
 
     const onClose = () => {
         setState({ show: false });
@@ -54,7 +69,7 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
                         </div>
                 </CButton>
                 <CDropdown.Menu placement={menuPlacement}>
-                    {items.map(item => (
+                    {resolvedItems.map(item => (
                         <CDropdownItem
                             id={item.title}
                             item={item}
