@@ -11,3 +11,8 @@ export interface IAgency {
     readonly userCount: number;
     readonly zip: string;
 }
+
+/** Defines the get agencies response model. */
+export interface IGetAgenciesResponse {
+    readonly agencies: Array<Pick<IAgency, "name" | "ori">>;
+}

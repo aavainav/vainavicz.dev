@@ -1,10 +1,21 @@
-import { IEthosRemoteGatewayClient, IFormInstance, ILoginResponse, IReportHistory, ISearchReport, LoginStatus, ResponseStatus } from "@api/ethos";
+import { 
+    IAgency, 
+    IEthosRemoteGatewayClient, 
+    IFormInstance, 
+    ILoginResponse, 
+    IReportHistory, 
+    ISearchReport, 
+    LoginStatus, 
+    ResponseStatus 
+} from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "../cache";
 
 export const IEthosClientService = createService<IEthosClientService>("workbench-ethos-client-service");
 
 export interface IEthosClientService {
+    /** Gets the list of agencies in a name/ori pair. */
+    getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
     /** Gets a report from the client unique identifier. */
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
@@ -48,6 +59,28 @@ export class EthosClientService implements IEthosClientService {
         @IEthosRemoteGatewayClient private readonly clientService: IEthosRemoteGatewayClient) {
     }
 
+    public async getAgencies(): Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>> {
+        const key = `agencies-list`;
+        const data = this.cacheService.tryGet<Array<Pick<IAgency, "name" | "ori">>>(key);
+
+        if (data) return { success: true, result: data };
+
+        const response =  await this.clientService.getAgencies({
+            userId: 3,
+            applicationId: 20,
+            agencyori: "SC3999999",
+            payload: undefined
+        });
+
+        if (response.status === ResponseStatus.error) {
+            // Even though there is an error we will still return an empty list.
+            // TODO: log the error message somewhere?
+            return { success: true, result: [] };
+        }
+
+        return { success: true, result: response.payload?.agencies };
+    }
+
     public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IFormInstance>> {
         const { id, uniqueIdentifier } = options;
 
@@ -68,8 +101,8 @@ export class EthosClientService implements IEthosClientService {
             }
         });
 
-        if (response.status === 2 && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors.join(" ") }
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors.join(" ") };
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
@@ -78,10 +111,10 @@ export class EthosClientService implements IEthosClientService {
             // TODO: make the duration configurable.
             this.cacheService.set<IFormInstance>(key, formInstance, 60 * 1000);
 
-            return { success: true, result: formInstance }
+            return { success: true, result: formInstance };
         }
 
-        return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`}
+        return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`};
     }
 
     public async getReportHistory(id: number): Promise<IGetResult<Array<IReportHistory>>> {
@@ -101,7 +134,7 @@ export class EthosClientService implements IEthosClientService {
             }
         });
 
-        if (response.status === 2 && response.errors && response.errors.length > 0) {
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
             return { success: false, error: response.errors.join(" ") }
         }
 
@@ -113,7 +146,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: true, result: histories };
         }
 
-        return { success: false, error: `Could not fetch the report history for report id: ${id}`}
+        return { success: false, error: `Could not fetch the report history for report id: ${id}`};
     }
 
     public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {
@@ -141,14 +174,14 @@ export class EthosClientService implements IEthosClientService {
             }
         });
 
-        if (response.status === 2 && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors.join(" ") }
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors.join(" ") };
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
             return { success: true, result: response.payload.data };
         }
 
-        return { success: false, error: `Failed to search for report identifier: ${reportIdentifier}`}
+        return { success: false, error: `Failed to search for report identifier: ${reportIdentifier}`};
     }
 }

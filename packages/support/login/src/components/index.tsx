@@ -7,6 +7,7 @@ import { CContainer } from "@common/ui/dist/components/container";
 import { CForm } from "@common/ui/dist/components/form";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
+import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { LoginModel } from "../models";
 import { ILoginService } from "../services";
@@ -17,6 +18,7 @@ export default function Login(): React.JSX.Element {
     const navigationService = useService<INavigationService>(INavigationService);
 
     const [error, setError] = useState<string>("");
+    const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
     const handleLogin = async (): Promise<void> => {
@@ -26,6 +28,8 @@ export default function Login(): React.JSX.Element {
             return;
         }
         
+        setIsLoading(true);
+
         const response = await loginService.login({  agencyOri: model.agencyOri, username: model.username, password: model.password });
 
         if (!response.success && response.error) {
@@ -33,6 +37,8 @@ export default function Login(): React.JSX.Element {
         } else {
             navigationService.navigateTo("/");
         }
+
+        setIsLoading(false);
     }
 
     return (
@@ -49,7 +55,7 @@ export default function Login(): React.JSX.Element {
                             <small>{model.errors["agencyOri"]}</small>
                             <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
                             <small>{model.errors["username"]}</small>
-                            <CFormInput id="password" label="Password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                            <CFormInput id="password" label="Password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
                             <small>{model.errors["password"]}</small>
                             <CButton
                                 id="login"
@@ -59,6 +65,7 @@ export default function Login(): React.JSX.Element {
                                 block
                             >
                                 Sign In
+                                {isLoading && <CSpinner />}
                             </CButton>
                         </CForm>
                     </CContainer>
