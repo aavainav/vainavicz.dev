@@ -11,8 +11,5 @@
         "build": "yarn run build-ts",
         "build-ts": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
-    },
-    "dependencies": {
-        "zod": "4.3.6"
     }
 }

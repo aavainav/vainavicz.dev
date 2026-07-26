@@ -7,17 +7,38 @@ import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { IWorkbenchOptions } from "./options";
-import { IAlertService, AlertService } from "./services/alert";
-import { IAreaService, IWorkbenchArea, AreaService } from "./services/area";
-import { ICacheService, CacheService } from "./services/cache";
-import { IClientService, ClientService } from "./services/clients/client";
-import { IFormService, FormService } from "./services/form";
-import { IModalService, ModalService } from "./services/modal";
-import { INavigationService, INavigationRegistrationService, IWorkbenchRoute, NavigationService } from "./services/navigation";
-import { IToastService, ToastService } from "./services/toast";
-import { EthosClientService, IEthosClientService, IScionClientService, ScionClientService } from "./services";
-import { AuthorizationService, IAuthorizationService } from "./services/authorization";
-import { ISessionService, SessionService } from "./services/session";
+
+import { 
+    IAlertService,
+    IAreaService,
+    IAuthorizationService,
+    ICacheService,
+    IClientService,
+    IEthosClientService, 
+    IFormService, 
+    IModalService, 
+    INavigationRegistrationService, 
+    INavigationService, 
+    IScionClientService, 
+    ISessionManager, 
+    ISessionService,
+    IToastService, 
+    IWorkbenchArea,
+    IWorkbenchRoute,
+    AlertService,
+    AreaService,
+    AuthorizationService,
+    CacheService,
+    ClientService,
+    EthosClientService,
+    FormService,
+    ModalService,
+    NavigationService,
+    ScionClientService,
+    SessionManager,
+    SessionService,
+    ToastService,
+} from "./services";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -67,6 +88,7 @@ export class WorkbenchModule implements IModule {
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
         registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
+        registration.register<ISessionManager, SessionManager>(ISessionManager, SessionManager);
         registration.register<ISessionService, SessionService>(ISessionService, SessionService);
         registration.register<IToastService, ToastService>(IToastService, ToastService);
     }

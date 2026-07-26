@@ -81,7 +81,7 @@ export class LoginModel extends Model<ILogin> implements ILoginModel {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
             agency: zod.object({
-                name: zod.string().min(1, { message: "Name cannot be empty" }),
+                //name: zod.string().min(1, { message: "Name cannot be empty" }),
                 value: zod
                     .string()
                     .min(1, { message: "Value cannot be empty" })

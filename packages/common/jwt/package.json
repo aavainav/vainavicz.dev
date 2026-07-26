@@ -13,9 +13,6 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "jsonwebtoken": "^9.0.3"
-    },
-    "devDependencies": {
-        "@types/jsonwebtoken": "^9.0.10"
+        "jwt-decode": "4.0.0"
     }
 }
