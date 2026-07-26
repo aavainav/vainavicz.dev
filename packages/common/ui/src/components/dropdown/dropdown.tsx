@@ -69,11 +69,12 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
                         </div>
                 </CButton>
                 <CDropdown.Menu placement={menuPlacement}>
-                    {resolvedItems.map(item => (
+                    {resolvedItems.map((item, index) => (
                         <CDropdownItem
                             id={item.title}
                             item={item}
-                            key={item.title}
+                            // TODO: have a item unique id to set here?
+                            key={index}
                         />
                     ))}
                 </CDropdown.Menu>               

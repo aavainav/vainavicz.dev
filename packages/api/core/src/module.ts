@@ -1,6 +1,5 @@
-import { createConfig, IModule, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { createConfig, IModule, IModuleInitializer } from "@shrub/core";
 import { IClientType, ClientFactory } from "./client";
-import { IAuthenticationService, AuthenticationService } from "./authentication";
 
 export const ICoreConfiguration = createConfig<ICoreConfiguration>();
 export interface ICoreConfiguration {
@@ -17,9 +16,5 @@ export class CoreModule implements IModule {
         init.config(ICoreConfiguration).register(() => ({
             useClient: (clientType, factory) => clientType.configure({ factory })
         }));
-    }
-
-    configureServices(registration: IServiceRegistration): void {
-        registration.register<IAuthenticationService, AuthenticationService>(IAuthenticationService, AuthenticationService);
     }
 }
