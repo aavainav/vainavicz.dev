@@ -1,7 +1,9 @@
+import { ReactNode } from "react";
 import type { BaseRouteObject, LazyRouteFunction } from "react-router";
 import { Location, To } from "react-router";
 import { BrowserRouterType, IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
+
 
 export const INavigationService = createService<INavigationService>("workbench-navigation-service");
 export const INavigationRegistrationService = createService<INavigationRegistrationService>("workbench-navigation-registration-service");
@@ -13,7 +15,12 @@ export interface INavigationService {
     /** Gets the current instance of the route for the workbench. */
     readonly router: BrowserRouterType;
     /** Programmatically navigate to the desired path. */
-    navigateTo(link: string | IWorkbenchNavigationLink): void;
+    navigateTo(link: string | IWorkbenchNavigationLink, options?: IWorkbenchNavigationLinkOptions): void;
+}
+
+interface IWorkbenchNavigationLinkOptions {
+    /** An optional indicator to replace the current entry in the history stack for the workbench link. */
+    readonly replace?: boolean;
 }
 
 /** Defines the workbench navigation route registration. */
@@ -28,6 +35,7 @@ export interface INavigationRegistrationService {
 export interface IWorkbenchRoute {
     /** An optional id for the route. */
     readonly id?: string;
+    readonly element?: ReactNode;
     /** A route path. */
     readonly path?: string;
     /** Whether this is an index route. */
@@ -62,8 +70,8 @@ export class NavigationService implements INavigationService, INavigationRegistr
         return this.routerService.router;
     }
 
-    navigateTo(link: string | IWorkbenchNavigationLink): void {
-        this.router.navigate(typeof link === "string" ? link : this.asNavigationTo(link));
+    navigateTo(link: string | IWorkbenchNavigationLink, options?: IWorkbenchNavigationLinkOptions): void {
+        this.router.navigate(typeof link === "string" ? link : this.asNavigationTo(link), options);
     }
 
     registerRoute(route: IWorkbenchRoute): void {

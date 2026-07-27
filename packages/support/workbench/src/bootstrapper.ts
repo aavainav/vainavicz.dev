@@ -45,11 +45,8 @@ export namespace WorkbenchBootstrapper {
             throw new Error("Failed to load session manager.");
         }
 
-        // pre-load the session so that module bootstrappers can determine if they should be imported
+        // Try and load the user session.
         await sessionManager.loadSession();
-        if (!sessionManager.currentSession) {
-            throw new Error("Failed to load current user session.");
-        }
 
         const modules: ModuleDependency[] = [WorkbenchModule];
         for (const bootstrapper of options.bootstrappers) {

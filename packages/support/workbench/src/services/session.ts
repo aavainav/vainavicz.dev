@@ -29,7 +29,8 @@ export interface ISessionManager extends ISessionService {
 
 /** Defines a service responsible for loading the session state for the current workbench instance. */
 export interface ISessionStateService {
-    load(): Promise<ISessionState>;
+    /** A function for trying to load the user session. If it failed returned undefined and let the router navigate back to login. */
+    tryLoad(): Promise<ISessionState | undefined>;
 }
 
 /** Defines the session state for the workbench. */
@@ -59,7 +60,7 @@ export class SessionStorageStateService implements ISessionStateService {
     constructor(@IWorkbenchOptions private readonly options: IWorkbenchOptions) {
     }
 
-    load(): Promise<ISessionState> {
+    tryLoad(): Promise<ISessionState | undefined> {
         if (typeof window === "undefined") {
             throw new Error("Workbench currently not running in browser");
         }
@@ -67,9 +68,8 @@ export class SessionStorageStateService implements ISessionStateService {
         const key = this.options.sessionStateKey;
         const stateValue = sessionStorage.getItem(key);
 
-        if (!stateValue) {
-            throw new Error("Session state not found session storage.");
-        }
+        // If a session was not found in the session storage, return and let the route guard navigate back to login.
+        if (!stateValue) return Promise.resolve(undefined);
 
         let state: ISessionState;
         try {
@@ -138,7 +138,7 @@ export class SessionManager implements ISessionManager {
         }
 
         // TODO: need to handle failures trying to load session - instead of throwing errors redirect user back to login screen?
-        this.state = await this.stateService.load();
+        this.state = await this.stateService.tryLoad();
         this.sessionChanged.emit();
     }
 
