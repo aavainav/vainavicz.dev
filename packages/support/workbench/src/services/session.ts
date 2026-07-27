@@ -23,14 +23,7 @@ export interface ISessionService {
  * publicly for other modules.
  */
 export interface ISessionManager extends ISessionService {
-    /** Gets the access token issued to the user and used when invoking the internal APIs. */
-    readonly accessToken: string;
-    /** Gets the current user session claims or throws if a user has not logged in. */
-    readonly currentUser: IUserSession;
-    /** True if the current request has been authenticated. */
-    readonly isAuthenticated: boolean;
-    /** Updates the access token saved in the current user session. */
-    setAccessToken(accessToken: string): void;
+    loadSession(): Promise<void>;
     logout(): void;
 }
 
@@ -47,6 +40,8 @@ export interface ISessionState {
 /** Defines the state for the current user session. */
 export interface IUserSession {
     readonly id: string;
+    /** The jwt token returned from the ethos system used to allow access to the app. */
+    readonly accessToken: string;
     readonly userId: string;
     readonly roleId?: string;
     readonly email: string;
