@@ -5,11 +5,9 @@ export interface ICCardBodyProps {
     readonly title?: string;
     /** The subtitle to be displayed in the card body. */
     readonly subtitle?: string;
-    /** The content to be rendered inside the card body. */
-    readonly children?: React.ReactNode;
 }
 
-export const CCardBody = ({ title, subtitle, children }: ICCardBodyProps ): React.JSX.Element => {
+export const CCardBody = ({ title, subtitle, children }: React.PropsWithChildren<ICCardBodyProps>): React.JSX.Element => {
     return (
         <div className="c-card__body card-body">
             {title && <h5 className="c-card__title card-title">{title}</h5>}

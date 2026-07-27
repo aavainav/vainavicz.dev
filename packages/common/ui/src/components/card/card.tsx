@@ -17,11 +17,9 @@ interface ICCardProps {
     readonly shadow?: boolean;
     /** A property to indicate which size of drop shadow to use. If shadow flag is false then this will have no affect. */
     readonly shadowSize?: ShadowSize;
-    /** The content to be rendered inside the card. */
-    readonly children?: React.ReactNode;
 }
 
-export default function CCard({ marginPosition = "bottom", marginSize = "2", shadow = true, shadowSize = "sm", children }: ICCardProps ): React.JSX.Element {
+export default function CCard({ marginPosition = "bottom", marginSize = "2", shadow = true, shadowSize = "sm", children }: React.PropsWithChildren<ICCardProps>): React.JSX.Element {
     const getMarginClass = (position?: MarginPosition, size?: MarginSize): string => {
         if (!position || !size) return "";
 

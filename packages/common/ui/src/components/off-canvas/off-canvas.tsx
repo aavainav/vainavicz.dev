@@ -7,11 +7,9 @@ import { COffCanvasHeader } from "./off-canvas-header";
 interface ICOffCanvasProps {
     /** The unique identifier for the off canvas. */
     readonly id: string;
-    /** The children nodes to display inside the off canvas. */
-    readonly children: React.ReactNode;
 }
 
-export default function COffCanvas({ id, children }: ICOffCanvasProps): React.JSX.Element {
+export default function COffCanvas({ id, children }: React.PropsWithChildren<ICOffCanvasProps>): React.JSX.Element {
     const context = useCOffCanvas();
 
     return (

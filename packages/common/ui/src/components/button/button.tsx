@@ -38,8 +38,6 @@ interface ICButtonProps {
     readonly link?: string;
     /** Whether the button is disabled. Default to false. */
     readonly disabled?: boolean;
-    /** Optional children to render inside the button. If not provided then the text property will be used. */
-    readonly children?: React.ReactNode;
     /** The button on click handler. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
@@ -53,7 +51,7 @@ export default function CButton({
     variant = "primary", 
     type = "button", 
     children,
-    onClick }: ICButtonProps): React.JSX.Element {
+    onClick }: React.PropsWithChildren<ICButtonProps>): React.JSX.Element {
 
     return (
         <button

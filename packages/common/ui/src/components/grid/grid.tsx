@@ -12,12 +12,10 @@ interface ICGridProps {
     readonly orientation?: CGridOrientation;
     /** The type of grid, normal spacing, or span the entire width (fluid). Default to normal. */
     readonly type?: CGridType;
-    /** The content to be rendered inside the card. */
-    readonly children?: React.ReactNode;
 }
 
 /** Defines the grid component. */
-export default function CGrid({ orientation, type = "normal", children }: ICGridProps ): React.JSX.Element {
+export default function CGrid({ orientation, type = "normal", children }: React.PropsWithChildren<ICGridProps>): React.JSX.Element {
     return (
         <CContainer type={type} orientation={orientation}>
             {children}

@@ -2,11 +2,9 @@ import * as React from "react";
 import { useCOffCanvas } from "./context";
 
 export interface ICOffCanvasHeaderProps {
-     /** The optional children to display inside off canvas body. */
-    readonly children?: React.ReactNode;
 }
 
-export const COffCanvasHeader = ({ children }: ICOffCanvasHeaderProps): React.JSX.Element => {
+export const COffCanvasHeader = ({ children }: React.PropsWithChildren<ICOffCanvasHeaderProps>): React.JSX.Element => {
      const context = useCOffCanvas();
 
     return (

@@ -8,12 +8,10 @@ interface ICTooltipProps {
     readonly placement?: CTooltipPlacement;
     /** The icon to display. */
     readonly text: string;
-    /** The tooltip component will wrap a component that it needs to display a tooltip for. */
-    readonly children: React.ReactNode;
 }
 
 /** A tooltip component */
-export default function CTooltip({ text, placement = "top", children }: ICTooltipProps): React.JSX.Element {
+export default function CTooltip({ text, placement = "top", children }: React.PropsWithChildren<ICTooltipProps>): React.JSX.Element {
     const root = useRef<HTMLDivElement | null>(null);
     let tooltip: Tooltip | undefined;
 

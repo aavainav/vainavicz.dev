@@ -91,9 +91,11 @@ export class WorkbenchModule implements IModule {
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
         registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
-        registration.register<ISessionManager, SessionManager>(ISessionManager, SessionManager);
         registration.register<ISessionService, SessionService>(ISessionService, SessionService);
         registration.register<IToastService, ToastService>(IToastService, ToastService);
+
+        // the bootstrapper is expected to register an instance of the session manager
+        registration.tryRegister<ISessionManager, SessionManager>(ISessionManager, SessionManager);
     }
 
     async configure({ config, services, next }: IModuleConfigurator): Promise<void> {

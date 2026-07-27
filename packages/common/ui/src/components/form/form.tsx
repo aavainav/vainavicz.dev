@@ -6,12 +6,10 @@ interface ICFormProps {
     readonly inline?: boolean;
     /** Whether the form is validated. */
     readonly validated?: boolean;
-    /** The content to be rendered inside the form. */
-    readonly children?: React.ReactNode;
 }
 
 /** Defines the form component. */
-export default function CForm({ inline = false, validated = false, children }: ICFormProps): React.JSX.Element {
+export default function CForm({ inline = false, validated = false, children }: React.PropsWithChildren<ICFormProps>): React.JSX.Element {
     return (
         <div className={buildClasses(
             "c-form",

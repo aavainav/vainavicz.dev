@@ -6,11 +6,9 @@ export interface ICPageHeaderProps {
     readonly title: string;
     readonly subtitle?: string;
     readonly borderVisibility?: PageHeaderBorderVisibility;
-    /** The nodes to be displayed inside the page header. */
-    readonly children?: React.ReactNode;
 }
 
-export const CPageHeader = ({ title, subtitle, borderVisibility = "auto", children }: ICPageHeaderProps): React.JSX.Element => {
+export const CPageHeader = ({ title, subtitle, borderVisibility = "auto", children }: React.PropsWithChildren<ICPageHeaderProps>): React.JSX.Element => {
     const childrenArray = children ? React.Children.toArray(children) : [];
 
     if (subtitle) {

@@ -35,8 +35,6 @@ interface ICContainerProps {
     readonly padding?: Array<number>;
     /** The type of container, normal spacing, or span the entire width (fluid). Default to normal. */
     readonly type?: CContainerType;
-    /** The content to be rendered inside the card body. */
-    readonly children: React.ReactNode;
 }
 
 /** The basic container for layouts. The default container type is normal, and not to fill. */
@@ -50,7 +48,7 @@ export default function CContainer({
     padding,
     type = "normal", 
     children 
-}: ICContainerProps): React.JSX.Element {
+}: React.PropsWithChildren<ICContainerProps>): React.JSX.Element {
     const getPaddingClassName = (padding: Array<number> | undefined): string | undefined => {
         if (!padding) {
             return;

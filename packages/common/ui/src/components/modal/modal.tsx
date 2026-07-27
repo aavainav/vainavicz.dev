@@ -29,8 +29,6 @@ interface ICModalProps {
     readonly actions?: ICModalAction[];
     /** The close action for the modal. */
     readonly close?: ICModalCloseAction;
-    /** The content rendered inside the modal. */
-    readonly children?: React.ReactNode;
     /** Invoked when the modal is closed. */
     readonly onClose?: () => void;
 }
@@ -53,7 +51,7 @@ export interface ICModalResult {
     readonly result: boolean;
 }
 
-const CModal = React.forwardRef<ICModal, ICModalProps>((props, ref) => {
+const CModal = React.forwardRef<ICModal, React.PropsWithChildren<ICModalProps>>((props, ref) => {
     const [visible, setVisible] = React.useState(props.show ?? false);
 
     React.useImperativeHandle(ref, () => ({

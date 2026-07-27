@@ -6,13 +6,11 @@ import { useCDropdownContext } from "./context";
 export type CDropdownMenuPlacement = "top" | "right" | "bottom" | "left";
 
 export interface ICDropdownMenuProps {
-    /** The children nodes to display inside of the dropdown component. */
-    readonly children: React.ReactNode
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly placement?: CDropdownMenuPlacement;
 }
 
-export const CDropdownMenu = ({ children, placement = "bottom" }: ICDropdownMenuProps): React.JSX.Element => {
+export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWithChildren<ICDropdownMenuProps>): React.JSX.Element => {
     const { show, onClose } = useCDropdownContext();
     const menuRef = useRef<HTMLUListElement>(null);
 
