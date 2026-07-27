@@ -69,11 +69,18 @@ export class SessionStorageStateService implements ISessionStateService {
             throw new Error("Workbench currently not running in browser");
         }
 
-        const state = localStorage.getItem(this.options.sessionStateKey);
-        const 
+        const key = this.options.sessionStateKey;
+        const stateValue = sessionStorage.getItem(key);
 
-        if (!state) {
-            throw new Error("Session state not found");
+        if (!stateValue) {
+            throw new Error("Session state not found session storage.");
+        }
+
+        let state: ISessionState;
+        try {
+            state = JSON.parse(stateValue) as ISessionState;
+        } catch (error) {
+            throw new Error(`Failed to parse key "${key}" from sessionStorage: ${error}`);
         }
 
         if (!this.isUserSession(state.session)) {
