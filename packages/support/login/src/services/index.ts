@@ -1,6 +1,6 @@
 import { IAgency, ILoginResponse } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService, ILoginOptions, ILoginResult } from "@support/workbench";
+import { IAuthenticationService, IEthosClientService, ILoginOptions, ILoginResult } from "@support/workbench";
 
 export const ILoginService = createService<ILoginService>("login-service");
 
@@ -11,7 +11,9 @@ export interface ILoginService {
 
 @Singleton
 export class LoginService implements ILoginService {
-    constructor(@IEthosClientService private readonly ethosClient: IEthosClientService) { 
+    constructor(
+        @IAuthenticationService private readonly authentication: IAuthenticationService,
+        @IEthosClientService private readonly ethosClient: IEthosClientService) { 
     }
 
     public async getAgencies(): Promise<Array<Pick<IAgency, "name" | "ori">>> {
@@ -26,6 +28,6 @@ export class LoginService implements ILoginService {
     }
 
     public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {
-        return this.ethosClient.login(options);
+        return this.authentication.authenticate(options)
     }
 }

@@ -1,5 +1,6 @@
 export * from "./alert";
 export * from "./area";
+export * from "./authentication";
 export * from "./authorization";
 export * from "./cache";
 export * from "./clients";

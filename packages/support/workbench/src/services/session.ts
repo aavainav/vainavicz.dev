@@ -1,6 +1,8 @@
 import { IEvent, EventEmitter } from "@common/event-emitter";
 import { createService, Singleton, Transient } from "@shrub/core";
 
+import { IWorkbenchOptions } from "../options";
+
 /** @internal */
 export const ISessionManager = createService<ISessionManager>("workbench-session-manager");
 export const ISessionService = createService<ISessionService>("workbench-session-service");
@@ -20,8 +22,15 @@ export interface ISessionService {
  * is used internally whereas the ISessionService is a wrapper intended to be exposed
  * publicly for other modules.
  */
- export interface ISessionManager extends ISessionService {
-    loadSession(): Promise<void>;
+export interface ISessionManager extends ISessionService {
+    /** Gets the access token issued to the user and used when invoking the internal APIs. */
+    readonly accessToken: string;
+    /** Gets the current user session claims or throws if a user has not logged in. */
+    readonly currentUser: IUserSession;
+    /** True if the current request has been authenticated. */
+    readonly isAuthenticated: boolean;
+    /** Updates the access token saved in the current user session. */
+    setAccessToken(accessToken: string): void;
     logout(): void;
 }
 
@@ -47,7 +56,45 @@ export interface IUserSession {
     readonly locale: string;
     readonly timeZone: string;
     readonly isSystemUser?: boolean;
-    readonly scopes: string[];
+}
+
+/** @internal */
+@Transient
+export class SessionStorageStateService implements ISessionStateService {
+    constructor(@IWorkbenchOptions private readonly options: IWorkbenchOptions) {
+    }
+
+    load(): Promise<ISessionState> {
+        if (typeof window === "undefined") {
+            throw new Error("Workbench currently not running in browser");
+        }
+
+        const state = localStorage.getItem(this.options.sessionStateKey);
+        const 
+
+        if (!state) {
+            throw new Error("Session state not found");
+        }
+
+        if (!this.isUserSession(state.session)) {
+            throw new Error("Invalid user found in session state");
+        }
+
+        return Promise.resolve(state);
+    }
+
+    private isUserSession(data: any): data is IUserSession {
+        if (data) {
+            if (!(<IUserSession>data).userId || !(<IUserSession>data).email ||
+                !(<IUserSession>data).locale || !(<IUserSession>data).timeZone) {
+                return false;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
 }
 
 /** @internal */

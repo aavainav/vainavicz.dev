@@ -11,6 +11,7 @@ import { IWorkbenchOptions } from "./options";
 import { 
     IAlertService,
     IAreaService,
+    IAuthenticationService,
     IAuthorizationService,
     ICacheService,
     IClientService,
@@ -27,6 +28,7 @@ import {
     IWorkbenchRoute,
     AlertService,
     AreaService,
+    AuthenticationService,
     AuthorizationService,
     CacheService,
     ClientService,
@@ -79,6 +81,7 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAlertService, AlertService>(IAlertService, AlertService);
         registration.register<IAreaService, AreaService>(IAreaService, AreaService);
+        registration.register<IAuthenticationService, AuthenticationService>(IAuthenticationService, AuthenticationService);
         registration.register<IAuthorizationService, AuthorizationService>(IAuthorizationService, AuthorizationService);
         registration.register<ICacheService, CacheService>(ICacheService, CacheService);
         registration.register<IClientService, ClientService>(IClientService, ClientService);

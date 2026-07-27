@@ -1,10 +1,11 @@
 import { createOptions } from "@shrub/core";
 
 export const IWorkbenchOptions = createOptions<IWorkbenchOptions>("workbench-module-options", {
-    // options go here.
+    sessionStateKey: "session_state"
 });
 
 /** Defines the options for the workbench. */
 export interface IWorkbenchOptions {
-    // options go here
+    /** The name of the key containing the user session state. */
+    readonly sessionStateKey: string;
 }

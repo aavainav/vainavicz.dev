@@ -29,35 +29,28 @@ export interface IVerifyResult<TPayload extends IJwtPayload> {
 
 /** Returns a decoded token without verifying the content. */
 export function decodeToken<TPayload = IJwtPayload>(token: string): TPayload {
-    return <TPayload>jwtDecode(token);
+    return jwtDecode<TPayload>(token, { header: true });
 }
 
-/* export function verifyToken<TPayload extends IJwt>(token: string, options: IVerifyTokenOptions, validate?: ValidatePayload<TPayload>): Promise<IVerifyResult<TPayload>> {
+/** A function to get the time in seconds since epoch. */
+export function now() { return Math.floor(Date.now() / 1000); }
+
+/** Verify the token to check if the token has expired. */
+export function verifyToken<TPayload extends IJwtPayload>(token: string): Promise<IVerifyResult<TPayload>> {
     return new Promise(resolve => {
-        jwt.verify(token, options.secret, options, (err, decoded) => {
-            if (err) {
-                if (err.name === "TokenExpiredError") {
-                    resolve({ 
-                        error: VerifyErrorCode.expired,
-                        errorDescription: `Token expired at ${(<any>err).expiredAt}.`
-                    });
-                }
-                else {
-                    resolve({ 
-                        error: VerifyErrorCode.badToken,
-                        errorDescription: err.message
-                    });
-                }
+        try {
+            const decoded = decodeToken<TPayload>(token);
+            const currentTime = now();
+
+            // Check if the expiration time is greater than current time
+            if (decoded.exp && currentTime > decoded.exp) {
+                return resolve({ error: VerifyErrorCode.expired, errorDescription: "The token has expired." });
             }
-            else if (validate) {
-                validate(
-                    <any>decoded, 
-                    () => resolve({ payload: <any>decoded }),
-                    (err, message, claim) => resolve({ error: err, errorClaim: claim, errorDescription: message }));
-            }
-            else {
-                resolve({ payload: <any>decoded });
-            }
-        });
+
+            return resolve({ payload: decoded });
+        } catch (error) {
+            // If decoding fails, the token is malformed
+            return resolve({ error: VerifyErrorCode.badToken, errorDescription: error as string });
+        }
     });
-} */
+}
