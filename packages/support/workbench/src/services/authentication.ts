@@ -2,6 +2,8 @@ import { IEthosRemoteGatewayClient, LoginStatus } from "@api/ethos";
 import { verifyToken } from "@common/jwt";
 import { createService, Transient } from "@shrub/core";
 
+import { ISessionService } from "./session";
+
 export const IAuthenticationService = createService<IAuthenticationService>("workbench-authentication-service");
 
 /** The authentication service. */
@@ -21,11 +23,11 @@ export interface IAuthenticationResult {
     readonly error?: string;
 }
 
-const key = "jwt_token";
-
 @Transient
 export class AuthenticationService implements IAuthenticationService {
-    constructor(@IEthosRemoteGatewayClient private readonly ethosClient: IEthosRemoteGatewayClient) {
+    constructor(
+        @IEthosRemoteGatewayClient private readonly ethosClient: IEthosRemoteGatewayClient,
+        @ISessionService private readonly sessionService: ISessionService) {
     }
 
     public async authenticate(options: IAuthenticationOptions): Promise<IAuthenticationResult> {
@@ -42,7 +44,18 @@ export class AuthenticationService implements IAuthenticationService {
             return { success: false, error: `There was an issue verifying the jwt token: ${verifyResponse.error}` };
         }
         
-        sessionStorage.setItem(key, response.token);
+        await this.sessionService.createSession({
+            id: crypto.randomUUID(),
+            accessToken: response.token,
+            refreshToken: response.refreshToken,
+            userId: response.id,
+            roleIds: response.roleIds,
+            email: response.email,
+            firstName: response.firstName,
+            middleName: "",
+            lastName: response.lastName
+        });
+
         return { success: true };
     }
 }

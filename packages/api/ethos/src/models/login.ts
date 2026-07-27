@@ -42,6 +42,8 @@ export interface ILoginResponse {
     readonly externalUserId: string;
     readonly firstName: string;
     readonly fullName: string;
+    /** This will be set to the users.id from the ethos db users table. */
+    readonly id: string;
     readonly lastName: string;
     readonly loginStatus: LoginStatus;
     readonly officerId: string;
@@ -53,6 +55,7 @@ export interface ILoginResponse {
     readonly phone: string;
     readonly rank: string;
     readonly refreshToken: string;
+    readonly roleIds: Array<number>;
     readonly status: ResponseStatus;
     readonly token: string;
     readonly userName: string;
