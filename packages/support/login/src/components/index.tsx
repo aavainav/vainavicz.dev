@@ -60,7 +60,7 @@ export default function Login(): React.JSX.Element {
         }
 
         setIsLoading(false);
-    }
+    };
 
     return (
         <CGrid orientation="vertical">

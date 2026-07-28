@@ -2,7 +2,7 @@ import { IAgency, ILoginResponse } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
 import { IAuthenticationService, IEthosClientService, ILoginOptions, ILoginResult } from "@support/workbench";
 
-export const ILoginService = createService<ILoginService>("login-service");
+export const ILoginService = createService<ILoginService>("workbench-login-service");
 
 export interface ILoginService {
     getAgencies: () => Promise<Array<Pick<IAgency, "name" | "ori">>>;

@@ -18,7 +18,7 @@ interface ICAsyncLoaderProps<TResult = any> {
     readonly inject?: boolean;
     /** The async operation. */
     readonly op: IAsyncOperation;
-    /** The children nodes. */
+    /** The children nodes, or a render function. */
     readonly children?: React.ReactNode | CAsyncRenderFunction;
 }
 

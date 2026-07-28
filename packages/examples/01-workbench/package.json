@@ -19,6 +19,7 @@
         "@common/react": "1.0.0",
         "@common/ui": "1.0.0",
         "@support/login": "1.0.0",
+        "@support/logout": "1.0.0",
         "@support/workbench": "1.0.0",
         "sass-embedded": "1.100.0"
     },

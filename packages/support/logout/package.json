@@ -1,0 +1,23 @@
+{
+    "name": "@support/logout",
+    "description": "The logout package contains the functionality for logging out of the workbench.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
+    },
+    "dependencies": {
+        "@api/ethos": "1.0.0",
+        "@common/jwt": "1.0.0",
+        "@common/ui": "1.0.0",
+        "@shrub/core": "^0.5.91",
+        "@support/workbench": "1.0.0",
+        "zod": "4.3.6"
+    }
+}

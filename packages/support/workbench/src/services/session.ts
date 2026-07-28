@@ -13,17 +13,14 @@ export interface ISessionService {
     readonly onSessionChanged: IEvent;
     /** The user session for the currently logged in user. */
     readonly currentSession?: IUserSession;
+    /** Clears the current session for the user. */
+    clearSession: () => Promise<void>;
     /** Creates a session based on the provided user session details. */
     createSession: (userSession: IUserSession) => Promise<void>;
 }
 
-/** 
- * @internal
- * 
- * Handles managing the current user's session for a client. Note: the session manager
- * is used internally whereas the ISessionService is a wrapper intended to be exposed
- * publicly for other modules.
- */
+/** Handles managing the current user's session for a client. */
+// TODO: Look into making this @internal again. It was causing a compiling error related to types.
 export interface ISessionManager extends ISessionService {
     loadSession: () => Promise<void>;
     logout: () => void;
@@ -31,10 +28,12 @@ export interface ISessionManager extends ISessionService {
 
 /** Defines a service responsible for loading and creating the session state for the current workbench instance. */
 export interface ISessionStateService {
+    /** A function for clearing the session from the user's session storage. */
+    clearSession: () => Promise<void>;
     /** A function for trying to create the user session. */
-    tryCreate(userSession: IUserSession): Promise<ISessionState | undefined>;
+    tryCreate: (userSession: IUserSession) => Promise<ISessionState | undefined>;
     /** A function for trying to load the user session. If it fails return undefined and let the router navigate back to login. */
-    tryLoad(): Promise<ISessionState | undefined>;
+    tryLoad: () => Promise<ISessionState | undefined>;
 }
  
 /** Defines the session state for the workbench. */
@@ -60,6 +59,10 @@ export interface IUserSession {
 @Transient
 export class SessionStorageStateService implements ISessionStateService {
     constructor(@IWorkbenchOptions private readonly options: IWorkbenchOptions) {
+    }
+
+    async clearSession(): Promise<void> {
+        sessionStorage.removeItem(this.options.sessionStateKey);
     }
 
     async tryCreate(userSession: IUserSession): Promise<ISessionState | undefined> {
@@ -128,6 +131,10 @@ export class SessionService implements ISessionService {
         return this.manager.currentSession;
     }
 
+    async clearSession(): Promise<void> {
+        await this.manager.clearSession();
+    }
+
     async createSession(userSession: IUserSession): Promise<void> {
         await this.manager.createSession(userSession);
     }
@@ -149,6 +156,13 @@ export class SessionManager implements ISessionManager {
 
     get currentSession(): IUserSession | undefined {
         return this.state && this.state.session;
+    }
+
+    async clearSession(): Promise<void> {
+        await this.stateService.clearSession();
+        // clear the user's session state.
+        this.state = undefined;
+        this.sessionChanged.emit();
     }
 
     async createSession(userSession: IUserSession): Promise<void> {

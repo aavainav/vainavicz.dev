@@ -1,6 +1,6 @@
 {
     "name": "@support/login",
-    "description": "The login package contains the functionality for logging into the app.",
+    "description": "The login package contains the functionality for logging into the workbench.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
