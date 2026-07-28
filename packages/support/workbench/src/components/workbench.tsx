@@ -9,6 +9,7 @@ import { ModalManager } from "./modal";
 import { ISidebarItem, Sidebar } from "./navigation";
 import { ToastManager } from "./toast/";
 import { } from "./navigation/sidebar-item";
+import { Settings } from "./settings";
 
 //import { IModalService } from "../services/modal";
 
@@ -52,6 +53,7 @@ export default function Workbench(): React.JSX.Element {
                         return <Sidebar.Item key={index} item={item} />
                     })}
                 </Sidebar>
+                <Settings />
                 <Outlet></Outlet>
             </CContainer>
         </div>

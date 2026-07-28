@@ -1,23 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import { CButton } from "../button";
 import { CDropdownContext } from "./context";
-import { ICDropdownItem, CDropdownItem } from "./dropdown-item";
-import { CDropdownMenu, CDropdownMenuPlacement } from "./dropdown-menu";
+import { CDropdownMenu } from "./dropdown-menu";
+import { CIcon } from "../icon";
 
 export type ICDropdownType = "button" | "input";
 
 interface ICDropdownProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
-    /** The collection of items for the drop down. */
-    readonly items: Array<ICDropdownItem<any>> | (() => Promise<Array<ICDropdownItem<any>>>);
-    /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
-    readonly menuPlacement?: CDropdownMenuPlacement;
-    /** The item that is currently selected from the dropdown menu. */
-    readonly selectedItem?: ICDropdownItem<any>;
-    /** The select handler for when a menu item is selected. */
-    onSelect: (item: ICDropdownItem<any>) => void;
+    /** An optional icon to be displayed for the dropdown. */
+    readonly icon?: string;
+    /** An optional label to display for the dropdown. */
+    readonly label?: string;
 }
 
 interface ICDropdownState {
@@ -26,23 +22,8 @@ interface ICDropdownState {
 }
 
 /** Defines the dropdown component. */
-export default function CDropdown({ id, items, menuPlacement, selectedItem, onSelect }: ICDropdownProps): React.JSX.Element {
+export default function CDropdown({ id, icon, label, children }: React.PropsWithChildren<ICDropdownProps>): React.JSX.Element {
     const [state, setState] = useState<ICDropdownState>({ show: false });
-    const [resolvedItems, setResolvedItems] = useState<Array<ICDropdownItem<any>>>([]);
-
-    useEffect(() => {
-        const resolveItems = async () => {
-            if (typeof items === "function") {
-                const result = items();
-
-                setResolvedItems(result instanceof Promise ? await result : result);
-            } else {
-                setResolvedItems(items ?? []);
-            }
-        };
-
-        resolveItems();
-    }, [items]);
 
     const onClose = () => {
         setState({ show: false });
@@ -53,7 +34,7 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
     };
 
     return (
-        <CDropdownContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
+        <CDropdownContext.Provider value={{ show: state.show, onClose, toggleMenu }}>
             <div id={`${id}-dropdown`} className="dropdown">
                 <CButton 
                     id={`${id}-dropdown__button`}
@@ -61,23 +42,12 @@ export default function CDropdown({ id, items, menuPlacement, selectedItem, onSe
                     variant="none"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
-                    onClick={toggleMenu}>
-
-                        <div className="d-flex">
-                            <span className="me-1">{selectedItem?.title}</span>
-                            <i className="bi bi-chevron-down"></i>
-                        </div>
+                    onClick={toggleMenu}
+                >
+                    {icon && <CIcon icon={icon} />}
+                    {label && label}
                 </CButton>
-                <CDropdown.Menu placement={menuPlacement}>
-                    {resolvedItems.map((item, index) => (
-                        <CDropdownItem
-                            id={item.title}
-                            item={item}
-                            // TODO: have a item unique id to set here?
-                            key={index}
-                        />
-                    ))}
-                </CDropdown.Menu>               
+                {children}               
             </div>
         </CDropdownContext.Provider>
     );

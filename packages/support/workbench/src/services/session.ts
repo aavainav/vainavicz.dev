@@ -13,17 +13,18 @@ export interface ISessionService {
     readonly onSessionChanged: IEvent;
     /** The user session for the currently logged in user. */
     readonly currentSession?: IUserSession;
+    /** Creates a session based on the provided user session details. */
     createSession: (userSession: IUserSession) => Promise<void>;
 }
 
 /** 
  * @internal
+ * 
  * Handles managing the current user's session for a client. Note: the session manager
  * is used internally whereas the ISessionService is a wrapper intended to be exposed
  * publicly for other modules.
  */
 export interface ISessionManager extends ISessionService {
-    createSession: (userSession: IUserSession) => Promise<void>;
     loadSession: () => Promise<void>;
     logout: () => void;
 }

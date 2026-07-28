@@ -2,6 +2,7 @@ import * as React from "react";
 import { useEffect, useRef } from "react";
 
 import { useCDropdownContext } from "./context";
+import { CDropdownItem } from "./dropdown-item";
 
 export type CDropdownMenuPlacement = "top" | "right" | "bottom" | "left";
 
@@ -30,7 +31,7 @@ export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWit
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
-    }, [show, onClose]); // Re-run if 'show' or 'onClose' changes
+    }, [show, onClose]);
 
     const getMenuPlacementClass = (placement: CDropdownMenuPlacement): string => {
         const placements: Record<string, string> = {
@@ -52,3 +53,5 @@ export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWit
         </ul>
     );
 };
+
+CDropdownMenu.Item = CDropdownItem;

@@ -3,7 +3,6 @@ import { RouterProvider } from "react-router";
 import { EthosModule } from "@api/ethos";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
-
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { IWorkbenchOptions } from "./options";
@@ -39,8 +38,9 @@ import {
     ScionClientService,
     SessionManager,
     SessionService,
-    ToastService,
+    ToastService
 } from "./services";
+import { loadWorkbench } from "./components/workbench-loader";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
@@ -103,7 +103,12 @@ export class WorkbenchModule implements IModule {
 
         // We need to initialize the top level workbench route so that the modules can register their child routes.
         const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
-        registration.registerRoute({ id: "workbench", path: "/", lazy: () => import("./components/workbench-loader").then(module => ({ Component: module.default })) });
+        registration.registerRoute({ 
+            id: "workbench", 
+            path: "/", 
+            loader: () => loadWorkbench(services.get<ISessionManager>(ISessionManager)),
+            lazy: () => import("./components/workbench").then(module => ({ Component: module.default })) });
+
         registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(module => ({ Component: module.default })) });
 
         // allow other modules the ability to configure the workbench before attempting to render.
@@ -124,5 +129,5 @@ export class WorkbenchModule implements IModule {
         const app = createElement(StrictMode, undefined, servicesProvider);
 
         config.get<IReactConfiguration>(IReactConfiguration).render(app);
-    }   
+    }
 }

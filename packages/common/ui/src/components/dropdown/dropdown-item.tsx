@@ -1,52 +1,38 @@
 import * as React from "react";
-import { useCDropdownContext } from "./context";
+import { NavLink } from "react-router";
 
-export interface ICDropdownItem<T> {
-    /** Determines if the item should be disabled. Default to false. */
-    readonly disabled?: boolean;
+import { CIcon } from "../icon";
+
+export interface ICDropdownItem {
     /** An optional icon to display before the name/subtitle for the item.*/
     readonly icon?: string;
-    /** The title for the dropdown item. */
-    readonly title: string;
-    /** An option subtitle to display under the item name. */
-    readonly subtitle?: string;
-    /** The value to be set for the dropdown item. */
-    readonly value: T;
+    /** The label for the dropdown item. */
+    readonly label: string;
+    /** The dropdown item route path. */
+    readonly path: string;
 }
 
 export interface ICDropdownItemProps {
     /** The unique identifier for the item. */
     readonly id: string;
     /** The dropdown item model. */
-    readonly item: ICDropdownItem<any>;
+    readonly item: ICDropdownItem;
 }
 
 export const CDropdownItem = ({ id, item }: ICDropdownItemProps): React.JSX.Element => {
-    const context = useCDropdownContext();
-
-    const onClick = (): void => {
-        context.onSelect(item);
-        // TODO: making this configurable?
-        // close the menu after selecting an item.
-        context.onClose();
-    }
-
     return (
         <li id={id.toLowerCase()} className="c-dropdown-item w-100">
-            {/* Can I refactor the CButton to handle full width? */}
-            <button
+            <NavLink
                 id={id}
-                className={`c-dropdown-item__button btn ${item.disabled ? "disabled" : ""} w-100`}
-                onClick={onClick}
-                disabled={item.disabled}>
+                className={`c-dropdown-item__link btn w-100`}
+                to={item.path}>
                 <div className="d-flex align-items-center">
-                    {item.icon && <div className="ps-2 pt-2 pe-4 pb-2"><i className={`bi ${item.icon}`}></i></div>}
+                    {item.icon && <div className="ps-2 pt-2 pe-4 pb-2"><CIcon icon={item.icon}></CIcon></div>}
                     <div className="d-flex flex-column align-items-start">
-                        <span className="fw-bold">{item.title}</span>
-                        {item.subtitle && <small className="text-muted">{item.subtitle}</small>}
+                        <span className="fw-bold">{item.label}</span>
                     </div>
                 </div>
-            </button>
+            </NavLink>
         </li>
     );
 };

@@ -1,5 +1,4 @@
-import { ReactNode } from "react";
-import type { BaseRouteObject, LazyRouteFunction } from "react-router";
+import type { BaseRouteObject, LazyRouteFunction, LoaderFunction } from "react-router";
 import { Location, To } from "react-router";
 import { BrowserRouterType, IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
@@ -35,11 +34,12 @@ export interface INavigationRegistrationService {
 export interface IWorkbenchRoute {
     /** An optional id for the route. */
     readonly id?: string;
-    readonly element?: ReactNode;
     /** A route path. */
     readonly path?: string;
     /** Whether this is an index route. */
     readonly index?: boolean;
+    /** The router loader. */
+    readonly loader?: LoaderFunction | boolean;
     /** 
      * A function that returns a promise that resolves to the route object.
      * Used for code-splitting routes.
