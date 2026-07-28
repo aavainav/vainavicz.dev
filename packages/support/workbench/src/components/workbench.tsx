@@ -1,15 +1,19 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import { useService } from "@common/react";
 import { CContainer } from "@common/ui/dist/components/container";
 
-import { IAreaService, IWorkbenchMenu } from "../services/area";
+import { 
+    IAreaService, 
+    INavigationService, 
+    ISessionManager, 
+    IWorkbenchMenu 
+} from "../services";
 
 import { ModalManager } from "./modal";
 import { ISidebarItem, Sidebar } from "./navigation";
-import { ToastManager } from "./toast/";
-import { } from "./navigation/sidebar-item";
 import { Settings } from "./settings";
+import { ToastManager } from "./toast";
 
 //import { IModalService } from "../services/modal";
 
@@ -24,7 +28,9 @@ function toSidebarItem(menu: IWorkbenchMenu): ISidebarItem {
 /** The workbench component */
 export default function Workbench(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
-    
+    const navigationService = useService<INavigationService>(INavigationService);
+    const sessionManager = useService<ISessionManager>(ISessionManager);
+
     const menuItems = areaService.getMenus().map(menu => (toSidebarItem(menu)));
     //const modalService = useService<IModalService>(IModalService);
 
@@ -43,6 +49,40 @@ export default function Workbench(): React.JSX.Element {
         });
     }; */
 
+    const [isValidating, setIsValidating] = useState<boolean>(true);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function validateSession() {
+            setIsValidating(true);
+            try {
+                await sessionManager.loadSession();
+                const session = sessionManager.currentSession;
+
+                if (!session) {
+                    navigationService.navigateTo("/login", { replace: true });
+                }
+            } catch (error) {
+                navigationService.navigateTo("/login", { replace: true });
+            } finally {
+                if (isMounted) {
+                    setIsValidating(false);
+                }
+            }
+        }
+
+        validateSession();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [navigationService.currentLocation, sessionManager, navigationService]);
+
+    if (isValidating) {
+        return <div>Validating session...</div>;
+    }
+
     return (
         <div id="workbench" className="d-flex flex-row align-items-center">
             <ToastManager />
@@ -54,7 +94,7 @@ export default function Workbench(): React.JSX.Element {
                     })}
                 </Sidebar>
                 <Settings />
-                <Outlet></Outlet>
+                <Outlet />
             </CContainer>
         </div>
     );
