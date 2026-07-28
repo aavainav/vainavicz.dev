@@ -29,7 +29,7 @@ export interface IVerifyResult<TPayload extends IJwtPayload> {
 
 /** Returns a decoded token without verifying the content. */
 export function decodeToken<TPayload = IJwtPayload>(token: string): TPayload {
-    return jwtDecode<TPayload>(token, { header: true });
+    return jwtDecode<TPayload>(token);
 }
 
 /** A function to get the time in seconds since epoch. */

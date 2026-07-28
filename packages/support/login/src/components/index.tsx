@@ -1,18 +1,18 @@
 import React, { useState } from "react";
-import { decodeToken } from "@common/jwt";
 import { useService } from "@common/react";
 import { INavigationService } from "@support/workbench";
 
+import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
-//import { CDropdown } from "@common/ui/dist/components/dropdown";
-//import { ICDropdownItem } from "@common/ui/dist/components/dropdown/dropdown-item";
+import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
+import { ICDropdownListItem } from "@common/ui/dist/components/dropdown-list/dropdown-list-item";
 import { CForm } from "@common/ui/dist/components/form";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { LoginModel } from "../models";
+import { INameValue, LoginModel } from "../models";
 import { ILoginService } from "../services";
 
 /** Defines the login component. */
@@ -24,7 +24,7 @@ export default function Login(): React.JSX.Element {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
-    /* const getAgenciesList = async (): Promise<Array<ICDropdownItem<INameValue>>> => {
+    const getAgenciesList = async (): Promise<Array<ICDropdownListItem<INameValue>>> => {
         const agencies = await loginService.getAgencies();
 
         return agencies.map((agency) => ({
@@ -35,9 +35,9 @@ export default function Login(): React.JSX.Element {
                 value: agency.ori
             }
         }));
-    };  */
+    }; 
 
-    const handleLogin = async (): Promise<void> => {
+    const doLogin = async (): Promise<void> => {
         const validatedModel = model.copy();
         if (!validatedModel.validate()) {
             setModel(validatedModel);
@@ -51,11 +51,6 @@ export default function Login(): React.JSX.Element {
         if (!response.success && response.error) {
             setError(response.error);
         } else {
-            if (response.result?.token) {
-                const token = decodeToken(response.result.token);
-                console.log(token);
-            }
-            
             navigationService.navigateTo("/");
         }
 
@@ -63,37 +58,41 @@ export default function Login(): React.JSX.Element {
     };
 
     return (
-        <CGrid orientation="vertical">
-            <CGrid.Row>
-                <CGrid.Column>
-                    <CContainer backgroundColor="white" orientation="vertical" padding={[4, 4, 4, 4]}>
-                        <h2>Log In</h2>
-                        <small>Welcome back! Please enter your details below.</small>
-                        <hr />
-                        {error && <span>{error}</span>}
-                        <CForm>
-                            {/* <CDropdown
-                                id="login-agency-dropdown"
-                                items={getAgenciesList}
-                                onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue.value.value } }))}
-                            /> */}
-                            <CFormInput id="agency" label="Agency ORI" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} />
-                            <small>{model.errors["agency"]}</small>
-                            <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
-                            <small>{model.errors["username"]}</small>
-                            <CFormInput id="password" label="Password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
-                            <small>{model.errors["password"]}</small>
-                            <CButton
-                                id="login"
-                                type="submit"
-                                variant="outline-secondary"
-                                onClick={handleLogin}
-                                block
-                            >
-                                Sign In
-                                {isLoading && <CSpinner />}
-                            </CButton>
-                        </CForm>
+        <CGrid type="fluid" fill>
+            <CGrid.Row fill>
+                <CGrid.Column fill>
+                    <CContainer backgroundColor="white" backgroundRounded={false} fill>
+                        <div id="login" className="align-self-center p-4">
+                            <h2>Log In</h2>
+                            <small>Welcome back! Please enter your details below.</small>
+                            <hr />
+                            {error && <CAlert type="danger">{error}</CAlert>}
+                            <CForm>
+                                <CDropdownList
+                                    id="login-agency-dropdown-list"
+                                    items={getAgenciesList}
+                                    sort
+                                    onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue.value.value } }))}
+                                />
+                                <CFormInput id="agency" label="Agency ORI" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} />
+                                <small>{model.errors["agency"]}</small>
+                                <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
+                                <small>{model.errors["username"]}</small>
+                                <CFormInput id="password" label="Password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                                <small>{model.errors["password"]}</small>
+                                <CButton
+                                    id="login"
+                                    type="submit"
+                                    variant="outline-secondary"
+                                    disabled={isLoading}
+                                    onClick={doLogin}
+                                    block
+                                >
+                                    Sign In
+                                    {isLoading && <CSpinner />}
+                                </CButton>
+                            </CForm>
+                        </div>
                     </CContainer>
                 </CGrid.Column>
                 <CGrid.Column />

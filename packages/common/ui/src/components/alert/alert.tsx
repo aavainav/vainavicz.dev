@@ -3,14 +3,17 @@ import * as React from "react";
 export type CAlertType = "danger" | "info" | "success" | "warning";
 
 interface ICAlertProps {
+    /** The type of alert to display in the ui. */
     readonly type: CAlertType;
+    /** An indicator whether the alert component is dismissable or not. Default to false. */
     readonly dismissible?: boolean;
 }
 
-export default function CAlert({ dismissible, type }: ICAlertProps): React.JSX.Element {
+/** Defines the alert component. */
+export default function CAlert({ type, dismissible = false, children }: React.PropsWithChildren<ICAlertProps>): React.JSX.Element {
     return (
-        <div>
-            {/* Render your alert here */}
+        <div className={`alert alert-${type}`} role="alert">
+            {children}
         </div>
     );
 }

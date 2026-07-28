@@ -44,7 +44,7 @@ export default function CContainer({
     backgroundRounded = true,
     fill = false, 
     gutters = true,
-    orientation = "horizontal",
+    orientation = "vertical",
     padding,
     type = "normal", 
     children 

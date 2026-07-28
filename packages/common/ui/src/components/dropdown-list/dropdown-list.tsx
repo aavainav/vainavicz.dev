@@ -15,6 +15,14 @@ interface ICDropdownListProps {
     readonly items: Array<ICDropdownListItem<any>> | (() => Promise<Array<ICDropdownListItem<any>>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownListMenuPlacement;
+    /** The item that is currently selected from the dropdown list menu. */
+    readonly selectedItem?: ICDropdownListItem<any>;
+    /**
+     * An optional indicator if the list of items should be sorted. 
+     * Note: The items will be sorted by the dropdown list item title.
+     * Default to false. 
+     * */
+    readonly sort?: boolean;
     /** The select handler for when a menu item is selected. */
     onSelect: (item: ICDropdownListItem<any>) => void;
 }
@@ -25,7 +33,7 @@ interface ICDropdownListState {
 }
 
 /** Defines the dropdown component. */
-export default function CDropdownList({ id, items, menuPlacement, onSelect }: ICDropdownListProps): React.JSX.Element {
+export default function CDropdownList({ id, items, menuPlacement, selectedItem, sort = false, onSelect }: ICDropdownListProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownListState>({ show: false });
     const [resolvedItems, setResolvedItems] = useState<Array<ICDropdownListItem<any>>>([]);
 
@@ -33,8 +41,9 @@ export default function CDropdownList({ id, items, menuPlacement, onSelect }: IC
         const resolveItems = async () => {
             if (typeof items === "function") {
                 const result = items();
-
-                setResolvedItems(result instanceof Promise ? await result : result);
+                const resolvedResult = result instanceof Promise ? await result : result;
+                
+                setResolvedItems(sort ? resolvedResult.sort((a, b) => a.title.localeCompare(b.title)) : resolvedResult);
             } else {
                 setResolvedItems(items ?? []);
             }
@@ -42,6 +51,13 @@ export default function CDropdownList({ id, items, menuPlacement, onSelect }: IC
 
         resolveItems();
     }, [items]);
+
+    const filterList = (value: string) => {
+        const filteredItems = resolvedItems.filter(item => 
+            item.value.toLowerCase().includes(value.toLowerCase()));
+
+        setResolvedItems(filteredItems);
+    }
 
     const onClose = () => {
         setState({ show: false });
@@ -56,7 +72,9 @@ export default function CDropdownList({ id, items, menuPlacement, onSelect }: IC
             <div id={`${id}-dropdown-list`} className="dropdown">
                 <CFormInput
                     id={`${id}-dropdown-list__input`}
-                    onChange={() => {}}
+                    value={selectedItem?.value}
+                    onChange={(value) => filterList(value)}
+                    onFocus={() => toggleMenu()}
                 />
                 <CDropdownList.Menu placement={menuPlacement}>
                     {resolvedItems.map((item, index) => (

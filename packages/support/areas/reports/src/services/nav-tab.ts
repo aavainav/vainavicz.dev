@@ -2,7 +2,7 @@
 import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
 import { createService, Singleton } from "@shrub/core";
 
-export const INavTabService = createService<INavTabService>("workbench-nav-tab-service");
+export const INavTabService = createService<INavTabService>("area-report-nav-tab-service");
 
 export interface INavTabService {
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */

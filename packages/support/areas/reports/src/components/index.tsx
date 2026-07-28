@@ -25,7 +25,7 @@ export default function ReportOverview(): React.JSX.Element {
     }
 
     return (
-        <CGrid orientation="vertical" type="fluid">
+        <CGrid type="fluid">
             <CGrid.Row>
                 <CGrid.Column auto>
                     <ReportSearch onSearch={handleSearch} />

@@ -34,7 +34,7 @@ export default function ReportDetails(): React.JSX.Element {
     }));
 
     return (
-        <CContainer orientation="vertical">
+        <CContainer>
             <CPage>
                 <CPageContent>
                     <CNavTab 

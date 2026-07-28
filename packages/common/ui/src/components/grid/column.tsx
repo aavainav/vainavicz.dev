@@ -4,12 +4,19 @@ import { buildClasses } from "../../utils/class-names";
 export interface ICGridColumnProps {
     /** An indicator on whether to auto size the column width. Default to false. */
     readonly auto?: boolean;
+    /** An indicator on whether the column should fill the full height of the viewport. Default to false. */
+    readonly fill?: boolean;
 }
 
 /** Defines the grid column component. */
-export const CGridColumn = ({ auto = false, children }: React.PropsWithChildren<ICGridColumnProps>): React.JSX.Element => {
+export const CGridColumn = ({ auto = false, fill = false, children }: React.PropsWithChildren<ICGridColumnProps>): React.JSX.Element => {
     return (
-        <div className={buildClasses("col", auto ? "col-auto" : "")}>
+        <div className={
+            buildClasses(
+                "col", 
+                auto ? "col-auto" : "",
+                fill ? "h-100" : ""
+        )}>
             {children}
         </div>
     );
