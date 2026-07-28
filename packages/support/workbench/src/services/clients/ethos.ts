@@ -11,6 +11,7 @@ import {
 } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "../cache";
+//import { ISessionService } from "../session";
 
 export const IEthosClientService = createService<IEthosClientService>("workbench-ethos-client-service");
 

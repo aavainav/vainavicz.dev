@@ -12,8 +12,8 @@ import {
 
 import { ModalManager } from "./modal";
 import { ISidebarItem, Sidebar } from "./navigation";
-import { Settings } from "./settings";
 import { ToastManager } from "./toast";
+import { Toolbar } from "./toolbar";
 
 //import { IModalService } from "../services/modal";
 
@@ -49,6 +49,7 @@ export default function Workbench(): React.JSX.Element {
         });
     }; */
 
+    // TODO: Move this to authorization service?
     const [isValidating, setIsValidating] = useState<boolean>(true);
 
     useEffect(() => {
@@ -87,14 +88,17 @@ export default function Workbench(): React.JSX.Element {
         <div id="workbench" className="d-flex flex-row align-items-center">
             <ToastManager />
             <ModalManager />
+            
             <CContainer orientation="horizontal" type="fluid" gutters={false} fill>
                 <Sidebar>
                     {menuItems && menuItems.map((item, index) => {
                         return <Sidebar.Item key={index} item={item} />
                     })}
                 </Sidebar>
-                <Settings />
-                <Outlet />
+                <div>
+                    <Toolbar />
+                    <Outlet />
+                </div>
             </CContainer>
         </div>
     );

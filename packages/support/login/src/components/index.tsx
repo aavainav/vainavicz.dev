@@ -88,8 +88,8 @@ export default function Login(): React.JSX.Element {
                                     onClick={doLogin}
                                     block
                                 >
-                                    Sign In
-                                    {isLoading && <CSpinner />}
+                                    Sign In 
+                                    {isLoading && <CSpinner size="sm" />}
                                 </CButton>
                             </CForm>
                         </div>

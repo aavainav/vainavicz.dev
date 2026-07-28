@@ -1,6 +1,9 @@
 import React from "react";
+import { buildClasses } from "../../utils/class-names";
 
-export type SpinnerVariant =
+// TODO: Bootstrap only has 'sm' size for now. Create other sizes or look into how to set custom sizes.
+export type CSpinnerSize = "sm";
+export type CSpinnerVariant =
     "primary" | 
     "secondary" | 
     "success" | 
@@ -13,14 +16,20 @@ export type SpinnerVariant =
     "none";
 
 interface ICSpinnerProps {
+    readonly size?: CSpinnerSize;
     /** The variant of the spinner. Default to primary. */
-    readonly variant?: SpinnerVariant | string;
+    readonly variant?: CSpinnerVariant | string;
 }
 
 /** Defines the spinner component. */
-export default function CSpinner({ variant = "primary" }: ICSpinnerProps): React.JSX.Element {
+export default function CSpinner({ size, variant = "primary" }: ICSpinnerProps): React.JSX.Element {
     return (
-        <div className={`spinner-border text-${variant}`} role="status">
+        <div className={
+            buildClasses(
+                "spinner-border",
+                size && size === "sm" ? "spinner-border-sm" : "",
+                `text-${variant}`
+            )} role="status">
             <span className="visually-hidden">Loading...</span>
         </div>
     );
