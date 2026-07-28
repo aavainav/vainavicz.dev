@@ -1,17 +1,17 @@
 import * as React from "react";
 import { useEffect, useRef } from "react";
 
-import { useCDropdownContext } from "./context";
+import { useCDropdownListContext } from "./context";
 
-export type CDropdownMenuPlacement = "top" | "right" | "bottom" | "left";
+export type CDropdownListMenuPlacement = "top" | "right" | "bottom" | "left";
 
-export interface ICDropdownMenuProps {
-    /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
-    readonly placement?: CDropdownMenuPlacement;
+export interface ICDropdownListMenuProps {
+    /** Designates the placement of the menu in relation to the dropdown list input. Defaults to bottom. */
+    readonly placement?: CDropdownListMenuPlacement;
 }
 
-export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWithChildren<ICDropdownMenuProps>): React.JSX.Element => {
-    const { show, onClose } = useCDropdownContext();
+export const CDropdownListMenu = ({ children, placement = "bottom" }: React.PropsWithChildren<ICDropdownListMenuProps>): React.JSX.Element => {
+    const { show, onClose } = useCDropdownListContext();
     const menuRef = useRef<HTMLUListElement>(null);
 
     useEffect(() => {
@@ -30,14 +30,14 @@ export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWit
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
-    }, [show, onClose]); // Re-run if 'show' or 'onClose' changes
+    }, [show, onClose]);
 
-    const getMenuPlacementClass = (placement: CDropdownMenuPlacement): string => {
+    const getMenuPlacementClass = (placement: CDropdownListMenuPlacement): string => {
         const placements: Record<string, string> = {
-            top: "dropdown-menu__top",
-            right: "dropdown-menu__right",
-            bottom: "dropdown-menu__bottom",
-            left: "dropdown-menu__left",
+            top: "dropdown-list-menu__top",
+            right: "dropdown-list-menu__right",
+            bottom: "dropdown-list-menu__bottom",
+            left: "dropdown-list-menu__left",
         };
 
         return `${placements[placement]}`;
@@ -46,7 +46,7 @@ export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWit
     return (
         <ul 
             ref={menuRef} 
-            className={`dropdown-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
+            className={`dropdown-list-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
         >
             {children}
         </ul>

@@ -1,32 +1,33 @@
 import React, { useEffect, useState } from "react";
 
-import { CButton } from "../button";
-import { CDropdownContext } from "./context";
-import { ICDropdownItem, CDropdownItem } from "./dropdown-list-item";
-import { CDropdownMenu, CDropdownMenuPlacement } from "./dropdown-list-menu";
+//import { CButton } from "../button";
+import { CDropdownListContext } from "./context";
+import { ICDropdownListItem, CDropdownListItem } from "./dropdown-list-item";
+import { CDropdownListMenu, CDropdownListMenuPlacement } from "./dropdown-list-menu";
+import { CFormInput } from "../form-input";
 
-export type ICDropdownType = "button" | "input";
+export type ICDropdownListType = "button" | "input";
 
-interface ICDropdownProps {
+interface ICDropdownListProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
     /** The collection of items for the drop down. */
-    readonly items: Array<ICDropdownItem<any>> | (() => Promise<Array<ICDropdownItem<any>>>);
+    readonly items: Array<ICDropdownListItem<any>> | (() => Promise<Array<ICDropdownListItem<any>>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
-    readonly menuPlacement?: CDropdownMenuPlacement;
+    readonly menuPlacement?: CDropdownListMenuPlacement;
     /** The select handler for when a menu item is selected. */
-    onSelect: (item: ICDropdownItem<any>) => void;
+    onSelect: (item: ICDropdownListItem<any>) => void;
 }
 
-interface ICDropdownState {
+interface ICDropdownListState {
     /** Whether to show the dropdown menu. */
     show: boolean;
 }
 
 /** Defines the dropdown component. */
-export default function CDropdown({ id, items, menuPlacement, onSelect }: ICDropdownProps): React.JSX.Element {
-    const [state, setState] = useState<ICDropdownState>({ show: false });
-    const [resolvedItems, setResolvedItems] = useState<Array<ICDropdownItem<any>>>([]);
+export default function CDropdownList({ id, items, menuPlacement, onSelect }: ICDropdownListProps): React.JSX.Element {
+    const [state, setState] = useState<ICDropdownListState>({ show: false });
+    const [resolvedItems, setResolvedItems] = useState<Array<ICDropdownListItem<any>>>([]);
 
     useEffect(() => {
         const resolveItems = async () => {
@@ -51,31 +52,25 @@ export default function CDropdown({ id, items, menuPlacement, onSelect }: ICDrop
     };
 
     return (
-        <CDropdownContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
-            <div id={`${id}-dropdown`} className="dropdown">
-                <CButton 
-                    id={`${id}-dropdown__button`}
-                    type="button"
-                    variant="none"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false"
-                    onClick={toggleMenu}>
-
-                {/* TODO: make this a dropdown component with a input field. */}
-                </CButton>
-                <CDropdown.Menu placement={menuPlacement}>
+        <CDropdownListContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
+            <div id={`${id}-dropdown-list`} className="dropdown">
+                <CFormInput
+                    id={`${id}-dropdown-list__input`}
+                    onChange={() => {}}
+                />
+                <CDropdownList.Menu placement={menuPlacement}>
                     {resolvedItems.map((item, index) => (
-                        <CDropdownItem
+                        <CDropdownListItem
                             id={item.title}
                             item={item}
                             // TODO: have a item unique id to set here?
                             key={index}
                         />
                     ))}
-                </CDropdown.Menu>               
+                </CDropdownList.Menu>               
             </div>
-        </CDropdownContext.Provider>
+        </CDropdownListContext.Provider>
     );
 }
 
-CDropdown.Menu = CDropdownMenu;
+CDropdownList.Menu = CDropdownListMenu;

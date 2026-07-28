@@ -1,7 +1,7 @@
 import * as React from "react";
-import { useCDropdownContext } from "./context";
+import { useCDropdownListContext } from "./context";
 
-export interface ICDropdownItem<T> {
+export interface ICDropdownListItem<T> {
     /** Determines if the item should be disabled. Default to false. */
     readonly disabled?: boolean;
     /** An optional icon to display before the name/subtitle for the item.*/
@@ -14,15 +14,15 @@ export interface ICDropdownItem<T> {
     readonly value: T;
 }
 
-export interface ICDropdownItemProps {
+export interface ICDropdownListItemProps {
     /** The unique identifier for the item. */
     readonly id: string;
     /** The dropdown item model. */
-    readonly item: ICDropdownItem<any>;
+    readonly item: ICDropdownListItem<any>;
 }
 
-export const CDropdownItem = ({ id, item }: ICDropdownItemProps): React.JSX.Element => {
-    const context = useCDropdownContext();
+export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.JSX.Element => {
+    const context = useCDropdownListContext();
 
     const onClick = (): void => {
         context.onSelect(item);
@@ -32,11 +32,11 @@ export const CDropdownItem = ({ id, item }: ICDropdownItemProps): React.JSX.Elem
     }
 
     return (
-        <li id={id.toLowerCase()} className="c-dropdown-item w-100">
+        <li id={id.toLowerCase()} className="c-dropdown-list-item w-100">
             {/* Can I refactor the CButton to handle full width? */}
             <button
                 id={id}
-                className={`c-dropdown-item__button btn ${item.disabled ? "disabled" : ""} w-100`}
+                className={`c-dropdown-list-item__button btn ${item.disabled ? "disabled" : ""} w-100`}
                 onClick={onClick}
                 disabled={item.disabled}>
                 <div className="d-flex align-items-center">
