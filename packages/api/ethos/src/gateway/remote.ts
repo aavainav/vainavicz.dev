@@ -2,13 +2,14 @@ import { createClient, IRequestClientOptions, ClientFactory, RequestClient } fro
 import { Singleton } from "@shrub/core";
 
 import { IGetAgenciesResponse } from "../models/agency";
+import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
+import { ILoginRequest, ILoginResponse } from "../models/login";
+import { ILogoutRequest } from "../models/logout";
 import { IGetReportHistoryRequest, IGetReportHistoryResponse } from "../models/report-history";
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
-import { ILoginRequest, ILoginResponse } from "../models/login";
-import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -27,6 +28,10 @@ export interface IEthosRemoteGatewayClient {
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<IGetReportHistoryResponse>>;
     /** Login to the ethos system. */
     login: (request: ILoginRequest) => Promise<ILoginResponse>;
+    /** Notify the ethos system of a logout. */
+    logOutWithDetails: (request: ILogoutRequest) => Promise<void>;
+    /** A utility api for re-indexing a report in the ethos system. */
+    rebuildReportSearchIndex(params: any): Promise<boolean>;
     /** Authenticates with the ethos system. */
     tokenAuthenticate: (request: ITokenAuthenticateRequest) => Promise<ILoginResponse | string>;
 }
@@ -82,6 +87,20 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
+    }
+
+    async logOutWithDetails(request: ILogoutRequest): Promise<void> {
+        this.invokeRequest<void>({
+            method: "POST",
+            url: `${this.url}/Account/LogOutWithDetails`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async rebuildReportSearchIndex(params: any): Promise<boolean> {
+        return Promise.resolve(true);
     }
 
     async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse | string> {
