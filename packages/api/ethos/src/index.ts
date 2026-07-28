@@ -6,6 +6,7 @@ export * from "./models/agency";
 export * from "./models/attachment";
 export * from "./models/form-instance";
 export * from "./models/login";
+export * from "./models/logout";
 export * from "./models/report-history";
 export * from "./models/report-status";
 export * from "./models/response";

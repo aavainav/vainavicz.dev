@@ -5,7 +5,8 @@ import {
     ILoginResponse, 
     IReportHistory, 
     ISearchReport, 
-    LoginStatus, 
+    LoginStatus,
+    LogoutType,
     ResponseStatus 
 } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
@@ -22,6 +23,8 @@ export interface IEthosClientService {
     getReportHistory: (id: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Log into the ethos system. */
     login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
+    /** Log out of the ethos system. Note: we set undefined for the result because ethos returns nothing when logging out. */
+    logout: () => Promise<ILogoutResult<undefined>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
     search: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
@@ -49,7 +52,8 @@ export interface ILoginOptions {
 
 /** The result of logging in. */
 export interface ILoginResult<TResult> extends IGetResult<TResult> { }
-
+/** The result of logging out. */
+export interface ILogoutResult<TResult> extends IGetResult<TResult> { }
 export interface ISearchResult<TResult> extends IGetResult<TResult> { }
 
 @Transient
@@ -158,6 +162,17 @@ export class EthosClientService implements IEthosClientService {
         }
 
         return { success: true, result: response }
+    }
+
+    public async logout(): Promise<ILogoutResult<undefined>> {
+        try {
+            // TODO: add logout options in the future? right now just hardcode the request.
+            await this.clientService.logOutWithDetails({ deviceId: "", logoutType: LogoutType.normal });
+        } catch (error) {
+            return { success: false, error: String(error) };
+        }
+        
+        return { success: true };
     }
 
     public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {

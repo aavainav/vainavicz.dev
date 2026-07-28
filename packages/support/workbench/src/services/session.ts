@@ -3,6 +3,11 @@ import { createService, Singleton, Transient } from "@shrub/core";
 
 import { IWorkbenchOptions } from "../options";
 
+/** 
+ * @internal
+ * Handles managing the current user's session for a client. 
+ * */
+export type ISessionManager = ISessionManagerImplementation;
 export const ISessionManager = createService<ISessionManager>("workbench-session-manager");
 export const ISessionService = createService<ISessionService>("workbench-session-service");
 export const ISessionStateService = createService<ISessionStateService>("workbench-session-state-service");
@@ -19,9 +24,7 @@ export interface ISessionService {
     createSession: (userSession: IUserSession) => Promise<void>;
 }
 
-/** Handles managing the current user's session for a client. */
-// TODO: Look into making this @internal again. It was causing a compiling error related to types.
-export interface ISessionManager extends ISessionService {
+interface ISessionManagerImplementation extends ISessionService {
     loadSession: () => Promise<void>;
     logout: () => void;
 }
