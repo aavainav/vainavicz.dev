@@ -16,8 +16,8 @@ interface ICDropdownListProps {
     readonly items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownListMenuPlacement;
-    /** The value of the selected item. */
-    readonly selectedValue?: INameValue;
+    /** The value of the selected item. Note: This will require you to pass in a property with an empty value. */
+    readonly selectedValue: INameValue;
     /**
      * An optional indicator if the list of items should be sorted. 
      * Note: The items will be sorted by the dropdown list item title.
@@ -79,10 +79,11 @@ export default function CDropdownList({ id, items, menuPlacement, selectedValue,
                 setState(prev => ({ ...prev, isLoading: false }));
             }
         });
-
+        
+        const hasValue = Boolean(selectedValue?.name || selectedValue?.value);
         setState(prev => ({ 
             ...prev, 
-            input: selectedValue ? `${selectedValue.value} - ${selectedValue.name}` : "",
+            input: hasValue ? `${selectedValue.value} - ${selectedValue.name}` : "",
             isLoading: false 
         }));
 
@@ -159,6 +160,7 @@ export default function CDropdownList({ id, items, menuPlacement, selectedValue,
                 <div className="position-relative d-inline-block w-100">                
                     <CFormInput
                         id={id}
+                        autocomplete="off"
                         disabled={state.isLoading}
                         value={state.input}
                         onBlur={() => onLostFocus()}
