@@ -80,10 +80,22 @@ export default function Login(): React.JSX.Element {
                                     />
                                 </CFormControl>
                                 <CFormControl label="Username" labelFor="username" feedback={model.errors.username} required>
-                                    <CFormInput id="username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
+                                    <CFormInput 
+                                        id="username" 
+                                        invalid={model.hasError("username")}
+                                        value={model.username} 
+                                        onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} 
+                                    />
                                 </CFormControl>
                                 <CFormControl label="Password" labelFor="password" feedback={model.errors.password} required>
-                                    <CFormInput id="password" autocomplete="current-password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                                    <CFormInput 
+                                        id="password" 
+                                        invalid={model.hasError("password")}
+                                        autocomplete="current-password" 
+                                        type="password" 
+                                        value={model.password} 
+                                        onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} 
+                                    />
                                 </CFormControl>
                                 <div className="mt-4">
                                     <CButton
@@ -92,7 +104,7 @@ export default function Login(): React.JSX.Element {
                                         variant="outline-secondary"
                                         disabled={isLoading}
                                         //TODO: Have a form onSubmit event handler so I don't have to prevent the page refresh each time?
-                                        onClick={(event) => { event.preventDefault(); doLogin; }}
+                                        onClick={(event) => { event.preventDefault(); doLogin(); }}
                                         block
                                     >
                                         Sign In 

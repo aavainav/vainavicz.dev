@@ -1,5 +1,6 @@
 import React from "react";
 import { IFilterable } from "../../utils/filterable";
+import { buildClasses } from "../../utils/class-names";
 
 export type InputBorderVisibility = "visible" | "hidden" | "interactive";
 export type InputType = "text" | "number" | "email" | "password" | "tel" | "date";
@@ -48,6 +49,8 @@ interface ICFormInputProps {
     readonly disabled?: boolean;
     /** The filter target for the input element. */
     readonly filterTarget?: IFormInputFilterTarget<any>;
+    /** An indicator that the input is invalid. Default to false. */
+    readonly invalid?: boolean;
     /** The placeholder text for the input element. */
     readonly placeholder?: string;
     /** Whether the placeholder text should be displayed in italics. */
@@ -71,6 +74,7 @@ export default function CFormInput({
     borderVisibility, 
     disabled, 
     filterTarget,
+    invalid = false,
     placeholder, 
     placeholderItalics, 
     type, 
@@ -90,7 +94,11 @@ export default function CFormInput({
         <input 
             id={id} 
             autoComplete={autocomplete}
-            className="form-control"
+            className={buildClasses(
+                "form-control",
+                "form-input",
+                invalid ? "is-invalid": ""
+            )}
             disabled={disabled}
             placeholder={placeholder}
             type={type} 
