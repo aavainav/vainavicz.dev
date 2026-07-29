@@ -30,7 +30,7 @@ export default function CDropdown({ id, icon, label, children }: React.PropsWith
     };
 
     const toggleMenu = () => {
-        setState({ show: !state.show });
+        setState({ show: true });
     };
 
     return (
