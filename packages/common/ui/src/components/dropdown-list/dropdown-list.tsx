@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 
 import { CDropdownListContext } from "./context";
-import { ICDropdownListItem, CDropdownListItem } from "./dropdown-list-item";
+import { ICDropdownListItem, INameValue, CDropdownListItem } from "./dropdown-list-item";
 import { CDropdownListMenu, CDropdownListMenuPlacement } from "./dropdown-list-menu";
 import { CFormInput } from "../form-input";
 import { CIcon } from "../icon";
@@ -13,9 +13,11 @@ interface ICDropdownListProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
     /** The collection of items for the drop down. */
-    readonly items: Array<ICDropdownListItem<any>> | (() => Promise<Array<ICDropdownListItem<any>>>);
+    readonly items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownListMenuPlacement;
+    /** The value of the selected item. */
+    readonly selectedValue?: INameValue;
     /**
      * An optional indicator if the list of items should be sorted. 
      * Note: The items will be sorted by the dropdown list item title.
@@ -23,7 +25,7 @@ interface ICDropdownListProps {
      * */
     readonly sort?: boolean;
     /** The select handler for when a menu item is selected. */
-    onSelect: (item: ICDropdownListItem<any>) => void;
+    onSelect: (selectedValue: INameValue) => void;
 }
 
 interface ICDropdownListState {
@@ -36,10 +38,10 @@ interface ICDropdownListState {
 }
 
 async function fetchAndSortItems(
-    items: Array<ICDropdownListItem<any>> | (() => Promise<Array<ICDropdownListItem<any>>>),
+    items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>),
     sort: boolean
-): Promise<Array<ICDropdownListItem<any>>> {
-    let rawItems: Array<ICDropdownListItem<any>>;
+): Promise<Array<ICDropdownListItem>> {
+    let rawItems: Array<ICDropdownListItem>;
 
     if (typeof items === "function") {
         const result = items();
@@ -56,11 +58,11 @@ async function fetchAndSortItems(
 }
 
 /** Defines the dropdown component. */
-export default function CDropdownList({ id, items, menuPlacement, sort = false, onSelect }: ICDropdownListProps): React.JSX.Element {
+export default function CDropdownList({ id, items, menuPlacement, selectedValue, sort = false, onSelect }: ICDropdownListProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownListState>({ input: "", isLoading: true, show: false });
 
-    const [allItems, setAllItems] = useState<Array<ICDropdownListItem<any>>>([]);
-    const [filteredItems, setFilteredItems] = useState<Array<ICDropdownListItem<any>>>([]);
+    const [allItems, setAllItems] = useState<Array<ICDropdownListItem>>([]);
+    const [filteredItems, setFilteredItems] = useState<Array<ICDropdownListItem>>([]);
 
     useEffect(() => {
         let isMounted = true;
@@ -78,7 +80,11 @@ export default function CDropdownList({ id, items, menuPlacement, sort = false, 
             }
         });
 
-        setState(prev => ({ ...prev, isLoading: false }));
+        setState(prev => ({ 
+            ...prev, 
+            input: selectedValue ? `${selectedValue.value} - ${selectedValue.name}` : "",
+            isLoading: false 
+        }));
 
         return () => {
             isMounted = false;
@@ -109,8 +115,18 @@ export default function CDropdownList({ id, items, menuPlacement, sort = false, 
         setState(prev => ({ ...prev, show: false }));
     };
 
-    const onLostFocus = (value: string) => {
-        const query = value.toLowerCase();
+    const onLostFocus = (selectedItem?: ICDropdownListItem) => {
+        if (selectedItem === undefined) return;
+
+        // Check for name/value pair or string, skip over boolean values
+        const query = typeof selectedItem.value === "object" 
+            ? selectedItem.value.value :
+                typeof selectedItem.value === "string" 
+                ? selectedItem.value 
+                    : "";
+
+        if (query === "") return;
+
         const foundValue = allItems.find(item => {
             const valStr = typeof item.value === "object" && item.value !== null 
                 ? String(item.value.value || "").toLowerCase() 
@@ -123,7 +139,7 @@ export default function CDropdownList({ id, items, menuPlacement, sort = false, 
         });
 
         if (foundValue) {
-            onSelect(foundValue);
+            onSelect(foundValue.value);
             const displayTitle = typeof foundValue.value === "object" && foundValue.value !== null && foundValue.value.value && foundValue.value.name
                 ? `${foundValue.value.value} - ${foundValue.value.name}`
                 : foundValue.title;
@@ -145,7 +161,7 @@ export default function CDropdownList({ id, items, menuPlacement, sort = false, 
                         id={id}
                         disabled={state.isLoading}
                         value={state.input}
-                        onBlur={(event) => onLostFocus(event.target.value)}
+                        onBlur={() => onLostFocus()}
                         onChange={(value) => filterList(value)}
                         onFocus={() => {
                             if (!state.show) {

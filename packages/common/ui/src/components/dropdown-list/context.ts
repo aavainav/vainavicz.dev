@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { ICDropdownListItem } from "./dropdown-list-item";
+import { INameValue } from "./dropdown-list-item";
 
 export interface CDropdownListContextType {
     /** An indicator to show the dropdown menu. */
@@ -7,7 +7,7 @@ export interface CDropdownListContextType {
     /** The on close event handler. */
     onClose: () => void;
     /** The event handler for when an item has been selected. */
-    onSelect: (item: ICDropdownListItem<any>) => void;
+    onSelect: (value: INameValue) => void;
     /** The event handler for toggling the menu open and close. */
     toggleMenu: () => void;
 }

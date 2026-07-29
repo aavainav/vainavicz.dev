@@ -13,7 +13,7 @@ import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { INameValue, LoginModel } from "../models";
+import { LoginModel } from "../models";
 import { ILoginService } from "../services";
 
 /** Defines the login component. */
@@ -25,7 +25,7 @@ export default function Login(): React.JSX.Element {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
-    const getAgenciesList = async (): Promise<Array<ICDropdownListItem<INameValue>>> => {
+    const getAgenciesList = async (): Promise<Array<ICDropdownListItem>> => {
         const agencies = await loginService.getAgencies();
 
         return agencies.map((agency) => ({
@@ -74,8 +74,9 @@ export default function Login(): React.JSX.Element {
                                     <CDropdownList
                                         id="agency"
                                         items={getAgenciesList}
+                                        selectedValue={model.agency}
                                         sort
-                                        onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue.value.name, value: newValue.value.value } }))}
+                                        onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue.name, value: newValue.value } }))}
                                     />
                                 </CFormControl>
                                 <CFormControl label="Username" labelFor="username" feedback={model.errors.username} required>
@@ -90,7 +91,8 @@ export default function Login(): React.JSX.Element {
                                         type="submit"
                                         variant="outline-secondary"
                                         disabled={isLoading}
-                                        onClick={doLogin}
+                                        //TODO: Have a form onSubmit event handler so I don't have to prevent the page refresh each time?
+                                        onClick={(event) => { event.preventDefault(); doLogin; }}
                                         block
                                     >
                                         Sign In 

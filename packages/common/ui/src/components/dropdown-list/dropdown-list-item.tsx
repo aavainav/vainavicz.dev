@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useCDropdownListContext } from "./context";
 
-export interface ICDropdownListItem<T> {
+export interface ICDropdownListItem {
     /** Determines if the item should be disabled. Default to false. */
     readonly disabled?: boolean;
     /** An optional icon to display before the name/subtitle for the item.*/
@@ -11,14 +11,19 @@ export interface ICDropdownListItem<T> {
     /** An option subtitle to display under the item name. */
     readonly subtitle?: string;
     /** The value to be set for the dropdown item. */
-    readonly value: T;
+    readonly value: INameValue;
 }
 
 export interface ICDropdownListItemProps {
     /** The unique identifier for the item. */
     readonly id: string;
     /** The dropdown item model. */
-    readonly item: ICDropdownListItem<any>;
+    readonly item: ICDropdownListItem;
+}
+
+export interface INameValue {
+    readonly name: string;
+    readonly value: string;
 }
 
 export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.JSX.Element => {
@@ -27,7 +32,7 @@ export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.
     const onClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
         event.preventDefault();
         
-        context.onSelect(item);
+        context.onSelect(item.value);
         // TODO: making this configurable?
         // close the menu after selecting an item.
         context.onClose();
