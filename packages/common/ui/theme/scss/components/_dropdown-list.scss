@@ -1,0 +1,11 @@
+.c-dropdown-list-menu {
+    max-height: 20rem;
+    min-width: 15rem;
+    overflow-y: scroll;
+
+    .c-dropdown-list-item__button {
+        &:hover {
+            background-color: #f0f0f0;
+        }
+    }
+}

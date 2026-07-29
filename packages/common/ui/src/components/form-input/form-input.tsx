@@ -1,7 +1,6 @@
-import * as React from "react";
+import React from "react";
 import { IFilterable } from "../../utils/filterable";
 
-export type InputAutocomplete = "off" | "on";
 export type InputBorderVisibility = "visible" | "hidden" | "interactive";
 export type InputType = "text" | "number" | "email" | "password" | "tel" | "date";
 
@@ -42,15 +41,13 @@ interface ICFormInputProps {
     /** The async callback to invoke when the input changes. */
     readonly asyncCallback?: IAsyncCallback<any>;
     /** The autocomplete attribute for the input element. */
-    readonly autocomplete?: InputAutocomplete;
+    readonly autocomplete?: React.HTMLInputAutoCompleteAttribute;
     /** The visibility of the input's border. */
     readonly borderVisibility?: InputBorderVisibility;
     /** Whether the input is disabled. */
     readonly disabled?: boolean;
     /** The filter target for the input element. */
     readonly filterTarget?: IFormInputFilterTarget<any>;
-    /** The label for the input element. */
-    readonly label?: string;
     /** The placeholder text for the input element. */
     readonly placeholder?: string;
     /** Whether the placeholder text should be displayed in italics. */
@@ -69,11 +66,10 @@ interface ICFormInputProps {
 export default function CFormInput({ 
     id, 
     asyncCallback, 
-    autocomplete, 
+    autocomplete = "on", 
     borderVisibility, 
     disabled, 
     filterTarget,
-    label, 
     placeholder, 
     placeholderItalics, 
     type, 
@@ -89,17 +85,16 @@ export default function CFormInput({
     };
 
     return (
-        <div>
-            <input 
-                id={id} 
-                className="form-control"
-                placeholder={placeholder}
-                type={type} 
-                value={value} 
-                disabled={disabled}
-                onChange={handleChange} 
-                onFocus={onFocus}
-            />
-        </div>
+        <input 
+            id={id} 
+            autoComplete={autocomplete}
+            className="form-control"
+            disabled={disabled}
+            placeholder={placeholder}
+            type={type} 
+            value={value} 
+            onChange={handleChange} 
+            onFocus={onFocus}
+        />
     );
 }

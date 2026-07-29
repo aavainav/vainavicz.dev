@@ -69,32 +69,33 @@ export default function Login(): React.JSX.Element {
                             <hr />
                             {error && <CAlert type="danger">{error}</CAlert>}
                             <CForm>
-                                <CDropdownList
-                                    id="login-agency-dropdown-list"
-                                    items={getAgenciesList}
-                                    sort
-                                    onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue.value.value } }))}
-                                />
-                                <CFormControl label="Agency ORI" labelFor="agency" feedback={model.errors.agency} description="Select a value from the dropdown." required>
-                                    <CFormInput id="agency" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} />
+                                <CFormControl label="Agency ORI" labelFor="agency" feedback={model.errors.agency} description="Select an agency from the dropdown" required>
+                                    <CDropdownList
+                                        id="agency"
+                                        items={getAgenciesList}
+                                        sort
+                                        onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue.value.name, value: newValue.value.value } }))}
+                                    />
                                 </CFormControl>
                                 <CFormControl label="Username" labelFor="username" feedback={model.errors.username} required>
                                     <CFormInput id="username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
                                 </CFormControl>
                                 <CFormControl label="Password" labelFor="password" feedback={model.errors.password} required>
-                                    <CFormInput id="password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                                    <CFormInput id="password" autocomplete="current-password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
                                 </CFormControl>
-                                <CButton
-                                    id="login"
-                                    type="submit"
-                                    variant="outline-secondary"
-                                    disabled={isLoading}
-                                    onClick={doLogin}
-                                    block
-                                >
-                                    Sign In 
-                                    {isLoading && <CSpinner size="sm" />}
-                                </CButton>
+                                <div className="mt-4">
+                                    <CButton
+                                        id="login"
+                                        type="submit"
+                                        variant="outline-secondary"
+                                        disabled={isLoading}
+                                        onClick={doLogin}
+                                        block
+                                    >
+                                        Sign In 
+                                        {isLoading && <CSpinner size="sm" />}
+                                    </CButton>
+                                </div>
                             </CForm>
                         </div>
                     </CContainer>

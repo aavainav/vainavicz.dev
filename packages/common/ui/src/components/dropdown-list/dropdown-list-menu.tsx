@@ -34,10 +34,10 @@ export const CDropdownListMenu = ({ children, placement = "bottom" }: React.Prop
 
     const getMenuPlacementClass = (placement: CDropdownListMenuPlacement): string => {
         const placements: Record<string, string> = {
-            top: "dropdown-list-menu__top",
-            right: "dropdown-list-menu__right",
-            bottom: "dropdown-list-menu__bottom",
-            left: "dropdown-list-menu__left",
+            top: "c-dropdown-list-menu__top",
+            right: "c-dropdown-list-menu__right",
+            bottom: "c-dropdown-list-menu__bottom",
+            left: "c-dropdown-list-menu__left",
         };
 
         return `${placements[placement]}`;
@@ -47,7 +47,7 @@ export const CDropdownListMenu = ({ children, placement = "bottom" }: React.Prop
         <ul 
             ref={menuRef}
             // Note: the class name needs to stay as 'dropdown-menu' since it uses bootstrap for styling.
-            className={`dropdown-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
+            className={`dropdown-menu c-dropdown-list-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
         >
             {children}
         </ul>

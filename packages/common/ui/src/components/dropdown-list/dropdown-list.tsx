@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 
-//import { CButton } from "../button";
 import { CDropdownListContext } from "./context";
 import { ICDropdownListItem, CDropdownListItem } from "./dropdown-list-item";
 import { CDropdownListMenu, CDropdownListMenuPlacement } from "./dropdown-list-menu";
 import { CFormInput } from "../form-input";
+import { CIcon } from "../icon";
 
 export type ICDropdownListType = "button" | "input";
 
@@ -53,8 +53,9 @@ export default function CDropdownList({ id, items, menuPlacement, selectedItem, 
     }, [items]);
 
     const filterList = (value: string) => {
+        // TODO: This only works if the value is a name/value pair. Look into a stronger typing for this.
         const filteredItems = resolvedItems.filter(item => 
-            item.value.toLowerCase().includes(value.toLowerCase()));
+            item.value.value.toLowerCase().includes(value.toLowerCase()));
 
         setResolvedItems(filteredItems);
     }
@@ -64,27 +65,39 @@ export default function CDropdownList({ id, items, menuPlacement, selectedItem, 
     };
 
     const toggleMenu = () => {
-        setState({ show: !state.show });
+        setState(prevState => ({ ...prevState, show: !prevState.show }));
     };
 
     return (
         <CDropdownListContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
             <div id={`${id}-dropdown-list`} className="dropdown">
-                <CFormInput
-                    id={`${id}-dropdown-list__input`}
-                    value={selectedItem?.value}
-                    onChange={(value) => filterList(value)}
-                    onFocus={() => toggleMenu()}
-                />
+                <div className="position-relative d-inline-block w-100">                
+                    <CFormInput
+                        id={id}
+                        value={selectedItem?.value}
+                        onChange={(value) => filterList(value)}
+                        onFocus={() => {
+                            if (!state.show) {
+                                setState(prevState => ({ ...prevState, show: true }));
+                            }
+                        }}
+                    />
+                    <div 
+                        className="position-absolute top-50 end-0 translate-middle-y me-3 cursor-poiner"
+                        onClick={() => toggleMenu()}>
+                        <CIcon icon={state.show ? "chevron-up" : "chevron-down"} size="sm" />
+                    </div>
+                </div>
                 <CDropdownList.Menu placement={menuPlacement}>
-                    {resolvedItems.map((item, index) => (
+                    {resolvedItems.length > 0 ? (
+                        resolvedItems.map((item, index) => (
                         <CDropdownListItem
                             id={item.title}
                             item={item}
                             // TODO: have a item unique id to set here?
                             key={index}
                         />
-                    ))}
+                    ))) : (<small className="text-muted fst-italic">No agencies found</small>)}
                 </CDropdownList.Menu>               
             </div>
         </CDropdownListContext.Provider>

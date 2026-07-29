@@ -1,9 +1,7 @@
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/mixins";
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
 // General Variables
 
@@ -26,7 +24,7 @@ $light:                                         #f8fbfd;
 $dark:                                          #262626;
 
 // Font              
-$font-family-base:                              "Roboto", sans-serif, Arial, helvetica;
+$font-family-base:                              "Raleway", sans-serif, Arial, helvetica;
 $font-size-base:                                .9375rem;
 $font-size-sm:                                  $font-size-base * .88;
 $font-weight-bold:                              700;

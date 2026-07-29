@@ -11,12 +11,12 @@ interface ICFormProps {
 /** Defines the form component. */
 export default function CForm({ inline = false, validated = false, children }: React.PropsWithChildren<ICFormProps>): React.JSX.Element {
     return (
-        <div className={buildClasses(
+        <form className={buildClasses(
             "c-form",
             inline ? "c-form__inline" : "" ,
-            validated ? "c-form__validated" : ""
+            validated ? "c-form__was-validated" : ""
         )}>
             {children}
-        </div>
+        </form>
     );
 }

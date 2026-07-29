@@ -24,7 +24,9 @@ export interface ICDropdownListItemProps {
 export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.JSX.Element => {
     const context = useCDropdownListContext();
 
-    const onClick = (): void => {
+    const onClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
+        event.preventDefault();
+        
         context.onSelect(item);
         // TODO: making this configurable?
         // close the menu after selecting an item.
@@ -37,7 +39,7 @@ export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.
             <button
                 id={id}
                 className={`c-dropdown-list-item__button btn ${item.disabled ? "disabled" : ""} w-100`}
-                onClick={onClick}
+                onClick={(event) => onClick(event)}
                 disabled={item.disabled}>
                 <div className="d-flex align-items-center">
                     {item.icon && <div className="ps-2 pt-2 pe-4 pb-2"><i className={`bi ${item.icon}`}></i></div>}
