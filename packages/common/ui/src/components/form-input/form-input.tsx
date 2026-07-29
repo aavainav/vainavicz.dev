@@ -56,8 +56,9 @@ interface ICFormInputProps {
     readonly type?: InputType;
     /** The value of the input element. */
     readonly value?: any;
+    onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /** Change handler for the form input. */
-    onChange: (value: string) => void;
+    onChange?: (value: string) => void;
     /** Focus handler for the form input. */
     onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
 
@@ -73,7 +74,8 @@ export default function CFormInput({
     placeholder, 
     placeholderItalics, 
     type, 
-    value = "", 
+    value = "",
+    onBlur,
     onChange, 
     onFocus 
 }: ICFormInputProps): React.JSX.Element {
@@ -93,6 +95,7 @@ export default function CFormInput({
             placeholder={placeholder}
             type={type} 
             value={value} 
+            onBlur={onBlur}
             onChange={handleChange} 
             onFocus={onFocus}
         />

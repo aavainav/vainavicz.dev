@@ -44,7 +44,7 @@ export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.
                 <div className="d-flex align-items-center">
                     {item.icon && <div className="ps-2 pt-2 pe-4 pb-2"><i className={`bi ${item.icon}`}></i></div>}
                     <div className="d-flex flex-column align-items-start">
-                        <span className="fw-bold">{item.title}</span>
+                        <span className="fw-bold text-secondary">{item.title}</span>
                         {item.subtitle && <small className="text-muted">{item.subtitle}</small>}
                     </div>
                 </div>

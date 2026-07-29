@@ -69,6 +69,7 @@ export default function Login(): React.JSX.Element {
                             <hr />
                             {error && <CAlert type="danger">{error}</CAlert>}
                             <CForm>
+                                {/* TODO: GetAgencies api returns ~1k results, which is causing performance issues */}
                                 <CFormControl label="Agency ORI" labelFor="agency" feedback={model.errors.agency} description="Select an agency from the dropdown" required>
                                     <CDropdownList
                                         id="agency"
