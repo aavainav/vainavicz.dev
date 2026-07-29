@@ -90,9 +90,6 @@ export default function CFormInput({
 
     return (
         <div>
-            <label htmlFor={id} className="form-label">
-                {label}
-            </label>
             <input 
                 id={id} 
                 className="form-control"

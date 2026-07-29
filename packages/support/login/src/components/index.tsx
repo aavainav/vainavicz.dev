@@ -8,6 +8,7 @@ import { CContainer } from "@common/ui/dist/components/container";
 import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
 import { ICDropdownListItem } from "@common/ui/dist/components/dropdown-list/dropdown-list-item";
 import { CForm } from "@common/ui/dist/components/form";
+import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CSpinner } from "@common/ui/dist/components/spinner";
@@ -74,12 +75,15 @@ export default function Login(): React.JSX.Element {
                                     sort
                                     onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: prev.agency.name, value: newValue.value.value } }))}
                                 />
-                                <CFormInput id="agency" label="Agency ORI" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} />
-                                <small>{model.errors["agency"]}</small>
-                                <CFormInput id="username" label="Username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
-                                <small>{model.errors["username"]}</small>
-                                <CFormInput id="password" label="Password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
-                                <small>{model.errors["password"]}</small>
+                                <CFormControl label="Agency ORI" labelFor="agency" feedback={model.errors.agency} description="Select a value from the dropdown." required>
+                                    <CFormInput id="agency" value={model.agency.value} onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} />
+                                </CFormControl>
+                                <CFormControl label="Username" labelFor="username" feedback={model.errors.username} required>
+                                    <CFormInput id="username" value={model.username} onChange={(newValue) => setModel(prev => prev.copy({ username: newValue }))} />
+                                </CFormControl>
+                                <CFormControl label="Password" labelFor="password" feedback={model.errors.password} required>
+                                    <CFormInput id="password" type="password" value={model.password} onChange={(newValue) => setModel(prev => prev.copy({ password: newValue }))} />
+                                </CFormControl>
                                 <CButton
                                     id="login"
                                     type="submit"
