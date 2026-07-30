@@ -1,5 +1,6 @@
 import axios, { type ResponseType } from "axios";
 
+export type RequestInterceptorFunction = (context?: IRequestInterceptorContext) => void;
 export type ResponseHeaders = { [key: string]: string | string[] | null };
 export type RequestErrorArgs = {
     readonly code: RequestErrorCode;
@@ -33,11 +34,30 @@ export interface IRequestBuilder {
     (options: IRequestOptions): IRequest;
 }
 
+export interface IResponseContent {
+    readonly headers: ResponseHeaders;
+    readonly status: number;
+    readonly data: any;
+}
+
+export interface IRequestInterceptorContext {
+    readonly request: IRequest;
+    readonly next: RequestInterceptorFunction;
+    readonly resolve: (response: IResponseContent) => void;
+    readonly reject: (error: RequestError) => void;
+}
+
+export interface IRequestInterceptor {
+    (context: IRequestInterceptorContext): void;
+}
+
 export interface IRequest {
     readonly id: string;
     readonly options: IRequestOptions;
 
     invoke(): Promise<IResponse>;
+    use(interceptor: IRequestInterceptor): IRequest;
+    withHeader(name: string, value: string): IRequest;
 }
 
 /** Defines options for an HTTP request. */
@@ -120,6 +140,10 @@ export class RequestError extends Error {
     }
 }
 
+const enum Headers {
+    requestId = "X-Request-ID"
+}
+
 function toResponseHeaders(headers: unknown): ResponseHeaders {
     if (!headers || typeof headers !== "object") {
         return {};
@@ -136,8 +160,11 @@ class RequestInstance implements IRequest {
     readonly id: string;
     readonly options: IRequestOptions;
 
-    constructor(options: IRequestOptions) {
-        const requestId = options.headers?.["X-Request-ID"] || crypto.randomUUID();
+    constructor(
+        options: IRequestOptions, 
+        private readonly requestInterceptors: IRequestInterceptor[] = []) {
+
+        const requestId = options.headers?.[Headers.requestId] || crypto.randomUUID();
         this.options = {
             ...options,
             headers: {
@@ -145,23 +172,79 @@ class RequestInstance implements IRequest {
                 "X-Request-ID": requestId
             }
         };
+        
         this.id = requestId;
     }
 
     async invoke(): Promise<IResponse> {
-        return axios.request({
-            url: this.options.url,
-            method: this.options.method || "GET",
-            headers: this.options.headers,
-            data: this.options.data,
-            timeout: this.options.timeout || defaultTimeout,
-            responseType: this.options.responseType,
-            validateStatus: status => isExpectedStatus(this, status)
-        }).then(response => ({
-            request: this,
-            headers: toResponseHeaders(response.headers),
-            status: response.status,
-            data: response.data
-        }));
+        const interceptors = this.requestInterceptors;
+
+        const dispatch = async (): Promise<IResponse> => {
+            const response = await axios.request({
+                url: this.options.url,
+                method: this.options.method || "GET",
+                headers: this.options.headers,
+                data: this.options.data,
+                timeout: this.options.timeout || defaultTimeout,
+                responseType: this.options.responseType,
+                validateStatus: status => isExpectedStatus(this, status)
+            });
+
+            return {
+                request: this,
+                headers: toResponseHeaders(response.headers),
+                status: response.status,
+                data: response.data
+            };
+        };
+
+        const executeInterceptor = async (currentIndex: number): Promise<IResponse> => {
+            if (currentIndex >= interceptors.length) {
+                return dispatch();
+            }
+
+            const interceptor = interceptors[currentIndex];
+
+            return new Promise((resolve, reject) => {
+                const context: IRequestInterceptorContext = {
+                    request: this,
+                    next: () => {
+                        executeInterceptor(currentIndex + 1).then(resolve).catch(reject);
+                    },
+                    resolve: (content) => {
+                        // Short-circuit the request and return a mocked/intercepted response content
+                        resolve({
+                            request: this,
+                            headers: content.headers,
+                            status: content.status,
+                            data: content.data
+                        });
+                    },
+                    reject: (error) => {
+                        reject(error);
+                    }
+                };
+
+                interceptor(context);
+            });
+        };
+
+        return executeInterceptor(0);
+    }
+
+    use(interceptor: IRequestInterceptor): IRequest {
+        return new RequestInstance(this.options, [...this.requestInterceptors, interceptor]);
+    }
+
+    withHeader(name: string, value: string): IRequest {
+        const options = {
+            ...this.options,
+            headers: !this.options.headers ? { [name]: value } : {
+                ...this.options.headers,
+                [name]: value
+            }
+        };
+
+        return new RequestInstance(options, this.requestInterceptors);      
     }
 }
