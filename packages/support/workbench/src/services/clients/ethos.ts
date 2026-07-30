@@ -187,7 +187,7 @@ export class EthosClientService implements IEthosClientService {
     public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
         // TODO: figure out way to not have to pass in the base info for each request.
         // TODO: add login implementation to get user session details.
-        const response = await this.clientService.findAReportSearch("", { 
+        const response = await this.clientService.findAReportSearch({ 
             userId: 8,
             applicationId: 20,
             agencyori: "SC3999999",

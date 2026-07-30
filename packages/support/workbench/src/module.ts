@@ -1,10 +1,13 @@
 import { createElement, StrictMode } from "react";
 import { RouterProvider } from "react-router";
+
+import { IClientType, ClientFactory } from "@api/core";
 import { EthosModule } from "@api/ethos";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
+import { configureGateways } from "./gateways";
 import { IWorkbenchOptions } from "./options";
 
 import { 
@@ -58,6 +61,8 @@ export interface IWorkbenchConfiguration {
      * For example, the `workbench` route is register with the id of `id: "workbench"`. Then when registering a child route you would pass in `workbench` as the name.
      */
     registerChildRoute(name: string, route: IWorkbenchRoute): void;
+    /** Registers a client type and factory. */
+    useClient<TClient>(clientType: IClientType<TClient>, factory: ClientFactory<TClient>): void;
 }
 
 /** Defines the workbench module. This module hosts and renders all the areas of the support app. */
@@ -74,7 +79,8 @@ export class WorkbenchModule implements IModule {
         init.config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerArea: area => services.get(IAreaService).registerArea(area),
             registerRoute: route => services.get(INavigationRegistrationService).registerRoute(route),
-            registerChildRoute: (name, route) => services.get(INavigationRegistrationService).registerChildRoute(name, route)
+            registerChildRoute: (name, route) => services.get(INavigationRegistrationService).registerChildRoute(name, route),
+            useClient: (clientType, factory) => clientType.configure({ factory })
         }));
     }
 
@@ -98,7 +104,7 @@ export class WorkbenchModule implements IModule {
         registration.tryRegister<ISessionManager, SessionManager>(ISessionManager, SessionManager);
     }
 
-    async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
+    async configure({ config, options, services, next }: IModuleConfigurator): Promise<void> {
         const routerService = services.get<IReactRouterService>(IReactRouterService);
 
         // We need to initialize the top level workbench route so that the modules can register their child routes.
@@ -113,6 +119,9 @@ export class WorkbenchModule implements IModule {
 
         // allow other modules the ability to configure the workbench before attempting to render.
         await next();
+
+        // Configure any gateways (request clients) for the workbench.
+        configureGateways(config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration), services, options.get<IWorkbenchOptions>(IWorkbenchOptions))
 
         // We want to create the router instance after modules have had time to register their routes with the workbench.
         // This is because when initializing the react router, the router expects a non-empty array of routes, so we can't

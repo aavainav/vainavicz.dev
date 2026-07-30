@@ -62,6 +62,8 @@ export interface IRequest {
 
 /** Defines options for an HTTP request. */
 export interface IRequestOptions {
+    /** An indicator to determine if a request requires authentication. In most cases this will be true but for the login we do not need authentication. */
+    readonly requireAuthentication: boolean;
     /** The HTTP verb for the request; if not provided, the default is GET. */
     readonly method?: "GET" | "PATCH" | "POST" | "PUT" | "DELETE";
     /** The url for the request. */
@@ -177,59 +179,7 @@ class RequestInstance implements IRequest {
     }
 
     async invoke(): Promise<IResponse> {
-        const interceptors = this.requestInterceptors;
-
-        const dispatch = async (): Promise<IResponse> => {
-            const response = await axios.request({
-                url: this.options.url,
-                method: this.options.method || "GET",
-                headers: this.options.headers,
-                data: this.options.data,
-                timeout: this.options.timeout || defaultTimeout,
-                responseType: this.options.responseType,
-                validateStatus: status => isExpectedStatus(this, status)
-            });
-
-            return {
-                request: this,
-                headers: toResponseHeaders(response.headers),
-                status: response.status,
-                data: response.data
-            };
-        };
-
-        const executeInterceptor = async (currentIndex: number): Promise<IResponse> => {
-            if (currentIndex >= interceptors.length) {
-                return dispatch();
-            }
-
-            const interceptor = interceptors[currentIndex];
-
-            return new Promise((resolve, reject) => {
-                const context: IRequestInterceptorContext = {
-                    request: this,
-                    next: () => {
-                        executeInterceptor(currentIndex + 1).then(resolve).catch(reject);
-                    },
-                    resolve: (content) => {
-                        // Short-circuit the request and return a mocked/intercepted response content
-                        resolve({
-                            request: this,
-                            headers: content.headers,
-                            status: content.status,
-                            data: content.data
-                        });
-                    },
-                    reject: (error) => {
-                        reject(error);
-                    }
-                };
-
-                interceptor(context);
-            });
-        };
-
-        return executeInterceptor(0);
+        return RequestInstance.executeInterceptorPipeline(0, this, this.requestInterceptors);
     }
 
     use(interceptor: IRequestInterceptor): IRequest {
@@ -246,5 +196,61 @@ class RequestInstance implements IRequest {
         };
 
         return new RequestInstance(options, this.requestInterceptors);      
+    }
+
+    private static async dispatch(currentRequest: IRequest): Promise<IResponse> {
+        const response = await axios.request({
+            url: currentRequest.options.url,
+            method: currentRequest.options.method || "GET",
+            headers: currentRequest.options.headers,
+            data: currentRequest.options.data,
+            timeout: currentRequest.options.timeout || defaultTimeout,
+            responseType: currentRequest.options.responseType,
+            validateStatus: status => isExpectedStatus(currentRequest, status)
+        });
+
+        return {
+            request: currentRequest,
+            headers: toResponseHeaders(response.headers),
+            status: response.status,
+            data: response.data
+        };
+    }
+
+    private static executeInterceptorPipeline(currentIndex: number, currentRequest: IRequest, interceptors: IRequestInterceptor[]): Promise<IResponse> {
+        if (currentIndex >= interceptors.length) {
+            return RequestInstance.dispatch(currentRequest);
+        }
+
+        const interceptor = interceptors[currentIndex];
+
+        return new Promise((resolve, reject) => {
+            const context: IRequestInterceptorContext = {
+                request: currentRequest,
+                next: (updatedContext?: Partial<IRequestInterceptorContext>) => {
+                    const nextRequest = updatedContext?.request || currentRequest;;
+                    RequestInstance.executeInterceptorPipeline(currentIndex + 1, nextRequest, interceptors)
+                        .then(resolve)
+                        .catch(reject);
+                },
+                resolve: (content) => {
+                    resolve({
+                        request: currentRequest,
+                        headers: content.headers,
+                        status: content.status,
+                        data: content.data
+                    });
+                },
+                reject: (error) => {
+                    reject(error);
+                }
+            };
+
+            try {
+                interceptor(context);
+            } catch (error) {
+                reject(error);
+            }
+        });
     }
 }

@@ -100,6 +100,7 @@ export class ClientService implements IClientService {
 
     async delete(options: IDeleteOptions): Promise<IRequestResult> {
         return this.request({
+            requireAuthentication: true,
             method: "DELETE",
             url: this.absoluteUrl(options.url),
             data: options.data,
@@ -126,6 +127,7 @@ export class ClientService implements IClientService {
         }
 
         const options: IRequestOptions = {
+            requireAuthentication: true,
             method: "GET",
             url: this.absoluteUrl(url),
             expectedStatus
@@ -158,6 +160,7 @@ export class ClientService implements IClientService {
 
     async patch(options: IPatchOptions): Promise<IRequestResult> {
         return this.request({
+            requireAuthentication: true,
             method: "PATCH",
             url: this.absoluteUrl(options.url),
             data: options.data,
@@ -167,6 +170,7 @@ export class ClientService implements IClientService {
 
     async post(options: IPostOptions): Promise<IRequestResult> {
         return this.request({
+            requireAuthentication: true,
             method: "POST",
             url: this.absoluteUrl(options.url),
             data: options.data,
@@ -176,6 +180,7 @@ export class ClientService implements IClientService {
 
     async put(options: IPutOptions): Promise<IRequestResult> {
         return this.request({
+            requireAuthentication: true,
             method: "PUT",
             url: this.absoluteUrl(options.url),
             data: options.data,

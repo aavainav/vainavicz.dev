@@ -19,7 +19,7 @@ export function remoteEthosClientFactory(options: IRequestClientOptions): Client
 
 export interface IEthosRemoteGatewayClient {
     /** Find a report in the ethos system. */
-    findAReportSearch: (token: string, request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
+    findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
     /** Search for a report based on the provided query. */
@@ -38,19 +38,20 @@ export interface IEthosRemoteGatewayClient {
 
 @Singleton
 export class EthosRequestClient extends RequestClient implements IEthosRemoteGatewayClient {
-    async findAReportSearch(token: string, request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
+    async findAReportSearch(request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
         return this.invokeRequest<IEthosResponse<IFindAReportSearchResponse>>({
+            requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Search/FindAReportSearch`,
-            headers: { "Authorization": `Bearer ${token}` },
             data: request,
-            expectedStatus: [200, 400, 401, 404, 500]
+            expectedStatus: [200, 400, 401, 404, 500],
         },
         response => response.data);
     }
 
     async getAgencies(request: IEthosRequest<any>): Promise<IGetAgenciesResponse> {
         return this.invokeRequest<IGetAgenciesResponse>({
+            requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Agency/GetAgencies`,
             data: request,
@@ -61,6 +62,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async getFormInstance(request: IEthosRequest<IGetFormInstanceRequest>): Promise<IEthosResponse<IGetFormInstanceResponse>> {
         return this.invokeRequest<IEthosResponse<IGetFormInstanceResponse>>({
+            requireAuthentication: true,
             method: "POST",
             url: `${this.url}/FormInstance/GetFormInstance`,
             data: request,
@@ -71,6 +73,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async getReportHistory(request: IEthosRequest<IGetReportHistoryRequest>): Promise<IEthosResponse<IGetReportHistoryResponse>> {
         return this.invokeRequest<IEthosResponse<IGetReportHistoryResponse>>({
+            requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,
             data: request,
@@ -81,6 +84,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async login(request: ILoginRequest): Promise<ILoginResponse> {
         return this.invokeRequest<ILoginResponse>({
+            // This will skip over injecting an access token into the header.
+            requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Account/Login`,
             data: request,
@@ -91,6 +96,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async logOutWithDetails(request: ILogoutRequest): Promise<void> {
         this.invokeRequest<void>({
+            requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Account/LogOutWithDetails`,
             data: request,
@@ -105,6 +111,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse | string> {
         return this.invokeRequest<ILoginResponse>({
+            requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Account/TokenAuthenticate`,
             data: request,

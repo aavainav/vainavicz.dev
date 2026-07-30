@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useService } from "@common/react";
 import { INavigationService } from "@support/workbench";
 
@@ -25,7 +25,8 @@ export default function Login(): React.JSX.Element {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
 
-    const getAgenciesList = async (): Promise<Array<ICDropdownListItem>> => {
+    
+    const getAgenciesList = useCallback(async (): Promise<Array<ICDropdownListItem>> => {
         const agencies = await loginService.getAgencies();
 
         return agencies.map((agency) => ({
@@ -36,7 +37,7 @@ export default function Login(): React.JSX.Element {
                 value: agency.ori
             }
         }));
-    }; 
+    }, [loginService]); 
 
     const doLogin = async (): Promise<void> => {
         const validatedModel = model.copy();
@@ -47,7 +48,7 @@ export default function Login(): React.JSX.Element {
         
         setIsLoading(true);
 
-        const response = await loginService.login({  agencyOri: model.agency.value, username: model.username, password: model.password });
+        const response = await loginService.login({ agencyOri: model.agency.value, username: model.username, password: model.password });
 
         if (!response.success && response.error) {
             setError(response.error);
