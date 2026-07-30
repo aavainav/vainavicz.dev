@@ -50,12 +50,14 @@ export interface IUserSession {
     /** The jwt token returned from the ethos system used to allow access to the app. */
     readonly accessToken: string;
     readonly refreshToken: string;
+    readonly applicationId: number;
     readonly userId: string;
-    readonly roleIds?: Array<number>;
+    readonly agencyOri: string;
     readonly email: string;
     readonly firstName?: string;
     readonly middleName?: string;
     readonly lastName?: string;
+    readonly roleIds?: Array<number>;
 }
 
 /** @internal */

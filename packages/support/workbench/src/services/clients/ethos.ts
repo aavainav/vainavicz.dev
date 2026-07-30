@@ -11,7 +11,7 @@ import {
 } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
 import { ICacheService } from "../cache";
-//import { ISessionService } from "../session";
+import { ISessionService } from "../session";
 
 export const IEthosClientService = createService<IEthosClientService>("workbench-ethos-client-service");
 
@@ -61,7 +61,8 @@ export interface ISearchResult<TResult> extends IGetResult<TResult> { }
 export class EthosClientService implements IEthosClientService {
     constructor(
         @ICacheService private readonly cacheService: ICacheService,
-        @IEthosRemoteGatewayClient private readonly clientService: IEthosRemoteGatewayClient) {
+        @IEthosRemoteGatewayClient private readonly clientService: IEthosRemoteGatewayClient,
+        @ISessionService private readonly sessionService: ISessionService) {
     }
 
     public async getAgencies(): Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>> {
@@ -70,10 +71,11 @@ export class EthosClientService implements IEthosClientService {
 
         if (data) return { success: true, result: data };
 
+        // The base ethos details are not required to get the agencies list.
         const response =  await this.clientService.getAgencies({
-            userId: 3,
-            applicationId: 20,
-            agencyori: "SC3999999",
+            userId: 0,
+            applicationId: 0,
+            agencyori: "",
             payload: undefined
         });
 
@@ -94,14 +96,20 @@ export class EthosClientService implements IEthosClientService {
 
         if (data) return { success: true, result: data };
         
+        // TODO: The user session should be set, but look into seeing if I should handle undefined.
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.")
+
         // TODO: figure out way to not have to pass in the base info for each request.
         const response = await this.clientService.getFormInstance({ 
-            userId: 3,
-            applicationId: 20,
-            agencyori: "SC3999999",
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
             payload: {
                 formId: id,
                 formUniqueIdentifier: uniqueIdentifier,
+                // TODO: handle attachments
                 includeAttachments: false
             }
         });

@@ -21,6 +21,9 @@ export abstract class RequestClient {
     }
 
     protected invokeRequest<TResult>(options: IRequestOptions, handleResponse: (response: IResponse) => TResult | Promise<TResult>): Promise<TResult> {
-        return this.options.client.request(options).invoke().then(handleResponse);
+        return this.options.client
+            .request(options)
+            .invoke()
+            .then(handleResponse);
     }
 }

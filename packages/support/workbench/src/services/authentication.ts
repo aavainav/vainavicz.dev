@@ -48,12 +48,14 @@ export class AuthenticationService implements IAuthenticationService {
             id: crypto.randomUUID(),
             accessToken: response.token,
             refreshToken: response.refreshToken,
+            applicationId: response.applicationId,
             userId: response.id,
-            roleIds: response.roleIds,
+            agencyOri: response.agency.ori,
             email: response.email,
             firstName: response.firstName,
             middleName: "",
-            lastName: response.lastName
+            lastName: response.lastName,
+            roleIds: response.roleIds,
         });
 
         return { success: true };
