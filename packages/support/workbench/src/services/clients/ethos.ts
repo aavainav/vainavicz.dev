@@ -107,7 +107,8 @@ export class EthosClientService implements IEthosClientService {
             payload: {
                 // id needs to be set, otherwise this call will error on the ethos side.
                 id: 0,
-                formId: id,
+                // TODO: these two need default values, do it here?
+                formId: id ?? 0,
                 formUniqueIdentifier: uniqueIdentifier ?? "",
                 // TODO: handle attachments
                 includeAttachments: false

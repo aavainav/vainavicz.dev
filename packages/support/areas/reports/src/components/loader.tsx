@@ -8,7 +8,7 @@ import { CIcon } from "@common/ui/dist/components/icon";
 import { IReportService } from "../services/report";
 import ReportDetails from "./details";
 import { isNumeric } from "../utils/number";
-import { isGuid } from "../utils/guid";
+import { isUuidV4 } from "../utils/string";
 import { IToastService } from "@support/workbench";
 
 
@@ -18,7 +18,7 @@ type IReportParams = {
 
 function loadReportDetails(id: string, reportService: IReportService, toastService: IToastService): IAsyncOperation<any> {
     return async () => {
-        const response = await reportService.getFullReport(id);
+        const response = await reportService.getReport(undefined, id);
 
         if (!response.success && response.error) {
             toastService.showToast({ type: "danger", message: `There was an issue fetching the data from ethos: ${response.error}` });
@@ -33,7 +33,7 @@ export default function ReportLoader(): React.JSX.Element | null {
     const reportService: IReportService = useService<IReportService>(IReportService);
     const toastService: IToastService = useService<IToastService>(IToastService);
 
-    if (!id || (!isNumeric(id) && !isGuid(id))) {
+    if (!id || (!isNumeric(id) && !isUuidV4(id))) {
         return (
             <div className="d-flex border p-4 justify-content-center">
                 <span className="d-flex align-items-center text-muted fst-italic">

@@ -11,8 +11,8 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import AuditHistory from "../../audit-history";
 import { IReport } from "../../../models";
+import AuditHistory from "../../audit-history";
 
 interface IEthosTabProps extends ICPaneContentProps<IReport> {
 }
@@ -39,8 +39,6 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                         <CIcon icon="clock-history" />
                     </CButton>
                 </CTooltip>
-                <CButton id="page-header-save__button" type="button" variant="primary">Save</CButton>
-                <CButton id="page-header-cancel__button" type="button" variant="secondary">Cancel</CButton>
             </CPageHeader>
             <CPageContent>
                 <CCard>
@@ -50,9 +48,9 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Id: </h6><small>{report.authorId}</small></CGrid.Column>
-                                <CGrid.Column><h6>Name:  </h6><small></small></CGrid.Column>
-                                <CGrid.Column><h6>Officer Id: </h6><small></small></CGrid.Column>
+                                <CGrid.Column><h6>Id: </h6><small>{report.authorUser.id}</small></CGrid.Column>
+                                <CGrid.Column><h6>Name:  </h6><small>{report.authorUser.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6>Officer Id: </h6><small>{report.authorUser.officerId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -64,19 +62,33 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Id: </h6><small>{report.reportId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Id: </h6><small>{report.id}</small></CGrid.Column>
                                 <CGrid.Column><h6>Client Unique Identifier: </h6><small>{report.uniqueIdentifier}</small></CGrid.Column>
-                                <CGrid.Column><h6>Configuration Id: </h6><small>{report.configurationId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Configuration Id: </h6><small>{report.formConfigurationId}</small></CGrid.Column>
                             </CGrid.Row>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Type: </h6><small>{report.type}</small></CGrid.Column>
+                                <CGrid.Column><h6>Type: </h6><small>{report.formType}</small></CGrid.Column>
                                 <CGrid.Column><h6>Version: </h6><small>{report.version}</small></CGrid.Column>
                                 <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
                             </CGrid.Row>
                             <CGrid.Row>
                                 <CGrid.Column><h6>Supplement?: </h6><small>{report.isSupplement}</small></CGrid.Column>
-                                <CGrid.Column><h6>Parent Instance Id: </h6><small>{report.parentInstanceId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Parent Instance Id: </h6><small></small></CGrid.Column>
                                 <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
+                            </CGrid.Row>
+                        </CGrid>
+                    </CCard.Body>
+                </CCard>
+                <CCard>
+                    <CCard.Header>
+                        <h5>Workflow</h5>
+                    </CCard.Header>
+                    <CCard.Body>
+                        <CGrid>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Inbox Id: </h6><small>{report.inboxId}</small></CGrid.Column>
+                                <CGrid.Column><h6>Inbox Name: </h6><small>{report.inboxName}</small></CGrid.Column>
+                                <CGrid.Column><h6>wfInboxId: </h6><small>{report.wfInboxId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -88,7 +100,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                {report.data ? report.data : "No report data could be found."}
+                                {report.serializedData ? report.serializedData : "No report data could be found."}
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

@@ -46,7 +46,7 @@ export interface IFormInstance {
     readonly lastUpdatedByUser: IUser;
     readonly reviewerUser: IUser;
     readonly reviewerUserId: number;
-    readonly serializedDate: string;
+    readonly serializedData?: string;
     readonly serverMetadata: any;  
     /** The status of the form instance. */
     readonly status: ReportStatus;

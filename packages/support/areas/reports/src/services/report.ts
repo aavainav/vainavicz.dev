@@ -5,10 +5,10 @@ import { IEthosClientService, IGetResult, ISearchResult } from "@support/workben
 export const IReportService = createService<IReportService>("area-report-service");
 
 export interface IReportService {
-    /** Gets a full report. A full report is a report that has collected data from multiple sources. */
-    getFullReport: (formId?: string, uniqueIdentifier?: string) => Promise<IGetResult<IFormInstance>>;
+    /** Gets the form instance (report) info from the ethos system. */
+    getReport: (reportId?: string, uniqueIdentifier?: string) => Promise<IGetResult<IFormInstance>>;
     /** Searches for a report based on the provided report identifier. */
-    searchReport: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
+    searchReport: (reportId: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
 
 @Transient
@@ -17,15 +17,15 @@ export class ReportService implements IReportService {
         @IEthosClientService private readonly ethosClientService: IEthosClientService) {
     }
 
-    public async getFullReport(formId?: string, uniqueIdentifier?: string): Promise<any> {
-        if (!formId && !uniqueIdentifier) {
+    public async getReport(reportId?: string, uniqueIdentifier?: string): Promise<IGetResult<IFormInstance>> {
+        if (!reportId && !uniqueIdentifier) {
             throw new Error("A form id or unique identifier is required to fetch data.")
         }
 
-        return this.ethosClientService.getReportByIdentifier({ id: parseInt(formId!), uniqueIdentifier: uniqueIdentifier });
+        return this.ethosClientService.getReportByIdentifier({ id: parseInt(reportId!), uniqueIdentifier: uniqueIdentifier });
     }
 
-    public async searchReport(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
-        return this.ethosClientService.search(reportIdentifier);
+    public async searchReport(reportId: string): Promise<ISearchResult<Array<ISearchReport>>> {
+        return this.ethosClientService.search(reportId);
     }
 }
