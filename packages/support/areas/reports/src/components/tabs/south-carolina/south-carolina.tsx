@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CCard } from "@common/ui/dist/components/card";
 import { CGrid } from "@common/ui/dist/components/grid";
@@ -9,6 +9,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport } from "../../../models";
 import { useService } from "@common/react";
+
 import { IReportService } from "../../../services";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
@@ -17,8 +18,11 @@ interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
 export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): React.JSX.Element {
     const reportService = useService<IReportService>(IReportService);
 
+    const [reportStatus, setReportStatus] = useState<string>("");
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+
     useEffect(() => {
-        const getReportHistory = async () => {
+        const getReportStatus = async () => {
             try {
                 setIsLoading(true);
                 const response = await reportService.getReportHistory(reportId);
@@ -39,8 +43,8 @@ export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): Re
             }
         };
 
-        getReportHistory();
-    }, [reportId]);
+        getReportStatus();
+    }, [report]);
 
     return (
         <CPage>

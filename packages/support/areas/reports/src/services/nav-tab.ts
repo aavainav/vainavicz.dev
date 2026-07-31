@@ -49,7 +49,7 @@ export class NavTabService implements INavTabService {
         const tabs = this.navTab.tabs.get(name);
         if (!tabs) throw new Error(`No tab collection has been registered for the provided name: ${name}.`);
 
-        const defaultTabs = this.navTab.tabs.get("default") ?? []; // Fallback to empty array
+        const defaultTabs = this.navTab.tabs.get("default") ?? [];
         
         return [...defaultTabs, ...tabs];
     }
