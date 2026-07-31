@@ -1,12 +1,12 @@
-import { ISearchReport } from "@api/ethos";
+import { IFormInstance, ISearchReport } from "@api/ethos";
 import { createService, Transient } from "@shrub/core";
-import { IEthosClientService, ISearchResult } from "@support/workbench";
+import { IEthosClientService, IGetResult, ISearchResult } from "@support/workbench";
 
 export const IReportService = createService<IReportService>("area-report-service");
 
 export interface IReportService {
     /** Gets a full report. A full report is a report that has collected data from multiple sources. */
-    getFullReport: () => Promise<any>;
+    getFullReport: (formId?: string, uniqueIdentifier?: string) => Promise<IGetResult<IFormInstance>>;
     /** Searches for a report based on the provided report identifier. */
     searchReport: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
@@ -17,29 +17,12 @@ export class ReportService implements IReportService {
         @IEthosClientService private readonly ethosClientService: IEthosClientService) {
     }
 
-    public async getFullReport(): Promise<any> {
-        /* const formInstance = response.payload.formInstance;
-            const report: IReport = {
-                id: formInstance.id.toString(),
-                reportId: formInstance.id,
-                uniqueIdentifier: formInstance.uniqueIdentifier,
-                configurationId: formInstance.formConfigurationId,
-                type: formInstance.formType,
-                agencyOri: formInstance.agencyOri,
-                version: formInstance.version,
-                status: formInstance.status,
-                authorId: formInstance.authorUser.id,
-                isSupplement: formInstance.isSupplement,
-                parentInstanceId: undefined,
-                additionalInfo: formInstance.additionalInfo,
-                serverMetadata: formInstance.serverMetadata,
-                data: undefined,
-                created: formInstance.created,
-                createdBy: formInstance.createdByUser,
-                lastUpdated: formInstance.lastUpdated,
-                lastUpdatedBy: formInstance.lastUpdatedByUser,
-                historyEntries: []
-            }; */
+    public async getFullReport(formId?: string, uniqueIdentifier?: string): Promise<any> {
+        if (!formId && !uniqueIdentifier) {
+            throw new Error("A form id or unique identifier is required to fetch data.")
+        }
+
+        return this.ethosClientService.getReportByIdentifier({ id: parseInt(formId!), uniqueIdentifier: uniqueIdentifier });
     }
 
     public async searchReport(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {

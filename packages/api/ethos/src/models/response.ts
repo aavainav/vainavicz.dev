@@ -1,3 +1,10 @@
+/** Defines the response error level. */
+export enum ResponseErrorLevel {
+    critical = 1,
+    warning = 2,
+    information = 3
+}
+
 /** Enum representing possible response messages from the API. */
 export enum ResponseMessage {
     /** An error occurred during the API request. */
@@ -20,6 +27,11 @@ export enum ResponseStatus {
     operationFailed = 4
 }
 
+export interface IResponseError {
+    readonly level: ResponseErrorLevel;
+    readonly errorDescription: string;
+}
+
 /** The structure of an Ethos API response. */
 export interface IEthosResponse<TPayload> {
     /** The HTTP status code of the API response. */
@@ -29,11 +41,11 @@ export interface IEthosResponse<TPayload> {
     /** The result of the API request, if successful. */
     readonly payload?: TPayload;
     /** Error message(s), if the API request was not successful. */
-    readonly errors?: string[];
+    readonly errors?: Array<IResponseError>;
 }
 
 /** Create a new Ethos API response object. */
-export function createResponse<TPayload>(status: number, message: ResponseMessage, payload?: TPayload, errors?: string[]): IEthosResponse<TPayload> {
+export function createResponse<TPayload>(status: number, message: ResponseMessage, payload?: TPayload, errors?: Array<IResponseError>): IEthosResponse<TPayload> {
     return {
         status,
         message,

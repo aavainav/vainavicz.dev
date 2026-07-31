@@ -3,118 +3,50 @@ import { useParams } from "react-router";
 
 import { useService } from "@common/react";
 import { IAsyncOperation, CAsyncLoader } from "@common/ui/dist/components/async-loader";
+import { CIcon } from "@common/ui/dist/components/icon";
 
 import { IReportService } from "../services/report";
-import { IReport } from "../models";
 import ReportDetails from "./details";
-//import { getStateFromOri } from "../utils/ori";
+import { isNumeric } from "../utils/number";
+import { isGuid } from "../utils/guid";
+import { IToastService } from "@support/workbench";
+
 
 type IReportParams = {
     readonly id: string;
 }
 
-function loadReportDetails(id: string, client: IReportService): IAsyncOperation<any> {
+function loadReportDetails(id: string, reportService: IReportService, toastService: IToastService): IAsyncOperation<any> {
     return async () => {
-        //const response = await client.getFullReport();
+        const response = await reportService.getFullReport(id);
 
-        const report: IReport = {
-                id: "1",
-                reportId: 1,
-                uniqueIdentifier: "1",
-                configurationId: 1,
-                type: "1",
-                agencyOri: "1",
-                version: 1,
-                status: 1,
-                authorId: 1,
-                isSupplement: false,
-                parentInstanceId: undefined,
-                additionalInfo: "1",
-                serverMetadata: "1",
-                data: undefined,
-                created: "1",
-                createdBy: {
-                        additionalInfo: {
-                            isNotifyNewReleased: true,
-                            subscribeToNotificationEmails: true
-                        },
-                        agency: {
-                            additionalInfo: { hideHistoricNCICResponses: true },
-                            address1: "",
-                            address2: "",
-                            applicationId: 20,
-                            city: "Charleston",
-                            name: "South Carolina Police Department",
-                            ori: "SC3999999",
-                            state: "SC",
-                            userCount: 0,
-                            zip: ""
-                        },
-                        disabled: false,
-                        email: "auto@gmail.com",
-                        externalUserId: "LexisNexisSupport",
-                        firstName: "Automation",
-                        fullName: "Automation User 123",
-                        id: 0,
-                        lastName: "User 123",
-                        officerId: "0000-0000",
-                        phone: "(123) 123-4567",
-                        userName: "LexisNexisSupport"
-                    },
-                lastUpdated: "1",
-                lastUpdatedBy: {
-                        additionalInfo: {
-                            isNotifyNewReleased: true,
-                            subscribeToNotificationEmails: true
-                        },
-                        agency: {
-                            additionalInfo: { hideHistoricNCICResponses: true },
-                            address1: "",
-                            address2: "",
-                            applicationId: 20,
-                            city: "Charleston",
-                            name: "South Carolina Police Department",
-                            ori: "SC3999999",
-                            state: "SC",
-                            userCount: 0,
-                            zip: ""
-                        },
-                        disabled: false,
-                        email: "auto@gmail.com",
-                        externalUserId: "LexisNexisSupport",
-                        firstName: "Automation",
-                        fullName: "Automation User 123",
-                        id: 0,
-                        lastName: "User 123",
-                        officerId: "0000-0000",
-                        phone: "(123) 123-4567",
-                        userName: "LexisNexisSupport"
-                    },
-                historyEntries: []
-            };
+        if (!response.success && response.error) {
+            toastService.showToast({ type: "danger", message: `There was an issue fetching the data from ethos: ${response.error}` });
+        }
 
-        return report;
+        return response.result;
     };
 }
 
 export default function ReportLoader(): React.JSX.Element | null {
     const { id } = useParams<IReportParams>();
     const reportService: IReportService = useService<IReportService>(IReportService);
+    const toastService: IToastService = useService<IToastService>(IToastService);
 
-    // TODO: return a search component if the route doesn't include an id OR just return a message saying report id is required in the url?
-    if (!id) {
-        return (<p>A report identifier is required to search through the url, e.g `/report/1234`</p>);
+    if (!id || (!isNumeric(id) && !isGuid(id))) {
+        return (
+            <div className="d-flex border p-4 justify-content-center">
+                <span className="d-flex align-items-center text-muted fst-italic">
+                    <span className="me-4"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
+                    The form instance id or the client unique identifier is required to search for a report.
+                </span>
+            </div>
+        );
     }
 
     return (
-        <CAsyncLoader op={loadReportDetails(id, reportService)} inject>
-            {(reports) => {
-                if (Array.isArray(reports) && reports.length > 1) {
-                    return <ReportDetails />;
-                }
-
-                return <ReportDetails />;
-            }}
+        <CAsyncLoader op={loadReportDetails(id, reportService, toastService)} inject>
+            {(_reports) => { return <ReportDetails />; }}
         </CAsyncLoader>
     );
 }

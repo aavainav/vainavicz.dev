@@ -96,26 +96,26 @@ export class EthosClientService implements IEthosClientService {
 
         if (data) return { success: true, result: data };
         
-        // TODO: The user session should be set, but look into seeing if I should handle undefined.
         const userSession = this.sessionService.currentSession;
 
-        if (!userSession) throw new Error("A user session is required in order to make api calls.")
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
 
-        // TODO: figure out way to not have to pass in the base info for each request.
         const response = await this.clientService.getFormInstance({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
             agencyori: userSession.agencyOri,
             payload: {
+                // id needs to be set, otherwise this call will error on the ethos side.
+                id: 0,
                 formId: id,
-                formUniqueIdentifier: uniqueIdentifier,
+                formUniqueIdentifier: uniqueIdentifier ?? "",
                 // TODO: handle attachments
                 includeAttachments: false
             }
         });
 
         if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors.join(" ") };
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
@@ -136,11 +136,14 @@ export class EthosClientService implements IEthosClientService {
 
         if (data) return { success: true, result: data };
 
-        // TODO: figure out way to not have to pass in the base info for each request.
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
         const response = await this.clientService.getReportHistory({ 
-            userId: 3,
-            applicationId: 20,
-            agencyori: "SC3999999",
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
             payload: {
                 formInstanceId: id,
                 showErrors: false
@@ -148,7 +151,7 @@ export class EthosClientService implements IEthosClientService {
         });
 
         if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors.join(" ") }
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" }
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
@@ -167,7 +170,7 @@ export class EthosClientService implements IEthosClientService {
 
         if (response.loginStatus === LoginStatus.error && response.errors && response.errors.length > 0) {
             // TODO: the error message from ethos isn't user friendly.
-            return { success: false, error: response.errors[0].errorDescription }
+            return { success: false, error: response.errors[0] && response.errors[0].errorDescription }
         }
 
         return { success: true, result: response }
@@ -185,12 +188,13 @@ export class EthosClientService implements IEthosClientService {
     }
 
     public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
-        // TODO: figure out way to not have to pass in the base info for each request.
-        // TODO: add login implementation to get user session details.
+        const userSession = this.sessionService.currentSession;
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
         const response = await this.clientService.findAReportSearch({ 
-            userId: 8,
-            applicationId: 20,
-            agencyori: "SC3999999",
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
             payload: {
                 onlyShowLockedReports: false,
                 reportIdentifier: reportIdentifier,
@@ -199,7 +203,7 @@ export class EthosClientService implements IEthosClientService {
         });
 
         if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors.join(" ") };
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
