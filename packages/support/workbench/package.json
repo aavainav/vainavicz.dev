@@ -15,6 +15,7 @@
     "dependencies": {
         "@api/ethos": "1.0.0",
         "@api/scion": "1.0.0",
+        "@api/scutties": "1.0.0",
         "@common/event-emitter": "1.0.0",
         "@common/jwt": "1.0.0",
         "@common/model": "1.0.0",

@@ -29,7 +29,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
             <COffCanvasContext.Provider value={{ showOffCanvas: showAuditHistory, hideOffCanvas: hideAuditHistory }}>
                 <AuditHistory reportId={report.id} />
             </COffCanvasContext.Provider>
-            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos." borderVisibility="visible">
+            <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
                 <CTooltip text="View audit history">
                     <CButton id="page-header-audit-history__button" type="button" variant="outline-primary" onClick={toggleAuditHistory}>
                         <CIcon icon="clock-history" />
@@ -39,7 +39,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
             <CPageContent>
                 <CCard>
                     <CCard.Header>
-                        <h5>Author Info</h5>
+                        <h5 className="m-0">Author Info</h5>
                     </CCard.Header>
                     <CCard.Body>
                         <CGrid>
@@ -53,7 +53,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 </CCard>
                 <CCard>
                     <CCard.Header>
-                        <h5>Report Details</h5>
+                        <h5 className="m-0">Report Details</h5>
                     </CCard.Header>
                     <CCard.Body>
                         <CGrid>
@@ -77,7 +77,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 </CCard>
                 <CCard>
                     <CCard.Header>
-                        <h5>Workflow</h5>
+                        <h5 className="m-0">Workflow</h5>
                     </CCard.Header>
                     <CCard.Body>
                         <CGrid>
@@ -91,7 +91,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                 </CCard>
                 <CCard>
                     <CCard.Header>
-                        <h5>Serialized Data</h5>
+                        <h5 className="m-0">Serialized Data</h5>
                     </CCard.Header>
                     <CCard.Body>
                         <CGrid>

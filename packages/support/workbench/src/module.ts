@@ -3,6 +3,7 @@ import { RouterProvider } from "react-router";
 
 import { IClientType, ClientFactory } from "@api/core";
 import { EthosModule } from "@api/ethos";
+import { ScuttiesModule } from "@api/scutties";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
@@ -71,7 +72,8 @@ export class WorkbenchModule implements IModule {
     readonly dependencies = [
         EthosModule,
         ReactModule,
-        ReactRouterModule
+        ReactRouterModule,
+        ScuttiesModule
     ];
 
     initialize(init: IModuleInitializer): void {

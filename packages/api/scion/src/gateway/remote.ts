@@ -21,6 +21,7 @@ export interface IScionRemoteGatewayClient {
 export class ScionRequestClient extends RequestClient implements IScionRemoteGatewayClient {
     async extract(request: IExecuteRequest): Promise<IExecuteResponse> {
         return this.invokeRequest<IExecuteResponse>({
+            requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Ticket/Extract`,
             data: { request },
@@ -31,6 +32,7 @@ export class ScionRequestClient extends RequestClient implements IScionRemoteGat
 
     async search(request: ISearchRequest): Promise<ISearchResponse> {
         return this.invokeRequest<ISearchResponse>({
+            requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Ticket/Search`,
             data: { request },

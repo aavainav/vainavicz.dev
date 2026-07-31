@@ -3,7 +3,7 @@ import { createService, Transient } from "@shrub/core";
 
 export const IScuttiesClientService = createService<IScuttiesClientService>("workbench-scutties-client-service");
 
-/** SCUTTIES still uses soap for their endpoint so we need to use ethos backend to make the calls for us. */
+/** SCUTTIES still uses soap for their endpoint so we need to use the ethos backend to make the calls for us. */
 export interface IScuttiesClientService {
     /** Gets the report status at SCUTTIES. */
     getReportStatus(id: string): Promise<IEthosResponse<any>>;
