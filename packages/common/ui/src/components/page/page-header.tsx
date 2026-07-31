@@ -1,4 +1,5 @@
 import * as React from "react";
+import { buildClasses } from "../../utils/class-names";
 
 export type PageHeaderBorderVisibility = "hidden" | "visible" | "auto";
 
@@ -9,19 +10,35 @@ export interface ICPageHeaderProps {
 }
 
 export const CPageHeader = ({ title, subtitle, borderVisibility = "auto", children }: React.PropsWithChildren<ICPageHeaderProps>): React.JSX.Element => {
-    const childrenArray = children ? React.Children.toArray(children) : [];
-
-    if (subtitle) {
-        childrenArray.unshift(<div key="page-header-subtitle" className="c-page__header__subtitle"><h5>{subtitle}</h5></div>);
-    }
-
-    if (title) {
-        childrenArray.unshift(<div key="page-header-title" className="c-page__header__title"><h2>{title}</h2></div>);
-    }
-
     return (
-        <div className={`c-page__header ${borderVisibility === "visible" ? "border" : ""}`}>
-            {childrenArray}
+        <div className={
+            buildClasses(
+                "c-page__header", 
+                "d-flex",
+                "align-items-center",
+                "justify-content-between",
+                "mt-4",
+                "mb-4",
+                `${borderVisibility === "visible" ? "border-bottom" : ""}`
+            )
+        }>
+            <div>
+                {title && (
+                    <div className="c-page-header__title">
+                        <h2 className="fw-bold text-secondary">{title}</h2>
+                    </div>
+                )}
+                
+                {subtitle && (
+                    <div className="c-page-header__subtitle">
+                        <small className="fst-italic">{subtitle}</small>
+                    </div>
+                )}
+            </div>
+
+            <div className="c-page-header__actions">
+                {children}
+            </div>
         </div>
     );
 }

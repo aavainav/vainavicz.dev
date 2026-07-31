@@ -19,23 +19,19 @@ interface IEthosTabProps extends ICPaneContentProps<IReport> {
 
 /** Defines the ethos tab in the nav tab. */
 export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element {
-/*     const [model] = useState<EthosTabModel>(EthosTabModel.create({ 
-        name: report.agencyOri
-    })); */
+    const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
 
-    const [_showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
-
-    const showAuditHistory = (): void => setShowAuditHistory(true);
+    const toggleAuditHistory = (): void => setShowAuditHistory(!showAuditHistory);
     const hideAuditHistory = (): void => setShowAuditHistory(false);
 
     return (
         <CPage>
-            <COffCanvasContext.Provider value={{ showOffCanvas: _showAuditHistory, hideOffCanvas: hideAuditHistory }}>
+            <COffCanvasContext.Provider value={{ showOffCanvas: showAuditHistory, hideOffCanvas: hideAuditHistory }}>
                 <AuditHistory reportId={report.id} />
             </COffCanvasContext.Provider>
-            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
+            <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos." borderVisibility="visible">
                 <CTooltip text="View audit history">
-                    <CButton id="page-header-audit-history__button" type="button" variant="primary" onClick={showAuditHistory}>
+                    <CButton id="page-header-audit-history__button" type="button" variant="outline-primary" onClick={toggleAuditHistory}>
                         <CIcon icon="clock-history" />
                     </CButton>
                 </CTooltip>

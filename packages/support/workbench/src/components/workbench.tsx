@@ -95,7 +95,7 @@ export default function Workbench(): React.JSX.Element {
                         return <Sidebar.Item key={index} item={item} />
                     })}
                 </Sidebar>
-                <div className="container-fluid">
+                <div className="container-fluid overflow-y-auto">
                     <Toolbar />
                     <Outlet />
                 </div>

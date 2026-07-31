@@ -1,7 +1,8 @@
 import { IServiceCollection } from "@shrub/core";
-import client, { IRequestClient, RequestError, RequestErrorCode } from "@api/core";
+import client, { IRequestClient } from "@api/core";
 import { remoteEthosClientFactory, IEthosRemoteGatewayClient } from "@api/ethos";
 
+import { useAuthentication } from "./interceptors/authentication";
 import { IWorkbenchConfiguration } from "./module";
 import { IWorkbenchOptions } from "./options";
 import { ISessionService } from "./services";
@@ -16,27 +17,6 @@ function createRequestClient(services: IServiceCollection): IRequestClient {
     return {
         ...client,
         request: options => client.request(options)
-            .use((context) => {
-                if (!context.request.options.requireAuthentication) {
-                    context.next();
-                    return;
-                }
-
-                const currentSession = sessionService.currentSession;
-                if (!currentSession) {
-                    context.reject(new RequestError({ 
-                        code: RequestErrorCode.clientError, 
-                        message: "A current session is required in order to send an authorized api request.",
-                        request: context.request 
-                    }));
-                    
-                    return;
-                }
-
-                context.next({
-                    ...context,
-                    request: context.request.withHeader("Authorization", `Bearer ${currentSession.accessToken}`)
-                });
-            })
+            .use((context) => useAuthentication(context, sessionService))
     };
 }
