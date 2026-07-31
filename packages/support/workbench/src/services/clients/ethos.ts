@@ -21,7 +21,7 @@ export interface IEthosClientService {
     /** Gets a report from the client unique identifier. */
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
-    getReportHistory: (id: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Log into the ethos system. */
     login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
     /** Log out of the ethos system. Note: we set undefined for the result because ethos returns nothing when logging out. */
@@ -131,8 +131,8 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`};
     }
 
-    public async getReportHistory(id: number): Promise<IGetResult<Array<IReportHistory>>> {
-        const key = `${id}__report-history`;
+    public async getReportHistory(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
+        const key = `${reportId}__report-history`;
         const data = this.cacheService.tryGet<Array<IReportHistory>>(key);
 
         if (data) return { success: true, result: data };
@@ -146,7 +146,7 @@ export class EthosClientService implements IEthosClientService {
             applicationId: userSession.applicationId,
             agencyori: userSession.agencyOri,
             payload: {
-                formInstanceId: id,
+                formInstanceId: reportId,
                 showErrors: false
             }
         });
@@ -163,7 +163,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: true, result: histories };
         }
 
-        return { success: false, error: `Could not fetch the report history for report id: ${id}`};
+        return { success: false, error: `Could not fetch the report history for report id: ${reportId}`};
     }
 
     public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {

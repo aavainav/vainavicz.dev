@@ -40,6 +40,8 @@ interface ICButtonProps {
     readonly disabled?: boolean;
     /** The button on click handler. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+    /** The key board button press event handler. */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
 }
 
 /** Defines the button component. */
@@ -51,7 +53,9 @@ export default function CButton({
     variant = "primary", 
     type = "button", 
     children,
-    onClick }: React.PropsWithChildren<ICButtonProps>): React.JSX.Element {
+    onClick,
+    onKeyDown
+}: React.PropsWithChildren<ICButtonProps>): React.JSX.Element {
 
     return (
         <button
@@ -65,9 +69,10 @@ export default function CButton({
                 disabled ? "disabled" : "",
                 block ? "w-100" : ""
             )}
+            disabled={disabled}
             onClick={onClick}
-            disabled={disabled}>
-
+            onKeyDown={onKeyDown}
+        >
             {children}
         </button>
     );

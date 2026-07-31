@@ -31,7 +31,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
     return (
         <CPage>
             <COffCanvasContext.Provider value={{ showOffCanvas: _showAuditHistory, hideOffCanvas: hideAuditHistory }}>
-                <AuditHistory entries={report.historyEntries} />
+                <AuditHistory reportId={report.id} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for supporting reports related to Ethos.">
                 <CTooltip text="View audit history">

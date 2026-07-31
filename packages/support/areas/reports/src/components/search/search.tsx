@@ -82,6 +82,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                 </CFormFieldGroup>
                 <CButton 
                     id="report-search__submit"
+                    disabled={isLoading}
                     type="submit"
                     variant="outline-secondary"
                     onClick={onSubmit}
