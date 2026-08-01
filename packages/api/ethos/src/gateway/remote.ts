@@ -6,7 +6,7 @@ import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models
 import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
-import { IGetReportHistoryRequest, IGetReportHistoryResponse } from "../models/report-history";
+import { IGetReportHistoryRequest, IReportHistory } from "../models/report-history";
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
@@ -25,7 +25,7 @@ export interface IEthosRemoteGatewayClient {
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Get the specified report history. */
-    getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<IGetReportHistoryResponse>>;
+    getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
     /** Login to the ethos system. */
     login: (request: ILoginRequest) => Promise<ILoginResponse>;
     /** Notify the ethos system of a logout. */
@@ -71,8 +71,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getReportHistory(request: IEthosRequest<IGetReportHistoryRequest>): Promise<IEthosResponse<IGetReportHistoryResponse>> {
-        return this.invokeRequest<IEthosResponse<IGetReportHistoryResponse>>({
+    async getReportHistory(request: IEthosRequest<IGetReportHistoryRequest>): Promise<IEthosResponse<Array<IReportHistory>>> {
+        return this.invokeRequest<IEthosResponse<Array<IReportHistory>>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,

@@ -155,7 +155,7 @@ export class EthosClientService implements IEthosClientService {
 
         if (response.status === ResponseStatus.success && response.payload) {
             // TODO: make the duration configurable.
-            const histories = response.payload.reportHistories;
+            const histories = response.payload;
             this.cacheService.set<Array<IReportHistory>>(key, histories, 60 * 1000);
 
             return { success: true, result: histories };
