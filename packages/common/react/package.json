@@ -13,8 +13,6 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "@shrub/core": "0.5.91",
-        "react": "19.2.7",
-        "react-dom": "19.2.7"
+        "@shrub/core": "0.5.91"
     }
 }

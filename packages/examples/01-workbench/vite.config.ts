@@ -19,6 +19,8 @@ export default defineConfig({
             }
         }
     },
+    // The server configuration is set to run on port 3001. This is required in order for api calls to work properly.
+    // The ethos api is configured to only allow requests from localhost:3001, so the dev server must run on that port.
     server: {
         port: 3001,
         strictPort: true, 

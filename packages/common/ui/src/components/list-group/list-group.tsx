@@ -22,9 +22,9 @@ export default function CListGroup({ type = "none", children }: React.PropsWithC
     };
 
     return (
-        <div className={`list-group ${getListGroupTypeClass(type)}`}>
+        <ul className={`list-group ${getListGroupTypeClass(type)}`}>
             {children}
-        </div>
+        </ul>
     );
 }
 
