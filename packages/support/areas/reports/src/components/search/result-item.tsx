@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { ISearchReport, ReportStatus } from "@api/ethos";
+import { ISearchReport } from "@api/ethos";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
@@ -9,17 +9,18 @@ interface IReportSearchResultItemProps {
     readonly item: ISearchReport;
 }
 
-function getReportStatusIcon(status: ReportStatus): string {
-    const icons: Record<ReportStatus, string> = {
-        [ReportStatus.draft]: "pen",
-        [ReportStatus.inProgress]: "hourglass-split",
-        [ReportStatus.approved]: "clipboard-check",
-        [ReportStatus.rejected]: "clipboard2-x",
-        [ReportStatus.accepted]: "check-circle",
-        [ReportStatus.inReview]: "times-circle",
-        [ReportStatus.archived]: "archive",
-        [ReportStatus.voided]: "ban",
-        [ReportStatus.issued]: "file-earmark-check",
+/** Gets the appropriate icon for the items status, if no status is found, return a question mark. */
+function getReportStatusIcon(status: string): string {
+    const icons: Record<string, string> = {
+        ["Draft"]: "pen",
+        ["InProgress"]: "hourglass-split",
+        ["Approved"]: "clipboard-check",
+        ["Rejected"]: "clipboard2-x",
+        ["Accepted"]: "check-circle",
+        ["InReview"]: "times-circle",
+        ["Archived"]: "archive",
+        ["Coided"]: "ban",
+        ["Issued"]: "file-earmark-check",
     };
 
     return icons[status] || "question-circle";
@@ -31,7 +32,7 @@ export default function ReportSearchResultItem({ item }: IReportSearchResultItem
         <div className="report-search-item d-flex align-items-center">
             <div className="me-4 text-muted">
                 <CTooltip text={`Status: ${item.status}`} placement="top">
-                    <CIcon icon={getReportStatusIcon(item.status)} />
+                    <CIcon icon={getReportStatusIcon(item.status)} size="sm" />
                 </CTooltip>
             </div>
             <div className="d-flex align-items-center justify-content-between w-100">
@@ -42,7 +43,7 @@ export default function ReportSearchResultItem({ item }: IReportSearchResultItem
                 </div>
                 <CTooltip text="View" placement="top">
                     <NavLink to={`/report/${getStateAbbreviation(item.incidentState)}/${item.formId}`}>
-                        <CIcon icon="chevron-right" />
+                        <CIcon icon="chevron-right" size="sm" />
                     </NavLink>
                 </CTooltip>
             </div>

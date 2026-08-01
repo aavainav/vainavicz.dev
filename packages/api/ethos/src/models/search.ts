@@ -1,5 +1,3 @@
-import { ReportStatus } from "./report-status";
-
 export interface IFindAReportSearchRequest {
     /** An indicator to return the results of only locked reports. */
     readonly onlyShowLockedReports: boolean;
@@ -44,5 +42,5 @@ export interface ISearchReport {
     /** The identifier of the report. */
     readonly reportIdentifier: string;
     /** The status of the report. */
-    readonly status: ReportStatus;
+    readonly status: string;
 }
