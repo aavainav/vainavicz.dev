@@ -31,8 +31,7 @@ export interface IEthosClientService {
 }
 
 export interface IGetReportByIdentifierOptions {
-    readonly id?: number | never;
-    readonly uniqueIdentifier?: string | never;
+    readonly uniqueIdentifier: string;
 }
 
 export interface IGetResult<TResult> {
@@ -89,7 +88,7 @@ export class EthosClientService implements IEthosClientService {
     }
 
     public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IFormInstance>> {
-        const { id, uniqueIdentifier } = options;
+        const { uniqueIdentifier } = options;
 
         const key = `${uniqueIdentifier}__form-instance-data`;
         const data = this.cacheService.tryGet<IFormInstance>(key);
@@ -107,8 +106,7 @@ export class EthosClientService implements IEthosClientService {
             payload: {
                 // id needs to be set, otherwise this call will error on the ethos side.
                 id: 0,
-                // TODO: these two need default values, do it here?
-                formId: id ?? 0,
+                formId: 0,
                 formUniqueIdentifier: uniqueIdentifier ?? "",
                 // TODO: handle attachments
                 includeAttachments: false
@@ -128,7 +126,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: true, result: formInstance };
         }
 
-        return { success: false, error: `Could not fetch report data for report id: ${id ? id : uniqueIdentifier}`};
+        return { success: false, error: `Could not fetch report data for report id: ${uniqueIdentifier}`};
     }
 
     public async getReportHistory(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {

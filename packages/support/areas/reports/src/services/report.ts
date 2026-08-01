@@ -6,7 +6,7 @@ export const IReportService = createService<IReportService>("area-report-service
 
 export interface IReportService {
     /** Gets the form instance (report) info from the ethos system. */
-    getReport: (reportId?: string, uniqueIdentifier?: string) => Promise<IGetResult<IFormInstance>>;
+    getReportByIdentifier: (uniqueIdentifier: string) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
     getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Searches for a report based on the provided report identifier. */
@@ -19,12 +19,8 @@ export class ReportService implements IReportService {
         @IEthosClientService private readonly ethosClientService: IEthosClientService) {
     }
 
-    public async getReport(reportId?: string, uniqueIdentifier?: string): Promise<IGetResult<IFormInstance>> {
-        if (!reportId && !uniqueIdentifier) {
-            throw new Error("A form id or unique identifier is required to fetch data.")
-        }
-
-        return this.ethosClientService.getReportByIdentifier({ id: parseInt(reportId!), uniqueIdentifier: uniqueIdentifier });
+    public async getReportByIdentifier(uniqueIdentifier: string): Promise<IGetResult<IFormInstance>> {
+        return this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
     }
 
     public async getReportHistory(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
