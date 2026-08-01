@@ -1,15 +1,37 @@
 import React from "react";
 
+import { CCard } from "@common/ui/dist/components/card";
+import { CGrid } from "@common/ui/dist/components/grid";
+import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-export default function ScionTab(): React.JSX.Element {
+import { IReport } from "../../../models";
+
+interface IScionTabProps extends ICPaneContentProps<IReport> {
+}
+
+
+export default function ScionTab({ report }: IScionTabProps): React.JSX.Element {
     return (
         <CPage>
-            <CPageHeader title="South Carolina" subtitle="Use this for SC related stuff" />
+            <CPageHeader title="Scion" subtitle="This tab is for Scion related report information." />
             <CPageContent>
-                // TODO: implement scion page.
+                <CCard>
+                    <CCard.Header>
+                        <h5 className="m-0">Status</h5>
+                    </CCard.Header>
+                    <CCard.Body>
+                        <CGrid>
+                            <CGrid.Row>
+                                <CGrid.Column><h6>Current Status: </h6><small>{report.authorUser.id}</small></CGrid.Column>
+                                <CGrid.Column></CGrid.Column>
+                                <CGrid.Column></CGrid.Column>
+                            </CGrid.Row>
+                        </CGrid>
+                    </CCard.Body>
+                </CCard>
             </CPageContent>
         </CPage>
     );
