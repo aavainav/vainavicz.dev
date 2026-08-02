@@ -19,7 +19,7 @@ export class TicketNumberModule implements IModule {
         workbench.registerArea({
             name: "ticket-numbers",
             menu: {
-                icon: "buildings",
+                icon: "123",
                 title: "Ticket Numbers",
                 subtitle: "View agency ticket numbers",
                 route: {

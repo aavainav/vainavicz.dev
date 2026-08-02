@@ -3,9 +3,7 @@ import { verifyToken } from "@common/jwt";
 
 import { INavigationService, ISessionService } from "../services";
 
-/**
- * An authorization interceptor that will check the session token before the request is sent.
- */
+/** An authorization interceptor that will check the session token before the request is sent. */
 export async function useAuthorization(context: IRequestInterceptorContext, navigationService: INavigationService, sessionService: ISessionService) {
     if (!context.request.options.requireAuthentication) {
         context.next();

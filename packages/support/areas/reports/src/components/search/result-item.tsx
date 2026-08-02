@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import { ISearchReport } from "@api/ethos";
+import { CGrid } from "@common/ui/dist/components/grid";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
@@ -36,11 +37,32 @@ export default function ReportSearchResultItem({ item }: IReportSearchResultItem
                 </CTooltip>
             </div>
             <div className="d-flex align-items-center justify-content-between w-100">
-                <div>
-                    <span>{item.reportIdentifier}</span>
-                    <span>{item.incidentStreet}</span>
-                    <span>{item.incidentCity}</span>
-                </div>
+                <CGrid>
+                    <CGrid.Row>
+                        <CGrid.Column>
+                            <h6>Author</h6>
+                            <span>{item.author}</span>
+                        </CGrid.Column>
+                        <CGrid.Column>
+                            <h6>Report Identifier</h6>
+                            <span>{item.reportIdentifier}</span>
+                            <span>{item.formId}</span>
+                            <span>{item.formInstanceId}</span>
+                        </CGrid.Column>
+                        <CGrid.Column>
+                            <h6>Location</h6>
+                            <span>{item.incidentStreet}</span>
+                            <span>{`${item.incidentCity}, ${item.incidentState}`}</span>
+                            <span>{item.incidentCounty}</span>
+                        </CGrid.Column>
+                        <CGrid.Column>
+                            <h6>Location</h6>
+                            <span>{item.incidentStreet}</span>
+                            <span>{`${item.incidentCity}, ${item.incidentState}`}</span>
+                            <span>{item.incidentCounty}</span>
+                        </CGrid.Column>
+                    </CGrid.Row>
+                </CGrid>
                 <CTooltip text="View" placement="top">
                     <NavLink to={`/report/${getStateAbbreviation(item.incidentState)}/${item.formId}`}>
                         <CIcon icon="chevron-right" size="sm" />

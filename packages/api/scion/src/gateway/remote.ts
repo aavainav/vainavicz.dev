@@ -13,7 +13,7 @@ export function remoteScionClientFactory(options: IRequestClientOptions): Client
 export interface IScionRemoteGatewayClient {
     /** Extract the report with the provided master report number. */
     extract: (request: IExecuteRequest) => Promise<IExecuteResponse>; 
-    /** Search for a report based on the provided request. */
+    /** Search for a report based on the provided date range. */
     search: (request: ISearchRequest) => Promise<ISearchResponse>;
 }
 

@@ -19,7 +19,7 @@ export class QueueModule implements IModule {
         workbench.registerArea({
             name: "queues",
             menu: {
-                icon: "buildings",
+                icon: "stack",
                 title: "Queues",
                 route: {
                     path: "/queues",
