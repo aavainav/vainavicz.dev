@@ -2,8 +2,8 @@ import React from "react";
 import { IFilterable } from "../../utils/filterable";
 import { buildClasses } from "../../utils/class-names";
 
-export type InputBorderVisibility = "visible" | "hidden" | "interactive";
-export type InputType = "text" | "number" | "email" | "password" | "tel" | "date";
+export type CFormInputBorderVisibility = "visible" | "hidden" | "interactive";
+export type CFormInputType = "text" | "number" | "email" | "password" | "tel" | "date";
 
 /** An async callback that gets invoked whenever the input changes. */
 export interface IAsyncCallback<TResult = any> {
@@ -44,7 +44,7 @@ interface ICFormInputProps {
     /** The autocomplete attribute for the input element. */
     readonly autocomplete?: React.HTMLInputAutoCompleteAttribute;
     /** The visibility of the input's border. */
-    readonly borderVisibility?: InputBorderVisibility;
+    readonly borderVisibility?: CFormInputBorderVisibility;
     /** Whether the input is disabled. */
     readonly disabled?: boolean;
     /** The filter target for the input element. */
@@ -56,7 +56,7 @@ interface ICFormInputProps {
     /** Whether the placeholder text should be displayed in italics. */
     readonly placeholderItalics?: boolean;
     /** The type of the input element. */
-    readonly type?: InputType;
+    readonly type?: CFormInputType;
     /** The value of the input element. */
     readonly value?: any;
     /** The lost focus event handler for the form input. */

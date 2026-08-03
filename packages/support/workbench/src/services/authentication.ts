@@ -1,7 +1,7 @@
-import { IEthosRemoteGatewayClient, LoginStatus } from "@api/ethos";
 import { verifyToken } from "@common/jwt";
 import { createService, Transient } from "@shrub/core";
 
+import { IEthosClientService } from "./clients";
 import { ISessionService } from "./session";
 
 export const IAuthenticationService = createService<IAuthenticationService>("workbench-authentication-service");
@@ -26,19 +26,23 @@ export interface IAuthenticationResult {
 @Transient
 export class AuthenticationService implements IAuthenticationService {
     constructor(
-        @IEthosRemoteGatewayClient private readonly ethosClient: IEthosRemoteGatewayClient,
+        @IEthosClientService private readonly ethosClient: IEthosClientService, 
         @ISessionService private readonly sessionService: ISessionService) {
     }
 
     public async authenticate(options: IAuthenticationOptions): Promise<IAuthenticationResult> {
-        const response = await this.ethosClient.login({ agencyOri: options.agencyOri, userName: options.username, password: options.password });
+        const response = await this.ethosClient.login({ agencyOri: options.agencyOri, username: options.username, password: options.password });
 
-        if (response.loginStatus === LoginStatus.error) {
+        if (!response.success && response.error) {
+            return { success: false, error: response.error };
+        }
+
+        if (response.result === undefined) {
             return { success: false, error: "There was an issue authenticating with the ethos system." };
         }
 
         // Login was successful, verify and store the token in the session storage.
-        const verifyResponse = await verifyToken(response.token);
+        const verifyResponse = await verifyToken(response.result.token);
 
         if (verifyResponse.error) {
             return { success: false, error: `There was an issue verifying the jwt token: ${verifyResponse.error}` };
@@ -46,16 +50,16 @@ export class AuthenticationService implements IAuthenticationService {
         
         await this.sessionService.createSession({
             id: crypto.randomUUID(),
-            accessToken: response.token,
-            refreshToken: response.refreshToken,
-            applicationId: response.applicationId,
-            userId: response.id,
-            agencyOri: response.agency.ori,
-            email: response.email,
-            firstName: response.firstName,
+            accessToken: response.result.token,
+            refreshToken: response.result.refreshToken,
+            applicationId: response.result.applicationId,
+            userId: response.result.id,
+            agencyOri: response.result.agency.ori,
+            email: response.result.email,
+            firstName: response.result.firstName,
             middleName: "",
-            lastName: response.lastName,
-            roleIds: response.roleIds,
+            lastName: response.result.lastName,
+            roleIds: response.result.roleIds,
         });
 
         return { success: true };

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
@@ -20,28 +20,13 @@ export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): Re
     //const reportService = useService<IReportService>(IReportService);
 
     //const [reportStatus, setReportStatus] = useState<string>("");
-    //const [isLoading, setIsLoading] = useState<boolean>(true);
+    /* const [errorMessage, setErrorMessage] = useState<string>("");
+    const [hasError, setHasError] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true); */
 
     useEffect(() => {
         const getReportStatus = async () => {
-            try {
-                setIsLoading(true);
-                const response = await reportService.getReportHistory(reportId);
 
-                if (!response.success && response.error) {
-                    setErrorMessage(response.error);
-                    setHasError(true);
-
-                    return;
-                }
-
-                if (response.result) setReportHistory(response.result);
-
-            } catch (error) {
-                setErrorMessage(String(error));
-            } finally {
-                setIsLoading(false);
-            }
         };
 
         getReportStatus();

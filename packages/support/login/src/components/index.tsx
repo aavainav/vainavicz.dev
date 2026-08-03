@@ -63,7 +63,7 @@ export default function Login(): React.JSX.Element {
             <CGrid.Row fill>
                 <CGrid.Column fill>
                     <CContainer backgroundColor="white" backgroundRounded={false} fill>
-                        <div className="d-flex justify-content-center align-items-center">
+                        <div className="d-flex justify-content-center align-items-center h-100">
                             <div id="login" className="p-4">
                                 <h2>Log In</h2>
                                 <small>Welcome back! Please enter your details below.</small>
@@ -106,7 +106,7 @@ export default function Login(): React.JSX.Element {
                                     </CFormControl>
                                     <div className="mt-4">
                                         <CButton
-                                            id="login"
+                                            id="login-button"
                                             type="submit"
                                             variant="outline-secondary"
                                             disabled={isLoading}

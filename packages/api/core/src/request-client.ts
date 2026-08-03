@@ -97,7 +97,7 @@ export interface IResponse {
     readonly data: any;
 }
 
-const defaultTimeout = 10000;
+const defaultTimeout = 20000;
 
 /** Create a new request client object for creating HTTP requests. */
 export function createRequestClient(): IRequestClient {

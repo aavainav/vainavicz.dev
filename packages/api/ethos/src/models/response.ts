@@ -19,6 +19,18 @@ export enum ResponseMessage {
     success = "success"
 }
 
+/** Enum representing the possible error messages returned from ethos. */
+export enum ResponseErrorMessage {
+    /** The account is disabled web response error message. */
+    accountDisabled = "webserviceResponse.accountDisabled",
+    /* The account locked web response error message. */
+    accountLocked = "webserviceResponse.accountLocked",
+    /** Invalid login info web response error message. */
+    invalidLoginInfo = "webserviceResponse.invalidLoginInfo",
+    /** A password reset is required response error message. */
+    passwordResetRequired = "webserviceResponse.passwordResetRequired"
+}
+
 /** Defines the status returned with the response. */
 export enum ResponseStatus {
     success = 1,
@@ -30,6 +42,14 @@ export enum ResponseStatus {
 export interface IResponseError {
     readonly level: ResponseErrorLevel;
     readonly errorDescription: string;
+    readonly errorVariables?: IResponseErrorVariables;
+}
+
+export interface IResponseErrorVariables {
+    readonly errorVariables: { 
+        readonly [key: string]: string;
+        readonly accountLockoutTimeInMinutes: string; 
+    }
 }
 
 /** The structure of an Ethos API response. */

@@ -168,7 +168,6 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.login({ agencyOri: options.agencyOri, userName: options.username, password: options.password });
 
         if (response.loginStatus === LoginStatus.error && response.errors && response.errors.length > 0) {
-            // TODO: the error message from ethos isn't user friendly.
             return { success: false, error: response.errors[0] && response.errors[0].errorDescription }
         }
 

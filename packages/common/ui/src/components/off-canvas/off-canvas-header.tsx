@@ -1,14 +1,23 @@
 import * as React from "react";
 import { useCOffCanvas } from "./context";
+import { buildClasses } from "../../utils/class-names";
+
+type COffCanvasHeaderBorderVisibility = "visible" | "hidden";
 
 export interface ICOffCanvasHeaderProps {
+    /** An optional type for showing or hiding a border in the off canvas header component. Default to hidden. */
+    readonly borderVisibility?: COffCanvasHeaderBorderVisibility;
 }
 
-export const COffCanvasHeader = ({ children }: React.PropsWithChildren<ICOffCanvasHeaderProps>): React.JSX.Element => {
+export const COffCanvasHeader = ({ borderVisibility = "hidden", children }: React.PropsWithChildren<ICOffCanvasHeaderProps>): React.JSX.Element => {
      const context = useCOffCanvas();
 
     return (
-        <div className="c-offcanvas__header offcanvas-header">
+        <div className={buildClasses(
+            "c-offcanvas__header",
+            "offcanvas-header",
+            borderVisibility === "visible" ? "border-bottom" : ""
+        )}>
             {children}
             {/* TODO: convert to cbutton component */}
             <button 
