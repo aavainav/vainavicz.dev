@@ -1,8 +1,11 @@
-import { Singleton } from "@shrub/core";
+import { createService, Singleton } from "@shrub/core";
 
-import { ITabService } from "./tab";
+export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
+
+export interface IEthosTabService {
+}
 
 @Singleton
-export class EthosTabService implements ITabService {
+export class EthosTabService implements IEthosTabService {
     
 }

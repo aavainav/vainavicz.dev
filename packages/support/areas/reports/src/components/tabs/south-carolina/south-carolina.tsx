@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useService } from "@common/react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
@@ -11,26 +12,49 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { IReport, SouthCarolinaTabModel } from "../../../models";
+import { ISouthCarolinaTabService } from "../../../services/tabs";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
 }
 
 export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): React.JSX.Element {
     const [model, setModel] = useState<SouthCarolinaTabModel>(SouthCarolinaTabModel.create());
-    //const reportService = useService<IReportService>(IReportService);
+    const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
-    //const [reportStatus, setReportStatus] = useState<string>("");
-    /* const [errorMessage, setErrorMessage] = useState<string>("");
+    const [reportStatus, setReportStatus] = useState<string>("");
+    const [errorMessage, setErrorMessage] = useState<string>("");
     const [hasError, setHasError] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(true); */
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const getReportStatus = async () => {
+            try {
+                setIsLoading(true);
+                const response = await southCarolinaTabService.getReportStatus(report.uniqueIdentifier);
 
+                if (!response.success && response.error) {
+                    setErrorMessage(response.error);
+                    setHasError(true);
+
+                    return;
+                }
+
+                if (response.result) setReportStatus(response.result);
+
+            } catch (error) {
+                setErrorMessage(String(error));
+            } finally {
+                setIsLoading(false);
+            }
         };
 
         getReportStatus();
-    }, [report]);
+    }, []);
+
+    console.log(reportStatus);
+    console.log(errorMessage);
+    console.log(hasError);
+    console.log(isLoading);
 
     return (
         <CPage>

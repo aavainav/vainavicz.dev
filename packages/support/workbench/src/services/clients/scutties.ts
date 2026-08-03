@@ -1,7 +1,8 @@
-import { IGetReportStatusResponse, IScuttiesRemoteGatewayClient, ResponseStatus } from "@api/scutties";
+import { IGetReportStatusResponse, IScuttiesRemoteGatewayClient, ReportStatus, ResponseStatus } from "@api/scutties";
 import { createService, Transient } from "@shrub/core";
 
 import { ISessionService } from "../session";
+import { ICacheService } from "../cache";
 
 export const IScuttiesClientService = createService<IScuttiesClientService>("workbench-scutties-client-service");
 
@@ -26,21 +27,34 @@ export interface IUpdateReportStatusResult<TResult> extends IGetReportStatusResu
 @Transient
 export class ScuttiesClientService implements IScuttiesClientService {
     constructor(
+        @ICacheService private readonly cacheService: ICacheService,
         @IScuttiesRemoteGatewayClient private readonly clientService: IScuttiesRemoteGatewayClient,
         @ISessionService private readonly sessionService: ISessionService) {
     }
 
     public async getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>> {
+        const key = `${uniqueIdentifier}__scutties-report-status`;
+        const data = this.cacheService.tryGet<ReportStatus>(key);
+
+        if (data) return { success: true, result: { reportStatus: data, error: "" }};
+
         const userSession = this.sessionService.currentSession;
 
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
 
-        const response = await this.clientService.getReportStatus(uniqueIdentifier);
+        const response = await this.clientService.getReportStatus({ 
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            payload: uniqueIdentifier
+        });
 
         if (response.status === ResponseStatus.error) {
-            return { success: false, error: "" };
+            // For the SC api calls, the errors come from inside the payload, and not the base response model.
+            return { success: false, error: response.payload?.error };
         }
-
+        
+        if (response.payload) this.cacheService.set<ReportStatus>(key, response.payload?.reportStatus );
         return { success: true, result: response.payload };
     }
     

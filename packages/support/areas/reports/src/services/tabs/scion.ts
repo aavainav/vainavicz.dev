@@ -1,8 +1,12 @@
-import { Singleton } from "@shrub/core";
+import { createService, Singleton } from "@shrub/core";
 
-import { ITabService } from "./tab";
+export const IScionTabService = createService<IScionTabService>("area-report-scion-tab-service");
+
+export interface IScionTabService {
+}
+
 
 @Singleton
-export class ScionTabService implements ITabService {
+export class ScionTabService implements IScionTabService {
 
 }

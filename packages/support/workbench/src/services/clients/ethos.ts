@@ -121,7 +121,7 @@ export class EthosClientService implements IEthosClientService {
             // TODO: handle attachments.
             const formInstance = response.payload.formInstance;
             // TODO: make the duration configurable.
-            this.cacheService.set<IFormInstance>(key, formInstance, 60 * 1000);
+            this.cacheService.set<IFormInstance>(key, formInstance);
 
             return { success: true, result: formInstance };
         }
@@ -156,7 +156,7 @@ export class EthosClientService implements IEthosClientService {
         if (response.status === ResponseStatus.success && response.payload) {
             // TODO: make the duration configurable.
             const histories = response.payload;
-            this.cacheService.set<Array<IReportHistory>>(key, histories, 60 * 1000);
+            this.cacheService.set<Array<IReportHistory>>(key, histories);
 
             return { success: true, result: histories };
         }

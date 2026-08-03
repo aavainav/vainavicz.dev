@@ -2,10 +2,11 @@ import { createService, Singleton } from "@shrub/core";
 
 export const ICacheService = createService<ICacheService>("workbench-cache-service");
 
+/** Defines the cache service that handles caching data in memory. */
 export interface ICacheService {
     /** Retrieves a cached item by its key. */
     get<T>(key: string): T;
-    /** Stores an item in the cache with an optional duration. */
+    /** Stores an item in the cache with an optional duration. Default the duration to 5 minutes. */
     set<T>(key: string, value: T, duration?: number): void;
     /** Removes an item from the cache by its key. */
     remove(key: string): void;
@@ -40,7 +41,7 @@ export class CacheService implements ICacheService {
     }
 
     set<T>(key: string, value: T, duration?: number): void {
-        const expiration = Date.now() + (duration ?? 0);
+        const expiration = Date.now() + (duration ?? 5 * 60 * 1000);
         this.cache.set(key, { value, expiration });
     }
 

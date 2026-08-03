@@ -4,6 +4,14 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportService, ReportService } from "./services/report";
+import { 
+    IEthosTabService, 
+    IScionTabService, 
+    ISouthCarolinaTabService, 
+    EthosTabService,
+    ScionTabService,
+    SouthCarolinaTabService
+} from "./services/tabs";
 
 export class ReportModule implements IModule {
     readonly name = "report";
@@ -16,6 +24,11 @@ export class ReportModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IReportService, ReportService>(IReportService, ReportService);
+
+        // register tab services
+        registration.register<IEthosTabService, EthosTabService>(IEthosTabService, EthosTabService);
+        registration.register<IScionTabService, ScionTabService>(IScionTabService, ScionTabService);
+        registration.register<ISouthCarolinaTabService, SouthCarolinaTabService>(ISouthCarolinaTabService, SouthCarolinaTabService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {

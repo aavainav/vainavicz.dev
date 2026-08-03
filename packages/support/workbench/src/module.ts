@@ -24,6 +24,7 @@ import {
     INavigationRegistrationService, 
     INavigationService, 
     IScionClientService, 
+    IScuttiesClientService,
     ISessionManager, 
     ISessionService,
     IToastService, 
@@ -40,6 +41,7 @@ import {
     ModalService,
     NavigationService,
     ScionClientService,
+    ScuttiesClientService,
     SessionManager,
     SessionService,
     ToastService
@@ -99,6 +101,7 @@ export class WorkbenchModule implements IModule {
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
         registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
+        registration.register<IScuttiesClientService, ScuttiesClientService>(IScuttiesClientService, ScuttiesClientService);
         registration.register<ISessionService, SessionService>(ISessionService, SessionService);
         registration.register<IToastService, ToastService>(IToastService, ToastService);
 

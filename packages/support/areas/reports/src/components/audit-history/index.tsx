@@ -44,7 +44,7 @@ export default function AuditHistory({ reportId }: IAuditHistoryProps): React.JS
         };
 
         getReportHistory();
-    }, [reportId]);
+    }, []);
 
     if (hasError) {
         return (
