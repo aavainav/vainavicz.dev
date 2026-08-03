@@ -1,24 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 
+import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
+import { CFormControl } from "@common/ui/dist/components/form-control";
+import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-import { IReport } from "../../../models";
+import { IReport, SouthCarolinaTabModel } from "../../../models";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<IReport> {
 }
 
 export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): React.JSX.Element {
+    const [model, setModel] = useState<SouthCarolinaTabModel>(SouthCarolinaTabModel.create());
     //const reportService = useService<IReportService>(IReportService);
 
     //const [reportStatus, setReportStatus] = useState<string>("");
     //const [isLoading, setIsLoading] = useState<boolean>(true);
 
-    /* useEffect(() => {
+    useEffect(() => {
         const getReportStatus = async () => {
             try {
                 setIsLoading(true);
@@ -41,22 +45,42 @@ export default function SouthCarolinaTab({ report }: ISouthCarolinaTabProps): Re
         };
 
         getReportStatus();
-    }, [report]); */
+    }, [report]);
 
     return (
         <CPage>
-            <CPageHeader title="South Carolina" subtitle="This tab is for South Carolina related report information." borderVisibility="visible" />
+            <CPageHeader title="South Carolina" subtitle="This tab is for South Carolina related report information." borderVisibility="visible">
+                <CButton 
+                    id="page-header-save__button" 
+                    disabled={model.isNew()}
+                    type="button" 
+                    variant="outline-primary" 
+                    onClick={() => {}}
+                >
+                    Save
+                </CButton>
+                <CButton id="page-header-cancel__button" type="button" variant="outline-secondary" onClick={() => {}}>
+                    Cancel
+                </CButton>
+            </CPageHeader>
             <CPageContent>
                 <CCard>
                     <CCard.Header>
-                        <h5 className="m-0">Status</h5>
+                        <h5 className="m-0">Court Status</h5>
                     </CCard.Header>
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Current Status: </h6><small>{report.authorUser.id}</small></CGrid.Column>
-                                <CGrid.Column></CGrid.Column>
-                                <CGrid.Column></CGrid.Column>
+                                <CGrid.Column>
+                                    <CFormControl label="Current Status" labelFor="status" feedback={model.errors.status} required>
+                                        <CFormInput 
+                                            id="status" 
+                                            invalid={model.hasError("status")}
+                                            value={model.status} 
+                                            onChange={(newValue) => setModel(prev => prev.copy({ status: undefined }))} 
+                                        />
+                                    </CFormControl>
+                                </CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

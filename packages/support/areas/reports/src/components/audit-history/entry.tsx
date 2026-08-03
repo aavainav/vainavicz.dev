@@ -14,27 +14,27 @@ export const AuditHistoryEntry = ({ entry }: IAuditHistoryEntryProps): React.JSX
         <div className="audit-history__entry mb-1">
             <CCard>
                 <CCard.Header>
-                    <h6>{entry.userName}</h6>
-                    <small className="card-subtitle">{entry.officerId}</small>
+                    <h5>{entry.userName}</h5>
+                    <small className="card-subtitle ms-2">{entry.officerId}</small>
                 </CCard.Header>
                 <CCard.Body>
                     <CGrid>
                         <CGrid.Column auto>
-                            <span className="fw-bold">Inbox: </span>
+                            <span className="fw-light">Inbox: </span>
                         </CGrid.Column>
                         <CGrid.Column>
-                            <small>{entry.inboxName}</small>
+                            <small className="fw-bold text-secondary">{entry.inboxName}</small>
                         </CGrid.Column>
                         <CGrid.Column auto>
-                            <span className="fw-bold">Action: </span>
+                            <span className="fw-light">Action: </span>
                         </CGrid.Column>
                         <CGrid.Column>
-                            <small>{entry.actionPerformed}</small>
+                            <small className="fw-bold text-secondary">{entry.actionPerformed}</small>
                         </CGrid.Column>
                     </CGrid>
                 </CCard.Body>
                 <CCard.Footer>
-                    <small>{entry.logDate}</small>
+                    <small>created: {entry.logDate}</small>
                 </CCard.Footer>
             </CCard>
         </div>

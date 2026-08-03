@@ -33,33 +33,35 @@ export default function ReportSearchResultItem({ item }: IReportSearchResultItem
         <div className="report-search-item d-flex align-items-center">
             <div className="me-4 text-muted">
                 <CTooltip text={`Status: ${item.status}`} placement="top">
-                    <CIcon icon={getReportStatusIcon(item.status)} size="sm" />
+                    <div className="bg-light rounded-circle p-2">
+                        <CIcon icon={getReportStatusIcon(item.status)} size="sm" />
+                    </div>
                 </CTooltip>
             </div>
             <div className="d-flex align-items-center justify-content-between w-100">
                 <CGrid>
                     <CGrid.Row>
                         <CGrid.Column>
-                            <h6>Author</h6>
-                            <span>{item.author}</span>
+                            <h6 className="fw-light">Report Identifier(s)</h6>
+                            <small className="fw-bold text-secondary">{item.reportIdentifier}</small><br />
+                            <small className="fw-bold text-secondary">{item.formId}</small><br />
+                            <small className="fw-bold text-secondary">{item.formInstanceId}</small>
                         </CGrid.Column>
                         <CGrid.Column>
-                            <h6>Report Identifier</h6>
-                            <span>{item.reportIdentifier}</span>
-                            <span>{item.formId}</span>
-                            <span>{item.formInstanceId}</span>
+                            <h6 className="fw-light">Author</h6>
+                            <small className="fw-bold text-secondary">{item.author}</small>
                         </CGrid.Column>
                         <CGrid.Column>
-                            <h6>Location</h6>
-                            <span>{item.incidentStreet}</span>
-                            <span>{`${item.incidentCity}, ${item.incidentState}`}</span>
-                            <span>{item.incidentCounty}</span>
+                            <h6 className="fw-light">Location</h6>
+                            <small className="fw-bold text-secondary">{item.incidentStreet}</small>
+                            <small className="fw-bold text-secondary">{`${item.incidentCity}, ${item.incidentState}`}</small>
+                            <small className="fw-bold text-secondary">{item.incidentCounty}</small>
                         </CGrid.Column>
                         <CGrid.Column>
-                            <h6>Location</h6>
-                            <span>{item.incidentStreet}</span>
-                            <span>{`${item.incidentCity}, ${item.incidentState}`}</span>
-                            <span>{item.incidentCounty}</span>
+                            <h6 className="fw-light">Location</h6>
+                            <small className="fw-bold text-secondary">{item.incidentStreet}</small>
+                            <small className="fw-bold text-secondary">{`${item.incidentCity}, ${item.incidentState}`}</small>
+                            <small className="fw-bold text-secondary">{item.incidentCounty}</small>
                         </CGrid.Column>
                     </CGrid.Row>
                 </CGrid>

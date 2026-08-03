@@ -59,6 +59,7 @@ interface ICFormInputProps {
     readonly type?: InputType;
     /** The value of the input element. */
     readonly value?: any;
+    /** The lost focus event handler for the form input. */
     onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
     /** Change handler for the form input. */
     onChange?: (value: string) => void;
@@ -97,6 +98,8 @@ export default function CFormInput({
             className={buildClasses(
                 "form-control",
                 "form-input",
+                "fw-bold",
+                "text-secondary",
                 invalid ? "is-invalid": ""
             )}
             disabled={disabled}

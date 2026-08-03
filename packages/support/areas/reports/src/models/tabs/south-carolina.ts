@@ -41,11 +41,19 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
         };
     }
 
+    /** Gets a copy of the current instance of the login model. */
+    public copy(changes?: Partial<SouthCarolinaTabModel>): SouthCarolinaTabModel {
+        return SouthCarolinaTabModel.create({
+            ...this,
+            ...changes
+        });
+    }
+
     /** A factory function to create a new instance of the south carolina tab model. */
-    static create(options: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
+    static create(options?: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
         return new SouthCarolinaTabModel({
-            id: crypto.randomUUID(),
-            status: options.status
+            id: options?.id ?? crypto.randomUUID(),
+            status: options?.status ?? SouthCarolinaStatus.pending
         });
     }
 

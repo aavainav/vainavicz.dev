@@ -39,7 +39,7 @@ export default function CFormControl({
 
     return (
         <div className="c-form-control">
-            {label && <label htmlFor={labelFor} className={`form-label text-${labelVariant} fst-italic fw-bold`}>{label} {required && <span className="text-danger">*</span>}</label>}
+            {label && <label htmlFor={labelFor} className={`form-label text-${labelVariant} fw-light`}>{label} {required && <span className="text-danger">*</span>}</label>}
             {children}
             {feedback && 
                 <div className={

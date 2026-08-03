@@ -32,7 +32,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
             <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
                 <CTooltip text="View audit history">
                     <CButton id="page-header-audit-history__button" type="button" variant="outline-primary" onClick={toggleAuditHistory}>
-                        <CIcon icon="clock-history" />
+                        <CIcon icon="clock-history" size="sm" />
                     </CButton>
                 </CTooltip>
             </CPageHeader>
@@ -44,9 +44,9 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Id: </h6><small>{report.authorUser.id}</small></CGrid.Column>
-                                <CGrid.Column><h6>Name:  </h6><small>{report.authorUser.fullName}</small></CGrid.Column>
-                                <CGrid.Column><h6>Officer Id: </h6><small>{report.authorUser.officerId}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Id: </h6><small className="fw-bold text-secondary">{report.authorUser.id}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Name:  </h6><small className="fw-bold text-secondary">{report.authorUser.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Officer Id: </h6><small className="fw-bold text-secondary">{report.authorUser.officerId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -58,19 +58,19 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Id: </h6><small>{report.id}</small></CGrid.Column>
-                                <CGrid.Column><h6>Client Unique Identifier: </h6><small>{report.uniqueIdentifier}</small></CGrid.Column>
-                                <CGrid.Column><h6>Configuration Id: </h6><small>{report.formConfigurationId}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Id: </h6><small className="fw-bold text-secondary">{report.id}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Client Unique Identifier: </h6><small className="fw-bold text-secondary">{report.uniqueIdentifier}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Configuration Id: </h6><small className="fw-bold text-secondary">{report.formConfigurationId}</small></CGrid.Column>
                             </CGrid.Row>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Type: </h6><small>{report.formType}</small></CGrid.Column>
-                                <CGrid.Column><h6>Version: </h6><small>{report.version}</small></CGrid.Column>
-                                <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Type: </h6><small className="fw-bold text-secondary">{report.formType}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Version: </h6><small className="fw-bold text-secondary">{report.version}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Status: </h6><small className="fw-bold text-secondary">{report.status}</small></CGrid.Column>
                             </CGrid.Row>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Supplement?: </h6><small>{report.isSupplement}</small></CGrid.Column>
-                                <CGrid.Column><h6>Parent Instance Id: </h6><small></small></CGrid.Column>
-                                <CGrid.Column><h6>Status: </h6><small>{report.status}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Supplement?: </h6><small className="fw-bold text-secondary">{report.isSupplement}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Parent Instance Id: </h6><small className="fw-bold text-secondary"></small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Status: </h6><small className="fw-bold text-secondary">{report.status}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -82,9 +82,9 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Inbox Id: </h6><small>{report.inboxId}</small></CGrid.Column>
-                                <CGrid.Column><h6>Inbox Name: </h6><small>{report.inboxName}</small></CGrid.Column>
-                                <CGrid.Column><h6>wfInboxId: </h6><small>{report.wfInboxId}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Inbox Id: </h6><small className="fw-bold text-secondary">{report.inboxId}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Inbox Name: </h6><small className="fw-bold text-secondary">{report.inboxName}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">wfInboxId: </h6><small className="fw-bold text-secondary">{report.wfInboxId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
@@ -96,7 +96,7 @@ export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                {report.serializedData ? report.serializedData : "No report data could be found."}
+                                <small className="fw-bold text-secondary">{report.serializedData ? report.serializedData : "No report data could be found."}</small>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>
