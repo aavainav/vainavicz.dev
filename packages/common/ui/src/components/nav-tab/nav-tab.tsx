@@ -17,10 +17,6 @@ export interface ICTab {
 }
 
 export interface ICPane<TProps extends ICPaneContentProps<any>> {
-    /** A title to display for the nav tab. */
-    readonly title: string;
-    /** A subtitle to display for the nav tab. */
-    readonly subtitle: string;
     /** The content to display inside the pane for the nav tab. */
     readonly content: React.LazyExoticComponent<React.ComponentType<TProps>>;
     /** The props to pass to the pane component. */
@@ -28,9 +24,9 @@ export interface ICPane<TProps extends ICPaneContentProps<any>> {
 }
 
 // TODO: This will be the base prop. Figure out a way to allow tabs to have their own set of props if they need it.
-export interface ICPaneContentProps<TReport> {
-    /** The report that is currently loaded into the nav tabs. */
-    readonly report: TReport;
+export interface ICPaneContentProps<TModel> {
+    /** The model instance required by the pane component. */
+    readonly model?: TModel;
 }
 
 interface ICNavTabProps {

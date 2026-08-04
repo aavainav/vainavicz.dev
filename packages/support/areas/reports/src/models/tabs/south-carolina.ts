@@ -1,32 +1,26 @@
 import * as zod from "zod";
+import { ReportStatus } from "@api/scutties";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
-/** The south carolina report status. This is based on the statuses used at SCUTTIES. */
-export enum SouthCarolinaStatus {
-    pending = "PENDING",
-    saved = "SAVED",
-    voided = "VOIDED",
-    delivered = "DELIVERED",
-}
 
 export interface ISouthCarolinaTab {
     readonly id: string;
-    readonly status: SouthCarolinaStatus;
+    readonly status: ReportStatus;
 }
 
 export interface ICreateSouthCarolinaTabModelOptions {
     id?: string;
-    status: SouthCarolinaStatus;
+    status: ReportStatus;
 }
 
 export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISouthCarolinaTab {
-    status: SouthCarolinaStatus;
+    status: ReportStatus;
 
     getSnapshot(): ISouthCarolinaTab;
 }
 
 export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements ISouthCarolinaTabModel {
-    status: SouthCarolinaStatus;
+    status: ReportStatus;
 
     constructor(options: ICreateSouthCarolinaTabModelOptions) {
         super(options.id);
@@ -53,14 +47,14 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     static create(options?: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
         return new SouthCarolinaTabModel({
             id: options?.id ?? crypto.randomUUID(),
-            status: options?.status ?? SouthCarolinaStatus.pending
+            status: options?.status ?? ReportStatus.pending
         });
     }
 
     protected getValidation(): IModelValidation<ISouthCarolinaTab, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            status: zod.enum(SouthCarolinaStatus, { error: "Status must be one of: PENDING, SAVED, DELIVERED, VOIDED."})
+            status: zod.enum(ReportStatus, { error: "Status must be one of: PENDING, SAVED, DELIVERED, VOIDED."})
         }));
     }
 }

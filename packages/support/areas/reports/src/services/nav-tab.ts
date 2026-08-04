@@ -2,6 +2,11 @@
 import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
 import { createService, Singleton } from "@shrub/core";
 
+export interface IPaneResolutionContext {
+    /** The report identifier from the route. */
+    readonly uniqueIdentifier: string;
+}
+
 export const INavTabService = createService<INavTabService>("area-report-nav-tab-service");
 
 export interface INavTabService {
@@ -11,6 +16,8 @@ export interface INavTabService {
     registerTab: (name: string, pair: ITabPanePair) => void;
     /** Registers a list of tab/pane pairs for the provided name. */
     registerTabs: (name: string, pairs: Array<ITabPanePair>) => void;
+    /** Resolves the pane props for each registered tab using the supplied context. */
+    resolveTabs: (context: IPaneResolutionContext) => Promise<Array<ITabPanePair>>;
 }
 
 /** An object for pairing a tab with its pane content to display. */
@@ -18,7 +25,12 @@ export interface ITabPanePair<TProps extends ICPaneContentProps<any> = ICPaneCon
     /** The tab details for the Tab/Pane pair. */
     readonly tab: ICTab;
     /** The pane details, which has the component to display when a tab is selected. */
-    readonly pane: ICPane<TProps>;
+    readonly pane: IResolvablePane<TProps>;
+}
+
+export interface IResolvablePane<TProps extends ICPaneContentProps<any> = ICPaneContentProps<any>> extends ICPane<TProps> {
+    /** Resolves the final props for the pane from the current route context. */
+    readonly resolveProps?: (context: IPaneResolutionContext) => Promise<TProps> | TProps;
 }
 
 /** The nav tab component. */
@@ -52,6 +64,24 @@ export class NavTabService implements INavTabService {
         const defaultTabs = this.navTab.tabs.get("default") ?? [];
         
         return [...defaultTabs, ...tabs];
+    }
+
+    async resolveTabs(context: IPaneResolutionContext): Promise<Array<ITabPanePair>> {
+        const tabs = [...this.navTab.tabs.values()].flat();
+
+        return Promise.all(tabs.map(async (tab) => {
+            const resolvedProps = tab.pane.resolveProps
+                ? await tab.pane.resolveProps(context)
+                : tab.pane.props;
+
+            return {
+                ...tab,
+                pane: {
+                    ...tab.pane,
+                    props: resolvedProps
+                }
+            };
+        }));
     }
 
     registerTab(name: string, pair: ITabPanePair): void {

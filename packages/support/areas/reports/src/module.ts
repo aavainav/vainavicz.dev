@@ -46,7 +46,7 @@ export class ReportModule implements IModule {
             }
         });
 
-        workbench.registerChildRoute("workbench", { path: "/report/:stateAbbreviation/:uniqueIdentifier", lazy: () => import("./components/loader").then(module => ({ Component: module.default }))});
+        workbench.registerChildRoute("workbench", { path: "/report/:stateAbbreviation/:uniqueIdentifier", lazy: () => import("./components/details").then(module => ({ Component: module.default }))});
 
         // Default tabs will always render in the navtabs.
         const navTabService = services.get<INavTabService>(INavTabService);
@@ -55,9 +55,8 @@ export class ReportModule implements IModule {
             {
                 tab: { name: "ethos", title: "Ethos", disabled: false },
                 pane: {
-                    title: "Ethos",
-                    subtitle: "Use this tab for ethos related report support.",
                     content: lazy(() => import("./components/tabs/ethos").then(module => ({ default: module.EthosTab }))),
+                    resolveProps: (context) => services.get<IEthosTabService>(IEthosTabService).createModel(context.uniqueIdentifier)
                 }
             }
         );
@@ -67,9 +66,8 @@ export class ReportModule implements IModule {
             {
                 tab: { name: "oklahoma", title: "OK", disabled: true },
                 pane: {
-                    title: "Oklahoma",
-                    subtitle: "Use this tab for ethos related report support.",
-                    content: lazy(() => import("./components/tabs/oklahoma").then(module => ({ default: module.OklahomaTab })))
+                    content: lazy(() => import("./components/tabs/oklahoma").then(module => ({ default: module.OklahomaTab }))),
+                    resolveProps: (context) => services.get<ISouthCarolinaTabService>(ISouthCarolinaTabService).createModel(context.uniqueIdentifier)
                 }
             }
         );
@@ -80,17 +78,15 @@ export class ReportModule implements IModule {
                 {
                     tab: { name: "south-carolina", title: "SC", disabled: false },
                     pane: {
-                        title: "South Carolina",
-                        subtitle: "The south carolina SCUTTIES tab.",
-                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.SouthCarolinaTab })))
+                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.SouthCarolinaTab }))),
+                        resolveProps: (context) => services.get<ISouthCarolinaTabService>(ISouthCarolinaTabService).createModel(context.uniqueIdentifier)
                     }
                 },
                 {
                     tab: { name: "scion", title: "Scion", disabled: false },
                     pane: {
-                        title: "Scion",
-                        subtitle: "The scion RMS support tab.",
-                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.ScionTab })))
+                        content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.ScionTab }))),
+                        resolveProps: (context) => services.get<IScionTabService>(IScionTabService).createModel(context.uniqueIdentifier)
                     }
                 }
             ]

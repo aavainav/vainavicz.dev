@@ -6,7 +6,7 @@ import { CTooltip } from "@common/ui/dist/components/tooltip";
 export default function Settings(): React.JSX.Element {
     return (
         <CTooltip text="Settings" placement="left">
-            <CDropdown id="workbench-settings" icon="gear">
+            <CDropdown id="workbench-settings" icon="gear-fill">
                 <CDropdown.Menu placement="left">
                     <CDropdownMenu.Item id="logout" item={{ label: "Logout", path: "/logout" }} />
                 </CDropdown.Menu>

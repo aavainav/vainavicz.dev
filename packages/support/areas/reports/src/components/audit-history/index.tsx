@@ -60,7 +60,7 @@ export default function AuditHistory({ reportId }: IAuditHistoryProps): React.JS
 
     return (
         <COffCanvas id="audit-history">
-            <COffCanvas.Header>Audit History</COffCanvas.Header>
+            <COffCanvas.Header borderVisibility="visible"><h5>Audit History</h5></COffCanvas.Header>
             <COffCanvas.Body>
                 {isLoading && <CSpinner variant="secondary" />}
                 {reportHistory && reportHistory.length > 0 ? reportHistory.map((entry, index) => <AuditHistoryEntry key={index} entry={entry} />) : <p>No history entries for the report.</p>}

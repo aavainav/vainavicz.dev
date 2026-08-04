@@ -7,13 +7,15 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-import { IReport } from "../../../models";
+import { IReport, ScionTabModel } from "../../../models";
 
-interface IScionTabProps extends ICPaneContentProps<IReport> {
+interface IScionTabProps extends ICPaneContentProps<ScionTabModel> {
+    readonly report?: IReport;
 }
 
 
 export default function ScionTab({ report }: IScionTabProps): React.JSX.Element {
+    const currentReport = report!;
     return (
         <CPage>
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information." />
@@ -25,7 +27,7 @@ export default function ScionTab({ report }: IScionTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Current Status: </h6><small>{report.authorUser.id}</small></CGrid.Column>
+                                <CGrid.Column><h6>Current Status: </h6><small>{currentReport.authorUser.id}</small></CGrid.Column>
                                 <CGrid.Column></CGrid.Column>
                                 <CGrid.Column></CGrid.Column>
                             </CGrid.Row>

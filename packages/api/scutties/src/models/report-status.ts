@@ -10,7 +10,7 @@ export enum ReportStatus {
 }
 
 export interface IGetReportStatusResponse {
-    /** The status of the report at SCUTTies. */
+    /** The status of the report at SCUTTIES. */
     readonly reportStatus: ReportStatus;
     /** Any errors returned from calling the SCUTTIES service. */
     readonly error: string;
