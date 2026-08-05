@@ -4,7 +4,7 @@ import { IScionRemoteGatewayClient, remoteScionClientFactory } from "@api/scion"
 import { IScuttiesRemoteGatewayClient, remoteScuttiesClientFactory } from "@api/scutties";
 import { IServiceCollection } from "@shrub/core";
 
-import { useAuthentication, useAuthorization } from "./interceptors";
+import { useAuthentication, useAuthorization, useScionAuthentication } from "./interceptors";
 import { IWorkbenchConfiguration } from "./module";
 import { IWorkbenchOptions } from "./options";
 import { INavigationService, ISessionService } from "./services";
@@ -35,7 +35,7 @@ function createScionRequestClient(services: IServiceCollection): IRequestClient 
     return {
         ...client,
         request: options => client.request(options)
-            .use((context) => useAuthentication(context, sessionService))
+            .use((context) => useScionAuthentication(context))
             .use((context) => useAuthorization(context, navigationService, sessionService))
     };
 }

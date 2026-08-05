@@ -23,7 +23,7 @@ export class ScionRequestClient extends RequestClient implements IScionRemoteGat
         return this.invokeRequest<IExtractResponse>({
             requireAuthentication: false,
             method: "POST",
-            url: `${this.url}/Ticket/Extract`,
+            url: `${this.url}/ticket/extract`,
             data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },
@@ -34,7 +34,7 @@ export class ScionRequestClient extends RequestClient implements IScionRemoteGat
         return this.invokeRequest<ISearchResponse>({
             requireAuthentication: false,
             method: "POST",
-            url: `${this.url}/Ticket/Search`,
+            url: `${this.url}/ticket/search`,
             data: { request },
             expectedStatus: [200, 400, 401, 404, 500]
         },

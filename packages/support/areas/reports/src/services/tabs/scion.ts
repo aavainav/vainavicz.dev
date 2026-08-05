@@ -1,4 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
+import { IEthosClientService, IScionClientService } from "@support/workbench";
 
 import { ScionTabModel } from "../../models";
 import { ICreateModelResult, ITabService } from "./tab";
@@ -10,7 +11,26 @@ export interface IScionTabService extends ITabService<ScionTabModel> {
 
 @Singleton
 export class ScionTabService implements IScionTabService {
+    constructor(
+        @IEthosClientService private readonly ethosClientService: IEthosClientService,
+        @IScionClientService private readonly scionClientService: IScionClientService) {
+
+    }
+
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<ScionTabModel>> {
+        const emptyModel = ScionTabModel.create();
+        const getFormInstanceResponse = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
+
+        if (!getFormInstanceResponse.success || !getFormInstanceResponse.result) {
+            return { success: false, model: emptyModel, error: getFormInstanceResponse.error ?? "There was an issue fetching the report status from ethos. Please try again later." };
+        }
+
+        const extractResponse = await this.scionClientService.extract("");
+
+        if (!extractResponse.success || !extractResponse.error) {
+            return { success: false, model: emptyModel, error: extractResponse.error };
+        }
+
         return { success: true, model: ScionTabModel.create() };
     }
 }
