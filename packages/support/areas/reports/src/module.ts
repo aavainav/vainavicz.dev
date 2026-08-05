@@ -5,10 +5,16 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportService, ReportService } from "./services/report";
 import { 
-    IEthosTabService, 
+    IEthosTabService,
+    IFloridaTabService,
+    IIllinoisTabService,
+    IOklahomaTabService,
     IScionTabService, 
     ISouthCarolinaTabService, 
     EthosTabService,
+    FloridaTabService,
+    IllinoisTabService,
+    OklahomaTabService,
     ScionTabService,
     SouthCarolinaTabService
 } from "./services/tabs";
@@ -27,6 +33,9 @@ export class ReportModule implements IModule {
 
         // register tab services
         registration.register<IEthosTabService, EthosTabService>(IEthosTabService, EthosTabService);
+        registration.register<IFloridaTabService, FloridaTabService>(IFloridaTabService, FloridaTabService);
+        registration.register<IIllinoisTabService, IllinoisTabService>(IIllinoisTabService, IllinoisTabService);
+        registration.register<IOklahomaTabService, OklahomaTabService>(IOklahomaTabService, OklahomaTabService);
         registration.register<IScionTabService, ScionTabService>(IScionTabService, ScionTabService);
         registration.register<ISouthCarolinaTabService, SouthCarolinaTabService>(ISouthCarolinaTabService, SouthCarolinaTabService);
     }

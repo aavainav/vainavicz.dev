@@ -15,7 +15,6 @@ interface IScionTabProps extends ICPaneContentProps<ScionTabModel> {
 
 
 export default function ScionTab({ report }: IScionTabProps): React.JSX.Element {
-    const currentReport = report!;
     return (
         <CPage>
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information." />
@@ -27,7 +26,7 @@ export default function ScionTab({ report }: IScionTabProps): React.JSX.Element 
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6>Current Status: </h6><small>{currentReport.authorUser.id}</small></CGrid.Column>
+                                <CGrid.Column><h6>Current Status: </h6><small></small></CGrid.Column>
                                 <CGrid.Column></CGrid.Column>
                                 <CGrid.Column></CGrid.Column>
                             </CGrid.Row>

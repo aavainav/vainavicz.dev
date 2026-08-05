@@ -34,10 +34,10 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     }
 
     /** A factory function to create a new instance of the ethos tab model. */
-    static create(options: ICreateEthosOptions): EthosTabModel {
+    static create(options?: ICreateEthosOptions): EthosTabModel {
         return new EthosTabModel({
-            id: crypto.randomUUID(),
-            name: options.name
+            id: options?.id ?? crypto.randomUUID(),
+            name: options?.name ?? ""
         });
     }
 

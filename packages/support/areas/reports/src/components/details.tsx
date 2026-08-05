@@ -35,10 +35,11 @@ export default function ReportDetails(): React.JSX.Element {
             setIsLoading(true);
 
             try {
-                const resolvedTabs = await navTabService.resolveTabs({
-                    uniqueIdentifier,
-                    stateAbbreviation
-                });
+                if (!stateAbbreviation || !uniqueIdentifier) {
+                    throw new Error("The report route is missing a state abbreviation or unique identifier.");
+                }
+
+                const resolvedTabs = await navTabService.resolveTabs({ stateAbbreviation, uniqueIdentifier });
 
                 if (isMounted) {
                     setTabsWithProps(resolvedTabs);

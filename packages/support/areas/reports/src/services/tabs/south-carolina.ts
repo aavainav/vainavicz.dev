@@ -9,7 +9,7 @@ export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>(
 
 export interface ISouthCarolinaTabService extends ITabService<SouthCarolinaTabModel> {
     /** Gets the report status from the SCUTTIES (SC DMV) system. */
-    getReportStatus(uniqueIdentifier: string): Promise<any>;
+    getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>>;
 }
 
 @Singleton

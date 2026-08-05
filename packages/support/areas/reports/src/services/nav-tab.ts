@@ -3,6 +3,8 @@ import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/na
 import { createService, Singleton } from "@shrub/core";
 
 export interface IPaneResolutionContext {
+    /** The state abbreviation from the route. */
+    readonly stateAbbreviation: string;
     /** The report identifier from the route. */
     readonly uniqueIdentifier: string;
 }
@@ -67,7 +69,11 @@ export class NavTabService implements INavTabService {
     }
 
     async resolveTabs(context: IPaneResolutionContext): Promise<Array<ITabPanePair>> {
-        const tabs = [...this.navTab.tabs.values()].flat();
+        const tabs = this.navTab.tabs.get(context.stateAbbreviation);
+
+        if (!tabs) {
+            throw new Error(`No tab collection has been registered for the provided name: ${name}.`);
+        }
 
         return Promise.all(tabs.map(async (tab) => {
             const resolvedProps = tab.pane.resolveProps

@@ -34,10 +34,10 @@ export class ScionTabModel extends Model<IScionTab> implements IScionTabModel {
     }
 
     /** A factory function to create a new instance of the Scion tab model. */
-    static create(options: ICreateScionOptions): ScionTabModel {
+    static create(options?: ICreateScionOptions): ScionTabModel {
         return new ScionTabModel({
-            id: crypto.randomUUID(),
-            name: options.name
+            id: options?.id ?? crypto.randomUUID(),
+            name: options?.name ?? ""
         });
     }
 
