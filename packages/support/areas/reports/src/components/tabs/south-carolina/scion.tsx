@@ -7,14 +7,14 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-import { IReport, ScionTabModel } from "../../../models";
+import { ScionTabModel } from "../../../models";
 
 interface IScionTabProps extends ICPaneContentProps<ScionTabModel> {
-    readonly report?: IReport;
+    readonly model: ScionTabModel
 }
 
 
-export default function ScionTab({ report }: IScionTabProps): React.JSX.Element {
+export default function ScionTab({ model }: IScionTabProps): React.JSX.Element {
     return (
         <CPage>
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information." />

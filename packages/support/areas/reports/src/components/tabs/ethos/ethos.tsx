@@ -11,16 +11,16 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import { EthosTabModel, IReport } from "../../../models";
 import AuditHistory from "../../audit-history";
+import { EthosTabModel } from "../../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<EthosTabModel> {
-    readonly report?: IReport;
+    readonly model: EthosTabModel;
 }
 
 /** Defines the ethos tab in the nav tab. */
-export default function EthosTab({ report }: IEthosTabProps): React.JSX.Element {
-    const currentReport = report!;
+export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
+    const currentReport = model;
     const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
 
     const toggleAuditHistory = (): void => setShowAuditHistory(!showAuditHistory);

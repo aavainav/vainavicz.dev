@@ -1,5 +1,4 @@
 import React from "react";
-import { IReport } from "../../../models";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
@@ -14,12 +13,11 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { SouthCarolinaTabModel } from "../../../models";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
-    readonly report?: IReport;
-    readonly model?: SouthCarolinaTabModel;
+    readonly model: SouthCarolinaTabModel;
 }
 
 export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): React.JSX.Element {
-    const currentModel = model ?? SouthCarolinaTabModel.create();
+    const currentModel = model;
 
     return (
         <CPage>

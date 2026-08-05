@@ -72,7 +72,7 @@ export class NavTabService implements INavTabService {
         const tabs = this.navTab.tabs.get(context.stateAbbreviation);
 
         if (!tabs) {
-            throw new Error(`No tab collection has been registered for the provided name: ${name}.`);
+            throw new Error(`No tab collection has been registered for the provided name: ${context.stateAbbreviation}.`);
         }
 
         return Promise.all(tabs.map(async (tab) => {
