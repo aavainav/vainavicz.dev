@@ -69,11 +69,7 @@ export class NavTabService implements INavTabService {
     }
 
     async resolveTabs(context: IPaneResolutionContext): Promise<Array<ITabPanePair>> {
-        const tabs = this.navTab.tabs.get(context.stateAbbreviation);
-
-        if (!tabs) {
-            throw new Error(`No tab collection has been registered for the provided name: ${context.stateAbbreviation}.`);
-        }
+        const tabs = this.getTabs(context.stateAbbreviation);
 
         return Promise.all(tabs.map(async (tab) => {
             const resolvedProps = tab.pane.resolveProps

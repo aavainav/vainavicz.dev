@@ -1,4 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
+import { IEthosClientService } from "@support/workbench";
 
 import { EthosTabModel } from "../../models";
 import { ICreateModelResult, ITabService } from "./tab";
@@ -10,7 +11,33 @@ export interface IEthosTabService extends ITabService<EthosTabModel> {
 
 @Singleton
 export class EthosTabService implements IEthosTabService {
+    constructor(
+        @IEthosClientService private readonly ethosClientService: IEthosClientService) {
+
+    }
+
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<EthosTabModel>> {
-        return { success: true, model: EthosTabModel.create() };
+        const emptyModel = EthosTabModel.create();
+        const response = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
+        
+        if (!response.success || !response.result) {
+            return { success: false, model: emptyModel, error: response.error ?? "There was an issue fetching the report status from ethos. Please try again later." };
+        }
+
+        const model = EthosTabModel.create({ 
+            formId: response.result.id,
+            uniqueIdentifier: response.result.uniqueIdentifier,
+            formConfigurationId: response.result.formConfigurationId,
+            formType: response.result.formType,
+            version: response.result.version,
+            isSupplement: response.result.isSupplement,
+            inboxId: response.result.inboxId,
+            inboxName: response.result.inboxName,
+            wfInboxId: response.result.wfInboxId,
+            serializedData: response.result.serializedData,
+            authorUser: response.result.authorUser
+        });
+
+        return { success: true, model: model };
     }
 }
