@@ -23,7 +23,6 @@ export interface ICPane<TProps extends ICPaneContentProps<any>> {
     readonly props?: TProps;
 }
 
-// TODO: This will be the base prop. Figure out a way to allow tabs to have their own set of props if they need it.
 export interface ICPaneContentProps<TModel> {
     /** The model instance required by the pane component. */
     readonly model: TModel;

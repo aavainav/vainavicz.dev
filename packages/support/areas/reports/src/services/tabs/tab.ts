@@ -8,10 +8,10 @@ export interface ITabService<TModel extends IModel<any>> {
 
 /** Defines the result of creating the tab model. */
 export interface ICreateModelResult<TModel> {
-    /** An indicator whether the creation of the model was successful or not. */
+    /** An indicator that the model creation process was successful. */
     readonly success: boolean;
-    /** The created model. If at any point in the creation process this fails, the model will be undefined. */
-    readonly model?: TModel;
-    /** An error message if the model creation process failed. */
+    /** The created model instance. */
+    readonly model: TModel;
+    /** The model was created successfully, no errors returned. */
     readonly error?: string;
 }

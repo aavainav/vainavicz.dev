@@ -3,6 +3,7 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IEthosTab {
     readonly id: string;
+    readonly formId: number;
     readonly name: string;
     readonly uniqueIdentifier?: string;
     readonly formConfigurationId?: string;
@@ -23,6 +24,7 @@ export interface IEthosTab {
 
 export interface ICreateEthosOptions {
     id?: string;
+    formId: number;
     name: string;
     uniqueIdentifier?: string;
     formConfigurationId?: string;
@@ -42,6 +44,7 @@ export interface ICreateEthosOptions {
 }
 
 export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
+    formId: number;
     name: string;
     uniqueIdentifier?: string;
     formConfigurationId?: string;
@@ -63,6 +66,7 @@ export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
 }
 
 export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
+    public formId: number;
     public name: string;
     public uniqueIdentifier?: string;
     public formConfigurationId?: string;
@@ -83,6 +87,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     constructor(options: ICreateEthosOptions) {
         super(options.id);
 
+        this.formId = options.formId;
         this.name = options.name;
         this.uniqueIdentifier = options.uniqueIdentifier;
         this.formConfigurationId = options.formConfigurationId;
@@ -100,6 +105,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     public getSnapshot(): IEthosTab {
         return {
             id: this.id,
+            formId: this.formId,
             name: this.name,
             uniqueIdentifier: this.uniqueIdentifier,
             formConfigurationId: this.formConfigurationId,
@@ -119,6 +125,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     static create(options?: ICreateEthosOptions): EthosTabModel {
         return new EthosTabModel({
             id: options?.id ?? crypto.randomUUID(),
+            formId: options?.formId ?? 0,
             name: options?.name ?? "",
             uniqueIdentifier: options?.uniqueIdentifier,
             formConfigurationId: options?.formConfigurationId,

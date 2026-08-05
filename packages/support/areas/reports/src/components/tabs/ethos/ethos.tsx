@@ -29,7 +29,7 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
     return (
         <CPage>
             <COffCanvasContext.Provider value={{ showOffCanvas: showAuditHistory, hideOffCanvas: hideAuditHistory }}>
-                <AuditHistory reportId={currentReport.id} />
+                <AuditHistory reportId={currentReport.formId} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
                 <CTooltip text="View audit history">
@@ -46,9 +46,9 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6 className="fw-light">Id: </h6><small className="fw-bold text-secondary">{currentReport.authorUser.id}</small></CGrid.Column>
-                                <CGrid.Column><h6 className="fw-light">Name:  </h6><small className="fw-bold text-secondary">{currentReport.authorUser.fullName}</small></CGrid.Column>
-                                <CGrid.Column><h6 className="fw-light">Officer Id: </h6><small className="fw-bold text-secondary">{currentReport.authorUser.officerId}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Id: </h6><small className="fw-bold text-secondary">{currentReport?.authorUser?.id}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Name:  </h6><small className="fw-bold text-secondary">{currentReport?.authorUser?.fullName}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Officer Id: </h6><small className="fw-bold text-secondary">{currentReport?.authorUser?.officerId}</small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

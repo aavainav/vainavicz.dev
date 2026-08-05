@@ -76,6 +76,7 @@ export default function ReportDetails(): React.JSX.Element {
     if (isLoading) {
         return (
             <div className="d-flex border p-4 justify-content-center">
+                <span className="me-4"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
                 <span className="d-flex align-items-center text-muted fst-italic">Preparing tab data...</span>
             </div>
         );

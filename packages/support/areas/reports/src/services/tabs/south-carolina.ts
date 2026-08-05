@@ -20,14 +20,17 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     }
 
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<SouthCarolinaTabModel>> {
+        // TODO: This is so we don't have to do nullable chaining on every call to the model.
+        // Better way to handle?
+        const emptyModel = SouthCarolinaTabModel.create();
         const response = await this.getReportStatus(uniqueIdentifier);
         
-        if (!response.success || response.error) {
-            return { success: false, error: response.error };
+        if (!response.success) {
+            return { success: false, model: emptyModel, error: response.error ?? "There was an issue fetching the report status from the DMV. Please try again later." };
         }
 
         if (!response.result?.reportStatus) {
-            return { success: false, error: "There was an issue fetching the report status from the DMV. Please try again later." };
+            return { success: false, model: emptyModel, error: "There was an issue fetching the report status from the DMV. Please try again later." };
         }
 
         const model = SouthCarolinaTabModel.create({ status: response.result?.reportStatus });
