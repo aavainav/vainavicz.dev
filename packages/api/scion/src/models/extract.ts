@@ -1,11 +1,13 @@
-export interface IExecuteRequest {
+/** Defines the request model for extracting/searching for a ticket from the SCION api. */
+export interface IExtractRequest {
     /** The master record number for the report being searched for. */
     readonly masterRecordNumber: string;
     /** An flag to denote if the response should exclude attachments. */
     readonly excludeAttachments: boolean;
 }
 
-export interface IExecuteResponse {
+/** Defines the response model for extracting/searching for a ticket from the SCION api. */
+export interface IExtractResponse {
     readonly ori: string;
     readonly ticketNumber: string;
     readonly masterRecordNumber: string;
@@ -78,7 +80,11 @@ export interface IExecuteResponse {
     /** If an unsuccessful response, return the status. */
     readonly status: number;
     /** If an unsuccessful response, return any errors. */
-    readonly errors: object;
+    readonly errors: {
+        readonly additionalProp1: string;
+        readonly additionalProp2: string;
+        readonly additionalProp3: string;
+    };
     /** If an unsuccessful response, return the trace id. */
     readonly traceId: string;
 }
