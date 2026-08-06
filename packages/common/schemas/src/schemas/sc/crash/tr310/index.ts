@@ -1,6 +1,8 @@
 import * as zod from "zod";
 import { nameValuePairSchema } from "../../../common/name-value-pair";
 
+export type TR310CrashForm = zod.infer<typeof schema>;
+
 export const propertyOwnerStateSchema = nameValuePairSchema;
 export const propertyOwnerSuffixSchema = nameValuePairSchema;
 export const typeOfPropertyOwnerSchema = nameValuePairSchema;
@@ -528,7 +530,7 @@ export const crashDataSchema = zod.object({
     workZoneRelated: nameValuePairSchema,
 });
 
-export const tr310Schema = zod.object({
+export const schema = zod.object({
     agencyCode: zod.string(),
     data: crashDataSchema,
     formId: zod.number(),

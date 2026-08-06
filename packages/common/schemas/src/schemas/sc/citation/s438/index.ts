@@ -1,6 +1,8 @@
 import * as zod from "zod";
 import { nameValuePairSchema, violationDataSchema } from "../../../common";
 
+export type S438CitationForm = zod.infer<typeof schema>;
+
 export const officerDetailsSchema = zod.object({
     additionalInfo: zod.object({}),
     badgeId: zod.string(),
@@ -138,6 +140,7 @@ export const schema = zod.object({
     locationState: nameValuePairSchema,
     locationStreetAddress: zod.string(),
     locationStreetNumber: zod.string(),
+    masterRecordNumber: zod.string(),
     miscellaneousArrestAsResultOfCollision: zod.boolean(),
     moped: zod.boolean(),
     motorcycle: zod.boolean(),

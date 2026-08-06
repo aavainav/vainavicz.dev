@@ -97,7 +97,7 @@ export class SessionStorageStateService implements ISessionStateService {
 
         let state: ISessionState;
         try {
-            state = JSON.parse(stateValue) as ISessionState;
+            state = <ISessionState>JSON.parse(stateValue);
         } catch (error) {
             throw new Error(`Failed to parse key "${key}" from sessionStorage: ${error}`);
         }

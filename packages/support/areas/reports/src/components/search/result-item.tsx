@@ -22,6 +22,8 @@ function getReportStatusIcon(status: string): string {
         ["Archived"]: "archive",
         ["Coided"]: "ban",
         ["Issued"]: "file-earmark-check",
+        // This is how it is spelled in ethos.
+        ["SuccessfullyTransfered"]: "check2-circle"
     };
 
     return icons[status] || "question-circle";
