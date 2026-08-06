@@ -6,6 +6,11 @@ export interface IExtractRequest {
     readonly excludeAttachments: boolean;
 }
 
+/** Defines the response model for errors returned from calling the SCION extract api. */
+export interface IExtractResponseErrors {
+    readonly masterRecordNumber: Array<string>;
+}
+
 /** Defines the response model for extracting/searching for a ticket from the SCION api. */
 export interface IExtractResponse {
     readonly ori: string;
@@ -74,17 +79,13 @@ export interface IExtractResponse {
     readonly bailDeposited: string;
 
     /** If an unsuccessful response, return the type. */
-    readonly type: string;
+    readonly type?: string;
     /** If an unsuccessful response, return the title. */
-    readonly title: string;
+    readonly title?: string;
     /** If an unsuccessful response, return the status. */
-    readonly status: number;
+    readonly status?: number;
     /** If an unsuccessful response, return any errors. */
-    readonly errors: {
-        readonly additionalProp1: string;
-        readonly additionalProp2: string;
-        readonly additionalProp3: string;
-    };
+    readonly errors?: IExtractResponseErrors;
     /** If an unsuccessful response, return the trace id. */
-    readonly traceId: string;
+    readonly traceId?: string;
 }

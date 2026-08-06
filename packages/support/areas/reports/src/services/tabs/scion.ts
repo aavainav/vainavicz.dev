@@ -1,3 +1,4 @@
+import { IExtractResponse } from "@api/scion";
 import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService, IScionClientService } from "@support/workbench";
 
@@ -25,7 +26,13 @@ export class ScionTabService implements IScionTabService {
             return { success: false, model: emptyModel, error: getFormInstanceResponse.error ?? "There was an issue fetching the report status from ethos. Please try again later." };
         }
 
-        const extractResponse = await this.scionClientService.extract("");
+        let extractObject: IExtractResponse;
+        const serializedData = getFormInstanceResponse.result.serializedData;
+        if (serializedData) {
+            extractObject = <IExtractResponse>JSON.parse(serializedData);
+        }
+
+        const extractResponse = await this.scionClientService.extract(extractObject.masterRecordNumber);
 
         if (!extractResponse.success || !extractResponse.error) {
             return { success: false, model: emptyModel, error: extractResponse.error };
