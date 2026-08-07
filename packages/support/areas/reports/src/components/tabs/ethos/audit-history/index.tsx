@@ -3,10 +3,10 @@ import { IReportHistory } from "@api/ethos";
 import { useService } from "@common/react";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { COffCanvas } from "@common/ui/dist/components/off-canvas";
+import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { AuditHistoryEntry } from "./entry";
-import { IReportService } from "../../services";
-import { CSpinner } from "@common/ui/dist/components/spinner";
+import { IReportService } from "../../../../services";
 
 interface IAuditHistoryProps {
     /** The id of the report to display the audit history for. */
