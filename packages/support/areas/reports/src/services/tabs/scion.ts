@@ -31,27 +31,26 @@ export class ScionTabService implements IScionTabService {
             return { 
                 success: false, 
                 model: emptyModel, 
-                error: response.error ?? "There was an issue fetching the report status from ethos. Please try again later." 
+                errors: [response.error ?? "There was an issue fetching the report status from ethos. Please try again later."]
             };
         }
 
         const serializedData = response.result.serializedData;
         if (!serializedData) {
-            return { success: false, model: emptyModel, error: "No serialized data found." };
+            return { success: false, model: emptyModel, errors: ["No serialized data found."] };
         }
 
         const parser = createParser<S438CitationForm>(s438CitationSchema);
         const parseResult = parser.parse(serializedData);
 
         if (!parseResult.success) {
-            const errorMessage = parseResult.error.issues.map(issue => issue.message).join(", ");
-            return { success: false, model: emptyModel, error: errorMessage };
+            return { success: false, model: emptyModel, errors: [...parseResult.error.issues.map(issue => issue.message)] };
         }
 
         const extractResponse = await this.scionClientService.extract(parseResult.data.data.masterRecordNumber);
 
-        if (!extractResponse.success) {
-            return { success: false, model: emptyModel, error: extractResponse.error };
+        if (!extractResponse.success && extractResponse.error) {
+            return { success: false, model: emptyModel, errors: [extractResponse.error] };
         }
 
         return { success: true, model: ScionTabModel.create({ data: extractResponse.result }) };

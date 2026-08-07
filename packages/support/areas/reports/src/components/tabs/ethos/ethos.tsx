@@ -15,7 +15,6 @@ import AuditHistory from "./audit-history";
 import { EthosTabModel } from "../../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<EthosTabModel> {
-    readonly model: EthosTabModel;
 }
 
 /** Defines the ethos tab in the nav tab. */

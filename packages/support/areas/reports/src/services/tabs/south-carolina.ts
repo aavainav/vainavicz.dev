@@ -26,11 +26,11 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
         const response = await this.getReportStatus(uniqueIdentifier);
         
         if (!response.success) {
-            return { success: false, model: emptyModel, error: response.error ?? "There was an issue fetching the report status from the DMV. Please try again later." };
+            return { success: false, model: emptyModel, errors: [response.error ?? "There was an issue fetching the report status from the DMV. Please try again later."] };
         }
 
         if (!response.result?.reportStatus) {
-            return { success: false, model: emptyModel, error: "There was an issue fetching the report status from the DMV. Please try again later." };
+            return { success: false, model: emptyModel, errors: ["There was an issue fetching the report status from the DMV. Please try again later."] };
         }
 
         const model = SouthCarolinaTabModel.create({ status: response.result?.reportStatus });

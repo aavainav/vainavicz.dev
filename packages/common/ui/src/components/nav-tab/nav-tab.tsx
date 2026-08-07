@@ -23,9 +23,14 @@ export interface ICPane<TProps extends ICPaneContentProps<any>> {
     readonly props?: TProps;
 }
 
+// TODO: This seems specific to the workbench, look into ways to make this more generic.
 export interface ICPaneContentProps<TModel> {
+    /** An indication whether the prop resolution was a success or not. */
+    readonly success: boolean;
     /** The model instance required by the pane component. */
     readonly model: TModel;
+    /** If any issue occurred during the pane model resolution, return the errors to the pane to display. */
+    readonly errors?: Array<string>;
 }
 
 interface ICNavTabProps {

@@ -13,5 +13,5 @@ export interface ICreateModelResult<TModel> {
     /** The created model instance. */
     readonly model: TModel;
     /** The model was created successfully, no errors returned. */
-    readonly error?: string;
+    readonly errors?: Array<string>;
 }

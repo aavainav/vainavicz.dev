@@ -13,7 +13,6 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { SouthCarolinaTabModel } from "../../../models";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
-    readonly model: SouthCarolinaTabModel;
 }
 
 export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): React.JSX.Element {
