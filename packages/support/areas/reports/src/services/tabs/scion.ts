@@ -8,7 +8,7 @@ import {
 } from "@support/workbench";
 
 import { ScionTabModel } from "../../models";
-import { ICreateModelResult, ITabService, TabErrorLevel } from "./tab";
+import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
 
 export const IScionTabService = createService<IScionTabService>("area-report-scion-tab-service");
 
@@ -34,8 +34,8 @@ export class ScionTabService implements IScionTabService {
                 errors: [
                     {
                         title: "Error",
-                        message: response.error ?? "There was an issue fetching the report status from scion. Please try again later.",
-                        errorLevel: TabErrorLevel.error
+                        message: response.error ?? "There was an issue fetching the report data from ethos. Please try again later.",
+                        errorLevel: ErrorLevel.error
                     }
                 ]
             };
@@ -50,7 +50,7 @@ export class ScionTabService implements IScionTabService {
                     {
                         title: "Error",
                         message: `No serialized data could be found for report: ${response.result.uniqueIdentifier}`,
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 ]
             };
@@ -67,7 +67,7 @@ export class ScionTabService implements IScionTabService {
                     return {
                         title: issue.path.toString(),
                         message: issue.message,
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 }) 
             };
@@ -83,7 +83,7 @@ export class ScionTabService implements IScionTabService {
                     {
                         title: "Error",
                         message: extractResponse.error,
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 ] 
             };

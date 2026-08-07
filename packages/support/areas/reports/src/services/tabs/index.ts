@@ -4,3 +4,4 @@ export * from "./illinois";
 export * from "./oklahoma";
 export * from "./scion";
 export * from "./south-carolina";
+export * from "./tab";

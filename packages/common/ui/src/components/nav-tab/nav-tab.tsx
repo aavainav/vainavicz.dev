@@ -9,13 +9,9 @@ export type NavTabStyle = "tabs" | "pills";
 
 /** Defines the error levels. */
 export enum ErrorLevel {
-    /** Informational or helpful messages and tips. */
     info = "info",
-    /** A warning message that does not block the user. */
     warning = "warning",
-    /** An error that prevents user action or submission. */
     error = "error",
-    /** TODO: Do I need this level? */
     critical = "critical"
 }
 

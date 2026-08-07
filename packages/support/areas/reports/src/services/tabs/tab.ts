@@ -1,13 +1,9 @@
 import { IModel } from "@common/model";
 
-export declare enum TabErrorLevel {
-    /** Informational or helpful messages and tips. */
+export enum ErrorLevel {
     info = "info",
-    /** A warning message that does not block the user. */
     warning = "warning",
-    /** An error that prevents user action or submission. */
     error = "error",
-    /** TODO: Do I need this level? */
     critical = "critical"
 }
 
@@ -17,7 +13,7 @@ export interface ITabError {
     /** The message for the error. */
     readonly message: string;
     /** The error level. */
-    readonly errorLevel: TabErrorLevel;
+    readonly errorLevel: ErrorLevel;
 }
 
 /** Defines the base interface for tab services. */

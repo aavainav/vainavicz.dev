@@ -3,7 +3,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IGetReportStatusResult, IScuttiesClientService } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../models";
-import { ICreateModelResult, ITabService, TabErrorLevel } from "./tab";
+import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
 
 export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>("area-report-south-carolina-tab-service");
 
@@ -31,7 +31,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
                     {
                         title: "Error",
                         message: response.error ?? "There was an issue fetching the report status from scutties. Please try again later.",
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 ] 
             };
@@ -45,7 +45,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
                     {
                         title: "Error",
                         message: response.error ?? "There was an issue determining the status of the report at scutties. Please try again later.",
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 ] 
             };

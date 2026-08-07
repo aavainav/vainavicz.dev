@@ -2,7 +2,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
 
 import { EthosTabModel } from "../../models";
-import { ICreateModelResult, ITabService, TabErrorLevel } from "./tab";
+import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
 
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
 
@@ -28,7 +28,7 @@ export class EthosTabService implements IEthosTabService {
                     {
                         title: "Error",
                         message: response.error ?? "There was an issue fetching the report status from ethos. Please try again later.",
-                        errorLevel: TabErrorLevel.error
+                        errorLevel: ErrorLevel.error
                     }
                 ] 
             };

@@ -26,12 +26,15 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
 
     return (
         <CPage>
-            <COffCanvasContext.Provider value={{ showOffCanvas: showErrors, hideOffCanvas: hideErrors }}>
-                <Errors errors={[]} />
-            </COffCanvasContext.Provider>
+            {errors && errors.length > 0 && 
+                <COffCanvasContext.Provider value={{ showOffCanvas: showErrors, hideOffCanvas: hideErrors }}>
+                    <Errors errors={errors} />
+                </COffCanvasContext.Provider>
+            }
+            
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information.">
                 <CTooltip text="View error(s)">
-                    <CButton id="page-header-errors__button" type="button" variant="danger" onClick={toggleErrors}>
+                    <CButton id="page-header-errors__button" type="button" variant="outline-danger" onClick={toggleErrors}>
                         <CIcon icon="exclamation-circle-fill" size="sm" />
                     </CButton>
                 </CTooltip>
@@ -57,7 +60,7 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
                             </CGrid>
                         </CCard.Body>
                     </CCard>
-                )};
+                )}
             </CPageContent>
         </CPage>
     );
