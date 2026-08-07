@@ -7,6 +7,27 @@ import { CPane } from "./tab-pane";
 
 export type NavTabStyle = "tabs" | "pills";
 
+/** Defines the error levels. */
+export enum ErrorLevel {
+    /** Informational or helpful messages and tips. */
+    info = "info",
+    /** A warning message that does not block the user. */
+    warning = "warning",
+    /** An error that prevents user action or submission. */
+    error = "error",
+    /** TODO: Do I need this level? */
+    critical = "critical"
+}
+
+export interface ICTabError {
+    /** The title for the error. */
+    readonly title: string;
+    /** The message for the error. */
+    readonly message: string;
+    /** The error level. */
+    readonly errorLevel: ErrorLevel;
+}
+
 export interface ICTab {
     /** A unique name for the tab. */
     readonly name: string;
@@ -30,7 +51,7 @@ export interface ICPaneContentProps<TModel> {
     /** The model instance required by the pane component. */
     readonly model: TModel;
     /** If any issue occurred during the pane model resolution, return the errors to the pane to display. */
-    readonly errors?: Array<string>;
+    readonly errors?: Array<ICTabError>;
 }
 
 interface ICNavTabProps {

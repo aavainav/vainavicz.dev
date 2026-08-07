@@ -3,12 +3,13 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IScionTab {
     readonly id: string;
-    readonly data: unknown;
+    // TODO: update this data type.
+    readonly data: any;
 }
 
 export interface ICreateScionOptions {
     id?: string;
-    data?: unknown;
+    data?: any;
 }
 
 export interface IScionTabModel extends IModel<IScionTab>, IScionTab {
@@ -17,7 +18,7 @@ export interface IScionTabModel extends IModel<IScionTab>, IScionTab {
 
 export class ScionTabModel extends Model<IScionTab> implements IScionTabModel {
     public ori: string;
-    public data: unknown;
+    public data: any;
 
     constructor(options: ICreateScionOptions) {
         super(options.id);

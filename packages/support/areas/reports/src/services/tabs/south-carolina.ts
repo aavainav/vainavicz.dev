@@ -3,7 +3,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IGetReportStatusResult, IScuttiesClientService } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../models";
-import { ICreateModelResult, ITabService } from "./tab";
+import { ICreateModelResult, ITabService, TabErrorLevel } from "./tab";
 
 export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>("area-report-south-carolina-tab-service");
 
@@ -20,17 +20,35 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     }
 
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<SouthCarolinaTabModel>> {
-        // TODO: This is so we don't have to do nullable chaining on every call to the model.
-        // Better way to handle?
         const emptyModel = SouthCarolinaTabModel.create();
         const response = await this.getReportStatus(uniqueIdentifier);
         
         if (!response.success) {
-            return { success: false, model: emptyModel, errors: [response.error ?? "There was an issue fetching the report status from the DMV. Please try again later."] };
+            return { 
+                success: false, 
+                model: emptyModel, 
+                errors: [
+                    {
+                        title: "Error",
+                        message: response.error ?? "There was an issue fetching the report status from scutties. Please try again later.",
+                        errorLevel: TabErrorLevel.error
+                    }
+                ] 
+            };
         }
 
         if (!response.result?.reportStatus) {
-            return { success: false, model: emptyModel, errors: ["There was an issue fetching the report status from the DMV. Please try again later."] };
+            return { 
+                success: false, 
+                model: emptyModel, 
+                errors: [
+                    {
+                        title: "Error",
+                        message: response.error ?? "There was an issue determining the status of the report at scutties. Please try again later.",
+                        errorLevel: TabErrorLevel.error
+                    }
+                ] 
+            };
         }
 
         const model = SouthCarolinaTabModel.create({ status: response.result?.reportStatus });

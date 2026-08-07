@@ -1,12 +1,15 @@
 import React from "react";
+import { ICTabError } from "@common/ui/dist/components/nav-tab/nav-tab";
 import { COffCanvas } from "@common/ui/dist/components/off-canvas";
 
-import { IError, Error } from "./error";
+import { Error } from "./error";
 
 interface IErrorsProps {
-    readonly errors: Array<IError>;
+    /** A list of errors that occurred during the loading of the tab pane data. */
+    readonly errors: Array<ICTabError>;
 }
 
+/** Defines the component that will host the list of errors that occurred during the loading of the tab pane data. */
 export default function Errors({ errors }: IErrorsProps): React.JSX.Element {
     return (
         <COffCanvas id="errors">

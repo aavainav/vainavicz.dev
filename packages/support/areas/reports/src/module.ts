@@ -76,7 +76,7 @@ export class ReportModule implements IModule {
                 tab: { name: "oklahoma", title: "OK", disabled: true },
                 pane: {
                     content: lazy(() => import("./components/tabs/oklahoma").then(module => ({ default: module.OklahomaTab }))),
-                    resolveProps: (context) => services.get<ISouthCarolinaTabService>(ISouthCarolinaTabService).createModel(context.uniqueIdentifier)
+                    resolveProps: (context) => services.get<IOklahomaTabService>(IOklahomaTabService).createModel(context.uniqueIdentifier)
                 }
             }
         );

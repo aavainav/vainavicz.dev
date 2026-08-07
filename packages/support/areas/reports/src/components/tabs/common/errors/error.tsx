@@ -1,22 +1,12 @@
 import React from "react";
-
-export enum ErrorLevel {
-    info = "info",
-    warning = "warning",
-    error = "error",
-    critical = "critical"
-}
-
-export interface IError {
-    readonly title: string;
-    readonly message: string;
-    readonly errorLevel: ErrorLevel;
-}
+import { ICTabError, ErrorLevel } from "@common/ui/dist/components/nav-tab/nav-tab";
 
 interface IErrorProps {
-    readonly error: IError;
+    /** The tab error to display. */
+    readonly error: ICTabError;
 }
 
+/** Defines the error component, which will display the details of the tab error. */
 export const Error = ({ error }: IErrorProps): React.JSX.Element => {
     return (
         <div>

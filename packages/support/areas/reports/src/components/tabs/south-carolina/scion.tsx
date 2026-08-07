@@ -10,7 +10,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import Errors from "./errors";
+import Errors from "../common/errors";
 
 import { ScionTabModel } from "../../../models";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
@@ -27,7 +27,7 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
     return (
         <CPage>
             <COffCanvasContext.Provider value={{ showOffCanvas: showErrors, hideOffCanvas: hideErrors }}>
-                <Errors errors={errors} />
+                <Errors errors={[]} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information.">
                 <CTooltip text="View error(s)">
@@ -47,14 +47,12 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
                 ) : (
                     <CCard>
                         <CCard.Header>
-                            <h5 className="m-0">Status</h5>
+                            <h5 className="m-0">Data</h5>
                         </CCard.Header>
                         <CCard.Body>
                             <CGrid>
                                 <CGrid.Row>
-                                    <CGrid.Column><h6>Current Status: </h6><small></small></CGrid.Column>
-                                    <CGrid.Column></CGrid.Column>
-                                    <CGrid.Column></CGrid.Column>
+                                    <CGrid.Column><small>{model.data}</small></CGrid.Column>
                                 </CGrid.Row>
                             </CGrid>
                         </CCard.Body>
