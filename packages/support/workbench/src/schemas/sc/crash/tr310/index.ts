@@ -1,7 +1,7 @@
 import * as zod from "zod";
-import { nameValuePairSchema } from "../../../common/name-value-pair";
+import { createSchema, nameValuePairSchema } from "../../../common";
 
-export type TR310CrashForm = zod.infer<typeof schema>;
+export type TR310CrashForm = zod.infer<typeof tr310CrashSchema>;
 
 export const propertyOwnerStateSchema = nameValuePairSchema;
 export const propertyOwnerSuffixSchema = nameValuePairSchema;
@@ -536,3 +536,5 @@ export const schema = zod.object({
     formId: zod.number(),
     pdfBytes: zod.string(),
 });
+
+export const tr310CrashSchema = createSchema<typeof schema>(schema);

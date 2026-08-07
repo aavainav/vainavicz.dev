@@ -1,6 +1,11 @@
-import { createParser, s438Schema, S438CitationForm } from "@common/schemas";
+import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService, IScionClientService } from "@support/workbench";
+import {
+    s438CitationSchema,
+    IEthosClientService, 
+    IScionClientService, 
+    S438CitationForm
+} from "@support/workbench";
 
 import { ScionTabModel } from "../../models";
 import { ICreateModelResult, ITabService } from "./tab";
@@ -20,30 +25,32 @@ export class ScionTabService implements IScionTabService {
 
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<ScionTabModel>> {
         const emptyModel = ScionTabModel.create();
-        const getFormInstanceResponse = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
-
-        if (!getFormInstanceResponse.success || !getFormInstanceResponse.result) {
-            return { success: false, model: emptyModel, error: getFormInstanceResponse.error ?? "There was an issue fetching the report status from ethos. Please try again later." };
+        
+        const response = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier });
+        if (!response.success || !response.result) {
+            return { 
+                success: false, 
+                model: emptyModel, 
+                error: response.error ?? "There was an issue fetching the report status from ethos. Please try again later." 
+            };
         }
 
-        let formData: S438CitationForm; 
-        const serializedData = getFormInstanceResponse.result.serializedData;
-        if (serializedData) {
-            const parser = createParser<S438CitationForm>(s438Schema.schema);
-            const result = parser.parse(serializedData);
-
-            if (!result.success) {
-                return { success: result.success, model: emptyModel, error: result.error.issues.join() };
-            }
-
-            formData = result.data;
-        } else {
+        const serializedData = response.result.serializedData;
+        if (!serializedData) {
             return { success: false, model: emptyModel, error: "No serialized data found." };
         }
 
-        const extractResponse = await this.scionClientService.extract(formData.masterRecordNumber);
+        const parser = createParser<S438CitationForm>(s438CitationSchema);
+        const parseResult = parser.parse(serializedData);
 
-        if (!extractResponse.success || !extractResponse.error) {
+        if (!parseResult.success) {
+            const errorMessage = parseResult.error.issues.map(issue => issue.message).join(", ");
+            return { success: false, model: emptyModel, error: errorMessage };
+        }
+
+        const extractResponse = await this.scionClientService.extract(parseResult.data.data.masterRecordNumber);
+
+        if (!extractResponse.success) {
             return { success: false, model: emptyModel, error: extractResponse.error };
         }
 

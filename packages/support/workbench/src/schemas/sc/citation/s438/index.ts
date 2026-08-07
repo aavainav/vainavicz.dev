@@ -1,7 +1,7 @@
 import * as zod from "zod";
-import { nameValuePairSchema, violationDataSchema } from "../../../common";
+import { createSchema, nameValuePairSchema, violationDataSchema } from "../../../common";
 
-export type S438CitationForm = zod.infer<typeof schema>;
+export type S438CitationForm = zod.infer<typeof s438CitationSchema>;
 
 export const officerDetailsSchema = zod.object({
     additionalInfo: zod.object({}),
@@ -37,7 +37,7 @@ export const schema = zod.object({
     agencyCrashNumber: zod.string(),
     agencyName: zod.string(),
     agencyOri: zod.string(),
-    agencyTrackingNumber: zod.number(),
+    agencyTrackingNumber: zod.string(),
     approvedDate: zod.string(),
     approvedOfficerFirstName: zod.string(),
     approvedOfficerId: zod.string(),
@@ -46,7 +46,7 @@ export const schema = zod.object({
     approvedOfficerRank: zod.string(),
     arrestDate: zod.string(),
     arrestingElectronicOfficerRank: zod.string(),
-    arrestingElectronicOfficerRankDropdown: nameValuePairSchema,
+    arrestingElectronicOfficerRankDropdown: zod.union([zod.string(), nameValuePairSchema]),
     arrestingElectronicSccjaOfficerNumber: zod.string(),
     arrestingOfficerFirstName: zod.string(),
     arrestingOfficerLastName: zod.string(),
@@ -219,3 +219,5 @@ export const schema = zod.object({
     voidedOfficerSuffix: zod.string(),
     voidReason: zod.string()
 });
+
+export const s438CitationSchema = createSchema<typeof schema>(schema);

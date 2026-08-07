@@ -1,6 +1,7 @@
 import * as zod from "zod";
+import { createSchema } from "../../../common";
 
-export type ScionS438CitationForm = zod.infer<typeof schema>;
+export type ScionS438CitationForm = zod.infer<typeof scionS438CitationSchema>;
 
 export const schema = zod.object({
     ori: zod.string(),
@@ -68,3 +69,5 @@ export const schema = zod.object({
     refusedTesting: zod.boolean(),
     bailDeposited: zod.string(),
 });
+
+export const scionS438CitationSchema = createSchema<typeof schema>(schema);

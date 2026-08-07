@@ -1,6 +1,6 @@
 {
-    "name": "@common/schemas",
-    "description": "A package for form schemas.",
+    "name": "@common/zod",
+    "description": "A shared package for zod schema parsing and validation utilities.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
