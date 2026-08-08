@@ -33,17 +33,20 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
             }
             
             <CPageHeader title="Scion" subtitle="This tab is for Scion related report information.">
-                <CTooltip text="View error(s)">
-                    <CButton id="page-header-errors__button" type="button" variant="outline-danger" onClick={toggleErrors}>
-                        <CIcon icon="exclamation-circle-fill" size="sm" />
-                    </CButton>
-                </CTooltip>
+                {errors && errors.length > 0 && 
+                    <CTooltip text="View error(s)">
+                        <CButton id="page-header-errors__button" type="button" variant="outline-danger" onClick={toggleErrors}>
+                            <CIcon icon="exclamation-circle-fill" size="sm" />
+                        </CButton>
+                    </CTooltip>
+                }
             </CPageHeader>
             <CPageContent>
                 {!success && errors && errors.length > 0 ? (
+                    // TODO: move into a shared component?
                     <div className="d-flex border p-4 justify-content-center">
                         <span className="d-flex align-items-center text-muted fst-italic">
-                            <span className="me-4"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
+                            <span className="me-4 text-danger"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
                             There was an issue in preparing the SCION tab data.
                         </span>
                     </div>
@@ -55,7 +58,7 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
                         <CCard.Body>
                             <CGrid>
                                 <CGrid.Row>
-                                    <CGrid.Column><small>{model.data}</small></CGrid.Column>
+                                    <CGrid.Column><small className="fw-bold text-secondary">{JSON.stringify(model.data)}</small></CGrid.Column>
                                 </CGrid.Row>
                             </CGrid>
                         </CCard.Body>
