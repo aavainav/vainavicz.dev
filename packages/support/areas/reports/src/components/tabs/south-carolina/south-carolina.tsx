@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
+import { useService } from "@common/react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
+import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
 import { CFormControl } from "@common/ui/dist/components/form-control";
-import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
@@ -11,12 +12,14 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 import { SouthCarolinaTabModel } from "../../../models";
+import { ISouthCarolinaTabService } from "../../../services/tabs";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
 }
 
 export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): React.JSX.Element {
-    const currentModel = model;
+    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
+    const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
     return (
         <CPage>
@@ -44,11 +47,13 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
                             <CGrid.Row>
                                 <CGrid.Column>
                                     <CFormControl label="Current Status" labelFor="status" feedback={currentModel.errors.status} required>
-                                        <CFormInput 
-                                            id="status" 
+                                        <CDropdownList
+                                            id="south-carolina-status__dropdown-list"
                                             invalid={currentModel.hasError("status")}
-                                            value={currentModel.status} 
-                                            onChange={() => {}} 
+                                            items={southCarolinaTabService.getReportStatuses}
+                                            selectedValue={{ name: "", value: "" }}
+                                            sort
+                                            onSelect={(newValue) => setCurrentModel(prev => prev.copy({ status: southCarolinaTabService.toReportStatus(newValue.value) }))}
                                         />
                                     </CFormControl>
                                 </CGrid.Column>

@@ -1,4 +1,4 @@
-import { IGetReportStatusResponse } from "@api/scutties";
+import { IGetReportStatusResponse, ReportStatus } from "@api/scutties";
 import { createService, Singleton } from "@shrub/core";
 import { IGetReportStatusResult, IScuttiesClientService } from "@support/workbench";
 
@@ -9,7 +9,11 @@ export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>(
 
 export interface ISouthCarolinaTabService extends ITabService<SouthCarolinaTabModel> {
     /** Gets the report status from the SCUTTIES (SC DMV) system. */
-    getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>>;
+    getReportStatus: (uniqueIdentifier: string) => Promise<IGetReportStatusResult<IGetReportStatusResponse>>;
+    /** Gets a collection of report statuses. */
+    getReportStatuses: () => Promise<Array<any>>;
+    /** Returns the report status from the passed in string value. */
+    toReportStatus: (value: string) => ReportStatus | undefined;
 }
 
 @Singleton
@@ -58,5 +62,21 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
 
     async getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>> {
         return this.scuttiesClientService.getReportStatus(uniqueIdentifier);
+    }
+
+    async getReportStatuses(): Promise<any> {
+        return [
+            { title: "PENDING", value: { name: "PENDING", value: ReportStatus.pending }},
+            { title: "SAVED", value: { name: "SAVED", value: ReportStatus.saved }},
+            { title: "VOIDED", value: { name: "VOIDED", value: ReportStatus.voided }}
+        ];
+    }
+
+    toReportStatus(value: string): ReportStatus | undefined {
+        const matchingKey = Object.keys(ReportStatus).find(
+            key => ReportStatus[key as keyof typeof ReportStatus] === value
+        );
+
+        return matchingKey ? ReportStatus[matchingKey as keyof typeof ReportStatus] : undefined;
     }
 }

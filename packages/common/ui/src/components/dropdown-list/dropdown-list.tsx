@@ -12,6 +12,8 @@ export type ICDropdownListType = "button" | "input";
 interface ICDropdownListProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
+    /** An indicator that the input is invalid. Default to false. */
+    readonly invalid?: boolean;
     /** The collection of items for the drop down. */
     readonly items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
@@ -58,7 +60,15 @@ async function fetchAndSortItems(
 }
 
 /** Defines the dropdown component. */
-export default function CDropdownList({ id, items, menuPlacement, selectedValue, sort = false, onSelect }: ICDropdownListProps): React.JSX.Element {
+export default function CDropdownList({ 
+    id, 
+    invalid = false, 
+    items, 
+    menuPlacement, 
+    selectedValue, 
+    sort = false, 
+    onSelect 
+}: ICDropdownListProps): React.JSX.Element {
     const [state, setState] = useState<ICDropdownListState>({ input: "", isLoading: true, show: false });
 
     const [allItems, setAllItems] = useState<Array<ICDropdownListItem>>([]);
@@ -162,6 +172,7 @@ export default function CDropdownList({ id, items, menuPlacement, selectedValue,
                         id={id}
                         autocomplete="off"
                         disabled={state.isLoading}
+                        invalid={invalid}
                         value={state.input}
                         onBlur={() => onLostFocus()}
                         onChange={(value) => filterList(value)}
