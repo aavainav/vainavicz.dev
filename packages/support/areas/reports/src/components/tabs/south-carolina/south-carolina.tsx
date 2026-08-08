@@ -3,13 +3,15 @@ import { useService } from "@common/react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
-import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
+import { INameValue, CDropdownList } from "@common/ui/dist/components/dropdown-list";
 import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
+
+import { IEditableForm, IFormService } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
 import { ISouthCarolinaTabService } from "../../../services/tabs";
@@ -18,8 +20,24 @@ interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabMode
 }
 
 export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): React.JSX.Element {
-    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
+    const formService = useService<IFormService>(IFormService);
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
+
+    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
+    const [selectedValue, setSelectedValue] = useState<INameValue>({ name: "", value: "" });
+
+    const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
+        data: currentModel,
+        validate: (data) => { return data.validate() },
+        save: (data) => {
+            
+        }
+    }));
+
+    const handleItemSelected = (selectedValue: INameValue) => {
+        setSelectedValue(selectedValue);
+        setCurrentModel(prev => prev.copy({ status: selectedValue.value }));
+    };
 
     return (
         <CPage>
@@ -46,12 +64,12 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
                         <CGrid>
                             <CGrid.Row>
                                 <CGrid.Column>
-                                    <CFormControl label="Current Status" labelFor="status" feedback={currentModel.errors.status} required>
+                                    <CFormControl label="Current Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
                                         <CDropdownList
                                             id="south-carolina-status__dropdown-list"
                                             invalid={currentModel.hasError("status")}
                                             items={southCarolinaTabService.getReportStatuses}
-                                            selectedValue={{ name: "", value: "" }}
+                                            selectedValue={selectedValue}
                                             sort
                                             onSelect={(newValue) => setCurrentModel(prev => prev.copy({ status: southCarolinaTabService.toReportStatus(newValue.value) }))}
                                         />

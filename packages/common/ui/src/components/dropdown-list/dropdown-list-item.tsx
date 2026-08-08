@@ -21,9 +21,9 @@ export interface ICDropdownListItemProps {
     readonly item: ICDropdownListItem;
 }
 
-export interface INameValue {
+export interface INameValue<TValue = any> {
     readonly name: string;
-    readonly value: string;
+    readonly value: TValue;
 }
 
 export const CDropdownListItem = ({ id, item }: ICDropdownListItemProps): React.JSX.Element => {

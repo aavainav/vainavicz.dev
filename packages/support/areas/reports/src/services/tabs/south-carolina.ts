@@ -11,9 +11,19 @@ export interface ISouthCarolinaTabService extends ITabService<SouthCarolinaTabMo
     /** Gets the report status from the SCUTTIES (SC DMV) system. */
     getReportStatus: (uniqueIdentifier: string) => Promise<IGetReportStatusResult<IGetReportStatusResponse>>;
     /** Gets a collection of report statuses. */
-    getReportStatuses: () => Promise<Array<any>>;
+    getReportStatuses: () => Promise<Array<IReportStatusOption>>;
     /** Returns the report status from the passed in string value. */
     toReportStatus: (value: string) => ReportStatus | undefined;
+}
+
+/** Defines the model for the report status options. */
+export interface IReportStatusOption {
+    readonly title: string;
+    readonly subtitle?: string;
+    readonly value: {
+        readonly name: string;
+        readonly value: ReportStatus;
+    }
 }
 
 @Singleton
@@ -64,11 +74,33 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
         return this.scuttiesClientService.getReportStatus(uniqueIdentifier);
     }
 
-    async getReportStatuses(): Promise<any> {
+    // TODO: Add a return type to this.
+    async getReportStatuses(): Promise<Array<IReportStatusOption>> {
         return [
-            { title: "PENDING", value: { name: "PENDING", value: ReportStatus.pending }},
-            { title: "SAVED", value: { name: "SAVED", value: ReportStatus.saved }},
-            { title: "VOIDED", value: { name: "VOIDED", value: ReportStatus.voided }}
+            { 
+                title: "PENDING", 
+                subtitle: "A report that is pending a court pickup",
+                value: { 
+                    name: "PENDING", 
+                    value: ReportStatus.pending 
+                }
+            },
+            { 
+                title: "SAVED",
+                subtitle: "A report that is saved at SCUTTIES to prevent a court pickup", 
+                value: { 
+                    name: "SAVED", 
+                    value: ReportStatus.saved 
+                }
+            },
+            { 
+                title: "VOIDED", 
+                subtitle: "A report that has been voided", 
+                value: { 
+                    name: "VOIDED", 
+                    value: ReportStatus.voided 
+                }
+            }
         ];
     }
 
