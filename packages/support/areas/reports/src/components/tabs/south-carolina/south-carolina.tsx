@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+
+import { ReportStatus } from "@api/scutties";
 import { useService } from "@common/react";
 
+import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
 import { INameValue, CDropdownList } from "@common/ui/dist/components/dropdown-list";
@@ -16,6 +19,7 @@ import { IEditableForm, IFormService } from "@support/workbench";
 import { SouthCarolinaTabModel } from "../../../models";
 import { ISouthCarolinaTabService } from "../../../services/tabs";
 
+
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
 }
 
@@ -24,7 +28,9 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
     const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
-    const [selectedValue, setSelectedValue] = useState<INameValue>({ name: "", value: "" });
+    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
+
+    const isDelivered = model.status === ReportStatus.delivered;
 
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
@@ -34,7 +40,7 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
         }
     }));
 
-    const handleItemSelected = (selectedValue: INameValue) => {
+    const handleItemSelected = (selectedValue: INameValue<ReportStatus>) => {
         setSelectedValue(selectedValue);
         setCurrentModel(prev => prev.copy({ status: selectedValue.value }));
     };
@@ -42,20 +48,25 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
     return (
         <CPage>
             <CPageHeader title="South Carolina" subtitle="This tab is for South Carolina related report information." borderVisibility="visible">
-                <CButton 
-                    id="page-header-save__button" 
-                    disabled={currentModel.isNew()}
-                    type="button" 
-                    variant="outline-primary" 
-                    onClick={() => {}}
-                >
-                    Save
-                </CButton>
-                <CButton id="page-header-cancel__button" type="button" variant="outline-secondary" onClick={() => {}}>
-                    Cancel
-                </CButton>
+                {!isDelivered && 
+                    <CButton 
+                        id="page-header-save__button" 
+                        disabled={currentModel.isNew()}
+                        type="button" 
+                        variant="outline-primary" 
+                        onClick={() => editableForm.saveChanges()}
+                    >
+                        Save
+                    </CButton>
+                }
+                {!isDelivered &&
+                    <CButton id="page-header-cancel__button" type="button" variant="outline-secondary" onClick={() => {}}>
+                        Cancel
+                    </CButton>
+                }
             </CPageHeader>
             <CPageContent>
+                <CAlert type="warning">Reports in the DELIVERED status cannot have their status updated.</CAlert>
                 <CCard>
                     <CCard.Header>
                         <h5 className="m-0">Court Status</h5>
@@ -63,15 +74,20 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
+                                <span className="fw-light text-secondary">Current Status</span>
+                                <span className="fw-bold text-secondary mb-2">{model.status}</span>
+                                <hr />
+                            </CGrid.Row>
+                            <CGrid.Row>
                                 <CGrid.Column>
-                                    <CFormControl label="Current Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
+                                    <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
                                         <CDropdownList
                                             id="south-carolina-status__dropdown-list"
                                             invalid={currentModel.hasError("status")}
                                             items={southCarolinaTabService.getReportStatuses}
                                             selectedValue={selectedValue}
                                             sort
-                                            onSelect={(newValue) => setCurrentModel(prev => prev.copy({ status: southCarolinaTabService.toReportStatus(newValue.value) }))}
+                                            onSelect={handleItemSelected}
                                         />
                                     </CFormControl>
                                 </CGrid.Column>

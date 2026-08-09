@@ -7,7 +7,7 @@ export interface CDropdownListContextType {
     /** The on close event handler. */
     onClose: () => void;
     /** The event handler for when an item has been selected. */
-    onSelect: (value: INameValue) => void;
+    onSelect: (value: INameValue<any>) => void;
     /** The event handler for toggling the menu open and close. */
     toggleMenu: () => void;
 }

@@ -54,13 +54,13 @@ export default function CToast({ message, type, variant = "primary", onClose }: 
 
     const getToastIconClass = (type: ToastType): string => {
         const icons: Record<string, string> = {
-            danger: "bi-exclamation-circle text-danger",
-            warning: "bi-exclamation-triangle text-warning",
-            success: "bi-check-circle text-success",
-            info: "bi-info-circle text-info",
+            danger: "exclamation-circle text-danger",
+            warning: "exclamation-triangle text-warning",
+            success: "check-circle text-success",
+            info: "info-circle text-info",
         };
 
-        return `me-1 ${icons[type] || ""}`;
+        return `me-2 bi-${icons[type] || ""}`;
     };
 
     return (

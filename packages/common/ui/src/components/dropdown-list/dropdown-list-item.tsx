@@ -11,7 +11,7 @@ export interface ICDropdownListItem {
     /** An option subtitle to display under the item name. */
     readonly subtitle?: string;
     /** The value to be set for the dropdown item. */
-    readonly value: INameValue;
+    readonly value: INameValue<any>;
 }
 
 export interface ICDropdownListItemProps {
@@ -21,7 +21,7 @@ export interface ICDropdownListItemProps {
     readonly item: ICDropdownListItem;
 }
 
-export interface INameValue<TValue = any> {
+export interface INameValue<TValue> {
     readonly name: string;
     readonly value: TValue;
 }
