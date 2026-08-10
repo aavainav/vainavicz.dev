@@ -2,6 +2,7 @@ import {
     IAgency, 
     IEthosRemoteGatewayClient, 
     IFormInstance, 
+    IIndexedDbData, 
     ILoginResponse, 
     IReportHistory, 
     ISearchReport, 
@@ -18,6 +19,8 @@ export const IEthosClientService = createService<IEthosClientService>("workbench
 export interface IEthosClientService {
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
+    /** Gets any records of indexed db data for the provided user id. */
+    getIndexedDbDataByUserId: (userId: number) => Promise<IGetResult<Array<IIndexedDbData>>>;
     /** Gets a report from the client unique identifier. */
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
@@ -85,6 +88,29 @@ export class EthosClientService implements IEthosClientService {
         }
 
         return { success: true, result: response.agencies };
+    }
+
+    public async getIndexedDbDataByUserId(userId: number): Promise<IGetResult<Array<IIndexedDbData>>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getIndexedDbData({ 
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            payload: { userIdQuery: userId }
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.indexedDbData) {
+            return { success: true, result: response.indexedDbData };
+        }
+
+        return { success: false, error: `Could not fetch indexeddbdata for user id: ${userId}`};
     }
 
     public async getReportByIdentifier(options: IGetReportByIdentifierOptions): Promise<IGetResult<IFormInstance>> {

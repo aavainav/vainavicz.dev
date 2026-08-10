@@ -5,6 +5,7 @@ import { IGetAgenciesResponse } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetCodeListsResponse } from "../models/code-list";
 import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
+import { IGetIndexedDbDataRequest, IGetIndexedDbDataResponse } from "../models/indexed-db-data";
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
 import { IGetReportHistoryRequest, IReportHistory } from "../models/report-history";
@@ -27,6 +28,8 @@ export interface IEthosRemoteGatewayClient {
     getCodeLists: (request: IEthosRequest<any>) => Promise<IGetCodeListsResponse>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
+    /** Gets the indexed db data for the specified user. */
+    getIndexedDbData: (request: IEthosRequest<IGetIndexedDbDataRequest>) => Promise<IGetIndexedDbDataResponse>;
     /** Get the specified report history. */
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
     /** Login to the ethos system. */
@@ -79,6 +82,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/FormInstance/GetFormInstance`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getIndexedDbData(request: IEthosRequest<IGetIndexedDbDataRequest>): Promise<IGetIndexedDbDataResponse> {
+        return this.invokeRequest<IGetIndexedDbDataResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/User/GetIndexedDbDataByUserId`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },

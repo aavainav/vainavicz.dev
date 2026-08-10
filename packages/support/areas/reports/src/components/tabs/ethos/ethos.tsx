@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useService } from "@common/react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
@@ -11,7 +12,10 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import AuditHistory from "./audit-history";
+import { IModalService } from "@support/workbench";
+
+import { AuditHistory } from "./audit-history";
+import { IndexedDbData } from "./indexed-db-data";
 import { EthosTabModel } from "../../../models";
 
 interface IEthosTabProps extends ICPaneContentProps<EthosTabModel> {
@@ -22,8 +26,26 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
     const currentReport = model;
     const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
 
+    const modalService = useService<IModalService>(IModalService);
+
     const toggleAuditHistory = (): void => setShowAuditHistory(!showAuditHistory);
     const hideAuditHistory = (): void => setShowAuditHistory(false);
+
+    const showIndexedDbDataModal = () => {
+        modalService.showModal({
+            title: "Indexed Db Data",
+            content: IndexedDbData,
+            contentProps: { "indexedDbData": model.indexedDbData },
+            actions: [
+                {
+                    title: "Close",
+                    primary: false,
+                    invoke: async () => ({ result: true })
+                }
+            ],
+            persistent: false
+        });
+    };
 
     return (
         <CPage>
@@ -31,6 +53,12 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                 <AuditHistory reportId={currentReport.formId} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
+                <CTooltip text="View indexed db data">
+                    <CButton id="page-header-indexed-db-data__button" type="button" variant="outline-primary" onClick={showIndexedDbDataModal}>
+                        <CIcon icon="database-fill-exclamation" size="sm" />
+                    </CButton>
+                </CTooltip>
+
                 <CTooltip text="View audit history">
                     <CButton id="page-header-audit-history__button" type="button" variant="outline-primary" onClick={toggleAuditHistory}>
                         <CIcon icon="clock-history" size="sm" />

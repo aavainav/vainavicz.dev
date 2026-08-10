@@ -1,0 +1,35 @@
+import * as zod from "zod";
+
+export const formPackageStoreSchema = zod.object({
+    agencyOri: zod.string(),
+    created: zod.string(),
+    inboxName: zod.string(),
+    lastUpdated: zod.string(),
+    serializedData: zod.string(),
+    status: zod.number(),
+    version: zod.number()
+});
+
+export const formSyncMetaStoreSchema = zod.object({
+    authorId: zod.number(),
+    formUniqueIdentifier: zod.string(),
+    lastError: zod.string(),
+    workflowAction: zod.string()
+});
+
+export const oldFormDataStoreSchema = zod.object({
+    agencyOri: zod.string(),
+    created: zod.string(),
+    inboxName: zod.string(),
+    lastUpdated: zod.string(),
+    serializedData: zod.string(),
+    status: zod.number(),
+    version: zod.number()
+});
+
+/** Defines the schema for the indexed db data object. */
+export const indexedDbDataSchema = zod.object({
+    formPackageStore: formPackageStoreSchema,
+    formSyncMetaStore: formSyncMetaStoreSchema,
+    oldFormDataStore: oldFormDataStoreSchema
+});

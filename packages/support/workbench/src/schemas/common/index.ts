@@ -1,4 +1,5 @@
 export * from "./file-attachment";
+export * from "./indexed-db-data";
 export * from "./name-value-pair";
 export * from "./schema";
 export * from "./user-session";

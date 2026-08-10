@@ -1,5 +1,5 @@
 import * as zod from "zod";
-import { IUser } from "@api/ethos";
+import { IIndexedDbData, IUser } from "@api/ethos";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
 export interface IEthosTab {
@@ -16,6 +16,7 @@ export interface IEthosTab {
     readonly wfInboxId?: string;
     readonly serializedData?: string;
     readonly authorUser?: IUser;
+    readonly indexedDbData?: Array<IIndexedDbData>;
 }
 
 export interface ICreateEthosOptions {
@@ -32,6 +33,7 @@ export interface ICreateEthosOptions {
     wfInboxId?: string;
     serializedData?: string;
     authorUser?: IUser;
+    indexedDbData?: Array<IIndexedDbData>;
 }
 
 export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
@@ -47,6 +49,7 @@ export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
     wfInboxId?: string;
     serializedData?: string;
     authorUser?: IUser;
+    indexedDbData?: Array<IIndexedDbData>;
 
     getSnapshot(): IEthosTab;
 }
@@ -64,6 +67,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     public wfInboxId?: string;
     public serializedData?: string;
     public authorUser?: IUser;
+    public indexedDbData?: Array<IIndexedDbData>;
 
     constructor(options: ICreateEthosOptions) {
         super(options.id);
@@ -80,6 +84,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
         this.wfInboxId = options.wfInboxId;
         this.serializedData = options.serializedData;
         this.authorUser = options.authorUser;
+        this.indexedDbData = options.indexedDbData;
     }
 
     public getSnapshot(): IEthosTab {
@@ -96,7 +101,8 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
             inboxName: this.inboxName,
             wfInboxId: this.wfInboxId,
             serializedData: this.serializedData,
-            authorUser: this.authorUser
+            authorUser: this.authorUser,
+            indexedDbData: this.indexedDbData
         };
     }
 
@@ -115,7 +121,8 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
             inboxName: options?.inboxName,
             wfInboxId: options?.wfInboxId,
             serializedData: options?.serializedData,
-            authorUser: options?.authorUser
+            authorUser: options?.authorUser,
+            indexedDbData: options?.indexedDbData
         });
     }
 

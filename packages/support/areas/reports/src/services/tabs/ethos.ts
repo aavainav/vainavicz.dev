@@ -13,7 +13,6 @@ export interface IEthosTabService extends ITabService<EthosTabModel> {
 export class EthosTabService implements IEthosTabService {
     constructor(
         @IEthosClientService private readonly ethosClientService: IEthosClientService) {
-
     }
 
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<EthosTabModel>> {
@@ -34,6 +33,9 @@ export class EthosTabService implements IEthosTabService {
             };
         }
 
+        // Check for any indexeddbdata logs using the author id.
+        const indexedDbDataResponse = await this.ethosClientService.getIndexedDbDataByUserId(response.result.authorUser.id);
+
         const model = EthosTabModel.create({ 
             formId: response.result.id,
             uniqueIdentifier: response.result.uniqueIdentifier,
@@ -45,7 +47,8 @@ export class EthosTabService implements IEthosTabService {
             inboxName: response.result.inboxName,
             wfInboxId: response.result.wfInboxId,
             serializedData: response.result.serializedData,
-            authorUser: response.result.authorUser
+            authorUser: response.result.authorUser,
+            indexedDbData: indexedDbDataResponse.result
         });
 
         return { success: true, model: model };

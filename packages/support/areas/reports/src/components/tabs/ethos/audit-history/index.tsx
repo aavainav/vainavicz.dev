@@ -13,7 +13,7 @@ interface IAuditHistoryProps {
     readonly reportId: number;
 }
 
-export default function AuditHistory({ reportId }: IAuditHistoryProps): React.JSX.Element {
+export const AuditHistory = ({ reportId }: IAuditHistoryProps): React.JSX.Element => {
     const [reportHistory, setReportHistory] = useState<Array<IReportHistory>>([]);
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [hasError, setHasError] = useState<boolean>(false);

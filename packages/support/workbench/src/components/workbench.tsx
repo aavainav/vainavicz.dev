@@ -32,23 +32,7 @@ export default function Workbench(): React.JSX.Element {
     const sessionManager = useService<ISessionManager>(ISessionManager);
 
     const menuItems = areaService.getMenus().map(menu => (toSidebarItem(menu)));
-    //const modalService = useService<IModalService>(IModalService);
-
-    /* const handleOpenModal = () => {
-        modalService.showModal({
-            title: "Test modal",
-            content: "This is a test modal opened from the workbench.",
-            actions: [
-                {
-                    title: "Close",
-                    primary: true,
-                    invoke: async () => ({ result: true })
-                }
-            ],
-            persistent: false
-        });
-    }; */
-
+    
     // TODO: Move this to authorization service?
     const [isValidating, setIsValidating] = useState<boolean>(true);
 
