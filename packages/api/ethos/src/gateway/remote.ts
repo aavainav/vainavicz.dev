@@ -3,6 +3,7 @@ import { Singleton } from "@shrub/core";
 
 import { IGetAgenciesResponse } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
+import { IGetCodeListsResponse } from "../models/code-list";
 import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
@@ -22,6 +23,8 @@ export interface IEthosRemoteGatewayClient {
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
+    /** Gets a collection of code lists. */
+    getCodeLists: (request: IEthosRequest<any>) => Promise<IGetCodeListsResponse>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Get the specified report history. */
@@ -54,6 +57,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Agency/GetAgencies`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getCodeLists(request: IEthosRequest<any>): Promise<IGetCodeListsResponse> {
+        return this.invokeRequest<IGetCodeListsResponse>({
+            requireAuthentication: false,
+            method: "GET",
+            url: `${this.url}/CodeList/GetCodeLists`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
