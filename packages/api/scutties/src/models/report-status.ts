@@ -15,3 +15,10 @@ export interface IGetReportStatusResponse {
     /** Any errors returned from calling the SCUTTIES service. */
     readonly error: string;
 }
+
+export interface IUpdateReportStatusRequest {
+    /** The unique identifier of the report that needs their status updated. */
+    readonly uniqueIdentifier: string;
+    /** The status to update the report to. */
+    readonly reportStatus: ReportStatus;
+}

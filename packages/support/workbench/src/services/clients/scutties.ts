@@ -11,7 +11,7 @@ export interface IScuttiesClientService {
     /** Gets the report status at SCUTTIES. */
     getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>>;
     /** Update the report status at SCUTTIES with the passed in status. */
-    updateReportStatus(uniqueIdentifier: string, status: any): Promise<IUpdateReportStatusResult<any>>;
+    updateReportStatus(uniqueIdentifier: string, status: any): Promise<IUpdateReportStatusResult>;
 }
 
 // TODO: I previously named it IGetResult<TResult> but it was colliding with the ethos IGetResult<TResult>.
@@ -22,7 +22,9 @@ export interface IGetReportStatusResult<TResult> {
     readonly error?: string; 
 }
 
-export interface IUpdateReportStatusResult<TResult> extends IGetReportStatusResult<TResult> { }
+export interface IUpdateReportStatusResult { 
+    readonly success: boolean;
+}
 
 @Transient
 export class ScuttiesClientService implements IScuttiesClientService {
@@ -58,7 +60,21 @@ export class ScuttiesClientService implements IScuttiesClientService {
         return { success: true, result: response.payload };
     }
     
-    public async updateReportStatus(uniqueIdentifier: string, status: any): Promise<IUpdateReportStatusResult<any>> {
-        throw new Error("Method not implemented.");
+    public async updateReportStatus(uniqueIdentifier: string, reportStatus: ReportStatus): Promise<IUpdateReportStatusResult> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.updateReportStatus({ 
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            payload: {
+                uniqueIdentifier: uniqueIdentifier,
+                reportStatus: reportStatus
+            }
+        });
+
+        return { success: response.payload ? response.payload : false };
     }
 }

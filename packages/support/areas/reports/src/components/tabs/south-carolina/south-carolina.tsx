@@ -66,7 +66,7 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
                 }
             </CPageHeader>
             <CPageContent>
-                <CAlert type="warning">Reports in the DELIVERED status cannot have their status updated.</CAlert>
+                {isDelivered && <CAlert type="warning">Reports in the DELIVERED status cannot have their status updated.</CAlert> }
                 <CCard>
                     <CCard.Header>
                         <h5 className="m-0">Court Status</h5>

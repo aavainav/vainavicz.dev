@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { CButton } from "../button";
 import { CDropdownListContext } from "./context";
 import { ICDropdownListItem, INameValue, CDropdownListItem } from "./dropdown-list-item";
 import { CDropdownListMenu, CDropdownListMenuPlacement } from "./dropdown-list-menu";
 
-export type CDropdownListType = "button" | "input";
+export type CDropdownListType = "select";
 
 interface ICDropdownListProps {
     /** The unique identifier used for the dropdown. */
@@ -16,7 +16,7 @@ interface ICDropdownListProps {
     readonly items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>);
     /** Designates the placement of the menu in relation to the dropdown button. Defaults to bottom. */
     readonly menuPlacement?: CDropdownListMenuPlacement;
-    /** The value of the selected item. Note: This will require you to pass in a property with an empty value. */
+    /** The value of the selected item. */
     readonly selectedValue: INameValue<any>;
     /**
      * An optional indicator if the list of items should be sorted. 
@@ -30,8 +30,8 @@ interface ICDropdownListProps {
 }
 
 interface ICDropdownListState {
-    /** The input used to filter the dropdown list. */
-    input: string;
+    /** The value of the selected item. */
+    readonly selectedValue: INameValue<any>;
     /** An indicator that the dropdown list is fetching (loading) items for the drop down. */
     isLoading: boolean;
     /** Whether to show the dropdown menu. */
@@ -66,13 +66,17 @@ export default function CDropdownList({
     menuPlacement, 
     selectedValue, 
     sort = false,
-    type = "input",
+    type = "select",
     onSelect 
 }: ICDropdownListProps): React.JSX.Element {
-    const [state, setState] = useState<ICDropdownListState>({ input: "", isLoading: true, show: false });
+    const [state, setState] = useState<ICDropdownListState>({ selectedValue: selectedValue, isLoading: true, show: false });
 
     const [allItems, setAllItems] = useState<Array<ICDropdownListItem>>([]);
     //const [filteredItems, setFilteredItems] = useState<Array<ICDropdownListItem>>([]);
+
+    useEffect(() => {
+        setState(prev => ({ ...prev, selectedValue: selectedValue }));
+    }, [selectedValue]);
 
     useEffect(() => {
         let isMounted = true;
@@ -102,13 +106,8 @@ export default function CDropdownList({
         };
     }, [items, sort]);
 
-    const onClose = () => {
-        setState(prev => ({ ...prev, show: false }));
-    };
-
-    const toggleMenu = useCallback(() => {
-        setState(prev => ({ ...prev, show: !prev }));
-    }, []);
+    const onClose = () => setState(prev => ({ ...prev, show: false }));
+    const toggleMenu = () => setState(prev => ({ ...prev, show: !prev.show }));
 
     return (
         <CDropdownListContext.Provider value={{ show: state.show, onClose, onSelect, toggleMenu }}>
@@ -121,7 +120,7 @@ export default function CDropdownList({
                     aria-expanded="false"
                     onClick={toggleMenu}
                 >
-                    {state.input}
+                    {selectedValue?.name || "Select..."}
                 </CButton>
                 
                 <CDropdownList.Menu placement={menuPlacement}>
