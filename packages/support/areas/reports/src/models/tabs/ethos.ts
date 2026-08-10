@@ -1,6 +1,7 @@
 import * as zod from "zod";
-import { IIndexedDbData, IUser } from "@api/ethos";
+import { IUser } from "@api/ethos";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
+import { IndexedDbData } from "@support/workbench";
 
 export interface IEthosTab {
     readonly id: string;
@@ -16,7 +17,7 @@ export interface IEthosTab {
     readonly wfInboxId?: string;
     readonly serializedData?: string;
     readonly authorUser?: IUser;
-    readonly indexedDbData?: Array<IIndexedDbData>;
+    readonly indexedDbData?: Array<IndexedDbData>;
 }
 
 export interface ICreateEthosOptions {
@@ -33,7 +34,7 @@ export interface ICreateEthosOptions {
     wfInboxId?: string;
     serializedData?: string;
     authorUser?: IUser;
-    indexedDbData?: Array<IIndexedDbData>;
+    indexedDbData?: Array<IndexedDbData>;
 }
 
 export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
@@ -49,7 +50,7 @@ export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
     wfInboxId?: string;
     serializedData?: string;
     authorUser?: IUser;
-    indexedDbData?: Array<IIndexedDbData>;
+    indexedDbData?: Array<IndexedDbData>;
 
     getSnapshot(): IEthosTab;
 }
@@ -67,7 +68,7 @@ export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     public wfInboxId?: string;
     public serializedData?: string;
     public authorUser?: IUser;
-    public indexedDbData?: Array<IIndexedDbData>;
+    public indexedDbData?: Array<IndexedDbData>;
 
     constructor(options: ICreateEthosOptions) {
         super(options.id);

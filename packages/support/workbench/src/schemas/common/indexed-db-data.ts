@@ -1,5 +1,7 @@
 import * as zod from "zod";
 
+export type IndexedDbData = zod.infer<typeof indexedDbDataSchema>;
+
 export const formPackageStoreSchema = zod.object({
     agencyOri: zod.string(),
     created: zod.string(),
