@@ -1,7 +1,7 @@
 import { createClient, IRequestClientOptions, ClientFactory, RequestClient } from "@api/core";
 import { Singleton } from "@shrub/core";
 
-import { IGetReportStatusResponse, IUpdateReportStatusRequest } from "../models/report-status";
+import { IGetReportStatusResponse, IUpdateReportStatusRequest, IUpdateReportStatusResponse } from "../models/report-status";
 import { IScuttiesRequest } from "../models/request";
 import { IScuttiesResponse } from "../models/response";
 
@@ -15,7 +15,7 @@ export interface IScuttiesRemoteGatewayClient {
     /** Gets the status of the report at SCUTTIES from the provided ethos unique identifier. */
     getReportStatus: (request: IScuttiesRequest<string>) => Promise<IScuttiesResponse<IGetReportStatusResponse>>;
     /** Updates the status of the report in the SCUTTIES system. */
-    updateReportStatus: (request: IScuttiesRequest<IUpdateReportStatusRequest>) => Promise<IScuttiesResponse<boolean>>;
+    updateReportStatus: (request: IScuttiesRequest<IUpdateReportStatusRequest>) => Promise<IScuttiesResponse<IUpdateReportStatusResponse>>;
 }
 
 @Singleton
@@ -31,8 +31,8 @@ export class ScuttiesRequestClient extends RequestClient implements IScuttiesRem
         response => response.data);
     }
 
-    async updateReportStatus(request: IScuttiesRequest<IUpdateReportStatusRequest>): Promise<IScuttiesResponse<boolean>> {
-        return this.invokeRequest<IScuttiesResponse<boolean>>({
+    async updateReportStatus(request: IScuttiesRequest<IUpdateReportStatusRequest>): Promise<IScuttiesResponse<IUpdateReportStatusResponse>> {
+        return this.invokeRequest<IScuttiesResponse<IUpdateReportStatusResponse>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/SouthCarolina/UpdateReportStatus`,

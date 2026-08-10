@@ -24,6 +24,7 @@ export interface IGetReportStatusResult<TResult> {
 
 export interface IUpdateReportStatusResult { 
     readonly success: boolean;
+    readonly errors?: Array<string>;
 }
 
 @Transient
@@ -75,6 +76,13 @@ export class ScuttiesClientService implements IScuttiesClientService {
             }
         });
 
-        return { success: response.payload ? response.payload : false };
+        if (response.payload && !response.payload.result) {
+            return {
+                success: response.payload.result,
+                errors: response.payload.messages.length > 0 ? response.payload.messages : ["There was an issue updating the report at SCUTTIES. Please try again later."]
+            };
+        }
+
+        return { success: response.payload ? response.payload.result : false };
     }
 }

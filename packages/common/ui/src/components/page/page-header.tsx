@@ -36,7 +36,7 @@ export const CPageHeader = ({ title, subtitle, borderVisibility = "auto", childr
                 )}
             </div>
 
-            <div className="c-page-header__actions">
+            <div className="c-page-header__actions d-flex">
                 {children}
             </div>
         </div>

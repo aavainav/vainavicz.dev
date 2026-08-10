@@ -1,6 +1,6 @@
 import { IGetReportStatusResponse, ReportStatus } from "@api/scutties";
 import { createService, Singleton } from "@shrub/core";
-import { IGetReportStatusResult, IScuttiesClientService } from "@support/workbench";
+import { IGetReportStatusResult, IScuttiesClientService, IUpdateReportStatusResult } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../models";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
@@ -14,6 +14,8 @@ export interface ISouthCarolinaTabService extends ITabService<SouthCarolinaTabMo
     getReportStatuses: () => Promise<Array<IReportStatusOption>>;
     /** Returns the report status from the passed in string value. */
     toReportStatus: (value: string) => ReportStatus | undefined;
+    /** Updates the report status of the specified report unique identifier. */
+    updateReportStatus: (uniqueIdentifier: string, reportStatus: ReportStatus) => Promise<IUpdateReportStatusResult>;
 }
 
 /** Defines the model for the report status options. */
@@ -110,5 +112,9 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
         );
 
         return matchingKey ? ReportStatus[matchingKey as keyof typeof ReportStatus] : undefined;
+    }
+
+    async updateReportStatus(uniqueIdentifier: string, reportStatus: ReportStatus): Promise<IUpdateReportStatusResult> {
+        return this.scuttiesClientService.updateReportStatus(uniqueIdentifier, reportStatus);
     }
 }

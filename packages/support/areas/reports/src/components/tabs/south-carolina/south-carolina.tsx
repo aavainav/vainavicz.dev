@@ -17,8 +17,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { IEditableForm, IFormService } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
-import { ISouthCarolinaTabService } from "../../../services/tabs";
-
+import { ErrorLevel, ISouthCarolinaTabService, ITabError } from "../../../services/tabs";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
 }
@@ -28,6 +27,7 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
     const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
+    const [errors, setErrors] = useState<Array<ITabError>>([]);
     const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
     const isDelivered = model.status === ReportStatus.delivered;
@@ -35,10 +35,30 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
         validate: (data) => { return data.validate() },
-        save: (data) => {
-            
+        save: async (data) => {
+            const response = await southCarolinaTabService.updateReportStatus("", data.status);
+
+            if (!response.success && response.errors) {
+                setErrors(response.errors.map((error) => {
+                    return {
+                        title: "Error",
+                        message: error,
+                        errorLevel: ErrorLevel.error
+                    }
+                }));
+            }
+
+            return response.success;
         }
     }));
+
+    if (isDelivered) {
+        setErrors([{
+            title: "Warning",
+            message: "Reports in the DELIVERED status cannot have their status updated.",
+            errorLevel: ErrorLevel.warning
+        }]);
+    }
 
     const handleItemSelected = (selectedValue: INameValue<ReportStatus>) => {
         setSelectedValue(selectedValue);
@@ -49,24 +69,33 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
         <CPage>
             <CPageHeader title="South Carolina" subtitle="This tab is for South Carolina related report information." borderVisibility="visible">
                 {!isDelivered && 
-                    <CButton 
-                        id="page-header-save__button" 
-                        disabled={currentModel.isNew()}
-                        type="button" 
-                        variant="outline-primary" 
-                        onClick={() => editableForm.saveChanges()}
-                    >
-                        Save
-                    </CButton>
-                }
-                {!isDelivered &&
-                    <CButton id="page-header-cancel__button" type="button" variant="outline-secondary" onClick={() => {}}>
-                        Cancel
-                    </CButton>
+                    <>
+                        <CButton 
+                            id="page-header-save__button" 
+                            disabled={currentModel.isNew()}
+                            type="button" 
+                            variant="outline-primary" 
+                            onClick={() => editableForm.saveChanges()}
+                        >
+                            Save
+                        </CButton>
+                        
+                        <CButton 
+                            id="page-header-cancel__button" 
+                            type="button" 
+                            variant="outline-secondary" 
+                            onClick={() => editableForm.close()}
+                        >
+                            Cancel
+                        </CButton>
+                    </>
                 }
             </CPageHeader>
             <CPageContent>
-                {isDelivered && <CAlert type="warning">Reports in the DELIVERED status cannot have their status updated.</CAlert> }
+                {errors && errors.length > 0 && errors.map((error, index) => {
+                    // TODO: handle all the error level types when setting the alert type.
+                    return <CAlert key={index} type={error.errorLevel === ErrorLevel.error ? "danger" : "warning"}>{error.message}</CAlert> 
+                })}
                 <CCard>
                     <CCard.Header>
                         <h5 className="m-0">Court Status</h5>

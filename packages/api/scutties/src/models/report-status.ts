@@ -16,9 +16,18 @@ export interface IGetReportStatusResponse {
     readonly error: string;
 }
 
+/** Defines the request model for the update status endpoint. */
 export interface IUpdateReportStatusRequest {
     /** The unique identifier of the report that needs their status updated. */
     readonly uniqueIdentifier: string;
     /** The status to update the report to. */
     readonly reportStatus: ReportStatus;
+}
+
+/** Defines the response model for the update status endpoint. */
+export interface IUpdateReportStatusResponse {
+    /** The result of trying to update the status of the report at SCUTTIES. */
+    readonly result: boolean;
+    /** A list of messages returned from SCUTTIES while trying to update the status. */
+    readonly messages: Array<string>;
 }
