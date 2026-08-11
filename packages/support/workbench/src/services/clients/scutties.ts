@@ -72,7 +72,7 @@ export class ScuttiesClientService implements IScuttiesClientService {
             agencyori: userSession.agencyOri,
             payload: {
                 uniqueIdentifier: uniqueIdentifier,
-                reportStatus: reportStatus
+                status: reportStatus
             }
         });
 

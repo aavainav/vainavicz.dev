@@ -21,7 +21,7 @@ export interface IUpdateReportStatusRequest {
     /** The unique identifier of the report that needs their status updated. */
     readonly uniqueIdentifier: string;
     /** The status to update the report to. */
-    readonly reportStatus: ReportStatus;
+    readonly status: ReportStatus;
 }
 
 /** Defines the response model for the update status endpoint. */

@@ -23,6 +23,8 @@ export interface IEditableForm<TData extends object, TResult> {
     saveChanges(navigateTo?: string | ((result: TResult) => string)): Promise<boolean>;
     /** Manually enables change tracking when disableChangeTracking was true while creating the editable form. */
     trackChanges(): void;
+    /** Updates the underlying form data reference and recalculates pending changes. */
+    updateData(data: TData): void;
 }
 
 /** Defines options for creating an editable form. */
@@ -147,7 +149,12 @@ export class FormService implements IFormService {
             return result !== false;
         };
 
-        const trackChanges = () => {
+        const updateData = (newData: TData): void => {
+            options = { ...options, data: newData };
+            checkForPendingChanges();
+        };
+
+        const trackChanges = (): void => {
             snapshot = cloneDeep(options.data);
             checkForPendingChanges();
         };
@@ -167,7 +174,8 @@ export class FormService implements IFormService {
             close,
             dispose,
             saveChanges,
-            trackChanges
+            trackChanges,
+            updateData
         };
     }
 }

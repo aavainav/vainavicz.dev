@@ -26,7 +26,6 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
     const formService = useService<IFormService>(IFormService);
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
-    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
     const [currentErrors, setCurrentErrors] = useState<Array<ITabError>>(() => {
         const initialErrors = errors ?? [];
 
@@ -41,13 +40,18 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
         return initialErrors;
     });
 
+    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
+    const [currentStatus, setCurrentStatus] = useState<ReportStatus>(model.status);
+    const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
+
     const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
         validate: (data) => { return data.validate() },
         save: async (data) => {
-            const response = await southCarolinaTabService.updateReportStatus(data.uniqueIdentifier, data.status);
+            const snapshot = data.getSnapshot();
+            const response = await southCarolinaTabService.updateReportStatus(snapshot.uniqueIdentifier, snapshot.status);
 
             if (!response.success && response.errors) {
                 setCurrentErrors(response.errors.map((error) => {
@@ -59,6 +63,8 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
                 }));
             }
 
+            setCurrentStatus(snapshot.status);
+            setSavedSuccessfully(true);
             return response.success;
         }
     }));
@@ -67,7 +73,10 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
 
     const handleItemSelected = (selectedValue: INameValue<ReportStatus>) => {
         setSelectedValue(selectedValue);
-        setCurrentModel(prev => prev.copy({ status: selectedValue.value }));
+
+        const updatedModel = currentModel.copy({ status: selectedValue.value });
+        setCurrentModel(updatedModel);
+        editableForm.updateData(updatedModel);
     };
 
     return (
@@ -104,34 +113,39 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
                         </CAlert>
                     ))
                 ) : (
-                    <CCard>
-                        <CCard.Header>
-                            <h5 className="m-0">Court Status</h5>
-                        </CCard.Header> 
-                        <CCard.Body>
-                            <CGrid>
-                                <CGrid.Row>
-                                    <span className="fw-light text-secondary">Current Status</span>
-                                    <span className="fw-bold text-secondary mb-2">{model.status}</span>
-                                    <hr />
-                                </CGrid.Row>
-                                <CGrid.Row>
-                                    <CGrid.Column>
-                                        <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
-                                            <CDropdownList
-                                                id="south-carolina-status__dropdown-list"
-                                                invalid={currentModel.hasError("status")}
-                                                items={southCarolinaTabService.getReportStatuses}
-                                                selectedValue={selectedValue}
-                                                sort
-                                                onSelect={handleItemSelected}
-                                            />
-                                        </CFormControl>
-                                    </CGrid.Column>
-                                </CGrid.Row>
-                            </CGrid>
-                        </CCard.Body>
-                    </CCard>
+                    <div>
+                        {savedSuccessfully && (
+                            <CAlert type="success" dismissible>Report status has been successfully updated at SCUTTIES.</CAlert>
+                        )}
+                        <CCard>
+                            <CCard.Header>
+                                <h5 className="m-0">Court Status</h5>
+                            </CCard.Header> 
+                            <CCard.Body>
+                                <CGrid>
+                                    <CGrid.Row>
+                                        <span className="fw-light text-secondary">Current Status</span>
+                                        <span className="fw-bold text-secondary mb-2">{currentStatus}</span>
+                                        <hr />
+                                    </CGrid.Row>
+                                    <CGrid.Row>
+                                        <CGrid.Column>
+                                            <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
+                                                <CDropdownList
+                                                    id="south-carolina-status__dropdown-list"
+                                                    invalid={currentModel.hasError("status")}
+                                                    items={southCarolinaTabService.getReportStatuses}
+                                                    selectedValue={selectedValue}
+                                                    sort
+                                                    onSelect={handleItemSelected}
+                                                />
+                                            </CFormControl>
+                                        </CGrid.Column>
+                                    </CGrid.Row>
+                                </CGrid>
+                            </CCard.Body>
+                        </CCard>
+                    </div>
                 )}
             </CPageContent>
         </CPage>
