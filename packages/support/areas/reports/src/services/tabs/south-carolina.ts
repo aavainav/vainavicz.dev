@@ -32,7 +32,6 @@ export interface IReportStatusOption {
 export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     constructor(
         @IScuttiesClientService private readonly scuttiesClientService: IScuttiesClientService) {
-
     }
 
     async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<SouthCarolinaTabModel>> {
@@ -67,7 +66,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
             };
         }
 
-        const model = SouthCarolinaTabModel.create({ status: response.result?.reportStatus });
+        const model = SouthCarolinaTabModel.create({ uniqueIdentifier: uniqueIdentifier, status: response.result?.reportStatus });
 
         return { success: true, model: model };
     }
@@ -76,7 +75,6 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
         return this.scuttiesClientService.getReportStatus(uniqueIdentifier);
     }
 
-    // TODO: Add a return type to this.
     async getReportStatuses(): Promise<Array<IReportStatusOption>> {
         return [
             { 
@@ -107,11 +105,9 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     }
 
     toReportStatus(value: string): ReportStatus | undefined {
-        const matchingKey = Object.keys(ReportStatus).find(
-            key => ReportStatus[key as keyof typeof ReportStatus] === value
-        );
+        const foundKey = Object.keys(ReportStatus).find(key => ReportStatus[key as keyof typeof ReportStatus] === value);
 
-        return matchingKey ? ReportStatus[matchingKey as keyof typeof ReportStatus] : undefined;
+        return foundKey ? ReportStatus[foundKey as keyof typeof ReportStatus] : undefined;
     }
 
     async updateReportStatus(uniqueIdentifier: string, reportStatus: ReportStatus): Promise<IUpdateReportStatusResult> {

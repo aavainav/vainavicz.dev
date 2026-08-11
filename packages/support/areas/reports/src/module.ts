@@ -71,6 +71,28 @@ export class ReportModule implements IModule {
         );
 
         navTabService.registerTab(
+            "fl",
+            {
+                tab: { name: "florida", title: "FL", disabled: true },
+                pane: {
+                    content: lazy(() => import("./components/tabs/florida").then(module => ({ default: module.FloridaTab }))),
+                    resolveProps: (context) => services.get<IFloridaTabService>(IFloridaTabService).createModel(context.uniqueIdentifier)
+                }
+            }
+        );
+
+        navTabService.registerTab(
+            "il",
+            {
+                tab: { name: "illinois", title: "IL", disabled: true },
+                pane: {
+                    content: lazy(() => import("./components/tabs/illinois").then(module => ({ default: module.IllinoisTab }))),
+                    resolveProps: (context) => services.get<IIllinoisTabService>(IIllinoisTabService).createModel(context.uniqueIdentifier)
+                }
+            }
+        );
+
+        navTabService.registerTab(
             "ok",
             {
                 tab: { name: "oklahoma", title: "OK", disabled: true },

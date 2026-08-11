@@ -5,32 +5,38 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface ISouthCarolinaTab {
     readonly id: string;
+    readonly uniqueIdentifier: string;
     readonly status: ReportStatus;
 }
 
 export interface ICreateSouthCarolinaTabModelOptions {
     id?: string;
+    uniqueIdentifier: string;
     status: ReportStatus;
 }
 
 export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISouthCarolinaTab {
+    uniqueIdentifier: string;
     status: ReportStatus;
 
     getSnapshot(): ISouthCarolinaTab;
 }
 
 export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements ISouthCarolinaTabModel {
+    uniqueIdentifier: string;
     status: ReportStatus;
 
     constructor(options: ICreateSouthCarolinaTabModelOptions) {
         super(options.id);
 
+        this.uniqueIdentifier = options.uniqueIdentifier;
         this.status = options.status;
     }
 
     public getSnapshot(): ISouthCarolinaTab {
         return {
             id: this.id,
+            uniqueIdentifier: this.uniqueIdentifier,
             status: this.status
         };
     }
@@ -47,6 +53,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     static create(options?: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
         return new SouthCarolinaTabModel({
             id: options?.id ?? crypto.randomUUID(),
+            uniqueIdentifier: options?.uniqueIdentifier ?? "",
             status: options?.status ?? ReportStatus.pending
         });
     }
@@ -54,6 +61,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     protected getValidation(): IModelValidation<ISouthCarolinaTab, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
+            uniqueIdentifier: zod.string(),
             status: zod.enum(ReportStatus, { error: "Status must be one of: PENDING, SAVED, DELIVERED, VOIDED."})
         }));
     }

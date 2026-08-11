@@ -7,7 +7,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 export default function OklahomaTab(): React.JSX.Element {
     return (
         <CPage>
-            <CPageHeader title="Oklahoma" subtitle="PASS PROPS THROUGH" />
+            <CPageHeader title="Oklahoma" subtitle="This tab is for Oklahoma related report information." />
             <CPageContent>
             </CPageContent>
         </CPage>

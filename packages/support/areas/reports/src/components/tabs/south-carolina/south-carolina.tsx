@@ -22,24 +22,35 @@ import { ErrorLevel, ISouthCarolinaTabService, ITabError } from "../../../servic
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
 }
 
-export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): React.JSX.Element {
+export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabProps): React.JSX.Element {
     const formService = useService<IFormService>(IFormService);
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
     const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
-    const [errors, setErrors] = useState<Array<ITabError>>([]);
-    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
+    const [currentErrors, setCurrentErrors] = useState<Array<ITabError>>(() => {
+        const initialErrors = errors ?? [];
 
-    const isDelivered = model.status === ReportStatus.delivered;
+        if (model.status === ReportStatus.delivered) {
+            initialErrors.push({
+                title: "Error",
+                message: "Report is in the DELIVERED status and cannot have their status updated.",
+                errorLevel: ErrorLevel.error
+            });
+        }
+
+        return initialErrors;
+    });
+
+    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
         validate: (data) => { return data.validate() },
         save: async (data) => {
-            const response = await southCarolinaTabService.updateReportStatus("", data.status);
+            const response = await southCarolinaTabService.updateReportStatus(data.uniqueIdentifier, data.status);
 
             if (!response.success && response.errors) {
-                setErrors(response.errors.map((error) => {
+                setCurrentErrors(response.errors.map((error) => {
                     return {
                         title: "Error",
                         message: error,
@@ -52,13 +63,7 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
         }
     }));
 
-    if (isDelivered) {
-        setErrors([{
-            title: "Warning",
-            message: "Reports in the DELIVERED status cannot have their status updated.",
-            errorLevel: ErrorLevel.warning
-        }]);
-    }
+    const hasErrors = currentErrors.length > 0 && currentErrors.some(error => error.errorLevel === ErrorLevel.error);
 
     const handleItemSelected = (selectedValue: INameValue<ReportStatus>) => {
         setSelectedValue(selectedValue);
@@ -68,7 +73,7 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
     return (
         <CPage>
             <CPageHeader title="South Carolina" subtitle="This tab is for South Carolina related report information." borderVisibility="visible">
-                {!isDelivered && 
+                {!hasErrors && 
                     <>
                         <CButton 
                             id="page-header-save__button" 
@@ -92,38 +97,42 @@ export default function SouthCarolinaTab({ model }: ISouthCarolinaTabProps): Rea
                 }
             </CPageHeader>
             <CPageContent>
-                {errors && errors.length > 0 && errors.map((error, index) => {
-                    // TODO: handle all the error level types when setting the alert type.
-                    return <CAlert key={index} type={error.errorLevel === ErrorLevel.error ? "danger" : "warning"}>{error.message}</CAlert> 
-                })}
-                <CCard>
-                    <CCard.Header>
-                        <h5 className="m-0">Court Status</h5>
-                    </CCard.Header> 
-                    <CCard.Body>
-                        <CGrid>
-                            <CGrid.Row>
-                                <span className="fw-light text-secondary">Current Status</span>
-                                <span className="fw-bold text-secondary mb-2">{model.status}</span>
-                                <hr />
-                            </CGrid.Row>
-                            <CGrid.Row>
-                                <CGrid.Column>
-                                    <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
-                                        <CDropdownList
-                                            id="south-carolina-status__dropdown-list"
-                                            invalid={currentModel.hasError("status")}
-                                            items={southCarolinaTabService.getReportStatuses}
-                                            selectedValue={selectedValue}
-                                            sort
-                                            onSelect={handleItemSelected}
-                                        />
-                                    </CFormControl>
-                                </CGrid.Column>
-                            </CGrid.Row>
-                        </CGrid>
-                    </CCard.Body>
-                </CCard>
+                {hasErrors ? (
+                    currentErrors.map((error, index) => (
+                        <CAlert key={index} type={error.errorLevel === ErrorLevel.error ? "danger" : "warning"}>
+                            {error.message}
+                        </CAlert>
+                    ))
+                ) : (
+                    <CCard>
+                        <CCard.Header>
+                            <h5 className="m-0">Court Status</h5>
+                        </CCard.Header> 
+                        <CCard.Body>
+                            <CGrid>
+                                <CGrid.Row>
+                                    <span className="fw-light text-secondary">Current Status</span>
+                                    <span className="fw-bold text-secondary mb-2">{model.status}</span>
+                                    <hr />
+                                </CGrid.Row>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
+                                            <CDropdownList
+                                                id="south-carolina-status__dropdown-list"
+                                                invalid={currentModel.hasError("status")}
+                                                items={southCarolinaTabService.getReportStatuses}
+                                                selectedValue={selectedValue}
+                                                sort
+                                                onSelect={handleItemSelected}
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                            </CGrid>
+                        </CCard.Body>
+                    </CCard>
+                )}
             </CPageContent>
         </CPage>
     );
