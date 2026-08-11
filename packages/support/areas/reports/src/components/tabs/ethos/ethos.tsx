@@ -35,7 +35,10 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
         modalService.showModal({
             title: "Indexed Db Data",
             content: IndexedDbData,
-            contentProps: { "indexedDbData": model.indexedDbData },
+            contentProps: { 
+                "uniqueIdentifer": model.uniqueIdentifier,
+                "userId": model.authorUser?.id
+            },
             actions: [
                 {
                     title: "Close",
@@ -53,7 +56,7 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                 <AuditHistory reportId={currentReport.formId} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
-                <CTooltip text="View indexed db data">
+                <CTooltip text="Check indexed db data">
                     <CButton id="page-header-indexed-db-data__button" type="button" variant="outline-primary" onClick={showIndexedDbDataModal}>
                         <CIcon icon="database-fill-exclamation" size="sm" />
                     </CButton>

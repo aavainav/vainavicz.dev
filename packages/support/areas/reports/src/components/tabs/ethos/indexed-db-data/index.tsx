@@ -1,15 +1,34 @@
 import React from "react";
-import { IndexedDbData } from "@support/workbench";
+import { useService } from "@common/react";
+
+import { CAsyncLoader } from "@common/ui/dist/components/async-loader";
+
+import { IEthosTabService, IGetIndexedDbDataResult } from "../../../../services/tabs";
 
 interface IIndexDbDataProps {
-    readonly indexedDbData?: Array<IndexedDbData>;
+    readonly uniqueIdentifier: string;
+    readonly userId: number;
 }
 
-/** Defines the indexed db data component that will display serialized data related to the report. */
-export const IndexedDbData = ({ indexedDbData }: IIndexDbDataProps): React.JSX.Element => {
+/** Defines the indexeddbdata component that gets rendered inside the `showIndexedDbDataModal`. */
+export const IndexedDbData = ({ uniqueIdentifier, userId }: IIndexDbDataProps): React.JSX.Element => {
+    const ethosTabService = useService<IEthosTabService>(IEthosTabService);
+
     return (
-        <>
-            {indexedDbData && indexedDbData.length > 1 ? <div></div> : <div>No indexed db data results were found.</div>}
-        </>
+        <CAsyncLoader op={() => ethosTabService.getIndexedDbData(uniqueIdentifier, userId)}>
+            {(result: IGetIndexedDbDataResult) => (
+                <>
+                    {result && result.success && result.result && result.result.length > 1 ? (
+                        result.result.map((item) => {
+                            return (
+                                <div>{item.data}</div>
+                            );
+                        })
+                    ) : (
+                        <div>{result && result.error}</div>
+                    )}
+                </>
+            )}
+        </CAsyncLoader>
     );
 }

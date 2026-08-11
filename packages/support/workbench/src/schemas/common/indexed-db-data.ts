@@ -9,6 +9,7 @@ export const formPackageStoreSchema = zod.object({
     lastUpdated: zod.string(),
     serializedData: zod.string(),
     status: zod.number(),
+    uniqueIdentifier: zod.string(),
     version: zod.number()
 });
 
@@ -26,6 +27,7 @@ export const oldFormDataStoreSchema = zod.object({
     lastUpdated: zod.string(),
     serializedData: zod.string(),
     status: zod.number(),
+    uniqueIdentifier: zod.string(),
     version: zod.number()
 });
 

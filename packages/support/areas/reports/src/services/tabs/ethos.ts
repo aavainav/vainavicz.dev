@@ -4,7 +4,6 @@ import { indexedDbDataSchema, IEthosClientService, IndexedDbData } from "@suppor
 
 import { EthosTabModel } from "../../models";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
-import { success } from "zod";
 
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
 
@@ -15,8 +14,12 @@ export interface IEthosTabService extends ITabService<EthosTabModel> {
 
 export interface IGetIndexedDbDataResult {
     readonly success: boolean;
-    readonly result?: Array<any>;
+    readonly result?: Array<IIndexedDbDataResult>;
     readonly error?: string;
+}
+
+export interface IIndexedDbDataResult {
+    readonly data: string;
 }
 
 @Singleton
@@ -63,21 +66,31 @@ export class EthosTabService implements IEthosTabService {
     async getIndexedDbData(uniqueIdentifier: string, userId: number): Promise<IGetIndexedDbDataResult> {
         const response = await this.ethosClientService.getIndexedDbDataByUserId(userId);
 
-        // If there are any indexed db data results, search through them to see if the report has any records in it.
-        // TODO: Handle parsing errors
-        let indexedDbDataEntries: Array<IndexedDbData> = [];
-        if (response.success && response.result && response.result.length > 0) {
-            const parser = createParser<IndexedDbData>(indexedDbDataSchema);
-
-            response.result.forEach((data) => {
-                const result = parser.parse(data.serializedData);
-
-                if (!result.success) {
-                    return { success: false, error: result.error };
-                }
-
-                return indexedDbDataEntries.push(result.data);
-            });
+        if (!response.success || !response.result || response.result.length === 0) {
+            return { success: false, error: "No indexed db records." };
         }
+
+        const parser = createParser<IndexedDbData>(indexedDbDataSchema);
+        const collectedResults: Array<IIndexedDbDataResult> = [];
+
+        for (const item of response.result) {
+            const result = parser.parse(item.serializedData);
+
+            if (!result.success) {
+                return { success: false, error: result.error.message };
+            }
+
+            const foundForms = result.data.formPackageStore.filter((form) => form.uniqueIdentifier === uniqueIdentifier);
+
+            for (const form of foundForms) {
+                collectedResults.push({ data: form.serializedData });
+            }
+        }
+
+        if (collectedResults.length === 0) {
+            return { success: false, error: "Report not found in the user's indexed db data." };
+        }
+
+        return { success: true, result: collectedResults };
     }
 }
