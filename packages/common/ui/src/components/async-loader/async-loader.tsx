@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { CSpinner } from "../spinner";
 
 export const CAsyncResultContext = React.createContext<IInjectedResult | undefined>(undefined);
 
@@ -68,7 +69,7 @@ export default function CAsyncLoader<TResult = any>({ children, inject = false, 
         <>{resolvedChildren}</>
     );
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <div><CSpinner size="sm" variant="primary" /> Loading...</div>;
     if (error) return <div>Error: {error.message || String(error)}</div>;
 
     return <>{content}</>;
