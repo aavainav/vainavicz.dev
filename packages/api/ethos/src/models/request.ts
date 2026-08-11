@@ -8,5 +8,5 @@ export interface IEthosRequest<TPayload> {
     /** The client version. */
     readonly clientVersion?: string;
     /** The payload for the request. */
-    readonly payload: TPayload;
+    readonly payload?: TPayload;
 }

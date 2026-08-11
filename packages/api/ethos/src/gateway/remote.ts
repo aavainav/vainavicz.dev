@@ -29,7 +29,7 @@ export interface IEthosRemoteGatewayClient {
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Gets the indexed db data for the specified user. */
-    getIndexedDbData: (request: IEthosRequest<IGetIndexedDbDataRequest>) => Promise<IGetIndexedDbDataResponse>;
+    getIndexedDbData: (request: IGetIndexedDbDataRequest) => Promise<IGetIndexedDbDataResponse>;
     /** Get the specified report history. */
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
     /** Login to the ethos system. */
@@ -88,9 +88,10 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getIndexedDbData(request: IEthosRequest<IGetIndexedDbDataRequest>): Promise<IGetIndexedDbDataResponse> {
+    async getIndexedDbData(request: IGetIndexedDbDataRequest): Promise<IGetIndexedDbDataResponse> {
         return this.invokeRequest<IGetIndexedDbDataResponse>({
             requireAuthentication: true,
+            timeout: 40000,
             method: "POST",
             url: `${this.url}/User/GetIndexedDbDataByUserId`,
             data: request,

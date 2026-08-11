@@ -1,3 +1,4 @@
+import { IEthosRequest } from "./request";
 import { IEthosResponse } from "./response";
 
 export interface IIndexedDbData {
@@ -10,7 +11,12 @@ export interface IIndexedDbData {
     readonly installationId: string;
 }
 
-export interface IGetIndexedDbDataRequest {
+/** 
+ * Defines the get indexed db data request model. 
+ * 
+ * This request extends the ethos base request model instead of setting the payload.
+ * */
+export interface IGetIndexedDbDataRequest extends IEthosRequest<any> {
     readonly userIdQuery: number;
 }
 

@@ -1,8 +1,8 @@
 import React from "react";
-import { IIndexedDbData } from "@api/ethos";
+import { IndexedDbData } from "@support/workbench";
 
 interface IIndexDbDataProps {
-    readonly indexedDbData?: Array<IIndexedDbData>;
+    readonly indexedDbData?: Array<IndexedDbData>;
 }
 
 /** Defines the indexed db data component that will display serialized data related to the report. */

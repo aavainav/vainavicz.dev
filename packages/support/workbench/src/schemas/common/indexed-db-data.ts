@@ -31,7 +31,8 @@ export const oldFormDataStoreSchema = zod.object({
 
 /** Defines the schema for the indexed db data object. */
 export const indexedDbDataSchema = zod.object({
-    formPackageStore: formPackageStoreSchema,
-    formSyncMetaStore: formSyncMetaStoreSchema,
-    oldFormDataStore: oldFormDataStoreSchema
+    formPackageStore: zod.array(formPackageStoreSchema),
+    // This field needs to be capitalized, it is that way in the ethos system.
+    FormSyncMetaStore: zod.array(formSyncMetaStoreSchema),
+    oldFormDataStore: zod.array(oldFormDataStoreSchema)
 });

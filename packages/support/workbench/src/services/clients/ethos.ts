@@ -99,7 +99,7 @@ export class EthosClientService implements IEthosClientService {
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
             agencyori: userSession.agencyOri,
-            payload: { userIdQuery: userId }
+            userIdQuery: userId
         });
 
         if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
