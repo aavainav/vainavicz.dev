@@ -10,7 +10,18 @@ export interface IReportService {
     /** Gets the history of the report from the provided form instance id. */
     getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Searches for a report based on the provided report identifier. */
-    searchReport: (reportId: string) => Promise<ISearchResult<Array<ISearchReport>>>;
+    searchReport: (options: ISearchOptions) => Promise<ISearchResult<Array<ISearchReport>>>;
+}
+
+/** Defines the options for searching for a report. */
+export interface ISearchOptions {
+    readonly dateOfIncident?: string;
+    readonly driverFirstName?: string;
+    readonly driverLastName?: string; 
+    readonly incidentCity?: string;
+    readonly incidentCounty?: string;
+    readonly incidentStreet?: string;
+    readonly reportIdentifier?: string;
 }
 
 @Transient
@@ -27,7 +38,7 @@ export class ReportService implements IReportService {
         return this.ethosClientService.getReportHistory(reportId);
     }
 
-    public async searchReport(reportId: string): Promise<ISearchResult<Array<ISearchReport>>> {
-        return this.ethosClientService.search(reportId);
+    public async searchReport(options: ISearchOptions): Promise<ISearchResult<Array<ISearchReport>>> {
+        return this.ethosClientService.search(options);
     }
 }

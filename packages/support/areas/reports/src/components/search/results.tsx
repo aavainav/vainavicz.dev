@@ -12,7 +12,7 @@ interface IReportSearchResultsProps {
 }
 
 /** Defines the report search results component. */
-export default function ReportSearchResults({ results }: IReportSearchResultsProps): React.JSX.Element {
+export const ReportSearchResults = ({ results }: IReportSearchResultsProps): React.JSX.Element => {
     //const navigation = useService<INavigationService>(INavigationService);
 
     //const handleClick = (to: string): void => navigation.navigateTo(`/report/${to}`);

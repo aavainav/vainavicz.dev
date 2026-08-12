@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
 import { CGrid } from "@common/ui/dist/components/grid";
@@ -43,13 +44,9 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
             </CPageHeader>
             <CPageContent>
                 {!success && errors && errors.length > 0 ? (
-                    // TODO: move into a shared component?
-                    <div className="d-flex border p-4 justify-content-center">
-                        <span className="d-flex align-items-center text-muted fst-italic">
-                            <span className="me-4 text-danger"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
-                            There was an issue in preparing the SCION tab data.
-                        </span>
-                    </div>
+                    <CAlert type="danger">
+                        There was an issue in preparing the SCION tab data.
+                    </CAlert>
                 ) : (
                     <CCard>
                         <CCard.Header>

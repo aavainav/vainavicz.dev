@@ -30,7 +30,7 @@ export interface IEthosClientService {
     /** Log out of the ethos system. Note: we set undefined for the result because ethos returns nothing when logging out. */
     logout: () => Promise<ILogoutResult<undefined>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
-    search: (reportIdentifier: string) => Promise<ISearchResult<Array<ISearchReport>>>;
+    search: (options: ISearchOptions) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
 
 export interface IGetReportByIdentifierOptions {
@@ -51,6 +51,17 @@ export interface ILoginOptions {
     readonly username: string;
     /** The password. */
     readonly password: string;
+}
+
+/** Defines the options for searching for a report. */
+export interface ISearchOptions {
+    readonly dateOfIncident?: string;
+    readonly driverFirstName?: string;
+    readonly driverLastName?: string; 
+    readonly incidentCity?: string;
+    readonly incidentCounty?: string;
+    readonly incidentStreet?: string;
+    readonly reportIdentifier?: string;
 }
 
 /** The result of logging in. */
@@ -211,7 +222,7 @@ export class EthosClientService implements IEthosClientService {
         return { success: true };
     }
 
-    public async search(reportIdentifier: string): Promise<ISearchResult<Array<ISearchReport>>> {
+    public async search(options: ISearchOptions): Promise<ISearchResult<Array<ISearchReport>>> {
         const userSession = this.sessionService.currentSession;
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
 
@@ -221,7 +232,13 @@ export class EthosClientService implements IEthosClientService {
             agencyori: userSession.agencyOri,
             payload: {
                 onlyShowLockedReports: false,
-                reportIdentifier: reportIdentifier,
+                dateOfIncident: options.dateOfIncident,
+                driverFirstName: options.driverFirstName,
+                driverLastName: options.driverLastName, 
+                incidentCity: options.incidentCity,
+                incidentCounty: options.incidentCounty,
+                incidentStreet: options.incidentStreet,
+                reportIdentifier: options.reportIdentifier,
                 searchMode: "strict"
             }
         });
@@ -234,6 +251,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: true, result: response.payload.data };
         }
 
-        return { success: false, error: `Failed to search for report identifier: ${reportIdentifier}`};
+        // TODO: It's possible that report identifier in undefined. Update the message.
+        return { success: false, error: `Failed to search for report identifier: ${options.reportIdentifier}`};
     }
 }

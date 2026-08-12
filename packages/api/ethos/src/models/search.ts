@@ -1,8 +1,20 @@
 export interface IFindAReportSearchRequest {
+    /** The date of the incident. */
+    readonly dateOfIncident?: string;
+    /** The driver first name. */
+    readonly driverFirstName?: string;
+    /** The driver last name. */
+    readonly driverLastName?: string; 
+    /** The incident location city. */
+    readonly incidentCity?: string;
+    /** The incident location county. */
+    readonly incidentCounty?: string;
+    /** The incident location street. */
+    readonly incidentStreet?: string;
     /** An indicator to return the results of only locked reports. */
     readonly onlyShowLockedReports: boolean;
     /** The state specific report identifier, e.g. a ticket number, violation number, collision number etc. */
-    readonly reportIdentifier: string;
+    readonly reportIdentifier?: string;
     /** The search mode. Default to strict. */
     readonly searchMode: "strict";
 }

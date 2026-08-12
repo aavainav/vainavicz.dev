@@ -60,7 +60,7 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                     <CButton id="page-header-indexed-db-data__button" type="button" variant="outline-primary" onClick={showIndexedDbDataModal}>
                         <CIcon icon="database-fill-exclamation" size="sm" />
                     </CButton>
-                </CTooltip>
+                </CTooltip> 
 
                 <CTooltip text="View audit history">
                     <CButton id="page-header-audit-history__button" type="button" variant="outline-primary" onClick={toggleAuditHistory}>
@@ -90,7 +90,7 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                     <CCard.Body>
                         <CGrid>
                             <CGrid.Row>
-                                <CGrid.Column><h6 className="fw-light">Id: </h6><small className="fw-bold text-secondary">{currentReport.id}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Form Instance Id: </h6><small className="fw-bold text-secondary">{currentReport.formId}</small></CGrid.Column>
                                 <CGrid.Column><h6 className="fw-light">Client Unique Identifier: </h6><small className="fw-bold text-secondary">{currentReport.uniqueIdentifier}</small></CGrid.Column>
                                 <CGrid.Column><h6 className="fw-light">Configuration Id: </h6><small className="fw-bold text-secondary">{currentReport.formConfigurationId}</small></CGrid.Column>
                             </CGrid.Row>
@@ -102,7 +102,7 @@ export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
                             <CGrid.Row>
                                 <CGrid.Column><h6 className="fw-light">Supplement?: </h6><small className="fw-bold text-secondary">{currentReport.isSupplement}</small></CGrid.Column>
                                 <CGrid.Column><h6 className="fw-light">Parent Instance Id: </h6><small className="fw-bold text-secondary"></small></CGrid.Column>
-                                <CGrid.Column><h6 className="fw-light">Status: </h6><small className="fw-bold text-secondary">{currentReport.status}</small></CGrid.Column>
+                                <CGrid.Column><h6 className="fw-light">Status: </h6><small className="fw-bold text-secondary"></small></CGrid.Column>
                             </CGrid.Row>
                         </CGrid>
                     </CCard.Body>

@@ -2,20 +2,25 @@ import * as zod from "zod";
 import { ReportStatus } from "@api/scutties";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
 
+// TODO: I should probably have this in a base class or something. 
+export type SouthCarolinaFormType = "citation" | "crash";
 
 export interface ISouthCarolinaTab {
     readonly id: string;
+    readonly formType: SouthCarolinaFormType;
     readonly uniqueIdentifier: string;
     readonly status: ReportStatus;
 }
 
 export interface ICreateSouthCarolinaTabModelOptions {
     id?: string;
+    formType: SouthCarolinaFormType;
     uniqueIdentifier: string;
     status: ReportStatus;
 }
 
 export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISouthCarolinaTab {
+    formType: SouthCarolinaFormType;
     uniqueIdentifier: string;
     status: ReportStatus;
 
@@ -23,12 +28,14 @@ export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISout
 }
 
 export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements ISouthCarolinaTabModel {
+    formType: SouthCarolinaFormType;
     uniqueIdentifier: string;
     status: ReportStatus;
 
     constructor(options: ICreateSouthCarolinaTabModelOptions) {
         super(options.id);
 
+        this.formType = options.formType;
         this.uniqueIdentifier = options.uniqueIdentifier;
         this.status = options.status;
     }
@@ -36,6 +43,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     public getSnapshot(): ISouthCarolinaTab {
         return {
             id: this.id,
+            formType: this.formType,
             uniqueIdentifier: this.uniqueIdentifier,
             status: this.status
         };
@@ -53,6 +61,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     static create(options?: ICreateSouthCarolinaTabModelOptions): SouthCarolinaTabModel {
         return new SouthCarolinaTabModel({
             id: options?.id ?? crypto.randomUUID(),
+            formType: options?.formType ?? "citation",
             uniqueIdentifier: options?.uniqueIdentifier ?? "",
             status: options?.status ?? ReportStatus.pending
         });

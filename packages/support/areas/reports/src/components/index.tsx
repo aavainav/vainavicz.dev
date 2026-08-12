@@ -5,8 +5,9 @@ import { CGrid } from "@common/ui/dist/components/grid";
 import { IToastService } from "@support/workbench";
 
 import { ReportSearch } from "./search";
-import ReportSearchResults from "./search/results";
-import { IReportService } from "../services";
+import { ReportSearchResults } from "./search/results";
+
+import { IReportService, ISearchOptions } from "../services";
 
 export default function ReportsOverview(): React.JSX.Element {
     const reportService = useService<IReportService>(IReportService);
@@ -14,8 +15,8 @@ export default function ReportsOverview(): React.JSX.Element {
 
     const [searchResults, setSearchResults] = useState<Array<ISearchReport> | undefined>(undefined);
 
-    const handleSearch = async (reportIdentifier: string) => {
-        const response = await reportService.searchReport(reportIdentifier);
+    const handleSearch = async (options: ISearchOptions) => {
+        const response = await reportService.searchReport(options);
 
         if (!response.success && response.error) {
             toastService.showToast({ title: "Error", message: response.error, type: "danger" });

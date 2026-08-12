@@ -13,6 +13,7 @@ import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
+import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { IEditableForm, IFormService } from "@support/workbench";
 
@@ -41,10 +42,10 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
     });
 
     const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
-    const [currentStatus, setCurrentStatus] = useState<ReportStatus>(model.status);
+    const [currentStatus, setCurrentStatus] = useState<ReportStatus>(currentModel.status);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
+    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: currentModel.status, value: currentModel.status });
 
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
@@ -86,21 +87,13 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
                     <>
                         <CButton 
                             id="page-header-save__button" 
-                            disabled={currentModel.isNew()}
+                            disabled={currentModel.isNew() || editableForm.isSaving}
                             type="button" 
-                            variant="outline-primary" 
+                            variant="secondary" 
                             onClick={() => editableForm.saveChanges()}
                         >
                             Save
-                        </CButton>
-                        
-                        <CButton 
-                            id="page-header-cancel__button" 
-                            type="button" 
-                            variant="outline-secondary" 
-                            onClick={() => editableForm.close()}
-                        >
-                            Cancel
+                            {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                         </CButton>
                     </>
                 }

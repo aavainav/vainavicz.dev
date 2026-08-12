@@ -5,59 +5,70 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 export interface ISearch {
     /** The unique identifier for the search model. */
     readonly id: string;
-    /** The report identifier used to look up a report. */
-    readonly reportIdentifier: string;
-    readonly streetAddress?: string;
-    readonly city?: string;
-    readonly state?: string;
-    readonly zipCode?: string;
+    readonly dateOfIncident?: string;
+    readonly driverFirstName?: string;
+    readonly driverLastName?: string; 
+    readonly incidentCity?: string;
+    readonly incidentCounty?: string;
+    readonly incidentStreet?: string;
+    readonly reportIdentifier?: string;
 }
 
 export interface ICreateSearchOptions {
     id?: string;
-    reportIdentifier: string;
-    streetAddress?: string;
-    city?: string;
-    state?: string;
-    zipCode?: string;
+    dateOfIncident?: string;
+    driverFirstName?: string;
+    driverLastName?: string; 
+    incidentCity?: string;
+    incidentCounty?: string;
+    incidentStreet?: string;
+    reportIdentifier?: string;
 }
 
 export interface ISearchModel extends IModel<ISearch>, ISearch {
-    reportIdentifier: string;
-    streetAddress?: string;
-    city?: string;
-    state?: string;
-    zipCode?: string;
+    dateOfIncident?: string;
+    driverFirstName?: string;
+    driverLastName?: string; 
+    incidentCity?: string;
+    incidentCounty?: string;
+    incidentStreet?: string;
+    reportIdentifier?: string;
 
     getSnapshot(): ISearch;
 }
 
 /** The search model. */
 export class SearchModel extends Model<ISearch> implements ISearchModel {
-    readonly reportIdentifier: string;
-    readonly streetAddress?: string;
-    readonly city?: string;
-    readonly state?: string;
-    readonly zipCode?: string;
+    readonly dateOfIncident?: string;
+    readonly driverFirstName?: string;
+    readonly driverLastName?: string; 
+    readonly incidentCity?: string;
+    readonly incidentCounty?: string;
+    readonly incidentStreet?: string;
+    readonly reportIdentifier?: string;
 
     constructor(options: ICreateSearchOptions) {
         super(options.id);
 
+        this.dateOfIncident = options.dateOfIncident;
+        this.driverFirstName = options.driverFirstName;
+        this.driverLastName = options.driverLastName;
+        this.incidentCity = options.incidentCity;
+        this.incidentCounty = options.incidentCounty;
+        this.incidentStreet = options.incidentStreet;
         this.reportIdentifier = options.reportIdentifier;
-        this.streetAddress = options.streetAddress;
-        this.city = options.city;
-        this.state = options.state;
-        this.zipCode = options.zipCode;
     }
 
     public getSnapshot(): ISearch {
         return {
             id: this.id,
-            reportIdentifier: this.reportIdentifier,
-            streetAddress: this.streetAddress,
-            city: this.city,
-            state: this.state,
-            zipCode: this.zipCode
+            dateOfIncident: this.dateOfIncident,
+            driverFirstName: this.driverFirstName,
+            driverLastName: this.driverLastName,
+            incidentCity: this.incidentCity,
+            incidentCounty: this.incidentCounty,
+            incidentStreet: this.incidentStreet,
+            reportIdentifier: this.reportIdentifier
         };
     }
 
@@ -73,18 +84,41 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
     static create(options?: ICreateSearchOptions): SearchModel {
         return new SearchModel({
             id: options?.id ?? crypto.randomUUID(),
+            dateOfIncident: options?.dateOfIncident ?? "",
+            driverFirstName: options?.driverFirstName ?? "",
+            driverLastName: options?.driverLastName ?? "",
+            incidentCity: options?.incidentCity ?? "",
+            incidentCounty: options?.incidentCounty ?? "",
+            incidentStreet: options?.incidentStreet ?? "",
             reportIdentifier: options?.reportIdentifier ?? "",
-            streetAddress: options?.streetAddress,
-            city: options?.city,
-            state: options?.state,
-            zipCode: options?.zipCode
         });
     }
 
     protected getValidation(): IModelValidation<ISearch, this> {
         return createValidation(zod.object({
-            id: zod.string().min(1, "ID is required."),
-            reportIdentifier: zod.string().min(1, "The agency report identifier is required."),
-        }));
+            id: zod.string(),
+            dateOfIncident: zod.string().optional(),
+            driverFirstName: zod.string().optional(),
+            driverLastName: zod.string().optional(),
+            incidentCity: zod.string().optional(),
+            incidentCounty: zod.string().optional(),
+            incidentStreet: zod.string().optional(),
+            reportIdentifier: zod.string().optional(),
+        }).superRefine((data, context) => {
+                const hasError = Object.values(data).every(
+                    (value, index) => {
+                        if (index === 0) return true; 
+                        return value === undefined || value === "" || value === null;
+                    }
+                );
+
+                if (hasError) {
+                    context.addIssue({
+                        code: "custom",
+                        message: "You must fill out at least one search field."
+                    });
+                }
+            }
+        ));
     }
 }
