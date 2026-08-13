@@ -3,6 +3,18 @@ export interface IFormConfiguration {
     readonly data: string;
 }
 
+export interface IGetAssignedFormConfigurationsUpdateQueryParameters {
+    readonly userId: number;
+    readonly agencyOri: string;
+    readonly filterRoleAgency: boolean;
+}
+
+export interface IGetAssignedFormConfigurationsUpdateResponse {
+    readonly configurationIds: Array<number>;
+    readonly inactiveConfigurationIds: Array<number>;
+    readonly lastUpdated: number;
+}
+
 export interface IGetFormConfigurationResponse {
     readonly agencyOri: string;
     readonly clientVersion: string;

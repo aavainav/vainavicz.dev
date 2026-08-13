@@ -4,6 +4,7 @@ import { Singleton } from "@shrub/core";
 import { IGetAgenciesResponse } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetCodeListsResponse } from "../models/code-list";
+import { IGetAssignedFormConfigurationsUpdateQueryParameters, IGetAssignedFormConfigurationsUpdateResponse, IGetFormConfigurationResponse } from "../models/form-configuration";
 import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
 import { IGetIndexedDbDataRequest, IGetIndexedDbDataResponse } from "../models/indexed-db-data";
 import { ILoginRequest, ILoginResponse } from "../models/login";
@@ -13,7 +14,6 @@ import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
 import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse } from "../models/user";
-import { IGetFormConfigurationResponse } from "../models/form";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -26,6 +26,8 @@ export interface IEthosRemoteGatewayClient {
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
+    /** Gets the assigned form configurations for the user and the agency they are logged into. */
+    getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>;
     /** Gets a collection of code lists. */
     getCodeLists: (request: IEthosRequest<any>) => Promise<IGetCodeListsResponse>;
     /** Gets the specified form configuration by the provided configuration id. */
@@ -69,6 +71,22 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             method: "POST",
             url: `${this.url}/Agency/GetAgencies`,
             data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getAssignedConfigurationsUpdate(query: IGetAssignedFormConfigurationsUpdateQueryParameters): Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>> {
+        const params = new URLSearchParams({
+            userId: String(query.userId),
+            agencyOri: String(query.agencyOri),
+            filterRoleAgency: String(query.filterRoleAgency),
+        });
+        
+        return this.invokeRequest<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>({
+            requireAuthentication: false,
+            method: "POST",
+            url: `${this.url}/FormConfiguration/GetAssignedConfigurationsUpdate?${params.toString()}`,
             expectedStatus: [200, 400, 401, 404, 500]
         },
         response => response.data);
