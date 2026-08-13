@@ -11,6 +11,7 @@
     "dependencies": {
         "@areas/agencies": "1.0.0",
         "@areas/code-lists": "1.0.0",
+        "@areas/forms": "1.0.0",
         "@areas/overview": "1.0.0",
         "@areas/queues": "1.0.0",
         "@areas/reports": "1.0.0",

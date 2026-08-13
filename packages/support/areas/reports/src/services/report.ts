@@ -8,7 +8,7 @@ export interface IReportService {
     /** Gets the form instance (report) info from the ethos system. */
     getReportByIdentifier: (uniqueIdentifier: string) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
-    getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    getReportHistoryById: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Searches for a report based on the provided report identifier. */
     searchReport: (options: ISearchOptions) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
@@ -34,8 +34,8 @@ export class ReportService implements IReportService {
         return this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
     }
 
-    public async getReportHistory(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
-        return this.ethosClientService.getReportHistory(reportId);
+    public async getReportHistoryById(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
+        return this.ethosClientService.getReportHistoryById(reportId);
     }
 
     public async searchReport(options: ISearchOptions): Promise<ISearchResult<Array<ISearchReport>>> {

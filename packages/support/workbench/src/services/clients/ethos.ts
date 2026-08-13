@@ -1,6 +1,7 @@
 import { 
     IAgency, 
     IEthosRemoteGatewayClient, 
+    IFormConfiguration, 
     IFormInstance, 
     IIndexedDbData, 
     ILoginResponse, 
@@ -20,12 +21,14 @@ export const IEthosClientService = createService<IEthosClientService>("workbench
 export interface IEthosClientService {
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
+    /** Gets the form configuration by id. */
+    getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IFormConfiguration>>;
     /** Gets any records of indexed db data for the provided user id. */
     getIndexedDbDataByUserId: (userId: number) => Promise<IGetResult<Array<IIndexedDbData>>>;
     /** Gets a report from the client unique identifier. */
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
-    getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    getReportHistoryById: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Gets the specified user details from the provided user id. */
     getUser: (userId: number) => Promise<IGetResult<IUser>>;
     /** Gets a collection of users. */
@@ -106,6 +109,35 @@ export class EthosClientService implements IEthosClientService {
         return { success: true, result: response.agencies };
     }
 
+    public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IFormConfiguration>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getFormConfiguration({ 
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            payload: formConfigurationId
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            const formConfigurations = response.payload.configurationFiles;
+
+            if (formConfigurations && formConfigurations.length === 0) {
+                return { success: false, error: `No form configurations were returned for configuration id: ${formConfigurationId}` };
+            }
+
+            return { success: true, result: formConfigurations[0] };
+        }
+
+        return { success: false, error: `Could not fetch the form configuration with the id: ${formConfigurationId}`};
+    }
+
     public async getIndexedDbDataByUserId(userId: number): Promise<IGetResult<Array<IIndexedDbData>>> {
         const userSession = this.sessionService.currentSession;
 
@@ -171,7 +203,7 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: `Could not fetch report data for report id: ${uniqueIdentifier}`};
     }
 
-    public async getReportHistory(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
+    public async getReportHistoryById(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
         const key = `${reportId}__report-history`;
         const data = this.cacheService.tryGet<Array<IReportHistory>>(key);
 

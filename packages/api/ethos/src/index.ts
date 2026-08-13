@@ -4,6 +4,7 @@ export * from "./gateway/remote";
 
 export * from "./models/agency";
 export * from "./models/attachment";
+export * from "./models/form";
 export * from "./models/form-instance";
 export * from "./models/indexed-db-data";
 export * from "./models/login";

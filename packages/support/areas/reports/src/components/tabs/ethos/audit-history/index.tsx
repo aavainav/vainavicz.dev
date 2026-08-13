@@ -25,7 +25,7 @@ export const AuditHistory = ({ reportId }: IAuditHistoryProps): React.JSX.Elemen
         const getReportHistory = async () => {
             try {
                 setIsLoading(true);
-                const response = await reportService.getReportHistory(reportId);
+                const response = await reportService.getReportHistoryById(reportId);
 
                 if (!response.success && response.error) {
                     setErrorMessage(response.error);

@@ -13,6 +13,7 @@ import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
 import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse } from "../models/user";
+import { IGetFormConfigurationResponse } from "../models/form";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -27,6 +28,8 @@ export interface IEthosRemoteGatewayClient {
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
     /** Gets a collection of code lists. */
     getCodeLists: (request: IEthosRequest<any>) => Promise<IGetCodeListsResponse>;
+    /** Gets the specified form configuration by the provided configuration id. */
+    getFormConfiguration: (request: IEthosRequest<number>) => Promise<IEthosResponse<IGetFormConfigurationResponse>>;
     /** Search for a report based on the provided query. */
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
     /** Gets the indexed db data for the specified user. */
@@ -76,6 +79,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: false,
             method: "GET",
             url: `${this.url}/CodeList/GetCodeLists`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getFormConfiguration(request: IEthosRequest<number>): Promise<IEthosResponse<IGetFormConfigurationResponse>> {
+        return this.invokeRequest<IEthosResponse<IGetFormConfigurationResponse>>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/FormConfiguration/GetFormConfiguration`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
