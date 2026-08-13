@@ -10,7 +10,7 @@ interface IErrorsProps {
 }
 
 /** Defines the component that will host the list of errors that occurred during the loading of the tab pane data. */
-export default function Errors({ errors }: IErrorsProps): React.JSX.Element {
+export const Errors = ({ errors }: IErrorsProps): React.JSX.Element => {
     return (
         <COffCanvas id="errors">
             <COffCanvas.Header borderVisibility="visible"><h5>Errors</h5></COffCanvas.Header>

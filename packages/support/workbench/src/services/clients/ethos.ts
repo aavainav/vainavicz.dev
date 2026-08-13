@@ -6,6 +6,7 @@ import {
     ILoginResponse, 
     IReportHistory, 
     ISearchReport, 
+    IUser, 
     LoginStatus,
     LogoutType,
     ResponseStatus 
@@ -25,6 +26,10 @@ export interface IEthosClientService {
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
     getReportHistory: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    /** Gets the specified user details from the provided user id. */
+    getUser: (userId: number) => Promise<IGetResult<IUser>>;
+    /** Gets a collection of users. */
+    getUsers: () => Promise<IGetResult<Array<IUser>>>;
     /** Log into the ethos system. */
     login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
     /** Log out of the ethos system. Note: we set undefined for the result because ethos returns nothing when logging out. */
@@ -187,7 +192,7 @@ export class EthosClientService implements IEthosClientService {
         });
 
         if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
-            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" }
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
@@ -199,6 +204,52 @@ export class EthosClientService implements IEthosClientService {
         }
 
         return { success: false, error: `Could not fetch the report history for report id: ${reportId}`};
+    }
+
+    public async getUser(userId: number): Promise<IGetResult<IUser>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getUserView({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            userViewId: userId
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: response.user };
+        }
+
+        return { success: false, error: `Could not fetch the collection of users: ${parseInt(userSession.userId)}`};
+    }
+
+    public async getUsers(): Promise<IGetResult<Array<IUser>>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getUsers({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyori: userSession.agencyOri,
+            userOnly: false
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: response.users };
+        }
+
+        return { success: false, error: `Could not fetch the collection of users: ${parseInt(userSession.userId)}`};
     }
 
     public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {

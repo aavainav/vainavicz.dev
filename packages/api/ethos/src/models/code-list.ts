@@ -1,3 +1,5 @@
+import { IEthosResponse } from "./response";
+
 /** Defines the model for a code list, which contains a collection of code list values. */
 export interface ICodeList {
     readonly name: string;
@@ -21,7 +23,7 @@ export interface ICodeListValue {
 }
 
 /** Defines the get code lists response model. */
-export interface IGetCodeListsResponse {
+export interface IGetCodeListsResponse extends IEthosResponse<any> {
     /** A collection of code lists. */
     readonly codeLists: Array<ICodeList>;
 }

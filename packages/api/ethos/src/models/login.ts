@@ -1,3 +1,4 @@
+import { IAdditionalInfo } from "./additional-info";
 import { IAgency } from "./agency";
 import { AuthenticationType } from "./authentication";
 import { ResponseStatus } from "./response";
@@ -33,7 +34,7 @@ export interface ILoginRequest {
 
 /** Defines the login response model. */
 export interface ILoginResponse {
-    readonly additionalInfo: any;
+    readonly additionalInfo: IAdditionalInfo;
     readonly agency: IAgency;
     readonly applicationId: number;
     readonly authenticationType: AuthenticationType;

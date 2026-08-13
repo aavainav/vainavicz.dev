@@ -12,6 +12,7 @@ import { IGetReportHistoryRequest, IReportHistory } from "../models/report-histo
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
+import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse } from "../models/user";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -32,6 +33,10 @@ export interface IEthosRemoteGatewayClient {
     getIndexedDbData: (request: IGetIndexedDbDataRequest) => Promise<IGetIndexedDbDataResponse>;
     /** Get the specified report history. */
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
+    /** Gets a collection of users. */
+    getUsers: (request: IGetUsersRequest) => Promise<IGetUsersResponse>;
+    /** Gets the user view details. */
+    getUserView: (request: IGetUserViewRequest) => Promise<IGetUserViewResponse>;
     /** Login to the ethos system. */
     login: (request: ILoginRequest) => Promise<ILoginResponse>;
     /** Notify the ethos system of a logout. */
@@ -105,6 +110,28 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getUsers(request: IGetUsersRequest): Promise<IGetUsersResponse> {
+        return this.invokeRequest<IGetUsersResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/User/GetUsers`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getUserView(request: IGetUserViewRequest): Promise<IGetUserViewResponse> {
+        return this.invokeRequest<IGetUserViewResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/User/GetUserView`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },

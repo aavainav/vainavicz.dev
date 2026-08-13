@@ -11,7 +11,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import Errors from "../common/errors";
+import { Errors } from "../common/errors";
 
 import { ScionTabModel } from "../../../models";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";

@@ -1,3 +1,4 @@
+import { IAdditionalInfo } from "./additional-info";
 import { IAttachment } from "./attachment";
 import { ReportStatus } from "./report-status";
 import { IUser } from "./user";
@@ -21,7 +22,7 @@ export interface IGetFormInstanceResponse {
 
 /** Defines the model for a form instance. */
 export interface IFormInstance {
-    readonly additionalInfo: any;
+    readonly additionalInfo: IAdditionalInfo;
     /** The ORI of the agency. */
     readonly agencyOri: string;
     readonly assignedReviewUser: IUser;
