@@ -1,7 +1,5 @@
 import { jwtDecode } from "jwt-decode";
 
-//export type ValidatePayload<TPayload> = (payload: TPayload, accept: () => void, reject: (err: VerifyErrorCode, message: string, claim?: string) => void) => void;
-
 export const enum VerifyErrorCode {
     badToken = "bad_token",
     expired = "expired",

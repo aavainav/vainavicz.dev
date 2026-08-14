@@ -1,28 +1,30 @@
+import { IGetFormConfigurationResponse } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
 
+import { IFormConfiguration } from "../models/configuration";
 import { formConfigurationSchema, FormConfiguration } from "../schemas";
 
 export const IFormConfigurationService = createService<IFormConfigurationService>("area-form-configuration-service");
 
 export interface IFormConfigurationService {
     /** Gets the specified configuration from the provided id. */
-    getConfiguration: (formConfigurationId: number) => Promise<FormConfiguration>;
+    getConfiguration: <TConfig>(formConfigurationId: number) => Promise<IFormConfiguration<TConfig>>;
     /** Gets the full collection of form configurations. */
-    getConfigurations: () => Promise<Array<FormConfiguration>>;
+    getConfigurations: <TConfig>() => Promise<Array<IFormConfiguration<TConfig>>>;
 }
 
 @Singleton
 export class FormConfigurationService implements IFormConfigurationService {
-    private readonly configurations: Map<number, FormConfiguration> = new Map<number, FormConfiguration>();
+    private readonly configurations: Map<number, IFormConfiguration<any>> = new Map<number, IFormConfiguration<any>>();
     private readonly parser = createParser<FormConfiguration>(formConfigurationSchema);
 
     constructor(
         @IEthosClientService private readonly clientService: IEthosClientService) {
     }
 
-    async getConfiguration(formConfigurationId: number): Promise<FormConfiguration> {
+    async getConfiguration<TConfig>(formConfigurationId: number): Promise<IFormConfiguration<TConfig>> {
         const cachedConfiguration = this.configurations.get(formConfigurationId);
         if (cachedConfiguration) {
             return cachedConfiguration;
@@ -38,18 +40,13 @@ export class FormConfigurationService implements IFormConfigurationService {
             throw new Error(`Form configuration id: ${formConfigurationId} returned successfully but contained no result data.`);
         }
 
-        const parseResult = this.parser.parse(response.result.data);
-        if (!parseResult.success) {
-            throw new Error(`Failed to parse the configuration for id: ${formConfigurationId}. The following error occurred: ${parseResult.error}`);
-        }
-
-        const configuration = parseResult.data;
+        const configuration = this.toFormConfiguration<FormConfiguration>(formConfigurationId, response.result);
         this.configurations.set(formConfigurationId, configuration);
 
-        return <FormConfiguration>configuration;
+        return <IFormConfiguration<TConfig>>configuration;
     }
 
-    async getConfigurations(): Promise<Array<FormConfiguration>> {
+    async getConfigurations<TConfig>(): Promise<Array<IFormConfiguration<TConfig>>> {
         const response = await this.clientService.getAssignedFormConfigurationIds();
 
         if (!response.success) {
@@ -60,8 +57,34 @@ export class FormConfigurationService implements IFormConfigurationService {
             return [];
         }
 
-        const configurationPromises = response.result.map(formConfigurationId => this.getConfiguration(formConfigurationId));
+        const configurationPromises = response.result.map(formConfigurationId => this.getConfiguration<TConfig>(formConfigurationId));
         
         return await Promise.all(configurationPromises);
+    }
+
+    private toFormConfiguration<TConfig>(formConfigurationId: number, response: IGetFormConfigurationResponse): IFormConfiguration<TConfig> {
+        if (response.configurationFiles.length === 0) {
+            throw new Error(`No form configuration file was found for form configuration id: ${formConfigurationId}`);
+        }
+
+        // I don't think configuration files ever has more than one item?
+        const parseResult = this.parser.parse(response.configurationFiles[0].data);
+        if (!parseResult.success) {
+            throw new Error(`Failed to parse the configuration for id: ${formConfigurationId}. The following error occurred: ${parseResult.error}`);
+        }
+
+        return {
+            agencyOri: response.agencyOri,
+            config: <TConfig>parseResult.data,
+            description: response.description,
+            disabled: response.disabled,
+            isPublished: response.isPublished,
+            majorVersion: response.majorVersion,
+            minorVersion: response.minorVersion,
+            roleAgencies: response.roleAgencies,
+            roleIds: response.roleIds,
+            roleNames: response.roleNames,
+            title: response.title
+        };
     }
 }

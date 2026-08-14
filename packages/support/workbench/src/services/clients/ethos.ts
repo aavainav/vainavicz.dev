@@ -1,8 +1,8 @@
 import { 
     IAgency, 
-    IEthosRemoteGatewayClient, 
-    IFormConfiguration, 
+    IEthosRemoteGatewayClient,
     IFormInstance, 
+    IGetFormConfigurationResponse, 
     IIndexedDbData, 
     ILoginResponse, 
     IReportHistory, 
@@ -24,7 +24,7 @@ export interface IEthosClientService {
     /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
     getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
     /** Gets the form configuration by id. */
-    getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IFormConfiguration>>;
+    getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IGetFormConfigurationResponse>>;
     /** Gets any records of indexed db data for the provided user id. */
     getIndexedDbDataByUserId: (userId: number) => Promise<IGetResult<Array<IIndexedDbData>>>;
     /** Gets a report from the client unique identifier. */
@@ -139,7 +139,7 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: "Could not fetch the form configuration ids."};
     }
 
-    public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IFormConfiguration>> {
+    public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IGetFormConfigurationResponse>> {
         const userSession = this.sessionService.currentSession;
 
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
@@ -156,13 +156,7 @@ export class EthosClientService implements IEthosClientService {
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
-            const formConfigurations = response.payload.configurationFiles;
-
-            if (formConfigurations && formConfigurations.length === 0) {
-                return { success: false, error: `No form configurations were returned for configuration id: ${formConfigurationId}` };
-            }
-
-            return { success: true, result: formConfigurations[0] };
+            return { success: true, result: response.payload };
         }
 
         return { success: false, error: `Could not fetch the form configuration with the id: ${formConfigurationId}`};
