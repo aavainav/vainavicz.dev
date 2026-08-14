@@ -1,6 +1,6 @@
 import * as zod from "zod";
 
-export type FormConfiguration = zod.infer<typeof formConfigurationSchema>;
+export type FormConfigurationType = zod.infer<typeof formConfigurationSchema>;
 
 export const formConfigurationSchema = zod.object({
     name: zod.string(),

@@ -1,3 +1,5 @@
+import { lazy } from "react";
+
 import { IGetFormConfigurationResponse } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
@@ -13,6 +15,8 @@ export interface IFormConfigurationService {
     getConfiguration: <TConfig>(formConfigurationId: number) => Promise<IFormConfiguration<TConfig>>;
     /** Gets the full collection of form configurations. */
     getConfigurations: <TConfig>() => Promise<Array<IFormConfiguration<TConfig>>>;
+    /** Gets the collection of tab/panes for the configuration nav tab. */
+    getConfigurationTabs: () => any;
 }
 
 @Singleton
@@ -60,6 +64,23 @@ export class FormConfigurationService implements IFormConfigurationService {
         const configurationPromises = response.result.map(formConfigurationId => this.getConfiguration<TConfig>(formConfigurationId));
         
         return await Promise.all(configurationPromises);
+    }
+
+    getConfigurationTabs() {
+        return [
+            {
+                tab: { name: "model", title: "Model" },
+                pane: {
+                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationModelTab })))
+                }
+            },
+            {
+                tab: { name: "validation", title: "Validation" },
+                pane: {
+                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationValidationTab })))
+                }
+            }
+        ]
     }
 
     private toFormConfiguration<TConfig>(formConfigurationId: number, response: IGetFormConfigurationResponse): IFormConfiguration<TConfig> {

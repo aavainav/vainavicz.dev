@@ -8,7 +8,7 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-import { FormConfiguration } from "./configuration";
+import { FormConfigurationPreview } from "./configuration";
 import { IFormConfiguration } from "../models";
 import { IFormConfigurationService } from "../services";
 
@@ -31,7 +31,7 @@ export default function FormsOverview(): React.JSX.Element {
                                             configurations.map((configuration, index) => {
                                                 return (
                                                     <CGrid.Column key={index}>
-                                                        <FormConfiguration configuration={configuration} />
+                                                        <FormConfigurationPreview configuration={configuration} />
                                                     </CGrid.Column>
                                                 );
                                             })
