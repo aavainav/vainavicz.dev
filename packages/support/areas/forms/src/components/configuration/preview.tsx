@@ -7,14 +7,14 @@ import { CCard } from "@common/ui/dist/components/card";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import { IFormConfiguration } from "../models";
-import { FormConfiguration as FormConfigurationType } from "../schemas";
+import { IFormConfiguration } from "../../models";
+import { FormConfiguration as FormConfigurationType } from "../../schemas";
 
-interface IFormConfigurationProps {
+interface IFormConfigurationPreviewProps {
     configuration: IFormConfiguration<FormConfigurationType>;
 }
 
-export const FormConfiguration = ({ configuration }: IFormConfigurationProps): React.JSX.Element => {
+export const FormConfigurationPreview = ({ configuration }: IFormConfigurationPreviewProps): React.JSX.Element => {
     const modalService = useService<IModalService>(IModalService);
     
     const showAgenciesModal = () => {
