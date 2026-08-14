@@ -12,14 +12,13 @@ export const FormConfiguration = ({ configuration }: IFormConfigurationProps): R
     return (
         <CCard>
             <CCard.Header>
-                <h2>{configuration.name}</h2>
-                <subtitle></subtitle>
+                <h6>{configuration.name}</h6>
             </CCard.Header>
             <CCard.Body>
 
             </CCard.Body>
             <CCard.Footer>
-                
+
             </CCard.Footer>
         </CCard>
     );

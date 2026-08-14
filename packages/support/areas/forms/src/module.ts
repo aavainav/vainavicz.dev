@@ -2,6 +2,7 @@ import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration 
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { IFormService, FormService } from "./services";
+import { IFormConfigurationService, FormConfigurationService } from "./services/configuration";
 
 export class FormModule implements IModule {
     readonly name = "form";
@@ -13,6 +14,7 @@ export class FormModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IFormService, FormService>(IFormService, FormService);
+        registration.register<IFormConfigurationService, FormConfigurationService>(IFormConfigurationService, FormConfigurationService);
     }
 
     configure({ config }: IModuleConfigurator): void {

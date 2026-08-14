@@ -84,8 +84,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         });
         
         return this.invokeRequest<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>({
-            requireAuthentication: false,
-            method: "POST",
+            requireAuthentication: true,
+            method: "GET",
             url: `${this.url}/FormConfiguration/GetAssignedConfigurationsUpdate?${params.toString()}`,
             expectedStatus: [200, 400, 401, 404, 500]
         },
