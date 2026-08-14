@@ -50,6 +50,18 @@ export class FormService implements IFormService {
     }
 
     async getConfigurations(): Promise<Array<FormConfiguration>> {
-        return <Array<FormConfiguration>>this.configurations.values().toArray();
+        const response = await this.clientService.getAssignedFormConfigurationIds();
+
+        if (!response.success) {
+            throw new Error(`The following error occurred while fetching the assigned configuration ids: ${response.error}`);
+        }
+
+        if (!response.result) {
+            return [];
+        }
+
+        const configurationPromises = response.result.map(formConfigurationId => this.getConfiguration(formConfigurationId));
+        
+        return await Promise.all(configurationPromises);
     }
 }

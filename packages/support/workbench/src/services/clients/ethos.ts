@@ -21,6 +21,8 @@ export const IEthosClientService = createService<IEthosClientService>("workbench
 export interface IEthosClientService {
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
+    /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
+    getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
     /** Gets the form configuration by id. */
     getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IFormConfiguration>>;
     /** Gets any records of indexed db data for the provided user id. */
@@ -96,7 +98,7 @@ export class EthosClientService implements IEthosClientService {
         const response =  await this.clientService.getAgencies({
             userId: 0,
             applicationId: 0,
-            agencyori: "",
+            agencyOri: "",
             payload: undefined
         });
 
@@ -109,6 +111,34 @@ export class EthosClientService implements IEthosClientService {
         return { success: true, result: response.agencies };
     }
 
+    public async getAssignedFormConfigurationIds(): Promise<IGetResult<Array<number>>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getAssignedConfigurationsUpdate({
+            userId: parseInt(userSession.userId),
+            agencyOri: userSession.agencyOri,
+            filterRoleAgency: false
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            const configurationIds = response.payload.configurationIds;
+
+            if (configurationIds && configurationIds.length === 0) {
+                return { success: false, error: "No form configurations ids were returned." };
+            }
+
+            return { success: true, result: configurationIds };
+        }
+
+        return { success: false, error: "Could not fetch the form configuration ids."};
+    }
+
     public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IFormConfiguration>> {
         const userSession = this.sessionService.currentSession;
 
@@ -117,7 +147,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getFormConfiguration({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             payload: formConfigurationId
         });
 
@@ -146,7 +176,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getIndexedDbData({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             userIdQuery: userId
         });
 
@@ -176,7 +206,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getFormInstance({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             payload: {
                 // id needs to be set, otherwise this call will error on the ethos side.
                 id: 0,
@@ -216,7 +246,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getReportHistory({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             payload: {
                 formInstanceId: reportId,
                 showErrors: false
@@ -246,7 +276,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getUserView({
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             userViewId: userId
         });
 
@@ -269,7 +299,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.getUsers({
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             userOnly: false
         });
 
@@ -312,7 +342,7 @@ export class EthosClientService implements IEthosClientService {
         const response = await this.clientService.findAReportSearch({ 
             userId: parseInt(userSession.userId),
             applicationId: userSession.applicationId,
-            agencyori: userSession.agencyOri,
+            agencyOri: userSession.agencyOri,
             payload: {
                 onlyShowLockedReports: false,
                 dateOfIncident: options.dateOfIncident,

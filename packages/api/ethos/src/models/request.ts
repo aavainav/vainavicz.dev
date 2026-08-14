@@ -4,7 +4,7 @@ export interface IEthosRequest<TPayload> {
     /** The application id for the user. */
     readonly applicationId: number;
     /** The agency ori the user is associated with. */
-    readonly agencyori: string;
+    readonly agencyOri: string;
     /** The client version. */
     readonly clientVersion?: string;
     /** The payload for the request. */
