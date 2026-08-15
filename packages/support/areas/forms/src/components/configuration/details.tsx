@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useParams } from "react-router";
 import * as zod from "zod";
 
@@ -10,8 +10,8 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
-import { IFormConfiguration } from "../../models";
-import { FormConfigurationType } from "../../schemas";
+//import { IFormConfiguration } from "../../models";
+//import { FormConfigurationType } from "../../schemas";
 import { IFormConfigurationService } from "../../services";
 
 const FormConfigurationDetailsParamsSchema = zod.object({
@@ -30,16 +30,14 @@ export const FormConfigurationDetails = (): React.JSX.Element => {
     const { formConfigurationId } = result.data;
 
     const formConfigurationService = useService<IFormConfigurationService>(IFormConfigurationService);
-    const [configuration, setConfiguration] = useState<IFormConfiguration<FormConfigurationType> | undefined>(undefined);
 
     useEffect(() => {
-        const configuration = await formConfigurationService.getConfiguration(formConfigurationId);
     }, [formConfigurationId]);
 
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title={configuration.title}>
+                <CPageHeader title="">
 
                 </CPageHeader>
                 <CPageContent>
