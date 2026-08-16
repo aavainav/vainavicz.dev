@@ -8,6 +8,7 @@ import {
 } from "@support/workbench";
 
 import { ScionTabModel } from "../../models";
+import { INavTabService } from "../nav-tab";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
 
 export const IScionTabService = createService<IScionTabService>("area-report-scion-tab-service");
@@ -19,6 +20,7 @@ export interface IScionTabService extends ITabService<ScionTabModel> {
 export class ScionTabService implements IScionTabService {
     constructor(
         @IEthosClientService private readonly ethosClientService: IEthosClientService,
+        @INavTabService private readonly navTabService: INavTabService,
         @IScionClientService private readonly scionClientService: IScionClientService) {
 
     }

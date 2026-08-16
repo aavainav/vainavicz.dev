@@ -2,6 +2,8 @@ import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
+import { reportLoader } from "./components/report-loader";
+
 import { INavTabService, NavTabService } from "./services/nav-tab";
 import { IReportService, ReportService } from "./services/report";
 import { 
@@ -55,7 +57,14 @@ export class ReportModule implements IModule {
             }
         });
 
-        workbench.registerChildRoute("workbench", { path: "/report/:stateAbbreviation/:uniqueIdentifier", lazy: () => import("./components/details").then(module => ({ Component: module.default }))});
+        workbench.registerChildRoute(
+            "workbench", 
+            { 
+                path: "/report/:stateAbbreviation/:uniqueIdentifier", 
+                lazy: () => import("./components/report-details").then(module => ({ Component: module.default })),
+                loader: reportLoader
+            }
+        );
 
         // Default tabs will always render in the navtabs.
         const navTabService = services.get<INavTabService>(INavTabService);

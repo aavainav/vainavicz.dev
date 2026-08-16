@@ -18,16 +18,16 @@ export interface ITabError {
 
 /** Defines the base interface for tab services. */
 export interface ITabService<TModel extends IModel<any>> {
+    /** The model associated with the tab. */
+    readonly model: TModel;
     /** A factory function for fetching and creating the data model required for their respective tab. */
-    createModel: (uniqueIdentifier: string) => Promise<ICreateModelResult<TModel>>;
+    createModel: (uniqueIdentifier: string) => Promise<ICreateModelResult>;
 }
 
 /** Defines the result of creating the tab model. */
-export interface ICreateModelResult<TModel> {
+export interface ICreateModelResult {
     /** An indicator that the model creation process was successful. */
     readonly success: boolean;
-    /** The created model instance. */
-    readonly model: TModel;
     /** The model was created successfully, no errors returned. */
     readonly errors?: Array<ITabError>;
 }

@@ -1,9 +1,12 @@
+import { IFormInstance } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { indexedDbDataSchema, IEthosClientService, IndexedDbData } from "@support/workbench";
 
 import { EthosTabModel } from "../../models";
+import { INavTabService } from "../nav-tab";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
+import { Mutable } from "../../utils/mutable";
 
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
 
@@ -24,43 +27,57 @@ export interface IIndexedDbDataResult {
 
 @Singleton
 export class EthosTabService implements IEthosTabService {
+    private readonly _model: EthosTabModel;
+
     constructor(
-        @IEthosClientService private readonly ethosClientService: IEthosClientService) {
+        @IEthosClientService private readonly ethosClientService: IEthosClientService,
+        @INavTabService private readonly navTabService: INavTabService) {
     }
 
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<EthosTabModel>> {
-        const emptyModel = EthosTabModel.create();
-        const response = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
-        
-        if (!response.success || !response.result) {
-            return { 
-                success: false, 
-                model: emptyModel, 
-                errors: [
-                    {
-                        title: "Error",
-                        message: response.error ?? "There was an issue fetching the report status from ethos. Please try again later.",
-                        errorLevel: ErrorLevel.error
-                    }
-                ] 
-            };
+    get model(): EthosTabModel {
+        return this._model;
+    }
+
+    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult> {
+        let report: IFormInstance;
+
+        if (this.navTabService.currentReport?.uniqueIdentifier === uniqueIdentifier) {
+            report = this.navTabService.currentReport;
+        } else {
+            const response = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
+
+            if (!response.success || !response.result) {
+                return { 
+                    success: false,
+                    errors: [
+                        {
+                            title: "Error",
+                            message: response.error ?? "There was an issue fetching the report status from ethos. Please try again later.",
+                            errorLevel: ErrorLevel.error
+                        }
+                    ] 
+                };
+            }
+
+            report = response.result;
+            this.navTabService.registerReport(report); // Update the cache.
         }
 
-        const model = EthosTabModel.create({ 
-            formId: response.result.id,
-            uniqueIdentifier: response.result.uniqueIdentifier,
-            formConfigurationId: response.result.formConfigurationId,
-            formType: response.result.formType,
-            version: response.result.version,
-            isSupplement: response.result.isSupplement,
-            inboxId: response.result.inboxId,
-            inboxName: response.result.inboxName,
-            wfInboxId: response.result.wfInboxId,
-            serializedData: response.result.serializedData,
-            authorUser: response.result.authorUser
+        (<Mutable<EthosTabModel>>this._model) = EthosTabModel.create({ 
+            formId: report.id,
+            uniqueIdentifier: report.uniqueIdentifier,
+            formConfigurationId: report.formConfigurationId,
+            formType: report.formType,
+            version: report.version,
+            isSupplement: report.isSupplement,
+            inboxId: report.inboxId,
+            inboxName: report.inboxName,
+            wfInboxId: report.wfInboxId,
+            serializedData: report.serializedData,
+            authorUser: report.authorUser
         });
 
-        return { success: true, model: model };
+        return { success: true };
     }
 
     async getIndexedDbData(uniqueIdentifier: string, userId: number): Promise<IGetIndexedDbDataResult> {

@@ -3,6 +3,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService, IGetReportStatusResult, IScuttiesClientService, IUpdateReportStatusResult } from "@support/workbench";
 
 import { SouthCarolinaFormType, SouthCarolinaTabModel } from "../../models";
+import { INavTabService } from "../nav-tab";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
 
 export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>("area-report-south-carolina-tab-service");
@@ -32,6 +33,7 @@ export interface IReportStatusOption {
 export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     constructor(
         @IEthosClientService private readonly ethosClientService: IEthosClientService,
+        @INavTabService private readonly navTabService: INavTabService,
         @IScuttiesClientService private readonly scuttiesClientService: IScuttiesClientService) {
     }
 

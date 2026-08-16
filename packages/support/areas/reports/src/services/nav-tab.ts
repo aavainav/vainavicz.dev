@@ -1,6 +1,10 @@
 
-import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
+import { IFormInstance } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
+
+import { ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
+
+import { Mutable } from "../utils/mutable";
 
 export interface IPaneResolutionContext {
     /** The state abbreviation from the route. */
@@ -12,8 +16,12 @@ export interface IPaneResolutionContext {
 export const INavTabService = createService<INavTabService>("area-report-nav-tab-service");
 
 export interface INavTabService {
+    /** The currently loaded report in the nav tab. */
+    readonly currentReport: IFormInstance;
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
     getTabs: (name?: string) => Array<ITabPanePair>;
+    /** Registers a report into the nav tab to use to display data. */
+    registerReport: (report: IFormInstance) => Promise<void>;
     /** Registers a tab/pane pair for the provided name. */
     registerTab: (name: string, pair: ITabPanePair) => void;
     /** Registers a list of tab/pane pairs for the provided name. */
@@ -45,14 +53,19 @@ export interface INavTab {
 
 @Singleton
 export class NavTabService implements INavTabService {
+    private readonly _currentReport: IFormInstance;
     private readonly navTab: INavTab;
 
-    // Initialize the workbench nav tab with an empty list of tabs.
+    // Initialize the reports nav tab with an empty collection of tabs.
     constructor() {
         this.navTab = {
-            id: "workbench-nav-tab",
+            id: "reports-nav-tab",
             tabs: new Map<string, Array<ITabPanePair>>()
         };
+    }
+
+    get currentReport(): IFormInstance {
+        return this._currentReport;
     }
     
     getTabs(name?: string): Array<ITabPanePair> {
@@ -66,6 +79,10 @@ export class NavTabService implements INavTabService {
         const defaultTabs = this.navTab.tabs.get("default") ?? [];
         
         return [...defaultTabs, ...tabs];
+    }
+
+    async registerReport(report: IFormInstance): Promise<void> {
+        (<Mutable<IFormInstance>>this._currentReport) = report;
     }
 
     async resolveTabs(context: IPaneResolutionContext): Promise<Array<ITabPanePair>> {

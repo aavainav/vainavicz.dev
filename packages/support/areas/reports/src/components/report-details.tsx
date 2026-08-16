@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useLoaderData, useParams } from "react-router";
 import { useService } from "@common/react";
 
+import { CAlert } from "@common/ui/dist/components/alert";
 import { CContainer } from "@common/ui/dist/components/container";
-import { CIcon } from "@common/ui/dist/components/icon";
 import { CNavTab } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
@@ -11,6 +11,7 @@ import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { IToastService } from "@support/workbench";
 
+import { IReportLoaderResult } from "./report-loader";
 import { INavTabService, ITabPanePair } from "../services";
 import { isUuidV4 } from "../utils/string";
 
@@ -22,6 +23,7 @@ type IReportDetailsParams = {
 }
 
 export default function ReportDetails(): React.JSX.Element {
+    const { report } = useLoaderData<IReportLoaderResult>();
     const { stateAbbreviation, uniqueIdentifier } = useParams<IReportDetailsParams>();
 
     const navTabService: INavTabService = useService<INavTabService>(INavTabService);
@@ -57,6 +59,7 @@ export default function ReportDetails(): React.JSX.Element {
             }
         };
 
+        navTabService.registerReport(report);
         loadTabModels();
 
         return () => {
@@ -66,12 +69,9 @@ export default function ReportDetails(): React.JSX.Element {
 
     if (!uniqueIdentifier || !isUuidV4(uniqueIdentifier)) {
         return (
-            <div className="d-flex border p-4 justify-content-center">
-                <span className="d-flex align-items-center text-muted fst-italic">
-                    <span className="me-4"><CIcon icon="exclamation-circle-fill" size="lg" /></span>
-                    The client unique identifier is required and in the correct format to search for a report - <span className="fst-italic">xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</span>
-                </span>
-            </div>
+            <CAlert type="danger">
+                The client unique identifier is required and in the correct format to search for a report - <span className="fst-italic">xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</span>
+            </CAlert>
         );
     }
 
