@@ -57,6 +57,7 @@ export interface IUserSession {
     readonly firstName?: string;
     readonly middleName?: string;
     readonly lastName?: string;
+    readonly fullName?: string;
     readonly roleIds?: Array<number>;
 }
 

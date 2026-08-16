@@ -87,4 +87,8 @@ export class EthosTabService implements IEthosTabService {
 
         return { success: true, result: collectedResults };
     }
+
+    setModel(model: EthosTabModel) {
+        (<Mutable<EthosTabModel>>this._model) = model;
+    }
 }

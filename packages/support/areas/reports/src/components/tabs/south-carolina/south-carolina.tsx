@@ -68,6 +68,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
             }
 
             setCurrentStatus(snapshot.status);
+            southCarolinaTabService.setModel(data);
             setSavedSuccessfully(true);
             return response.success;
         }

@@ -135,6 +135,10 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
         ];
     }
 
+    setModel(model: SouthCarolinaTabModel) {
+        (<Mutable<SouthCarolinaTabModel>>this._model) = model;
+    }
+
     toReportStatus(value: string): ReportStatus | undefined {
         const foundKey = Object.keys(ReportStatus).find(key => ReportStatus[key as keyof typeof ReportStatus] === value);
 

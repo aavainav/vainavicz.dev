@@ -80,4 +80,8 @@ export class ScionTabService implements IScionTabService {
 
         return { success: true };
     }
+
+    setModel(model: ScionTabModel) {
+        (<Mutable<ScionTabModel>>this._model) = model;
+    }
 }

@@ -22,6 +22,8 @@ export interface ITabService<TModel extends IModel<any>> {
     readonly model: TModel;
     /** A factory function for fetching and creating the data model required for their respective tab. */
     createModel: () => Promise<ICreateModelResult>;
+    /** Sets the model in the tab to the updated model passed in. */
+    setModel: (model: TModel) => void;
 }
 
 /** Defines the result of creating the tab model. */

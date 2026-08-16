@@ -59,6 +59,7 @@ export class AuthenticationService implements IAuthenticationService {
             firstName: response.result.firstName,
             middleName: "",
             lastName: response.result.lastName,
+            fullName: response.result.fullName,
             roleIds: response.result.roleIds,
         });
 
