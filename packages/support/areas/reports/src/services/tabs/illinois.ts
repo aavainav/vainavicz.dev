@@ -10,8 +10,14 @@ export interface IIllinoisTabService extends ITabService<IllinoisTabModel> {
 
 @Singleton
 export class IllinoisTabService implements IIllinoisTabService {
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<IllinoisTabModel>> {
+    private readonly _model: IllinoisTabModel;
+    
+    get model(): IllinoisTabModel {
+        return this._model;
+    }
+
+    async createModel(): Promise<ICreateModelResult> {
         // Empty model for now so the component will render.
-        return { success: true, model: IllinoisTabModel.create() };
+        return { success: true };
     }
 }

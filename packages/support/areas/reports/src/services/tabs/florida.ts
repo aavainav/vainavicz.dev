@@ -10,8 +10,14 @@ export interface IFloridaTabService extends ITabService<FloridaTabModel> {
 
 @Singleton
 export class FloridaTabService implements IFloridaTabService {
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<FloridaTabModel>> {
+    private readonly _model: FloridaTabModel;
+
+    get model(): FloridaTabModel {
+        return this._model;
+    }
+
+    async createModel(): Promise<ICreateModelResult> {
         // Empty model for now so the component will render.
-        return { success: true, model: FloridaTabModel.create() };
+        return { success: true };
     }
 }

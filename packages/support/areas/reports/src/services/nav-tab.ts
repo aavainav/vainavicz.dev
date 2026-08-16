@@ -40,7 +40,7 @@ export interface ITabPanePair<TProps extends ICPaneContentProps<any> = ICPaneCon
 
 export interface IResolvablePane<TProps extends ICPaneContentProps<any> = ICPaneContentProps<any>> extends ICPane<TProps> {
     /** Resolves the final props for the pane from the current route context. */
-    readonly resolveProps?: (context: IPaneResolutionContext) => Promise<TProps> | TProps;
+    readonly resolveProps?: () => Promise<TProps> | TProps;
 }
 
 /** The nav tab component. */
@@ -90,7 +90,7 @@ export class NavTabService implements INavTabService {
 
         return Promise.all(tabs.map(async (tab) => {
             const resolvedProps = tab.pane.resolveProps
-                ? await tab.pane.resolveProps(context)
+                ? await tab.pane.resolveProps()
                 : tab.pane.props;
 
             return {

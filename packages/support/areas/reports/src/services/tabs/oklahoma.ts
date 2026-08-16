@@ -10,8 +10,14 @@ export interface IOklahomaTabService extends ITabService<OklahomaTabModel> {
 
 @Singleton
 export class OklahomaTabService implements IOklahomaTabService {
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<OklahomaTabModel>> {
+    private readonly _model: OklahomaTabModel;
+    
+    get model(): OklahomaTabModel {
+        return this._model;
+    }
+
+    async createModel(): Promise<ICreateModelResult> {
         // Empty model for now so the component will render.
-        return { success: true, model: OklahomaTabModel.create() };
+        return { success: true };
     }
 }

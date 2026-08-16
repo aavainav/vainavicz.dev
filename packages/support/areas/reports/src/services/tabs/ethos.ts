@@ -1,11 +1,10 @@
-import { IFormInstance } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { indexedDbDataSchema, IEthosClientService, IndexedDbData } from "@support/workbench";
 
 import { EthosTabModel } from "../../models";
 import { INavTabService } from "../nav-tab";
-import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
+import { ICreateModelResult, ITabService } from "./tab";
 import { Mutable } from "../../utils/mutable";
 
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
@@ -38,30 +37,8 @@ export class EthosTabService implements IEthosTabService {
         return this._model;
     }
 
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult> {
-        let report: IFormInstance;
-
-        if (this.navTabService.currentReport?.uniqueIdentifier === uniqueIdentifier) {
-            report = this.navTabService.currentReport;
-        } else {
-            const response = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
-
-            if (!response.success || !response.result) {
-                return { 
-                    success: false,
-                    errors: [
-                        {
-                            title: "Error",
-                            message: response.error ?? "There was an issue fetching the report status from ethos. Please try again later.",
-                            errorLevel: ErrorLevel.error
-                        }
-                    ] 
-                };
-            }
-
-            report = response.result;
-            this.navTabService.registerReport(report); // Update the cache.
-        }
+    async createModel(): Promise<ICreateModelResult> {
+        const report = this.navTabService.currentReport;
 
         (<Mutable<EthosTabModel>>this._model) = EthosTabModel.create({ 
             formId: report.id,

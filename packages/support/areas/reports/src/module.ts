@@ -18,7 +18,8 @@ import {
     IllinoisTabService,
     OklahomaTabService,
     ScionTabService,
-    SouthCarolinaTabService
+    SouthCarolinaTabService,
+    ICreateModelResult
 } from "./services/tabs";
 
 export class ReportModule implements IModule {
@@ -74,7 +75,7 @@ export class ReportModule implements IModule {
                 tab: { name: "ethos", title: "Ethos", disabled: false },
                 pane: {
                     content: lazy(() => import("./components/tabs/ethos").then(module => ({ default: module.EthosTab }))),
-                    resolveProps: (context) => services.get<IEthosTabService>(IEthosTabService).createModel(context.uniqueIdentifier)
+                    resolveProps: () => services.get<IEthosTabService>(IEthosTabService).createModel()
                 }
             }
         );
@@ -85,7 +86,7 @@ export class ReportModule implements IModule {
                 tab: { name: "florida", title: "FL", disabled: true },
                 pane: {
                     content: lazy(() => import("./components/tabs/florida").then(module => ({ default: module.FloridaTab }))),
-                    resolveProps: (context) => services.get<IFloridaTabService>(IFloridaTabService).createModel(context.uniqueIdentifier)
+                    resolveProps: () => services.get<IFloridaTabService>(IFloridaTabService).createModel()
                 }
             }
         );

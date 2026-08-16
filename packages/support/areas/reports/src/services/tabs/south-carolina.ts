@@ -1,10 +1,11 @@
 import { IGetReportStatusResponse, ReportStatus } from "@api/scutties";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService, IGetReportStatusResult, IScuttiesClientService, IUpdateReportStatusResult } from "@support/workbench";
+import { IGetReportStatusResult, IScuttiesClientService, IUpdateReportStatusResult } from "@support/workbench";
 
 import { SouthCarolinaFormType, SouthCarolinaTabModel } from "../../models";
 import { INavTabService } from "../nav-tab";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
+import { Mutable } from "../../utils/mutable";
 
 export const ISouthCarolinaTabService = createService<ISouthCarolinaTabService>("area-report-south-carolina-tab-service");
 
@@ -31,34 +32,21 @@ export interface IReportStatusOption {
 
 @Singleton
 export class SouthCarolinaTabService implements ISouthCarolinaTabService {
+    private readonly _model: SouthCarolinaTabModel;
+
     constructor(
-        @IEthosClientService private readonly ethosClientService: IEthosClientService,
         @INavTabService private readonly navTabService: INavTabService,
         @IScuttiesClientService private readonly scuttiesClientService: IScuttiesClientService) {
     }
 
-    async createModel(uniqueIdentifier: string): Promise<ICreateModelResult<SouthCarolinaTabModel>> {
-        const emptyModel = SouthCarolinaTabModel.create();
+    get model(): SouthCarolinaTabModel {
+        return this._model;
+    }
 
-        // TODO: I don't want to do this, but for now we need a way to get the form type.
-        // TODO: Come up with a better way of getting the formtype.
-        const reportResponse = await this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier});
+    async createModel(): Promise<ICreateModelResult> {
+        const report = this.navTabService.currentReport;
 
-        if (!reportResponse.success || !reportResponse.result) {
-            return { 
-                success: false, 
-                model: emptyModel, 
-                errors: [
-                    {
-                        title: "Error",
-                        message: reportResponse.error ?? "There was an issue fetching the report status from ethos. Please try again later.",
-                        errorLevel: ErrorLevel.error
-                    }
-                ] 
-            };
-        }
-
-        const type = reportResponse.result?.formType?.toLowerCase() ?? "";
+        const type = report.formType.toLowerCase() ?? "";
         const formType: SouthCarolinaFormType = type.includes("citation") 
             ? "citation" 
             : type.includes("crash")
@@ -67,8 +55,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
 
         if (formType === "crash") {
             return { 
-                success: false, 
-                model: emptyModel, 
+                success: false,
                 errors: [
                     {
                         title: "Error",
@@ -79,12 +66,11 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
             };
         }
 
-        const response = await this.getReportStatus(uniqueIdentifier);
+        const response = await this.getReportStatus(report.uniqueIdentifier);
         
         if (!response.success) {
             return { 
-                success: false, 
-                model: emptyModel, 
+                success: false,
                 errors: [
                     {
                         title: "Error",
@@ -97,8 +83,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
 
         if (!response.result?.reportStatus) {
             return { 
-                success: false, 
-                model: emptyModel, 
+                success: false,
                 errors: [
                     {
                         title: "Error",
@@ -109,13 +94,12 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
             };
         }
 
-        const model = SouthCarolinaTabModel.create({ 
-            formType: formType,
-            uniqueIdentifier: uniqueIdentifier, 
+        (<Mutable<SouthCarolinaTabModel>>this._model) = SouthCarolinaTabModel.create({ 
+            formType: formType, 
             status: response.result?.reportStatus 
         });
 
-        return { success: true, model: model };
+        return { success: true };
     }
 
     async getReportStatus(uniqueIdentifier: string): Promise<IGetReportStatusResult<IGetReportStatusResponse>> {

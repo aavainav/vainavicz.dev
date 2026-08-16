@@ -6,7 +6,6 @@ import { CCard } from "@common/ui/dist/components/card";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
-import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
@@ -16,13 +15,9 @@ import { IModalService } from "@support/workbench";
 
 import { AuditHistory } from "./audit-history";
 import { IndexedDbData } from "./indexed-db-data";
-import { EthosTabModel } from "../../../models";
-
-interface IEthosTabProps extends ICPaneContentProps<EthosTabModel> {
-}
 
 /** Defines the ethos tab in the nav tab. */
-export default function EthosTab({ model }: IEthosTabProps): React.JSX.Element {
+export default function EthosTab(): React.JSX.Element {
     const currentReport = model;
     const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
 
