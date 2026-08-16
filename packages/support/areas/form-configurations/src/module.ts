@@ -4,8 +4,8 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { IFormService, FormService } from "./services";
 import { IFormConfigurationService, FormConfigurationService } from "./services/configuration";
 
-export class FormModule implements IModule {
-    readonly name = "form";
+export class FormConfigurationModule implements IModule {
+    readonly name = "form-configuration";
     readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
@@ -20,10 +20,10 @@ export class FormModule implements IModule {
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
-            name: "forms",
+            name: "form-configurations",
             menu: {
                 icon: "window-stack",
-                title: "Forms",
+                title: "Form Configurations",
                 route: {
                     path: "/forms",
                     lazy: () => import("./components").then(m => ({ Component: m.default }))

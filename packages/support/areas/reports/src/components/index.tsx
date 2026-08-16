@@ -9,7 +9,7 @@ import { ReportSearchResults } from "./search/results";
 
 import { IReportService, ISearchOptions } from "../services";
 
-export default function ReportsOverview(): React.JSX.Element {
+export default function ReportSearchOverview(): React.JSX.Element {
     const reportService = useService<IReportService>(IReportService);
     const toastService = useService<IToastService>(IToastService);
 

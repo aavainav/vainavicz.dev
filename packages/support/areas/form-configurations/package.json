@@ -1,6 +1,6 @@
 {
-    "name": "@areas/forms",
-    "description": "This package contains the support functionality for managing forms.",
+    "name": "@areas/form-configurations",
+    "description": "This package contains the support functionality for managing form configurations.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
