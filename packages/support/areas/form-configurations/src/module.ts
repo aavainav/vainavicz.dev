@@ -31,6 +31,12 @@ export class FormConfigurationModule implements IModule {
             }
         });
 
-        workbench.registerChildRoute("workbench", { path: "/form/configuration/:formConfigurationId", lazy: () => import("./components/configuration/configuration-details").then(module => ({ Component: module.FormConfigurationDetails }))});
+        workbench.registerChildRoute(
+            "workbench", 
+            { 
+                path: "/form/configuration/:formConfigurationId", 
+                lazy: () => import("./components/configuration").then(module => ({ Component: module.FormConfigurationLoader }))
+            }
+        );
     }
 }
