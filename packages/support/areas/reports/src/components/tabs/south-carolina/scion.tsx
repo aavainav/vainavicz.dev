@@ -1,10 +1,12 @@
 import React, { useState } from "react";
+import { useService } from "@common/react";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
 import { CCard } from "@common/ui/dist/components/card";
 import { CGrid } from "@common/ui/dist/components/grid";
 import { CIcon } from "@common/ui/dist/components/icon";
+import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
 import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
@@ -14,12 +16,13 @@ import { CTooltip } from "@common/ui/dist/components/tooltip";
 import { Errors } from "../common/errors";
 
 import { ScionTabModel } from "../../../models";
-import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
+import { IScionTabService } from "../../../services";
 
 interface IScionTabProps extends ICPaneContentProps<ScionTabModel> {
 }
 
-export default function ScionTab({ success, model, errors }: IScionTabProps): React.JSX.Element {
+export default function ScionTab({ success, errors }: IScionTabProps): React.JSX.Element {
+    const currentModel = useService<IScionTabService>(IScionTabService).model;
     const [showErrors, setShowErrors] = useState<boolean>(false);
 
     const toggleErrors = (): void => setShowErrors(!showErrors);
@@ -55,7 +58,7 @@ export default function ScionTab({ success, model, errors }: IScionTabProps): Re
                         <CCard.Body>
                             <CGrid>
                                 <CGrid.Row>
-                                    <CGrid.Column><small className="fw-bold text-secondary">{JSON.stringify(model.data)}</small></CGrid.Column>
+                                    <CGrid.Column><small className="fw-bold text-secondary">{JSON.stringify(currentModel.data)}</small></CGrid.Column>
                                 </CGrid.Row>
                             </CGrid>
                         </CCard.Body>

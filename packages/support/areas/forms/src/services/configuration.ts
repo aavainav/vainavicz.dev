@@ -6,7 +6,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
 
 import { IFormConfiguration } from "../models/configuration";
-import { formConfigurationSchema, FormConfiguration } from "../schemas";
+import { formConfigurationSchema, FormConfigurationType } from "../schemas";
 
 export const IFormConfigurationService = createService<IFormConfigurationService>("area-form-configuration-service");
 
@@ -22,7 +22,7 @@ export interface IFormConfigurationService {
 @Singleton
 export class FormConfigurationService implements IFormConfigurationService {
     private readonly configurations: Map<number, IFormConfiguration<any>> = new Map<number, IFormConfiguration<any>>();
-    private readonly parser = createParser<FormConfiguration>(formConfigurationSchema);
+    private readonly parser = createParser<FormConfigurationType>(formConfigurationSchema);
 
     constructor(
         @IEthosClientService private readonly clientService: IEthosClientService) {
@@ -44,7 +44,7 @@ export class FormConfigurationService implements IFormConfigurationService {
             throw new Error(`Form configuration id: ${formConfigurationId} returned successfully but contained no result data.`);
         }
 
-        const configuration = this.toFormConfiguration<FormConfiguration>(formConfigurationId, response.result);
+        const configuration = this.toFormConfiguration<FormConfigurationType>(formConfigurationId, response.result);
         this.configurations.set(formConfigurationId, configuration);
 
         return <IFormConfiguration<TConfig>>configuration;

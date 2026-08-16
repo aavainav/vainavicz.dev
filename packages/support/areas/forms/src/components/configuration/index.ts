@@ -1,2 +1,2 @@
-export { FormConfigurationDetails } from "./details";
-export { FormConfigurationPreview } from "./preview";
+export { FormConfigurationDetails } from "./configuration-details";
+export { FormConfigurationPreview } from "./configuration-preview";

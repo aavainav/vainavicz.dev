@@ -8,7 +8,7 @@ import { CIcon } from "@common/ui/dist/components/icon";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
 import { IFormConfiguration } from "../../models";
-import { FormConfiguration as FormConfigurationType } from "../../schemas";
+import { FormConfigurationType } from "../../schemas";
 
 interface IFormConfigurationPreviewProps {
     configuration: IFormConfiguration<FormConfigurationType>;

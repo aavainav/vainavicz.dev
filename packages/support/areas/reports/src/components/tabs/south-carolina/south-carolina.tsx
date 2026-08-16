@@ -18,14 +18,17 @@ import { CSpinner } from "@common/ui/dist/components/spinner";
 import { IEditableForm, IFormService } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
-import { ErrorLevel, ISouthCarolinaTabService, ITabError } from "../../../services/tabs";
+import { INavTabService, ISouthCarolinaTabService, ITabError, ErrorLevel } from "../../../services";
 
 interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabModel> {
 }
 
-export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabProps): React.JSX.Element {
+export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): React.JSX.Element {
     const formService = useService<IFormService>(IFormService);
+    const navTabService = useService<INavTabService>(INavTabService);
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
+
+    const model = southCarolinaTabService.model;
 
     const [currentErrors, setCurrentErrors] = useState<Array<ITabError>>(() => {
         const initialErrors = errors ?? [];
@@ -52,7 +55,7 @@ export default function SouthCarolinaTab({ model, errors }: ISouthCarolinaTabPro
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
-            const response = await southCarolinaTabService.updateReportStatus(snapshot.uniqueIdentifier, snapshot.status);
+            const response = await southCarolinaTabService.updateReportStatus(navTabService.currentReport.uniqueIdentifier, snapshot.status);
 
             if (!response.success && response.errors) {
                 setCurrentErrors(response.errors.map((error) => {

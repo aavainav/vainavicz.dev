@@ -18,8 +18,7 @@ import {
     IllinoisTabService,
     OklahomaTabService,
     ScionTabService,
-    SouthCarolinaTabService,
-    ICreateModelResult
+    SouthCarolinaTabService
 } from "./services/tabs";
 
 export class ReportModule implements IModule {
@@ -97,7 +96,7 @@ export class ReportModule implements IModule {
                 tab: { name: "illinois", title: "IL", disabled: true },
                 pane: {
                     content: lazy(() => import("./components/tabs/illinois").then(module => ({ default: module.IllinoisTab }))),
-                    resolveProps: (context) => services.get<IIllinoisTabService>(IIllinoisTabService).createModel(context.uniqueIdentifier)
+                    resolveProps: () => services.get<IIllinoisTabService>(IIllinoisTabService).createModel()
                 }
             }
         );
@@ -108,7 +107,7 @@ export class ReportModule implements IModule {
                 tab: { name: "oklahoma", title: "OK", disabled: true },
                 pane: {
                     content: lazy(() => import("./components/tabs/oklahoma").then(module => ({ default: module.OklahomaTab }))),
-                    resolveProps: (context) => services.get<IOklahomaTabService>(IOklahomaTabService).createModel(context.uniqueIdentifier)
+                    resolveProps: () => services.get<IOklahomaTabService>(IOklahomaTabService).createModel()
                 }
             }
         );
@@ -120,14 +119,14 @@ export class ReportModule implements IModule {
                     tab: { name: "south-carolina", title: "SC", disabled: false },
                     pane: {
                         content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.SouthCarolinaTab }))),
-                        resolveProps: (context) => services.get<ISouthCarolinaTabService>(ISouthCarolinaTabService).createModel(context.uniqueIdentifier)
+                        resolveProps: () => services.get<ISouthCarolinaTabService>(ISouthCarolinaTabService).createModel()
                     }
                 },
                 {
                     tab: { name: "scion", title: "Scion", disabled: false },
                     pane: {
                         content: lazy(() => import("./components/tabs/south-carolina").then(module => ({ default: module.ScionTab }))),
-                        resolveProps: (context) => services.get<IScionTabService>(IScionTabService).createModel(context.uniqueIdentifier)
+                        resolveProps: () => services.get<IScionTabService>(IScionTabService).createModel()
                     }
                 }
             ]
