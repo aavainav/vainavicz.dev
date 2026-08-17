@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 
 import { ITable } from "./model";
 
@@ -13,7 +13,7 @@ interface ICTableProps {
 }
 
 /** Defines the table component. */
-export default function CTable({ id, table, children }: React.PropsWithChildren<ICTableProps>): React.JSX.Element {
+export default function CTable({ id, table }: ICTableProps): React.JSX.Element {
     return (
         <div id={id}>
             <table className="table">
@@ -24,7 +24,21 @@ export default function CTable({ id, table, children }: React.PropsWithChildren<
                         })}
                     </tr>
                 </thead>
-                {children}
+                <tbody>
+                    {table && table.current.map((item, index) => {
+                        return (
+                            <tr key={table.getKey(item)}>
+                                {table.columns.map((column, colIndex) => (
+                                    <CTableCell 
+                                        key={colIndex} 
+                                        item={item} 
+                                        column={column}
+                                    />
+                                ))}
+                            </tr>
+                        );
+                    })}
+                </tbody>
             </table>
         </div>
     );

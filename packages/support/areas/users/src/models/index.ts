@@ -3,47 +3,47 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IUser {
     readonly id: string;
-    readonly name: string;
+    readonly firstName: string;
 }
 
 export interface ICreateUserOptions {
     id?: string;
-    name: string;
+    firstName: string;
 }
 
 export interface IUserModel extends IModel<IUser>, IUser {
-    name: string;
+    firstName: string;
 
     getSnapshot(): IUser;
 }
 
 export class UserModel extends Model<IUser> implements IUserModel {
-    public name: string;
+    firstName: string;
 
     constructor(options: ICreateUserOptions) {
         super(options.id);
 
-        this.name = options.name;
+        this.firstName = options.firstName;
     }
 
     public getSnapshot(): IUser {
         return {
             id: this.id,
-            name: this.name
+            firstName: this.firstName
         };
     }
 
     static create(options: ICreateUserOptions): UserModel {
         return new UserModel({
             id: crypto.randomUUID(),
-            name: options.name
+            firstName: options.firstName
         });
     }
 
     protected getValidation(): IModelValidation<IUser, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            name: zod.string().min(1, "Agency name is required.")
+            firstName: zod.string().min(1, "The user's first name is required.")
         }));
     }
 }

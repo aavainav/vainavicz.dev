@@ -278,11 +278,11 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success && response.payload) {
+        if (response.status === ResponseStatus.success) {
             return { success: true, result: response.user };
         }
 
-        return { success: false, error: `Could not fetch the collection of users: ${parseInt(userSession.userId)}`};
+        return { success: false, error: `Could not fetch the user for id: ${parseInt(userSession.userId)}`};
     }
 
     public async getUsers(): Promise<IGetResult<Array<IUser>>> {

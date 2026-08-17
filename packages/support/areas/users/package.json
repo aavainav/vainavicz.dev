@@ -16,6 +16,7 @@
         "@common/ui": "1.0.0",
         "@shrub/core": "^0.5.91",
         "@support/workbench": "1.0.0",
+        "react-router": "8.1.0",
         "zod": "4.3.6"
     }
 }

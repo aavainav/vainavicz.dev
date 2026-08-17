@@ -27,5 +27,13 @@ export class UserModule implements IModule {
                 }
             }
         });
+
+        workbench.registerChildRoute(
+            "workbench", 
+            { 
+                path: "/user/:agencyOri/:userId", 
+                lazy: () => import("./components/user/user-loader").then(module => ({ Component: module.default }))
+            }
+        );
     }
 }
