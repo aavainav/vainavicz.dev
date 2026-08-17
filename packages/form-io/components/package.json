@@ -1,0 +1,18 @@
+{
+    "name": "@form-io/components",
+    "description": "A package for custom components for lexisnexis form-io.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
+    },
+    "devDependencies": {
+        "lexisnexis-form": "2.49.13"
+    }
+}
