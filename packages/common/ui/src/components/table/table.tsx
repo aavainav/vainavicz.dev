@@ -2,6 +2,7 @@ import React from "react";
 
 import { ITable } from "./model";
 
+import { CSpinner } from "../spinner";
 import { CTableCell } from "./table-cell";
 import { CTableRow } from "./table-row";
 
@@ -16,30 +17,36 @@ interface ICTableProps {
 export default function CTable({ id, table }: ICTableProps): React.JSX.Element {
     return (
         <div id={id}>
-            <table className="table">
-                <thead>
-                    <tr>
-                        {table && table.columns.map((column, index) => {
-                            return <th key={`col_${index}`}>{column.title}</th>
+            {table.loading ? (
+                <div className="d-flex border p-4 justify-content-center">
+                    <CSpinner /><span className="d-flex align-items-center text-muted fst-italic ms-2">Preparing data...</span>
+                </div>
+            ) : (
+                <table className="table">
+                    <thead>
+                        <tr>
+                            {table && table.columns.map((column, index) => {
+                                return <th key={`col_${index}`}>{column.title}</th>
+                            })}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {table && table.current.map((item, index) => {
+                            return (
+                                <tr key={table.getKey(item)}>
+                                    {table.columns.map((column, colIndex) => (
+                                        <CTableCell 
+                                            key={colIndex} 
+                                            item={item} 
+                                            column={column}
+                                        />
+                                    ))}
+                                </tr>
+                            );
                         })}
-                    </tr>
-                </thead>
-                <tbody>
-                    {table && table.current.map((item, index) => {
-                        return (
-                            <tr key={table.getKey(item)}>
-                                {table.columns.map((column, colIndex) => (
-                                    <CTableCell 
-                                        key={colIndex} 
-                                        item={item} 
-                                        column={column}
-                                    />
-                                ))}
-                            </tr>
-                        );
-                    })}
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            )}
         </div>
     );
 }

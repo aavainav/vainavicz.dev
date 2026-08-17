@@ -43,7 +43,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
         };
     }
 
-    /** Gets a copy of the current instance of the login model. */
+    /** Gets a copy of the current instance of the south carolina model. */
     public copy(changes?: Partial<SouthCarolinaTabModel>): SouthCarolinaTabModel {
         return SouthCarolinaTabModel.create({
             ...this,

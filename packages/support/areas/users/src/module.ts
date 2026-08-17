@@ -35,5 +35,13 @@ export class UserModule implements IModule {
                 lazy: () => import("./components/user/user-loader").then(module => ({ Component: module.default }))
             }
         );
+
+        /* workbench.registerChildRoute(
+            "workbench", 
+            { 
+                path: "/user/:agencyOri/new", 
+                lazy: () => import("./components/user/user-details").then(module => ({ Component: module.UserDetails }))
+            }
+        ); */
     }
 }

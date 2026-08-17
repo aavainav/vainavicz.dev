@@ -53,7 +53,22 @@ export default function UserLoader(): React.JSX.Element {
                 if (isMounted) {
                     const response = await userService.getUser(parseResult.data.userId);
                     
-                    setUser(UserModel.create({ firstName: response.firstName }));
+                    setUser(UserModel.create({ 
+                        additionalInfo: response.additionalInfo,
+                        agencies: response.agencies,
+                        badgeId: response.badgeId,
+                        disabled: response.disabled,
+                        email: response.email,
+                        externalUserId: response.externalUserId,
+                        firstName: response.firstName,
+                        fullName: response.fullName,
+                        lastName: response.lastName,
+                        officerId: response.officerId,
+                        phone: response.phone,
+                        roles: response.roles,
+                        status: response.status,
+                        userName: response.userName
+                    }));
                 }
             } catch (error) {
                 if (isMounted) {
