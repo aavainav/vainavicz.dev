@@ -13,10 +13,17 @@ interface ICTableProps {
 }
 
 /** Defines the table component. */
-export default function CTable({ id, children }: React.PropsWithChildren<ICTableProps>): React.JSX.Element {
+export default function CTable({ id, table, children }: React.PropsWithChildren<ICTableProps>): React.JSX.Element {
     return (
         <div id={id}>
             <table className="table">
+                <thead>
+                    <tr>
+                        {table && table.columns.map((column, index) => {
+                            return <th key={`col_${index}`}>{column.title}</th>
+                        })}
+                    </tr>
+                </thead>
                 {children}
             </table>
         </div>

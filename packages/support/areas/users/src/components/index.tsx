@@ -21,7 +21,7 @@ export default function UsersOverview(): React.JSX.Element {
             pointer: true,
             value: (user) => user.firstName
         }],
-        orderBy: "description",
+        orderBy: "firstName",
         getKey: user => user.id,
         items: userService.getUsers()
     });

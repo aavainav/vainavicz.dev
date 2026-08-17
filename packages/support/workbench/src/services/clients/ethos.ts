@@ -301,7 +301,7 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success && response.payload) {
+        if (response.status === ResponseStatus.success) {
             return { success: true, result: response.users };
         }
 
