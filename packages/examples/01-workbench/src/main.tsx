@@ -1,6 +1,7 @@
 import { AgencyBootstrapper } from "@areas/agencies";
 import { CodeListBootstrapper } from "@areas/code-lists";
 import { FormConfigurationBootstrapper } from "@areas/form-configurations";
+import { FormIOBootstrapper } from "@areas/form-io";
 import { LoginBootstrapper } from "@support/login";
 import { LogoutBootstrapper } from "@support/logout";
 import { OverviewBootstrapper } from "@areas/overview";
@@ -18,6 +19,7 @@ await WorkbenchBootstrapper.start({
         AgencyBootstrapper,
         CodeListBootstrapper,
         FormConfigurationBootstrapper,
+        FormIOBootstrapper,
         LoginBootstrapper,
         LogoutBootstrapper,
         OverviewBootstrapper,
