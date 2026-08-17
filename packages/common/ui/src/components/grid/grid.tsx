@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { CContainer } from "../container";
-import { CGridColumn } from "./column";
-import { CGridRow } from "./row";
+import { CGridColumn } from "./grid-column";
+import { CGridRow } from "./grid-row";
 
 export type CGridType = "normal" | "fluid";
 export type CGridOrientation = "horizontal" | "vertical";
