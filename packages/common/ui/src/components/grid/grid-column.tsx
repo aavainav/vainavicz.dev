@@ -2,9 +2,9 @@ import * as React from "react";
 import { buildClasses } from "../../utils/class-names";
 
 export interface ICGridColumnProps {
-    /** An indicator on whether to auto size the column width. Default to false. */
+    /** An indicator on whether to auto size the column width; default to false. */
     readonly auto?: boolean;
-    /** An indicator on whether the column should fill the full height of the viewport. Default to false. */
+    /** An indicator on whether the column should fill the full height of the viewport; default to false. */
     readonly fill?: boolean;
 }
 

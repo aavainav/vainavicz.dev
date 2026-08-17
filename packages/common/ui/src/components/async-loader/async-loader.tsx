@@ -15,7 +15,7 @@ export interface IAsyncOperation<TReturn = any> {
 type CAsyncRenderFunction<TResult = any> = (result: TResult) => React.ReactNode;
 
 interface ICAsyncLoaderProps<TResult = any> {
-    /** An indicator on whether to inject the result of the async op into the child component. Default to true. */
+    /** An indicator on whether to inject the result of the async op into the child component; default to true. */
     readonly inject?: boolean;
     /** The async operation. */
     readonly op: IAsyncOperation;

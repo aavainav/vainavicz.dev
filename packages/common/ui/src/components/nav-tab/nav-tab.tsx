@@ -29,7 +29,7 @@ export interface ICTab {
     readonly name: string;
     /** A title to display for the tab. */
     readonly title: string;
-    /** A flag to indicate if the tab should be disabled or not. Default to false. */
+    /** A flag to indicate if the tab should be disabled or not; default to false. */
     readonly disabled: boolean;
 }
 

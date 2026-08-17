@@ -49,7 +49,7 @@ interface ICFormInputProps {
     readonly disabled?: boolean;
     /** The filter target for the input element. */
     readonly filterTarget?: IFormInputFilterTarget<any>;
-    /** An indicator that the input is invalid. Default to false. */
+    /** An indicator that the input is invalid; default to false. */
     readonly invalid?: boolean;
     /** The placeholder text for the input element. */
     readonly placeholder?: string;

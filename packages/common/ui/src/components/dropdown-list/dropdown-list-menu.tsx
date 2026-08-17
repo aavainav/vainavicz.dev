@@ -6,9 +6,9 @@ import { useCDropdownListContext } from "./context";
 export type CDropdownListMenuPlacement = "top" | "right" | "bottom" | "left";
 
 export interface ICDropdownListMenuProps {
-    /** Designates the placement of the menu in relation to the dropdown list input. Defaults to bottom. */
+    /** Designates the placement of the menu in relation to the dropdown list input; default to bottom. */
     readonly placement?: CDropdownListMenuPlacement;
-    /** An indicator that the drop down menu is seachable. Default to false. */
+    /** An indicator that the drop down menu is seachable; default to false. */
     readonly searchable?: boolean;
 }
 

@@ -5,7 +5,7 @@ export type CAlertType = "danger" | "info" | "success" | "warning";
 interface ICAlertProps {
     /** The type of alert to display in the ui. */
     readonly type: CAlertType;
-    /** An indicator whether the alert component is dismissable or not. Default to false. */
+    /** An indicator whether the alert component is dismissable or not; default to false. */
     readonly dismissible?: boolean;
 }
 

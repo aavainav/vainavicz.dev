@@ -17,13 +17,13 @@ export type COrientation = "horizontal" | "vertical" | "none";
 interface ICContainerProps {
     /** An optional unique identifier for the container. */
     readonly id?: string;
-    // An optional background color for the container. Default to transparent.
+    // An optional background color for the container; default to transparent.
     readonly backgroundColor?: CContainerBackgroundColor;
-    // An optional indicator to make the background rounded. Default to true.
+    // An optional indicator to make the background rounded; default to true.
     readonly backgroundRounded?: boolean;
-    /** An indicator on whether the container should fill the full height of the viewport. Default to false. */
+    /** An indicator on whether the container should fill the full height of the viewport; default to false. */
     readonly fill?: boolean;
-    /** An indicator on whether the container has gutters (spacing) or not. Default to true. */
+    /** An indicator on whether the container has gutters (spacing) or not; default to true. */
     // TODO: add props for changing gutter sizes?
     readonly gutters?: boolean;
     /** The direction in which the child elements are displayed. */
@@ -33,7 +33,7 @@ interface ICContainerProps {
      * Where the order is [top, right, bottom, left].
     */
     readonly padding?: Array<number>;
-    /** The type of container, normal spacing, or span the entire width (fluid). Default to normal. */
+    /** The type of container, normal spacing, or span the entire width (fluid); default to normal. */
     readonly type?: CContainerType;
 }
 

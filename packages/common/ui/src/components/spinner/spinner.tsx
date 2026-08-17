@@ -17,7 +17,7 @@ export type CSpinnerVariant =
 
 interface ICSpinnerProps {
     readonly size?: CSpinnerSize;
-    /** The variant of the spinner. Default to primary. */
+    /** The variant of the spinner; default to primary. */
     readonly variant?: CSpinnerVariant | string;
 }
 

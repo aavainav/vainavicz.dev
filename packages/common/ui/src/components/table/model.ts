@@ -1,4 +1,5 @@
-import { IFilterable } from "../../utils/filterable";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { IFilterable, Filter, IFilterRef } from "../../utils/filterable";
 
 export type TableColumn<TData = any> = ITableActionColumn<TData> | ITableComponentColumn<TData> | ITableValueColumn<TData>;
 export type TableColumnAlignment = "center" | "end" | "start";
@@ -6,6 +7,7 @@ export type TableColumnColor = "primary" | "secondary" | "success" | "danger" | 
 export type TableColumnColorSelector = "hover";
 export type TableColumnVisibility = "default" | "hover";
 
+export type CompareFunction<TData> = (lhs: TData, rhs: TData) => number;
 export type SortOrderDirection = "asc" | "desc";
 
 /** Defines the layout and items for a table. */
@@ -32,18 +34,13 @@ export interface ITable<TData = any> {
     readonly last: number;
     /** Gets a key for the specified item. */
     getKey(item: TData): any;
-    /** Gets the row state for an item in the table for the given item key. */
-    getRowState(key: any): ITableRowState;
     /** Indicates if the table has a header; otherwise, false. */
     hasHeader(): boolean;
     /** Handles loading the specified page of items. */
     loadPage(page: number): void;
     /** Reloads the current page. */
     reloadPage(): void;
-    /** 
-     * Replaces an item in the table based on the item's key; this is useful when wanting to refresh/update a single item without needing to refresh the table. 
-     * Note: this is not terribly efficient so it is recommended to do a table reload if multiple items need to be refreshed.
-     */
+    /** Replaces an item in the table based on the item's key; this is useful when wanting to refresh/update a single item without needing to refresh the table. */
     replaceItem(item: TData): void;    
     /** Sets the page size for the table. */
     setPageSize(size: number): void;
@@ -51,8 +48,6 @@ export interface ITable<TData = any> {
 
 /** Defines a table whose data is local to the client. */
 export interface IDataTable<TData = any> extends ITable<TData>, IFilterable<TData> {
-    /** Occurs when the filter for the table has changed. */
-    readonly onFilterChanged: IEvent;
     /** Adds new items to the table in the expected sort order. */
     add(...items: TData[]): void;
     /** Forces the table to apply the current filters against the items in the table. */
@@ -67,11 +62,7 @@ export interface IDataTable<TData = any> extends ITable<TData>, IFilterable<TDat
     sort(optionsOrCallback: ITableSort<TData> | CompareFunction<TData>): void;
 }
 
-/** Tracks state for a table row. */
-export interface ITableRowState {
-}
-
-export interface ICreateFromDataOptions<TData = any> {
+export interface IUseDataTableOptions<TData = any> {
     readonly columns: Array<TableColumn<TData>>;
     readonly items: Array<TData> | Promise<Array<TData>> | (() => Promise<Array<TData>>);
     readonly autoExpand?: boolean;
@@ -100,11 +91,7 @@ export interface ITableColumnLayout {
 
 /** Defines a column in the table intended to provide the user one or more actions. */
 export interface ITableActionColumn<TData = any> extends ITableColumnLayout {
-    /** 
-     * Controls the visual appearance for the action column; the default is auto. 
-     * When appearance is 'auto' the column will show a menu when there is a large amount
-     * of actions or inline-buttons otherwise.
-     */
+    /** Controls the visual appearance for the action column; the default is auto. */
     readonly appearance?: "auto" | "buttons" | "menu";
     /** The title for the table column. */
     readonly title?: string;
@@ -152,255 +139,209 @@ export interface ITableCellAction {
     readonly tooltip?: string | (() => string);
 }
 
-export namespace Table {
-    /** Create a table with a given set of items and automatically load the table. */
-    export function fromData<TData = any>(options: ICreateFromDataOptions<TData>): IDataTable<TData> {
-        const rowState = reactive(new Map<any, ITableRowState>());
+/** Defines options for sorting a table. */
+export interface ITableSort<TData> {
+    readonly key: keyof TData;
+    readonly direction: SortOrderDirection;
+}
 
-        const clicking = new EventEmitter<ITableClickingEvent>();
-        const click = new EventEmitter<ITableClickEvent>();
-        const filterChanged = new EventEmitter();
-        const loaded = new EventEmitter();
-        const items: any[] = [];
+/** Defines the hook used for creating data table instances. */
+export function useDataTable<TData = any>(options: IUseDataTableOptions<TData>): IDataTable<TData> {
+    const [items, setItems] = useState<TData[]>([]);
+    
+    const [isAsync] = useState<boolean>(false);
+    const [isError, setIsError] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(true);
+    
+    const [page, setPage] = useState<number>(1);
+    const [pageSize, setPageSizeState] = useState<number>(options.pageSize || 10);
+    const [filters, setFilters] = useState<Filter<TData>[]>([]);
+    
+    const [sortState, setSortState] = useState<ITableSort<TData> | CompareFunction<TData> | undefined>(
+        options.orderBy && options.sortDirection
+        ? { key: options.orderBy, direction: options.sortDirection }
+        : undefined
+    );
 
-        let sort: ITableSort<TData> | CompareFunction<TData> | undefined;
-        let filters: Filter<TData>[] = [];
-        let filtered: TData[] = [];
-        let loading = true;
+    const optionsRef = useRef(options);
+    optionsRef.current = options;
 
-        const applyFiltersAndSort = () => {
-            if (!filters.length) {
-                table.removeFilters();
-                return;
-            }
-            
-            filtered = items;
-            filters.forEach(predicate => filtered = filtered.filter(predicate));
-            applySort();
-            
-            updateLastPage();
-            table.loadPage(1);
+    useEffect(() => {
+        let isMounted = true;
+        setLoading(true);
 
-            filterChanged.emit();
-        };
-
-        const applySort = () => {
-            if (typeof sort === "function") {
-                filtered.sort(sort);
-                return;
-            }
-
-            if (sort) {
-                const key = sort.key;
-                const direction = sort.direction;
-                filtered.sort((lhs, rhs) => {
-                    let result = 0;
-                    if (lhs[key] === rhs[key]) {
-                        result = 0;
-                    }
-                    else if (lhs[key] === undefined) {
-                        result = 1;
-                    }
-                    else if (rhs[key] === undefined) {
-                        result = -1;
-                    }
-                    else if (lhs[key] < rhs[key]) { 
-                        result = -1;
-                    }
-                    else {
-                        result = 1;
-                    }
-                    
-                    return direction === "asc" ? result : -result;
-                });
-            }
-        };
-
-        const columns = [...options.columns];
-
-        if (options.subItems) {
-            columns.unshift(createArrowColumn(() => table));
-        }
-
-        if (options.orderBy && options.sortDirection) {
-            sort = { key: options.orderBy, direction: options.sortDirection };
-        }
-
-        const table: Mutable<IDataTable> = reactive<Mutable<IDataTable>>({
-            add: newItems => {
-                items.push(newItems);
-
-                if (filters.length) {
-                    // apply filters to new items
-                    filters.forEach(predicate => newItems = newItems.filter(predicate));
-                    filtered.push(newItems);
-                }
-
-                table.applySort();
-            },
-            applyFilter: filter => {
-                filters.push(filter);
-                applyFiltersAndSort();
-
-                return new class implements IFilterRef<any> {
-                    private current = filter;
-
-                    remove(): void {
-                        filters = filters.filter(f => f !== this.current);
-                        applyFiltersAndSort();
-                    }
-
-                    replace(filter: Filter<any>): void {
-                        for (let i = 0; i < filters.length; i++) {
-                            if (filters[i] === this.current) {
-                                filters[i] = filter;
-                                this.current = filter;
-                                applyFiltersAndSort();
-                                break;
-                            }
-                        }
-                    }
-                };
-            },
-            applyFilters: applyFiltersAndSort,
-            applySort: function () {
-                applySort();
-                this.reloadPage();
-            },
-            columns,
-            hasSubItems: !!options.subItems,
-            isAsync: false,
-            isError: false,
-            isReadonly: options.isReadonly === true,
-            get loading() {
-                return loading;
-            },
-            get onLoaded() {
-                return loaded.event;
-            },
-            get onClicking() {
-                return clicking.event;
-            },
-            get onClick() {
-                return click.event;
-            },
-            get onFilterChanged() {
-                return filterChanged.event;
-            },
-            current: [],
-            page: 1,
-            pageSize: options.pageSize || defaultPageSize,
-            last: 1,
-            emitClick: (event, item) => handleEmitClick(clicking, click, event, item, () => {
-                if (options.expandOnClick && table.getSubItems(item).length) {
-                    const state = table.getRowState(table.getKey(item));
-                    state.isExpanded = !state.isExpanded;
-                }
-            }),
-            getKey: options.getKey,
-            getRowState: (key: any) => getRowState(rowState, key, !!options.autoExpand),
-            getSubItems: item => options.subItems && options.subItems.getSubItems(item) || [],
-            getSubItemComponent: (item, subItem) => options.subItems && options.subItems.getComponent(item, subItem),
-            hasHeader: function () {
-                return hasHeader(this.columns);
-            },
-            loadPage: function (page: number) {
-                if (!this.loading) {
-                    this.page = page;
-                    this.pending = page;
-                    this.current.length = 0;
-
-                    const start = (page - 1) * this.pageSize;
-                    const end = start + this.pageSize;
-
-                    this.current.push(...filtered.slice(start, end));
-                    this.pending = undefined;
-                    loaded.emit();
-                }
-            },
-            push: newItems => {
-                items.push(newItems);
-
-                if (filters.length) {
-                    // apply filters to new items
-                    filters.forEach(predicate => newItems = newItems.filter(predicate));
-                    filtered.push(newItems);
-                }
-
-                const start = (table.page - 1) * table.pageSize;
-                const end = start + table.pageSize;
-
-                if (filtered.length <= end) {
-                    table.reloadPage();
-                }
-            },
-            reloadPage: function () {
-                this.loadPage(this.page);
-            },
-            removeFilters: function () {
-                const hasFilters = !!filters.length;
-
-                filters = [];
-                filtered = [...items];
-                applySort();
-                updateLastPage();
-                table.loadPage(1);
-
-                if (hasFilters) {
-                    filterChanged.emit();
-                }
-            },
-            removeItem: key => {
-                const remove = (array: TData[]) => {
-                    for (let i = 0; i < array.length; i++) {
-                        if (table.getKey(array[i]) === key) {
-                            array.splice(i, 1);
-                            return true;
-                        }
-                    }
-
-                    return false;
-                };
-
-                const result = remove(items);
-
-                if (result && filters.length) {
-                    remove(filtered);
-                }
-
-                if (result) {
-                    table.reloadPage();
-                }
+        const loadData = async () => {
+            try {
+                const currentOptions = optionsRef.current;
+                const resolvedItems = typeof currentOptions.items === "function" 
+                    ? await currentOptions.items() 
+                    : await Promise.resolve(currentOptions.items);
                 
-                return result;
-            },
-            replaceItem: function (item: any) {
-                findAndReplace(this, this.current, item);
-                findAndReplace(this, items, item);
-                findAndReplace(this, filtered, item);
-            },
-            setPageSize: function (size: number) {
-                this.pageSize = size;
-                updateLastPage();
-                this.loadPage(this.page);
-            },
-            sort: function (optionsOrCallback: ITableSort<TData> | CompareFunction<TData>) {
-                sort = optionsOrCallback;
-                applySort();
-                this.reloadPage();
+                if (isMounted) {
+                    setItems(resolvedItems);
+                    setLoading(false);
+                }
+            } catch (err) {
+                if (isMounted) {
+                    setIsError(true);
+                    setLoading(false);
+                }
             }
-        });
+        };
 
-        const updateLastPage = () => table.last = Math.ceil(filtered.length / table.pageSize) || 1;
-        
-        // allow for items to be loaded asynchronously initially and expect all items to be loaded at once
-        const fetch = typeof options.items === "function" ? options.items() : Promise.resolve(options.items);
-        fetch.then(result => {
-            items.push(...result);
-            loading = false;
-            applyFiltersAndSort();
-        });
+        loadData();
+        return () => { isMounted = false; };
+    }, []);
 
-        return table;
-    }
+    const filteredAndSortedItems = useMemo(() => {
+        let result = [...items];
+
+        if (filters.length > 0) {
+            result = result.filter(item => filters.every(predicate => predicate(item)));
+        }
+
+        if (!sortState) return result;
+
+        if (typeof sortState === "function") {
+            return result.sort(sortState);
+        }
+
+        const { key, direction } = sortState;
+        return result.sort((lhs, rhs) => {
+            let res = 0;
+            if (lhs[key] === rhs[key]) res = 0;
+            else if (lhs[key] === null) res = 1;
+            else if (rhs[key] === null) res = -1;
+            else if (lhs[key] === undefined) res = 1;
+            else if (rhs[key] === undefined) res = -1;
+            else if (lhs[key] < rhs[key]) res = -1;
+            else res = 1;
+
+            return direction === "asc" ? res : -res;
+        });
+    }, [items, filters, sortState]);
+
+    const last = Math.ceil(filteredAndSortedItems.length / pageSize) || 1;
+    
+    const current = useMemo(() => {
+        const start = (page - 1) * pageSize;
+        return filteredAndSortedItems.slice(start, start + pageSize);
+    }, [filteredAndSortedItems, page, pageSize]);
+
+    const loadPage = useCallback((newPage: number) => {
+        if (newPage >= 1 && newPage <= last) {
+            setPage(newPage);
+        }
+    }, [last]);
+
+    const reloadPage = useCallback(() => {
+        setPage(page => page);
+    }, []);
+
+    const setPageSize = useCallback((size: number) => {
+        setPageSizeState(size);
+        setPage(1);
+    }, []);
+
+    const add = useCallback((...newItems: TData[]) => {
+        setItems(prev => [...prev, ...newItems]);
+    }, []);
+
+    const push = useCallback((...newItems: TData[]) => {
+        setItems(prev => [...prev, ...newItems]);
+    }, []);
+
+    const removeItem = useCallback((key: any) => {
+        let removed = false;
+        setItems(prev => {
+            const index = prev.findIndex(item => options.getKey(item) === key);
+            if (index !== -1) {
+                removed = true;
+                const copy = [...prev];
+                copy.splice(index, 1);
+                return copy;
+            }
+            return prev;
+        });
+        return removed;
+    }, [options]);
+
+    const replaceItem = useCallback((updatedItem: TData) => {
+        setItems(prev => {
+            const key = options.getKey(updatedItem);
+            const index = prev.findIndex(item => options.getKey(item) === key);
+            if (index !== -1) {
+                const copy = [...prev];
+                copy[index] = updatedItem;
+                return copy;
+            }
+            return prev;
+        });
+    }, [options]);
+
+    const sort = useCallback((optionsOrCallback: ITableSort<TData> | CompareFunction<TData>) => {
+        setSortState(optionsOrCallback);
+        setPage(1);
+    }, []);
+
+    const applyFilters = useCallback(() => {
+        setFilters(prev => [...prev]);
+        setPage(1);
+    }, []);
+
+    const applySort = useCallback(() => {
+        setSortState((prev: any) => prev);
+        setPage(1);
+    }, []);
+
+    const applyFilter = useCallback((filter: Filter<TData>): IFilterRef<TData> => {
+        setFilters(prev => [...prev, filter]);
+        setPage(1);
+
+        return {
+            remove: () => {
+                setFilters(prev => prev.filter(f => f !== filter));
+                setPage(1);
+            },
+            replace: (newFilter: Filter<TData>) => {
+                setFilters(prev => prev.map(f => f === filter ? newFilter : f));
+                setPage(1);
+            }
+        };
+    }, []);
+
+    const removeFilters = useCallback(() => {
+        setFilters([]);
+        setPage(1);
+    }, []);
+
+    const hasHeader = useCallback(() => {
+        return options.columns.some(col => !!col.title);
+    }, [options.columns]);
+
+    return {
+        columns: options.columns,
+        current,
+        loading,
+        isAsync,
+        isError,
+        isReadonly: options.isReadonly === true,
+        page,
+        pageSize,
+        last,
+        getKey: options.getKey,
+        hasHeader,
+        loadPage,
+        reloadPage,
+        setPageSize,
+        add,
+        push,
+        removeItem,
+        replaceItem,
+        sort,
+        applyFilters,
+        applySort,
+        applyFilter,
+        removeFilters,
+    };
 }

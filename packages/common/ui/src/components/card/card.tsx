@@ -13,7 +13,7 @@ interface ICCardProps {
     readonly marginPosition?: MarginPosition;
     /** An optional indicator of which size margin for the position. If left empty, it will default to bootstrap settings. */
     readonly marginSize?: MarginSize;
-    /** An indicator to use a drop shadow for the card component. Default to true. */
+    /** An indicator to use a drop shadow for the card component; default to true. */
     readonly shadow?: boolean;
     /** A property to indicate which size of drop shadow to use. If shadow flag is false then this will have no affect. */
     readonly shadowSize?: ShadowSize;

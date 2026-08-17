@@ -2,7 +2,7 @@ import * as React from "react";
 import { useCDropdownListContext } from "./context";
 
 export interface ICDropdownListItem {
-    /** Determines if the item should be disabled. Default to false. */
+    /** Determines if the item should be disabled; default to false. */
     readonly disabled?: boolean;
     /** An optional icon to display before the name/subtitle for the item.*/
     readonly icon?: string;

@@ -26,7 +26,7 @@ export type ButtonVariant =
 interface ICButtonProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
-    /** An indicator to use a block style button. A block button will fill the width of it's container. Default to false. */
+    /** An indicator to use a block style button. A block button will fill the width of it's container; default to false. */
     readonly block?: boolean;
     /** The type of the button. */
     readonly type: ButtonType;
@@ -36,7 +36,7 @@ interface ICButtonProps {
     readonly size?: ButtonSize | string;
     /** The link URL for the button (if it's a link). */
     readonly link?: string;
-    /** Whether the button is disabled. Default to false. */
+    /** Whether the button is disabled; default to false. */
     readonly disabled?: boolean;
     /** The button on click handler. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;

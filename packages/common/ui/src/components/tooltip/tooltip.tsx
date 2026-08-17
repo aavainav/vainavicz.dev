@@ -4,7 +4,7 @@ import Tooltip from "bootstrap/js/dist/tooltip";
 export type CTooltipPlacement = "top" | "right" | "bottom" | "left";
 
 interface ICTooltipProps {
-    /** Optionally set the tooltip placement. Default to top. */
+    /** Optionally set the tooltip placement; default to top. */
     readonly placement?: CTooltipPlacement;
     /** The icon to display. */
     readonly text: string;

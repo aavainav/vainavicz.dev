@@ -5,7 +5,7 @@ import { buildClasses } from "../../utils/class-names";
 type COffCanvasHeaderBorderVisibility = "visible" | "hidden";
 
 export interface ICOffCanvasHeaderProps {
-    /** An optional type for showing or hiding a border in the off canvas header component. Default to hidden. */
+    /** An optional type for showing or hiding a border in the off canvas header component; default to hidden. */
     readonly borderVisibility?: COffCanvasHeaderBorderVisibility;
 }
 

@@ -10,7 +10,7 @@ export type CDropdownListType = "select";
 interface ICDropdownListProps {
     /** The unique identifier used for the dropdown. */
     readonly id: string;
-    /** An indicator that the input is invalid. Default to false. */
+    /** An indicator that the input is invalid; default to false. */
     readonly invalid?: boolean;
     /** The collection of items for the drop down. */
     readonly items: Array<ICDropdownListItem> | (() => Promise<Array<ICDropdownListItem>>);

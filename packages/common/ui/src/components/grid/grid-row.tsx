@@ -2,7 +2,7 @@ import * as React from "react";
 import { buildClasses } from "../../utils/class-names";
 
 export interface ICGridRowProps {
-    /** An indicator on whether the row should fill the full height of the viewport. Default to false. */
+    /** An indicator on whether the row should fill the full height of the viewport; default to false. */
     readonly fill?: boolean;
 }
 
