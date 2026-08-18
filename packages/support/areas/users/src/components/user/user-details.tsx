@@ -68,7 +68,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title={`${currentUser.isNew() ? "Create" : "Edit"} User`} subtitle="Create or edit the following user details.">
+                <CPageHeader title={`${currentUser.isNew() ? "Create" : "Edit"} User`} subtitle="Create or edit the following user details." borderVisibility="visible">
                     <CButton 
                         id="page-header-users-new__button" 
                         disabled={currentUser.isNew() || editableForm.isSaving}
@@ -103,12 +103,44 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                         )}
                         <CGrid.Row>
                             <CGrid.Column>
+                                <CFormControl label="Username" labelFor="user-details__username" feedback={currentUser.errors.userName} required>
+                                    <CFormInput 
+                                        id="user-details__username" 
+                                        invalid={currentUser.hasError("userName")}
+                                        value={currentUser.userName} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ userName: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                            <CGrid.Column>
+                                <CFormControl label="Email Address" labelFor="user-details__email-address" feedback={currentUser.errors.email} required>
+                                    <CFormInput 
+                                        id="user-details__email" 
+                                        invalid={currentUser.hasError("email")}
+                                        value={currentUser.email} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ email: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                        </CGrid.Row>
+                        <CGrid.Row>
+                            <CGrid.Column>
                                 <CFormControl label="First Name" labelFor="user-details__first-name" feedback={currentUser.errors.firstName} required>
                                     <CFormInput 
                                         id="user-details__first-name" 
                                         invalid={currentUser.hasError("firstName")}
                                         value={currentUser.firstName} 
                                         onChange={(newValue) => setCurrentUser(prev => prev.copy({ firstName: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                            <CGrid.Column>
+                                <CFormControl label="Middle Name" labelFor="user-details__middle-name" feedback={currentUser.errors.middleName}>
+                                    <CFormInput 
+                                        id="user-details__middle-name" 
+                                        invalid={currentUser.hasError("middleName")}
+                                        value={currentUser.middleName} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ middleName: newValue }))} 
                                     />
                                 </CFormControl>
                             </CGrid.Column>
@@ -122,6 +154,40 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                     />
                                 </CFormControl>
                             </CGrid.Column>
+                            <CGrid.Column>
+                                <CFormControl label="Suffix" labelFor="user-details__suffix" feedback={currentUser.errors.suffix}>
+                                    <CFormInput 
+                                        id="user-details__suffix" 
+                                        invalid={currentUser.hasError("suffix")}
+                                        value={currentUser.suffix} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ suffix: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                        </CGrid.Row>
+                        <CGrid.Row>
+                            <CGrid.Column>
+                                <CFormControl label="Officer ID" labelFor="user-details__officer-id" feedback={currentUser.errors.officerId}>
+                                    <CFormInput 
+                                        id="user-details__officer-id" 
+                                        invalid={currentUser.hasError("officerId")}
+                                        value={currentUser.officerId} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ officerId: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                            <CGrid.Column>
+                                <CFormControl label="Phone #" labelFor="user-details__phone-number" feedback={currentUser.errors.phone}>
+                                    <CFormInput 
+                                        id="user-details__phone-number" 
+                                        invalid={currentUser.hasError("phone")}
+                                        value={currentUser.phone} 
+                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ phone: newValue }))} 
+                                    />
+                                </CFormControl>
+                            </CGrid.Column>
+                            <CGrid.Column></CGrid.Column>
+                            <CGrid.Column></CGrid.Column>
                         </CGrid.Row>
                     </CGrid>
                 </CPageContent>

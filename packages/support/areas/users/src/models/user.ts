@@ -13,9 +13,11 @@ export interface IUser {
     readonly firstName: string;
     readonly fullName: string;
     readonly lastName: string;
+    readonly middleName?: string;
     readonly officerId: string;
     readonly phone: string;
     readonly roles: Array<IRole>;
+    readonly suffix?: string;
     readonly status: UserStatus;
     readonly userName: string;
 }
@@ -31,9 +33,11 @@ export interface ICreateUserOptions {
     firstName: string;
     fullName: string;
     lastName: string;
+    middleName?: string;
     officerId: string;
     phone: string;
     roles: Array<IRole>;
+    suffix?: string;
     status: UserStatus;
     userName: string;
 }
@@ -48,9 +52,11 @@ export interface IUserModel extends IModel<IUser>, IUser {
     firstName: string;
     fullName: string;
     lastName: string;
+    middleName?: string;
     officerId: string;
     phone: string;
     roles: Array<IRole>;
+    suffix?: string;
     status: UserStatus;
     userName: string;
 
@@ -67,9 +73,11 @@ export class UserModel extends Model<IUser> implements IUserModel {
     firstName: string;
     fullName: string;
     lastName: string;
+    middleName?: string;
     officerId: string;
     phone: string;
     roles: Array<IRole>;
+    suffix?: string;
     status: UserStatus;
     userName: string;
 
@@ -85,9 +93,11 @@ export class UserModel extends Model<IUser> implements IUserModel {
         this.firstName = options.firstName;
         this.fullName = options.fullName;
         this.lastName = options.lastName;
+        this.middleName = options.middleName;
         this.officerId = options.officerId;
         this.phone = options.phone;
         this.roles = options.roles;
+        this.suffix = options.suffix;
         this.status = options.status;
         this.userName = options.userName;
     }
@@ -104,9 +114,11 @@ export class UserModel extends Model<IUser> implements IUserModel {
             firstName: this.firstName,
             fullName: this.fullName,
             lastName: this.lastName,
+            middleName: this.middleName,
             officerId: this.officerId,
             phone: this.phone,
             roles: this.roles,
+            suffix: this.suffix,
             status: this.status,
             userName: this.userName
         };
@@ -138,9 +150,11 @@ export class UserModel extends Model<IUser> implements IUserModel {
             firstName: options?.firstName || "",
             fullName: options?.fullName || "",
             lastName: options?.lastName || "",
+            middleName: options?.middleName,
             officerId: options?.officerId || "",
             phone: options?.phone || "",
             roles: options?.roles || [],
+            suffix: options?.suffix,
             status: options?.status || UserStatus.enabled,
             userName: options?.userName || ""
         });
