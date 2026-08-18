@@ -16,7 +16,7 @@ export interface IUserService {
     /** Gets the full collection of users for the agency. */
     getUsers: () => Promise<Array<IUser>>;
     /** Saves the new or current users details. */
-    saveUser: (user: IUser) => any;
+    saveUser: (user: IUser) => Promise<boolean>;
     /** Sets the user from the current state. */
     setUser: (user: UserModel) => void;
 }
@@ -78,8 +78,13 @@ export class UserService implements IUserService {
         return users;
     }
 
-    async saveUser(user: IUser) {
+    async saveUser(user: IUser): Promise<boolean> {
+        const response = await this.clientService.saveUser({
+            user: user,
+            sendEthosTemporaryPassword: false
+        });
 
+        return response.success;
     }
 
     setUser(user: UserModel) {

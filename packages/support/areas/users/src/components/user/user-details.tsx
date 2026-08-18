@@ -25,7 +25,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
     const formService = useService<IFormService>(IFormService);
     const userService = useService<IUserService>(IUserService);
 
-    const [currentErrors, setCurrentErrors] = useState<string>("");
+    const [currentError, setCurrentError] = useState<string>("");
     const [currentUser, setCurrentUser] = useState<UserModel>(user);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
@@ -34,7 +34,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
-            const response = await userService.saveUser({
+            const result = await userService.saveUser({
                 // TODO: need to look into this id field.
                 id: 0,
                 additionalInfo: snapshot.additionalInfo,
@@ -53,22 +53,22 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                 userName: snapshot.userName
             });
 
-            if (!response.success && response.errors) {
-                setCurrentErrors(response.error);
+            if (!result) {
+                setCurrentError("There was an issue saving the user details. Try again later.");
                 setSavedSuccessfully(false);
-                return response.success;
+                return result;
             }
 
             userService.setUser(data);
             setSavedSuccessfully(true);
-            return response.success;
+            return result;
         }
     }));
 
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title={user.firstName} subtitle="View or edit the information for the user.">
+                <CPageHeader title={`${currentUser.isNew() ? "Create" : "Edit"} User`} subtitle="Create or edit the following user details.">
                     <CButton 
                         id="page-header-users-new__button" 
                         disabled={currentUser.isNew() || editableForm.isSaving}
@@ -91,9 +91,9 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                 </CPageHeader>
                 <CPageContent>
                     <CGrid>
-                        {!savedSuccessfully && currentErrors.length > 0 && (
+                        {!savedSuccessfully && currentError.length > 0 && (
                             <CGrid.Row>
-                                <CAlert type="danger" dismissible>The user has been successfully saved.</CAlert>
+                                <CAlert type="danger" dismissible>{currentError}</CAlert>
                             </CGrid.Row>
                         )}
                         {savedSuccessfully && (

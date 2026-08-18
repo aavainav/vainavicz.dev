@@ -120,30 +120,37 @@ export class UserModel extends Model<IUser> implements IUserModel {
         });
     }
 
-    static create(options: ICreateUserOptions): UserModel {
+    static create(options?: ICreateUserOptions): UserModel {
         return new UserModel({
             id: crypto.randomUUID(),
-            additionalInfo: options.additionalInfo,
-            agencies: options.agencies,
-            badgeId: options.badgeId,
-            disabled: options.disabled,
-            email: options.email,
-            externalUserId: options.externalUserId,
-            firstName: options.firstName,
-            fullName: options.fullName,
-            lastName: options.lastName,
-            officerId: options.officerId,
-            phone: options.phone,
-            roles: options.roles,
-            status: options.status,
-            userName: options.userName
+            // TODO: look into adding these additional info fields?
+            additionalInfo: options?.additionalInfo || { 
+                hasStateLevelAccess: false,
+                hideHistoricNCICResponses: true,
+                isNotifyNewReleased: false,
+                subscribeToNotificationEmails: true
+            },
+            agencies: options?.agencies || [],
+            badgeId: options?.badgeId || "",
+            disabled: options?.disabled || false,
+            email: options?.email || "",
+            externalUserId: options?.externalUserId || "",
+            firstName: options?.firstName || "",
+            fullName: options?.fullName || "",
+            lastName: options?.lastName || "",
+            officerId: options?.officerId || "",
+            phone: options?.phone || "",
+            roles: options?.roles || [],
+            status: options?.status || UserStatus.enabled,
+            userName: options?.userName || ""
         });
     }
 
     protected getValidation(): IModelValidation<IUser, this> {
         return createValidation(zod.object({
             id: zod.string().min(1, "ID is required."),
-            firstName: zod.string().min(1, "The user's first name is required.")
+            firstName: zod.string().min(1, "The user's first name is required."),
+            lastName: zod.string().min(1, "The user's last name is required.")
         }));
     }
 }

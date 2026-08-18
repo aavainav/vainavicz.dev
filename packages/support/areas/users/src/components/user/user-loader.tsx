@@ -19,21 +19,20 @@ type IUserLoaderParams = {
 }
 
 const userLoaderParamsSchema = zod.object({
-    // Coerce or refine the string into a positive integer
-    userId: zod.string().regex(/^\d+$/, "Must be a number").transform(Number),
+    userId: zod.string().regex(/^\d+$/, "Must be a number"),
 });
 
 /** Defines the component that handles fetching the user details, whether from cache or the server. */
 export default function UserLoader(): React.JSX.Element {
     const { userId } = useParams<IUserLoaderParams>();
-    const parseResult = userLoaderParamsSchema.safeParse({ userId: userId });
 
-    if (!userId || !parseResult.success) {
-        return (
-            <CAlert type="danger">
-                The user id must present and be a valid number.
-            </CAlert>
-        );
+    const isNewUser = !userId || userId === "new";
+
+    if (!isNewUser) {
+        const parseResult = userLoaderParamsSchema.safeParse({ userId });
+        if (!parseResult.success) {
+            return <CAlert type="danger">The user id must be a valid number.</CAlert>;
+        }
     }
 
     const userService = useService<IUserService>(IUserService);
@@ -51,7 +50,12 @@ export default function UserLoader(): React.JSX.Element {
 
             try {
                 if (isMounted) {
-                    const response = await userService.getUser(parseResult.data.userId);
+                    if (isNewUser) {
+                        setUser(UserModel.create());
+                        return;
+                    }
+
+                    const response = await userService.getUser(parseInt(userId));
                     
                     setUser(UserModel.create({ 
                         additionalInfo: response.additionalInfo,
