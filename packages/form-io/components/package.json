@@ -13,6 +13,5 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "devDependencies": {
-        "lexisnexis-form": "2.49.13"
     }
 }

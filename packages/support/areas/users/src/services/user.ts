@@ -2,24 +2,37 @@ import { IUser } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
 
+import { UserModel } from "../models";
+
+export type Mutable<T> = { -readonly [P in keyof T]: T[P] };
+
 export const IUserService = createService<IUserService>("area-user-service");
 
 export interface IUserService {
     /** Get the user details by user id. */
-    getUser: (userId: number) => Promise<IUser>;
+    getUser: (userId: number) => Promise<UserModel>;
     /** Gets the full collection of users for the agency. */
     getUsers: () => Promise<Array<IUser>>;
+    /** Sets the user from the current state. */
+    setUser: (user: UserModel) => void;
 }
 
 @Singleton
 export class UserService implements IUserService {
     private readonly users: Map<number, IUser> = new Map<number, IUser>();
+    private readonly _user: UserModel;
 
     constructor(
         @IEthosClientService private readonly clientService: IEthosClientService) {
     }
 
-    async getUser(userId: number): Promise<IUser> {
+    get user(): UserModel {
+        return this._user;
+    }
+
+    async getUser(userId: number): Promise<UserModel> {
+        if (this._user) return this._user;
+
         const cachedUsers = this.users.get(userId);
         if (cachedUsers) {
             return cachedUsers;
@@ -37,6 +50,10 @@ export class UserService implements IUserService {
 
         const user = response.result;
         this.users.set(userId, user);
+
+        (<Mutable<UserModel>>this._user) = UserModel.create({ 
+            
+        });
 
         return user;
     }
@@ -56,5 +73,9 @@ export class UserService implements IUserService {
         users.forEach(user => this.users.set(user.id, user));
 
         return users;
+    }
+
+    setModel(model: UserModel) {
+        (<Mutable<UserModel>>this._model) = model;
     }
 }

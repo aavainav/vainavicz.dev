@@ -69,7 +69,14 @@ export default function CAsyncLoader<TResult = any>({ children, inject = false, 
         <>{resolvedChildren}</>
     );
 
-    if (loading) return <div><CSpinner size="sm" variant="primary" /> Loading...</div>;
+    if (loading) {
+        return (
+            <div className="d-flex border p-4 justify-content-center">
+                <CSpinner /><span className="d-flex align-items-center text-muted fst-italic ms-2">Preparing data...</span>
+            </div>
+        );
+    }
+
     if (error) return <div>Error: {error.message || String(error)}</div>;
 
     return <>{content}</>;

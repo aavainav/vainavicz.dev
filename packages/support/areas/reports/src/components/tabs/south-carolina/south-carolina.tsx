@@ -48,7 +48,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
     const [currentStatus, setCurrentStatus] = useState<ReportStatus>(currentModel.status);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [selectedValue, setSelectedValue] = useState<INameValue<ReportStatus>>({ name: currentModel.status, value: currentModel.status });
+    const [selectedStatus, setSelectedStatus] = useState<INameValue<ReportStatus>>({ name: currentModel.status, value: currentModel.status });
 
     const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
         data: currentModel,
@@ -76,10 +76,10 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
 
     const hasErrors = currentErrors.length > 0 && currentErrors.some(error => error.errorLevel === ErrorLevel.error);
 
-    const handleItemSelected = (selectedValue: INameValue<ReportStatus>) => {
-        setSelectedValue(selectedValue);
+    const handleItemSelected = (selectedStatus: INameValue<ReportStatus>) => {
+        setSelectedStatus(selectedStatus);
 
-        const updatedModel = currentModel.copy({ status: selectedValue.value });
+        const updatedModel = currentModel.copy({ status: selectedStatus.value });
         setCurrentModel(updatedModel);
         editableForm.updateData(updatedModel);
     };
@@ -132,7 +132,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
                                                     id="south-carolina-status__dropdown-list"
                                                     invalid={currentModel.hasError("status")}
                                                     items={southCarolinaTabService.getReportStatuses}
-                                                    selectedValue={selectedValue}
+                                                    selectedValue={selectedStatus}
                                                     sort
                                                     onSelect={handleItemSelected}
                                                 />
