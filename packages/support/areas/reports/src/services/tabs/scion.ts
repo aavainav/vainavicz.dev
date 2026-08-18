@@ -30,7 +30,7 @@ export class ScionTabService implements IScionTabService {
     }
 
     async createModel(): Promise<ICreateModelResult> {
-        const report = this.navTabService.currentReport;
+        const report = this.navTabService.report;
 
         if (!report.serializedData) {
             return { 

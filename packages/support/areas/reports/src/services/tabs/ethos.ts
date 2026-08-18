@@ -38,7 +38,7 @@ export class EthosTabService implements IEthosTabService {
     }
 
     async createModel(): Promise<ICreateModelResult> {
-        const report = this.navTabService.currentReport;
+        const report = this.navTabService.report;
 
         (<Mutable<EthosTabModel>>this._model) = EthosTabModel.create({ 
             formId: report.id,

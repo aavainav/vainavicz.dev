@@ -5,7 +5,7 @@ import { IGetAgenciesResponse } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetCodeListsResponse } from "../models/code-list";
 import { IGetAssignedFormConfigurationsUpdateQueryParameters, IGetAssignedFormConfigurationsUpdateResponse, IGetFormConfigurationResponse } from "../models/form-configuration";
-import { IGetFormInstanceRequest, IGetFormInstanceResponse } from "../models/form-instance";
+import { IGetFormInstanceRequest, IGetFormInstanceResponse, IRebuildReportSearchIndexQueryParameters } from "../models/form-instance";
 import { IGetIndexedDbDataRequest, IGetIndexedDbDataResponse } from "../models/indexed-db-data";
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
@@ -13,7 +13,7 @@ import { IGetReportHistoryRequest, IReportHistory } from "../models/report-histo
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
-import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse } from "../models/user";
+import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse, ISaveUserRequest, ISaveUserResponse } from "../models/user";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
 
@@ -47,7 +47,9 @@ export interface IEthosRemoteGatewayClient {
     /** Notify the ethos system of a logout. */
     logOutWithDetails: (request: ILogoutRequest) => Promise<void>;
     /** A utility api for re-indexing a report in the ethos system. */
-    rebuildReportSearchIndex(params: any): Promise<boolean>;
+    rebuildReportSearchIndex(query: IRebuildReportSearchIndexQueryParameters): Promise<boolean>;
+    /** Saves the user details, whether it is a new user, or editing a current user. */
+    saveUser: (request: ISaveUserRequest) => Promise<ISaveUserResponse>;
     /** Authenticates with the ethos system. */
     tokenAuthenticate: (request: ITokenAuthenticateRequest) => Promise<ILoginResponse | string>;
 }
@@ -193,8 +195,31 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async rebuildReportSearchIndex(params: any): Promise<boolean> {
-        return Promise.resolve(true);
+    async rebuildReportSearchIndex(query: IRebuildReportSearchIndexQueryParameters): Promise<boolean> {
+        const params = new URLSearchParams({
+            deleteIndex: String(query.deleteIndex),
+            startReportId: String(query.startReportId),
+            endReportID: String(query.endReportID),
+        });
+        
+        return this.invokeRequest<boolean>({
+            requireAuthentication: true,
+            method: "GET",
+            url: `${this.url}/FormInstance/RebuildSearchIndex?${params.toString()}`,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async saveUser(request: ISaveUserRequest): Promise<ISaveUserResponse> {
+        return this.invokeRequest<ISaveUserResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/User/SaveUser`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
     }
 
     async tokenAuthenticate(request: ITokenAuthenticateRequest): Promise<ITokenAuthenticateResponse | string> {

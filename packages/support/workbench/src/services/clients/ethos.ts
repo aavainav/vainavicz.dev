@@ -39,6 +39,10 @@ export interface IEthosClientService {
     login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
     /** Log out of the ethos system. Note: we set undefined for the result because ethos returns nothing when logging out. */
     logout: () => Promise<ILogoutResult<undefined>>;
+    /** Reindexes the report in kibana. */
+    rebuildReportSearchIndex: (startReportId: number, endReportId: number) => Promise<boolean>;
+    /** Save the user details. */
+    saveUser: (options: ISaveUserOptions) => Promise<IGetResult<IUser>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
     search: (options: ISearchOptions) => Promise<ISearchResult<Array<ISearchReport>>>;
 }
@@ -79,6 +83,11 @@ export interface ILoginResult<TResult> extends IGetResult<TResult> { }
 /** The result of logging out. */
 export interface ILogoutResult<TResult> extends IGetResult<TResult> { }
 export interface ISearchResult<TResult> extends IGetResult<TResult> { }
+
+export interface ISaveUserOptions {
+    readonly user: IUser;
+    readonly sendEthosTemporaryPassword: boolean;
+}
 
 @Transient
 export class EthosClientService implements IEthosClientService {
@@ -327,6 +336,42 @@ export class EthosClientService implements IEthosClientService {
         }
         
         return { success: true };
+    }
+
+    public async rebuildReportSearchIndex(startReportId: number, endReportId: number): Promise<boolean> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        return await this.clientService.rebuildReportSearchIndex({
+            deleteIndex: false,
+            startReportId: startReportId,
+            endReportID: endReportId
+        });
+    }
+
+    public async saveUser(options: ISaveUserOptions): Promise<IGetResult<IUser>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.saveUser({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyOri: userSession.agencyOri,
+            user: options.user,
+            sendEthosTemporaryPassword: options.sendEthosTemporaryPassword
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success) {
+            return { success: true, result: response.user };
+        }
+
+        return { success: false, error: `Failed to save the user details for user: ${options.user.userName}`};
     }
 
     public async search(options: ISearchOptions): Promise<ISearchResult<Array<ISearchReport>>> {

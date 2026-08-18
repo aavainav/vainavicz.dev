@@ -55,3 +55,11 @@ export interface IFormInstance {
     readonly version: number;
     readonly wfInboxId: string;
 }
+
+/** Defines the query params for rebuilding the search index. */
+export interface IRebuildReportSearchIndexQueryParameters {
+    readonly deleteIndex: boolean;
+    readonly startReportId: number,
+    // The 'D' in id is capitalized in ethos.
+    readonly endReportID: number;
+}

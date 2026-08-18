@@ -46,3 +46,11 @@ export interface IGetUserViewRequest extends IEthosRequest<any> {
 export interface IGetUserViewResponse extends IEthosResponse<any> {
     readonly user: IUser;
 }
+
+/** Defines the model for saving the user details. */
+export interface ISaveUserRequest extends IEthosRequest<any> {
+    readonly user: IUser;
+    readonly sendEthosTemporaryPassword: boolean;
+}
+
+export interface ISaveUserResponse extends IGetUserViewResponse { }

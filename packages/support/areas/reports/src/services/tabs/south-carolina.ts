@@ -44,7 +44,7 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
     }
 
     async createModel(): Promise<ICreateModelResult> {
-        const report = this.navTabService.currentReport;
+        const report = this.navTabService.report;
 
         const type = report.formType.toLowerCase() ?? "";
         const formType: SouthCarolinaFormType = type.includes("citation") 

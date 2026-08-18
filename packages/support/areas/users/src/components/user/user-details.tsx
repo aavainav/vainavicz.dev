@@ -34,13 +34,32 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
-            const response = await southCarolinaTabService.updateReportStatus(navTabService.currentReport.uniqueIdentifier, snapshot.status);
+            const response = await userService.saveUser({
+                // TODO: need to look into this id field.
+                id: 0,
+                additionalInfo: snapshot.additionalInfo,
+                agencies: snapshot.agencies,
+                badgeId: snapshot.badgeId,
+                disabled: snapshot.disabled,
+                email: snapshot.email,
+                externalUserId: snapshot.externalUserId,
+                firstName: snapshot.firstName,
+                fullName: snapshot.fullName,
+                lastName: snapshot.lastName,
+                officerId: snapshot.officerId,
+                phone: snapshot.phone,
+                roles: snapshot.roles,
+                status: snapshot.status,
+                userName: snapshot.userName
+            });
 
             if (!response.success && response.errors) {
                 setCurrentErrors(response.error);
+                setSavedSuccessfully(false);
+                return response.success;
             }
 
-            userService.setModel(data);
+            userService.setUser(data);
             setSavedSuccessfully(true);
             return response.success;
         }
@@ -60,9 +79,23 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                         Save
                         {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                     </CButton>
+                    <CButton 
+                        id="page-header-users-cancel__button" 
+                        disabled={currentUser.isNew() || editableForm.isSaving}
+                        type="button" 
+                        variant="outline-secondary" 
+                        onClick={() => editableForm.close("/users", /*discardChanges */ true)}
+                    >
+                        Cancel
+                    </CButton>
                 </CPageHeader>
                 <CPageContent>
                     <CGrid>
+                        {!savedSuccessfully && currentErrors.length > 0 && (
+                            <CGrid.Row>
+                                <CAlert type="danger" dismissible>The user has been successfully saved.</CAlert>
+                            </CGrid.Row>
+                        )}
                         {savedSuccessfully && (
                             <CGrid.Row>
                                 <CAlert type="success" dismissible>The user has been successfully saved.</CAlert>

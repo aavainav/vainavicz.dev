@@ -55,7 +55,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
-            const response = await southCarolinaTabService.updateReportStatus(navTabService.currentReport.uniqueIdentifier, snapshot.status);
+            const response = await southCarolinaTabService.updateReportStatus(navTabService.report.uniqueIdentifier, snapshot.status);
 
             if (!response.success && response.errors) {
                 setCurrentErrors(response.errors.map((error) => {

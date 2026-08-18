@@ -12,7 +12,6 @@
         "@areas/agencies": "1.0.0",
         "@areas/code-lists": "1.0.0",
         "@areas/form-configurations": "1.0.0",
-        "@areas/form-io": "1.0.0",
         "@areas/overview": "1.0.0",
         "@areas/queues": "1.0.0",
         "@areas/reports": "1.0.0",

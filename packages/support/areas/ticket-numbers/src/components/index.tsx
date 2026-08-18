@@ -6,9 +6,6 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 /* interface ITicketNumberProps {
-    readonly title?: string;
-    readonly subtitle?: string;
-    readonly currentReport: ReportModel;
 } */
 
 export default function TicketNumber(): React.JSX.Element {

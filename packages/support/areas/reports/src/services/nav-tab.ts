@@ -17,7 +17,7 @@ export const INavTabService = createService<INavTabService>("area-report-nav-tab
 
 export interface INavTabService {
     /** The currently loaded report in the nav tab. */
-    readonly currentReport: IFormInstance;
+    readonly report: IFormInstance;
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
     getTabs: (name?: string) => Array<ITabPanePair>;
     /** Registers a report into the nav tab to use to display data. */
@@ -53,8 +53,8 @@ export interface INavTab {
 
 @Singleton
 export class NavTabService implements INavTabService {
-    private readonly _currentReport: IFormInstance;
     private readonly navTab: INavTab;
+    private readonly _report: IFormInstance;
 
     // Initialize the reports nav tab with an empty collection of tabs.
     constructor() {
@@ -64,8 +64,8 @@ export class NavTabService implements INavTabService {
         };
     }
 
-    get currentReport(): IFormInstance {
-        return this._currentReport;
+    get report(): IFormInstance {
+        return this._report;
     }
     
     getTabs(name?: string): Array<ITabPanePair> {
@@ -82,7 +82,7 @@ export class NavTabService implements INavTabService {
     }
 
     async registerReport(report: IFormInstance): Promise<void> {
-        (<Mutable<IFormInstance>>this._currentReport) = report;
+        (<Mutable<IFormInstance>>this._report) = report;
     }
 
     async resolveTabs(context: IPaneResolutionContext): Promise<Array<ITabPanePair>> {

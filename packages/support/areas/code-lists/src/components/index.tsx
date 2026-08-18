@@ -6,9 +6,6 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 
 /* interface ICodeListProps {
-    readonly title?: string;
-    readonly subtitle?: string;
-    readonly currentReport: ReportModel;
 } */
 
 export default function CodeList(): React.JSX.Element {

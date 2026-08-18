@@ -9,10 +9,14 @@ export type Mutable<T> = { -readonly [P in keyof T]: T[P] };
 export const IUserService = createService<IUserService>("area-user-service");
 
 export interface IUserService {
+    /** Gets the current user model. */
+    readonly user: UserModel;
     /** Get the user details by user id. */
     getUser: (userId: number) => Promise<UserModel>;
     /** Gets the full collection of users for the agency. */
     getUsers: () => Promise<Array<IUser>>;
+    /** Saves the new or current users details. */
+    saveUser: (user: IUser) => any;
     /** Sets the user from the current state. */
     setUser: (user: UserModel) => void;
 }
@@ -33,9 +37,10 @@ export class UserService implements IUserService {
     async getUser(userId: number): Promise<UserModel> {
         if (this._user) return this._user;
 
-        const cachedUsers = this.users.get(userId);
-        if (cachedUsers) {
-            return cachedUsers;
+        const cachedUser = this.users.get(userId);
+        if (cachedUser) {
+            this.createModel(cachedUser);
+            return this._user;
         }
 
         const response = await this.clientService.getUser(userId);
@@ -51,11 +56,9 @@ export class UserService implements IUserService {
         const user = response.result;
         this.users.set(userId, user);
 
-        (<Mutable<UserModel>>this._user) = UserModel.create({ 
-            
-        });
+        this.createModel(user);
 
-        return user;
+        return this._user;
     }
 
     async getUsers(): Promise<Array<IUser>> {
@@ -75,7 +78,30 @@ export class UserService implements IUserService {
         return users;
     }
 
-    setModel(model: UserModel) {
-        (<Mutable<UserModel>>this._model) = model;
+    async saveUser(user: IUser) {
+
+    }
+
+    setUser(user: UserModel) {
+        (<Mutable<UserModel>>this._user) = user;
+    }
+
+    private createModel(user: IUser): void {
+        (<Mutable<UserModel>>this._user) = UserModel.create({ 
+            additionalInfo: user.additionalInfo,
+            agencies: user.agencies,
+            badgeId: user.badgeId,
+            disabled: user.disabled,
+            email: user.email,
+            externalUserId: user.externalUserId,
+            firstName: user.firstName,
+            fullName: user.fullName,
+            lastName: user.lastName,
+            officerId: user.officerId,
+            phone: user.phone,
+            roles: user.roles,
+            status: user.status,
+            userName: user.userName
+        });
     }
 }
