@@ -12,8 +12,6 @@ import { IUserService } from "../../services";
 import { UserDetails } from "./user-details";
 
 type IUserLoaderParams = {
-    /** The agency ori part of the url. */
-    readonly agencyOri: string;
     /** The user id part of the url. */
     readonly userId: string;
 }

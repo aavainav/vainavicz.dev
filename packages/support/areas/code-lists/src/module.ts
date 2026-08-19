@@ -1,6 +1,6 @@
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
-import { ICodeListService, CodeListService } from "./services";
+import { ICodeListService, ICodeListValueService, CodeListService, CodeListValueService, ICodeListManager } from "./services";
 
 export class CodeListModule implements IModule {
     readonly name = "code-list";
@@ -11,7 +11,9 @@ export class CodeListModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
+        registration.register<ICodeListManager, CodeListService>(ICodeListManager, CodeListService);
         registration.register<ICodeListService, CodeListService>(ICodeListService, CodeListService);
+        registration.register<ICodeListValueService, CodeListValueService>(ICodeListValueService, CodeListValueService);
     }
 
     configure({ config }: IModuleConfigurator): void {
@@ -23,9 +25,14 @@ export class CodeListModule implements IModule {
                 title: "Code Lists",
                 route: {
                     path: "/code-lists",
-                    lazy: () => import("./components").then(m => ({ Component: m.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.default }))
                 }
             }
         });
+
+        const userLoaderComponent = () => import("./components/user/user-loader").then(module => ({ Component: module.default }));
+        workbench.registerChildRoute("workbench", { path: "/code-list/:codeListId", lazy: userLoaderComponent });
+
+        workbench.registerChildRoute("workbench", { path: "/code-list-value/:codeListValueId", lazy: userLoaderComponent });
     }
 }

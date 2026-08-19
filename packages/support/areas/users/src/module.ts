@@ -23,13 +23,13 @@ export class UserModule implements IModule {
                 title: "Users",
                 route: {
                     path: "/users",
-                    lazy: () => import("./components").then(m => ({ Component: m.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.default }))
                 }
             }
         });
 
         const userLoaderComponent = () => import("./components/user/user-loader").then(module => ({ Component: module.default }));
-        workbench.registerChildRoute("workbench", { path: "/user/:agencyOri/new", lazy: userLoaderComponent });
-        workbench.registerChildRoute("workbench", { path: "/user/:agencyOri/:userId", lazy: userLoaderComponent });
+        workbench.registerChildRoute("workbench", { path: "/user/new", lazy: userLoaderComponent });
+        workbench.registerChildRoute("workbench", { path: "/user/:userId", lazy: userLoaderComponent });
     }
 }

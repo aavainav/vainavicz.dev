@@ -3,6 +3,7 @@ import { IEthosResponse } from "./response";
 
 /** Defines the model for a code list, which contains a collection of code list values. */
 export interface ICodeList {
+    readonly id: number;
     readonly name: string;
     readonly description: string;
     readonly disabled: boolean;
@@ -14,6 +15,7 @@ export interface ICodeList {
 
 /** Defines the model for a code list value. */
 export interface ICodeListValue {
+    readonly id: number;
     readonly codeListId: number;
     readonly name: string;
     readonly value: string;

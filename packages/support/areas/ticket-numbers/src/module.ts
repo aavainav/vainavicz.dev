@@ -24,7 +24,7 @@ export class TicketNumberModule implements IModule {
                 subtitle: "View agency ticket numbers",
                 route: {
                     path: "/ticket-numbers",
-                    lazy: () => import("./components").then(m => ({ Component: m.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.default }))
                 }
             }
         });

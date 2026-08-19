@@ -26,7 +26,7 @@ export class FormConfigurationModule implements IModule {
                 title: "Form Configurations",
                 route: {
                     path: "/forms",
-                    lazy: () => import("./components").then(m => ({ Component: m.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.default }))
                 }
             }
         });

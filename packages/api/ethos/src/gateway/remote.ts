@@ -99,7 +99,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
     async getCodeLists(): Promise<IGetCodeListsResponse> {
         return this.invokeRequest<IGetCodeListsResponse>({
             requireAuthentication: false,
-            method: "POST",
+            method: "GET",
             url: `${this.url}/CodeList`,
             expectedStatus: [200, 400, 401, 404, 500]
         },
