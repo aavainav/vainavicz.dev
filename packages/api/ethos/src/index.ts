@@ -5,6 +5,7 @@ export * from "./gateway/remote";
 export * from "./models/additional-info";
 export * from "./models/agency";
 export * from "./models/attachment";
+export * from "./models/code-list";
 export * from "./models/form-configuration";
 export * from "./models/form-instance";
 export * from "./models/indexed-db-data";

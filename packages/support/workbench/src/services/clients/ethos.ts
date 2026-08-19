@@ -1,5 +1,7 @@
 import { 
-    IAgency, 
+    IAgency,
+    ICodeList,
+    ICodeListValue,
     IEthosRemoteGatewayClient,
     IFormInstance, 
     IGetFormConfigurationResponse, 
@@ -23,6 +25,10 @@ export interface IEthosClientService {
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
     /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
     getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
+    /** Gets a collection of code lists. */
+    getCodeLists: () => Promise<IGetResult<ICodeList>>;
+    /** Gets the collection of values for the provided code list id. */
+    getCodeListValuesById: (codeListId: number) => Promise<IGetResult<Array<ICodeListValue>>>;
     /** Gets the form configuration by id. */
     getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IGetFormConfigurationResponse>>;
     /** Gets any records of indexed db data for the provided user id. */
@@ -146,6 +152,47 @@ export class EthosClientService implements IEthosClientService {
         }
 
         return { success: false, error: "Could not fetch the form configuration ids."};
+    }
+
+    public async getCodeLists(): Promise<IGetResult<ICodeList>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getCodeLists();
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: response.payload };
+        }
+
+        return { success: false, error: `There was an issue fetching the code lists.`};
+    }
+
+    public async getCodeListValuesById(codeListId: number): Promise<IGetResult<Array<ICodeListValue>>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getCodeListValuesById({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyOri: userSession.agencyOri,
+            codeListId: codeListId
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: response.payload };
+        }
+
+        return { success: false, error: `Could not fetch the values for the code list id: ${codeListId}`};
     }
 
     public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IGetFormConfigurationResponse>> {

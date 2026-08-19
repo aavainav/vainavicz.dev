@@ -45,6 +45,8 @@ export class SouthCarolinaTabService implements ISouthCarolinaTabService {
 
     async createModel(): Promise<ICreateModelResult> {
         const report = this.navTabService.report;
+        // This is needed so that if there is an error the tab doesn't break.
+        (<Mutable<SouthCarolinaTabModel>>this._model) = SouthCarolinaTabModel.create();
 
         const type = report.formType.toLowerCase() ?? "";
         const formType: SouthCarolinaFormType = type.includes("citation") 

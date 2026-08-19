@@ -68,7 +68,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title={`${currentUser.isNew() ? "Create" : "Edit"} User`} subtitle="Create or edit the following user details." borderVisibility="visible">
+                <CPageHeader title="User Details" subtitle="Create or edit the following user details." borderVisibility="visible">
                     <CButton 
                         id="page-header-users-new__button" 
                         disabled={currentUser.isNew() || editableForm.isSaving}
