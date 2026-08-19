@@ -165,8 +165,8 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success) {
-            return { success: true, result: response.codeLists };
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: response.payload.codeLists };
         }
 
         return { success: false, error: `There was an issue fetching the code lists.`};

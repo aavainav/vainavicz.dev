@@ -29,7 +29,7 @@ export interface IEthosRemoteGatewayClient {
     /** Gets the assigned form configurations for the user and the agency they are logged into. */
     getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>;
     /** Gets a collection of code lists. */
-    getCodeLists: () => Promise<IGetCodeListsResponse>;
+    getCodeLists: () => Promise<IEthosResponse<IGetCodeListsResponse>>;
     /** Gets the code list value from the provided code list id. */
     getCodeListValuesById: (request: IGetCodeListValuesByIdRequest) => Promise<IGetCodeListValuesByIdResponse>;
     /** Gets the specified form configuration by the provided configuration id. */
@@ -96,9 +96,9 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getCodeLists(): Promise<IGetCodeListsResponse> {
-        return this.invokeRequest<IGetCodeListsResponse>({
-            requireAuthentication: false,
+    async getCodeLists(): Promise<IEthosResponse<IGetCodeListsResponse>> {
+        return this.invokeRequest<IEthosResponse<IGetCodeListsResponse>>({
+            requireAuthentication: true,
             method: "GET",
             url: `${this.url}/CodeList`,
             expectedStatus: [200, 400, 401, 404, 500]
@@ -108,7 +108,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async getCodeListValuesById(request: IGetCodeListValuesByIdRequest): Promise<IGetCodeListValuesByIdResponse> {
         return this.invokeRequest<IGetCodeListValuesByIdResponse>({
-            requireAuthentication: false,
+            requireAuthentication: true,
             method: "POST",
             url: `${this.url}/CodeList`,
             data: request,

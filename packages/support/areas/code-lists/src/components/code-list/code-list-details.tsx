@@ -48,7 +48,7 @@ export const CodeListDetails = ({ codeList }: ICodeListDetailsProps): React.JSX.
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title="User Details" subtitle="Create or edit the following user details." borderVisibility="visible">
+                <CPageHeader title="Code List" subtitle="Create or edit a code list." borderVisibility="visible">
                     <CButton 
                         id="page-header-users-new__button" 
                         disabled={currentCodeList.isNew() || editableForm.isSaving}

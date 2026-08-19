@@ -26,7 +26,7 @@ export interface ICodeListValue {
 }
 
 /** Defines the get code lists response model. */
-export interface IGetCodeListsResponse extends IEthosResponse<any> {
+export interface IGetCodeListsResponse {
     /** A collection of code lists. */
     readonly codeLists: Array<ICodeList>;
     readonly lastUpdated?: number;

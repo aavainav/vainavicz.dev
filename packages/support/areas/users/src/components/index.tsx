@@ -12,7 +12,7 @@ import { useDataTable, CTable, TableColumn } from "@common/ui/dist/components/ta
 import { IUserService } from "../services";
 
 /** Defines the overview component for showing users. */
-export default function UsersOverview(): React.JSX.Element {
+export default function Users(): React.JSX.Element {
     const userService = useService<IUserService>(IUserService);
 
     const columns: Array<TableColumn<IUser>> = [{
