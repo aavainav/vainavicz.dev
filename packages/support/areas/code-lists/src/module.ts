@@ -30,9 +30,10 @@ export class CodeListModule implements IModule {
             }
         });
 
-        const userLoaderComponent = () => import("./components/user/user-loader").then(module => ({ Component: module.default }));
-        workbench.registerChildRoute("workbench", { path: "/code-list/:codeListId", lazy: userLoaderComponent });
+        const codeListLoaderComponent = () => import("./components/code-list").then(module => ({ Component: module.CodeListLoader }));
+        workbench.registerChildRoute("workbench", { path: "/code-list/new", lazy: codeListLoaderComponent });
+        workbench.registerChildRoute("workbench", { path: "/code-list/:codeListId", lazy: codeListLoaderComponent });
 
-        workbench.registerChildRoute("workbench", { path: "/code-list-value/:codeListValueId", lazy: userLoaderComponent });
+        //workbench.registerChildRoute("workbench", { path: "/code-list-value/:codeListValueId", lazy: userLoaderComponent });
     }
 }

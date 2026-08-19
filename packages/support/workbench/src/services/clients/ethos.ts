@@ -26,7 +26,7 @@ export interface IEthosClientService {
     /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
     getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
     /** Gets a collection of code lists. */
-    getCodeLists: () => Promise<IGetResult<ICodeList>>;
+    getCodeLists: () => Promise<IGetResult<Array<ICodeList>>>;
     /** Gets the collection of values for the provided code list id. */
     getCodeListValuesById: (codeListId: number) => Promise<IGetResult<Array<ICodeListValue>>>;
     /** Gets the form configuration by id. */
@@ -154,7 +154,7 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: "Could not fetch the form configuration ids."};
     }
 
-    public async getCodeLists(): Promise<IGetResult<ICodeList>> {
+    public async getCodeLists(): Promise<IGetResult<Array<ICodeList>>> {
         const userSession = this.sessionService.currentSession;
 
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
@@ -165,8 +165,8 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success && response.payload) {
-            return { success: true, result: response.payload };
+        if (response.status === ResponseStatus.success) {
+            return { success: true, result: response.codeLists };
         }
 
         return { success: false, error: `There was an issue fetching the code lists.`};

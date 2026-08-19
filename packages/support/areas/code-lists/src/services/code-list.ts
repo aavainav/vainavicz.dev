@@ -21,8 +21,6 @@ export interface ICodeListService {
     getCodeList: (codeListId: number) => Promise<CodeListModel>;
     /** Gets the full collection of code lists. */
     getCodeLists: () => Promise<Array<ICodeList>>;
-    /** Saves the updated and/or new code list. */
-    saveCodeList: (codeList: ICodeList) => Promise<boolean>;
     /** Sets the code list for the current state. */
     setCodeList: (codeList: CodeListModel) => void;
 }
@@ -49,29 +47,29 @@ export class CodeListService implements ICodeListManager, ICodeListService {
             return this._codeList;
         }
 
-        const user = response.result;
-        this.users.set(userId, user);
-
-        this.createModel(user);
-
-        return this._user;
+        // TODO: If we get here, just return an empty model so the page loads. See if there is a better way.
+        return CodeListModel.create();
     }
 
-    async getCodeLists(): Promise<Array<IUser>> {
-        const response = await this.clientService.getUsers();
+    async getCodeLists(): Promise<Array<ICodeList>> {
+        if (this.codeLists.size > 0) {
+            return [...this.codeLists.values()];
+        }
+
+        const response = await this.clientService.getCodeLists();
 
         if (!response.success) {
-            throw new Error(`The following error occurred while fetching users: ${response.error}`);
+            throw new Error(`The following error occurred while fetching code lists: ${response.error}`);
         }
 
         if (!response.result) {
             return [];
         }
 
-        const users = response.result;
-        users.forEach(user => this.users.set(user.id, user));
+        const codeLists = response.result;
+        this.registerCodeLists(codeLists);
 
-        return users;
+        return [...this.codeLists.values()];
     }
 
     registerCodeLists(codeLists: Array<ICodeList>) {
@@ -80,35 +78,13 @@ export class CodeListService implements ICodeListManager, ICodeListService {
         });
     }
 
-    async saveCodeList(user: IUser): Promise<boolean> {
-        const response = await this.clientService.saveUser({
-            user: user,
-            sendEthosTemporaryPassword: false
-        });
-
-        return response.success;
+    setCodeList(codeList: CodeListModel) {
+        (<Mutable<CodeListModel>>this._codeList) = codeList;
     }
 
-    setCodeList(user: UserModel) {
-        (<Mutable<UserModel>>this._user) = user;
-    }
+    private createModel(codeList: ICodeList): void {
+        (<Mutable<CodeListModel>>this._codeList) = CodeListModel.create({ 
 
-    private createModel(user: IUser): void {
-        (<Mutable<UserModel>>this._user) = UserModel.create({ 
-            additionalInfo: user.additionalInfo,
-            agencies: user.agencies,
-            badgeId: user.badgeId,
-            disabled: user.disabled,
-            email: user.email,
-            externalUserId: user.externalUserId,
-            firstName: user.firstName,
-            fullName: user.fullName,
-            lastName: user.lastName,
-            officerId: user.officerId,
-            phone: user.phone,
-            roles: user.roles,
-            status: user.status,
-            userName: user.userName
         });
     }
 }

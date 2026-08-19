@@ -7,9 +7,9 @@ import { useService } from "@common/react";
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
+import { UserDetails } from "./user-details";
 import { UserModel } from "../../models";
 import { IUserService } from "../../services";
-import { UserDetails } from "./user-details";
 
 type IUserLoaderParams = {
     /** The user id part of the url. */
@@ -74,7 +74,7 @@ export default function UserLoader(): React.JSX.Element {
                 }
             } catch (error) {
                 if (isMounted) {
-                    setErrorMessage(`There was an issue preparing the tab models: ${error}`);
+                    setErrorMessage(`There was an issue preparing the user model: ${error}`);
                 }
             } finally {
                 if (isMounted) {

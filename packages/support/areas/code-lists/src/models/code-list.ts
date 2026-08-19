@@ -24,7 +24,7 @@ export class CodeListModel extends Model<ICodeList> implements ICodeListModel {
         };
     }
 
-    static create(options: ICreateCodeListOptions): CodeListModel {
+    static create(options?: ICreateCodeListOptions): CodeListModel {
         return new CodeListModel({
             id: crypto.randomUUID()
         });
