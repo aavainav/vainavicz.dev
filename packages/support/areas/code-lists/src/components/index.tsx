@@ -47,7 +47,7 @@ export default function CodeLists(): React.JSX.Element {
                 <CPageContent>
                     <CGrid>
                         <CGrid.Row>
-                            <CTable id="users-data-table" table={table}></CTable>
+                            <CTable id="code-lists-data-table" table={table}></CTable>
                         </CGrid.Row>
                     </CGrid>
                 </CPageContent>

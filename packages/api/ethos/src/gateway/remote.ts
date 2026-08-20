@@ -88,7 +88,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<IGetAgenciesListResponse>({
             requireAuthentication: true,
             method: "POST",
-            url: `${this.url}/Agency/GetAgenciesList`,
+            // It is called GetAgencyList in ethos. I prefer GetAgenciesList.
+            url: `${this.url}/Agency/GetAgencyList`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },

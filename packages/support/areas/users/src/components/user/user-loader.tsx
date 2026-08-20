@@ -21,7 +21,7 @@ const userLoaderParamsSchema = zod.object({
 });
 
 /** Defines the component that handles fetching the user details, whether from cache or the server. */
-export default function UserLoader(): React.JSX.Element {
+export const UserLoader = (): React.JSX.Element => {
     const { userId } = useParams<IUserLoaderParams>();
 
     const isNewUser = !userId || userId === "new";

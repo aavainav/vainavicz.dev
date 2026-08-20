@@ -61,7 +61,7 @@ export interface IWorkbenchConfiguration {
     registerRoute(route: IWorkbenchRoute): void;
     /**
      * Registers a child route for the specified parent route. The name is the id of the parent route. 
-     * For example, the `workbench` route is register with the id of `id: "workbench"`. Then when registering a child route you would pass in `workbench` as the name.
+     * For example, the `workbench` route is registered with the id of `id: "workbench"`. Then when registering a child route you would pass in `workbench` as the name.
      */
     registerChildRoute(name: string, route: IWorkbenchRoute): void;
     /** Registers a client type and factory. */
@@ -135,7 +135,7 @@ export class WorkbenchModule implements IModule {
         routerService.createRouter();
 
         // Programmatically wrap the workbench app component with the following two elements:
-        // 1. <ServicesContext.Provider> - This element allows for DI for the workbench. 
+        // 1. <ServicesContext.Provider> - This context allows for the services to be injected into the workbench. 
         // 2. <RouterProvider> - The router needs to wrap <Workbench> component, but also be a child of <ServicesContext.Provider>. It needs to be a child of 
         // <ServicesContext.Provider> so that services can be used with routing as well.
         const router = createElement(RouterProvider, { router: routerService.router });

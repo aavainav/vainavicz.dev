@@ -24,6 +24,14 @@ export class CodeListModel extends Model<ICodeList> implements ICodeListModel {
         };
     }
 
+    /** Gets a copy of the current instance of the code list model. */
+    public copy(changes?: Partial<CodeListModel>): CodeListModel {
+        return CodeListModel.create({
+            ...this,
+            ...changes
+        });
+    }
+
     static create(options?: ICreateCodeListOptions): CodeListModel {
         return new CodeListModel({
             id: crypto.randomUUID()

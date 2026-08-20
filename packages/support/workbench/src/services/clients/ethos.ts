@@ -23,6 +23,8 @@ export const IEthosClientService = createService<IEthosClientService>("workbench
 export interface IEthosClientService {
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
+    /** Gets the list of agencies. */
+    getAgenciesList: () => Promise<IGetResult<Array<IAgency>>>;
     /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
     getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
     /** Gets a collection of code lists. */
@@ -111,6 +113,24 @@ export class EthosClientService implements IEthosClientService {
 
         // The base ethos details are not required to get the agencies list.
         const response =  await this.clientService.getAgencies({
+            userId: 0,
+            applicationId: 0,
+            agencyOri: "",
+            payload: undefined
+        });
+
+        if (response.status === ResponseStatus.error) {
+            // Even though there is an error we will still return an empty list.
+            // TODO: log the error message somewhere?
+            return { success: true, result: [] };
+        }
+
+        return { success: true, result: response.agencies };
+    }
+
+    public async getAgenciesList(): Promise<IGetResult<Array<IAgency>>> {
+        // The base ethos details are not required to get the agencies list.
+        const response =  await this.clientService.getAgenciesList({
             userId: 0,
             applicationId: 0,
             agencyOri: "",

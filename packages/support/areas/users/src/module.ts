@@ -28,7 +28,7 @@ export class UserModule implements IModule {
             }
         });
 
-        const userLoaderComponent = () => import("./components/user/user-loader").then(module => ({ Component: module.default }));
+        const userLoaderComponent = () => import("./components/user/user-loader").then(module => ({ Component: module.UserLoader }));
         workbench.registerChildRoute("workbench", { path: "/user/new", lazy: userLoaderComponent });
         workbench.registerChildRoute("workbench", { path: "/user/:userId", lazy: userLoaderComponent });
     }

@@ -31,7 +31,7 @@ export interface IGetAgenciesResponse extends IEthosResponse<any> {
  * Defines the get agencies list response. The difference between getAgencies and getAgenciesList is that 
  * getAgenciesList will return the full model, where as getAgencies will just return a name/ori pair.
  */
-export interface IGetAgenciesListResponse {
+export interface IGetAgenciesListResponse extends IEthosResponse<any> {
     readonly agencies: Array<IAgency>;
 }
 

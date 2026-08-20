@@ -71,7 +71,7 @@ export class ReactModule implements IModule {
         });
     }
 
-    async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
+    async configure({ next }: IModuleConfigurator): Promise<void> {
         if (!document.getElementById("root")) {
             throw new Error(`An element with the id of 'root' must be defined in order for the react app to render.`)
         }

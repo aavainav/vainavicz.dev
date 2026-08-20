@@ -27,5 +27,9 @@ export class AgencyModule implements IModule {
                 }
             }
         });
+
+        const agencyLoaderComponent = () => import("./components/agency").then(module => ({ Component: module.AgencyLoader }));
+        workbench.registerChildRoute("workbench", { path: "/agency/new", lazy: agencyLoaderComponent });
+        workbench.registerChildRoute("workbench", { path: "/agency/:agencyOri", lazy: agencyLoaderComponent });
     }
 }
