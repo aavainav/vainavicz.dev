@@ -1,7 +1,7 @@
 import { createClient, IRequestClientOptions, ClientFactory, RequestClient } from "@api/core";
 import { Singleton } from "@shrub/core";
 
-import { IGetAgenciesResponse } from "../models/agency";
+import { IGetAgenciesListResponse, IGetAgenciesResponse, IGetUserAgenciesRequest, IGetUserAgenciesResponse } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetCodeListsResponse, IGetCodeListValuesByIdRequest, IGetCodeListValuesByIdResponse } from "../models/code-list";
 import { IGetAssignedFormConfigurationsUpdateQueryParameters, IGetAssignedFormConfigurationsUpdateResponse, IGetFormConfigurationResponse } from "../models/form-configuration";
@@ -26,6 +26,8 @@ export interface IEthosRemoteGatewayClient {
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
+    /** Gets a list of agencies. */
+    getAgenciesList: (request: IEthosRequest<any>) => Promise<IGetAgenciesListResponse>;
     /** Gets the assigned form configurations for the user and the agency they are logged into. */
     getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>;
     /** Gets a collection of code lists. */
@@ -42,6 +44,8 @@ export interface IEthosRemoteGatewayClient {
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
     /** Gets a collection of users. */
     getUsers: (request: IGetUsersRequest) => Promise<IGetUsersResponse>;
+    /** Gets a list of agencies based on the users linked agency oris. */
+    getUserAgencies: (request: IGetUserAgenciesRequest) => Promise<IGetUserAgenciesResponse>;
     /** Gets the user view details. */
     getUserView: (request: IGetUserViewRequest) => Promise<IGetUserViewResponse>;
     /** Login to the ethos system. */
@@ -74,6 +78,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: false,
             method: "POST",
             url: `${this.url}/Agency/GetAgencies`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getAgenciesList(request: IEthosRequest<any>): Promise<IGetAgenciesListResponse> {
+        return this.invokeRequest<IGetAgenciesListResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/Agency/GetAgenciesList`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },
@@ -167,6 +182,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/User/GetUsers`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getUserAgencies(request: IGetUserAgenciesRequest): Promise<IGetUserAgenciesResponse> {
+        return this.invokeRequest<IGetUserAgenciesResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/Agency/GetUserAgencies`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },

@@ -2,6 +2,7 @@ import cloneDeep from "lodash.clonedeep";
 import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
+import { useState } from "react";
 import { IModalService } from "./modal";
 import { createService, Transient } from "@shrub/core";
 
@@ -91,11 +92,11 @@ export class FormService implements IFormService {
         let snapshot: TData | undefined;
         let closing: Promise<boolean> | undefined;
 
-        const state: IEditableFormState = {
+        const [state, setState] = useState<IEditableFormState>({
             hasPendingChanges: false,
             isDisposed: false,
             isSaving: false
-        };
+        });
 
         const checkForPendingChanges = () => {
             state.hasPendingChanges = snapshot !== undefined && !isEqualWith(options.data, snapshot, compare);
@@ -136,10 +137,10 @@ export class FormService implements IFormService {
                 return false;
             }
 
-            state.isSaving = true;
+            setState(prev => ({ ...prev, isSaving: true }));
 
             const result = await options.save(options.data);
-            state.isSaving = false;
+            setState(prev => ({ ...prev, isSaving: false }));
 
             if (result !== false) {
                 state.hasPendingChanges = false;

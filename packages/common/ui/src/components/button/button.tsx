@@ -1,9 +1,9 @@
 import * as React from "react";
 import { buildClasses } from "../../utils/class-names";
 
-export type ButtonSize = "lg" | "normal" | "sm";
-export type ButtonType = "button" | "reset" | "submit" | undefined;
-export type ButtonVariant = 
+export type CButtonSize = "lg" | "normal" | "sm";
+export type CButtonType = "button" | "reset" | "submit" | undefined;
+export type CButtonVariant = 
     "primary" | 
     "secondary" | 
     "success" | 
@@ -29,11 +29,11 @@ interface ICButtonProps {
     /** An indicator to use a block style button. A block button will fill the width of it's container; default to false. */
     readonly block?: boolean;
     /** The type of the button. */
-    readonly type: ButtonType;
+    readonly type: CButtonType;
     /** The variant of the button. */
-    readonly variant: ButtonVariant | string;
+    readonly variant: CButtonVariant | string;
     /** The size of the button. */
-    readonly size?: ButtonSize | string;
+    readonly size?: CButtonSize | string;
     /** The link URL for the button (if it's a link). */
     readonly link?: string;
     /** Whether the button is disabled; default to false. */
