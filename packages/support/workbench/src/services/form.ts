@@ -2,13 +2,17 @@ import cloneDeep from "lodash.clonedeep";
 import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
-import { useState } from "react";
 import { IEvent, EventEmitter } from "@common/event-emitter";
 import { createService, Transient } from "@shrub/core";
 
 import { IModalService } from "./modal";
 
 export const IFormService = createService<IFormService>("workbench-form-service");
+
+/** A callback invoked when an editable form's data or state changes. */
+export type EditableFormListener = () => void;
+/** Unsubscribes a previously registered EditableFormListener. */
+export type EditableFormUnsubscribe = () => void;
 
 /** Provides functionality for monitoring changes, editing, and saving data on a form. */
 export interface IEditableForm<TData extends object, TResult> {
@@ -24,12 +28,16 @@ export interface IEditableForm<TData extends object, TResult> {
     close(navigateTo?: string, discardChanges?: boolean): Promise<boolean>;
     /** Disposes the form and detaches routing hooks and data watchers. */
     dispose(): void;
+    /** Returns the current data snapshot. */
+    getSnapshot(): TData;
     /** Saves current changes to the form data and optionally navigates to the specified route if successful. */
     saveChanges(navigateTo?: string | ((result: TResult) => string)): Promise<boolean>;
+    /** Subscribes to data/state changes. Returns an unsubscribe function. */
+    subscribe(callback: EditableFormListener): EditableFormUnsubscribe;
     /** Manually enables change tracking when disableChangeTracking was true while creating the editable form. */
     trackChanges(): void;
-    /** Updates the underlying form data reference and recalculates pending changes. */
-    updateData(data: TData): void;
+    /** Merges a partial update (or applies an updater function) into the form data and notifies listeners. */
+    update(partial: Partial<TData> | ((data: TData) => TData)): void;
 }
 
 /** Defines options for creating an editable form. */
@@ -38,8 +46,8 @@ export interface IEditableFormOptions<TData extends object, TResult> {
     readonly data: TData;
     /** If true the form will need to be disposed manually; otherwise, onBeforeMount will be hooked and the form disposed automatically. */
     readonly disableAutoDispose?: boolean;
-    /** 
-     * True to disable change tracking when creating the editable form. This is useful when the UI sets/modifies the data when mounting and those changes should be ignored. 
+    /**
+     * True to disable change tracking when creating the editable form. This is useful when the UI sets/modifies the data when mounting and those changes should be ignored.
      * Change tracking can then be enabled by invoking 'trackChanges' on the editable form.
      */
     readonly disableChangeTracking?: boolean;
@@ -72,7 +80,7 @@ function compare(lhs: any, rhs: any): boolean | undefined {
                     compare);
             }
         }
-        
+
         // allow for boolean falsy (i.e. boolean false and undefined should be equal)
         // this is to handle instances when a false value is omitted from an object
         if (typeof lhs === "boolean" && typeof rhs === "undefined") {
@@ -94,19 +102,33 @@ export class FormService implements IFormService {
     }
 
     createEditableForm<TData extends object, TResult>(options: IEditableFormOptions<TData, TResult>): IEditableForm<TData, TResult> {
+        let data = cloneDeep(options.data);
         let snapshot: TData | undefined;
         let closing: Promise<boolean> | undefined;
 
         const editableFormChanged = new EventEmitter<void>();
 
-        const [state, setState] = useState<IEditableFormState>({
+        const state: IEditableFormState = {
             hasPendingChanges: false,
             isDisposed: false,
             isSaving: false
-        });
+        };
 
         const checkForPendingChanges = () => {
-            state.hasPendingChanges = snapshot !== undefined && !isEqualWith(options.data, snapshot, compare);
+            state.hasPendingChanges = snapshot !== undefined && !isEqualWith(data, snapshot, compare);
+        };
+
+        const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
+            if (state.isDisposed) {
+                return;
+            }
+
+            data = typeof partial === "function"
+                ? (partial as (current: TData) => TData)(data)
+                : { ...data, ...partial };
+
+            checkForPendingChanges();
+            editableFormChanged.emit();
         };
 
         const close = (navigateTo?: string, discardChanges?: boolean) => closing = closing || new Promise(async resolve => {
@@ -139,37 +161,39 @@ export class FormService implements IFormService {
             }
         };
 
-        const saveChanges = async (navigateTo?: string | ((result: TResult | boolean) => string)) => {
-            if (options.validate && !options.validate(options.data)) {
-                updateData(snapshot!);
+        const saveChanges = async (navigateTo?: string | ((result: TResult | boolean) => string)): Promise<boolean> => {
+            if (options.validate && !options.validate(data)) {
                 return false;
             }
 
-            setState(prev => ({ ...prev, isSaving: true }));
+            state.isSaving = true;
+            editableFormChanged.emit();
 
-            const result = await options.save(options.data);
-            setState(prev => ({ ...prev, isSaving: false }));
+            const result = await options.save(data);
+            state.isSaving = false;
 
             if (result !== false) {
                 state.hasPendingChanges = false;
-                snapshot = cloneDeep(options.data);
+                snapshot = cloneDeep(data);
             }
 
-            updateData(snapshot!);
+            editableFormChanged.emit();
 
             return result !== false;
         };
 
-        const updateData = (newData: TData): void => {
-            options = { ...options, data: newData };
+        const trackChanges = (): void => {
+            snapshot = cloneDeep(data);
+            
             checkForPendingChanges();
-
             editableFormChanged.emit();
         };
 
-        const trackChanges = (): void => {
-            snapshot = cloneDeep(options.data);
-            checkForPendingChanges();
+        const getSnapshot = (): TData => data;
+
+        const subscribe = (callback: EditableFormListener): EditableFormUnsubscribe => {
+            const subscription = editableFormChanged.event(callback);
+            return () => subscription.remove();
         };
 
         if (!options.disableChangeTracking) {
@@ -177,15 +201,17 @@ export class FormService implements IFormService {
         }
 
         return {
-            get data() { return options.data; },
+            get data() { return data; },
             get hasPendingChanges() { return state.hasPendingChanges; },
             get isSaving() { return state.isSaving; },
             get onEditableFormChanged() { return editableFormChanged.event; },
             close,
             dispose,
+            getSnapshot,
             saveChanges,
+            subscribe,
             trackChanges,
-            updateData
+            update,
         };
     }
 }

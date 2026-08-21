@@ -13,9 +13,9 @@ export interface IAgencyService {
     readonly agency: AgencyModel;
     /** Add an agency. */
     addAgency: (agency: IAgency) => Promise<IAddAgencyResult>;
-    /** Gets the code list from the provided agency ori. */
+    /** Gets the agency details from the provided agency ori. */
     getAgency: (agencyOri: string) => Promise<AgencyModel>;
-    /** Gets the full collection of code lists. */
+    /** Gets the full collection of agencies. */
     getAgencies: () => Promise<Array<IAgency>>;
     /** Sets the code list for the current state. */
     setAgency: (codeList: AgencyModel) => void;
