@@ -1,6 +1,6 @@
 import { IAdditionalInfo } from "./additional-info";
-import { IEthosRequest } from "./request";
-import { IEthosResponse } from "./response";
+import { IEthosFlatRequest } from "./request";
+import { IEthosEmptyResponse, IEthosFlatResponse, IEthosResponse } from "./response";
 
 /** Defines the model of an agency. */
 export interface IAgency {
@@ -18,30 +18,44 @@ export interface IAgency {
     readonly zip: string;
 }
 
-/** Defines the add agency request model. */
-export interface IAddAgencyRequest extends IEthosRequest<any> {
+/** Defines the add agency request. */
+export type IAddAgencyRequest = IEthosFlatRequest<IAddAgencyRequestPayload>;
+/** Defines the add agency response model. */
+export type IAddAgencyResponse = IEthosEmptyResponse;
+
+/** Defines the add agency payload model. */
+export interface IAddAgencyRequestPayload {
     /** The agency to add. */
     readonly model: IAgency;
     readonly correlationId?: string;
 }
 
-/** Defines the add agency response model. */
-export interface IAddAgencyResponse extends IEthosResponse<any> { }
+/** Defines the add agency request. */
+export type IGetUserAgenciesRequest = IEthosFlatRequest<IGetUserAgenciesRequestPayload>;
 
-export interface IGetUserAgenciesRequest extends IEthosRequest<any> {
+/** Defines the get user agencies request payload model. */
+export interface IGetUserAgenciesRequestPayload {
     readonly oris: Array<string>;
 }
 
-/** Defines the get agencies response model. */
-export interface IGetAgenciesResponse extends IEthosResponse<any> {
+/** Defines the get agencies response. */
+export type IGetAgenciesResponse = IEthosFlatResponse<IGetAgenciesResponsePayload>;
+
+/** Defines the get agencies response payload model. */
+export interface IGetAgenciesResponsePayload extends IEthosResponse<any> {
     readonly agencies: Array<Pick<IAgency, "name" | "ori">>;
 }
 
 /**
- * Defines the get agencies list response. The difference between getAgencies and getAgenciesList is that 
+ * Defines the get agencies list response model.
+ * 
+ * The difference between `getAgencies` and `getAgenciesList` is that 
  * getAgenciesList will return the full model, where as getAgencies will just return a name/ori pair.
  */
-export interface IGetAgenciesListResponse extends IEthosResponse<any> {
+export type IGetAgenciesListResponse = IEthosFlatResponse<IGetAgenciesListResponsePayload>;
+
+/** Defines the get agencies list response payload model. */
+export interface IGetAgenciesListResponsePayload extends IEthosResponse<any> {
     readonly agencies: Array<IAgency>;
 }
 

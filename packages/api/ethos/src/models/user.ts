@@ -1,7 +1,7 @@
 import { IAdditionalInfo } from "./additional-info";
 import { IAgency } from "./agency";
-import { IEthosRequest } from "./request";
-import { IEthosResponse } from "./response";
+import { IEthosFlatRequest } from "./request";
+import { IEthosFlatResponse } from "./response";
 import { IRole } from "./role";
 
 /** The status of the user. */
@@ -30,25 +30,39 @@ export interface IUser {
     readonly userName: string;
 }
 
-export interface IGetUsersRequest extends IEthosRequest<any> {
+/** Defines the get users request model. */
+export type IGetUsersRequest = IEthosFlatRequest<IGetUsersRequestPayload>;
+/** Defines the get users request payload model. */
+export interface IGetUsersRequestPayload {
     readonly agencyOriFilter?: string;
     readonly userOnly: boolean;
 }
 
-export interface IGetUsersResponse extends IEthosResponse<any> {
+/** Defines the get users response model. */
+export type IGetUsersResponse = IEthosFlatResponse<IGetUsersRequestPayload>;
+/** Defines the get users response payload model. */
+export interface IGetUsersResponsePayload {
     readonly users: Array<IUser>;
 }
 
-export interface IGetUserViewRequest extends IEthosRequest<any> {
+/** Defines the get user view request model. */
+export type IGetUserViewRequest = IEthosFlatRequest<IGetUserViewRequestPayload>;
+/** Defines the get user view request payload model. */
+export interface IGetUserViewRequestPayload {
     readonly userViewId: number;
 }
 
-export interface IGetUserViewResponse extends IEthosResponse<any> {
+/** Defines the get user view response model. */
+export type IGetUserViewResponse = IEthosFlatRequest<IGetUserViewResponsePayload>;
+/** Defines the get user view response payload model. */
+export interface IGetUserViewResponsePayload {
     readonly user: IUser;
 }
 
-/** Defines the model for saving the user details. */
-export interface ISaveUserRequest extends IEthosRequest<any> {
+/** Defines the saving the user details request model. */
+export type ISaveUserRequest = IEthosFlatRequest<ISaveUserRequestPayload>;
+/** Defines the saving the user details request payload model. */
+export interface ISaveUserRequestPayload {
     readonly user: IUser;
     readonly sendEthosTemporaryPassword: boolean;
 }

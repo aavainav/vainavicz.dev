@@ -39,18 +39,25 @@ export enum ResponseStatus {
     operationFailed = 4
 }
 
+/** Defines the generic response error model. */
 export interface IResponseError {
     readonly level: ResponseErrorLevel;
     readonly errorDescription: string;
     readonly errorVariables?: IResponseErrorVariables;
 }
 
+/** Defines any response error variables. */
 export interface IResponseErrorVariables {
     readonly errorVariables: { 
         readonly [key: string]: string;
         readonly accountLockoutTimeInMinutes: string; 
     }
 }
+
+/** Defines the Ethos API response where a payload is not expected. */
+export type IEthosEmptyResponse = Pick<IEthosResponse<any>, "status" | "errors">;
+/** Defines the Ethos API response where the payload is flattened and not set under the payload property. */
+export type IEthosFlatResponse<TPayload> = Pick<IEthosResponse<any>, "status" | "errors"> & TPayload;
 
 /** The structure of an Ethos API response. */
 export interface IEthosResponse<TPayload> {

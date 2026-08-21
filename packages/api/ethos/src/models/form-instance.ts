@@ -3,8 +3,8 @@ import { IAttachment } from "./attachment";
 import { ReportStatus } from "./report-status";
 import { IUser } from "./user";
 
-/** The get form instance request model. */
-export interface IGetFormInstanceRequest {
+/** The get form instance request payload model. */
+export interface IGetFormInstanceRequestPayload {
     readonly id?: number;
     readonly formId?: number;
     readonly includeAttachments: boolean;
@@ -12,8 +12,8 @@ export interface IGetFormInstanceRequest {
     readonly formUniqueIdentifier?: string;
 }
 
-/** The get form instance response model. */
-export interface IGetFormInstanceResponse {
+/** The get form instance response payload model. */
+export interface IGetFormInstanceResponsePayload {
     /** A collection of attachments for the report. */
     readonly attachments: Array<IAttachment>;
     /** The form instance. */

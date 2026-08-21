@@ -1,5 +1,5 @@
-/** Defines the get report history request model. */
-export interface IGetReportHistoryRequest {
+/** Defines the get report history request payload model. */
+export interface IGetReportHistoryRequestPayload {
     readonly formInstanceId: number;
     readonly externalInstanceId?: string;
     readonly userId?: number;
@@ -9,8 +9,8 @@ export interface IGetReportHistoryRequest {
     readonly showErrors: boolean;
 }
 
-/** Defines the get report history response model. */
-export interface IGetReportHistoryResponse {
+/** Defines the get report history response payload model. */
+export interface IGetReportHistoryResponsePayload {
     /** The total count of history logs. */
     readonly totalCount: number;
     /** A collection of report history logs. */

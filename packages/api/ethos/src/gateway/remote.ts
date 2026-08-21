@@ -10,16 +10,20 @@ import {
     IGetUserAgenciesResponse 
 } from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
-import { IGetCodeListsResponse, IGetCodeListValuesByIdRequest, IGetCodeListValuesByIdResponse } from "../models/code-list";
-import { IGetAssignedFormConfigurationsUpdateQueryParameters, IGetAssignedFormConfigurationsUpdateResponse, IGetFormConfigurationResponse } from "../models/form-configuration";
-import { IGetFormInstanceRequest, IGetFormInstanceResponse, IRebuildReportSearchIndexQueryParameters } from "../models/form-instance";
+import { IGetCodeListsResponsePayload, IGetCodeListValuesByIdRequest, IGetCodeListValuesByIdResponse } from "../models/code-list";
+import { 
+    IGetAssignedFormConfigurationsUpdateQueryParameters, 
+    IGetAssignedFormConfigurationsUpdateResponsePayload, 
+    IGetFormConfigurationResponsePayload
+} from "../models/form-configuration";
+import { IGetFormInstanceRequestPayload, IGetFormInstanceResponsePayload, IRebuildReportSearchIndexQueryParameters } from "../models/form-instance";
 import { IGetIndexedDbDataRequest, IGetIndexedDbDataResponse } from "../models/indexed-db-data";
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
-import { IGetReportHistoryRequest, IReportHistory } from "../models/report-history";
+import { IGetReportHistoryRequestPayload, IReportHistory } from "../models/report-history";
 import { IEthosRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
-import { IFindAReportSearchRequest, IFindAReportSearchResponse } from "../models/search";
+import { IFindAReportSearchRequestPayload, IFindAReportSearchResponsePayload } from "../models/search";
 import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse, ISaveUserRequest, ISaveUserResponse } from "../models/user";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
@@ -32,25 +36,25 @@ export interface IEthosRemoteGatewayClient {
     /** Add an agency to ethos. */
     addAgency: (request: IAddAgencyRequest) => Promise<IAddAgencyResponse>;
     /** Find a report in the ethos system. */
-    findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
+    findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequestPayload>) => Promise<IEthosResponse<IFindAReportSearchResponsePayload>>;
     /** Gets a list of agency name/ori pairs. */
     getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
     /** Gets a list of agencies. */
     getAgenciesList: (request: IEthosRequest<any>) => Promise<IGetAgenciesListResponse>;
     /** Gets the assigned form configurations for the user and the agency they are logged into. */
-    getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>;
+    getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponsePayload>>;
     /** Gets a collection of code lists. */
-    getCodeLists: () => Promise<IEthosResponse<IGetCodeListsResponse>>;
+    getCodeLists: () => Promise<IEthosResponse<IGetCodeListsResponsePayload>>;
     /** Gets the code list value from the provided code list id. */
     getCodeListValuesById: (request: IGetCodeListValuesByIdRequest) => Promise<IGetCodeListValuesByIdResponse>;
     /** Gets the specified form configuration by the provided configuration id. */
-    getFormConfiguration: (request: IEthosRequest<number>) => Promise<IEthosResponse<IGetFormConfigurationResponse>>;
+    getFormConfiguration: (request: IEthosRequest<number>) => Promise<IEthosResponse<IGetFormConfigurationResponsePayload>>;
     /** Search for a report based on the provided query. */
-    getFormInstance: (request: IEthosRequest<IGetFormInstanceRequest>) => Promise<IEthosResponse<IGetFormInstanceResponse>>;
+    getFormInstance: (request: IEthosRequest<IGetFormInstanceRequestPayload>) => Promise<IEthosResponse<IGetFormInstanceResponsePayload>>;
     /** Gets the indexed db data for the specified user. */
     getIndexedDbData: (request: IGetIndexedDbDataRequest) => Promise<IGetIndexedDbDataResponse>;
     /** Get the specified report history. */
-    getReportHistory: (request: IEthosRequest<IGetReportHistoryRequest>) => Promise<IEthosResponse<Array<IReportHistory>>>;
+    getReportHistory: (request: IEthosRequest<IGetReportHistoryRequestPayload>) => Promise<IEthosResponse<Array<IReportHistory>>>;
     /** Gets a collection of users. */
     getUsers: (request: IGetUsersRequest) => Promise<IGetUsersResponse>;
     /** Gets a list of agencies based on the users linked agency oris. */
@@ -82,8 +86,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async findAReportSearch(request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
-        return this.invokeRequest<IEthosResponse<IFindAReportSearchResponse>>({
+    async findAReportSearch(request: IEthosRequest<IFindAReportSearchRequestPayload>): Promise<IEthosResponse<IFindAReportSearchResponsePayload>> {
+        return this.invokeRequest<IEthosResponse<IFindAReportSearchResponsePayload>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Search/FindAReportSearch`,
@@ -116,14 +120,14 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getAssignedConfigurationsUpdate(query: IGetAssignedFormConfigurationsUpdateQueryParameters): Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>> {
+    async getAssignedConfigurationsUpdate(query: IGetAssignedFormConfigurationsUpdateQueryParameters): Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponsePayload>> {
         const params = new URLSearchParams({
             userId: String(query.userId),
             agencyOri: String(query.agencyOri),
             filterRoleAgency: String(query.filterRoleAgency),
         });
         
-        return this.invokeRequest<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponse>>({
+        return this.invokeRequest<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponsePayload>>({
             requireAuthentication: true,
             method: "GET",
             url: `${this.url}/FormConfiguration/GetAssignedConfigurationsUpdate?${params.toString()}`,
@@ -132,8 +136,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getCodeLists(): Promise<IEthosResponse<IGetCodeListsResponse>> {
-        return this.invokeRequest<IEthosResponse<IGetCodeListsResponse>>({
+    async getCodeLists(): Promise<IEthosResponse<IGetCodeListsResponsePayload>> {
+        return this.invokeRequest<IEthosResponse<IGetCodeListsResponsePayload>>({
             requireAuthentication: true,
             method: "GET",
             url: `${this.url}/CodeList`,
@@ -153,8 +157,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getFormConfiguration(request: IEthosRequest<number>): Promise<IEthosResponse<IGetFormConfigurationResponse>> {
-        return this.invokeRequest<IEthosResponse<IGetFormConfigurationResponse>>({
+    async getFormConfiguration(request: IEthosRequest<number>): Promise<IEthosResponse<IGetFormConfigurationResponsePayload>> {
+        return this.invokeRequest<IEthosResponse<IGetFormConfigurationResponsePayload>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/FormConfiguration/GetFormConfiguration`,
@@ -164,8 +168,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getFormInstance(request: IEthosRequest<IGetFormInstanceRequest>): Promise<IEthosResponse<IGetFormInstanceResponse>> {
-        return this.invokeRequest<IEthosResponse<IGetFormInstanceResponse>>({
+    async getFormInstance(request: IEthosRequest<IGetFormInstanceRequestPayload>): Promise<IEthosResponse<IGetFormInstanceResponsePayload>> {
+        return this.invokeRequest<IEthosResponse<IGetFormInstanceResponsePayload>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/FormInstance/GetFormInstance`,
@@ -187,7 +191,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getReportHistory(request: IEthosRequest<IGetReportHistoryRequest>): Promise<IEthosResponse<Array<IReportHistory>>> {
+    async getReportHistory(request: IEthosRequest<IGetReportHistoryRequestPayload>): Promise<IEthosResponse<Array<IReportHistory>>> {
         return this.invokeRequest<IEthosResponse<Array<IReportHistory>>>({
             requireAuthentication: true,
             method: "POST",

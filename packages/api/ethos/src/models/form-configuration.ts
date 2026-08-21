@@ -3,19 +3,22 @@ export interface IFormConfiguration {
     readonly data: string;
 }
 
+/** Defines the url query params for the get assigned form configurations update api. */
 export interface IGetAssignedFormConfigurationsUpdateQueryParameters {
     readonly userId: number;
     readonly agencyOri: string;
     readonly filterRoleAgency: boolean;
 }
 
-export interface IGetAssignedFormConfigurationsUpdateResponse {
+/** Defines the payload for the get assigned form configuration update response model. */
+export interface IGetAssignedFormConfigurationsUpdateResponsePayload {
     readonly configurationIds: Array<number>;
     readonly inactiveConfigurationIds: Array<number>;
     readonly lastUpdated: number;
 }
 
-export interface IGetFormConfigurationResponse {
+/** Defines the payload for the get form configurations response model. */
+export interface IGetFormConfigurationResponsePayload {
     readonly agencyOri: string;
     readonly clientVersion: string;
     readonly configurationFiles: Array<IFormConfiguration>;

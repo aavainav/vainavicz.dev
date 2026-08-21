@@ -1,4 +1,5 @@
-export interface IFindAReportSearchRequest {
+/** Defines the find a report search request payload model. */
+export interface IFindAReportSearchRequestPayload {
     /** The date of the incident. */
     readonly dateOfIncident?: string;
     /** The driver first name. */
@@ -19,13 +20,15 @@ export interface IFindAReportSearchRequest {
     readonly searchMode: "strict";
 }
 
-export interface IFindAReportSearchResponse {
+/** Defines the find a report search response payload model. */
+export interface IFindAReportSearchResponsePayload {
     /** The search results. */
     readonly data:Array<ISearchReport>;
     /** Indicates if there are more records available. */
     readonly hasMoreRecords: boolean;
 }
 
+/** Defines the model for a searched report. */
 export interface ISearchReport {
     /** The author of the report. */
     readonly author: string;

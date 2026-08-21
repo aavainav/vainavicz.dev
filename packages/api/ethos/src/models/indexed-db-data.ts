@@ -1,4 +1,4 @@
-import { IEthosRequest } from "./request";
+import { IEthosFlatRequest } from "./request";
 import { IEthosResponse } from "./response";
 
 export interface IIndexedDbData {
@@ -11,21 +11,18 @@ export interface IIndexedDbData {
     readonly installationId: string;
 }
 
-/** 
- * Defines the get indexed db data request model. 
- * 
- * This request extends the ethos base request model instead of setting the payload.
- * */
-export interface IGetIndexedDbDataRequest extends IEthosRequest<any> {
+/** Defines the get indexed db data request model. */
+export type IGetIndexedDbDataRequest = IEthosFlatRequest<IGetIndexedDbDataRequestPayload>;
+
+/** Defines the get indexed db data request payload model. */
+export interface IGetIndexedDbDataRequestPayload {
     readonly userIdQuery: number;
 }
 
-/** 
- * Defines the get indexed db data response model.
- * 
- * This response doesn't set the result in the payload field like other ethos responses, so we will
- * pick the `status` and `errors` fields from `IEthosResponse` and just return this interface.
- */
-export interface IGetIndexedDbDataResponse extends Pick<IEthosResponse<any>, "status" | "errors"> {
+/** Defines the get indexed db data response model. */
+export type IGetIndexedDbDataResponse = IEthosFlatRequest<IGetIndexedDbDataResponsePayload>;
+
+/** Defines the get indexed db data response payload model. */
+export interface IGetIndexedDbDataResponsePayload extends Pick<IEthosResponse<any>, "status" | "errors"> {
     readonly indexedDbData: Array<IIndexedDbData>;
 }

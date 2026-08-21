@@ -2,6 +2,7 @@ import { IAdditionalInfo } from "./additional-info";
 import { IAgency } from "./agency";
 import { IUser } from "./user";
 
+/** Defines the role model. */
 export interface IRole {
     readonly id: number;
     readonly additionalInfo: IAdditionalInfo;
