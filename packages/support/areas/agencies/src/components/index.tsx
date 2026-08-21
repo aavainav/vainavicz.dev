@@ -1,9 +1,12 @@
 import React from "react";
 import { IAgency } from "@api/ethos";
 import { useService } from "@common/react";
+import { INavigationService } from "@support/workbench";
 
+import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
 import { CGrid } from "@common/ui/dist/components/grid";
+import { CIcon } from "@common/ui/dist/components/icon";
 import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
@@ -13,6 +16,7 @@ import { IAgencyService } from "../services";
 
 export default function Agencies(): React.JSX.Element {
     const agencyService = useService<IAgencyService>(IAgencyService);
+    const navigationService = useService<INavigationService>(INavigationService);
 
     const columns: Array<TableColumn<IAgency>> = [{
         title: "Ori",
@@ -60,7 +64,17 @@ export default function Agencies(): React.JSX.Element {
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title="Agencies" subtitle="View or modify the following agencies." />
+                <CPageHeader title="Agencies" subtitle="View or modify the following agencies.">
+                    <CButton 
+                        id="page-header-add-agency__button" 
+                        type="button" 
+                        variant="secondary" 
+                        onClick={() => navigationService.navigateTo("/agency/new")}
+                    >
+                        <CIcon icon="plus-circle-dotted" size="sm" />
+                        <span className="ms-2">Add Agency</span>
+                    </CButton>
+                </CPageHeader>
                 <CPageContent>
                     <CGrid>
                         <CGrid.Row>

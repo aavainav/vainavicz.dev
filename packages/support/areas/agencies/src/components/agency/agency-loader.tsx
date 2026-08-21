@@ -82,7 +82,7 @@ export const AgencyLoader = (): React.JSX.Element => {
     if (isLoading) {
         return (
             <div className="d-flex border p-4 justify-content-center">
-                <CSpinner /><span className="d-flex align-items-center text-muted fst-italic ms-2">Preparing user data...</span>
+                <CSpinner /><span className="d-flex align-items-center text-muted fst-italic ms-2">Preparing agency data...</span>
             </div>
         );
     }

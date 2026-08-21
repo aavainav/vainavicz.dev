@@ -4,6 +4,7 @@ import { IEditableForm, IFormService } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
+import { CCard } from "@common/ui/dist/components/card";
 import { CContainer } from "@common/ui/dist/components/container";
 import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CFormInput } from "@common/ui/dist/components/form-input";
@@ -90,106 +91,109 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                     </CButton>
                 </CPageHeader>
                 <CPageContent>
-                    <CGrid>
-                        {!savedSuccessfully && currentError.length > 0 && (
-                            <CGrid.Row>
-                                <CAlert type="danger" dismissible>{currentError}</CAlert>
-                            </CGrid.Row>
-                        )}
-                        {savedSuccessfully && (
-                            <CGrid.Row>
-                                <CAlert type="success" dismissible>The user has been successfully saved.</CAlert>
-                            </CGrid.Row>
-                        )}
-                        <CGrid.Row>
-                            <CGrid.Column>
-                                <CFormControl label="Username" labelFor="user-details__username" feedback={currentUser.errors.userName} required>
-                                    <CFormInput 
-                                        id="user-details__username" 
-                                        invalid={currentUser.hasError("userName")}
-                                        value={currentUser.userName} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ userName: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column>
-                                <CFormControl label="Email Address" labelFor="user-details__email-address" feedback={currentUser.errors.email} required>
-                                    <CFormInput 
-                                        id="user-details__email" 
-                                        invalid={currentUser.hasError("email")}
-                                        value={currentUser.email} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ email: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                        </CGrid.Row>
-                        <CGrid.Row>
-                            <CGrid.Column>
-                                <CFormControl label="First Name" labelFor="user-details__first-name" feedback={currentUser.errors.firstName} required>
-                                    <CFormInput 
-                                        id="user-details__first-name" 
-                                        invalid={currentUser.hasError("firstName")}
-                                        value={currentUser.firstName} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ firstName: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column>
-                                <CFormControl label="Middle Name" labelFor="user-details__middle-name" feedback={currentUser.errors.middleName}>
-                                    <CFormInput 
-                                        id="user-details__middle-name" 
-                                        invalid={currentUser.hasError("middleName")}
-                                        value={currentUser.middleName} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ middleName: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column>
-                                <CFormControl label="Last Name" labelFor="user-details__last-name" feedback={currentUser.errors.lastName} required>
-                                    <CFormInput 
-                                        id="user-details__last-name" 
-                                        invalid={currentUser.hasError("lastName")}
-                                        value={currentUser.lastName} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ lastName: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column>
-                                <CFormControl label="Suffix" labelFor="user-details__suffix" feedback={currentUser.errors.suffix}>
-                                    <CFormInput 
-                                        id="user-details__suffix" 
-                                        invalid={currentUser.hasError("suffix")}
-                                        value={currentUser.suffix} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ suffix: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                        </CGrid.Row>
-                        <CGrid.Row>
-                            <CGrid.Column>
-                                <CFormControl label="Officer ID" labelFor="user-details__officer-id" feedback={currentUser.errors.officerId}>
-                                    <CFormInput 
-                                        id="user-details__officer-id" 
-                                        invalid={currentUser.hasError("officerId")}
-                                        value={currentUser.officerId} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ officerId: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column>
-                                <CFormControl label="Phone #" labelFor="user-details__phone-number" feedback={currentUser.errors.phone}>
-                                    <CFormInput 
-                                        id="user-details__phone-number" 
-                                        invalid={currentUser.hasError("phone")}
-                                        value={currentUser.phone} 
-                                        onChange={(newValue) => setCurrentUser(prev => prev.copy({ phone: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                            <CGrid.Column></CGrid.Column>
-                            <CGrid.Column></CGrid.Column>
-                        </CGrid.Row>
-                    </CGrid>
+                    {!savedSuccessfully && currentError.length > 0 && (
+                        <CAlert type="danger" dismissible>{currentError}</CAlert>
+                    )}
+                    {savedSuccessfully && (
+                        <CAlert type="success" dismissible>The user has been successfully saved.</CAlert>
+                    )}
+                    <CCard>
+                        <CCard.Header>
+                            <h5 className="m-0">User info</h5>
+                        </CCard.Header> 
+                        <CCard.Body>
+                            <CGrid>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="Username" labelFor="user-details__username" feedback={currentUser.errors.userName} required>
+                                            <CFormInput 
+                                                id="user-details__username" 
+                                                invalid={currentUser.hasError("userName")}
+                                                value={currentUser.userName} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ userName: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Email Address" labelFor="user-details__email-address" feedback={currentUser.errors.email} required>
+                                            <CFormInput 
+                                                id="user-details__email-address" 
+                                                invalid={currentUser.hasError("email")}
+                                                value={currentUser.email} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ email: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="First Name" labelFor="user-details__first-name" feedback={currentUser.errors.firstName} required>
+                                            <CFormInput 
+                                                id="user-details__first-name" 
+                                                invalid={currentUser.hasError("firstName")}
+                                                value={currentUser.firstName} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ firstName: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Middle Name" labelFor="user-details__middle-name" feedback={currentUser.errors.middleName}>
+                                            <CFormInput 
+                                                id="user-details__middle-name" 
+                                                invalid={currentUser.hasError("middleName")}
+                                                value={currentUser.middleName} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ middleName: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Last Name" labelFor="user-details__last-name" feedback={currentUser.errors.lastName} required>
+                                            <CFormInput 
+                                                id="user-details__last-name" 
+                                                invalid={currentUser.hasError("lastName")}
+                                                value={currentUser.lastName} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ lastName: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Suffix" labelFor="user-details__suffix" feedback={currentUser.errors.suffix}>
+                                            <CFormInput 
+                                                id="user-details__suffix" 
+                                                invalid={currentUser.hasError("suffix")}
+                                                value={currentUser.suffix} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ suffix: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="Officer ID" labelFor="user-details__officer-id" feedback={currentUser.errors.officerId}>
+                                            <CFormInput 
+                                                id="user-details__officer-id" 
+                                                invalid={currentUser.hasError("officerId")}
+                                                value={currentUser.officerId} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ officerId: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Phone #" labelFor="user-details__phone-number" feedback={currentUser.errors.phone}>
+                                            <CFormInput 
+                                                id="user-details__phone-number" 
+                                                invalid={currentUser.hasError("phone")}
+                                                value={currentUser.phone} 
+                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ phone: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column></CGrid.Column>
+                                    <CGrid.Column></CGrid.Column>
+                                </CGrid.Row>
+                            </CGrid>
+                            </CCard.Body>
+                    </CCard>
                 </CPageContent>
             </CPage>
         </CContainer>
