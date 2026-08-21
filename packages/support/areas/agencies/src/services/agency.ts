@@ -11,12 +11,20 @@ export const IAgencyService = createService<IAgencyService>("area-agency-service
 export interface IAgencyService {
     /** Gets the current code list model. */
     readonly agency: AgencyModel;
+    /** Add an agency. */
+    addAgency: (agency: IAgency) => Promise<IAddAgencyResult>;
     /** Gets the code list from the provided agency ori. */
     getAgency: (agencyOri: string) => Promise<AgencyModel>;
     /** Gets the full collection of code lists. */
     getAgencies: () => Promise<Array<IAgency>>;
     /** Sets the code list for the current state. */
     setAgency: (codeList: AgencyModel) => void;
+}
+
+/** Defines the result of attempting to add an agency to the ethos system. */
+export interface IAddAgencyResult {
+    readonly success: boolean;
+    readonly error?: string;
 }
 
 @Singleton
@@ -30,6 +38,10 @@ export class AgencyService implements IAgencyService {
 
     get agency(): AgencyModel {
         return this._agency;
+    }
+
+    addAgency(agency: IAgency): Promise<IAddAgencyResult> {
+        return this.clientService.addAgency(agency);
     }
 
     async getAgency(agencyOri: string): Promise<AgencyModel> {

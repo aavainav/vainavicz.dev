@@ -3,8 +3,10 @@ import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
 import { useState } from "react";
-import { IModalService } from "./modal";
+import { EventEmitter } from "@common/event-emitter";
 import { createService, Transient } from "@shrub/core";
+
+import { IModalService } from "./modal";
 
 export const IFormService = createService<IFormService>("workbench-form-service");
 
@@ -85,12 +87,15 @@ function compare(lhs: any, rhs: any): boolean | undefined {
 
 @Transient
 export class FormService implements IFormService {
-    constructor(@IModalService private readonly modalService: IModalService) {
+    constructor(
+        @IModalService private readonly modalService: IModalService) {
     }
 
     createEditableForm<TData extends object, TResult>(options: IEditableFormOptions<TData, TResult>): IEditableForm<TData, TResult> {
         let snapshot: TData | undefined;
         let closing: Promise<boolean> | undefined;
+
+        const changeEmitter = new EventEmitter<void>("form-changed", { });
 
         const [state, setState] = useState<IEditableFormState>({
             hasPendingChanges: false,
@@ -134,6 +139,7 @@ export class FormService implements IFormService {
 
         const saveChanges = async (navigateTo?: string | ((result: TResult | boolean) => string)) => {
             if (options.validate && !options.validate(options.data)) {
+                updateData(snapshot!);
                 return false;
             }
 
@@ -146,6 +152,8 @@ export class FormService implements IFormService {
                 state.hasPendingChanges = false;
                 snapshot = cloneDeep(options.data);
             }
+
+            updateData(snapshot!);
 
             return result !== false;
         };
@@ -165,13 +173,9 @@ export class FormService implements IFormService {
         }
 
         return {
-            data: options.data,
-            get hasPendingChanges() {
-                return state.hasPendingChanges;
-            },
-            get isSaving() {
-                return state.isSaving;
-            },
+            get data() { return options.data; },
+            get hasPendingChanges() { return state.hasPendingChanges; },
+            get isSaving() { return state.isSaving; },
             close,
             dispose,
             saveChanges,

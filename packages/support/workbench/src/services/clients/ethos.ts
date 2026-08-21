@@ -21,6 +21,8 @@ import { ISessionService } from "../session";
 export const IEthosClientService = createService<IEthosClientService>("workbench-ethos-client-service");
 
 export interface IEthosClientService {
+    /** Add an agency to the ethos system. */
+    addAgency: (agency: IAgency) => Promise<IAddResult>;
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
     /** Gets the list of agencies. */
@@ -53,6 +55,11 @@ export interface IEthosClientService {
     saveUser: (options: ISaveUserOptions) => Promise<IGetResult<IUser>>;
     /** Search for a report using a report identifier, e.g. a ticket number, violation number, collision number etc. */
     search: (options: ISearchOptions) => Promise<ISearchResult<Array<ISearchReport>>>;
+}
+
+export interface IAddResult {
+    readonly success: boolean;
+    readonly error?: string;
 }
 
 export interface IGetReportByIdentifierOptions {
@@ -103,6 +110,27 @@ export class EthosClientService implements IEthosClientService {
         @ICacheService private readonly cacheService: ICacheService,
         @IEthosRemoteGatewayClient private readonly clientService: IEthosRemoteGatewayClient,
         @ISessionService private readonly sessionService: ISessionService) {
+    }
+
+    public async addAgency(agency: IAgency): Promise<IAddResult> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.addAgency({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyOri: userSession.agencyOri,
+            model: agency
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success && response.payload) return { success: true };
+
+        return { success: false, error: `There was an issue adding the agency.`};
     }
 
     public async getAgencies(): Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>> {

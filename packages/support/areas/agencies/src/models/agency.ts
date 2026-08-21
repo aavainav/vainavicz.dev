@@ -3,45 +3,45 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IAgency {
     readonly id: string;
-    readonly address1?: string;
-    readonly address2?: string;
-    readonly city?: string;
+    readonly address1: string;
+    readonly address2: string;
+    readonly city: string;
     readonly name: string;
     readonly ori: string;
-    readonly state?: string;
+    readonly state: string;
     readonly zip: string;
 }
 
 export interface ICreateAgencyOptions {
     id?: string;
-    address1?: string;
-    address2?: string;
-    city?: string;
+    address1: string;
+    address2: string;
+    city: string;
     name: string;
     ori: string;
-    state?: string;
+    state: string;
     zip: string;
 }
 
 export interface IAgencyModel extends IModel<IAgency>, IAgency {
-    address1?: string;
-    address2?: string;
-    city?: string;
+    address1: string;
+    address2: string;
+    city: string;
     name: string;
     ori: string;
-    state?: string;
+    state: string;
     zip: string;
 
     getSnapshot(): IAgency;
 }
 
 export class AgencyModel extends Model<IAgency> implements IAgencyModel {
-    public address1?: string;
-    public address2?: string;
-    public city?: string;
+    public address1: string;
+    public address2: string;
+    public city: string;
     public name: string;
     public ori: string;
-    public state?: string;
+    public state: string;
     public zip: string;
 
     constructor(options: ICreateAgencyOptions) {

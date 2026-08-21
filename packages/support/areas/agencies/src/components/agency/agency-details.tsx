@@ -4,6 +4,7 @@ import { IEditableForm, IFormService } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
+import { CCard } from "@common/ui/dist/components/card";
 import { CContainer } from "@common/ui/dist/components/container";
 import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CFormInput } from "@common/ui/dist/components/form-input";
@@ -14,7 +15,7 @@ import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
 import { AgencyModel } from "../../models";
-//import { IAgencyService } from "../../services";
+import { IAgencyService } from "../../services";
 
 interface IAgencyDetailsProps {
     readonly agency: AgencyModel;
@@ -22,18 +23,40 @@ interface IAgencyDetailsProps {
 
 /** Defines the agency component for viewing and modifying agency details. */
 export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Element => {
-    //const agencyService = useService<IAgencyService>(IAgencyService);
+    const agencyService = useService<IAgencyService>(IAgencyService);
     const formService = useService<IFormService>(IFormService);
 
-    const [currentError] = useState<string>("");
+    const [currentError, setCurrentError] = useState<string>("");
     const [currentAgency, setCurrentAgency] = useState<AgencyModel>(agency);
-    const [savedSuccessfully] = useState<boolean>(false);
+    const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
     const [editableForm] = useState<IEditableForm<AgencyModel, any>>(formService.createEditableForm({
         data: currentAgency,
         validate: (data) => { return data.validate() },
         save: async (data) => {
-            return true;
+            const snapshot = data.getSnapshot();
+            const result = await agencyService.addAgency({
+                additionalInfo: {},
+                address1: snapshot.address1,
+                address2: snapshot.address2,
+                applicationId: 0,
+                city: snapshot.city,
+                name: snapshot.name,
+                ori: snapshot.ori,
+                permissions: [],
+                state: snapshot.state,
+                userCount: 0,
+                zip: snapshot.zip
+            });
+
+            if (!result.success) {
+                setCurrentError("There was an issue adding the agency details. Try again later.");
+                setSavedSuccessfully(false);
+                return result.success;
+            }
+
+            setSavedSuccessfully(true);
+            return result.success;
         }
     }));
 
@@ -62,30 +85,97 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                     </CButton>
                 </CPageHeader>
                 <CPageContent>
-                    <CGrid>
-                        {!savedSuccessfully && currentError.length > 0 && (
-                            <CGrid.Row>
-                                <CAlert type="danger" dismissible>{currentError}</CAlert>
-                            </CGrid.Row>
-                        )}
-                        {savedSuccessfully && (
-                            <CGrid.Row>
-                                <CAlert type="success" dismissible>The agency has been successfully saved.</CAlert>
-                            </CGrid.Row>
-                        )}
-                        <CGrid.Row>
-                            <CGrid.Column>
-                                <CFormControl label="Name" labelFor="agency-details__name" feedback={currentAgency.errors.name} required>
-                                    <CFormInput 
-                                        id="agency-details__name" 
-                                        invalid={currentAgency.hasError("name")}
-                                        value={currentAgency.name} 
-                                        onChange={(newValue) => setCurrentAgency(prev => prev.copy({ name: newValue }))} 
-                                    />
-                                </CFormControl>
-                            </CGrid.Column>
-                        </CGrid.Row>
-                    </CGrid>
+                    {!savedSuccessfully && currentError.length > 0 && (
+                        <CAlert type="danger" dismissible>{currentError}</CAlert>
+                    )}
+                    {savedSuccessfully && (
+                        <CAlert type="success" dismissible>The agency has been successfully saved.</CAlert>
+                    )}
+                    <CCard>
+                        <CCard.Header>
+                            <h5 className="m-0">Agency info</h5>
+                        </CCard.Header> 
+                        <CCard.Body>
+                            <CGrid>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="Ori" labelFor="agency-details__ori" feedback={currentAgency.errors.ori} required>
+                                            <CFormInput 
+                                                id="agency-details__ori" 
+                                                invalid={currentAgency.hasError("ori")}
+                                                value={currentAgency.ori} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ ori: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Name" labelFor="agency-details__name" feedback={currentAgency.errors.name} required>
+                                            <CFormInput 
+                                                id="agency-details__name" 
+                                                invalid={currentAgency.hasError("name")}
+                                                value={currentAgency.name} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ name: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="Address 1" labelFor="agency-details__address1" feedback={currentAgency.errors.address1}>
+                                            <CFormInput 
+                                                id="agency-details__address1" 
+                                                invalid={currentAgency.hasError("address1")}
+                                                value={currentAgency.address1} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ address1: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Address 2" labelFor="agency-details__address2" feedback={currentAgency.errors.address2}>
+                                            <CFormInput 
+                                                id="agency-details__address2" 
+                                                invalid={currentAgency.hasError("address2")}
+                                                value={currentAgency.address2} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ address2: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                                <CGrid.Row>
+                                    <CGrid.Column>
+                                        <CFormControl label="City" labelFor="agency-details__city" feedback={currentAgency.errors.city}>
+                                            <CFormInput 
+                                                id="agency-details__city" 
+                                                invalid={currentAgency.hasError("city")}
+                                                value={currentAgency.city} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ city: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="State" labelFor="agency-details__state" feedback={currentAgency.errors.state}>
+                                            <CFormInput 
+                                                id="agency-details__state" 
+                                                invalid={currentAgency.hasError("state")}
+                                                value={currentAgency.state} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ state: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                    <CGrid.Column>
+                                        <CFormControl label="Zip" labelFor="agency-details__zip" feedback={currentAgency.errors.zip}>
+                                            <CFormInput 
+                                                id="agency-details__zip" 
+                                                invalid={currentAgency.hasError("zip")}
+                                                value={currentAgency.zip} 
+                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ zip: newValue }))} 
+                                            />
+                                        </CFormControl>
+                                    </CGrid.Column>
+                                </CGrid.Row>
+                            </CGrid>
+                        </CCard.Body>
+                    </CCard>
                 </CPageContent>
             </CPage>
         </CContainer>

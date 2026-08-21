@@ -18,6 +18,16 @@ export interface IAgency {
     readonly zip: string;
 }
 
+/** Defines the add agency request model. */
+export interface IAddAgencyRequest extends IEthosRequest<any> {
+    /** The agency to add. */
+    readonly model: IAgency;
+    readonly correlationId?: string;
+}
+
+/** Defines the add agency response model. */
+export interface IAddAgencyResponse extends IEthosResponse<any> { }
+
 export interface IGetUserAgenciesRequest extends IEthosRequest<any> {
     readonly oris: Array<string>;
 }

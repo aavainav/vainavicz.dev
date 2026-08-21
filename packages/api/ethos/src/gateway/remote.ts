@@ -1,7 +1,14 @@
 import { createClient, IRequestClientOptions, ClientFactory, RequestClient } from "@api/core";
 import { Singleton } from "@shrub/core";
 
-import { IGetAgenciesListResponse, IGetAgenciesResponse, IGetUserAgenciesRequest, IGetUserAgenciesResponse } from "../models/agency";
+import { 
+    IAddAgencyRequest, 
+    IAddAgencyResponse, 
+    IGetAgenciesListResponse, 
+    IGetAgenciesResponse, 
+    IGetUserAgenciesRequest, 
+    IGetUserAgenciesResponse 
+} from "../models/agency";
 import { ITokenAuthenticateRequest, ITokenAuthenticateResponse } from "../models/authentication";
 import { IGetCodeListsResponse, IGetCodeListValuesByIdRequest, IGetCodeListValuesByIdResponse } from "../models/code-list";
 import { IGetAssignedFormConfigurationsUpdateQueryParameters, IGetAssignedFormConfigurationsUpdateResponse, IGetFormConfigurationResponse } from "../models/form-configuration";
@@ -22,6 +29,8 @@ export function remoteEthosClientFactory(options: IRequestClientOptions): Client
 }
 
 export interface IEthosRemoteGatewayClient {
+    /** Add an agency to ethos. */
+    addAgency: (request: IAddAgencyRequest) => Promise<IAddAgencyResponse>;
     /** Find a report in the ethos system. */
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequest>) => Promise<IEthosResponse<IFindAReportSearchResponse>>;
     /** Gets a list of agency name/ori pairs. */
@@ -62,6 +71,17 @@ export interface IEthosRemoteGatewayClient {
 
 @Singleton
 export class EthosRequestClient extends RequestClient implements IEthosRemoteGatewayClient {
+    async addAgency(request: IAddAgencyRequest): Promise<IAddAgencyResponse> {
+        return this.invokeRequest<IAddAgencyResponse>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/Agency/AddAgency`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
     async findAReportSearch(request: IEthosRequest<IFindAReportSearchRequest>): Promise<IEthosResponse<IFindAReportSearchResponse>> {
         return this.invokeRequest<IEthosResponse<IFindAReportSearchResponse>>({
             requireAuthentication: true,
