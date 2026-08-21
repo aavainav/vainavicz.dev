@@ -3,7 +3,7 @@ import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
 import { useState } from "react";
-import { EventEmitter } from "@common/event-emitter";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 import { createService, Transient } from "@shrub/core";
 
 import { IModalService } from "./modal";
@@ -18,6 +18,8 @@ export interface IEditableForm<TData extends object, TResult> {
     readonly hasPendingChanges: boolean;
     /** True if the form is currently saving. */
     readonly isSaving: boolean;
+    /** The onEditableFormChanged event. */
+    readonly onEditableFormChanged: IEvent<void>;
     /** Attempts to close the form and presents the user with a dialog if there are pending changes unless the caller explicitly wants to discard any changes. */
     close(navigateTo?: string, discardChanges?: boolean): Promise<boolean>;
     /** Disposes the form and detaches routing hooks and data watchers. */
@@ -95,7 +97,7 @@ export class FormService implements IFormService {
         let snapshot: TData | undefined;
         let closing: Promise<boolean> | undefined;
 
-        const changeEmitter = new EventEmitter<void>("form-changed", { });
+        const editableFormChanged = new EventEmitter<void>();
 
         const [state, setState] = useState<IEditableFormState>({
             hasPendingChanges: false,
@@ -161,6 +163,8 @@ export class FormService implements IFormService {
         const updateData = (newData: TData): void => {
             options = { ...options, data: newData };
             checkForPendingChanges();
+
+            editableFormChanged.emit();
         };
 
         const trackChanges = (): void => {
@@ -176,6 +180,7 @@ export class FormService implements IFormService {
             get data() { return options.data; },
             get hasPendingChanges() { return state.hasPendingChanges; },
             get isSaving() { return state.isSaving; },
+            get onEditableFormChanged() { return editableFormChanged.event; },
             close,
             dispose,
             saveChanges,

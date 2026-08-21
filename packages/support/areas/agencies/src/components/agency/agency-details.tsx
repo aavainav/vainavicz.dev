@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
 import { IEditableForm, IFormService } from "@support/workbench";
 
@@ -13,6 +13,7 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
+import { useDisposables } from "@common/ui/dist/utils/disposable";
 
 import { AgencyModel } from "../../models";
 import { IAgencyService } from "../../services";
@@ -23,6 +24,8 @@ interface IAgencyDetailsProps {
 
 /** Defines the agency component for viewing and modifying agency details. */
 export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Element => {
+    const disposables = useDisposables();
+
     const agencyService = useService<IAgencyService>(IAgencyService);
     const formService = useService<IFormService>(IFormService);
 
@@ -30,7 +33,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
     const [currentAgency, setCurrentAgency] = useState<AgencyModel>(agency);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm] = useState<IEditableForm<AgencyModel, any>>(formService.createEditableForm({
+    const [editableForm, setEditableForm] = useState<IEditableForm<AgencyModel, any>>(formService.createEditableForm({
         data: currentAgency,
         validate: (data) => { return data.validate() },
         save: async (data) => {
@@ -59,6 +62,11 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
             return result.success;
         }
     }));
+
+    useEffect(() => {
+        disposables.add(editableForm.onEditableFormChanged(() => { setEditableForm(Object.assign(Object.create(Object.getPrototypeOf(editableForm)), editableForm)) }));
+
+    }, [editableForm, disposables]);
 
     return (
         <CContainer>
