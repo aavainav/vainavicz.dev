@@ -24,14 +24,6 @@ export class CodeListValueModel extends Model<ICodeListValue> implements ICodeLi
         };
     }
 
-    /** Gets a copy of the current instance of the code list value model. */
-    public copy(changes?: Partial<CodeListValueModel>): CodeListValueModel {
-        return CodeListValueModel.create({
-            ...this,
-            ...changes
-        });
-    }
-
     static create(options: ICreateCodeListValueOptions): CodeListValueModel {
         return new CodeListValueModel({
             id: crypto.randomUUID()

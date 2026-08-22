@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { useService } from "@common/react";
 import { IEditableForm, IFormService } from "@support/workbench";
 
@@ -13,7 +13,6 @@ import { CPage } from "@common/ui/dist/components/page";
 import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
-import { useDisposables } from "@common/ui/dist/utils/disposable";
 
 import { AgencyModel } from "../../models";
 import { IAgencyService } from "../../services";
@@ -24,17 +23,15 @@ interface IAgencyDetailsProps {
 
 /** Defines the agency component for viewing and modifying agency details. */
 export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Element => {
-    const disposables = useDisposables();
-
     const agencyService = useService<IAgencyService>(IAgencyService);
     const formService = useService<IFormService>(IFormService);
 
     const [currentError, setCurrentError] = useState<string>("");
-    const [currentAgency, setCurrentAgency] = useState<AgencyModel>(agency);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm, setEditableForm] = useState<IEditableForm<AgencyModel, any>>(formService.createEditableForm({
-        data: currentAgency,
+    const [editableForm] = useState<IEditableForm<AgencyModel, any>>(() => formService.createEditableForm({
+        data: agency,
+        disableAutoDispose: true,
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
@@ -63,10 +60,11 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
         }
     }));
 
-    useEffect(() => {
-        disposables.add(editableForm.onEditableFormChanged(() => { setEditableForm(Object.assign(Object.create(Object.getPrototypeOf(editableForm)), editableForm)) }));
+    const currentAgency = useSyncExternalStore<AgencyModel>(editableForm.subscribe, editableForm.getSnapshot);
 
-    }, [editableForm, disposables]);
+    useEffect(() => {
+        return () => editableForm.dispose();
+    }, [editableForm]);
 
     return (
         <CContainer>
@@ -112,7 +110,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__ori" 
                                                 invalid={currentAgency.hasError("ori")}
                                                 value={currentAgency.ori} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ ori: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ ori: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -122,7 +120,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__name" 
                                                 invalid={currentAgency.hasError("name")}
                                                 value={currentAgency.name} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ name: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ name: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -134,7 +132,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__address1" 
                                                 invalid={currentAgency.hasError("address1")}
                                                 value={currentAgency.address1} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ address1: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ address1: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -144,7 +142,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__address2" 
                                                 invalid={currentAgency.hasError("address2")}
                                                 value={currentAgency.address2} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ address2: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ address2: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -156,7 +154,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__city" 
                                                 invalid={currentAgency.hasError("city")}
                                                 value={currentAgency.city} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ city: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ city: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -166,7 +164,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__state" 
                                                 invalid={currentAgency.hasError("state")}
                                                 value={currentAgency.state} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ state: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ state: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -176,7 +174,7 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                                                 id="agency-details__zip" 
                                                 invalid={currentAgency.hasError("zip")}
                                                 value={currentAgency.zip} 
-                                                onChange={(newValue) => setCurrentAgency(prev => prev.copy({ zip: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ zip: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>

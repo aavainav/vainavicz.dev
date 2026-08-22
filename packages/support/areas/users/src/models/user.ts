@@ -124,14 +124,6 @@ export class UserModel extends Model<IUser> implements IUserModel {
         };
     }
 
-    /** Gets a copy of the current instance of the user model. */
-    public copy(changes?: Partial<UserModel>): UserModel {
-        return UserModel.create({
-            ...this,
-            ...changes
-        });
-    }
-
     static create(options?: ICreateUserOptions): UserModel {
         return new UserModel({
             id: crypto.randomUUID(),

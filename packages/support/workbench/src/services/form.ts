@@ -118,19 +118,6 @@ export class FormService implements IFormService {
             state.hasPendingChanges = snapshot !== undefined && !isEqualWith(data, snapshot, compare);
         };
 
-        const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
-            if (state.isDisposed) {
-                return;
-            }
-
-            data = typeof partial === "function"
-                ? (partial as (current: TData) => TData)(data)
-                : { ...data, ...partial };
-
-            checkForPendingChanges();
-            editableFormChanged.emit();
-        };
-
         const close = (navigateTo?: string, discardChanges?: boolean) => closing = closing || new Promise(async resolve => {
             let result = true;
 
@@ -199,6 +186,19 @@ export class FormService implements IFormService {
         if (!options.disableChangeTracking) {
             trackChanges();
         }
+
+        const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
+            if (state.isDisposed) {
+                return;
+            }
+
+            data = typeof partial === "function"
+                ? (partial as (current: TData) => TData)(data)
+                : { ...data, ...partial };
+
+            checkForPendingChanges();
+            editableFormChanged.emit();
+        };
 
         return {
             get data() { return data; },

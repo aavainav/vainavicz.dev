@@ -72,14 +72,6 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
         };
     }
 
-    /** Gets a copy of the current instance of the search model. */
-    public copy(changes?: Partial<SearchModel>): SearchModel {
-        return SearchModel.create({
-            ...this,
-            ...changes
-        });
-    }
-
     /** A factory function for creating new search models. */
     static create(options?: ICreateSearchOptions): SearchModel {
         return new SearchModel({

@@ -69,14 +69,6 @@ export class AgencyModel extends Model<IAgency> implements IAgencyModel {
         };
     }
 
-    /** Gets a copy of the current instance of the agency model. */
-    public copy(changes?: Partial<AgencyModel>): AgencyModel {
-        return AgencyModel.create({
-            ...this,
-            ...changes
-        });
-    }
-
     static create(options?: ICreateAgencyOptions): AgencyModel {
         return new AgencyModel({
             id: crypto.randomUUID(),

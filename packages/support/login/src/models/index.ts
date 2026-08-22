@@ -55,14 +55,6 @@ export class LoginModel extends Model<ILogin> implements ILoginModel {
         };
     }
 
-    /** Gets a copy of the current instance of the login model. */
-    public copy(changes?: Partial<LoginModel>): LoginModel {
-        return LoginModel.create({
-            ...this,
-            ...changes
-        });
-    }
-
     static create(options?: ICreateLoginOptions): LoginModel {
         return new LoginModel({
             id: crypto.randomUUID(),
