@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { useService } from "@common/react";
 import { IEditableForm, IFormService } from "@support/workbench";
 
@@ -27,11 +27,10 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
     const userService = useService<IUserService>(IUserService);
 
     const [currentError, setCurrentError] = useState<string>("");
-    const [currentUser, setCurrentUser] = useState<UserModel>(user);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm] = useState<IEditableForm<UserModel, any>>(formService.createEditableForm({
-        data: currentUser,
+    const [editableForm] = useState<IEditableForm<UserModel, any>>(() => formService.createEditableForm({
+        data: user,
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
@@ -65,6 +64,12 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
             return result;
         }
     }));
+
+    const currentUser = useSyncExternalStore<UserModel>(editableForm.subscribe, editableForm.getSnapshot);
+
+    useEffect(() => {
+        return () => editableForm.dispose();
+    }, [editableForm]);
 
     return (
         <CContainer>
@@ -110,7 +115,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__username" 
                                                 invalid={currentUser.hasError("userName")}
                                                 value={currentUser.userName} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ userName: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ userName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -120,7 +125,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__email-address" 
                                                 invalid={currentUser.hasError("email")}
                                                 value={currentUser.email} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ email: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ email: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -132,7 +137,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__first-name" 
                                                 invalid={currentUser.hasError("firstName")}
                                                 value={currentUser.firstName} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ firstName: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ firstName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -142,7 +147,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__middle-name" 
                                                 invalid={currentUser.hasError("middleName")}
                                                 value={currentUser.middleName} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ middleName: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ middleName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -152,7 +157,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__last-name" 
                                                 invalid={currentUser.hasError("lastName")}
                                                 value={currentUser.lastName} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ lastName: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ lastName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -162,7 +167,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__suffix" 
                                                 invalid={currentUser.hasError("suffix")}
                                                 value={currentUser.suffix} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ suffix: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ suffix: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -174,7 +179,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__officer-id" 
                                                 invalid={currentUser.hasError("officerId")}
                                                 value={currentUser.officerId} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ officerId: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ officerId: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
@@ -184,7 +189,7 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                                                 id="user-details__phone-number" 
                                                 invalid={currentUser.hasError("phone")}
                                                 value={currentUser.phone} 
-                                                onChange={(newValue) => setCurrentUser(prev => prev.copy({ phone: newValue }))} 
+                                                onChange={(newValue) => editableForm.update({ phone: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>

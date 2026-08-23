@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 
 import { ReportStatus } from "@api/scutties";
 import { useService } from "@common/react";
@@ -44,14 +44,13 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
         return initialErrors;
     });
 
-    const [currentModel, setCurrentModel] = useState<SouthCarolinaTabModel>(model);
-    const [currentStatus, setCurrentStatus] = useState<ReportStatus>(currentModel.status);
+    const [currentStatus, setCurrentStatus] = useState<ReportStatus>(model.status);
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [selectedStatus, setSelectedStatus] = useState<INameValue<ReportStatus>>({ name: currentModel.status, value: currentModel.status });
+    const [selectedStatus, setSelectedStatus] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
-    const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(formService.createEditableForm({
-        data: currentModel,
+    const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(() => formService.createEditableForm({
+        data: model,
         validate: (data) => { return data.validate() },
         save: async (data) => {
             const snapshot = data.getSnapshot();
@@ -74,14 +73,18 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
         }
     }));
 
+    const currentModel = useSyncExternalStore<SouthCarolinaTabModel>(editableForm.subscribe, editableForm.getSnapshot);
+
+    useEffect(() => {
+        return () => editableForm.dispose();
+    }, [editableForm]);
+
     const hasErrors = currentErrors.length > 0 && currentErrors.some(error => error.errorLevel === ErrorLevel.error);
 
     const handleItemSelected = (selectedStatus: INameValue<ReportStatus>) => {
         setSelectedStatus(selectedStatus);
 
-        const updatedModel = currentModel.copy({ status: selectedStatus.value });
-        setCurrentModel(updatedModel);
-        editableForm.updateData(updatedModel);
+        editableForm.update({ status: selectedStatus.value });
     };
 
     return (

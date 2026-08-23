@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
+import { useService } from "@common/react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
@@ -7,6 +8,8 @@ import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CFormFieldGroup } from "@common/ui/dist/components/form-field-group";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CSpinner } from "@common/ui/dist/components/spinner";
+
+import { IEditableForm, IFormService } from "@support/workbench";
 
 import { SearchModel } from "../../models/search";
 import { ISearchOptions } from "../../services";
@@ -18,84 +21,93 @@ interface IReportSearchProps {
 
 /** Defines the report search component. */
 export default function ReportSearch({ onSearch }: IReportSearchProps): React.JSX.Element {
-    const [model, setModel] = useState<SearchModel>(SearchModel.create());
+    const formService = useService<IFormService>(IFormService);
+
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    const onSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
-        event.preventDefault();
+    const [editableForm] = useState<IEditableForm<SearchModel, any>>(() => formService.createEditableForm({
+        data: SearchModel.create(),
+        validate: (data) => { return data.validate() },
+        save: async (data) => {
+            const snapshot = data.getSnapshot();
+            setIsLoading(true);
 
-        const validatedModel = model.copy();
-        if (!validatedModel.validate()) {
-            setModel(validatedModel);
-            return;
+            await onSearch({
+                dateOfIncident: snapshot.dateOfIncident,
+                driverFirstName: snapshot.driverFirstName,
+                driverLastName: snapshot.driverLastName,
+                incidentStreet: snapshot.incidentStreet,
+                incidentCity: snapshot.incidentCity,
+                incidentCounty: snapshot.incidentCounty,
+                reportIdentifier: snapshot.reportIdentifier,
+            });
+
+            return true;
         }
+    }));
 
-        setIsLoading(true);
-        await onSearch({
-            dateOfIncident: validatedModel.dateOfIncident,
-            driverFirstName: validatedModel.driverFirstName,
-            driverLastName: validatedModel.driverLastName,
-            incidentStreet: validatedModel.incidentStreet,
-            incidentCity: validatedModel.incidentCity,
-            incidentCounty: validatedModel.incidentCounty,
-            reportIdentifier: validatedModel.reportIdentifier,
-        });
+    const currentModel = useSyncExternalStore<SearchModel>(editableForm.subscribe, editableForm.getSnapshot);
 
-        setIsLoading(false);
+    useEffect(() => {
+        return () => editableForm.dispose();
+    }, [editableForm]);
+
+    const onSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
+        
     };
 
     return (
         <CContainer id="report-search__container" type="fluid" fill>
             <CForm>
-                <CFormControl label="Report Identifier" labelFor="report-search__identifier" feedback={model.errors.reportIdentifier} description="Enter report # to find a report." required>
+                <CFormControl label="Report Identifier" labelFor="report-search__identifier" feedback={currentModel.errors.reportIdentifier} description="Enter report # to find a report." required>
                     <CFormInput 
                         id="report-search__identifier" 
-                        invalid={model.hasError("reportIdentifier")}
-                        value={model.reportIdentifier} 
-                        onChange={(newValue) => setModel(prev => prev.copy({ reportIdentifier: newValue }))} 
+                        invalid={currentModel.hasError("reportIdentifier")}
+                        value={currentModel.reportIdentifier} 
+                        onChange={(newValue) => editableForm.update({ reportIdentifier: newValue })} 
                     />
                 </CFormControl>
                 <CFormFieldGroup label="Driver">
-                    <CFormControl labelFor="report-search__driver-first-name" feedback={model.errors.driverFirstName} description="First Name">
+                    <CFormControl labelFor="report-search__driver-first-name" feedback={currentModel.errors.driverFirstName} description="First Name">
                         <CFormInput 
                             id="report-search__driver-first-name" 
-                            invalid={model.hasError("driverFirstName")}
-                            value={model.driverFirstName} 
-                            onChange={(newValue) => setModel(prev => prev.copy({ driverFirstName: newValue }))} 
+                            invalid={currentModel.hasError("driverFirstName")}
+                            value={currentModel.driverFirstName} 
+                            onChange={(newValue) => editableForm.update({ driverFirstName: newValue })} 
                         />
                     </CFormControl>
-                    <CFormControl labelFor="report-search__driver-last-name" feedback={model.errors.driverLastName} description="Last Name">
+                    <CFormControl labelFor="report-search__driver-last-name" feedback={currentModel.errors.driverLastName} description="Last Name">
                         <CFormInput 
                             id="report-search__driver-last-name" 
-                            invalid={model.hasError("driverLastName")}
-                            value={model.driverLastName} 
-                            onChange={(newValue) => setModel(prev => prev.copy({ driverLastName: newValue }))} 
+                            invalid={currentModel.hasError("driverLastName")}
+                            value={currentModel.driverLastName} 
+                            onChange={(newValue) => editableForm.update({ driverLastName: newValue })} 
                         />
                     </CFormControl>
                 </CFormFieldGroup>
                 <CFormFieldGroup label="Location">
-                    <CFormControl labelFor="report-search__street-address" feedback={model.errors.incidentStreet} description="Street Address">
+                    <CFormControl labelFor="report-search__street-address" feedback={currentModel.errors.incidentStreet} description="Street Address">
                         <CFormInput 
                             id="report-search__street-address" 
-                            invalid={model.hasError("incidentStreet")}
-                            value={model.incidentStreet} 
-                            onChange={(newValue) => setModel(prev => prev.copy({ incidentStreet: newValue }))} 
+                            invalid={currentModel.hasError("incidentStreet")}
+                            value={currentModel.incidentStreet} 
+                            onChange={(newValue) => editableForm.update({ incidentStreet: newValue })} 
                         />
                     </CFormControl>
-                    <CFormControl labelFor="report-search__city" feedback={model.errors.incidentCity} description="City">
+                    <CFormControl labelFor="report-search__city" feedback={currentModel.errors.incidentCity} description="City">
                         <CFormInput 
                             id="report-search__city" 
-                            invalid={model.hasError("incidentCity")}
-                            value={model.incidentCity} 
-                            onChange={(newValue) => setModel(prev => prev.copy({ incidentCity: newValue }))} 
+                            invalid={currentModel.hasError("incidentCity")}
+                            value={currentModel.incidentCity} 
+                            onChange={(newValue) => editableForm.update({ incidentCity: newValue })} 
                         />
                     </CFormControl>
-                    <CFormControl labelFor="report-search__county" feedback={model.errors.incidentCounty} description="County">
+                    <CFormControl labelFor="report-search__county" feedback={currentModel.errors.incidentCounty} description="County">
                         <CFormInput 
                             id="report-search__county"
-                            invalid={model.hasError("incidentCounty")}
-                            value={model.incidentCounty} 
-                            onChange={(newValue) => setModel(prev => prev.copy({ incidentCounty: newValue }))} 
+                            invalid={currentModel.hasError("incidentCounty")}
+                            value={currentModel.incidentCounty} 
+                            onChange={(newValue) => editableForm.update({ incidentCounty: newValue })} 
                         />
                     </CFormControl>
                 </CFormFieldGroup>
