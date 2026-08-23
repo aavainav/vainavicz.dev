@@ -1,4 +1,4 @@
-export interface IFormConfiguration {
+export interface IFormConfigurationFile {
     /** The configuration file will come in as a json string. */
     readonly data: string;
 }
@@ -18,10 +18,13 @@ export interface IGetAssignedFormConfigurationsUpdateResponsePayload {
 }
 
 /** Defines the payload for the get form configurations response model. */
-export interface IGetFormConfigurationResponsePayload {
+export type IGetFormConfigurationResponsePayload = IFormConfiguration;
+
+/** Defines the form configuration model. */
+export interface IFormConfiguration {
     readonly agencyOri: string;
     readonly clientVersion: string;
-    readonly configurationFiles: Array<IFormConfiguration>;
+    readonly configurationFiles: Array<IFormConfigurationFile>;
     readonly created: string;
     readonly createdBy: number;
     readonly description: string;

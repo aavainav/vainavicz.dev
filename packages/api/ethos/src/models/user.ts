@@ -39,7 +39,7 @@ export interface IGetUsersRequestPayload {
 }
 
 /** Defines the get users response model. */
-export type IGetUsersResponse = IEthosFlatResponse<IGetUsersRequestPayload>;
+export type IGetUsersResponse = IEthosFlatResponse<IGetUsersResponsePayload>;
 /** Defines the get users response payload model. */
 export interface IGetUsersResponsePayload {
     readonly users: Array<IUser>;
@@ -53,7 +53,7 @@ export interface IGetUserViewRequestPayload {
 }
 
 /** Defines the get user view response model. */
-export type IGetUserViewResponse = IEthosFlatRequest<IGetUserViewResponsePayload>;
+export type IGetUserViewResponse = IEthosFlatResponse<IGetUserViewResponsePayload>;
 /** Defines the get user view response payload model. */
 export interface IGetUserViewResponsePayload {
     readonly user: IUser;

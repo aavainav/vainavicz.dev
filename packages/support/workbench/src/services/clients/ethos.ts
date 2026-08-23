@@ -3,8 +3,8 @@ import {
     ICodeList,
     ICodeListValue,
     IEthosRemoteGatewayClient,
-    IFormInstance, 
-    IGetFormConfigurationResponse, 
+    IFormConfiguration, 
+    IFormInstance,
     IIndexedDbData, 
     ILoginResponse, 
     IReportHistory, 
@@ -34,7 +34,7 @@ export interface IEthosClientService {
     /** Gets the collection of values for the provided code list id. */
     getCodeListValuesById: (codeListId: number) => Promise<IGetResult<Array<ICodeListValue>>>;
     /** Gets the form configuration by id. */
-    getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IGetFormConfigurationResponse>>;
+    getFormConfigurationById: (formConfigurationId: number) => Promise<IGetResult<IFormConfiguration>>;
     /** Gets any records of indexed db data for the provided user id. */
     getIndexedDbDataByUserId: (userId: number) => Promise<IGetResult<Array<IIndexedDbData>>>;
     /** Gets a report from the client unique identifier. */
@@ -236,14 +236,14 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success && response.payload) {
-            return { success: true, result: response.payload };
+        if (response.status === ResponseStatus.success && response.codeListValues) {
+            return { success: true, result: response.codeListValues };
         }
 
         return { success: false, error: `Could not fetch the values for the code list id: ${codeListId}`};
     }
 
-    public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IGetFormConfigurationResponse>> {
+    public async getFormConfigurationById(formConfigurationId: number): Promise<IGetResult<IFormConfiguration>> {
         const userSession = this.sessionService.currentSession;
 
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
