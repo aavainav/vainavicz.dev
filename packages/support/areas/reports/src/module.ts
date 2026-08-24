@@ -2,8 +2,15 @@ import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
-import { INavTabService, NavTabService } from "./services/nav-tab";
-import { IReportService, ReportService } from "./services/report";
+import { 
+    INavTabService, 
+    IReportService, 
+    ISearchService, 
+    NavTabService, 
+    ReportService, 
+    SearchService 
+} from "./services";
+
 import { 
     IEthosTabService,
     IFloridaTabService,
@@ -30,6 +37,7 @@ export class ReportModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<INavTabService, NavTabService>(INavTabService, NavTabService);
         registration.register<IReportService, ReportService>(IReportService, ReportService);
+        registration.register<ISearchService, SearchService>(ISearchService, SearchService);
 
         // register tab services
         registration.register<IEthosTabService, EthosTabService>(IEthosTabService, EthosTabService);

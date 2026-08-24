@@ -1,7 +1,5 @@
 import * as zod from "zod";
-import { createSchema, fileAttachmentSchema, nameValuePairSchema, violationDataSchema } from "../../../common";
-
-export type S438CitationForm = zod.infer<typeof s438CitationSchema>;
+import { citationSchema, createSchema, fileAttachmentSchema, nameValuePairSchema, violationDataSchema } from "../../../common";
 
 export const officerDetailsSchema = zod.object({
     additionalInfo: zod.object({}).optional(),
@@ -220,4 +218,5 @@ export const schema = zod.object({
     voidReason: zod.string()
 });
 
-export const s438CitationSchema = createSchema<typeof schema>(schema);
+export const s438CitationSchema = createSchema(schema.extend(citationSchema));
+export type S438CitationForm = zod.infer<typeof s438CitationSchema>;

@@ -21,7 +21,6 @@ export function useEvent<TArgs>(event: IEvent<TArgs> | undefined, callback: Even
 
         const listener = event(args => callbackRef.current(args));
         return () => listener.remove();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, deps);
 }
 

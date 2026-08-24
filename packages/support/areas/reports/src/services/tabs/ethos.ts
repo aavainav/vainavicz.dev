@@ -10,6 +10,8 @@ import { Mutable } from "../../utils/mutable";
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
 
 export interface IEthosTabService extends ITabService<EthosTabModel> {
+    /** Gets a collection of companion reports for the currently loaded in report. */
+    getCompanions: () => Promise<any>;
     /** Gets a collection of indexeddbdata for the specified report. */
     getIndexedDbData: (uniqueIdentifier: string, userId: number) => Promise<IGetIndexedDbDataResult>;
 }
@@ -55,6 +57,10 @@ export class EthosTabService implements IEthosTabService {
         });
 
         return { success: true };
+    }
+
+    async getCompanions(): Promise<any> {
+        
     }
 
     async getIndexedDbData(uniqueIdentifier: string, userId: number): Promise<IGetIndexedDbDataResult> {
