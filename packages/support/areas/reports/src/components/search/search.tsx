@@ -40,6 +40,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
         }
     }));
 
+    // TODO: Create a common loading component?
     if (!searchForm || !currentModel) {
         return (<div>loading</div>);
     }

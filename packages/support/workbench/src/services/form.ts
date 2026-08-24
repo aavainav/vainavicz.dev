@@ -25,6 +25,13 @@ export interface IValidateResult<TData> {
     readonly data: TData;
 }
 
+/** A combined snapshot of an editable form's data and state. */
+export interface IEditableFormSnapshot<TData> {
+    readonly data: TData;
+    readonly hasPendingChanges: boolean;
+    readonly isSaving: boolean;
+}
+
 /** Common data/change-tracking surface shared by all editable forms. */
 export interface IEditableForm<TData extends object> {
     /** The data being edited on the form. */
@@ -37,8 +44,8 @@ export interface IEditableForm<TData extends object> {
     readonly onEditableFormChanged: IEvent<void>;
     /** Disposes the form and detaches routing hooks and data watchers. */
     dispose(): void;
-    /** Returns the current data snapshot. */
-    getSnapshot(): TData;
+    /** Returns a combined data+state snapshot. */
+    getSnapshot(): IEditableFormSnapshot<TData>;
     /** Subscribes to data/state changes. */
     subscribe(callback: EditableFormListener): EditableFormUnsubscribe;
     /** Manually enables change tracking when disableChangeTracking was true while creating the editable form. */
@@ -133,8 +140,8 @@ interface IEditableFormBase<TData extends object> {
     readonly publicApi: IEditableForm<TData>;
     /** The state of the editable form. */
     readonly state: IEditableFormState;
-    /** Gets the current snapshot of the data. */
-    readonly getSnapshot: () => TData;
+    /** Gets the current combined data+state snapshot. */
+    readonly getSnapshot: () => IEditableFormSnapshot<TData>;
     /** Runs a commit function (save/submit) around the standard isSaving/emit/re-snapshot lifecycle. */
     runCommit<TCommitResult>(commit: (data: TData) => Promise<TCommitResult> | TCommitResult, isSuccess: (result: TCommitResult) => boolean): Promise<TCommitResult>;
     /** Runs `validate` against the current data, adopting whatever data instance it returns. */
@@ -195,11 +202,7 @@ export class FormService implements IFormService {
             return success;
         };
 
-        return {
-            ...base.publicApi,
-            close,
-            saveChanges
-        };
+        return Object.assign(base.publicApi, { close, saveChanges }) as IEditableSaveForm<TData, TResult>;
     }
 
     createSubmitForm<TData extends object>(options: IEditableSubmitFormOptions<TData>): IEditableSubmitForm<TData> {
@@ -217,15 +220,13 @@ export class FormService implements IFormService {
             }
         };
 
-        return {
-            ...base.publicApi,
-            submitChanges
-        };
+        return Object.assign(base.publicApi, { submitChanges }) as IEditableSubmitForm<TData>;
     }
 
     private createBase<TData extends object>(options: IEditableFormOptions<TData>): IEditableFormBase<TData> {
         let data = cloneDeep(options.data);
         let snapshot: TData | undefined;
+        let snapshotCache: IEditableFormSnapshot<TData>;
 
         const editableFormChanged = new EventEmitter<void>();
 
@@ -235,14 +236,24 @@ export class FormService implements IFormService {
             isSaving: false
         };
 
-        // Needed for update(): merging an externally-supplied partial isn't something
+        // Still needed for update(): merging an externally-supplied partial isn't something
         // an immutable model can do generically on its own, since TData isn't guaranteed to be
-        // an IModel.
+        // an IModel — this stays a form-service-level concern.
         const withPrototype = (source: TData, overrides?: Partial<TData>): TData =>
             Object.assign(Object.create(Object.getPrototypeOf(source)), source, overrides ?? {});
 
         const checkForPendingChanges = () => {
             state.hasPendingChanges = snapshot !== undefined && !isEqualWith(data, snapshot, compare);
+        };
+
+        const refreshSnapshot = () => {
+            snapshotCache = { data, hasPendingChanges: state.hasPendingChanges, isSaving: state.isSaving };
+        };
+
+        // Every change to data or state should go through notify() so the cached snapshot is always rebuilt.
+        const notify = () => {
+            refreshSnapshot();
+            editableFormChanged.emit();
         };
 
         const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
@@ -255,13 +266,13 @@ export class FormService implements IFormService {
                 : withPrototype(data, partial);
 
             checkForPendingChanges();
-            editableFormChanged.emit();
+            notify();
         };
 
         const trackChanges = (): void => {
             snapshot = cloneDeep(data);
             checkForPendingChanges();
-            editableFormChanged.emit();
+            notify();
         };
 
         const dispose = () => {
@@ -270,7 +281,7 @@ export class FormService implements IFormService {
             }
         };
 
-        const getSnapshot = (): TData => data;
+        const getSnapshot = (): IEditableFormSnapshot<TData> => snapshotCache;
 
         const subscribe = (callback: EditableFormListener): EditableFormUnsubscribe => {
             const subscription = editableFormChanged.event(callback);
@@ -279,7 +290,7 @@ export class FormService implements IFormService {
 
         const runCommit = async <TCommitResult>(commit: (data: TData) => Promise<TCommitResult> | TCommitResult, isSuccess: (result: TCommitResult) => boolean): Promise<TCommitResult> => {
             state.isSaving = true;
-            editableFormChanged.emit();
+            notify();
 
             const result = await commit(data);
             state.isSaving = false;
@@ -289,7 +300,7 @@ export class FormService implements IFormService {
                 snapshot = cloneDeep(data);
             }
 
-            editableFormChanged.emit();
+            notify();
 
             return result;
         };
@@ -300,13 +311,14 @@ export class FormService implements IFormService {
             }
 
             const result = validate(data);
-
             data = result.data;
             checkForPendingChanges();
-            editableFormChanged.emit();
+            notify();
 
             return result.isValid;
         };
+
+        refreshSnapshot();
 
         if (!options.disableChangeTracking) {
             trackChanges();

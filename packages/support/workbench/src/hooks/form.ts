@@ -35,10 +35,12 @@ export function useEditableForm<TData extends object, TResult>(createOptions: ()
         return () => instance.dispose();
     }, []);
 
-    const data = useSyncExternalStore(
+    const snapshot = useSyncExternalStore(
         form?.subscribe ?? emptySubscribe,
         () => form?.getSnapshot()
-    ) as TData | undefined;
+    );
+
+    const data = snapshot?.data as TData | undefined;
 
     return <IUseEditableFormResult<TData, TResult>>{ form, data };
 }
@@ -64,10 +66,12 @@ export function useSubmitForm<TData extends object>(createOptions: () => IEditab
         return () => instance.dispose();
     }, [formService]);
 
-    const data = useSyncExternalStore(
+    const snapshot = useSyncExternalStore(
         form?.subscribe ?? emptySubscribe,
         () => form?.getSnapshot()
     );
+
+    const data = snapshot?.data as TData | undefined;
 
     return <IUseSubmitFormResult<TData>>{ form, data };
 }

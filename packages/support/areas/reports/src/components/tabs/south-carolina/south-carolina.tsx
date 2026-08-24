@@ -15,7 +15,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { IEditableSaveForm, IFormService, toValidateResult } from "@support/workbench";
+import { IEditableFormSnapshot, IEditableSaveForm, IFormService, toValidateResult } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
 import { INavTabService, ISouthCarolinaTabService, ITabError, ErrorLevel } from "../../../services";
@@ -73,7 +73,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
         }
     }));
 
-    const currentModel = useSyncExternalStore<SouthCarolinaTabModel>(editableForm.subscribe, editableForm.getSnapshot);
+    const currentModel = useSyncExternalStore<IEditableFormSnapshot<SouthCarolinaTabModel>>(editableForm.subscribe, editableForm.getSnapshot);
 
     useEffect(() => {
         return () => editableForm.dispose();
@@ -94,7 +94,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
                     <>
                         <CButton 
                             id="page-header-save__button" 
-                            disabled={currentModel.isNew() || editableForm.isSaving}
+                            disabled={currentModel.data.isNew() || editableForm.isSaving}
                             type="button" 
                             variant="secondary" 
                             onClick={() => editableForm.saveChanges()}
@@ -130,10 +130,10 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
                                     </CGrid.Row>
                                     <CGrid.Row>
                                         <CGrid.Column>
-                                            <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
+                                            <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.data.errors.status} required>
                                                 <CDropdownList
                                                     id="south-carolina-status__dropdown-list"
-                                                    invalid={currentModel.hasError("status")}
+                                                    invalid={currentModel.data.hasError("status")}
                                                     items={southCarolinaTabService.getReportStatuses}
                                                     selectedValue={selectedStatus}
                                                     sort
