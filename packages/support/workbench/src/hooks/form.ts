@@ -1,0 +1,64 @@
+// use-editable-form.ts
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useService } from "@common/react";
+
+import {
+    IEditableSaveForm,
+    IEditableSaveFormOptions,
+    IEditableSubmitForm,
+    IEditableSubmitFormOptions,
+    IFormService
+} from "../services/form";
+
+const emptySubscribe = () => () => {};
+
+export interface IUseEditableFormResult<TData extends object, TResult> {
+    readonly form: IEditableSaveForm<TData, TResult>;
+    readonly data: TData;
+}
+
+/** Creates and subscribes to an editable save form. */
+export function useEditableForm<TData extends object, TResult>(createOptions: () => IEditableSaveFormOptions<TData, TResult>, deps: React.DependencyList = []): IUseEditableFormResult<TData, TResult> {
+    const formService = useService<IFormService>(IFormService);
+
+    const [form] = useState(() => formService.createEditableForm(createOptions()));
+
+    const data = useSyncExternalStore(form.subscribe, form.getSnapshot);
+
+    useEffect(() => {
+        return () => form.dispose();
+    }, [form]);
+
+    return { form, data };
+}
+
+export interface IUseSubmitFormResult<TData extends object> {
+    readonly form: IEditableSubmitForm<TData>;
+    readonly data: TData;
+}
+
+/** Creates and subscribes to an editable submit form. */
+export function useSubmitForm<TData extends object>(
+    createOptions: () => IEditableSubmitFormOptions<TData>
+): IUseSubmitFormResult<TData> {
+    const formService = useService<IFormService>(IFormService);
+
+    const createOptionsRef = useRef(createOptions);
+    createOptionsRef.current = createOptions;
+
+    const [form, setForm] = useState<IEditableSubmitForm<TData>>();
+
+    useLayoutEffect(() => {
+        const instance = formService.createSubmitForm(createOptionsRef.current());
+        setForm(instance);
+
+        return () => instance.dispose();
+    }, [formService]);
+
+    const data = useSyncExternalStore(
+        form?.subscribe ?? emptySubscribe,
+        () => form?.getSnapshot()
+    );
+
+    return { form, data } as IUseSubmitFormResult<TData>;
+}

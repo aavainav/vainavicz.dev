@@ -3,6 +3,7 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IAgency {
     readonly id: string;
+    readonly revision: number;
     readonly address1: string;
     readonly address2: string;
     readonly city: string;
@@ -59,6 +60,7 @@ export class AgencyModel extends Model<IAgency> implements IAgencyModel {
     public getSnapshot(): IAgency {
         return {
             id: this.id,
+            revision: this.revision,
             address1: this.address1,
             address2: this.address2,
             city: this.city,

@@ -3,36 +3,43 @@ import includes from "lodash.includes";
 import isEqualWith from "lodash.isequalwith";
 import omitBy from "lodash.omitby";
 import { IEvent, EventEmitter } from "@common/event-emitter";
-import { createService, Transient } from "@shrub/core";
+import { IModel, IValidationResult } from "@common/model";
+import { createService, Singleton } from "@shrub/core";
 
 import { IModalService } from "./modal";
 
 export const IFormService = createService<IFormService>("workbench-form-service");
 
+export const toValidateResult = <TData extends IModel>(result: IValidationResult<TData>): IValidateResult<TData> =>
+    ({ isValid: result.isValid, data: result.model });
+
 /** A callback invoked when an editable form's data or state changes. */
 export type EditableFormListener = () => void;
+
 /** Unsubscribes a previously registered EditableFormListener. */
 export type EditableFormUnsubscribe = () => void;
 
-/** Provides functionality for monitoring changes, editing, and saving data on a form. */
-export interface IEditableForm<TData extends object, TResult> {
+/** The result of validating a form's data. */
+export interface IValidateResult<TData> {
+    readonly isValid: boolean;
+    readonly data: TData;
+}
+
+/** Common data/change-tracking surface shared by all editable forms. */
+export interface IEditableForm<TData extends object> {
     /** The data being edited on the form. */
     readonly data: TData;
-    /** True if there are pending changes that have not been saved. */
+    /** True if there are pending changes relative to the last tracked/committed snapshot. */
     readonly hasPendingChanges: boolean;
-    /** True if the form is currently saving. */
+    /** True if the form is currently committing (saving/submitting). */
     readonly isSaving: boolean;
     /** The onEditableFormChanged event. */
     readonly onEditableFormChanged: IEvent<void>;
-    /** Attempts to close the form and presents the user with a dialog if there are pending changes unless the caller explicitly wants to discard any changes. */
-    close(navigateTo?: string, discardChanges?: boolean): Promise<boolean>;
     /** Disposes the form and detaches routing hooks and data watchers. */
     dispose(): void;
     /** Returns the current data snapshot. */
     getSnapshot(): TData;
-    /** Saves current changes to the form data and optionally navigates to the specified route if successful. */
-    saveChanges(navigateTo?: string | ((result: TResult) => string)): Promise<boolean>;
-    /** Subscribes to data/state changes. Returns an unsubscribe function. */
+    /** Subscribes to data/state changes. */
     subscribe(callback: EditableFormListener): EditableFormUnsubscribe;
     /** Manually enables change tracking when disableChangeTracking was true while creating the editable form. */
     trackChanges(): void;
@@ -40,8 +47,22 @@ export interface IEditableForm<TData extends object, TResult> {
     update(partial: Partial<TData> | ((data: TData) => TData)): void;
 }
 
-/** Defines options for creating an editable form. */
-export interface IEditableFormOptions<TData extends object, TResult> {
+/** An editable form that guards navigation when there are unsaved changes and persists data via a save callback. */
+export interface IEditableSaveForm<TData extends object, TResult> extends IEditableForm<TData> {
+    /** Attempts to close the form and presents the user with a dialog if there are pending changes unless the caller explicitly wants to discard any changes. */
+    close(navigateTo?: string, discardChanges?: boolean): Promise<boolean>;
+    /** Saves current changes to the form data and optionally navigates to the specified route if successful. */
+    saveChanges(navigateTo?: string | ((result: TResult) => string)): Promise<boolean>;
+}
+
+/** An editable form for submitting data with no unsaved-changes navigation guard. */
+export interface IEditableSubmitForm<TData extends object> extends IEditableForm<TData> {
+    /** Submits current changes to the form data and optionally navigates to the specified route if successful. */
+    submitChanges(navigateTo?: string): Promise<void>;
+}
+
+/** Defines base options shared by all editable forms. */
+export interface IEditableFormOptions<TData extends object> {
     /** The data to edit. */
     readonly data: TData;
     /** If true the form will need to be disposed manually; otherwise, onBeforeMount will be hooked and the form disposed automatically. */
@@ -51,16 +72,28 @@ export interface IEditableFormOptions<TData extends object, TResult> {
      * Change tracking can then be enabled by invoking 'trackChanges' on the editable form.
      */
     readonly disableChangeTracking?: boolean;
-    /** An optional callback that will be called to validate the form before saving. */
-    readonly validate?: (data: TData) => boolean;
+    /** An optional callback that will be called to validate the form before committing. */
+    readonly validate?: (data: TData) => IValidateResult<TData>;
+}
+
+/** Defines options for creating an editable save form. */
+export interface IEditableSaveFormOptions<TData extends object, TResult> extends IEditableFormOptions<TData> {
     /** A callback responsible for saving the data; return false to signal a failed save and prevent navigating away from the current page. */
     readonly save: (data: TData) => Promise<TResult | false> | TResult | false;
 }
 
+/** Defines options for creating an editable submit form. */
+export interface IEditableSubmitFormOptions<TData extends object> extends IEditableFormOptions<TData> {
+    /** A callback responsible for submitting the data; return false to signal a failed submit. */
+    readonly submit: (data: TData) => Promise<boolean> | boolean;
+}
+
 /** Defines a service that provides utilities for forms shown in the workbench. */
 export interface IFormService {
-    /** Creates an editable form for the specified data and save callback. */
-    createEditableForm<TData extends object, TResult>(options: IEditableFormOptions<TData, TResult>): IEditableForm<TData, TResult>;
+    /** Creates an editable form for the specified data and save callback, with unsaved-changes navigation guarding. */
+    createEditableForm<TData extends object, TResult>(options: IEditableSaveFormOptions<TData, TResult>): IEditableSaveForm<TData, TResult>;
+    /** Creates an editable form for the specified data and submit callback, with no navigation guarding. */
+    createSubmitForm<TData extends object>(options: IEditableSubmitFormOptions<TData>): IEditableSubmitForm<TData>;
 }
 
 interface IEditableFormState {
@@ -95,16 +128,104 @@ function compare(lhs: any, rhs: any): boolean | undefined {
     return undefined;
 }
 
-@Transient
+/** Internal shape shared by both editable-save and editable-submit forms. */
+interface IEditableFormBase<TData extends object> {
+    readonly publicApi: IEditableForm<TData>;
+    /** The state of the editable form. */
+    readonly state: IEditableFormState;
+    /** Gets the current snapshot of the data. */
+    readonly getSnapshot: () => TData;
+    /** Runs a commit function (save/submit) around the standard isSaving/emit/re-snapshot lifecycle. */
+    runCommit<TCommitResult>(commit: (data: TData) => Promise<TCommitResult> | TCommitResult, isSuccess: (result: TCommitResult) => boolean): Promise<TCommitResult>;
+    /** Runs `validate` against the current data, adopting whatever data instance it returns. */
+    runValidate(validate?: (data: TData) => IValidateResult<TData>): boolean;
+}
+
+@Singleton
 export class FormService implements IFormService {
     constructor(
         @IModalService private readonly modalService: IModalService) {
     }
 
-    createEditableForm<TData extends object, TResult>(options: IEditableFormOptions<TData, TResult>): IEditableForm<TData, TResult> {
+    createEditableForm<TData extends object, TResult>(options: IEditableSaveFormOptions<TData, TResult>): IEditableSaveForm<TData, TResult> {
+        const base = this.createBase(options);
+        let closing: Promise<boolean> | undefined;
+
+        const commit = async (): Promise<boolean> => {
+            if (!base.runValidate(options.validate)) {
+                return false;
+            }
+
+            const result = await base.runCommit(options.save, result => result !== false);
+            return result !== false;
+        };
+
+        const close = (navigateTo?: string, discardChanges?: boolean) => closing = closing || new Promise<boolean>(async resolve => {
+            let result = true;
+
+            if (discardChanges) {
+                base.state.hasPendingChanges = false;
+            }
+            else if (base.state.hasPendingChanges) {
+                result = await new Promise<boolean>(resolveModal => this.modalService.showSaveChangesModal({
+                    onCancel: async () => resolveModal(false),
+                    onDiscard: async () => resolveModal(true),
+                    onSave: () => commit().then(resolveModal)
+                }));
+            }
+
+            if (result) {
+                base.publicApi.dispose();
+            }
+            else {
+                closing = undefined;
+            }
+
+            resolve(result);
+        });
+
+        const saveChanges = async (navigateTo?: string | ((result: TResult) => string)): Promise<boolean> => {
+            const success = await commit();
+
+            if (success && navigateTo) {
+                // const path = typeof navigateTo === "function" ? navigateTo(lastResult) : navigateTo;
+                // this.router.navigate(path);
+            }
+
+            return success;
+        };
+
+        return {
+            ...base.publicApi,
+            close,
+            saveChanges
+        };
+    }
+
+    createSubmitForm<TData extends object>(options: IEditableSubmitFormOptions<TData>): IEditableSubmitForm<TData> {
+        const base = this.createBase(options);
+
+        const submitChanges = async (navigateTo?: string): Promise<void> => {
+            if (!base.runValidate(options.validate)) {
+                return;
+            }
+
+            await base.runCommit(options.submit, result => result === true);
+
+            if (navigateTo) {
+                // perform navigation here
+            }
+        };
+
+        return {
+            ...base.publicApi,
+            submitChanges
+        };
+    }
+
+    private createBase<TData extends object>(options: IEditableFormOptions<TData>): IEditableFormBase<TData> {
         let data = cloneDeep(options.data);
         let snapshot: TData | undefined;
-        let closing: Promise<boolean> | undefined;
 
         const editableFormChanged = new EventEmitter<void>();
 
@@ -114,66 +235,39 @@ export class FormService implements IFormService {
             isSaving: false
         };
 
+        // Needed for update(): merging an externally-supplied partial isn't something
+        // an immutable model can do generically on its own, since TData isn't guaranteed to be
+        // an IModel.
+        const withPrototype = (source: TData, overrides?: Partial<TData>): TData =>
+            Object.assign(Object.create(Object.getPrototypeOf(source)), source, overrides ?? {});
+
         const checkForPendingChanges = () => {
             state.hasPendingChanges = snapshot !== undefined && !isEqualWith(data, snapshot, compare);
         };
 
-        const close = (navigateTo?: string, discardChanges?: boolean) => closing = closing || new Promise(async resolve => {
-            let result = true;
-
-            if (discardChanges) {
-                state.hasPendingChanges = false;
-            }
-            else if (state.hasPendingChanges) {
-                result = await new Promise<boolean>(resolveModal => this.modalService.showSaveChangesModal({
-                    onCancel: async () => resolveModal(false),
-                    onDiscard: async () => resolveModal(true),
-                    onSave: () => saveChanges().then(result => resolveModal(result))
-                }));
+        const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
+            if (state.isDisposed) {
+                return;
             }
 
-            if (result) {
-                dispose();
-            }
-            else {
-                closing = undefined;
-            }
+            data = typeof partial === "function"
+                ? (partial as (current: TData) => TData)(data)
+                : withPrototype(data, partial);
 
-            resolve(result);
-        });
+            checkForPendingChanges();
+            editableFormChanged.emit();
+        };
+
+        const trackChanges = (): void => {
+            snapshot = cloneDeep(data);
+            checkForPendingChanges();
+            editableFormChanged.emit();
+        };
 
         const dispose = () => {
             if (!state.isDisposed) {
                 state.isDisposed = true;
             }
-        };
-
-        const saveChanges = async (navigateTo?: string | ((result: TResult | boolean) => string)): Promise<boolean> => {
-            if (options.validate && !options.validate(data)) {
-                return false;
-            }
-
-            state.isSaving = true;
-            editableFormChanged.emit();
-
-            const result = await options.save(data);
-            state.isSaving = false;
-
-            if (result !== false) {
-                state.hasPendingChanges = false;
-                snapshot = cloneDeep(data);
-            }
-
-            editableFormChanged.emit();
-
-            return result !== false;
-        };
-
-        const trackChanges = (): void => {
-            snapshot = cloneDeep(data);
-            
-            checkForPendingChanges();
-            editableFormChanged.emit();
         };
 
         const getSnapshot = (): TData => data;
@@ -183,35 +277,53 @@ export class FormService implements IFormService {
             return () => subscription.remove();
         };
 
+        const runCommit = async <TCommitResult>(commit: (data: TData) => Promise<TCommitResult> | TCommitResult, isSuccess: (result: TCommitResult) => boolean): Promise<TCommitResult> => {
+            state.isSaving = true;
+            editableFormChanged.emit();
+
+            const result = await commit(data);
+            state.isSaving = false;
+
+            if (isSuccess(result)) {
+                state.hasPendingChanges = false;
+                snapshot = cloneDeep(data);
+            }
+
+            editableFormChanged.emit();
+
+            return result;
+        };
+
+        const runValidate = (validate?: (data: TData) => IValidateResult<TData>): boolean => {
+            if (!validate) {
+                return true;
+            }
+
+            const result = validate(data);
+
+            data = result.data;
+            checkForPendingChanges();
+            editableFormChanged.emit();
+
+            return result.isValid;
+        };
+
         if (!options.disableChangeTracking) {
             trackChanges();
         }
 
-        const update = (partial: Partial<TData> | ((current: TData) => TData)): void => {
-            if (state.isDisposed) {
-                return;
-            }
-
-            data = typeof partial === "function"
-                ? (partial as (current: TData) => TData)(data)
-                : { ...data, ...partial };
-
-            checkForPendingChanges();
-            editableFormChanged.emit();
-        };
-
-        return {
+        const publicApi: IEditableForm<TData> = {
             get data() { return data; },
             get hasPendingChanges() { return state.hasPendingChanges; },
             get isSaving() { return state.isSaving; },
             get onEditableFormChanged() { return editableFormChanged.event; },
-            close,
             dispose,
             getSnapshot,
-            saveChanges,
             subscribe,
             trackChanges,
-            update,
+            update
         };
+
+        return { publicApi, state, getSnapshot, runCommit, runValidate };
     }
 }

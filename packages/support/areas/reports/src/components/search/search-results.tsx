@@ -4,7 +4,7 @@ import { ISearchReport } from "@api/ethos";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { CListGroup } from "@common/ui/dist/components/list-group";
 //import { INavigationService } from "@support/workbench";
-import ReportSearchResultItem from "./result-item";
+import ReportSearchResultItem from "./search-result-item";
 
 interface IReportSearchResultsProps {
     /** The collection of search results. */

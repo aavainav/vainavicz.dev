@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useState } from "react";
 import { useService } from "@common/react";
-import { IEditableForm, IFormService } from "@support/workbench";
+import { toValidateResult, useEditableForm } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
@@ -23,15 +23,14 @@ interface IUserDetailsProps {
 
 /** Defines the user component for viewing and modifying user details. */
 export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
-    const formService = useService<IFormService>(IFormService);
     const userService = useService<IUserService>(IUserService);
 
     const [currentError, setCurrentError] = useState<string>("");
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm] = useState<IEditableForm<UserModel, any>>(() => formService.createEditableForm({
+    const { form: userForm, data: currentModel } = useEditableForm<UserModel, boolean>(() => ({
         data: user,
-        validate: (data) => { return data.validate() },
+        validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
             const snapshot = data.getSnapshot();
             const result = await userService.saveUser({
@@ -65,32 +64,26 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
         }
     }));
 
-    const currentUser = useSyncExternalStore<UserModel>(editableForm.subscribe, editableForm.getSnapshot);
-
-    useEffect(() => {
-        return () => editableForm.dispose();
-    }, [editableForm]);
-
     return (
         <CContainer>
             <CPage>
                 <CPageHeader title="User Details" subtitle="Create or edit the following user details." borderVisibility="visible">
                     <CButton 
                         id="page-header-users-new__button" 
-                        disabled={currentUser.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || userForm.isSaving}
                         type="button" 
                         variant="secondary" 
-                        onClick={() => editableForm.saveChanges()}
+                        onClick={() => userForm.saveChanges()}
                     >
                         Save
-                        {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
+                        {userForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                     </CButton>
                     <CButton 
                         id="page-header-users-cancel__button" 
-                        disabled={currentUser.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || userForm.isSaving}
                         type="button" 
                         variant="outline-secondary" 
-                        onClick={() => editableForm.close("/users", /*discardChanges */ true)}
+                        onClick={() => userForm.close("/users", /*discardChanges */ true)}
                     >
                         Cancel
                     </CButton>
@@ -110,86 +103,86 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
                             <CGrid>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="Username" labelFor="user-details__username" feedback={currentUser.errors.userName} required>
+                                        <CFormControl label="Username" labelFor="user-details__username" feedback={currentModel.errors.userName} required>
                                             <CFormInput 
                                                 id="user-details__username" 
-                                                invalid={currentUser.hasError("userName")}
-                                                value={currentUser.userName} 
-                                                onChange={(newValue) => editableForm.update({ userName: newValue })} 
+                                                invalid={currentModel.hasError("userName")}
+                                                value={currentModel.userName} 
+                                                onChange={(newValue) => userForm.update({ userName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Email Address" labelFor="user-details__email-address" feedback={currentUser.errors.email} required>
+                                        <CFormControl label="Email Address" labelFor="user-details__email-address" feedback={currentModel.errors.email} required>
                                             <CFormInput 
                                                 id="user-details__email-address" 
-                                                invalid={currentUser.hasError("email")}
-                                                value={currentUser.email} 
-                                                onChange={(newValue) => editableForm.update({ email: newValue })} 
+                                                invalid={currentModel.hasError("email")}
+                                                value={currentModel.email} 
+                                                onChange={(newValue) => userForm.update({ email: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                 </CGrid.Row>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="First Name" labelFor="user-details__first-name" feedback={currentUser.errors.firstName} required>
+                                        <CFormControl label="First Name" labelFor="user-details__first-name" feedback={currentModel.errors.firstName} required>
                                             <CFormInput 
                                                 id="user-details__first-name" 
-                                                invalid={currentUser.hasError("firstName")}
-                                                value={currentUser.firstName} 
-                                                onChange={(newValue) => editableForm.update({ firstName: newValue })} 
+                                                invalid={currentModel.hasError("firstName")}
+                                                value={currentModel.firstName} 
+                                                onChange={(newValue) => userForm.update({ firstName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Middle Name" labelFor="user-details__middle-name" feedback={currentUser.errors.middleName}>
+                                        <CFormControl label="Middle Name" labelFor="user-details__middle-name" feedback={currentModel.errors.middleName}>
                                             <CFormInput 
                                                 id="user-details__middle-name" 
-                                                invalid={currentUser.hasError("middleName")}
-                                                value={currentUser.middleName} 
-                                                onChange={(newValue) => editableForm.update({ middleName: newValue })} 
+                                                invalid={currentModel.hasError("middleName")}
+                                                value={currentModel.middleName} 
+                                                onChange={(newValue) => userForm.update({ middleName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Last Name" labelFor="user-details__last-name" feedback={currentUser.errors.lastName} required>
+                                        <CFormControl label="Last Name" labelFor="user-details__last-name" feedback={currentModel.errors.lastName} required>
                                             <CFormInput 
                                                 id="user-details__last-name" 
-                                                invalid={currentUser.hasError("lastName")}
-                                                value={currentUser.lastName} 
-                                                onChange={(newValue) => editableForm.update({ lastName: newValue })} 
+                                                invalid={currentModel.hasError("lastName")}
+                                                value={currentModel.lastName} 
+                                                onChange={(newValue) => userForm.update({ lastName: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Suffix" labelFor="user-details__suffix" feedback={currentUser.errors.suffix}>
+                                        <CFormControl label="Suffix" labelFor="user-details__suffix" feedback={currentModel.errors.suffix}>
                                             <CFormInput 
                                                 id="user-details__suffix" 
-                                                invalid={currentUser.hasError("suffix")}
-                                                value={currentUser.suffix} 
-                                                onChange={(newValue) => editableForm.update({ suffix: newValue })} 
+                                                invalid={currentModel.hasError("suffix")}
+                                                value={currentModel.suffix} 
+                                                onChange={(newValue) => userForm.update({ suffix: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                 </CGrid.Row>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="Officer ID" labelFor="user-details__officer-id" feedback={currentUser.errors.officerId}>
+                                        <CFormControl label="Officer ID" labelFor="user-details__officer-id" feedback={currentModel.errors.officerId}>
                                             <CFormInput 
                                                 id="user-details__officer-id" 
-                                                invalid={currentUser.hasError("officerId")}
-                                                value={currentUser.officerId} 
-                                                onChange={(newValue) => editableForm.update({ officerId: newValue })} 
+                                                invalid={currentModel.hasError("officerId")}
+                                                value={currentModel.officerId} 
+                                                onChange={(newValue) => userForm.update({ officerId: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Phone #" labelFor="user-details__phone-number" feedback={currentUser.errors.phone}>
+                                        <CFormControl label="Phone #" labelFor="user-details__phone-number" feedback={currentModel.errors.phone}>
                                             <CFormInput 
                                                 id="user-details__phone-number" 
-                                                invalid={currentUser.hasError("phone")}
-                                                value={currentUser.phone} 
-                                                onChange={(newValue) => editableForm.update({ phone: newValue })} 
+                                                invalid={currentModel.hasError("phone")}
+                                                value={currentModel.phone} 
+                                                onChange={(newValue) => userForm.update({ phone: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>

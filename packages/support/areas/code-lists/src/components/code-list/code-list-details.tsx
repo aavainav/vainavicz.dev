@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { useService } from "@common/react";
-import { IEditableForm, IFormService } from "@support/workbench";
+import { toValidateResult, useEditableForm } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
@@ -23,15 +22,13 @@ interface ICodeListDetailsProps {
 /** Defines the code list component for viewing and modifying code list details. */
 export const CodeListDetails = ({ codeList }: ICodeListDetailsProps): React.JSX.Element => {
     //const codeListService = useService<ICodeListService>(ICodeListService);
-    const formService = useService<IFormService>(IFormService);
 
     const [currentError] = useState<string>("");
-    const [currentCodeList] = useState<CodeListModel>(codeList);
     const [savedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm] = useState<IEditableForm<CodeListModel, any>>(formService.createEditableForm({
-        data: currentCodeList,
-        validate: (data) => { return data.validate() },
+    const { form: codeListForm, data: currentModel } = useEditableForm<CodeListModel, boolean>(() => ({
+        data: codeList,
+        validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
             /* if (!result) {
                 setCurrentError("There was an issue saving the user details. Try again later.");
@@ -51,20 +48,20 @@ export const CodeListDetails = ({ codeList }: ICodeListDetailsProps): React.JSX.
                 <CPageHeader title="Code List" subtitle="Create or edit a code list." borderVisibility="visible">
                     <CButton 
                         id="page-header-users-new__button" 
-                        disabled={currentCodeList.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || codeListForm.isSaving}
                         type="button" 
                         variant="secondary" 
-                        onClick={() => editableForm.saveChanges()}
+                        onClick={() => codeListForm.saveChanges()}
                     >
                         Save
-                        {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
+                        {codeListForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                     </CButton>
                     <CButton 
                         id="page-header-users-cancel__button" 
-                        disabled={currentCodeList.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || codeListForm.isSaving}
                         type="button" 
                         variant="outline-secondary" 
-                        onClick={() => editableForm.close("/users", /*discardChanges */ true)}
+                        onClick={() => codeListForm.close("/users", /*discardChanges */ true)}
                     >
                         Cancel
                     </CButton>

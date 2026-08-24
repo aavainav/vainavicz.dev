@@ -7,6 +7,7 @@ export type SouthCarolinaFormType = "citation" | "crash";
 
 export interface ISouthCarolinaTab {
     readonly id: string;
+    readonly revision: number;
     readonly formType: SouthCarolinaFormType;
     readonly status: ReportStatus;
 }
@@ -38,6 +39,7 @@ export class SouthCarolinaTabModel extends Model<ISouthCarolinaTab> implements I
     public getSnapshot(): ISouthCarolinaTab {
         return {
             id: this.id,
+            revision: this.revision,
             formType: this.formType,
             status: this.status
         };

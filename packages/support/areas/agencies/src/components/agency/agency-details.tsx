@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useState } from "react";
 import { useService } from "@common/react";
-import { IEditableForm, IFormService } from "@support/workbench";
+import { toValidateResult, useEditableForm } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
@@ -24,15 +24,14 @@ interface IAgencyDetailsProps {
 /** Defines the agency component for viewing and modifying agency details. */
 export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Element => {
     const agencyService = useService<IAgencyService>(IAgencyService);
-    const formService = useService<IFormService>(IFormService);
 
     const [currentError, setCurrentError] = useState<string>("");
     const [savedSuccessfully, setSavedSuccessfully] = useState<boolean>(false);
 
-    const [editableForm] = useState<IEditableForm<AgencyModel, any>>(() => formService.createEditableForm({
+    const { form: agencyForm, data: currentModel } = useEditableForm<AgencyModel, boolean>(() => ({
         data: agency,
         disableAutoDispose: true,
-        validate: (data) => { return data.validate() },
+        validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
             const snapshot = data.getSnapshot();
             const result = await agencyService.addAgency({
@@ -60,32 +59,26 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
         }
     }));
 
-    const currentAgency = useSyncExternalStore<AgencyModel>(editableForm.subscribe, editableForm.getSnapshot);
-
-    useEffect(() => {
-        return () => editableForm.dispose();
-    }, [editableForm]);
-
     return (
         <CContainer>
             <CPage>
                 <CPageHeader title="Agency Details" subtitle="Create or edit the following agency details." borderVisibility="visible">
                     <CButton 
                         id="page-header-agency-new__button" 
-                        disabled={currentAgency.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || agencyForm.isSaving}
                         type="button" 
                         variant="secondary" 
-                        onClick={() => editableForm.saveChanges()}
+                        onClick={() => agencyForm.saveChanges()}
                     >
                         Save
-                        {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
+                        {agencyForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                     </CButton>
                     <CButton 
                         id="page-header-agency-cancel__button" 
-                        disabled={currentAgency.isNew() || editableForm.isSaving}
+                        disabled={currentModel.isNew() || agencyForm.isSaving}
                         type="button" 
                         variant="outline-secondary" 
-                        onClick={() => editableForm.close("/users", /*discardChanges */ true)}
+                        onClick={() => agencyForm.close("/users", /*discardChanges */ true)}
                     >
                         Cancel
                     </CButton>
@@ -105,76 +98,76 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
                             <CGrid>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="Ori" labelFor="agency-details__ori" feedback={currentAgency.errors.ori} required>
+                                        <CFormControl label="Ori" labelFor="agency-details__ori" feedback={currentModel.errors.ori} required>
                                             <CFormInput 
                                                 id="agency-details__ori" 
-                                                invalid={currentAgency.hasError("ori")}
-                                                value={currentAgency.ori} 
-                                                onChange={(newValue) => editableForm.update({ ori: newValue })} 
+                                                invalid={currentModel.hasError("ori")}
+                                                value={currentModel.ori} 
+                                                onChange={(newValue) => agencyForm.update({ ori: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Name" labelFor="agency-details__name" feedback={currentAgency.errors.name} required>
+                                        <CFormControl label="Name" labelFor="agency-details__name" feedback={currentModel.errors.name} required>
                                             <CFormInput 
                                                 id="agency-details__name" 
-                                                invalid={currentAgency.hasError("name")}
-                                                value={currentAgency.name} 
-                                                onChange={(newValue) => editableForm.update({ name: newValue })} 
+                                                invalid={currentModel.hasError("name")}
+                                                value={currentModel.name} 
+                                                onChange={(newValue) => agencyForm.update({ name: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                 </CGrid.Row>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="Address 1" labelFor="agency-details__address1" feedback={currentAgency.errors.address1}>
+                                        <CFormControl label="Address 1" labelFor="agency-details__address1" feedback={currentModel.errors.address1}>
                                             <CFormInput 
                                                 id="agency-details__address1" 
-                                                invalid={currentAgency.hasError("address1")}
-                                                value={currentAgency.address1} 
-                                                onChange={(newValue) => editableForm.update({ address1: newValue })} 
+                                                invalid={currentModel.hasError("address1")}
+                                                value={currentModel.address1} 
+                                                onChange={(newValue) => agencyForm.update({ address1: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Address 2" labelFor="agency-details__address2" feedback={currentAgency.errors.address2}>
+                                        <CFormControl label="Address 2" labelFor="agency-details__address2" feedback={currentModel.errors.address2}>
                                             <CFormInput 
                                                 id="agency-details__address2" 
-                                                invalid={currentAgency.hasError("address2")}
-                                                value={currentAgency.address2} 
-                                                onChange={(newValue) => editableForm.update({ address2: newValue })} 
+                                                invalid={currentModel.hasError("address2")}
+                                                value={currentModel.address2} 
+                                                onChange={(newValue) => agencyForm.update({ address2: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                 </CGrid.Row>
                                 <CGrid.Row>
                                     <CGrid.Column>
-                                        <CFormControl label="City" labelFor="agency-details__city" feedback={currentAgency.errors.city}>
+                                        <CFormControl label="City" labelFor="agency-details__city" feedback={currentModel.errors.city}>
                                             <CFormInput 
                                                 id="agency-details__city" 
-                                                invalid={currentAgency.hasError("city")}
-                                                value={currentAgency.city} 
-                                                onChange={(newValue) => editableForm.update({ city: newValue })} 
+                                                invalid={currentModel.hasError("city")}
+                                                value={currentModel.city} 
+                                                onChange={(newValue) => agencyForm.update({ city: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="State" labelFor="agency-details__state" feedback={currentAgency.errors.state}>
+                                        <CFormControl label="State" labelFor="agency-details__state" feedback={currentModel.errors.state}>
                                             <CFormInput 
                                                 id="agency-details__state" 
-                                                invalid={currentAgency.hasError("state")}
-                                                value={currentAgency.state} 
-                                                onChange={(newValue) => editableForm.update({ state: newValue })} 
+                                                invalid={currentModel.hasError("state")}
+                                                value={currentModel.state} 
+                                                onChange={(newValue) => agencyForm.update({ state: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>
                                     <CGrid.Column>
-                                        <CFormControl label="Zip" labelFor="agency-details__zip" feedback={currentAgency.errors.zip}>
+                                        <CFormControl label="Zip" labelFor="agency-details__zip" feedback={currentModel.errors.zip}>
                                             <CFormInput 
                                                 id="agency-details__zip" 
-                                                invalid={currentAgency.hasError("zip")}
-                                                value={currentAgency.zip} 
-                                                onChange={(newValue) => editableForm.update({ zip: newValue })} 
+                                                invalid={currentModel.hasError("zip")}
+                                                value={currentModel.zip} 
+                                                onChange={(newValue) => agencyForm.update({ zip: newValue })} 
                                             />
                                         </CFormControl>
                                     </CGrid.Column>

@@ -25,7 +25,7 @@ export class CodeListModule implements IModule {
                 title: "Code Lists",
                 route: {
                     path: "/code-lists",
-                    lazy: () => import("./components").then(module => ({ Component: module.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.CodeLists }))
                 }
             }
         });

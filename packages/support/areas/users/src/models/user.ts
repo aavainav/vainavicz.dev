@@ -4,6 +4,7 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 
 export interface IUser {
     readonly id: string;
+    readonly revision: number;
     readonly additionalInfo: IAdditionalInfo;
     readonly agencies: Array<IAgency>;
     readonly badgeId: string;
@@ -105,6 +106,7 @@ export class UserModel extends Model<IUser> implements IUserModel {
     public getSnapshot(): IUser {
         return {
             id: this.id,
+            revision: this.revision,
             additionalInfo: this.additionalInfo,
             agencies: this.agencies,
             badgeId: this.badgeId,

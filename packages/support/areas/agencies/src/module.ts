@@ -23,7 +23,7 @@ export class AgencyModule implements IModule {
                 title: "Agencies",
                 route: {
                     path: "/agencies",
-                    lazy: () => import("./components").then(module => ({ Component: module.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.Agencies }))
                 }
             }
         });

@@ -5,7 +5,7 @@ type ZodErrorResult = { success: false, error: zod.ZodError };
 type ZodSuccessResult<T> = { success: true, data: T };
 type ZodParseResult<T> = ZodSuccessResult<T> | ZodErrorResult;
 
-/** Creates model validation that uses a zod schema to validate it's attributes. */
+/** Creates model validation that uses a zod schema to validate its attributes. */
 export function createValidation<TAttributes extends IModelAttributes, TModel extends IModel<TAttributes>>(schema: zod.Schema<TAttributes>): IModelValidation<TAttributes, TModel> {
     return {
         validateAttribute: (model, attribute) => {
@@ -13,18 +13,16 @@ export function createValidation<TAttributes extends IModelAttributes, TModel ex
                 ? schema.pick(<{ [k in keyof TAttributes]?: true | undefined; }>{ [attribute]: true }).safeParse(model)
                 : schema.safeParse(model);
 
-            if (!isSuccess(result)) {
-                const errorMessage = getErrorMessage(result.error, <string>attribute);
-                if (errorMessage) {
-                    model.setErrorMessage(attribute, getErrorMessage(result.error, <string>attribute));
-                }
+            if (isSuccess(result)) {
+                return model;
             }
+
+            const errorMessage = getErrorMessage(result.error, <string>attribute);
+            return errorMessage ? model.setErrorMessage(attribute, errorMessage) : model;
         },
         validateModel: model => {
             const result = schema.safeParse(model);
-            if (!isSuccess(result)) {
-                setModelErrors(model, result.error);
-            }
+            return isSuccess(result) ? model : setModelErrors(model, result.error);
         }
     };
 }
@@ -42,9 +40,12 @@ function isZodObject(schema: any): schema is zod.ZodObject<any> {
     return (<zod.ZodObject<any>>schema).pick !== undefined;
 }
 
-function setModelErrors<TAttributes extends IModelAttributes>(model: IModel<TAttributes>, error: zod.ZodError): void {
+function setModelErrors<TAttributes extends IModelAttributes, TModel extends IModel<TAttributes>>(model: TModel, error: zod.ZodError): TModel {
     const fieldErrors: Record<string, string[]> = getFieldErrors(error);
-    Object.keys(fieldErrors).forEach(key => model.setErrorMessage(<keyof TAttributes>key, getErrorMessage(error, key)));
+    return Object.keys(fieldErrors).reduce(
+        (current, key) => current.setErrorMessage(<keyof TAttributes>key, getErrorMessage(error, key)),
+        model
+    );
 }
 
 function getFieldErrors(error: zod.ZodError): Record<string, string[]> {

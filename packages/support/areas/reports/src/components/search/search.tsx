@@ -1,5 +1,4 @@
-import React, { useEffect, useState, useSyncExternalStore } from "react";
-import { useService } from "@common/react";
+import React from "react";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
@@ -9,7 +8,7 @@ import { CFormFieldGroup } from "@common/ui/dist/components/form-field-group";
 import { CFormInput } from "@common/ui/dist/components/form-input";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { IEditableForm, IFormService } from "@support/workbench";
+import { toValidateResult, useSubmitForm } from "@support/workbench";
 
 import { SearchModel } from "../../models/search";
 import { ISearchOptions } from "../../services";
@@ -21,16 +20,11 @@ interface IReportSearchProps {
 
 /** Defines the report search component. */
 export default function ReportSearch({ onSearch }: IReportSearchProps): React.JSX.Element {
-    const formService = useService<IFormService>(IFormService);
-
-    const [isLoading, setIsLoading] = useState<boolean>(false);
-
-    const [editableForm] = useState<IEditableForm<SearchModel, any>>(() => formService.createEditableForm({
+    const { form: searchForm, data: currentModel } = useSubmitForm<SearchModel>(() => ({
         data: SearchModel.create(),
-        validate: (data) => { return data.validate() },
-        save: async (data) => {
+        validate: (data) => toValidateResult(data.validate()),
+        submit: async (data) => {
             const snapshot = data.getSnapshot();
-            setIsLoading(true);
 
             await onSearch({
                 dateOfIncident: snapshot.dateOfIncident,
@@ -46,15 +40,9 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
         }
     }));
 
-    const currentModel = useSyncExternalStore<SearchModel>(editableForm.subscribe, editableForm.getSnapshot);
-
-    useEffect(() => {
-        return () => editableForm.dispose();
-    }, [editableForm]);
-
-    const onSubmit = async (event: React.MouseEvent<HTMLButtonElement>) => {
-        
-    };
+    if (!searchForm || !currentModel) {
+        return (<div>loading</div>);
+    }
 
     return (
         <CContainer id="report-search__container" type="fluid" fill>
@@ -64,7 +52,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                         id="report-search__identifier" 
                         invalid={currentModel.hasError("reportIdentifier")}
                         value={currentModel.reportIdentifier} 
-                        onChange={(newValue) => editableForm.update({ reportIdentifier: newValue })} 
+                        onChange={(newValue) => searchForm.update({ reportIdentifier: newValue })} 
                     />
                 </CFormControl>
                 <CFormFieldGroup label="Driver">
@@ -73,7 +61,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                             id="report-search__driver-first-name" 
                             invalid={currentModel.hasError("driverFirstName")}
                             value={currentModel.driverFirstName} 
-                            onChange={(newValue) => editableForm.update({ driverFirstName: newValue })} 
+                            onChange={(newValue) => searchForm.update({ driverFirstName: newValue })} 
                         />
                     </CFormControl>
                     <CFormControl labelFor="report-search__driver-last-name" feedback={currentModel.errors.driverLastName} description="Last Name">
@@ -81,7 +69,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                             id="report-search__driver-last-name" 
                             invalid={currentModel.hasError("driverLastName")}
                             value={currentModel.driverLastName} 
-                            onChange={(newValue) => editableForm.update({ driverLastName: newValue })} 
+                            onChange={(newValue) => searchForm.update({ driverLastName: newValue })} 
                         />
                     </CFormControl>
                 </CFormFieldGroup>
@@ -91,7 +79,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                             id="report-search__street-address" 
                             invalid={currentModel.hasError("incidentStreet")}
                             value={currentModel.incidentStreet} 
-                            onChange={(newValue) => editableForm.update({ incidentStreet: newValue })} 
+                            onChange={(newValue) => searchForm.update({ incidentStreet: newValue })} 
                         />
                     </CFormControl>
                     <CFormControl labelFor="report-search__city" feedback={currentModel.errors.incidentCity} description="City">
@@ -99,7 +87,7 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                             id="report-search__city" 
                             invalid={currentModel.hasError("incidentCity")}
                             value={currentModel.incidentCity} 
-                            onChange={(newValue) => editableForm.update({ incidentCity: newValue })} 
+                            onChange={(newValue) => searchForm.update({ incidentCity: newValue })} 
                         />
                     </CFormControl>
                     <CFormControl labelFor="report-search__county" feedback={currentModel.errors.incidentCounty} description="County">
@@ -107,20 +95,20 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                             id="report-search__county"
                             invalid={currentModel.hasError("incidentCounty")}
                             value={currentModel.incidentCounty} 
-                            onChange={(newValue) => editableForm.update({ incidentCounty: newValue })} 
+                            onChange={(newValue) => searchForm.update({ incidentCounty: newValue })} 
                         />
                     </CFormControl>
                 </CFormFieldGroup>
                 <CButton 
                     id="report-search__submit"
-                    disabled={isLoading}
+                    disabled={searchForm.isSaving}
                     type="submit"
                     variant="outline-secondary"
-                    onClick={onSubmit}
+                    onClick={(event) => { event.preventDefault(); searchForm.submitChanges(); }}
                     block
                 >
                     Search
-                    {isLoading && <CSpinner variant="secondary" size="sm" />}
+                    {searchForm.isSaving && <CSpinner variant="secondary" size="sm" />}
                 </CButton>
             </CForm>
         </CContainer>

@@ -23,7 +23,7 @@ export class UserModule implements IModule {
                 title: "Users",
                 route: {
                     path: "/users",
-                    lazy: () => import("./components").then(module => ({ Component: module.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.Users }))
                 }
             }
         });

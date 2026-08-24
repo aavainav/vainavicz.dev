@@ -5,6 +5,7 @@ import { createValidation, IModel, IModelValidation, Model } from "@common/model
 export interface ISearch {
     /** The unique identifier for the search model. */
     readonly id: string;
+    readonly revision: number;
     readonly dateOfIncident?: string;
     readonly driverFirstName?: string;
     readonly driverLastName?: string; 
@@ -62,6 +63,7 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
     public getSnapshot(): ISearch {
         return {
             id: this.id,
+            revision: this.revision,
             dateOfIncident: this.dateOfIncident,
             driverFirstName: this.driverFirstName,
             driverLastName: this.driverLastName,
@@ -89,13 +91,14 @@ export class SearchModel extends Model<ISearch> implements ISearchModel {
     protected getValidation(): IModelValidation<ISearch, this> {
         return createValidation(zod.object({
             id: zod.string(),
+            revision: zod.number(),
             dateOfIncident: zod.string().optional(),
             driverFirstName: zod.string().optional(),
             driverLastName: zod.string().optional(),
             incidentCity: zod.string().optional(),
             incidentCounty: zod.string().optional(),
             incidentStreet: zod.string().optional(),
-            reportIdentifier: zod.string().optional(),
+            reportIdentifier: zod.string().min(1, "The report identifier is required."),
         }).superRefine((data, context) => {
                 const hasError = Object.values(data).every(
                     (value, index) => {

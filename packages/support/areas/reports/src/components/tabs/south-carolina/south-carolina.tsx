@@ -15,7 +15,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { IEditableForm, IFormService } from "@support/workbench";
+import { IEditableSaveForm, IFormService, toValidateResult } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
 import { INavTabService, ISouthCarolinaTabService, ITabError, ErrorLevel } from "../../../services";
@@ -49,9 +49,9 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
 
     const [selectedStatus, setSelectedStatus] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
-    const [editableForm] = useState<IEditableForm<SouthCarolinaTabModel, any>>(() => formService.createEditableForm({
+    const [editableForm] = useState<IEditableSaveForm<SouthCarolinaTabModel, any>>(() => formService.createEditableForm({
         data: model,
-        validate: (data) => { return data.validate() },
+        validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
             const snapshot = data.getSnapshot();
             const response = await southCarolinaTabService.updateReportStatus(navTabService.report.uniqueIdentifier, snapshot.status);

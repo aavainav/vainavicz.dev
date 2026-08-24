@@ -5,7 +5,7 @@ import { CGrid } from "@common/ui/dist/components/grid";
 import { IToastService } from "@support/workbench";
 
 import { ReportSearch } from "./search";
-import { ReportSearchResults } from "./search/results";
+import { ReportSearchResults } from "./search/search-results";
 
 import { IReportService, ISearchOptions } from "../services";
 
