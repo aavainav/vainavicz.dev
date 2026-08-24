@@ -218,5 +218,10 @@ export const schema = zod.object({
     voidReason: zod.string()
 });
 
-export const s438CitationSchema = createSchema(schema.extend(citationSchema));
+const s438CitationDataSchema = zod.object({
+    ...schema.shape,
+    ...citationSchema.shape,
+});
+
+export const s438CitationSchema = createSchema<typeof s438CitationDataSchema>(s438CitationDataSchema);
 export type S438CitationForm = zod.infer<typeof s438CitationSchema>;

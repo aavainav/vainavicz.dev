@@ -14,14 +14,14 @@ export interface IReportService {
 @Transient
 export class ReportService implements IReportService {
     constructor(
-        @IEthosClientService private readonly ethosClientService: IEthosClientService) {
+        @IEthosClientService private readonly clientService: IEthosClientService) {
     }
 
     public async getReportByIdentifier(uniqueIdentifier: string): Promise<IGetResult<IFormInstance>> {
-        return this.ethosClientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
+        return this.clientService.getReportByIdentifier({ uniqueIdentifier: uniqueIdentifier });
     }
 
     public async getReportHistoryById(reportId: number): Promise<IGetResult<Array<IReportHistory>>> {
-        return this.ethosClientService.getReportHistoryById(reportId);
+        return this.clientService.getReportHistoryById(reportId);
     }
 }

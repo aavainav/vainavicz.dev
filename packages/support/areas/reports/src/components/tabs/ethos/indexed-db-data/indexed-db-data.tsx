@@ -18,7 +18,7 @@ export const IndexedDbData = ({ uniqueIdentifier, userId }: IIndexDbDataProps): 
         <CAsyncLoader op={() => ethosTabService.getIndexedDbData(uniqueIdentifier, userId)}>
             {(result: IGetIndexedDbDataResult) => (
                 <>
-                    {result && result.success && result.result && result.result.length > 1 ? (
+                    {result && result.success && result.result && result.result.length > 0 ? (
                         result.result.map((item) => {
                             return (
                                 <div>{item.data}</div>

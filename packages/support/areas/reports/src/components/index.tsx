@@ -7,16 +7,16 @@ import { IToastService } from "@support/workbench";
 import { ReportSearch } from "./search";
 import { ReportSearchResults } from "./search/search-results";
 
-import { IReportService, ISearchOptions } from "../services";
+import { ISearchOptions, ISearchService } from "../services";
 
 export default function ReportSearchOverview(): React.JSX.Element {
-    const reportService = useService<IReportService>(IReportService);
+    const searchService = useService<ISearchService>(ISearchService);
     const toastService = useService<IToastService>(IToastService);
 
     const [searchResults, setSearchResults] = useState<Array<ISearchReport> | undefined>(undefined);
 
     const handleSearch = async (options: ISearchOptions) => {
-        const response = await reportService.searchReport(options);
+        const response = await searchService.searchReport(options);
 
         if (!response.success && response.error) {
             toastService.showToast({ title: "Error", message: response.error, type: "danger" });

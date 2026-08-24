@@ -14,7 +14,9 @@ import { CTooltip } from "@common/ui/dist/components/tooltip";
 import { IModalService } from "@support/workbench";
 
 import { AuditHistory } from "./audit-history";
+import { Companions } from "./companions";
 import { IndexedDbData } from "./indexed-db-data";
+
 import { IEthosTabService } from "../../../services";
 
 /** Defines the ethos tab in the nav tab. */
@@ -26,6 +28,22 @@ export default function EthosTab(): React.JSX.Element {
 
     const toggleAuditHistory = (): void => setShowAuditHistory(!showAuditHistory);
     const hideAuditHistory = (): void => setShowAuditHistory(false);
+
+    const showCompanionModal = () => {
+        modalService.showModal({
+            title: "Companions",
+            content: Companions,
+            fullscreen: true,
+            actions: [
+                {
+                    title: "Close",
+                    primary: false,
+                    invoke: async () => ({ result: true })
+                }
+            ],
+            persistent: false
+        });
+    };
 
     const showIndexedDbDataModal = () => {
         modalService.showModal({
@@ -52,6 +70,12 @@ export default function EthosTab(): React.JSX.Element {
                 <AuditHistory reportId={currentModel.formId} />
             </COffCanvasContext.Provider>
             <CPageHeader title="Ethos" subtitle="This tab is for Ethos related report information." borderVisibility="visible">
+                <CTooltip text="View companion data">
+                    <CButton id="page-header-companion__button" type="button" variant="outline-primary" onClick={showCompanionModal}>
+                        <CIcon icon="folder-fill" size="sm" />
+                    </CButton>
+                </CTooltip> 
+
                 <CTooltip text="Check indexed db data">
                     <CButton id="page-header-indexed-db-data__button" type="button" variant="outline-primary" onClick={showIndexedDbDataModal}>
                         <CIcon icon="database-fill-exclamation" size="sm" />

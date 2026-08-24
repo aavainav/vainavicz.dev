@@ -1,6 +1,6 @@
 import { lazy } from "react";
 
-import { IGetFormConfigurationResponse } from "@api/ethos";
+import { IFormConfiguration as IGetFormConfigurationResponse } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
