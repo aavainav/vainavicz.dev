@@ -64,6 +64,10 @@ export const UserDetails = ({ user }: IUserDetailsProps): React.JSX.Element => {
         }
     }));
 
+    if (!userForm || !currentModel) {
+        return (<div>loading</div>);
+    }
+
     return (
         <CContainer>
             <CPage>

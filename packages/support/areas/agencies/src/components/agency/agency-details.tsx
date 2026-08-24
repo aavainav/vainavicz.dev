@@ -59,6 +59,10 @@ export const AgencyDetails = ({ agency }: IAgencyDetailsProps): React.JSX.Elemen
         }
     }));
 
+    if (!agencyForm || !currentModel) {
+        return (<div>loading</div>);
+    }
+
     return (
         <CContainer>
             <CPage>

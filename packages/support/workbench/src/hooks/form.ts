@@ -1,5 +1,4 @@
-// use-editable-form.ts
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useService } from "@common/react";
 
 import {
@@ -18,18 +17,30 @@ export interface IUseEditableFormResult<TData extends object, TResult> {
 }
 
 /** Creates and subscribes to an editable save form. */
-export function useEditableForm<TData extends object, TResult>(createOptions: () => IEditableSaveFormOptions<TData, TResult>, deps: React.DependencyList = []): IUseEditableFormResult<TData, TResult> {
+export function useEditableForm<TData extends object, TResult>(createOptions: () => IEditableSaveFormOptions<TData, TResult>): IUseEditableFormResult<TData, TResult> {
     const formService = useService<IFormService>(IFormService);
 
-    const [form] = useState(() => formService.createEditableForm(createOptions()));
+    const formServiceRef = useRef(formService);
+    formServiceRef.current = formService;
 
-    const data = useSyncExternalStore(form.subscribe, form.getSnapshot);
+    const createOptionsRef = useRef(createOptions);
+    createOptionsRef.current = createOptions;
 
-    useEffect(() => {
-        return () => form.dispose();
-    }, [form]);
+    const [form, setForm] = useState<IEditableSaveForm<TData, TResult>>();
 
-    return { form, data };
+    useLayoutEffect(() => {
+        const instance = formServiceRef.current.createEditableForm(createOptionsRef.current());
+        setForm(instance);
+
+        return () => instance.dispose();
+    }, []);
+
+    const data = useSyncExternalStore(
+        form?.subscribe ?? emptySubscribe,
+        () => form?.getSnapshot()
+    ) as TData | undefined;
+
+    return <IUseEditableFormResult<TData, TResult>>{ form, data };
 }
 
 export interface IUseSubmitFormResult<TData extends object> {
@@ -38,9 +49,7 @@ export interface IUseSubmitFormResult<TData extends object> {
 }
 
 /** Creates and subscribes to an editable submit form. */
-export function useSubmitForm<TData extends object>(
-    createOptions: () => IEditableSubmitFormOptions<TData>
-): IUseSubmitFormResult<TData> {
+export function useSubmitForm<TData extends object>(createOptions: () => IEditableSubmitFormOptions<TData>): IUseSubmitFormResult<TData> {
     const formService = useService<IFormService>(IFormService);
 
     const createOptionsRef = useRef(createOptions);
@@ -60,5 +69,5 @@ export function useSubmitForm<TData extends object>(
         () => form?.getSnapshot()
     );
 
-    return { form, data } as IUseSubmitFormResult<TData>;
+    return <IUseSubmitFormResult<TData>>{ form, data };
 }
