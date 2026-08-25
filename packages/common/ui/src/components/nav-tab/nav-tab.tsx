@@ -62,7 +62,7 @@ interface ICNavTabPair {
     /** The tab part of the navtabs component. */
     readonly tab: ICTab;
     /** The pane part of the navtabs component. */
-    readonly pane: ICPane<ICPaneContentProps<any>>;
+    readonly pane: ICPane<any>;
 }
 
 export default function CNavTab({ id, defaultTab, pairs, style = "tabs" }: ICNavTabProps): React.JSX.Element {

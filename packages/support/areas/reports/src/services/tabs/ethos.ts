@@ -1,8 +1,10 @@
-import React, { lazy } from "react";
+import { lazy } from "react";
 import { IFormInstance } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { citationSchema, indexedDbDataSchema, IEthosClientService, CitationSchema, IndexedDbData } from "@support/workbench";
+
+import { ICPaneContentProps } from "@common/ui/dist/components/nav-tab";
 
 import { EthosTabModel } from "../../models";
 import { INavTabService, ITabPanePair } from "../nav-tab";
@@ -15,11 +17,17 @@ export interface IEthosTabService extends ITabService<EthosTabModel> {
     /** A collection of companions for the currently loaded in report. */
     readonly companions: Map<string, IFormInstance>;
     /** Gets the tabs for the companion navtab. */
-    getCompanionTabs: () => Array<ITabPanePair>;
+    getCompanionTabs: () => Array<ITabPanePair<ICompanionPaneProps>>;
     /** Gets a collection of indexeddbdata for the specified report. */
     getIndexedDbData: (uniqueIdentifier: string, userId: number) => Promise<IGetIndexedDbDataResult>;
     /** Loads any companions found for the report loaded into the navtab. */
     loadCompanions: () => Promise<ILoadCompanionsResult>;
+}
+
+/** The pane props for a companion tab, extended with the companion data to display. */
+export interface ICompanionPaneProps extends ICPaneContentProps<IFormInstance> {
+    /** The companion data to display in the tab pane. */
+    readonly companion: IFormInstance;
 }
 
 export interface ILoadCompanionResult {
@@ -80,18 +88,16 @@ export class EthosTabService implements IEthosTabService {
         return { success: true };
     }
 
-    getCompanionTabs(): Array<ITabPanePair> {
-        let tabs: Array<ITabPanePair> = [];
+    getCompanionTabs(): Array<ITabPanePair<ICompanionPaneProps>> {
+        let tabs: Array<ITabPanePair<ICompanionPaneProps>> = [];
 
         this.companions.forEach((companion, index) => {
             tabs.push(
                 {
                     tab: { name: `${index}`, title: `${index}`, disabled: false },
                     pane: {
-                        // The companion is bound via closure rather than passed through pane props, since each companion tab
-                        // renders a distinct instance and pane props are constrained to the common success/errors shape.
-                        content: lazy(() => import("../../components/tabs/ethos/companions/companion-pane").then(module => ({ default: () => React.createElement(module.CompanionPane, { companion }) }))),
-                        props: { success: true }
+                        content: lazy(() => import("../../components/tabs/ethos/companions/companion-pane").then(module => ({ default: module.CompanionPane }))),
+                        props: { success: true, companion }
                     }
                 }
             );
@@ -148,6 +154,7 @@ export class EthosTabService implements IEthosTabService {
 
         const outcomes = await Promise.all(
             uniqueIdentifiers.map(async (uniqueIdentifier): Promise<ILoadCompanionResult> => {
+                // The unique identifier's collection in the json data will include it's own unique identifier, we will skip over it.
                 if (this.model.uniqueIdentifier === uniqueIdentifier) {
                     return {};
                 }
