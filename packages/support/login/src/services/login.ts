@@ -6,8 +6,10 @@ export const ILoginService = createService<ILoginService>("workbench-login-servi
 
 /** Defines the workbench login service. */
 export interface ILoginService {
-    /** Gets a list of agencies with their ori. */
-    getAgencies: () => Promise<Array<Pick<IAgency, "name" | "ori">>>;
+    /** The collection of agencies in a name/ori pair for the login page drop down. */
+    readonly agencies: Array<Pick<IAgency, "name" | "ori">>;
+    /** Loads a collection of agencies in a name/ori pair into the service to be used in the login page. */
+    loadAgencies: () => Promise<void>;
     /** Login into the workbench. */
     login: (options: ILoginOptions) => Promise<ILoginResult<ILoginResponse>>;
 }
@@ -21,20 +23,29 @@ const errorMessages: Record<ResponseErrorMessage, string> = {
 
 @Singleton
 export class LoginService implements ILoginService {
+    private readonly _agencies: Array<Pick<IAgency, "name" | "ori">> = [];
+
     constructor(
         @IAuthenticationService private readonly authentication: IAuthenticationService,
-        @IEthosClientService private readonly ethosClient: IEthosClientService) { 
+        @IEthosClientService private readonly clientService: IEthosClientService) {
     }
 
-    public async getAgencies(): Promise<Array<Pick<IAgency, "name" | "ori">>> {
-        return this.ethosClient.getAgencies()
-            .then((response) => {
-                if (!response.success || !response.result) {
-                    return [];
-                }
+    get agencies(): Array<Pick<IAgency, "name" | "ori">> {
+        return this._agencies;
+    }
 
-                return response.result;
-            });
+    public async loadAgencies(): Promise<void> {
+        if (this._agencies.length > 0) {
+            return;
+        }
+
+        const response = await this.clientService.getAgencies();
+
+        if (!response.success || !response.result) {
+            return;
+        }
+
+        this._agencies.push(...response.result);
     }
 
     public async login(options: ILoginOptions): Promise<ILoginResult<ILoginResponse>> {

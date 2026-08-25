@@ -23,10 +23,10 @@ export interface ISearchOptions {
 @Transient
 export class SearchService implements ISearchService {
     constructor(
-        @IEthosClientService private readonly ethosClientService: IEthosClientService) {
+        @IEthosClientService private readonly clientService: IEthosClientService) {
     }
 
     public async searchReport(options: ISearchOptions): Promise<ISearchResult<Array<ISearchReport>>> {
-        return this.ethosClientService.search(options);
+        return this.clientService.search(options);
     }
 }

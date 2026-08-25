@@ -13,6 +13,6 @@ export class LoginModule implements IModule {
 
     configure({ config }: IModuleConfigurator): void {
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
-        workbench.registerRoute({ id: "login", path: "/login", lazy: () => import("./components").then(module => ({ Component: module.default }))});
+        workbench.registerRoute({ id: "login", path: "/login", lazy: () => import("./components").then(module => ({ Component: module.LoginLoader }))});
     }
 }

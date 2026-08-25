@@ -1,12 +1,11 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useService } from "@common/react";
 import { INavigationService } from "@support/workbench";
 
 import { CAlert } from "@common/ui/dist/components/alert";
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
-//import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
-//import { ICDropdownListItem } from "@common/ui/dist/components/dropdown-list/dropdown-list-item";
+import { CDropdownList } from "@common/ui/dist/components/dropdown-list";
 import { CForm } from "@common/ui/dist/components/form";
 import { CFormControl } from "@common/ui/dist/components/form-control";
 import { CFormInput } from "@common/ui/dist/components/form-input";
@@ -17,26 +16,25 @@ import { LoginModel } from "../models";
 import { ILoginService } from "../services";
 
 /** Defines the login component. */
-export default function Login(): React.JSX.Element {
+export const Login = (): React.JSX.Element => {
     const loginService = useService<ILoginService>(ILoginService);
     const navigationService = useService<INavigationService>(INavigationService);
 
     const [error, setError] = useState<string>("");
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [model, setModel] = useState<LoginModel>(LoginModel.create());
-    
-    /* const getAgenciesList = useCallback(async (): Promise<Array<ICDropdownListItem>> => {
-        const agencies = await loginService.getAgencies();
 
-        return agencies.map((agency) => ({
-            title: agency.name,
-            subtitle: agency.ori,
-            value: {
-                name: agency.name,
-                value: agency.ori
-            }
-        }));
-    }, [loginService]);  */
+    const agencyItems = useMemo(
+        () => loginService.agencies.map(agency => ({ 
+            title: agency.name, 
+            subtitle: agency.ori, 
+            value: { 
+                name: agency.name, 
+                value: agency.ori 
+            } 
+        })),
+        [loginService.agencies]
+    );
 
     const doLogin = async (): Promise<void> => {
         const validatedModel = model.copy();
@@ -70,20 +68,15 @@ export default function Login(): React.JSX.Element {
                                 <hr />
                                 {error && <CAlert type="danger">{error}</CAlert>}
                                 <CForm>
-                                    {/* TODO: GetAgencies api returns ~1k results, which is causing performance issues */}
                                     <CFormControl label="Agency ORI" labelFor="agency" feedback={model.errors.agency} description="Select an agency from the dropdown" required>
-                                        {/* <CDropdownList
+                                        <CDropdownList
                                             id="agency"
-                                            items={getAgenciesList}
+                                            invalid={model.hasError("agency")}
+                                            items={agencyItems}
+                                            searchable
                                             selectedValue={model.agency}
                                             sort
                                             onSelect={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue.name, value: newValue.value } }))}
-                                        /> */}
-                                        <CFormInput 
-                                            id="agency" 
-                                            invalid={model.hasError("agency")}
-                                            value={model.agency.value} 
-                                            onChange={(newValue) => setModel(prev => prev.copy({ agency: { name: newValue, value: newValue } }))} 
                                         />
                                     </CFormControl>
                                     <CFormControl label="Username" labelFor="username" feedback={model.errors.username} required>
@@ -110,15 +103,14 @@ export default function Login(): React.JSX.Element {
                                             type="submit"
                                             variant="outline-secondary"
                                             disabled={isLoading}
-                                            //TODO: Have a form onSubmit event handler so I don't have to prevent the page refresh each time?
                                             onClick={(event) => { event.preventDefault(); doLogin(); }}
                                             onKeyDown={(event) => { 
                                                 event.preventDefault(); if (event.key === "Enter") doLogin(); 
                                             }}
                                             block
                                         >
-                                            Sign In 
-                                            {isLoading && <CSpinner size="sm" />}
+                                            {isLoading ? "Signing in..." : "Sign In"} 
+                                            {isLoading && <span className="ms-2"><CSpinner size="sm" /></span>}
                                         </CButton>
                                     </div>
                                 </CForm>
