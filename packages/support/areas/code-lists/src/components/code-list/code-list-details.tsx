@@ -28,6 +28,7 @@ export const CodeListDetails = ({ codeList }: ICodeListDetailsProps): React.JSX.
 
     const { form: codeListForm, data: currentModel } = useEditableForm<CodeListModel, boolean>(() => ({
         data: codeList,
+        disableAutoDispose: true,
         validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
             /* if (!result) {
@@ -41,6 +42,10 @@ export const CodeListDetails = ({ codeList }: ICodeListDetailsProps): React.JSX.
             return true;
         }
     }));
+
+    if (!codeListForm || !currentModel) {
+        return (<div>loading</div>);
+    }
 
     return (
         <CContainer>

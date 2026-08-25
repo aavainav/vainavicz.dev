@@ -62,6 +62,10 @@ export class UserService implements IUserService {
     }
 
     async getUsers(): Promise<Array<IUser>> {
+        if (this.users.size > 0) {
+            return [...this.users.values()];
+        }
+
         const response = await this.clientService.getUsers();
 
         if (!response.success) {
