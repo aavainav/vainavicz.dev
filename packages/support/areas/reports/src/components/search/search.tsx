@@ -108,8 +108,8 @@ export default function ReportSearch({ onSearch }: IReportSearchProps): React.JS
                     onClick={(event) => { event.preventDefault(); searchForm.submitChanges(); }}
                     block
                 >
-                    Search
-                    {searchForm.isSaving && <CSpinner variant="secondary" size="sm" />}
+                    {searchForm.isSaving ? "Searching..." : "Search"} 
+                    {searchForm.isSaving && <span className="ms-2"><CSpinner size="sm" /></span>}
                 </CButton>
             </CForm>
         </CContainer>

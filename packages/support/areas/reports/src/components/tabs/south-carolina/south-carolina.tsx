@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useState } from "react";
 
 import { ReportStatus } from "@api/scutties";
 import { useService } from "@common/react";
@@ -15,7 +15,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { CPageHeader } from "@common/ui/dist/components/page/page-header";
 import { CSpinner } from "@common/ui/dist/components/spinner";
 
-import { IEditableFormSnapshot, IEditableSaveForm, IFormService, toValidateResult } from "@support/workbench";
+import { toValidateResult, useEditableForm } from "@support/workbench";
 
 import { SouthCarolinaTabModel } from "../../../models";
 import { INavTabService, ISouthCarolinaTabService, ITabError, ErrorLevel } from "../../../services";
@@ -24,7 +24,6 @@ interface ISouthCarolinaTabProps extends ICPaneContentProps<SouthCarolinaTabMode
 }
 
 export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): React.JSX.Element {
-    const formService = useService<IFormService>(IFormService);
     const navTabService = useService<INavTabService>(INavTabService);
     const southCarolinaTabService = useService<ISouthCarolinaTabService>(ISouthCarolinaTabService);
 
@@ -49,7 +48,7 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
 
     const [selectedStatus, setSelectedStatus] = useState<INameValue<ReportStatus>>({ name: model.status, value: model.status });
 
-    const [editableForm] = useState<IEditableSaveForm<SouthCarolinaTabModel, any>>(() => formService.createEditableForm({
+    const { form: southCarolinaForm, data: currentModel } = useEditableForm<SouthCarolinaTabModel, boolean>(() => ({
         data: model,
         validate: (data) => toValidateResult(data.validate()),
         save: async (data) => {
@@ -73,18 +72,16 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
         }
     }));
 
-    const currentModel = useSyncExternalStore<IEditableFormSnapshot<SouthCarolinaTabModel>>(editableForm.subscribe, editableForm.getSnapshot);
-
-    useEffect(() => {
-        return () => editableForm.dispose();
-    }, [editableForm]);
+    if (!southCarolinaForm || !currentModel) {
+        return (<div>loading</div>);
+    }
 
     const hasErrors = currentErrors.length > 0 && currentErrors.some(error => error.errorLevel === ErrorLevel.error);
 
     const handleItemSelected = (selectedStatus: INameValue<ReportStatus>) => {
         setSelectedStatus(selectedStatus);
 
-        editableForm.update({ status: selectedStatus.value });
+        southCarolinaForm.update({ status: selectedStatus.value });
     };
 
     return (
@@ -94,13 +91,13 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
                     <>
                         <CButton 
                             id="page-header-save__button" 
-                            disabled={currentModel.data.isNew() || editableForm.isSaving}
+                            disabled={currentModel.isNew() || southCarolinaForm.isSaving}
                             type="button" 
                             variant="secondary" 
-                            onClick={() => editableForm.saveChanges()}
+                            onClick={() => southCarolinaForm.saveChanges()}
                         >
-                            Save
-                            {editableForm.isSaving && <CSpinner variant="secondary" size="sm" />}
+                            {southCarolinaForm.isSaving ? "Saving..." : "Save"} 
+                            {southCarolinaForm.isSaving && <span className="ms-2"><CSpinner size="sm" /></span>}
                         </CButton>
                     </>
                 }
@@ -130,10 +127,10 @@ export default function SouthCarolinaTab({ errors }: ISouthCarolinaTabProps): Re
                                     </CGrid.Row>
                                     <CGrid.Row>
                                         <CGrid.Column>
-                                            <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.data.errors.status} required>
+                                            <CFormControl label="Update Status" labelFor="south-carolina-status__dropdown-list" feedback={currentModel.errors.status} required>
                                                 <CDropdownList
                                                     id="south-carolina-status__dropdown-list"
-                                                    invalid={currentModel.data.hasError("status")}
+                                                    invalid={currentModel.hasError("status")}
                                                     items={southCarolinaTabService.getReportStatuses}
                                                     selectedValue={selectedStatus}
                                                     sort
