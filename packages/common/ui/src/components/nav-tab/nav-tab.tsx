@@ -34,7 +34,7 @@ export interface ICTab {
 }
 
 export interface ICPane<TProps extends ICPaneContentProps<any>> {
-    /** The content to display inside the pane for the nav tab. */
+    /** The content to display inside the pane for the navtab. */
     readonly content: React.LazyExoticComponent<React.ComponentType<TProps>>;
     /** The props to pass to the pane component. */
     readonly props?: TProps;
@@ -48,7 +48,7 @@ export interface ICPaneContentProps<TModel> {
 }
 
 interface ICNavTabProps {
-    /** The unique identifier for the nav tabs. */
+    /** The unique identifier for the navtabs. */
     readonly id: string;
     /** The name of the default tab to display. */
     readonly defaultTab: string;
@@ -59,9 +59,9 @@ interface ICNavTabProps {
 }
 
 interface ICNavTabPair {
-    /** The tab part of the nav tabs component. */
+    /** The tab part of the navtabs component. */
     readonly tab: ICTab;
-    /** The pane part of the nav tabs component. */
+    /** The pane part of the navtabs component. */
     readonly pane: ICPane<ICPaneContentProps<any>>;
 }
 

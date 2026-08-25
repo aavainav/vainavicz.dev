@@ -14,12 +14,12 @@ import { CTooltip } from "@common/ui/dist/components/tooltip";
 import { IModalService } from "@support/workbench";
 
 import { AuditHistory } from "./audit-history";
-import { Companions } from "./companions";
+import { CompanionsLoader } from "./companions";
 import { IndexedDbData } from "./indexed-db-data";
 
 import { IEthosTabService } from "../../../services";
 
-/** Defines the ethos tab in the nav tab. */
+/** Defines the ethos tab in the navtab. */
 export default function EthosTab(): React.JSX.Element {
     const currentModel = useService<IEthosTabService>(IEthosTabService).model;
     const [showAuditHistory, setShowAuditHistory] = useState<boolean>(false);
@@ -32,7 +32,7 @@ export default function EthosTab(): React.JSX.Element {
     const showCompanionModal = () => {
         modalService.showModal({
             title: "Companions",
-            content: Companions,
+            content: CompanionsLoader,
             fullscreen: true,
             actions: [
                 {

@@ -15,7 +15,7 @@ export interface IFormConfigurationService {
     getConfiguration: <TConfig>(formConfigurationId: number) => Promise<IFormConfiguration<TConfig>>;
     /** Gets the full collection of form configurations. */
     getConfigurations: <TConfig>() => Promise<Array<IFormConfiguration<TConfig>>>;
-    /** Gets the collection of tab/panes for the configuration nav tab. */
+    /** Gets the collection of tab/panes for the configuration navtab. */
     getConfigurationTabs: () => any;
 }
 

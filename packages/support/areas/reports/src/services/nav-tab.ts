@@ -16,11 +16,11 @@ export interface IPaneResolutionContext {
 export const INavTabService = createService<INavTabService>("area-report-nav-tab-service");
 
 export interface INavTabService {
-    /** The currently loaded report in the nav tab. */
+    /** The currently loaded report in the navtab. */
     readonly report: IFormInstance;
     /** Gets the list of tabs for the specified name. If no name is provided it will return all tabs. */
     getTabs: (name?: string) => Array<ITabPanePair>;
-    /** Registers a report into the nav tab to use to display data. */
+    /** Registers a report into the navtab to use to display data. */
     registerReport: (report: IFormInstance) => Promise<void>;
     /** Registers a tab/pane pair for the provided name. */
     registerTab: (name: string, pair: ITabPanePair) => void;
@@ -43,9 +43,9 @@ export interface IResolvablePane<TProps extends ICPaneContentProps<any> = ICPane
     readonly resolveProps?: () => Promise<TProps> | TProps;
 }
 
-/** The nav tab component. */
+/** The navtab component. */
 export interface INavTab {
-    /** The unique identifier for the nav tab component. */
+    /** The unique identifier for the navtab component. */
     readonly id: string;
     /** A collection of tab/pane pairs where the key is the state the tabs are associated with. */
     readonly tabs: Map<string, Array<ITabPanePair>>;
@@ -56,7 +56,7 @@ export class NavTabService implements INavTabService {
     private readonly navTab: INavTab;
     private readonly _report: IFormInstance;
 
-    // Initialize the reports nav tab with an empty collection of tabs.
+    // Initialize the reports navtab with an empty collection of tabs.
     constructor() {
         this.navTab = {
             id: "reports-nav-tab",

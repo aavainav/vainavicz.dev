@@ -8,7 +8,7 @@ import { CPageContent } from "@common/ui/dist/components/page/page-content";
 import { ITabPanePair } from "../services";
 
 interface IReportDetailsProps {
-    /** A collection of tab/pane pairs to display in the nav tab component. */
+    /** A collection of tab/pane pairs to display in the navtab component. */
     readonly tabs: Array<ITabPanePair<any>>;
 }
 

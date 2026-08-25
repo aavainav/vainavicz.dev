@@ -1,29 +1,33 @@
+import React, { lazy } from "react";
+import { IFormInstance } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { citationSchema, indexedDbDataSchema, IEthosClientService, CitationSchema, IndexedDbData } from "@support/workbench";
 
 import { EthosTabModel } from "../../models";
-import { INavTabService } from "../nav-tab";
+import { INavTabService, ITabPanePair } from "../nav-tab";
 import { ICreateModelResult, ITabService } from "./tab";
 import { Mutable } from "../../utils/mutable";
 
 export const IEthosTabService = createService<IEthosTabService>("area-report-ethos-tab-service");
 
 export interface IEthosTabService extends ITabService<EthosTabModel> {
-    /** Gets a collection of companion reports for the currently loaded in report. */
-    getCompanions: () => Promise<IGetCompanionsResult>;
+    /** A collection of companions for the currently loaded in report. */
+    readonly companions: Map<string, IFormInstance>;
+    /** Gets the tabs for the companion navtab. */
+    getCompanionTabs: () => Array<ITabPanePair>;
     /** Gets a collection of indexeddbdata for the specified report. */
     getIndexedDbData: (uniqueIdentifier: string, userId: number) => Promise<IGetIndexedDbDataResult>;
+    /** Loads any companions found for the report loaded into the navtab. */
+    loadCompanions: () => Promise<ILoadCompanionsResult>;
 }
 
-export interface IGetCompanionResult {
-    readonly data?: string;
+export interface ILoadCompanionResult {
     readonly error?: string;
 }
 
-export interface IGetCompanionsResult {
+export interface ILoadCompanionsResult {
     readonly success: boolean;
-    readonly result?: Array<string>;
     readonly errors?: Array<string>;
 }
 
@@ -39,11 +43,17 @@ export interface IIndexedDbDataResult {
 
 @Singleton
 export class EthosTabService implements IEthosTabService {
+    // This is a cache of companions for the currently loaded in report.
+    private readonly _companions: Map<string, IFormInstance> = new Map<string, IFormInstance>();
     private readonly _model: EthosTabModel;
 
     constructor(
         @IEthosClientService private readonly clientService: IEthosClientService,
         @INavTabService private readonly navTabService: INavTabService) {
+    }
+
+    get companions(): Map<string, IFormInstance> {
+        return this._companions;
     }
 
     get model(): EthosTabModel {
@@ -70,46 +80,24 @@ export class EthosTabService implements IEthosTabService {
         return { success: true };
     }
 
-    async getCompanions(): Promise<IGetCompanionsResult> {
-        if (!this.model.serializedData) {
-            throw new Error(`No serialized data could be found for model with uniqueIdentifier: ${this.model.uniqueIdentifier}`);
-        }
+    getCompanionTabs(): Array<ITabPanePair> {
+        let tabs: Array<ITabPanePair> = [];
 
-        const parser = createParser<CitationSchema>(citationSchema);
-        const parsed = parser.parse(this.model.serializedData);
-
-        if (!parsed.success) {
-            return { success: false, errors: [parsed.error.message] };
-        }
-
-        // Gets the collection of unique identifiers from the parsed results. This is how we'll get the data for reports related to the
-        // report currently loaded into the nav tab.
-        const uniqueIdentifiers = parsed.data.data.uniqueIdentifiers;
-
-        const outcomes = await Promise.all(
-            uniqueIdentifiers.map(async (uniqueIdentifier): Promise<IGetCompanionResult> => {
-                const response = await this.clientService.getReportByIdentifier({ uniqueIdentifier });
-
-                if (response.success && response.result?.serializedData) {
-                    return { data: response.result.serializedData };
+        this.companions.forEach((companion, index) => {
+            tabs.push(
+                {
+                    tab: { name: `${index}`, title: `${index}`, disabled: false },
+                    pane: {
+                        // The companion is bound via closure rather than passed through pane props, since each companion tab
+                        // renders a distinct instance and pane props are constrained to the common success/errors shape.
+                        content: lazy(() => import("../../components/tabs/ethos/companions/companion-pane").then(module => ({ default: () => React.createElement(module.CompanionPane, { companion }) }))),
+                        props: { success: true }
+                    }
                 }
+            );
+        });
 
-                if (!response.success && response.error) {
-                    return { error: response.error };
-                }
-
-                return { error: `There was an issue fetching the report serialized data for uniqueIdentifier ${uniqueIdentifier}.` };
-            })
-        );
-
-        const companionData = outcomes.flatMap((outcome) => (outcome.data ? [outcome.data] : []));
-        const errors = outcomes.flatMap((outcome) => (outcome.error ? [outcome.error] : []));
-
-        return {
-            success: companionData.length > 0,
-            result: companionData.length > 0 ? companionData : undefined,
-            errors: errors.length > 0 ? errors : undefined,
-        };
+        return tabs;
     }
 
     async getIndexedDbData(uniqueIdentifier: string, userId: number): Promise<IGetIndexedDbDataResult> {
@@ -141,6 +129,49 @@ export class EthosTabService implements IEthosTabService {
         }
 
         return { success: true, result: collectedResults };
+    }
+
+    async loadCompanions(): Promise<ILoadCompanionsResult> {
+        if (!this.model.serializedData) {
+            throw new Error(`No serialized data could be found for model with uniqueIdentifier: ${this.model.uniqueIdentifier}`);
+        }
+
+        const parser = createParser<CitationSchema>(citationSchema);
+        const parsed = parser.parse(this.model.serializedData);
+
+        if (!parsed.success) {
+            return { success: false, errors: [parsed.error.message] };
+        }
+
+        // Gets the collection of unique identifiers from the parsed results. We need to use this collection of unique identifiers to fetch the companion report data.
+        const uniqueIdentifiers = parsed.data.data.uniqueIdentifiers;
+
+        const outcomes = await Promise.all(
+            uniqueIdentifiers.map(async (uniqueIdentifier): Promise<ILoadCompanionResult> => {
+                if (this.model.uniqueIdentifier === uniqueIdentifier) {
+                    return {};
+                }
+
+                const response = await this.clientService.getReportByIdentifier({ uniqueIdentifier });
+
+                if (response.success && response.result) {
+                    this.companions.set(uniqueIdentifier, response.result);
+                }
+
+                if (!response.success && response.error) {
+                    return { error: response.error };
+                }
+
+                return { error: `There was an issue fetching the report serialized data for uniqueIdentifier ${uniqueIdentifier}.` };
+            })
+        );
+
+        const errors = outcomes.flatMap((outcome) => (outcome.error ? [outcome.error] : []));
+
+        return {
+            success: errors.length > 0,
+            errors: errors.length > 0 ? errors : undefined,
+        };
     }
 
     setModel(model: EthosTabModel) {

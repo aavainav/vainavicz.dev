@@ -1,1 +1,1 @@
-export { Companions } from "./companions";
+export { CompanionsLoader } from "./companions-loader";
