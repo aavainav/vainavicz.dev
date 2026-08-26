@@ -6,22 +6,10 @@ import { ViolatorSectionModel } from "../violator-section";
 export interface IFrontPageViolatorDropzone extends IPersonDropzone {
 }
 
-/**
- * Represents a specialized dropzone component for handling person-related data
- * within the context of the S438 form.
- * 
- * @extends PersonDropzone
- * @implements IFrontPageViolatorDropzone
- */
+/** Represents the dropzone for importing violator data onto the s438 form's front page. */
 export class FrontPageViolatorDropzone extends PersonDropzone implements IFrontPageViolatorDropzone {
     readonly name: string = "front-page-violator-dropzone";
-    
-    /**
-     * Constructs an instance of the FrontPageViolatorDropzone class.
-     * 
-     * @param page - The PageModel instance representing the current page.
-     * @param schema - The S438FormSchema instance containing the schema definitions.
-     */
+
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 

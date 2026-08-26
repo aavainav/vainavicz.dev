@@ -12,14 +12,7 @@ export interface IOwnerSection extends ISection {
 export interface IOwnerSectionModel extends IOwnerSection {
 }
 
-/**
- * Represents the model for the owner section of the front page in the s438 form.
- * This class extends the `SectionModel` and implements the `IOwnerSectionModel` interface.
- * It provides field definitions for various owner-related data.
- *
- * @extends SectionModel
- * @implements IOwnerSectionModel
- */
+/** Represents the model for the owner section of the s438 form's front page. */
 export class OwnerSectionModel extends SectionModel implements IOwnerSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
@@ -31,65 +24,37 @@ export class OwnerSectionModel extends SectionModel implements IOwnerSectionMode
     public readonly state: FieldDefinition<StringFieldModel> = this.schema.ownerStateField;
     public readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.ownerZipCodeField;
 
-    /**
-     * Retrieves the first name field model.
-     *
-     * @returns {StringFieldModel} The model representing the first name field.
-     */
+    /** Retrieves the first name field model. */
     public getFirstName(): StringFieldModel {
         return this.get<StringFieldModel>(this.firstName);
     }
 
-    /**
-     * Retrieves the middle name field model.
-     *
-     * @returns {StringFieldModel} The model representing the middle name field.
-     */
+    /** Retrieves the middle name field model. */
     public getMiddleName(): StringFieldModel {
         return this.get<StringFieldModel>(this.middleName);
     }
 
-    /**
-     * Retrieves the last name field model.
-     *
-     * @returns {StringFieldModel} The model representing the last name field.
-     */
+    /** Retrieves the last name field model. */
     public getLastName(): StringFieldModel {
         return this.get<StringFieldModel>(this.lastName);
     }
 
-    /**
-     * Retrieves the street address field model.
-     *
-     * @returns {StringFieldModel} The model representing the street address field.
-     */
+    /** Retrieves the street address field model. */
     public getStreetAddress(): StringFieldModel {
         return this.get<StringFieldModel>(this.streetAddress);
     }
 
-    /**
-     * Retrieves the city field model.
-     *
-     * @returns {StringFieldModel} The model representing the city field.
-     */
+    /** Retrieves the city field model. */
     public getCity(): StringFieldModel {
         return this.get<StringFieldModel>(this.city);
     }
 
-    /**
-     * Retrieves the state field model.
-     *
-     * @returns {StringFieldModel} The model representing the state field.
-     */
+    /** Retrieves the state field model. */
     public getState(): StringFieldModel {
         return this.get<StringFieldModel>(this.state);
     }
 
-    /**
-     * Retrieves the zip code field model.
-     *
-     * @returns {StringFieldModel} The model representing the zip code field.
-     */
+    /** Retrieves the zip code field model. */
     public getZipCode(): StringFieldModel {
         return this.get<StringFieldModel>(this.zipCode);
     }

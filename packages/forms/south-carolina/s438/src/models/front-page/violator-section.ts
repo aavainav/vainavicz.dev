@@ -14,14 +14,7 @@ export interface IViolatorSection extends ISection {
 export interface IViolatorSectionModel extends IViolatorSection {
 }
 
-/**
- * Represents the model for the violator section of the front page in the s438 form.
- * This class extends the `SectionModel` and implements the `IViolatorSectionModel` interface.
- * It provides field definitions for various violator-related data.
- *
- * @extends SectionModel
- * @implements IViolatorSectionModel
- */
+/** Represents the model for the violator section of the s438 form's front page. */
 export class ViolatorSectionModel extends SectionModel implements IViolatorSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
     
@@ -45,173 +38,97 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
     public readonly hairColor: FieldDefinition<StringFieldModel> = this.schema.violatorHairColorField;
     public readonly eyeColor: FieldDefinition<StringFieldModel> = this.schema.violatorEyeColorField;
 
-    /**
-     * Retrieves the first name field model.
-     *
-     * @returns {StringFieldModel} The model representing the first name field.
-     */
+    /** Retrieves the first name field model. */
     public getFirstName(): StringFieldModel {
         return this.get<StringFieldModel>(this.firstName);
     }
 
-    /**
-     * Retrieves the middle name field model.
-     *
-     * @returns {StringFieldModel} The model representing the middle name field.
-     */
+    /** Retrieves the middle name field model. */
     public getMiddleName(): StringFieldModel {
         return this.get<StringFieldModel>(this.middleName);
     }
 
-    /**
-     * Retrieves the last name field model.
-     *
-     * @returns {StringFieldModel} The model representing the last name field.
-     */
+    /** Retrieves the last name field model. */
     public getLastName(): StringFieldModel {
         return this.get<StringFieldModel>(this.lastName);
     }
 
-    /**
-     * Retrieves the street address field model.
-     *
-     * @returns {StringFieldModel} The model representing the street address field.
-     */
+    /** Retrieves the street address field model. */
     public getStreetAddress(): StringFieldModel {
         return this.get<StringFieldModel>(this.streetAddress);
     }
 
-    /**
-     * Retrieves the city field model.
-     *
-     * @returns {StringFieldModel} The model representing the city field.
-     */
+    /** Retrieves the city field model. */
     public getCity(): StringFieldModel {
         return this.get<StringFieldModel>(this.city);
     }
 
-    /**
-     * Retrieves the state field model.
-     *
-     * @returns {StringFieldModel} The model representing the state field.
-     */
+    /** Retrieves the state field model. */
     public getState(): StringFieldModel {
         return this.get<StringFieldModel>(this.state);
     }
 
-    /**
-     * Retrieves the zip code field model.
-     *
-     * @returns {StringFieldModel} The model representing the zip code field.
-     */
+    /** Retrieves the zip code field model. */
     public getZipCode(): StringFieldModel {
         return this.get<StringFieldModel>(this.zipCode);
     }
 
-    /**
-     * Retrieves the driver license state field model.
-     *
-     * @returns {StringFieldModel} The model representing the driver license state field.
-     */
+    /** Retrieves the driver license state field model. */
     public getDriverLicenseState(): StringFieldModel {
         return this.get<StringFieldModel>(this.driverLicenseState);
     }
 
-    /**
-     * Retrieves the driver license number field model.
-     *
-     * @returns {StringFieldModel} The model representing the driver license number field.
-     */
+    /** Retrieves the driver license number field model. */
     public getDriverLicenseNumber(): StringFieldModel {
         return this.get<StringFieldModel>(this.driverLicenseNumber);
     }
 
-    /**
-     * Retrieves the driver license class field model.
-     *
-     * @returns {StringFieldModel} The model representing the driver license class field.
-     */
+    /** Retrieves the driver license class field model. */
     public getDriverLicenseClass(): StringFieldModel {
         return this.get<StringFieldModel>(this.driverLicenseClass);
     }
 
-    /**
-     * Retrieves the commercial driver license yes field model.
-     *
-     * @returns {BooleanFieldModel} The model representing the commercial driver license yes field.
-     */
+    /** Retrieves the commercial driver license yes field model. */
     public getCommercialDriverLicenseYes(): BooleanFieldModel {
         return this.get<BooleanFieldModel>(this.commercialDriverLicenseYes);
     }
 
-    /**
-     * Retrieves the commercial driver license no field model.
-     *
-     * @returns {BooleanFieldModel} The model representing the commercial driver license no field.
-     */
+    /** Retrieves the commercial driver license no field model. */
     public getCommercialDriverLicenseNo(): BooleanFieldModel {
         return this.get<BooleanFieldModel>(this.commercialDriverLicenseNo);
     }
 
-    /**
-     * Retrieves the race field model.
-     *
-     * @returns {StringFieldModel} The model representing the race field.
-     */
+    /** Retrieves the race field model. */
     public getRace(): StringFieldModel {
         return this.get<StringFieldModel>(this.race);
     }
 
-    /**
-     * Retrieves the sex field model.
-     *
-     * @returns {StringFieldModel} The model representing the sex field.
-     */
+    /** Retrieves the sex field model. */
     public getSex(): StringFieldModel {
         return this.get<StringFieldModel>(this.sex);
     }
 
-    /**
-     * Retrieves the date of birth field model.
-     *
-     * @returns {StringFieldModel} The model representing the date of birth field.
-     */
+    /** Retrieves the date of birth field model. */
     public getDateOfBirth(): StringFieldModel {
         return this.get<StringFieldModel>(this.dateOfBirth);
     }
 
-    /**
-     * Retrieves the height field model.
-     *
-     * @returns {StringFieldModel} The model representing the height field.
-     */
+    /** Retrieves the height field model. */
     public getHeight(): StringFieldModel {
         return this.get<StringFieldModel>(this.height);
     }
 
-    /**
-     * Retrieves the weight field model.
-     *
-     * @returns {NumberFieldModel} The model representing the weight field.
-     */
+    /** Retrieves the weight field model. */
     public getWeight(): NumberFieldModel {
         return this.get<NumberFieldModel>(this.weight);
     }
 
-    /**
-     * Retrieves the hair color field model.
-     *
-     * @returns {StringFieldModel} The model representing the hair color field.
-     */
+    /** Retrieves the hair color field model. */
     public getHairColor(): StringFieldModel {
         return this.get<StringFieldModel>(this.hairColor);
     }
 
-    /**
-     * Retrieves the eye color field model.
-     *
-     * @returns {StringFieldModel} The model representing the eye color field.
-     */
+    /** Retrieves the eye color field model. */
     public getEyeColor(): StringFieldModel {
         return this.get<StringFieldModel>(this.eyeColor);
     }

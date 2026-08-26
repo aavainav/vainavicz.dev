@@ -12,14 +12,7 @@ export interface ICourtSection extends ISection {
 export interface ICourtSectionModel extends ICourtSection {
 }
 
-/**
- * Represents the model for the court section of the front page in the s438 form.
- * This class extends the `SectionModel` and implements the `ICourtSectionModel` interface.
- * It provides field definitions for various court-related data.
- *
- * @extends SectionModel
- * @implements ICourtSectionModel
- */
+/** Represents the model for the court section of the s438 form's front page. */
 export class CourtSectionModel extends SectionModel implements ICourtSectionModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
 
@@ -31,65 +24,37 @@ export class CourtSectionModel extends SectionModel implements ICourtSectionMode
     public readonly state: FieldDefinition<StringFieldModel> = this.schema.courtStateField;
     public readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.courtZipCodeField;
 
-    /**
-     * Retrieves the court name field model.
-     *
-     * @returns {StringFieldModel} The model representing the court name field.
-     */
+    /** Retrieves the court name field model. */
     public getCourtName(): StringFieldModel {
         return this.get<StringFieldModel>(this.courtName);
     }
 
-    /**
-     * Retrieves the street address field model.
-     *
-     * @returns {StringFieldModel} The model representing the street address field.
-     */
+    /** Retrieves the street address field model. */
     public getStreetAddress(): StringFieldModel {
         return this.get<StringFieldModel>(this.streetAddress);
     }
 
-    /**
-     * Retrieves the date of trial field model.
-     *
-     * @returns {StringFieldModel} The model representing the date of trial field.
-     */
+    /** Retrieves the date of trial field model. */
     public getDateOfTrial(): StringFieldModel {
         return this.get<StringFieldModel>(this.dateOfTrial);
     }
 
-    /**
-     * Retrieves the time of trial field model.
-     *
-     * @returns {StringFieldModel} The model representing the time of trial field.
-     */
+    /** Retrieves the time of trial field model. */
     public getTimeOfTrial(): StringFieldModel {
         return this.get<StringFieldModel>(this.timeOfTrial);
     }
 
-    /**
-     * Retrieves the city field model.
-     *
-     * @returns {StringFieldModel} The model representing the city field.
-     */
+    /** Retrieves the city field model. */
     public getCity(): StringFieldModel {
         return this.get<StringFieldModel>(this.city);
     }
 
-    /**
-     * Retrieves the state field model.
-     *
-     * @returns {StringFieldModel} The model representing the state field.
-     */
+    /** Retrieves the state field model. */
     public getState(): StringFieldModel {
         return this.get<StringFieldModel>(this.state);
     }
 
-    /**
-     * Retrieves the zip code field model.
-     *
-     * @returns {StringFieldModel} The model representing the zip code field.
-     */
+    /** Retrieves the zip code field model. */
     public getZipCode(): StringFieldModel {
         return this.get<StringFieldModel>(this.zipCode);
     }

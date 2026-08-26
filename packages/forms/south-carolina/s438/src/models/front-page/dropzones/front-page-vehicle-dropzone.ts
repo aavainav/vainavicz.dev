@@ -6,22 +6,10 @@ import { VehicleSectionModel } from "../vehicle-section";
 export interface IFrontPageVehicleDropzone extends IVehicleDropzone {
 }
 
-/**
- * Represents a specialized dropzone component for handling vehicle-related data
- * within the context of the S438 form.
- * 
- * @extends VehicleDropzone
- * @implements IFrontPageVehicleDropzone
- */
+/** Represents the dropzone for importing vehicle data onto the s438 form's front page. */
 export class FrontPageVehicleDropzone extends VehicleDropzone implements IFrontPageVehicleDropzone {
     readonly name: string = "front-page-vehicle-dropzone";
 
-    /**
-     * Constructs an instance of the FrontPageVehicleDropzone class.
-     * 
-     * @param page - The PageModel instance representing the current page.
-     * @param schema - The S438FormSchema instance containing the schema definitions.
-     */
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 

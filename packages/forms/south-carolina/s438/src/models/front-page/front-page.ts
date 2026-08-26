@@ -19,13 +19,7 @@ export interface IFrontPage {
 export interface IFrontPageModel extends IFrontPage {
 }
 
-/**
- * Represents a page model for a s438 form.
- * Extends the `PageModel` class and implements the `IFrontPageModel` interface.
- * 
- * This class provides a structure for defining and accessing sections
- * within a s438 form page.
- */
+/** Represents the front page of the s438 form, providing access to its sections and their dropzones. */
 export class FrontPageModel extends PageModel implements IFrontPageModel {
     private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
     public readonly headerSection: SectionDefinition<HeaderSectionModel> = this.schema.headerSection;
@@ -38,11 +32,7 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
     public readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel> = this.schema.arrestingOfficerSection;
     public readonly footerSection: SectionDefinition<FooterSectionModel> = this.schema.footerSection;
 
-    /**
-     * Asynchronously initializes the component page model.
-     *
-     * @returns A promise that resolves when the initialization is complete.
-     */
+    /** Initializes the page and registers its person/vehicle dropzones. */
     public async initialize(): Promise<this> {
         let page = await super.initialize();
 
@@ -57,83 +47,47 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
         return page;
     }
 
-    /**
-     * Retrieves the header section of the s438 front page.
-     * 
-     * @returns {HeaderSectionModel} The header section of the s438 front page.
-     */
+    /** Retrieves the header section of the s438 front page. */
     public getHeaderSection(): HeaderSectionModel {
         return this.get<HeaderSectionModel>(this.headerSection);
     }
 
-    /**
-     * Retrieves the violator section of the s438 front page.
-     * 
-     * @returns {ViolatorSectionModel} The violator section of the s438 front page.
-     */
+    /** Retrieves the violator section of the s438 front page. */
     public getViolatorSection(): ViolatorSectionModel {
         return this.get<ViolatorSectionModel>(this.violatorSection);
     }
 
-    /**
-     * Retrieves the vehicle section of the s438 front page.
-     * 
-     * @returns {VehicleSectionModel} The vehicle section of the s438 front page.
-     */    
+    /** Retrieves the vehicle section of the s438 front page. */
     public getVehicleSection(): VehicleSectionModel {
         return this.get<VehicleSectionModel>(this.vehicleSection);
     }
 
-    /**
-     * Retrieves the violation section of the s438 front page.
-     * 
-     * @returns {ViolationSectionModel} The violation section of the s438 front page.
-     */
+    /** Retrieves the violation section of the s438 front page. */
     public getViolationSection(): ViolationSectionModel {
         return this.get<ViolationSectionModel>(this.violationSection);
     }
 
-    /**
-     * Retrieves the owner section of the s438 front page.
-     *
-     * @return {OwnerSectionModel} The owner section of the s438 front page.
-     */
+    /** Retrieves the owner section of the s438 front page. */
     public getOwnerSection(): OwnerSectionModel {
         return this.get<OwnerSectionModel>(this.ownerSection);
     }
 
-    /**
-     * Retrieves the court section of the s438 front page.
-     *
-     * @return {CourtSectionModel} The court section of the s438 front page.
-     */
+    /** Retrieves the court section of the s438 front page. */
     public getCourtSection(): CourtSectionModel {
         return this.get<CourtSectionModel>(this.courtSection);
     }
 
-    /**
-     * Retrieves the violation location section of the s438 front page.
-     *
-     * @return {ViolationLocationSectionModel} The violation location section of the s438 front page.
-     */
+    /** Retrieves the violation location section of the s438 front page. */
     public getViolationLocationSection(): ViolationLocationSectionModel {
         return this.get<ViolationLocationSectionModel>(this.violationLocationSection);
     }
 
-    /**
-     * Retrieves the arresting officer section of the s438 front page.
-     * 
-     * @return {ArrestingOfficerSectionModel} The arresting officer section of the s438 front page.
-     */
+    /** Retrieves the arresting officer section of the s438 front page. */
     public getArrestingOfficerSection(): ArrestingOfficerSectionModel {
         return this.get<ArrestingOfficerSectionModel>(this.arrestingOfficerSection);
     }
 
-    /**
-     * Retrieves the footer section of the s438 front page.
-     *
-     * @return {FooterSectionModel} The footer section of the s438 front page.
-     */
+    /** Retrieves the footer section of the s438 front page. */
     public getFooterSection(): FooterSectionModel {
         return this.get<FooterSectionModel>(this.footerSection);
     }

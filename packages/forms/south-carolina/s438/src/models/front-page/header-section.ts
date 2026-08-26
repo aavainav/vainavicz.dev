@@ -6,13 +6,6 @@ export interface IHeaderSection extends ISection {
 export interface IHeaderSectionModel extends IHeaderSection {
 }
 
-/**
- * Represents the model for the agency section of the first page in the demo form.
- * This class extends the `SectionModel` and implements the `IAgencySectionModel` interface.
- * It provides field definitions for various agency-related data.
- *
- * @extends SectionModel
- * @implements IHeaderSectionModel
- */
+/** Represents the model for the header section of the s438 form's front page. */
 export class HeaderSectionModel extends SectionModel implements IHeaderSectionModel {
 }

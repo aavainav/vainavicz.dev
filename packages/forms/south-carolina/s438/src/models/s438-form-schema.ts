@@ -110,12 +110,7 @@ export interface IS438FormSchema extends ISchema {
     readonly noticePage: PageDefinition<NoticePageModel>;
 }
 
-/**
- * Represents the schema definition for the S438 form.
- * This class defines the structure of the form, including its pages, sections, and fields.
- * 
- * @implements {IS438FormSchema} - The interface that this class implements.
- */
+/** Represents the schema definition for the S438 form, defining its pages, sections, and fields. */
 export class S438FormSchema extends Schema implements IS438FormSchema {
     readonly formDefinition: FormDefinition<S438FormModel> = new FormDefinition<S438FormModel>("s438-form", S438FormModel);
 

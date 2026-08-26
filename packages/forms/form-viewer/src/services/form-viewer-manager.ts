@@ -9,17 +9,9 @@ export interface IFormPackage<TForm extends FormModel = FormModel> {
     readonly component: ComponentType<{ form: TForm; onChange: (form: TForm) => void }>;
 }
 
-/**
- * Manages the lifecycle and operations of a form viewer, including loading forms
- * based on catalog items and initializing them with schemas and data.
- */
+/** Manages the lifecycle and operations of a form viewer, including loading forms based on catalog items. */
 export namespace FormViewerManager {
-    /**
-     * Loads a form based on the provided catalog item.
-     *
-     * @param catalogItem - The catalog item containing the form's schema and factory.
-     * @returns A promise that resolves once the form has been created and initialized.
-     */
+    /** Loads a form based on the provided catalog item, registering its schema and initializing it. */
     export async function load<TForm extends FormModel>(catalogItem: IFormCatalogItem<TForm>): Promise<IFormPackage<TForm>> {
         const schema = new catalogItem.schema();
         FormModel.registerSchema(Schema.symbol, schema);
@@ -31,11 +23,7 @@ export namespace FormViewerManager {
         return { form, formFactory, component };
     }
 
-    /**
-     * Unloads resources or performs cleanup operations for the form viewer manager.
-     *
-     * @returns A promise that resolves when the unload operation is complete.
-     */
+    /** Unloads resources or performs cleanup operations for the form viewer manager. */
     export async function unload(): Promise<void> {
         return Promise.resolve();
     }
