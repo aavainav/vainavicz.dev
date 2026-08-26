@@ -62,8 +62,8 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
         Entity.definitionRegistry.clear();
     }
 
-    public static create<TDefinition extends Definition, TEntity extends Entity<TDefinition>>(ctor: EntityConstructor<TDefinition>, parent: Entity<TDefinition>): TEntity {
-        return new ctor(undefined, undefined, parent.definition) as TEntity;
+    public static create<TDefinition extends Definition, TEntity extends Entity<TDefinition>>(ctor: EntityConstructor<TDefinition>, _parent: Entity<TDefinition>): TEntity {
+        return new ctor() as TEntity;
     }
 
     protected get<TValue>(definition: TChildDefinition): TValue;

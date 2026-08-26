@@ -6,6 +6,7 @@
         "packages/common/*",
         "packages/examples/*",
         "packages/forms/*",
+        "packages/forms/south-carolina/*",
         "packages/support/*",
         "packages/support/*/**"
     ],
