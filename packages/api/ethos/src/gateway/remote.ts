@@ -4,7 +4,7 @@ import { Singleton } from "@shrub/core";
 import { 
     IAddAgencyRequest, 
     IAddAgencyResponse, 
-    IGetAgenciesListResponse, 
+    IGetAgencyListResponse, 
     IGetAgenciesResponse, 
     IGetUserAgenciesRequest, 
     IGetUserAgenciesResponse 
@@ -21,9 +21,10 @@ import { IGetIndexedDbDataRequest, IGetIndexedDbDataResponse } from "../models/i
 import { ILoginRequest, ILoginResponse } from "../models/login";
 import { ILogoutRequest } from "../models/logout";
 import { IGetReportHistoryRequestPayload, IReportHistory } from "../models/report-history";
-import { IEthosRequest } from "../models/request";
+import { IEthosRequest, IEthosFlatRequest } from "../models/request";
 import { IEthosResponse } from "../models/response";
 import { IFindAReportSearchRequestPayload, IFindAReportSearchResponsePayload } from "../models/search";
+import { IGetTicketNumberListRequestPayload, IGetTicketNumberListResponsePayload } from "../models/ticket-number";
 import { IGetUsersRequest, IGetUsersResponse, IGetUserViewRequest, IGetUserViewResponse, ISaveUserRequest, ISaveUserResponse } from "../models/user";
 
 export const IEthosRemoteGatewayClient = createClient<IEthosRemoteGatewayClient>("ethos-remote-gateway-client");
@@ -38,9 +39,9 @@ export interface IEthosRemoteGatewayClient {
     /** Find a report in the ethos system. */
     findAReportSearch: (request: IEthosRequest<IFindAReportSearchRequestPayload>) => Promise<IEthosResponse<IFindAReportSearchResponsePayload>>;
     /** Gets a list of agency name/ori pairs. */
-    getAgencies: (request: IEthosRequest<any>) => Promise<IGetAgenciesResponse>;
+    getAgencies: (request: IEthosFlatRequest) => Promise<IGetAgenciesResponse>;
     /** Gets a list of agencies. */
-    getAgenciesList: (request: IEthosRequest<any>) => Promise<IGetAgenciesListResponse>;
+    getAgencyList: (request: IEthosFlatRequest) => Promise<IGetAgencyListResponse>;
     /** Gets the assigned form configurations for the user and the agency they are logged into. */
     getAssignedConfigurationsUpdate: (query: IGetAssignedFormConfigurationsUpdateQueryParameters) => Promise<IEthosResponse<IGetAssignedFormConfigurationsUpdateResponsePayload>>;
     /** Gets a collection of code lists. */
@@ -53,8 +54,10 @@ export interface IEthosRemoteGatewayClient {
     getFormInstance: (request: IEthosRequest<IGetFormInstanceRequestPayload>) => Promise<IEthosResponse<IGetFormInstanceResponsePayload>>;
     /** Gets the indexed db data for the specified user. */
     getIndexedDbData: (request: IGetIndexedDbDataRequest) => Promise<IGetIndexedDbDataResponse>;
-    /** Get the specified report history. */
+    /** Gets the specified report history. */
     getReportHistory: (request: IEthosRequest<IGetReportHistoryRequestPayload>) => Promise<IEthosResponse<Array<IReportHistory>>>;
+    /** Gets a collection of ticket numbers. */
+    getTicketNumberList: (request: IEthosRequest<IGetTicketNumberListRequestPayload>) => Promise<IEthosResponse<IGetTicketNumberListResponsePayload>>;
     /** Gets a collection of users. */
     getUsers: (request: IGetUsersRequest) => Promise<IGetUsersResponse>;
     /** Gets a list of agencies based on the users linked agency oris. */
@@ -97,7 +100,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getAgencies(request: IEthosRequest<any>): Promise<IGetAgenciesResponse> {
+    async getAgencies(request: IEthosFlatRequest): Promise<IGetAgenciesResponse> {
         return this.invokeRequest<IGetAgenciesResponse>({
             requireAuthentication: false,
             method: "POST",
@@ -108,8 +111,8 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         response => response.data);
     }
 
-    async getAgenciesList(request: IEthosRequest<any>): Promise<IGetAgenciesListResponse> {
-        return this.invokeRequest<IGetAgenciesListResponse>({
+    async getAgencyList(request: IEthosFlatRequest): Promise<IGetAgencyListResponse> {
+        return this.invokeRequest<IGetAgencyListResponse>({
             requireAuthentication: true,
             method: "POST",
             // It is called GetAgencyList in ethos. I prefer GetAgenciesList.
@@ -193,6 +196,17 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
 
     async getReportHistory(request: IEthosRequest<IGetReportHistoryRequestPayload>): Promise<IEthosResponse<Array<IReportHistory>>> {
         return this.invokeRequest<IEthosResponse<Array<IReportHistory>>>({
+            requireAuthentication: true,
+            method: "POST",
+            url: `${this.url}/Audit/GetReportHistory`,
+            data: request,
+            expectedStatus: [200, 400, 401, 404, 500]
+        },
+        response => response.data);
+    }
+
+    async getTicketNumberList(request: IEthosRequest<IGetTicketNumberListRequestPayload>): Promise<IEthosResponse<IGetTicketNumberListResponsePayload>> {
+        return this.invokeRequest<IEthosResponse<IGetTicketNumberListResponsePayload>>({
             requireAuthentication: true,
             method: "POST",
             url: `${this.url}/Audit/GetReportHistory`,

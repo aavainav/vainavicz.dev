@@ -62,7 +62,7 @@ export class AgencyService implements IAgencyService {
             return [...this.agencies.values()];
         }
 
-        const response = await this.clientService.getAgenciesList();
+        const response = await this.clientService.getAgencyList();
 
         if (!response.success) {
             throw new Error(`The following error occurred while fetching the agencies: ${response.error}`);

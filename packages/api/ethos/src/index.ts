@@ -16,4 +16,5 @@ export * from "./models/report-status";
 export * from "./models/response";
 export * from "./models/role";
 export * from "./models/search";
+export * from "./models/ticket-number";
 export * from "./models/user";

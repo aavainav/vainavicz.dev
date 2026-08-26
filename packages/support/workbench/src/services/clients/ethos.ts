@@ -9,6 +9,7 @@ import {
     ILoginResponse, 
     IReportHistory, 
     ISearchReport, 
+    ITicketNumber, 
     IUser, 
     LoginStatus,
     LogoutType,
@@ -26,7 +27,7 @@ export interface IEthosClientService {
     /** Gets the list of agencies in a name/ori pair. */
     getAgencies: () => Promise<IGetResult<Array<Pick<IAgency, "name" | "ori">>>>;
     /** Gets the list of agencies. */
-    getAgenciesList: () => Promise<IGetResult<Array<IAgency>>>;
+    getAgencyList: () => Promise<IGetResult<Array<IAgency>>>;
     /** Gets a list of configuration ids assigned to the user for the agency they are logged into. */
     getAssignedFormConfigurationIds: () => Promise<IGetResult<Array<number>>>;
     /** Gets a collection of code lists. */
@@ -41,6 +42,8 @@ export interface IEthosClientService {
     getReportByIdentifier: (options: IGetReportByIdentifierOptions) => Promise<IGetResult<IFormInstance>>;
     /** Gets the history of the report from the provided form instance id. */
     getReportHistoryById: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
+    /** Gets a list of ticket numbers. */
+    getTicketNumberList: (options: ITicketNumberListOptions) => Promise<IGetResult<Array<ITicketNumber>>>;
     /** Gets the specified user details from the provided user id. */
     getUser: (userId: number) => Promise<IGetResult<IUser>>;
     /** Gets a collection of users. */
@@ -91,6 +94,11 @@ export interface ISearchOptions {
     readonly incidentCounty?: string;
     readonly incidentStreet?: string;
     readonly reportIdentifier?: string;
+}
+
+export interface ITicketNumberListOptions {
+    readonly pageNumber: number;
+    readonly pageSize: number;
 }
 
 /** The result of logging in. */
@@ -156,9 +164,9 @@ export class EthosClientService implements IEthosClientService {
         return { success: true, result: response.agencies };
     }
 
-    public async getAgenciesList(): Promise<IGetResult<Array<IAgency>>> {
+    public async getAgencyList(): Promise<IGetResult<Array<IAgency>>> {
         // The base ethos details are not required to get the agencies list.
-        const response =  await this.clientService.getAgenciesList({
+        const response =  await this.clientService.getAgencyList({
             userId: 0,
             applicationId: 0,
             agencyOri: "",
@@ -364,6 +372,32 @@ export class EthosClientService implements IEthosClientService {
         }
 
         return { success: false, error: `Could not fetch the report history for report id: ${reportId}`};
+    }
+
+    public async getTicketNumberList(options: ITicketNumberListOptions): Promise<IGetResult<Array<ITicketNumber>>> {
+        const userSession = this.sessionService.currentSession;
+
+        if (!userSession) throw new Error("A user session is required in order to make api calls.");
+
+        const response = await this.clientService.getTicketNumberList({
+            userId: parseInt(userSession.userId),
+            applicationId: userSession.applicationId,
+            agencyOri: userSession.agencyOri,
+            payload: {
+                pageNumber: options.pageNumber,
+                pageSize: options.pageSize
+            }
+        });
+
+        if (response.status === ResponseStatus.error && response.errors && response.errors.length > 0) {
+            return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
+        }
+
+        if (response.status === ResponseStatus.success) {
+            return { success: true, result: response.payload?.data };
+        }
+
+        return { success: false, error: `Could not fetch the ticket number list.`};
     }
 
     public async getUser(userId: number): Promise<IGetResult<IUser>> {

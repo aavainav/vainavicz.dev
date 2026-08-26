@@ -30,14 +30,6 @@ export interface IAddAgencyRequestPayload {
     readonly correlationId?: string;
 }
 
-/** Defines the add agency request. */
-export type IGetUserAgenciesRequest = IEthosFlatRequest<IGetUserAgenciesRequestPayload>;
-
-/** Defines the get user agencies request payload model. */
-export interface IGetUserAgenciesRequestPayload {
-    readonly oris: Array<string>;
-}
-
 /** Defines the get agencies response. */
 export type IGetAgenciesResponse = IEthosFlatResponse<IGetAgenciesResponsePayload>;
 
@@ -49,14 +41,22 @@ export interface IGetAgenciesResponsePayload extends IEthosResponse<any> {
 /**
  * Defines the get agencies list response model.
  * 
- * The difference between `getAgencies` and `getAgenciesList` is that 
- * getAgenciesList will return the full model, where as getAgencies will just return a name/ori pair.
+ * The difference between `getAgencies` and `getAgencyList` is that 
+ * getAgencyList will return the full model, where as getAgencies will just return a name/ori pair.
  */
-export type IGetAgenciesListResponse = IEthosFlatResponse<IGetAgenciesListResponsePayload>;
+export type IGetAgencyListResponse = IEthosFlatResponse<IGetAgencyListResponsePayload>;
 
 /** Defines the get agencies list response payload model. */
-export interface IGetAgenciesListResponsePayload extends IEthosResponse<any> {
+export interface IGetAgencyListResponsePayload extends IEthosResponse<any> {
     readonly agencies: Array<IAgency>;
+}
+
+/** Defines the add agency request. */
+export type IGetUserAgenciesRequest = IEthosFlatRequest<IGetUserAgenciesRequestPayload>;
+
+/** Defines the get user agencies request payload model. */
+export interface IGetUserAgenciesRequestPayload {
+    readonly oris: Array<string>;
 }
 
 /** Defines the get user agencies response model. This is a list of agencies linked to the users account. */
