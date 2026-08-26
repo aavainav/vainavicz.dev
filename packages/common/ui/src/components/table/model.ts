@@ -62,6 +62,22 @@ export interface IDataTable<TData = any> extends ITable<TData>, IFilterable<TDat
     sort(optionsOrCallback: ITableSort<TData> | CompareFunction<TData>): void;
 }
 
+/** Defines the result for fetching data for the async data table. */
+export interface IAsyncDataTableResult<TData = any> { 
+    data: Array<TData>; 
+    totalRecords: number;
+}
+
+/** Defines options for using the async data table, which will fetch results async per page number/size. */
+export interface IUseAsyncDataTableOptions<TData = any> {
+    readonly columns: Array<TableColumn<TData>>;
+    readonly isReadonly?: boolean;
+    readonly pageSize?: number;
+    readonly getKey: (item: TData) => any;
+    fetchPage(page: number, pageSize: number): Promise<IAsyncDataTableResult>;
+}
+
+/** Defines options for using the data table, which will filter items based on an in memory cache. */
 export interface IUseDataTableOptions<TData = any> {
     readonly columns: Array<TableColumn<TData>>;
     readonly items: Array<TData> | Promise<Array<TData>> | (() => Promise<Array<TData>>);
@@ -143,6 +159,104 @@ export interface ITableCellAction {
 export interface ITableSort<TData> {
     readonly key: keyof TData;
     readonly direction: SortOrderDirection;
+}
+
+/** Defines the hook used for creating a table whose pages are loaded on demand from an async source, e.g. a server-paginated api. */
+export function useAsyncDataTable<TData = any>(options: IUseAsyncDataTableOptions<TData>): ITable<TData> {
+    const [current, setCurrent] = useState<TData[]>([]);
+    const [page, setPage] = useState<number>(1);
+    const [pending, setPending] = useState<number | undefined>(1);
+    const [pageSize, setPageSizeState] = useState<number>(options.pageSize || 10);
+    const [totalRecords, setTotalRecords] = useState<number>(0);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [isError, setIsError] = useState<boolean>(false);
+    const [requestId, setRequestId] = useState<number>(0);
+
+    const optionsRef = useRef(options);
+    optionsRef.current = options;
+
+    const last = Math.ceil(totalRecords / pageSize) || 1;
+
+    useEffect(() => {
+        let isMounted = true;
+        setLoading(true);
+        setIsError(false);
+
+        const targetPage = pending ?? page;
+
+        const loadData = async () => {
+            try {
+                const result = await optionsRef.current.fetchPage(targetPage, pageSize);
+                if (isMounted) {
+                    setCurrent(result.data);
+                    setTotalRecords(result.totalRecords);
+                    setPage(targetPage);
+                    setPending(undefined);
+                    setLoading(false);
+                }
+            } catch (err) {
+                if (isMounted) {
+                    setIsError(true);
+                    setLoading(false);
+                    setPending(undefined);
+                }
+            }
+        };
+
+        loadData();
+        return () => { isMounted = false; };
+    }, [requestId]);
+
+    const loadPage = useCallback((newPage: number) => {
+        if (newPage < 1 || newPage > last || newPage === page) return;
+        setPending(newPage);
+        setRequestId(id => id + 1);
+    }, [last, page]);
+
+    const reloadPage = useCallback(() => {
+        setPending(page);
+        setRequestId(id => id + 1);
+    }, [page]);
+
+    const setPageSize = useCallback((size: number) => {
+        setPageSizeState(size);
+        setPending(1);
+        setRequestId(id => id + 1);
+    }, []);
+
+    const replaceItem = useCallback((updatedItem: TData) => {
+        setCurrent(prev => {
+            const key = options.getKey(updatedItem);
+            const index = prev.findIndex(item => options.getKey(item) === key);
+            if (index === -1) return prev;
+            const copy = [...prev];
+            copy[index] = updatedItem;
+            return copy;
+        });
+    }, [options]);
+
+    const hasHeader = useCallback(() => {
+        return options.columns.some(col => !!col.title);
+    }, [options.columns]);
+
+    return {
+        columns: options.columns,
+        current,
+        isAsync: true,
+        isError,
+        isReadonly: options.isReadonly === true,
+        loading,
+        page,
+        pageSize,
+        pending,
+        last,
+        getKey: options.getKey,
+        hasHeader,
+        loadPage,
+        reloadPage,
+        replaceItem,
+        setPageSize,
+    };
 }
 
 /** Defines the hook used for creating data table instances. */

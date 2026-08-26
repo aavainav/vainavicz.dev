@@ -209,7 +209,7 @@ export class EthosRequestClient extends RequestClient implements IEthosRemoteGat
         return this.invokeRequest<IEthosResponse<IGetTicketNumberListResponsePayload>>({
             requireAuthentication: true,
             method: "POST",
-            url: `${this.url}/Audit/GetReportHistory`,
+            url: `${this.url}/TicketNumber/GetTicketNumberList`,
             data: request,
             expectedStatus: [200, 400, 401, 404, 500]
         },

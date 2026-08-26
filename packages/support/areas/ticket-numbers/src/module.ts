@@ -3,7 +3,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { ITicketNumberService, TicketNumberService } from "./services";
 
 export class TicketNumberModule implements IModule {
-    readonly name = "south-carolina";
+    readonly name = "ticket-numbers";
     readonly dependencies = [WorkbenchModule];
 
     initialize({ settings }: IModuleInitializer): void {
@@ -24,7 +24,7 @@ export class TicketNumberModule implements IModule {
                 subtitle: "View agency ticket numbers",
                 route: {
                     path: "/ticket-numbers",
-                    lazy: () => import("./components").then(module => ({ Component: module.default }))
+                    lazy: () => import("./components").then(module => ({ Component: module.TicketNumbers }))
                 }
             }
         });

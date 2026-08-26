@@ -11,7 +11,7 @@ export interface IFilter {
     /** The comparison operator applied to the field, e.g. "=". */
     readonly operator: string;
     /** The value the field is compared against. */
-    readonly value: object;
+    readonly value: unknown;
 }
 
 /** Defines a group of filters combined using a single logical operator. */

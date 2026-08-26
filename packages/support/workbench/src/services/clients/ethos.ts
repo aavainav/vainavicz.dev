@@ -3,7 +3,8 @@ import {
     ICodeList,
     ICodeListValue,
     IEthosRemoteGatewayClient,
-    IFormConfiguration, 
+    IFilterComposition,
+    IFormConfiguration,
     IFormInstance,
     IIndexedDbData, 
     ILoginResponse, 
@@ -43,7 +44,7 @@ export interface IEthosClientService {
     /** Gets the history of the report from the provided form instance id. */
     getReportHistoryById: (reportId: number) => Promise<IGetResult<Array<IReportHistory>>>;
     /** Gets a list of ticket numbers. */
-    getTicketNumberList: (options: ITicketNumberListOptions) => Promise<IGetResult<Array<ITicketNumber>>>;
+    getTicketNumberList: (options: ITicketNumberListOptions) => Promise<IGetResult<ITicketNumberListResult>>;
     /** Gets the specified user details from the provided user id. */
     getUser: (userId: number) => Promise<IGetResult<IUser>>;
     /** Gets a collection of users. */
@@ -99,6 +100,13 @@ export interface ISearchOptions {
 export interface ITicketNumberListOptions {
     readonly pageNumber: number;
     readonly pageSize: number;
+    readonly filter?: IFilterComposition;
+}
+
+/** Defines a single page of ticket numbers along with the total number of records available. */
+export interface ITicketNumberListResult {
+    readonly data: Array<ITicketNumber>;
+    readonly totalRecords: number;
 }
 
 /** The result of logging in. */
@@ -374,7 +382,7 @@ export class EthosClientService implements IEthosClientService {
         return { success: false, error: `Could not fetch the report history for report id: ${reportId}`};
     }
 
-    public async getTicketNumberList(options: ITicketNumberListOptions): Promise<IGetResult<Array<ITicketNumber>>> {
+    public async getTicketNumberList(options: ITicketNumberListOptions): Promise<IGetResult<ITicketNumberListResult>> {
         const userSession = this.sessionService.currentSession;
 
         if (!userSession) throw new Error("A user session is required in order to make api calls.");
@@ -385,7 +393,8 @@ export class EthosClientService implements IEthosClientService {
             agencyOri: userSession.agencyOri,
             payload: {
                 pageNumber: options.pageNumber,
-                pageSize: options.pageSize
+                pageSize: options.pageSize,
+                filter: options.filter
             }
         });
 
@@ -393,8 +402,8 @@ export class EthosClientService implements IEthosClientService {
             return { success: false, error: response.errors[0] ? response.errors[0].errorDescription : "" };
         }
 
-        if (response.status === ResponseStatus.success) {
-            return { success: true, result: response.payload?.data };
+        if (response.status === ResponseStatus.success && response.payload) {
+            return { success: true, result: { data: response.payload.data, totalRecords: response.payload.totalRecords } };
         }
 
         return { success: false, error: `Could not fetch the ticket number list.`};

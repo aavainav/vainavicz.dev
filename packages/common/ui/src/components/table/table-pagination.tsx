@@ -55,29 +55,55 @@ export const CTablePagination = ({ pagination = "auto", table }: ICTablePaginati
         return `page-item ${table.page === pageNumber ? "active" : ""}`;
     };
 
-    const pageNumbers = Array.from({ length: table.last }, (_, i) => i + 1);
+    const maxPagesBeforeWindowing = 9;
+
+    const getPageItems = (): Array<number | "ellipsis"> => {
+        if (table.last <= maxPagesBeforeWindowing) {
+            return Array.from({ length: table.last }, (_, i) => i + 1);
+        }
+
+        const maxAdjacent = 2;
+        const items: Array<number | "ellipsis"> = [];
+
+        const start = Math.max(2, table.page - maxAdjacent);
+        const end = Math.min(table.last - 1, table.page + maxAdjacent);
+
+        items.push(1);
+        if (start > 2) items.push("ellipsis");
+        for (let i = start; i <= end; i++) items.push(i);
+        if (end < table.last - 1) items.push("ellipsis");
+        items.push(table.last);
+
+        return items;
+    };
+
+    const pageItems = getPageItems();
 
     return (
         <div>
             <ul className="pagination justify-content-end mb-0">
                 <li className={getPreviousButtonClass()}>
-                    <a 
-                        href="#_" 
-                        className="page-link" 
+                    <a
+                        href="#_"
+                        className="page-link"
                         onClick={(event: React.MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); loadPreviousPage(); }}
                     >
                         «
                     </a>
                 </li>
 
-                {pageNumbers.map((i) => (
-                    <li key={i} className={getPageButtonClass(i)}>
-                        <a 
-                            href="#_" 
-                            className="page-link" 
-                            onClick={(event: React.MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); loadPage(i); }}
+                {pageItems.map((item, index) => item === "ellipsis" ? (
+                    <li key={`ellipsis_${index}`} className="page-item disabled">
+                        <span className="page-link">…</span>
+                    </li>
+                ) : (
+                    <li key={item} className={getPageButtonClass(item)}>
+                        <a
+                            href="#_"
+                            className="page-link"
+                            onClick={(event: React.MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); loadPage(item); }}
                         >
-                            {i}
+                            {item}
                         </a>
                     </li>
                 ))}

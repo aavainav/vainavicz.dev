@@ -1,0 +1,24 @@
+{
+    "name": "@forms/core",
+    "description": "The core library for form models and components.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
+    },
+    "dependencies": {
+        "@common/ui": "1.0.0",
+        "@popperjs/core": "^2.11.8",
+        "bootstrap": "5.3.8",
+        "zod": "4.3.6"
+    },
+    "devDependencies": {
+        "@types/bootstrap": "^5.2.11"
+    }
+}
