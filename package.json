@@ -6,7 +6,7 @@
         "packages/common/*",
         "packages/examples/*",
         "packages/forms/*",
-        "packages/forms/south-carolina/*",
+        "packages/forms/*/**",
         "packages/support/*",
         "packages/support/*/**"
     ],
@@ -18,6 +18,7 @@
         "build": "lerna run build --stream",
         "build-example": "lerna run build-example --stream",
         "clean": "lerna run clean --stream --parallel",
+        "dev-forms": "cd ./packages/examples/02-forms && yarn run dev",
         "dev-workbench": "cd ./packages/examples/01-workbench && yarn run dev",
         "preview": "cd ./packages/examples/01-workbench && yarn run preview"
     },

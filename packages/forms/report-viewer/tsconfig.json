@@ -8,8 +8,5 @@
         "strictPropertyInitialization": false,
         "typeRoots": ["types"]
     },
-    "references": [
-        { "path": "../core" }
-    ],
     "include": ["src"]
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { FormModel, PageDefinition, PageModel } from "@forms/core";
-import { FormFactory } from "../models/form-factory";
+import { FormFactory } from "../../models/form-factory";
 
 interface IAddNewPageButtonProps<TForm extends FormModel> {
     readonly form: TForm;
