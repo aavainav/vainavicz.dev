@@ -21,13 +21,16 @@ export class S438CitationModule implements IModule {
         registration.register<IS438CitationService, S438CitationService>(IS438CitationService, S438CitationService);
     }
 
-    async configure({ config, options, services, next }: IModuleConfigurator): Promise<void> {
+    async configure({ services }: IModuleConfigurator): Promise<void> {
         const registration = services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService);
         registration.registerForm({
             name: "S438 Citation Form",
             description: "The south carolina S438 UTT citation form.",
             version: "1.0",
-            lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader }))),
+            route: {
+                path: "/sc/s438",
+                lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader })))
+            }
         });
     }
 }

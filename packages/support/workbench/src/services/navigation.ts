@@ -30,7 +30,7 @@ export interface INavigationRegistrationService {
     registerChildRoute(name: string, route: IWorkbenchRoute): void;
 }
 
-/** The route object that is used for registering routes with workbench. */
+/** The route object that is used for registering routes with the workbench. */
 export interface IWorkbenchRoute {
     /** An optional id for the route. */
     readonly id?: string;
