@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 //import { FAsyncLoader, FormModel, PageDefinition, PageModel } from "@forms/core";
 //import { FormViewerManager, IFormPackage } from "../services/form-viewer-manager";
 
-export default function ReportViewer(): React.JSX.Element {
+export const ReportViewer = (): React.JSX.Element => {
     //const [form, setForm] = useState<FormModel>();
 
     return (

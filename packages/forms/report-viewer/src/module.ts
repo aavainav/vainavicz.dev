@@ -7,11 +7,13 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 
 import { IReportViewerOptions } from "./options";
 import { 
+    IAlertService,
     IFormRegistration, 
     INavigationRegistrationService, 
     INavigationService, 
     IReportViewerRegistrationService, 
     IReportViewerService, 
+    AlertService,
     NavigationService, 
     ReportViewerService 
 } from "./services";
@@ -37,6 +39,7 @@ export class ReportViewerModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
+        registration.register<IAlertService, AlertService>(IAlertService, AlertService);
         registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
         registration.register<IReportViewerService, ReportViewerService>(IReportViewerService, ReportViewerService);

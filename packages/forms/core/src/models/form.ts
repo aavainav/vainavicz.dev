@@ -11,12 +11,12 @@ import { ISchema } from "./schema";
 import { RuleCollection } from "./validation/rule-collection";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
-export type TFormType = "crash" | "citation" | "none";
+export type FormType = "crash" | "citation" | "tow" | "none";
 
 export interface IForm {
     readonly name: string;
     readonly description?: string;
-    readonly type: TFormType;
+    readonly type: FormType;
     readonly version: string;
 }
 
@@ -24,7 +24,7 @@ export interface IFormModel extends IEntity<PageDefinition> {
     readonly name: string;
     readonly description?: string;
     readonly version: string;
-    readonly type: TFormType;
+    readonly type: FormType;
 
     initialize(): Promise<this>;
     get<TPage>(pageDefinition: PageDefinition): TPage;
@@ -43,7 +43,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public readonly name: string;
     public readonly description?: string;
     public readonly version: string;
-    public readonly type: TFormType;
+    public readonly type: FormType;
 
     private static readonly schema: Map<Symbol, ISchema> = new Map<Symbol, ISchema>();
 

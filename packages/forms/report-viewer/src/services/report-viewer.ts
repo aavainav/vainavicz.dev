@@ -1,3 +1,4 @@
+import { IForm } from "@forms/core";
 import { createService, Singleton } from "@shrub/core";
 
 import { INavigationRegistrationService, IReportViewerRoute } from "./navigation";
@@ -6,19 +7,16 @@ export const IReportViewerService = createService<IReportViewerService>("forms-r
 export const IReportViewerRegistrationService = createService<IReportViewerRegistrationService>("forms-report-viewer-registration-service");
 
 export interface IReportViewerService {
-    
+    getForms: () => Promise<Array<IFormRegistration>>;
 }
 
-/** Defines the model for a form registration item. */
-export interface IFormRegistration {
-    readonly name: string;
-    readonly description: string;
-    readonly version: string;
+/** Defines the model for registering a form with the report viewer. */
+export interface IFormRegistration extends IForm {
     /** The route for the form. The route will handle loading/initializing a form. */
     readonly route: IReportViewerRoute;
 }
 
-/** Defines a service for registering with the report viewer. */
+/** Defines a service for registering forms with the report viewer. */
 export interface IReportViewerRegistrationService {
     registerForm: (registration: IFormRegistration) => void;
 }
@@ -29,6 +27,14 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
 
     constructor(
         @INavigationRegistrationService private readonly navigationRegistrationService: INavigationRegistrationService) { 
+    }
+
+    get forms(): Array<IFormRegistration> {
+        return Array.from(this._forms.values());
+    }
+
+    async getForms(): Promise<Array<IFormRegistration>> {
+        return this.forms;
     }
 
     registerForm(registration: IFormRegistration): void {

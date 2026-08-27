@@ -52,7 +52,6 @@ export default function FAsyncLoader<TResult = any>({ disableCache = false, op, 
     useEffect(() => {
         load();
         onInitialized?.(controllerRef.current!);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     if (isLoading) {
