@@ -126,7 +126,7 @@ export class WorkbenchModule implements IModule {
         await next();
 
         // Configure any gateways (request clients) for the workbench.
-        configureGateways(config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration), services, options.get<IWorkbenchOptions>(IWorkbenchOptions))
+        configureGateways(config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration), services, options.get<IWorkbenchOptions>(IWorkbenchOptions));
 
         // We want to create the router instance after modules have had time to register their routes with the workbench.
         // This is because when initializing the react router, the router expects a non-empty array of routes, so we can't

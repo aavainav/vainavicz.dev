@@ -12,7 +12,7 @@ interface IS438FormProps {
     onChange?: (form: S438FormModel) => void;
 }
 
-export default function FS438Form({ form, onChange }: IS438FormProps): React.JSX.Element {
+export default function S438Form({ form, onChange }: IS438FormProps): React.JSX.Element {
     return (
         <FForm form={form}>
             <FPageCollection pageCollection={form.getFrontPageCollection()}>

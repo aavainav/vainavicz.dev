@@ -1,3 +1,8 @@
+import { createElement, StrictMode } from "react";
+import { RouterProvider } from "react-router";
+
+import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
+import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
@@ -11,7 +16,10 @@ export interface IReportViewerConfiguration {
 /** Defines the report viewer module. This module handles displaying and interacting with reports. */
 export class ReportViewerModule implements IModule {
     readonly name = "report-viewer";
-    readonly dependencies = [];
+    readonly dependencies = [
+        ReactModule,
+        ReactRouterModule
+    ];
 
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IReportViewerOptions>(IReportViewerOptions);
@@ -25,6 +33,35 @@ export class ReportViewerModule implements IModule {
         registration.register<IReportViewerRegistrationService, ReportViewerService>(IReportViewerRegistrationService, ReportViewerService);
     }
 
-    async configure({ config, options, services, next }: IModuleConfigurator): Promise<void> {
+    async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
+        const routerService = services.get<IReactRouterService>(IReactRouterService);
+
+        // We need to initialize the top level workbench route so that the modules can register their child routes.
+        const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
+        registration.registerRoute({ 
+            id: "workbench",
+            path: "/",
+            lazy: () => import("./components/workbench").then(module => ({ Component: module.default })) });
+
+        registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/not-found").then(module => ({ Component: module.default })) });
+
+        // allow other modules the ability to configure the report viewer before attempting to render.
+        await next();
+
+        // We want to create the router instance after modules have had time to register their routes with the workbench.
+        // This is because when initializing the react router, the router expects a non-empty array of routes, so we can't
+        // just initialize a router object with an empty array and then patch them. We will just gather all the routes first 
+        // and then set them during creation.
+        routerService.createRouter();
+
+        // Programmatically wrap the workbench app component with the following two elements:
+        // 1. <ServicesContext.Provider> - This context allows for the services to be injected into the workbench. 
+        // 2. <RouterProvider> - The router needs to wrap <Workbench> component, but also be a child of <ServicesContext.Provider>. It needs to be a child of 
+        // <ServicesContext.Provider> so that services can be used with routing as well.
+        const router = createElement(RouterProvider, { router: routerService.router });
+        const servicesProvider = createElement(ServicesContext.Provider, { value: services }, router);
+        const app = createElement(StrictMode, undefined, servicesProvider);
+
+        config.get<IReactConfiguration>(IReactConfiguration).render(app);
     }
 }

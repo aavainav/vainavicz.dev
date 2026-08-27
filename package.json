@@ -16,7 +16,8 @@
     "scripts": {
         "bootstrap": "yarn install",
         "build": "lerna run build --stream",
-        "build-example": "lerna run build-example --stream",
+        "build-forms": "lerna run build-forms --stream",
+        "build-workbench": "lerna run build-workbench --stream",
         "clean": "lerna run clean --stream --parallel",
         "dev-forms": "cd ./packages/examples/02-forms && yarn run dev",
         "dev-workbench": "cd ./packages/examples/01-workbench && yarn run dev",

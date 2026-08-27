@@ -1,11 +1,11 @@
 {
-    "name": "02-forms-sandbox",
+    "name": "02-forms",
     "private": true,
     "version": "1.0.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build-example": "tsc -b && vite build",
+        "build-forms": "tsc -b && vite build",
         "preview": "vite preview"
     },
     "dependencies": {

@@ -5,7 +5,7 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build-example": "tsc -b && vite build",
+        "build-workbench": "tsc -b && vite build",
         "preview": "vite preview"
     },
     "dependencies": {
