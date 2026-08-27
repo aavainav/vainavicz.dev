@@ -14,6 +14,7 @@
     },
     "dependencies": {
         "@forms/core": "1.0.0",
-        "@shrub/core": "0.5.91"
+        "@shrub/core": "0.5.91",
+        "react-router": "8.1.0"
     }
 }

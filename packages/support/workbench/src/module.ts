@@ -56,16 +56,16 @@ export interface IWorkbenchConfiguration {
      * The `workbench` is a top level route registered to `/` and the `report` module would be a child route registered
      * to `/report` and then any route with props `/report/:id`.
      */
-    registerArea(area: IWorkbenchArea): void;
+    registerArea: (area: IWorkbenchArea) => void;
     /** Registers a top level route, along with any nested routes set with the top level route. */
-    registerRoute(route: IWorkbenchRoute): void;
+    registerRoute: (route: IWorkbenchRoute) => void;
     /**
      * Registers a child route for the specified parent route. The name is the id of the parent route. 
      * For example, the `workbench` route is registered with the id of `id: "workbench"`. Then when registering a child route you would pass in `workbench` as the name.
      */
-    registerChildRoute(name: string, route: IWorkbenchRoute): void;
+    registerChildRoute: (name: string, route: IWorkbenchRoute) => void;
     /** Registers a client type and factory. */
-    useClient<TClient>(clientType: IClientType<TClient>, factory: ClientFactory<TClient>): void;
+    useClient: <TClient>(clientType: IClientType<TClient>, factory: ClientFactory<TClient>) => void;
 }
 
 /** Defines the workbench module. This module hosts and renders all the areas of the support app. */
@@ -81,9 +81,9 @@ export class WorkbenchModule implements IModule {
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IWorkbenchOptions>(IWorkbenchOptions);
         init.config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
-            registerArea: area => services.get(IAreaService).registerArea(area),
-            registerRoute: route => services.get(INavigationRegistrationService).registerRoute(route),
-            registerChildRoute: (name, route) => services.get(INavigationRegistrationService).registerChildRoute(name, route),
+            registerArea: area => services.get<IAreaService>(IAreaService).registerArea(area),
+            registerRoute: route => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerRoute(route),
+            registerChildRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
             useClient: (clientType, factory) => clientType.configure({ factory })
         }));
     }

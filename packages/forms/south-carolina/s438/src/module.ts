@@ -1,0 +1,30 @@
+import { IReportViewerRegistrationService } from "@forms/report-viewer";
+import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+
+import { IS438CitationOptions } from "./options";
+import { IS438CitationService, S438CitationService } from "./services";
+
+export const IS438CitationConfiguration = createConfig<IS438CitationConfiguration>();
+export interface IS438CitationConfiguration {
+}
+
+/** Defines the s438 citation module. */
+export class S438CitationModule implements IModule {
+    readonly name = "s438-citation-form";
+    readonly dependencies = [];
+
+    initialize(init: IModuleInitializer): void {
+        init.settings.bindToOptions<IS438CitationOptions>(IS438CitationOptions);
+    }
+
+    configureServices(registration: IServiceRegistration): void {
+        registration.register<IS438CitationService, S438CitationService>(IS438CitationService, S438CitationService);
+    }
+
+    async configure({ config, options, services, next }: IModuleConfigurator): Promise<void> {
+        const registration = services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService);
+        registration.registerForm({
+
+        });
+    }
+}
