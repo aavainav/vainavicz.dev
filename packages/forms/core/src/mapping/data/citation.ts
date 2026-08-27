@@ -1,4 +1,4 @@
-import { TFormType } from "../../models/form";
+import { FormType } from "../../models/form";
 import { AdditionalProperties } from "./additional-properties";
 
 interface IViolation {
@@ -14,7 +14,7 @@ export interface ICitation {
     readonly id: string;
     readonly name: string;
     readonly version: string;
-    readonly type: TFormType;
+    readonly type: FormType;
     readonly agencyOri: string;
     readonly agencyName: string;
     readonly issuedDate: string;

@@ -1,4 +1,4 @@
-import { FormModel, IForm, TFormType } from "./form";
+import { IForm, FormModel, FormType } from "./form";
 import { ICrash } from "../mapping/data/crash";
 
 export interface ICrashForm extends IForm {
@@ -11,7 +11,7 @@ export interface ICrashForm extends IForm {
 
 /** Represents an abstract base class for a crash form. */
 export abstract class CrashForm extends FormModel implements ICrashForm {
-    readonly type: TFormType = "crash";
+    readonly type: FormType = "crash";
 
     abstract getCrashData(): ICrash;
     abstract setCrashNumber(): void;

@@ -65,6 +65,7 @@ export type { IFieldModel, IField } from "./models/field";
 export type { ISectionModel, ISection, SectionModelConstructor } from "./models/section";
 export type { IPageModel, IPage, PageModelConstructor } from "./models/page";
 export type { IForm, IFormModel, FormModelConstructor } from "./models/form";
+export type { FormFactory, FormFactoryConstructor } from "./models/form-factory";
 
 export type { ICitationForm } from "./models/citation-form";
 export type { ICrashForm } from "./models/crash-form";

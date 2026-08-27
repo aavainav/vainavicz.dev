@@ -13,6 +13,7 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
+        "@forms/catalog": "1.0.0",
         "@forms/core": "1.0.0",
         "@forms/report-viewer": "1.0.0"
     }

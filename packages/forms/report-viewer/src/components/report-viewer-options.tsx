@@ -1,6 +1,5 @@
 import React from "react";
-import { FormModel, PageDefinition, PageModel } from "@forms/core";
-import { FormFactory } from "../models/form-factory";
+import { FormFactory, FormModel, PageDefinition, PageModel } from "@forms/core";
 
 import AddNewPageButton from "./options/add-page-option";
 import DayNightModeButton from "./options/day-night-mode-option";

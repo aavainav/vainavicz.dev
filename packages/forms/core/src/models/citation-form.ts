@@ -1,4 +1,4 @@
-import { FormModel, IForm, TFormType } from "./form";
+import { IForm, FormModel, FormType } from "./form";
 import { ICitation } from "../mapping/data/citation";
 
 export interface ICitationForm extends IForm {
@@ -13,7 +13,7 @@ export interface ICitationForm extends IForm {
 
 /** Represents an abstract base class for a citation form. */
 export abstract class CitationForm extends FormModel implements ICitationForm {
-    readonly type: TFormType = "citation";
+    readonly type: FormType = "citation";
 
     public async initialize(): Promise<this> {
         const form = await super.initialize();
