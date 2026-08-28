@@ -3,6 +3,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { IFormService, FormService } from "./services";
 import { IFormConfigurationService, FormConfigurationService } from "./services/configuration";
+import { ITreeviewService, TreeviewService } from "./services/treeview";
 
 export class FormConfigurationModule implements IModule {
     readonly name = "form-configuration";
@@ -15,6 +16,7 @@ export class FormConfigurationModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IFormConfigurationService, FormConfigurationService>(IFormConfigurationService, FormConfigurationService);
+        registration.register<ITreeviewService, TreeviewService>(ITreeviewService, TreeviewService);
     }
 
     configure({ config }: IModuleConfigurator): void {

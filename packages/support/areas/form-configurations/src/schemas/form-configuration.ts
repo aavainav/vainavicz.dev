@@ -6,4 +6,4 @@ export const formConfigurationSchema = zod.object({
     name: zod.string(),
     path: zod.string(),
     title: zod.string()
-});
+}).loose();

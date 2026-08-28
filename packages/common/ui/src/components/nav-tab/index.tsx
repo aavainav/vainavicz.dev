@@ -1,2 +1,2 @@
 export * from "./context";
-export { default as CNavTab, ICPaneContentProps, ICPane, ICTab } from "./nav-tab";
+export { default as CNavTab, ErrorLevel, ICPaneContentProps, ICPane, ICTab, ICTabError } from "./nav-tab";

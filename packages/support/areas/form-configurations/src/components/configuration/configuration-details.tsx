@@ -20,6 +20,7 @@ interface IFormConfigurationDetailsProps {
 /** Defines the form configuration details component. */
 export const FormConfigurationDetails = ({ configuration }: IFormConfigurationDetailsProps): React.JSX.Element => {
     const formConfigurationService = useService<IFormConfigurationService>(IFormConfigurationService);
+    const tabs = formConfigurationService.getConfigurationTabs(configuration);
 
     return (
         <CContainer>
@@ -28,10 +29,10 @@ export const FormConfigurationDetails = ({ configuration }: IFormConfigurationDe
 
                 </CPageHeader>
                 <CPageContent>
-                    <CNavTab 
+                    <CNavTab
                         id="configuration-nav-tabs"
-                        defaultTab={formConfigurationService.getConfigurationTabs()[0]?.tab.name ?? ""}
-                        pairs={formConfigurationService.getConfigurationTabs()}
+                        defaultTab={tabs[0]?.tab.name ?? ""}
+                        pairs={tabs}
                         style="tabs"
                     />
                 </CPageContent>

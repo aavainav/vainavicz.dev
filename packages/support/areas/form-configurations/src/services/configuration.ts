@@ -5,10 +5,18 @@ import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
 import { IEthosClientService } from "@support/workbench";
 
+import { ErrorLevel, ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
+
 import { IFormConfiguration } from "../models/configuration";
 import { formConfigurationSchema, FormConfigurationType } from "../schemas";
 
 export const IFormConfigurationService = createService<IFormConfigurationService>("area-form-configuration-service");
+
+/** The pane props for the model/validation tabs, extended with the raw form configuration to render. */
+export interface IFormConfigurationPaneProps extends ICPaneContentProps<unknown> {
+    /** The raw form configuration data (formio json) to display in the tab pane. */
+    readonly config: Record<string, unknown>;
+}
 
 export interface IFormConfigurationService {
     /** Gets the specified configuration from the provided id. */
@@ -16,7 +24,7 @@ export interface IFormConfigurationService {
     /** Gets the full collection of form configurations. */
     getConfigurations: <TConfig>() => Promise<Array<IFormConfiguration<TConfig>>>;
     /** Gets the collection of tab/panes for the configuration navtab. */
-    getConfigurationTabs: () => any;
+    getConfigurationTabs: (configuration: IFormConfiguration<FormConfigurationType>) => Array<{ tab: ICTab; pane: ICPane<IFormConfigurationPaneProps> }>;
 }
 
 @Singleton
@@ -66,18 +74,34 @@ export class FormConfigurationService implements IFormConfigurationService {
         return await Promise.all(configurationPromises);
     }
 
-    getConfigurationTabs() {
+    getConfigurationTabs(configuration: IFormConfiguration<FormConfigurationType>): Array<{ tab: ICTab; pane: ICPane<IFormConfigurationPaneProps> }> {
+        const config = configuration.config as Record<string, unknown>;
+
+        const paneProps: IFormConfigurationPaneProps = Array.isArray(config?.components)
+            ? { success: true, config }
+            : {
+                success: false,
+                config,
+                errors: [{
+                    title: "Configuration",
+                    message: "This configuration does not contain a formio component tree.",
+                    errorLevel: ErrorLevel.warning
+                }]
+            };
+
         return [
             {
-                tab: { name: "model", title: "Model" },
+                tab: { name: "model", title: "Model", disabled: false },
                 pane: {
-                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationModelTab })))
+                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationModelTab }))),
+                    props: paneProps
                 }
             },
             {
-                tab: { name: "validation", title: "Validation" },
+                tab: { name: "validation", title: "Validation", disabled: false },
                 pane: {
-                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationValidationTab })))
+                    content: lazy(() => import("../components/configuration/tabs").then(module => ({ default: module.FormConfigurationValidationTab }))),
+                    props: paneProps
                 }
             }
         ]
