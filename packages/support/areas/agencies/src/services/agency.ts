@@ -1,6 +1,6 @@
 import { IAgency } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService } from "@support/workbench";
+import { IEthosClientService, ISessionService } from "@support/workbench";
 
 import { AgencyModel } from "../models";
 
@@ -33,7 +33,15 @@ export class AgencyService implements IAgencyService {
     private readonly _agency: AgencyModel;
 
     constructor(
-        @IEthosClientService private readonly clientService: IEthosClientService) {
+        @IEthosClientService private readonly clientService: IEthosClientService,
+        @ISessionService private readonly sessionService: ISessionService) {
+
+            this.sessionService.onSessionChanged(() => {
+                if (!this.sessionService.currentSession) {
+                    this.agencies.clear();
+                }
+            });
+
     }
 
     get agency(): AgencyModel {

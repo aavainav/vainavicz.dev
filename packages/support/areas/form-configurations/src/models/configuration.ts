@@ -1,5 +1,6 @@
 /** Defines the model for a form configuration. */
 export interface IFormConfiguration<TConfig> {
+    readonly id: number;
     /** The agencyori the form was published under. */
     readonly agencyOri: string;
     /** The config file associated with the form configuration. */

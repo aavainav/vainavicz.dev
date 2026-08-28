@@ -12,15 +12,13 @@ import { FormConfigurationPreview } from "./configuration";
 import { IFormConfiguration } from "../models";
 import { IFormConfigurationService } from "../services";
 
-export default function FormsOverview(): React.JSX.Element {
+export default function FormConfigurations(): React.JSX.Element {
     const formConfigurationService = useService<IFormConfigurationService>(IFormConfigurationService);
 
     return (
         <CContainer>
             <CPage>
-                <CPageHeader title="Form Configurations" subtitle="View or modify the following form configurations.">
-
-                </CPageHeader>
+                <CPageHeader title="Form Configurations" subtitle="View or modify the following form configurations."></CPageHeader>
                 <CPageContent>
                     <CGrid>
                         <CGrid.Row>

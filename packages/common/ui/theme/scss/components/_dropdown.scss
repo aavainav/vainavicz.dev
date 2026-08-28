@@ -6,4 +6,24 @@
             background-color: #f0f0f0;
         }
     }
+
+    &.c-dropdown-menu__left {
+        right: 0;
+        left: auto;
+    }
+
+    &.c-dropdown-menu__right {
+        left: 0;
+        right: auto;
+    }
+
+    &.c-dropdown-menu__bottom {
+        top: 100%;
+        bottom: auto;
+    }
+
+    &.c-dropdown-menu__top {
+        bottom: 100%;
+        top: auto;
+    }
 }

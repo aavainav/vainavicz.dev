@@ -1,6 +1,6 @@
 import { ICodeList } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService } from "@support/workbench";
+import { IEthosClientService, ISessionService } from "@support/workbench";
 
 import { CodeListModel } from "../models";
 
@@ -31,7 +31,15 @@ export class CodeListService implements ICodeListManager, ICodeListService {
     private readonly _codeList: CodeListModel;
 
     constructor(
-        @IEthosClientService private readonly clientService: IEthosClientService) {
+        @IEthosClientService private readonly clientService: IEthosClientService,
+        @ISessionService private readonly sessionService: ISessionService) {
+
+            this.sessionService.onSessionChanged(() => {
+                if (!this.sessionService.currentSession) {
+                    this.codeLists.clear();
+                }
+            });
+
     }
 
     get codeList(): CodeListModel {

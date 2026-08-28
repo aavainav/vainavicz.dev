@@ -1,6 +1,6 @@
 import { IUser } from "@api/ethos";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService } from "@support/workbench";
+import { IEthosClientService, ISessionService } from "@support/workbench";
 
 import { UserModel } from "../models";
 
@@ -27,9 +27,16 @@ export class UserService implements IUserService {
     private readonly _user: UserModel;
 
     constructor(
-        @IEthosClientService private readonly clientService: IEthosClientService) {
-    }
+        @IEthosClientService private readonly clientService: IEthosClientService,
+        @ISessionService private readonly sessionService: ISessionService) {
 
+            this.sessionService.onSessionChanged(() => {
+                if (!this.sessionService.currentSession) {
+                    this.users.clear();
+                }
+            });
+
+    }
     get user(): UserModel {
         return this._user;
     }

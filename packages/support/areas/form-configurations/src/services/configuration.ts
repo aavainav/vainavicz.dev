@@ -3,7 +3,7 @@ import { lazy } from "react";
 import { IFormConfiguration as IGetFormConfigurationResponse } from "@api/ethos";
 import { createParser } from "@common/zod";
 import { createService, Singleton } from "@shrub/core";
-import { IEthosClientService } from "@support/workbench";
+import { IEthosClientService, ISessionService } from "@support/workbench";
 
 import { ErrorLevel, ICPane, ICPaneContentProps, ICTab } from "@common/ui/dist/components/nav-tab";
 
@@ -33,7 +33,15 @@ export class FormConfigurationService implements IFormConfigurationService {
     private readonly parser = createParser<FormConfigurationType>(formConfigurationSchema);
 
     constructor(
-        @IEthosClientService private readonly clientService: IEthosClientService) {
+        @IEthosClientService private readonly clientService: IEthosClientService,
+        @ISessionService private readonly sessionService: ISessionService) {
+
+            this.sessionService.onSessionChanged(() => {
+                if (!this.sessionService.currentSession) {
+                    this.configurations.clear();
+                }
+            });
+
     }
 
     async getConfiguration<TConfig>(formConfigurationId: number): Promise<IFormConfiguration<TConfig>> {
@@ -59,6 +67,10 @@ export class FormConfigurationService implements IFormConfigurationService {
     }
 
     async getConfigurations<TConfig>(): Promise<Array<IFormConfiguration<TConfig>>> {
+        if (this.configurations.size > 0) {
+            return [...this.configurations.values()];
+        }
+
         const response = await this.clientService.getAssignedFormConfigurationIds();
 
         if (!response.success) {
@@ -119,6 +131,7 @@ export class FormConfigurationService implements IFormConfigurationService {
         }
 
         return {
+            id: formConfigurationId,
             agencyOri: response.agencyOri,
             config: <TConfig>parseResult.data,
             description: response.description,

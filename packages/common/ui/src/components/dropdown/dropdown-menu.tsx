@@ -33,21 +33,21 @@ export const CDropdownMenu = ({ children, placement = "bottom" }: React.PropsWit
         };
     }, [show, onClose]);
 
-    /* const getMenuPlacementClass = (placement: CDropdownMenuPlacement): string => {
+    const getMenuPlacementClass = (placement: CDropdownMenuPlacement): string => {
         const placements: Record<string, string> = {
-            top: "dropdown-menu__top",
-            right: "dropdown-menu__right",
-            bottom: "dropdown-menu__bottom",
-            left: "dropdown-menu__left",
+            top: "c-dropdown-menu__top",
+            right: "c-dropdown-menu__right",
+            bottom: "c-dropdown-menu__bottom",
+            left: "c-dropdown-menu__left",
         };
 
-        return `${placements[placement]}`;
-    }; */
+        return placements[placement];
+    };
 
     return (
-        <ul 
-            ref={menuRef} 
-            className={`dropdown-menu dropdown-menu-end dropdown-menu-lg-start ${show ? "show" : ""} ps-2 pe-2`}
+        <ul
+            ref={menuRef}
+            className={`dropdown-menu ${getMenuPlacementClass(placement)} ${show ? "show" : ""} ps-2 pe-2`}
         >
             {children}
         </ul>

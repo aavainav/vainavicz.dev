@@ -1,0 +1,1 @@
+export { default as FormConfigurations } from "./form-configurations";
