@@ -55,6 +55,7 @@ export class AuthenticationService implements IAuthenticationService {
             applicationId: response.result.applicationId,
             userId: response.result.id,
             agencyOri: response.result.agency.ori,
+            agencyName: response.result.agency.name,
             email: response.result.email,
             firstName: response.result.firstName,
             middleName: "",

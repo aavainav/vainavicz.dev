@@ -1,0 +1,64 @@
+@use "../variables";
+
+$treeview-line-color: #d3d9de;
+$treeview-row-height: 1.75rem;
+$treeview-indent: 1.25rem;
+$treeview-bg: #fff;
+
+.c-treeview-item {
+    position: relative;
+
+    &__row {
+        min-height: $treeview-row-height;
+        border-radius: .25rem;
+        cursor: pointer;
+
+        &:hover {
+            background-color: variables.$light;
+        }
+    }
+
+    &__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1rem;
+        color: variables.$secondary;
+
+        &--spacer {
+            display: inline-block;
+        }
+    }
+
+    &__label.selected {
+        color: variables.$primary;
+        font-weight: variables.$font-weight-bold;
+    }
+
+    &__children {
+        padding-left: $treeview-indent;
+        border-left: 1px solid $treeview-line-color;
+    }
+}
+
+.c-treeview-item__children > .c-treeview-item {
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -#{$treeview-indent};
+        width: $treeview-indent;
+        height: calc(#{$treeview-row-height} / 2);
+        border-bottom: 1px solid $treeview-line-color;
+    }
+
+    &:last-child::after {
+        content: "";
+        position: absolute;
+        left: calc(-#{$treeview-indent} - 1px);
+        top: calc(#{$treeview-row-height} / 2);
+        bottom: 0;
+        width: 2px;
+        background-color: $treeview-bg;
+    }
+}

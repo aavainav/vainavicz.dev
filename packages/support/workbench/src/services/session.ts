@@ -53,6 +53,7 @@ export interface IUserSession {
     readonly applicationId: number;
     readonly userId: string;
     readonly agencyOri: string;
+    readonly agencyName: string;
     readonly email: string;
     readonly firstName?: string;
     readonly middleName?: string;

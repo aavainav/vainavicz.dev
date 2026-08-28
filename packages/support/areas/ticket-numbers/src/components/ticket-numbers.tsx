@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import { IFilterComposition, ITicketNumber } from "@api/ethos";
 import { useService } from "@common/react";
 
+import { ICsvColumn, downloadCsv, toCsvHeader, toCsvRow } from "@common/csv";
+
 import { CButton } from "@common/ui/dist/components/button";
 import { CContainer } from "@common/ui/dist/components/container";
 import { CGrid } from "@common/ui/dist/components/grid";
@@ -17,35 +19,13 @@ import { IToastService } from "@support/workbench";
 import { ticketNumberColumns, TicketNumberListTable, TicketNumberListTableFilter  } from "./ticket-number-list";
 import { ITicketNumberService } from "../services";
 
-// TODO: I should move this csv exporting stuff to its own util package and make it more generic.
 const pageSize = 25;
 const exportPageSize = 1000;
 
-function escapeCsvField(value: string): string {
-    return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, "\"\"")}"` : value;
-}
-
-function toCsvRow(ticketNumber: ITicketNumber): string {
-    return ticketNumberColumns
-        .map(column => escapeCsvField("value" in column ? column.value(ticketNumber) : ""))
-        .join(",");
-}
-
-
-function downloadCsv(rows: Array<string>): void {
-    const header = ticketNumberColumns.map(column => escapeCsvField(column.title ?? "")).join(",");
-    const csv = [header, ...rows].join("\r\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `ticket-numbers-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-}
+const csvColumns: Array<ICsvColumn<ITicketNumber>> = ticketNumberColumns.map(column => ({
+    title: column.title,
+    value: (item: ITicketNumber) => "value" in column ? column.value(item) : ""
+}));
 
 /** Defines the overview component for showing agency ticket numbers. */
 export default function TicketNumbers(): React.JSX.Element {
@@ -86,12 +66,12 @@ export default function TicketNumbers(): React.JSX.Element {
             do {
                 const result = await ticketNumberService.getTicketNumbers({ pageNumber: page, pageSize: exportPageSize, filter: filterRef.current });
                 totalRecords = result.totalRecords;
-                rows.push(...result.data.map(toCsvRow));
+                rows.push(...result.data.map(item => toCsvRow(item, csvColumns)));
                 setExportProgress(rows.length);
                 page++;
             } while (rows.length < totalRecords);
 
-            downloadCsv(rows);
+            downloadCsv([toCsvHeader(csvColumns), ...rows].join("\r\n"), `ticket-numbers-${new Date().toISOString().slice(0, 10)}.csv`);
         }
         catch (err) {
             toastService.showToast({ title: "Error", message: "Failed to export ticket numbers.", type: "danger" });

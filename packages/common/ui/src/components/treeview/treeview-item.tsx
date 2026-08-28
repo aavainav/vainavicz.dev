@@ -8,28 +8,34 @@ interface ICTreeviewItemProps {
     readonly node: ICTreeviewNode;
     /** True if the node should start expanded. */
     readonly defaultExpanded: boolean;
+    /** The id of the currently selected node, if any. */
+    readonly selectedId: string | undefined;
+    /** Called with a node when its label is clicked. */
+    readonly onSelect: (node: ICTreeviewNode) => void;
 }
 
 /** Defines a single recursive item in a treeview. */
-export default function CTreeviewItem({ node, defaultExpanded }: ICTreeviewItemProps): React.JSX.Element {
+export const CTreeviewItem = ({ node, defaultExpanded, selectedId, onSelect }: ICTreeviewItemProps): React.JSX.Element => {
     const hasChildren = !!node.children && node.children.length > 0;
     const [expanded, setExpanded] = useState<boolean>(defaultExpanded);
 
     return (
         <div className="c-treeview-item">
-            <div className={`d-flex align-items-center${hasChildren ? " cursor-pointer" : ""}`} onClick={() => hasChildren && setExpanded(!expanded)}>
+            <div className="c-treeview-item__row d-flex align-items-center" onClick={() => onSelect(node)}>
                 {hasChildren ? (
-                    <CIcon icon={expanded ? "chevron-down" : "chevron-right"} size="sm" />
+                    <span className="c-treeview-item__toggle" onClick={event => { event.stopPropagation(); setExpanded(!expanded); }}>
+                        <CIcon icon={expanded ? "dash-square" : "plus-square"} size="sm" />
+                    </span>
                 ) : (
-                    <span className="d-inline-block" style={{ width: "1rem" }} />
+                    <span className="c-treeview-item__toggle c-treeview-item__toggle--spacer" />
                 )}
-                <span className="ms-1">{node.label}</span>
+                <span className={`c-treeview-item__label ms-1${node.id === selectedId ? " selected" : ""}`}>{node.label}</span>
                 {node.badge && <span className="badge text-bg-secondary ms-2">{node.badge}</span>}
             </div>
             {hasChildren && expanded && (
-                <div className="ps-4">
+                <div className="c-treeview-item__children">
                     {node.children!.map(child => (
-                        <CTreeviewItem key={child.id} node={child} defaultExpanded={defaultExpanded} />
+                        <CTreeviewItem key={child.id} node={child} defaultExpanded={defaultExpanded} selectedId={selectedId} onSelect={onSelect} />
                     ))}
                 </div>
             )}

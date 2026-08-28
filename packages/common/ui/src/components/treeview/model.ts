@@ -8,4 +8,6 @@ export interface ICTreeviewNode {
     readonly badge?: string;
     /** The child nodes nested under this node. */
     readonly children?: Array<ICTreeviewNode>;
+    /** Optional consumer-defined data to associate with this node. */
+    readonly data?: unknown;
 }

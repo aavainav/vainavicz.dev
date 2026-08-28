@@ -4,11 +4,22 @@ import { ICTreeviewNode } from "@common/ui/dist/components/treeview";
 
 export const ITreeviewService = createService<ITreeviewService>("area-form-configuration-treeview-service");
 
+/** A flat row representing a single validation rule for a component, suitable for tabular/CSV export. */
+export interface IValidationRuleRow {
+    readonly field: string;
+    readonly fieldKey?: string;
+    readonly componentType?: string;
+    readonly rule: string;
+    readonly message: string;
+}
+
 export interface ITreeviewService {
     /** Builds a treeview node for every component and its nested components/columns, labeled by the field's label/key/type. */
     buildModelTree: (components: unknown) => Array<ICTreeviewNode>;
     /** Builds a treeview node for every component that has a non-empty `validate` object, with one leaf child per validation rule. */
     buildValidationTree: (components: unknown) => Array<ICTreeviewNode>;
+    /** Builds a flat row for every validation rule found across all components, suitable for tabular/CSV export. */
+    buildValidationRows: (components: unknown) => Array<IValidationRuleRow>;
 }
 
 function getComponentLabel(component: Record<string, unknown>): string {
@@ -60,6 +71,17 @@ function componentsToModelNodes(value: unknown, parentId: string): Array<ICTreev
     return nodes;
 }
 
+/** Gets the non-empty validation rule entries defined on a component, if any. */
+function getComponentValidationRules(component: Record<string, unknown>): Array<[string, Record<string, unknown>]> {
+    const validation = component.validations;
+    if (!validation || !Array.isArray(validation)) {
+        return [];
+    }
+
+    return Object.entries(<Array<Record<string, unknown>>>validation)
+        .filter(([, value]) => value !== undefined && value !== null && Object.keys(value).length !== 0);
+}
+
 /** Walks a formio `components` value and invokes the visitor for every component found, recursing into `components` and `columns`. */
 function walkComponents(components: unknown, visit: (component: Record<string, unknown>) => void): void {
     if (!Array.isArray(components)) {
@@ -96,14 +118,7 @@ export class TreeviewService implements ITreeviewService {
 
         walkComponents(components, component => {
             const index = visitedCount++;
-            const validation = component.validations;
-
-            if (!validation || !Array.isArray(validation)) {
-                return;
-            }
-
-            const rules = Object.entries(<Array<Record<string, unknown>>>validation)
-                .filter(([, value]) => value !== undefined && value !== null && Object.keys(value).length !== 0);
+            const rules = getComponentValidationRules(component);
 
             if (rules.length === 0) {
                 return;
@@ -117,11 +132,36 @@ export class TreeviewService implements ITreeviewService {
                 badge: typeof component.type === "string" ? component.type : undefined,
                 children: rules.map(([ruleName, ruleValue]) => ({
                     id: `${id}-${ruleName}`,
-                    label: `${ruleName}: ${String(ruleValue.message)}`
+                    label: `${ruleName}: ${String(ruleValue.message)}`,
+                    data: {
+                        field: getComponentLabel(component),
+                        fieldKey: typeof component.key === "string" ? component.key : undefined,
+                        componentType: typeof component.type === "string" ? component.type : undefined,
+                        rule: ruleName,
+                        message: String(ruleValue.message)
+                    } satisfies IValidationRuleRow
                 }))
             });
         });
 
         return nodes;
+    }
+
+    buildValidationRows(components: unknown): Array<IValidationRuleRow> {
+        const rows: Array<IValidationRuleRow> = [];
+
+        walkComponents(components, component => {
+            for (const [ruleName, ruleValue] of getComponentValidationRules(component)) {
+                rows.push({
+                    field: getComponentLabel(component),
+                    fieldKey: typeof component.key === "string" ? component.key : undefined,
+                    componentType: typeof component.type === "string" ? component.type : undefined,
+                    rule: ruleName,
+                    message: String(ruleValue.message)
+                });
+            }
+        });
+
+        return rows;
     }
 }

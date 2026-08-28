@@ -16,6 +16,8 @@ export const IFormConfigurationService = createService<IFormConfigurationService
 export interface IFormConfigurationPaneProps extends ICPaneContentProps<unknown> {
     /** The raw form configuration data (formio json) to display in the tab pane. */
     readonly config: Record<string, unknown>;
+    /** The title of the form configuration being displayed. */
+    readonly title: string;
 }
 
 export interface IFormConfigurationService {
@@ -90,10 +92,11 @@ export class FormConfigurationService implements IFormConfigurationService {
         const config = configuration.config as Record<string, unknown>;
 
         const paneProps: IFormConfigurationPaneProps = Array.isArray(config?.components)
-            ? { success: true, config }
+            ? { success: true, config, title: configuration.title }
             : {
                 success: false,
                 config,
+                title: configuration.title,
                 errors: [{
                     title: "Configuration",
                     message: "This configuration does not contain a formio component tree.",
