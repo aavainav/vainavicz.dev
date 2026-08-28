@@ -3,32 +3,31 @@ import { RouterProvider } from "react-router";
 
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
-import { FormCatalogModule } from "@forms/catalog";
-import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
 import { 
     IAlertService,
-    IFormRegistration, 
-    INavigationRegistrationService, 
-    INavigationService, 
-    IReportViewerRegistrationService, 
-    IReportViewerService, 
+    INavigationRegistrationService,
+    INavigationService,
+    IReportViewerRegistrationService,
+    IReportViewerRoute,
+    IReportViewerService,
     AlertService,
-    NavigationService, 
-    ReportViewerService 
+    NavigationService,
+    ReportViewerService,
 } from "./services";
 
 export const IReportViewerConfiguration = createConfig<IReportViewerConfiguration>();
 export interface IReportViewerConfiguration {
-    registerForm: (registration: IFormRegistration) => void;
+    /** Registers a route with the report viewer. */
+    registerRoute: (name: string, route: IReportViewerRoute) => void;
 }
 
 /** Defines the report viewer module. This module handles displaying and interacting with reports. */
 export class ReportViewerModule implements IModule {
     readonly name = "report-viewer";
     readonly dependencies = [
-        FormCatalogModule,
         ReactModule,
         ReactRouterModule
     ];
@@ -36,16 +35,20 @@ export class ReportViewerModule implements IModule {
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IReportViewerOptions>(IReportViewerOptions);
         init.config(IReportViewerConfiguration).register(({ services }: IModuleConfigurator) => ({
-            registerForm: registration => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerForm(registration)
+            registerRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
         }));
     }
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAlertService, AlertService>(IAlertService, AlertService);
-        registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
-        registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
-        registration.register<IReportViewerService, ReportViewerService>(IReportViewerService, ReportViewerService);
-        registration.register<IReportViewerRegistrationService, ReportViewerService>(IReportViewerRegistrationService, ReportViewerService);
+
+        const navigationServiceFactory = new SingletonServiceFactory(NavigationService);
+        registration.registerSingleton<INavigationService, NavigationService>(INavigationService, navigationServiceFactory);
+        registration.registerSingleton<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, navigationServiceFactory);
+
+        const reportViewerServiceFactory = new SingletonServiceFactory(ReportViewerService);
+        registration.registerSingleton<IReportViewerService, ReportViewerService>(IReportViewerService, reportViewerServiceFactory);
+        registration.registerSingleton<IReportViewerRegistrationService, ReportViewerService>(IReportViewerRegistrationService, reportViewerServiceFactory);
     }
 
     async configure({ config, services, next }: IModuleConfigurator): Promise<void> {

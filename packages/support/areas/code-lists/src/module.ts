@@ -1,4 +1,4 @@
-import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 import { ICodeListService, ICodeListValueService, CodeListService, CodeListValueService, ICodeListManager } from "./services";
 
@@ -11,8 +11,9 @@ export class CodeListModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
-        registration.register<ICodeListManager, CodeListService>(ICodeListManager, CodeListService);
-        registration.register<ICodeListService, CodeListService>(ICodeListService, CodeListService);
+        const codeListServiceFactory = new SingletonServiceFactory(CodeListService);
+        registration.registerSingleton<ICodeListManager, CodeListService>(ICodeListManager, codeListServiceFactory);
+        registration.registerSingleton<ICodeListService, CodeListService>(ICodeListService, codeListServiceFactory);
         registration.register<ICodeListValueService, CodeListValueService>(ICodeListValueService, CodeListValueService);
     }
 

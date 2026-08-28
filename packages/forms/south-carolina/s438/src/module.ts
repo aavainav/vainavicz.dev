@@ -1,5 +1,5 @@
-import { FormCatalogModule, IFormCatalogRegistrationService } from "@forms/catalog";
-import { IReportViewerRegistrationService, ReportViewerModule } from "@forms/report-viewer";
+import { FormCatalogModule, IFormCatalogConfiguration } from "@forms/catalog";
+import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { S438FormFactory } from "./form-factory";
@@ -25,23 +25,16 @@ export class S438CitationModule implements IModule {
         registration.register<IS438CitationService, S438CitationService>(IS438CitationService, S438CitationService);
     }
 
-    async configure({ services }: IModuleConfigurator): Promise<void> {
+    async configure({ config }: IModuleConfigurator): Promise<void> {
         const name = "S438 Citation Form";
         const description = "The south carolina S438 UTT citation form.";
         const version = "1.0";
 
-        services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerForm({
-            name,
-            description,
-            version,
-            type: "citation",
-            route: {
-                path: "/sc/s438",
-                lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader })))
-            }
-        });
+        const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
+        reportViewer .registerRoute("report-viewer", { path: "/sc/s438", lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader }))) });
 
-        services.get<IFormCatalogRegistrationService>(IFormCatalogRegistrationService).registerCatalogItem({
+        const catalog = config.get<IFormCatalogConfiguration>(IFormCatalogConfiguration);
+        catalog.registerCatalogItem({
             name,
             description,
             version,

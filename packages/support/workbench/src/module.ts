@@ -6,7 +6,7 @@ import { EthosModule } from "@api/ethos";
 import { ScuttiesModule } from "@api/scutties";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
-import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { configureGateways } from "./gateways";
 import { IWorkbenchOptions } from "./options";
@@ -98,8 +98,9 @@ export class WorkbenchModule implements IModule {
         registration.register<IEthosClientService, EthosClientService>(IEthosClientService, EthosClientService);
         registration.register<IFormService, FormService>(IFormService, FormService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
-        registration.register<INavigationService, NavigationService>(INavigationService, NavigationService);
-        registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
+        const navigationServiceFactory = new SingletonServiceFactory(NavigationService);
+        registration.registerSingleton<INavigationService, NavigationService>(INavigationService, navigationServiceFactory);
+        registration.registerSingleton<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, navigationServiceFactory);
         registration.register<IScionClientService, ScionClientService>(IScionClientService, ScionClientService);
         registration.register<IScuttiesClientService, ScuttiesClientService>(IScuttiesClientService, ScuttiesClientService);
         registration.register<ISessionService, SessionService>(ISessionService, SessionService);
