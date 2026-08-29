@@ -37,8 +37,8 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
         return <TDefinition>this.definition;
     }
 
-    public getChildDefinitions(): TChildDefinition[] {
-        return this.definition.children as TChildDefinition[];
+    public getChildDefinitions(): Array<TChildDefinition> {
+        return this.definition.children as Array<TChildDefinition>;
     }
 
     public getDefinitionByName(name: string): Definition {
@@ -67,10 +67,10 @@ export abstract class Entity<TChildDefinition extends Definition> implements IEn
     }
 
     protected get<TValue>(definition: TChildDefinition): TValue;
-    protected get<TValue>(definition: TChildDefinition): TValue[];
-    protected get<TValue>(definition: TChildDefinition): TValue | TValue[] {
+    protected get<TValue>(definition: TChildDefinition): Array<TValue>;
+    protected get<TValue>(definition: TChildDefinition): TValue | Array<TValue> {
         if (Array.isArray(definition)) {
-            return definition.map((def) => this.values.get(def)) as TValue[];
+            return definition.map((def) => this.values.get(def)) as Array<TValue>;
         } else {
             const value = this.values.get(definition) as TValue;
 

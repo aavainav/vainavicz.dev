@@ -13,7 +13,7 @@ export interface IS438FormModel extends IS438Form {
 
 /** Represents the S438 form model, providing access to its schema and its front and notice pages. */
 export class S438FormModel extends CitationForm implements IS438Form {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
     public readonly frontPage: PageDefinition<FrontPageModel> = this.schema.frontPage;
     public readonly noticePage: PageDefinition<NoticePageModel> = this.schema.noticePage;
 
@@ -40,7 +40,7 @@ export class S438FormModel extends CitationForm implements IS438Form {
         const day = String(date.getDate()).padStart(2, "0");
         const year = date.getFullYear();
         const formattedDate = `${month}/${day}/${year}`;
-        const violationDateField = this.getFirstField(this.schema.violationDateOfViolationField);
+        const violationDateField = this.getFirstField(this.schema.violationFields.violationDateOfViolation);
 
         violationDateField.setIsEnabled(false);
         violationDateField.setValue(formattedDate);
@@ -48,7 +48,7 @@ export class S438FormModel extends CitationForm implements IS438Form {
 
     /** Sets the time of violation in the citation form. */
     public setTimeOfViolation(): void {
-        this.getFirstField(this.schema.violationTimeOfViolationField).setValue(new Date().toLocaleTimeString());
+        this.getFirstField(this.schema.violationFields.violationTimeOfViolation).setValue(new Date().toLocaleTimeString());
     }
 
     /** Sets the issued date in the citation form. */
@@ -61,7 +61,7 @@ export class S438FormModel extends CitationForm implements IS438Form {
 
     /** Sets the ticket number in the citation form. */
     public setTicketNumber(): void {
-        const ticketNumberField = this.getFirstField(this.schema.footerTicketNumberField);
+        const ticketNumberField = this.getFirstField(this.schema.footerFields.footerTicketNumber);
 
         ticketNumberField.setIsEnabled(false);
         ticketNumberField.setValue("20250000000000");

@@ -45,7 +45,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public readonly version: string;
     public readonly type: FormType;
 
-    private static readonly schema: Map<Symbol, ISchema> = new Map<Symbol, ISchema>();
+    private static readonly schema: Map<Function, ISchema> = new Map<Function, ISchema>();
 
     public async initialize(): Promise<this> {
         let form = this;
@@ -153,7 +153,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     }
 
     public dispose(): void {
-        FormModel.schema.delete(Symbol(this.name));
+        FormModel.schema.clear();
         Entity.clearDefinitionRegistry();
     }
 
@@ -161,8 +161,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         Entity.registerDefinition(ctor, definition);
     }
 
-    public static getSchema<TSchema>(key: Symbol): TSchema {
-        const schema = FormModel.schema.get(key) as TSchema;
+    public static getSchema<TSchema extends ISchema>(ctor: Function): TSchema {
+        const schema = FormModel.schema.get(ctor) as TSchema;
         if (!schema) {
             throw new Error(`A schema for the specified form model constructor does not exist.`);
         }
@@ -170,7 +170,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         return schema;
     }
 
-    public static registerSchema(key: Symbol, schema: ISchema): void {
-        FormModel.schema.set(key, schema);
+    public static registerSchema(ctor: Function, schema: ISchema): void {
+        FormModel.schema.set(ctor, schema);
     }
 }

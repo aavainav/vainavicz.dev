@@ -14,14 +14,14 @@ export interface IArrestingOfficerSectionModel extends IArrestingOfficerSection 
 
 /** Represents the model for the arresting officer section of the s438 form's front page. */
 export class ArrestingOfficerSectionModel extends SectionModel implements IArrestingOfficerSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
 
-    public readonly officerName: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerNameField;
-    public readonly officerRank: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerRankField;
-    public readonly sccjaOfficerNumber: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerSccjaOfficerNumberField;
-    public readonly bailDeposited: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerBailDepositedField;
-    public readonly dateOfArrest: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerDateOfArrestField;
-    public readonly bondAmountRequested: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerBondAmountRequestedField;
+    public readonly officerName: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerName;
+    public readonly officerRank: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerRank;
+    public readonly sccjaOfficerNumber: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerSccjaOfficerNumber;
+    public readonly bailDeposited: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerBailDeposited;
+    public readonly dateOfArrest: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerDateOfArrest;
+    public readonly bondAmountRequested: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerBondAmountRequested;
     
     /** Retrieves the officer's name field model. */
     public getOfficerName(): StringFieldModel {

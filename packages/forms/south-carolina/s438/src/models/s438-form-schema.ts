@@ -1,13 +1,15 @@
 import {
     ISchema,
     BooleanFieldModel,
-    FieldDefinition, 
+    DefinitionFactory,
+    FieldDefinition,
     FormDefinition,
     NumberFieldModel,
     PageDefinition,
     Schema,
     SectionDefinition,
-    StringFieldModel
+    StringFieldModel,
+    defineFields
 } from "@forms/core";
 import { S438FormModel } from "./s438-form";
 import { FrontPageModel } from "./front-page/front-page";
@@ -24,180 +26,215 @@ import { FooterSectionModel } from "./front-page/footer-section";
 
 export interface IS438FormSchema extends ISchema {
     readonly frontPage: PageDefinition<FrontPageModel>;
+
     readonly headerSection: SectionDefinition<HeaderSectionModel>;
+
     readonly violatorSection: SectionDefinition<ViolatorSectionModel>;
-    readonly violatorFirstNameField: FieldDefinition<StringFieldModel>;
-    readonly violatorMiddleNameField: FieldDefinition<StringFieldModel>;
-    readonly violatorLastNameField: FieldDefinition<StringFieldModel>;
-    readonly violatorStreetAddressField: FieldDefinition<StringFieldModel>;
-    readonly violatorCityField: FieldDefinition<StringFieldModel>;
-    readonly violatorStateField: FieldDefinition<StringFieldModel>;
-    readonly violatorZipCodeField: FieldDefinition<StringFieldModel>;
-    readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel>;
-    readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel>;
-    readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel>;
-    readonly violatorCommercialDriverLicenseYesField: FieldDefinition<BooleanFieldModel>;
-    readonly violatorCommercialDriverLicenseNoField: FieldDefinition<BooleanFieldModel>;
-    readonly violatorRaceField: FieldDefinition<StringFieldModel>;
-    readonly violatorSexField: FieldDefinition<StringFieldModel>;
-    readonly violatorDateOfBirthField: FieldDefinition<StringFieldModel>;
-    readonly violatorHeightField: FieldDefinition<StringFieldModel>;
-    readonly violatorWeightField: FieldDefinition<NumberFieldModel>;
-    readonly violatorHairColorField: FieldDefinition<StringFieldModel>;
-    readonly violatorEyeColorField: FieldDefinition<StringFieldModel>;
+    readonly violatorFields: {
+        readonly violatorFirstName: FieldDefinition<StringFieldModel>;
+        readonly violatorMiddleName: FieldDefinition<StringFieldModel>;
+        readonly violatorLastName: FieldDefinition<StringFieldModel>;
+        readonly violatorStreetAddress: FieldDefinition<StringFieldModel>;
+        readonly violatorCity: FieldDefinition<StringFieldModel>;
+        readonly violatorState: FieldDefinition<StringFieldModel>;
+        readonly violatorZipCode: FieldDefinition<StringFieldModel>;
+        readonly violatorDriverLicenseState: FieldDefinition<StringFieldModel>;
+        readonly violatorDriverLicenseNumber: FieldDefinition<StringFieldModel>;
+        readonly violatorDriverLicenseClass: FieldDefinition<StringFieldModel>;
+        readonly violatorCommercialDriverLicenseYes: FieldDefinition<BooleanFieldModel>;
+        readonly violatorCommercialDriverLicenseNo: FieldDefinition<BooleanFieldModel>;
+        readonly violatorRace: FieldDefinition<StringFieldModel>;
+        readonly violatorSex: FieldDefinition<StringFieldModel>;
+        readonly violatorDateOfBirth: FieldDefinition<StringFieldModel>;
+        readonly violatorHeight: FieldDefinition<StringFieldModel>;
+        readonly violatorWeight: FieldDefinition<NumberFieldModel>;
+        readonly violatorHairColor: FieldDefinition<StringFieldModel>;
+        readonly violatorEyeColor: FieldDefinition<StringFieldModel>;
+    };
 
     readonly vehicleSection: SectionDefinition<VehicleSectionModel>;
-    readonly vehicleLicenseNumberField: FieldDefinition<StringFieldModel>;
-    readonly vehicleLicenseStateField: FieldDefinition<StringFieldModel>;
-    readonly vehicleMakeField: FieldDefinition<StringFieldModel>;
-    readonly vehicleYearField: FieldDefinition<NumberFieldModel>;
-    readonly vehicleAutoField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleBicycleField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleCombinationField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleCommercialVehicleField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleHazardousMaterialsField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleMopedField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleMotorcycleField: FieldDefinition<BooleanFieldModel>;
-    readonly vehiclePedestrianField: FieldDefinition<BooleanFieldModel>;
-    readonly vehicleOtherField: FieldDefinition<BooleanFieldModel>;
+    readonly vehicleFields: {
+        readonly vehicleLicenseNumber: FieldDefinition<StringFieldModel>;
+        readonly vehicleLicenseState: FieldDefinition<StringFieldModel>;
+        readonly vehicleMake: FieldDefinition<StringFieldModel>;
+        readonly vehicleYear: FieldDefinition<NumberFieldModel>;
+        readonly vehicleAuto: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleBicycle: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleCombination: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleCommercialVehicle: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleHazardousMaterials: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleMoped: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleMotorcycle: FieldDefinition<BooleanFieldModel>;
+        readonly vehiclePedestrian: FieldDefinition<BooleanFieldModel>;
+        readonly vehicleOther: FieldDefinition<BooleanFieldModel>;
+    };
 
     readonly ownerSection: SectionDefinition<OwnerSectionModel>;
-    readonly ownerFirstNameField: FieldDefinition<StringFieldModel>;
-    readonly ownerMiddleNameField: FieldDefinition<StringFieldModel>;
-    readonly ownerLastNameField: FieldDefinition<StringFieldModel>;
-    readonly ownerStreetAddressField: FieldDefinition<StringFieldModel>;
-    readonly ownerCityField: FieldDefinition<StringFieldModel>;
-    readonly ownerStateField: FieldDefinition<StringFieldModel>;
-    readonly ownerZipCodeField: FieldDefinition<StringFieldModel>;
+    readonly ownerFields: {
+        readonly ownerFirstName: FieldDefinition<StringFieldModel>;
+        readonly ownerMiddleName: FieldDefinition<StringFieldModel>;
+        readonly ownerLastName: FieldDefinition<StringFieldModel>;
+        readonly ownerStreetAddress: FieldDefinition<StringFieldModel>;
+        readonly ownerCity: FieldDefinition<StringFieldModel>;
+        readonly ownerState: FieldDefinition<StringFieldModel>;
+        readonly ownerZipCode: FieldDefinition<StringFieldModel>;
+    };
 
     readonly courtSection: SectionDefinition<CourtSectionModel>;
-    readonly courtNameField: FieldDefinition<StringFieldModel>;
-    readonly courtStreetAddressField: FieldDefinition<StringFieldModel>;
-    readonly courtDateOfTrialField: FieldDefinition<StringFieldModel>;
-    readonly courtTimeOfTrialField: FieldDefinition<StringFieldModel>;
-    readonly courtCityField: FieldDefinition<StringFieldModel>;
-    readonly courtStateField: FieldDefinition<StringFieldModel>;
-    readonly courtZipCodeField: FieldDefinition<StringFieldModel>;
+    readonly courtFields: {
+        readonly courtName: FieldDefinition<StringFieldModel>;
+        readonly courtStreetAddress: FieldDefinition<StringFieldModel>;
+        readonly courtDateOfTrial: FieldDefinition<StringFieldModel>;
+        readonly courtTimeOfTrial: FieldDefinition<StringFieldModel>;
+        readonly courtCity: FieldDefinition<StringFieldModel>;
+        readonly courtState: FieldDefinition<StringFieldModel>;
+        readonly courtZipCode: FieldDefinition<StringFieldModel>;
+    };
 
     readonly violationSection: SectionDefinition<ViolationSectionModel>;
-    readonly violationSectionNumberField: FieldDefinition<StringFieldModel>;
-    readonly violationDescriptionField: FieldDefinition<StringFieldModel>;
-    readonly violationCourtAppearanceRequiredYesField: FieldDefinition<BooleanFieldModel>;
-    readonly violationCourtAppearanceRequiredNoField: FieldDefinition<BooleanFieldModel>;
-    readonly violationDateOfViolationField: FieldDefinition<StringFieldModel>;
-    readonly violationTimeOfViolationField: FieldDefinition<StringFieldModel>;
-    readonly violationScPointsField: FieldDefinition<NumberFieldModel>;
-    readonly violationBloodAlcoholLevelField: FieldDefinition<StringFieldModel>;
+    readonly violationFields: {
+        readonly violationSectionNumber: FieldDefinition<StringFieldModel>;
+        readonly violationDescription: FieldDefinition<StringFieldModel>;
+        readonly violationCourtAppearanceRequiredYes: FieldDefinition<BooleanFieldModel>;
+        readonly violationCourtAppearanceRequiredNo: FieldDefinition<BooleanFieldModel>;
+        readonly violationDateOfViolation: FieldDefinition<StringFieldModel>;
+        readonly violationTimeOfViolation: FieldDefinition<StringFieldModel>;
+        readonly violationScPoints: FieldDefinition<NumberFieldModel>;
+        readonly violationBloodAlcoholLevel: FieldDefinition<StringFieldModel>;
+    };
 
     readonly violationLocationSection: SectionDefinition<ViolationLocationSectionModel>;
-    readonly violationLocationField: FieldDefinition<StringFieldModel>;
-    readonly violationLocationCountyField: FieldDefinition<StringFieldModel>;
-    readonly violationLocationLatitudeField: FieldDefinition<StringFieldModel>;
-    readonly violationLocationLongitudeField: FieldDefinition<StringFieldModel>;
-    readonly violationLocationCityField: FieldDefinition<StringFieldModel>;
+    readonly violationLocationFields: {
+        readonly violationLocation: FieldDefinition<StringFieldModel>;
+        readonly violationLocationCounty: FieldDefinition<StringFieldModel>;
+        readonly violationLocationLatitude: FieldDefinition<StringFieldModel>;
+        readonly violationLocationLongitude: FieldDefinition<StringFieldModel>;
+        readonly violationLocationCity: FieldDefinition<StringFieldModel>;
+    };
 
     readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel>;
-    readonly arrestingOfficerNameField: FieldDefinition<StringFieldModel>;
-    readonly arrestingOfficerRankField: FieldDefinition<StringFieldModel>;
-    readonly arrestingOfficerSccjaOfficerNumberField: FieldDefinition<StringFieldModel>;
-    readonly arrestingOfficerBailDepositedField: FieldDefinition<StringFieldModel>;
-    readonly arrestingOfficerDateOfArrestField: FieldDefinition<StringFieldModel>;
-    readonly arrestingOfficerBondAmountRequestedField: FieldDefinition<StringFieldModel>;
+    readonly arrestingOfficerFields: {
+        readonly arrestingOfficerName: FieldDefinition<StringFieldModel>;
+        readonly arrestingOfficerRank: FieldDefinition<StringFieldModel>;
+        readonly arrestingOfficerSccjaOfficerNumber: FieldDefinition<StringFieldModel>;
+        readonly arrestingOfficerBailDeposited: FieldDefinition<StringFieldModel>;
+        readonly arrestingOfficerDateOfArrest: FieldDefinition<StringFieldModel>;
+        readonly arrestingOfficerBondAmountRequested: FieldDefinition<StringFieldModel>;
+    };
 
     readonly footerSection: SectionDefinition<FooterSectionModel>;
-    readonly footerTicketNumberField: FieldDefinition<StringFieldModel>;
+    readonly footerFields: {
+        readonly footerTicketNumber: FieldDefinition<StringFieldModel>;
+    };
 
     readonly noticePage: PageDefinition<NoticePageModel>;
 }
 
 /** Represents the schema definition for the S438 form, defining its pages, sections, and fields. */
 export class S438FormSchema extends Schema implements IS438FormSchema {
-    readonly formDefinition: FormDefinition<S438FormModel> = new FormDefinition<S438FormModel>("s438-form", S438FormModel);
+    readonly formDefinition: FormDefinition<S438FormModel> = DefinitionFactory.form<S438FormModel>("s438-form", S438FormModel);
 
-    readonly frontPage: PageDefinition<FrontPageModel> = new PageDefinition<FrontPageModel>("front-page", this.formDefinition, FrontPageModel);
+    readonly frontPage: PageDefinition<FrontPageModel> = DefinitionFactory.page<FrontPageModel>("front-page", this.formDefinition, FrontPageModel);
 
-    readonly headerSection: SectionDefinition<HeaderSectionModel> = new SectionDefinition<HeaderSectionModel>("header-section", this.frontPage, HeaderSectionModel);
-    readonly violatorSection: SectionDefinition<ViolatorSectionModel> = new SectionDefinition<ViolatorSectionModel>("violator-section", this.frontPage, ViolatorSectionModel);
-    readonly violatorFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-first-name", "First Name", this.violatorSection, StringFieldModel);
-    readonly violatorMiddleNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-middle-name", "Middle Name", this.violatorSection, StringFieldModel);
-    readonly violatorLastNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-last-name", "Last Name", this.violatorSection, StringFieldModel);
-    readonly violatorStreetAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-street-address", "Street Address", this.violatorSection, StringFieldModel);
-    readonly violatorCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-city", "City", this.violatorSection, StringFieldModel);
-    readonly violatorStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-state", "State", this.violatorSection, StringFieldModel);
-    readonly violatorZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-zip-code", "Zip Code", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-state", "DL State", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-number", "Driver License No.", this.violatorSection, StringFieldModel);
-    readonly violatorDriverLicenseClassField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-driver-license-class", "Class", this.violatorSection, StringFieldModel);
-    readonly violatorCommercialDriverLicenseYesField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-yes", "Yes", this.violatorSection, BooleanFieldModel);
-    readonly violatorCommercialDriverLicenseNoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violator-commercial-driver-license-no", "No", this.violatorSection, BooleanFieldModel);
-    readonly violatorRaceField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-race", "Race", this.violatorSection, StringFieldModel);
-    readonly violatorSexField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-sex", "Sex", this.violatorSection, StringFieldModel);
-    readonly violatorDateOfBirthField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-date-of-birth", "Date of Birth", this.violatorSection, StringFieldModel);
-    readonly violatorHeightField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-height", "Height", this.violatorSection, StringFieldModel);
-    readonly violatorWeightField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("violator-weight", "Weight", this.violatorSection, NumberFieldModel);
-    readonly violatorHairColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-hair-color", "Hair Color", this.violatorSection, StringFieldModel);
-    readonly violatorEyeColorField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violator-eye-color", "Eye Color", this.violatorSection, StringFieldModel);
+    readonly headerSection: SectionDefinition<HeaderSectionModel> = DefinitionFactory.section<HeaderSectionModel>("header-section", this.frontPage, HeaderSectionModel);
 
-    readonly vehicleSection: SectionDefinition<VehicleSectionModel> = new SectionDefinition<VehicleSectionModel>("vehicle-section", this.frontPage, VehicleSectionModel);
-    readonly vehicleLicenseNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-number", "License Number", this.vehicleSection, StringFieldModel);
-    readonly vehicleLicenseStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-license-state", "License State", this.vehicleSection, StringFieldModel)
-    readonly vehicleMakeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("vehicle-make", "Make", this.vehicleSection, StringFieldModel);
-    readonly vehicleYearField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("vehicle-year", "Year", this.vehicleSection, NumberFieldModel)
-    readonly vehicleAutoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-auto", "Auto", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleBicycleField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-bicycle", "Bicycle", this.vehicleSection, BooleanFieldModel)
-    readonly vehicleCombinationField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-combination", "Combination", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleCommercialVehicleField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-commercial-vehicle", "Commercial Vehicle", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleHazardousMaterialsField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-hazardous-materials", "Hazardous Materials", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleMopedField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-moped", "Moped", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleMotorcycleField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-motorcycle", "Motorcycle", this.vehicleSection, BooleanFieldModel);
-    readonly vehiclePedestrianField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-pedestrian", "Pedestrian", this.vehicleSection, BooleanFieldModel);
-    readonly vehicleOtherField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("vehicle-other", "Other", this.vehicleSection, BooleanFieldModel);
+    readonly violatorSection: SectionDefinition<ViolatorSectionModel> = DefinitionFactory.section<ViolatorSectionModel>("violator-section", this.frontPage, ViolatorSectionModel);
+    readonly violatorFields = defineFields(this.violatorSection, {
+        violatorFirstName: { label: "First Name", ctor: StringFieldModel },
+        violatorMiddleName: { label: "Middle Name", ctor: StringFieldModel },
+        violatorLastName: { label: "Last Name", ctor: StringFieldModel },
+        violatorStreetAddress: { label: "Street Address", ctor: StringFieldModel },
+        violatorCity: { label: "City", ctor: StringFieldModel },
+        violatorState: { label: "State", ctor: StringFieldModel },
+        violatorZipCode: { label: "Zip Code", ctor: StringFieldModel },
+        violatorDriverLicenseState: { label: "DL State", ctor: StringFieldModel },
+        violatorDriverLicenseNumber: { label: "Driver License No.", ctor: StringFieldModel },
+        violatorDriverLicenseClass: { label: "Class", ctor: StringFieldModel },
+        violatorCommercialDriverLicenseYes: { label: "Yes", ctor: BooleanFieldModel },
+        violatorCommercialDriverLicenseNo: { label: "No", ctor: BooleanFieldModel },
+        violatorRace: { label: "Race", ctor: StringFieldModel },
+        violatorSex: { label: "Sex", ctor: StringFieldModel },
+        violatorDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
+        violatorHeight: { label: "Height", ctor: StringFieldModel },
+        violatorWeight: { label: "Weight", ctor: NumberFieldModel },
+        violatorHairColor: { label: "Hair Color", ctor: StringFieldModel },
+        violatorEyeColor: { label: "Eye Color", ctor: StringFieldModel }
+    });
 
-    readonly ownerSection: SectionDefinition<OwnerSectionModel> = new SectionDefinition<OwnerSectionModel>("owner-section", this.frontPage, OwnerSectionModel);
-    readonly ownerFirstNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-first-name", "First Name", this.ownerSection, StringFieldModel);
-    readonly ownerMiddleNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-middle-name", "Middle Name", this.ownerSection, StringFieldModel)
-    readonly ownerLastNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-last-name", "Last Name", this.ownerSection, StringFieldModel);
-    readonly ownerStreetAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-street-address", "Street Address", this.ownerSection, StringFieldModel)
-    readonly ownerCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-city", "City", this.ownerSection, StringFieldModel);
-    readonly ownerStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-state", "State", this.ownerSection, StringFieldModel);
-    readonly ownerZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("owner-zip-code", "Zip Code", this.ownerSection, StringFieldModel);
+    readonly vehicleSection: SectionDefinition<VehicleSectionModel> = DefinitionFactory.section<VehicleSectionModel>("vehicle-section", this.frontPage, VehicleSectionModel);
+    readonly vehicleFields = defineFields(this.vehicleSection, {
+        vehicleLicenseNumber: { label: "License Number", ctor: StringFieldModel },
+        vehicleLicenseState: { label: "License State", ctor: StringFieldModel },
+        vehicleMake: { label: "Make", ctor: StringFieldModel },
+        vehicleYear: { label: "Year", ctor: NumberFieldModel },
+        vehicleAuto: { label: "Auto", ctor: BooleanFieldModel },
+        vehicleBicycle: { label: "Bicycle", ctor: BooleanFieldModel },
+        vehicleCombination: { label: "Combination", ctor: BooleanFieldModel },
+        vehicleCommercialVehicle: { label: "Commercial Vehicle", ctor: BooleanFieldModel },
+        vehicleHazardousMaterials: { label: "Hazardous Materials", ctor: BooleanFieldModel },
+        vehicleMoped: { label: "Moped", ctor: BooleanFieldModel },
+        vehicleMotorcycle: { label: "Motorcycle", ctor: BooleanFieldModel },
+        vehiclePedestrian: { label: "Pedestrian", ctor: BooleanFieldModel },
+        vehicleOther: { label: "Other", ctor: BooleanFieldModel }
+    });
 
-    readonly courtSection: SectionDefinition<CourtSectionModel> = new SectionDefinition<CourtSectionModel>("court-section", this.frontPage, CourtSectionModel);
-    readonly courtNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-name", "Name of Trial Court", this.courtSection, StringFieldModel);
-    readonly courtStreetAddressField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-street-address", "Street Address", this.courtSection, StringFieldModel);
-    readonly courtDateOfTrialField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-date-of-trial", "Date of Trial", this.courtSection, StringFieldModel);
-    readonly courtTimeOfTrialField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-time-of-trial", "Time of Trial", this.courtSection, StringFieldModel);
-    readonly courtCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-city", "City", this.courtSection, StringFieldModel);
-    readonly courtStateField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-state", "State", this.courtSection, StringFieldModel);
-    readonly courtZipCodeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("court-zip-code", "Zip Code", this.courtSection, StringFieldModel);
+    readonly ownerSection: SectionDefinition<OwnerSectionModel> = DefinitionFactory.section<OwnerSectionModel>("owner-section", this.frontPage, OwnerSectionModel);
+    readonly ownerFields = defineFields(this.ownerSection, {
+        ownerFirstName: { label: "First Name", ctor: StringFieldModel },
+        ownerMiddleName: { label: "Middle Name", ctor: StringFieldModel },
+        ownerLastName: { label: "Last Name", ctor: StringFieldModel },
+        ownerStreetAddress: { label: "Street Address", ctor: StringFieldModel },
+        ownerCity: { label: "City", ctor: StringFieldModel },
+        ownerState: { label: "State", ctor: StringFieldModel },
+        ownerZipCode: { label: "Zip Code", ctor: StringFieldModel }
+    });
 
-    readonly violationSection: SectionDefinition<ViolationSectionModel> = new SectionDefinition<ViolationSectionModel>("violation-section", this.frontPage, ViolationSectionModel);
-    readonly violationSectionNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-section-number", "Violation Section No.", this.violationSection, StringFieldModel);
-    readonly violationDescriptionField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-description", "Violation - Court Appearance Required", this.violationSection, StringFieldModel);
-    readonly violationCourtAppearanceRequiredYesField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violation-court-appearance-required-yes", "Court Appearance Required (Yes)", this.violationSection, BooleanFieldModel);
-    readonly violationCourtAppearanceRequiredNoField: FieldDefinition<BooleanFieldModel> = new FieldDefinition<BooleanFieldModel>("violation-court-appearance-required-no", "Court Appearance Required (No)", this.violationSection, BooleanFieldModel);
-    readonly violationDateOfViolationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-date-of-violation", "Date of Violation", this.violationSection, StringFieldModel);
-    readonly violationTimeOfViolationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-time-of-violation", "Time of Viol.", this.violationSection, StringFieldModel);
-    readonly violationScPointsField: FieldDefinition<NumberFieldModel> = new FieldDefinition<NumberFieldModel>("violation-sc-points", "SC Points", this.violationSection, NumberFieldModel);
-    readonly violationBloodAlcoholLevelField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-blood-alcohol-level", "Blood Alcohol Level", this.violationSection, StringFieldModel);
+    readonly courtSection: SectionDefinition<CourtSectionModel> = DefinitionFactory.section<CourtSectionModel>("court-section", this.frontPage, CourtSectionModel);
+    readonly courtFields = defineFields(this.courtSection, {
+        courtName: { label: "Name of Trial Court", ctor: StringFieldModel },
+        courtStreetAddress: { label: "Street Address", ctor: StringFieldModel },
+        courtDateOfTrial: { label: "Date of Trial", ctor: StringFieldModel },
+        courtTimeOfTrial: { label: "Time of Trial", ctor: StringFieldModel },
+        courtCity: { label: "City", ctor: StringFieldModel },
+        courtState: { label: "State", ctor: StringFieldModel },
+        courtZipCode: { label: "Zip Code", ctor: StringFieldModel }
+    });
 
-    readonly violationLocationSection: SectionDefinition<ViolationLocationSectionModel> = new SectionDefinition<ViolationLocationSectionModel>("violation-location-section", this.frontPage, ViolationLocationSectionModel);
-    readonly violationLocationField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-location", "Violation Location", this.violationLocationSection, StringFieldModel);
-    readonly violationLocationCountyField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-county", "County", this.violationLocationSection, StringFieldModel);
-    readonly violationLocationLatitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-latitude", "Latitude", this.violationLocationSection, StringFieldModel);
-    readonly violationLocationLongitudeField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-longitude", "Longitude", this.violationLocationSection, StringFieldModel);
-    readonly violationLocationCityField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("violation-city", "City", this.violationLocationSection, StringFieldModel);
-    
-    readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel> = new SectionDefinition<ArrestingOfficerSectionModel>("arresting-officer-section", this.frontPage, ArrestingOfficerSectionModel);
-    readonly arrestingOfficerNameField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-name", "Name and Rank of Arresting Officer", this.arrestingOfficerSection, StringFieldModel);
-    readonly arrestingOfficerRankField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-rank", "Rank", this.arrestingOfficerSection, StringFieldModel);
-    readonly arrestingOfficerSccjaOfficerNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-sccja-officer-number", "SCCJA Officer Number", this.arrestingOfficerSection, StringFieldModel);
-    readonly arrestingOfficerBailDepositedField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-bail-deposited", "Bail Deposited", this.arrestingOfficerSection, StringFieldModel);
-    readonly arrestingOfficerDateOfArrestField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-date-of-arrest", "Date of Arrest", this.arrestingOfficerSection, StringFieldModel);
-    readonly arrestingOfficerBondAmountRequestedField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("arresting-officer-bond-amount-requested", "Bond Amount Requested", this.arrestingOfficerSection, StringFieldModel);
+    readonly violationSection: SectionDefinition<ViolationSectionModel> = DefinitionFactory.section<ViolationSectionModel>("violation-section", this.frontPage, ViolationSectionModel);
+    readonly violationFields = defineFields(this.violationSection, {
+        violationSectionNumber: { label: "Violation Section No.", ctor: StringFieldModel },
+        violationDescription: { label: "Violation - Court Appearance Required", ctor: StringFieldModel },
+        violationCourtAppearanceRequiredYes: { label: "Court Appearance Required (Yes)", ctor: BooleanFieldModel },
+        violationCourtAppearanceRequiredNo: { label: "Court Appearance Required (No)", ctor: BooleanFieldModel },
+        violationDateOfViolation: { label: "Date of Violation", ctor: StringFieldModel },
+        violationTimeOfViolation: { label: "Time of Viol.", ctor: StringFieldModel },
+        violationScPoints: { label: "SC Points", ctor: NumberFieldModel },
+        violationBloodAlcoholLevel: { label: "Blood Alcohol Level", ctor: StringFieldModel }
+    });
 
-    readonly footerSection: SectionDefinition<FooterSectionModel> = new SectionDefinition<FooterSectionModel>("footer-section", this.frontPage, FooterSectionModel);
-    readonly footerTicketNumberField: FieldDefinition<StringFieldModel> = new FieldDefinition<StringFieldModel>("footer-ticket-number", "Ticket Number", this.footerSection, StringFieldModel);
+    readonly violationLocationSection: SectionDefinition<ViolationLocationSectionModel> = DefinitionFactory.section<ViolationLocationSectionModel>("violation-location-section", this.frontPage, ViolationLocationSectionModel);
+    readonly violationLocationFields = defineFields(this.violationLocationSection, {
+        violationLocation: { label: "Violation Location", ctor: StringFieldModel },
+        violationLocationCounty: { label: "County", ctor: StringFieldModel, name: "violation-county" },
+        violationLocationLatitude: { label: "Latitude", ctor: StringFieldModel, name: "violation-latitude" },
+        violationLocationLongitude: { label: "Longitude", ctor: StringFieldModel, name: "violation-longitude" },
+        violationLocationCity: { label: "City", ctor: StringFieldModel, name: "violation-city" }
+    });
 
-    readonly noticePage: PageDefinition<NoticePageModel> = new PageDefinition<NoticePageModel>("notice-page", this.formDefinition, NoticePageModel);
+    readonly arrestingOfficerSection: SectionDefinition<ArrestingOfficerSectionModel> = DefinitionFactory.section<ArrestingOfficerSectionModel>("arresting-officer-section", this.frontPage, ArrestingOfficerSectionModel);
+    readonly arrestingOfficerFields = defineFields(this.arrestingOfficerSection, {
+        arrestingOfficerName: { label: "Name and Rank of Arresting Officer", ctor: StringFieldModel },
+        arrestingOfficerRank: { label: "Rank", ctor: StringFieldModel },
+        arrestingOfficerSccjaOfficerNumber: { label: "SCCJA Officer Number", ctor: StringFieldModel },
+        arrestingOfficerBailDeposited: { label: "Bail Deposited", ctor: StringFieldModel },
+        arrestingOfficerDateOfArrest: { label: "Date of Arrest", ctor: StringFieldModel },
+        arrestingOfficerBondAmountRequested: { label: "Bond Amount Requested", ctor: StringFieldModel }
+    });
+
+    readonly footerSection: SectionDefinition<FooterSectionModel> = DefinitionFactory.section<FooterSectionModel>("footer-section", this.frontPage, FooterSectionModel);
+    readonly footerFields = defineFields(this.footerSection, {
+        footerTicketNumber: { label: "Ticket Number", ctor: StringFieldModel }
+    });
+
+    readonly noticePage: PageDefinition<NoticePageModel> = DefinitionFactory.page<NoticePageModel>("notice-page", this.formDefinition, NoticePageModel);
 }

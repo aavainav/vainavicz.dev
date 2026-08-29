@@ -16,16 +16,16 @@ export interface IViolationSectionModel extends IViolationSection {
 
 /** Represents the model for the violation section of the s438 form's front page. */
 export class ViolationSectionModel extends SectionModel implements IViolationSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
 
-    public readonly sectionNumber: FieldDefinition<StringFieldModel> = this.schema.violationSectionNumberField;
-    public readonly description: FieldDefinition<StringFieldModel> = this.schema.violationDescriptionField;
-    public readonly courtAppearanceRequiredYes: FieldDefinition<BooleanFieldModel> = this.schema.violationCourtAppearanceRequiredYesField;
-    public readonly courtAppearanceRequiredNo: FieldDefinition<BooleanFieldModel> = this.schema.violationCourtAppearanceRequiredNoField;
-    public readonly dateOfViolation: FieldDefinition<StringFieldModel> = this.schema.violationDateOfViolationField;
-    public readonly timeOfViolation: FieldDefinition<StringFieldModel> = this.schema.violationTimeOfViolationField;
-    public readonly scPoints: FieldDefinition<NumberFieldModel> = this.schema.violationScPointsField;
-    public readonly bloodAlcoholLevel: FieldDefinition<StringFieldModel> = this.schema.violationBloodAlcoholLevelField;
+    public readonly sectionNumber: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationSectionNumber;
+    public readonly description: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationDescription;
+    public readonly courtAppearanceRequiredYes: FieldDefinition<BooleanFieldModel> = this.schema.violationFields.violationCourtAppearanceRequiredYes;
+    public readonly courtAppearanceRequiredNo: FieldDefinition<BooleanFieldModel> = this.schema.violationFields.violationCourtAppearanceRequiredNo;
+    public readonly dateOfViolation: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationDateOfViolation;
+    public readonly timeOfViolation: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationTimeOfViolation;
+    public readonly scPoints: FieldDefinition<NumberFieldModel> = this.schema.violationFields.violationScPoints;
+    public readonly bloodAlcoholLevel: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationBloodAlcoholLevel;
 
     /** Retrieves the section number field model. */
     public getSectionNumber(): StringFieldModel {

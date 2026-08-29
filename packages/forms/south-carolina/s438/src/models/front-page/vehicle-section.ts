@@ -16,21 +16,21 @@ export interface IVehicleSectionModel extends IVehicleSection {
 
 /** Represents the model for the vehicle section of the s438 form's front page. */
 export class VehicleSectionModel extends SectionModel implements IVehicleSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
 
-    public readonly licenseNumber: FieldDefinition<StringFieldModel> = this.schema.vehicleLicenseNumberField;
-    public readonly licenseState: FieldDefinition<StringFieldModel> = this.schema.vehicleLicenseStateField;
-    public readonly make: FieldDefinition<StringFieldModel> = this.schema.vehicleMakeField;
-    public readonly year: FieldDefinition<NumberFieldModel> = this.schema.vehicleYearField;
-    public readonly auto: FieldDefinition<BooleanFieldModel> = this.schema.vehicleAutoField;
-    public readonly bicycle: FieldDefinition<BooleanFieldModel> = this.schema.vehicleBicycleField;
-    public readonly combination: FieldDefinition<BooleanFieldModel> = this.schema.vehicleCombinationField;
-    public readonly commercial: FieldDefinition<BooleanFieldModel> = this.schema.vehicleCommercialVehicleField;
-    public readonly hazardousMaterials: FieldDefinition<BooleanFieldModel> = this.schema.vehicleHazardousMaterialsField;
-    public readonly moped: FieldDefinition<BooleanFieldModel> = this.schema.vehicleMopedField;
-    public readonly motorcycle: FieldDefinition<BooleanFieldModel> = this.schema.vehicleMotorcycleField;
-    public readonly pedestrian: FieldDefinition<BooleanFieldModel> = this.schema.vehiclePedestrianField;
-    public readonly other: FieldDefinition<BooleanFieldModel> = this.schema.vehicleOtherField;
+    public readonly licenseNumber: FieldDefinition<StringFieldModel> = this.schema.vehicleFields.vehicleLicenseNumber;
+    public readonly licenseState: FieldDefinition<StringFieldModel> = this.schema.vehicleFields.vehicleLicenseState;
+    public readonly make: FieldDefinition<StringFieldModel> = this.schema.vehicleFields.vehicleMake;
+    public readonly year: FieldDefinition<NumberFieldModel> = this.schema.vehicleFields.vehicleYear;
+    public readonly auto: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleAuto;
+    public readonly bicycle: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleBicycle;
+    public readonly combination: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleCombination;
+    public readonly commercial: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleCommercialVehicle;
+    public readonly hazardousMaterials: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleHazardousMaterials;
+    public readonly moped: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleMoped;
+    public readonly motorcycle: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleMotorcycle;
+    public readonly pedestrian: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehiclePedestrian;
+    public readonly other: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleOther;
 
     /** Retrieves the license number field model. */
     public getLicenseNumber(): StringFieldModel {

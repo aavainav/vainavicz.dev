@@ -80,6 +80,7 @@ export type { IRule, Rule } from "./models/validation/rule";
 export type { IRuleViolation } from "./models/validation/rule-violation";
 
 export type { ISchema, SchemaConstructor } from "./models/schema";
+export type { FieldDescriptor } from "./models/definition-factory";
 
 export { Entity } from "./models/entity";
 export { BooleanFieldModel } from "./models/boolean-field";
@@ -106,8 +107,11 @@ export { PageDefinition } from "./models/page-definition";
 export { FormDefinition } from "./models/form-definition";
 
 export { Schema } from "./models/schema";
+export { DefinitionFactory, defineFields } from "./models/definition-factory";
 
 export { RuleCollection } from "./models/validation/rule-collection";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
+
+import "./theme/main.css";

@@ -16,27 +16,27 @@ export interface IViolatorSectionModel extends IViolatorSection {
 
 /** Represents the model for the violator section of the s438 form's front page. */
 export class ViolatorSectionModel extends SectionModel implements IViolatorSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
-    
-    public readonly firstName: FieldDefinition<StringFieldModel> = this.schema.violatorFirstNameField;
-    public readonly middleName: FieldDefinition<StringFieldModel> = this.schema.violatorMiddleNameField;
-    public readonly lastName: FieldDefinition<StringFieldModel> = this.schema.violatorLastNameField;
-    public readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.violatorStreetAddressField;
-    public readonly city: FieldDefinition<StringFieldModel> = this.schema.violatorCityField;
-    public readonly state: FieldDefinition<StringFieldModel> = this.schema.violatorStateField;
-    public readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.violatorZipCodeField;
-    public readonly driverLicenseState: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseStateField;
-    public readonly driverLicenseNumber: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseNumberField;
-    public readonly driverLicenseClass: FieldDefinition<StringFieldModel> = this.schema.violatorDriverLicenseClassField;
-    public readonly commercialDriverLicenseYes: FieldDefinition<BooleanFieldModel> = this.schema.violatorCommercialDriverLicenseYesField;
-    public readonly commercialDriverLicenseNo: FieldDefinition<BooleanFieldModel> = this.schema.violatorCommercialDriverLicenseNoField;
-    public readonly race: FieldDefinition<StringFieldModel> = this.schema.violatorRaceField;
-    public readonly sex: FieldDefinition<StringFieldModel> = this.schema.violatorSexField;
-    public readonly dateOfBirth: FieldDefinition<StringFieldModel> = this.schema.violatorDateOfBirthField;
-    public readonly height: FieldDefinition<StringFieldModel> = this.schema.violatorHeightField;
-    public readonly weight: FieldDefinition<NumberFieldModel> = this.schema.violatorWeightField;
-    public readonly hairColor: FieldDefinition<StringFieldModel> = this.schema.violatorHairColorField;
-    public readonly eyeColor: FieldDefinition<StringFieldModel> = this.schema.violatorEyeColorField;
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
+
+    public readonly firstName: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorFirstName;
+    public readonly middleName: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorMiddleName;
+    public readonly lastName: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorLastName;
+    public readonly streetAddress: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorStreetAddress;
+    public readonly city: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorCity;
+    public readonly state: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorState;
+    public readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorZipCode;
+    public readonly driverLicenseState: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorDriverLicenseState;
+    public readonly driverLicenseNumber: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorDriverLicenseNumber;
+    public readonly driverLicenseClass: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorDriverLicenseClass;
+    public readonly commercialDriverLicenseYes: FieldDefinition<BooleanFieldModel> = this.schema.violatorFields.violatorCommercialDriverLicenseYes;
+    public readonly commercialDriverLicenseNo: FieldDefinition<BooleanFieldModel> = this.schema.violatorFields.violatorCommercialDriverLicenseNo;
+    public readonly race: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorRace;
+    public readonly sex: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorSex;
+    public readonly dateOfBirth: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorDateOfBirth;
+    public readonly height: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorHeight;
+    public readonly weight: FieldDefinition<NumberFieldModel> = this.schema.violatorFields.violatorWeight;
+    public readonly hairColor: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorHairColor;
+    public readonly eyeColor: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorEyeColor;
 
     /** Retrieves the first name field model. */
     public getFirstName(): StringFieldModel {

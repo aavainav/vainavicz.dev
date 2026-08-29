@@ -21,7 +21,7 @@ export interface IFrontPageModel extends IFrontPage {
 
 /** Represents the front page of the s438 form, providing access to its sections and their dropzones. */
 export class FrontPageModel extends PageModel implements IFrontPageModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
     public readonly headerSection: SectionDefinition<HeaderSectionModel> = this.schema.headerSection;
     public readonly violatorSection: SectionDefinition<ViolatorSectionModel> = this.schema.violatorSection;
     public readonly violationSection: SectionDefinition<ViolationSectionModel> = this.schema.violationSection;

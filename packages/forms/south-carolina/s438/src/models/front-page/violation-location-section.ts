@@ -14,13 +14,13 @@ export interface IViolationLocationSectionModel extends IViolationLocationSectio
 
 /** Represents the model for the violation location section of the s438 form's front page. */
 export class ViolationLocationSectionModel extends SectionModel implements IViolationLocationSectionModel {
-    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+    private schema: S438FormSchema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
 
-    public readonly violationLocation: FieldDefinition<StringFieldModel> = this.schema.violationLocationField;
-    public readonly violationLocationCounty: FieldDefinition<StringFieldModel> = this.schema.violationLocationCountyField;
-    public readonly violationLocationLatitude: FieldDefinition<StringFieldModel> = this.schema.violationLocationLatitudeField;
-    public readonly violationLocationLongitude: FieldDefinition<StringFieldModel> = this.schema.violationLocationLongitudeField;
-    public readonly violationLocationCity: FieldDefinition<StringFieldModel> = this.schema.violationLocationCityField;
+    public readonly violationLocation: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocation;
+    public readonly violationLocationCounty: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationCounty;
+    public readonly violationLocationLatitude: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationLatitude;
+    public readonly violationLocationLongitude: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationLongitude;
+    public readonly violationLocationCity: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationCity;
 
     /** Retrieves the violation location field model. */
     public getLocation(): StringFieldModel {

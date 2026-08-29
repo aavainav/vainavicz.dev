@@ -11,5 +11,5 @@
     "references": [
         { "path": "../../common/ui" }
     ],
-    "include": ["src"]
+    "include": ["src", "types"]
 }

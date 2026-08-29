@@ -11,7 +11,7 @@ export class S438FormFactory {
     }
 
     public getPageTypes(): Map<string, PageDefinition<PageModel>> {
-        const schema = FormModel.getSchema<S438FormSchema>(S438FormSchema.symbol);
+        const schema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
 
         return new Map<string, PageDefinition<PageModel>>([
             ["front-page", schema.frontPage as PageDefinition<PageModel>],
