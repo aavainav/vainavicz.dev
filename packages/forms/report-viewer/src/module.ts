@@ -6,16 +6,18 @@ import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
-import { 
+import {
     IAlertService,
     INavigationRegistrationService,
     INavigationService,
     IReportViewerRegistrationService,
     IReportViewerRoute,
     IReportViewerService,
+    IRulesManagerFactory,
     AlertService,
     NavigationService,
     ReportViewerService,
+    RulesManagerFactory,
 } from "./services";
 
 export const IReportViewerConfiguration = createConfig<IReportViewerConfiguration>();
@@ -49,6 +51,8 @@ export class ReportViewerModule implements IModule {
         const reportViewerServiceFactory = new SingletonServiceFactory(ReportViewerService);
         registration.registerSingleton<IReportViewerService, ReportViewerService>(IReportViewerService, reportViewerServiceFactory);
         registration.registerSingleton<IReportViewerRegistrationService, ReportViewerService>(IReportViewerRegistrationService, reportViewerServiceFactory);
+
+        registration.registerSingleton<IRulesManagerFactory, RulesManagerFactory>(IRulesManagerFactory, new SingletonServiceFactory(RulesManagerFactory));
     }
 
     async configure({ config, services, next }: IModuleConfigurator): Promise<void> {

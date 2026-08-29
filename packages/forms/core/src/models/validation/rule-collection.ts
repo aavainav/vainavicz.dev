@@ -1,16 +1,23 @@
 import { Rule } from "./rule";
 
 export interface IRuleCollection {
-    readonly rules: ReadonlyArray<Rule>;
-
-    addRule(rule: Rule): RuleCollection;
-    addRuleCollection(ruleCollection: RuleCollection): RuleCollection;
-    getRules(): Array<Rule>;
+    /** Add a rule to the collection. */
+    addRule: (rule: Rule) => RuleCollection;
+    /** Adds a collection of rules to the existing rule collection. */
+    addRuleCollection: (ruleCollection: RuleCollection) => RuleCollection;
+    /** Gets the rules from the collection. */
+    getRules: () => Array<Rule>;
+    /** Validates all the rules in the collection. */
+    validate: () => void;
 }
 
-/** Represents an immutable collection of validation rules that can be managed as a group. */
+/**
+ * Represents a collection of validation rules that can be managed and validated as a group.
+ * This class provides methods to add individual rules, combine rule collections,
+ * retrieve the list of rules, and validate all rules in the collection.
+ */
 export class RuleCollection implements IRuleCollection {
-    public readonly rules: ReadonlyArray<Rule>;
+    private rules: ReadonlyArray<Rule> = [];
 
     constructor(rules: ReadonlyArray<Rule> = []) {
         this.rules = rules;
@@ -26,5 +33,11 @@ export class RuleCollection implements IRuleCollection {
 
     public getRules(): Array<Rule> {
         return [...this.rules];
+    }
+
+    public validate(): void {
+        this.rules.forEach((rule) => {
+            rule.validate(undefined);
+        });
     }
 }

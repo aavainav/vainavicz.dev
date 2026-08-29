@@ -111,5 +111,7 @@ export { DefinitionFactory, defineFields } from "./models/definition-factory";
 
 export { RuleCollection } from "./models/validation/rule-collection";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
+export type { IRulesManager } from "./services/rules-manager";
+export { RulesManager } from "./services/rules-manager";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";

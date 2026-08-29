@@ -2,6 +2,7 @@ import { IRuleViolation } from "./rule-violation";
 
 export type ViolationCollectionConstructor = new () => ViolationCollection;
 
+/** A collection of violations. */
 export interface IViolationCollection {
     readonly violations: ReadonlyArray<IRuleViolation>;
 
