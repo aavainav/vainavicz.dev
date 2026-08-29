@@ -15,17 +15,23 @@ interface IS438FormProps {
 export default function S438Form({ form, onChange }: IS438FormProps): React.JSX.Element {
     return (
         <FForm form={form}>
-            <FPageCollection pageCollection={form.getFrontPageCollection()}>
-                {(page, index) => (
-                    <FrontPage
-                        frontPage={page as FrontPageModel}
-                        onChange={(updated) => onChange?.(form.set(form.frontPage, replacePage(form.getFrontPageCollection(), index, updated)))}
-                    />
-                )}
-            </FPageCollection>
-            <FPageCollection pageCollection={form.getNoticePageCollection()}>
-                {(page) => <NoticePage noticePage={page as NoticePageModel} />}
-            </FPageCollection>
+            <FPageCollection
+                groups={[
+                    {
+                        pageCollection: form.getFrontPageCollection(),
+                        children: (page, index) => (
+                            <FrontPage
+                                frontPage={page as FrontPageModel}
+                                onChange={(updated) => onChange?.(form.set(form.frontPage, replacePage(form.getFrontPageCollection(), index, updated)))}
+                            />
+                        )
+                    },
+                    {
+                        pageCollection: form.getNoticePageCollection(),
+                        children: (page) => <NoticePage noticePage={page as NoticePageModel} />
+                    }
+                ]}
+            />
         </FForm>
     );
 }

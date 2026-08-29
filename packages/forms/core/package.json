@@ -10,7 +10,8 @@
     "scripts": {
         "build": "yarn run build-ts",
         "build-ts": "tsc -b .",
-        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "copy-css": "copyfiles -u 1 ./src/themes/*.css dist"
     },
     "dependencies": {
         "@common/ui": "1.0.0",

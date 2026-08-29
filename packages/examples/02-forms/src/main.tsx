@@ -1,7 +1,7 @@
 import { ReportViewerBootstrapper } from "@forms/report-viewer";
 import { S438CitationFormBootstrapper } from "@forms/s438";
 
-import "bootstrap/dist/css/bootstrap.css";
+import "@forms/core/theme/_main.scss";
 
 // Entry point and startup for the report viewer react app. Better place to do this?
 await ReportViewerBootstrapper.start({ 

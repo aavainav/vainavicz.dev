@@ -1,0 +1,19 @@
+@use "./variables" as v;
+
+@use "bootstrap/scss/bootstrap" with (
+    $primary: v.$primary,
+    $secondary: v.$secondary,
+    $success: v.$success,
+    $danger: v.$danger,
+    $info: v.$info,
+    $warning: v.$warning,
+    $light: v.$light,
+    $dark: v.$dark,
+    $font-family-base: v.$font-family-base
+);
+
+@use "bootstrap-icons/font/bootstrap-icons.css";
+
+@use "./components/form";
+@use "./components/form-control";
+@use "./components/page";

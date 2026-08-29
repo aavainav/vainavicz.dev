@@ -8,8 +8,5 @@
         "strictPropertyInitialization": false,
         "typeRoots": ["types"]
     },
-    "references": [
-        { "path": "../../common/ui" }
-    ],
-    "include": ["src", "types"]
+    "include": ["src"]
 }
