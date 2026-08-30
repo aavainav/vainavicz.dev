@@ -1,18 +1,21 @@
 import React from "react";
 import { CNavTab, CNavTabsContext } from "@common/ui/dist/components/nav-tab";
+import { FormModel } from "../../models/form";
 import { PageCollection } from "../../models/page-collection";
+import { PageDefinition } from "../../models/page-definition";
 import { PageModel } from "../../models/page";
 import FPage from "../page/page";
 
 interface IPageCollectionGroup {
-    /** The collection of a certain page type, e.g. If the page is the front page, then the page collection would be a list of front pages. */
-    readonly pageCollection: PageCollection;
-    /** Invoked when a page's delete button is clicked; index is local to this group's own collection. The caller decides whether/how to confirm before removing it. */
-    onDeletePage?: (index: number) => void;
+    /** The page definition identifying a certain page type, e.g. the front page; its pages are looked up on the form directly. */
+    readonly pageDefinition: PageDefinition;
     readonly children: (page: PageModel, index: number) => React.ReactNode;
 }
 
-interface IFPageCollectionProps {
+interface IFPageCollectionProps<TForm extends FormModel> {
+    readonly form: TForm;
+    /** Invoked with the updated form whenever a page is added or deleted. */
+    onChange?: (form: TForm) => void;
     /** The page collections to render as one continuous tab strip, in display order. */
     readonly groups: ReadonlyArray<IPageCollectionGroup>;
 }
@@ -23,10 +26,11 @@ interface IPageEntry {
     readonly pageIndex: number;
 }
 
-export default function FPageCollection({ groups }: IFPageCollectionProps): React.JSX.Element {
-    const entries: Array<IPageEntry> = groups.flatMap((group) =>
-        group.pageCollection.pages.map((page, pageIndex) => ({ group, page, pageIndex }))
-    );
+export default function FPageCollection<TForm extends FormModel>({ form, onChange, groups }: IFPageCollectionProps<TForm>): React.JSX.Element {
+    const entries: Array<IPageEntry> = groups.flatMap((group) => {
+        const pageCollection = form.get<PageCollection>(group.pageDefinition);
+        return pageCollection.pages.map((page, pageIndex) => ({ group, page, pageIndex }));
+    });
 
     const [activeId, setActiveId] = React.useState<string | undefined>(entries[0]?.page.id);
 
@@ -43,7 +47,13 @@ export default function FPageCollection({ groups }: IFPageCollectionProps): Reac
                 <div className="tab-content">
                     {entries.map((entry) => (
                         <CNavTab.Pane key={entry.page.id} id={entry.page.id ?? ""}>
-                            <FPage onDeletePage={() => entry.group.onDeletePage?.(entry.pageIndex)}>
+                            <FPage
+                                onAddPage={async () => {
+                                    const page = await entry.group.pageDefinition.createPage(form).initialize();
+                                    onChange?.(form.addPage(page, entry.group.pageDefinition));
+                                }}
+                                onDeletePage={() => onChange?.(form.removePage(entry.pageIndex, entry.group.pageDefinition))}
+                            >
                                 {entry.group.children(entry.page, entry.pageIndex)}
                             </FPage>
                         </CNavTab.Pane>

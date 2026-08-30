@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { createService, Singleton } from "@shrub/core";
-import { FormFactoryConstructor, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
+import { FormFactoryConstructor, FormModel, FormModelConstructor, IReportViewerData, Schema, SchemaConstructor } from "@forms/core";
 
 export const IFormCatalogService = createService<IFormCatalogService>("forms-catalog-service");
 export const IFormCatalogRegistrationService = createService<IFormCatalogRegistrationService>("forms-catalog-registration-service");
@@ -22,6 +22,9 @@ export interface IFormCatalogItem<TForm extends FormModel = FormModel, TSchema e
     readonly formFactory: FormFactoryConstructor<TForm>;
 
     readonly component: () => Promise<ComponentType<IFormComponentProps<TForm>>>;
+
+    /** Optionally populates a newly created form instance with report data resolved by the report viewer. */
+    readonly populate?: (form: TForm, data: IReportViewerData) => TForm | Promise<TForm>;
 }
 
 /** Defines a service for resolving forms registered with the form catalog. */

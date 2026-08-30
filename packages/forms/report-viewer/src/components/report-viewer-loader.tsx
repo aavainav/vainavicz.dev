@@ -1,10 +1,12 @@
 import React from "react";
+import { useParams, useSearchParams } from "react-router";
 import { useService } from "@common/react";
 import { FAsyncLoader } from "@forms/core";
 import { IFormCatalogService } from "@forms/catalog";
 
 import { IInitialForm, ReportViewer } from "./report-viewer";
 import { IFormRegistration, IReportViewerService } from "../services";
+import { loadFormReport } from "../utils/load-form-report";
 
 interface IReportViewerLoaderResult {
     readonly forms: Array<IFormRegistration>;
@@ -14,24 +16,15 @@ interface IReportViewerLoaderResult {
 export default function ReportViewerLoader(): React.JSX.Element {
     const reportViewerService = useService<IReportViewerService>(IReportViewerService);
     const formCatalogService = useService<IFormCatalogService>(IFormCatalogService);
-
-    const loadInitialForm = async (): Promise<IInitialForm | undefined> => {
-        /* const data = await reportViewerService.getInitialData();
-        if (!data) {
-            return undefined;
-        } */
-
-        const catalogItem = await formCatalogService.get("S438 Citation Form");
-        const Component = await catalogItem.component();
-        const formFactory = new catalogItem.formFactory();
-        const form = await formFactory.createForm().initialize();
-
-        return { form, formFactory, Component };
-    };
+    const params = useParams();
+    const [searchParams] = useSearchParams();
 
     return (
         <FAsyncLoader<IReportViewerLoaderResult> op={async () => {
-            const [forms, initialForm] = await Promise.all([reportViewerService.getForms(), loadInitialForm()]);
+            const [forms, initialForm] = await Promise.all([
+                reportViewerService.getForms(),
+                loadFormReport(reportViewerService, formCatalogService, { params, searchParams })
+            ]);
             return { forms, initialForm };
         }}>
             {(result) => (

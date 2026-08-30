@@ -13,6 +13,7 @@ import { RuleCollection } from "./validation/rule-collection";
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type FormType = "crash" | "citation" | "tow" | "none";
 
+/** Defines the model properties of a form. */
 export interface IForm {
     readonly name: string;
     readonly description?: string;
@@ -20,6 +21,7 @@ export interface IForm {
     readonly version: string;
 }
 
+/** Defines the model of a form. */
 export interface IFormModel extends IEntity<PageDefinition> {
     readonly name: string;
     readonly description?: string;
@@ -27,13 +29,14 @@ export interface IFormModel extends IEntity<PageDefinition> {
     readonly type: FormType;
 
     initialize(): Promise<this>;
+    addPage(page: PageModel, pageDefinition: PageDefinition): this;
+    addRuleCollection(ruleCollection: RuleCollection): this;
     get<TPage>(pageDefinition: PageDefinition): TPage;
     getFirstField<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): TField;
     getFields<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): Map<PageModel, Array<TField>>;
     getPages(): Array<PageModel>;
     getRuleCollection(): RuleCollection;
-    addPage(page: PageModel, pageDefinition: PageDefinition): this;
-    addRuleCollection(ruleCollection: RuleCollection): this;
+    removePage(index: number, pageDefinition: PageDefinition): this;
     clean(): this;
     dispose(): void;
 }
@@ -65,6 +68,11 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         }
 
         return this.set(pageDefinition, pageCollection.add(page));
+    }
+
+    public addRuleCollection(ruleCollection: RuleCollection): this {
+        // TODO: reintroduce a rules-manager service once the React app defines one; this is currently a no-op.
+        return this;
     }
 
     public get<TPage>(pageDefinition: PageDefinition): TPage {
@@ -112,13 +120,17 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         return pages;
     }
 
-    public addRuleCollection(ruleCollection: RuleCollection): this {
-        // TODO: reintroduce a rules-manager service once the React app defines one; this is currently a no-op.
-        return this;
-    }
-
     public getRuleCollection(): RuleCollection {
         throw new Error("getRuleCollection() should be implemented in subclasses.");
+    }
+
+    public removePage(index: number, pageDefinition: PageDefinition): this {
+        const pageCollection = this.get<PageCollection>(pageDefinition);
+        if (!pageCollection) {
+            throw new Error("A page collection for the specified page definition does not exist.");
+        }
+
+        return this.set(pageDefinition, pageCollection.remove(index));
     }
 
     public clean(): this {

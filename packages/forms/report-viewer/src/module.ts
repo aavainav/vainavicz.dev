@@ -8,6 +8,7 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 import { IReportViewerOptions } from "./options";
 import {
     IAlertService,
+    IFormDataProvider,
     INavigationRegistrationService,
     INavigationService,
     IReportViewerRegistrationService,
@@ -24,6 +25,8 @@ export const IReportViewerConfiguration = createConfig<IReportViewerConfiguratio
 export interface IReportViewerConfiguration {
     /** Registers a route with the report viewer. */
     registerRoute: (name: string, route: IReportViewerRoute) => void;
+    /** Registers the provider responsible for supplying report data to load, from whatever source(s) the host app defines. */
+    registerDataProvider: (provider: IFormDataProvider) => void;
 }
 
 /** Defines the report viewer module. This module handles displaying and interacting with reports. */
@@ -38,6 +41,7 @@ export class ReportViewerModule implements IModule {
         init.settings.bindToOptions<IReportViewerOptions>(IReportViewerOptions);
         init.config(IReportViewerConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
+            registerDataProvider: provider => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataProvider(provider),
         }));
     }
 

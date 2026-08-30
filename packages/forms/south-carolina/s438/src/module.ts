@@ -1,3 +1,4 @@
+import { ICitation } from "@forms/core";
 import { FormCatalogModule, IFormCatalogConfiguration } from "@forms/catalog";
 import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
@@ -43,7 +44,8 @@ export class S438CitationModule implements IModule {
             ctor: S438FormModel,
             schema: S438FormSchema,
             formFactory: S438FormFactory,
-            component: () => import("./components/").then(module => module.S438CitationForm)
+            component: () => import("./components/").then(module => module.S438CitationForm),
+            populate: (form, data) => form.populate(data as unknown as ICitation)
         });
     }
 }

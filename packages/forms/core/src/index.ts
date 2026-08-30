@@ -23,7 +23,6 @@ export { FModal } from "./components/modal";
 export { FPage } from "./components/page";
 export { FPageCollection } from "./components/page-collection";
 export { FSection } from "./components/section";
-export { FTooltip } from "./components/tooltip";
 
 export type { IAsyncOperation, IAsyncLoaderController } from "./components/async-loader";
 export type { BorderEdge, BorderEdges, BorderVisibility } from "./components/border";
@@ -49,7 +48,6 @@ export type {
 export type { IModal, IModalAction, IModalCloseAction, IModalResult, ModalSize } from "./components/modal";
 export type { IndicatorType } from "./components/loading-indicator";
 export type { StackPanelDirection } from "./components/form-stackpanel";
-export type { TooltipPlacement } from "./components/tooltip";
 
 export type { IDraggableItem, DraggableItemType } from "./models/import/draggable-item";
 export type { IPersonDropzone } from "./models/import/person-dropzone";
@@ -59,6 +57,7 @@ export type { IImportableVehicle } from "./models/import/importable-vehicle";
 
 export type { ICitation } from "./mapping/data/citation";
 export type { ICrash } from "./mapping/data/crash";
+export type { IReportViewerData } from "./mapping/data/report-data";
 
 export type { IEntity, EntityConstructor } from "./models/entity";
 export type { IFieldModel, IField } from "./models/field";
