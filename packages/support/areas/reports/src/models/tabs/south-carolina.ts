@@ -18,6 +18,7 @@ export interface ICreateSouthCarolinaTabModelOptions {
     status: ReportStatus;
 }
 
+/** Defines the model for the south carolina tab(s). */
 export interface ISouthCarolinaTabModel extends IModel<ISouthCarolinaTab>, ISouthCarolinaTab {
     formType: SouthCarolinaFormType;
     status: ReportStatus;

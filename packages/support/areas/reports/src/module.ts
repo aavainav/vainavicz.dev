@@ -16,6 +16,7 @@ import {
     IFloridaTabService,
     IIllinoisTabService,
     IOklahomaTabService,
+    IReportViewerTabService,
     IScionTabService, 
     ISouthCarolinaTabService, 
     EthosTabService,
@@ -73,15 +74,24 @@ export class ReportModule implements IModule {
 
         // Default tabs will always render in the navtabs.
         const navTabService = services.get<INavTabService>(INavTabService);
-        navTabService.registerTab(
+        navTabService.registerTabs(
             "default",
-            {
-                tab: { name: "ethos", title: "Ethos", disabled: false },
-                pane: {
-                    content: lazy(() => import("./components/tabs/ethos").then(module => ({ default: module.EthosTab }))),
-                    resolveProps: () => services.get<IEthosTabService>(IEthosTabService).createModel()
-                }
-            }
+            [
+                {
+                    tab: { name: "ethos", title: "Ethos", disabled: false },
+                    pane: {
+                        content: lazy(() => import("./components/tabs/ethos").then(module => ({ default: module.EthosTab }))),
+                        resolveProps: () => services.get<IEthosTabService>(IEthosTabService).createModel()
+                    }
+                },
+                {
+                    tab: { name: "report-viewer", title: "Report Viewer", disabled: false },
+                    pane: {
+                        content: lazy(() => import("./components/tabs/report-viewer").then(module => ({ default: module.ReportViewerTab }))),
+                        resolveProps: () => services.get<IReportViewerTabService>(IReportViewerTabService).createModel()
+                    }
+                 }
+            ]
         );
 
         navTabService.registerTab(

@@ -13,6 +13,7 @@ export interface IFloridaTabModel extends IModel<IFloridaTab>, IFloridaTab {
     getSnapshot(): IFloridaTab;
 }
 
+/** Defines the model for the florida tab. */
 export class FloridaTabModel extends Model<IFloridaTab> implements IFloridaTabModel {
     constructor(options: ICreateFloridaOptions) {
         super(options.id);

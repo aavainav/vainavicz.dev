@@ -13,6 +13,7 @@ export interface IIllinoisTabModel extends IModel<IIllinoisTab>, IIllinoisTab {
     getSnapshot(): IIllinoisTab;
 }
 
+/** Defines the model for the illinois tab. */
 export class IllinoisTabModel extends Model<IIllinoisTab> implements IIllinoisTabModel {
     constructor(options: ICreateIllinoisOptions) {
         super(options.id);

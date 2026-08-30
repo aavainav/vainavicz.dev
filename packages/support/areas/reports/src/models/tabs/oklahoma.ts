@@ -13,6 +13,7 @@ export interface IOklahomaTabModel extends IModel<IOklahomaTab>, IOklahomaTab {
     getSnapshot(): IOklahomaTab;
 }
 
+/** Defines the model for the report viewer tab. */
 export class OklahomaTabModel extends Model<IOklahomaTab> implements IOklahomaTabModel {
     constructor(options: ICreateOklahomaOptions) {
         super(options.id);

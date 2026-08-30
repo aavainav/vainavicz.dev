@@ -16,6 +16,7 @@ export interface IScionTabModel extends IModel<IScionTab>, IScionTab {
     getSnapshot(): IScionTab;
 }
 
+/** Defines the model for the scion tab. */
 export class ScionTabModel extends Model<IScionTab> implements IScionTabModel {
     public ori: string;
     public data: any;

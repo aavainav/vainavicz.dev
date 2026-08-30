@@ -55,6 +55,7 @@ export interface IEthosTabModel extends IModel<IEthosTab>, IEthosTab {
     getSnapshot(): IEthosTab;
 }
 
+/** Defines the model for the ethos tab. */
 export class EthosTabModel extends Model<IEthosTab> implements IEthosTabModel {
     public formId: number;
     public uniqueIdentifier?: string;
