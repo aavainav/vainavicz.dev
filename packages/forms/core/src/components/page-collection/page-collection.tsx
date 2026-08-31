@@ -13,11 +13,15 @@ interface IPageCollectionGroup {
 }
 
 interface IFPageCollectionProps<TForm extends FormModel> {
+    /** The form model. */
     readonly form: TForm;
-    /** Invoked with the updated form whenever a page is added or deleted. */
-    onChange?: (form: TForm) => void;
     /** The page collections to render as one continuous tab strip, in display order. */
     readonly groups: ReadonlyArray<IPageCollectionGroup>;
+    /** When true, the add/delete page affordances are not offered. */
+    readonly isReadOnly?: boolean;
+    
+    /** Invoked with the updated form whenever a page is added or deleted. */
+    onChange?: (form: TForm) => void;
 }
 
 interface IPageEntry {
@@ -26,7 +30,8 @@ interface IPageEntry {
     readonly pageIndex: number;
 }
 
-export default function FPageCollection<TForm extends FormModel>({ form, onChange, groups }: IFPageCollectionProps<TForm>): React.JSX.Element {
+/** A page collection is a group of related pages rendered together as a single continuous tab strip. Pages are numbered by position across all `groups` combined, not per group — e.g. adding a second front page numbers it "Page 2", even though front pages are their own group. */
+export default function FPageCollection<TForm extends FormModel>({ form, groups, isReadOnly, onChange }: IFPageCollectionProps<TForm>): React.JSX.Element {
     const entries: Array<IPageEntry> = groups.flatMap((group) => {
         const pageCollection = form.get<PageCollection>(group.pageDefinition);
         return pageCollection.pages.map((page, pageIndex) => ({ group, page, pageIndex }));
@@ -48,11 +53,11 @@ export default function FPageCollection<TForm extends FormModel>({ form, onChang
                     {entries.map((entry) => (
                         <CNavTab.Pane key={entry.page.id} id={entry.page.id ?? ""}>
                             <FPage
-                                onAddPage={async () => {
+                                onAddPage={isReadOnly ? undefined : async () => {
                                     const page = await entry.group.pageDefinition.createPage(form).initialize();
                                     onChange?.(form.addPage(page, entry.group.pageDefinition));
                                 }}
-                                onDeletePage={() => onChange?.(form.removePage(entry.pageIndex, entry.group.pageDefinition))}
+                                onDeletePage={isReadOnly ? undefined : () => onChange?.(form.removePage(entry.pageIndex, entry.group.pageDefinition))}
                             >
                                 {entry.group.children(entry.page, entry.pageIndex)}
                             </FPage>

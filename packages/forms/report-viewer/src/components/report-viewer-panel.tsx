@@ -7,7 +7,7 @@ import { IFormReportIdentity, IInitialForm, IReportViewerService } from "../serv
 import "@forms/core/theme/_main.scss";
 
 export interface IReportViewerPanelOptions extends IFormReportIdentity {
-    /** When true, the form is rendered without wiring up local change handling. */
+    /** When true, every field on the form is disabled and its editing affordances (add/delete page, drag-and-drop import) are not offered. */
     readonly isReadOnly?: boolean;
 }
 
@@ -24,9 +24,9 @@ interface IReportViewerPanelProps {
 }
 
 function ReportViewerForm({ initialForm, isReadOnly }: IReportViewerFormProps): React.JSX.Element {
-    const [form, setForm] = useState<FormModel>(initialForm.form);
+    const [form, setForm] = useState<FormModel>(() => isReadOnly ? initialForm.form.setReadOnly() : initialForm.form);
 
-    return <initialForm.Component form={form} onChange={isReadOnly ? undefined : setForm} />;
+    return <initialForm.Component form={form} onChange={isReadOnly ? undefined : setForm} isReadOnly={!!isReadOnly} />;
 }
 
 /** A data-driven, router-agnostic report viewer for hosts that have already resolved and mapped their own report data and just want to mount the matching catalog form. */

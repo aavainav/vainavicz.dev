@@ -6,6 +6,7 @@ interface IHeaderSectionProps {
     readonly section: HeaderSectionModel;
 }
 
+/** Defines the header section for the front page of the S438 citation form. */
 export default function HeaderSection(_props: IHeaderSectionProps): React.JSX.Element {
     return (
         <FSection>

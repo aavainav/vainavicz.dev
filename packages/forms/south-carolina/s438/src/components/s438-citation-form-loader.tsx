@@ -6,6 +6,7 @@ import { IInitialForm, IReportViewerService, ReportViewer } from "@forms/report-
 
 const CATALOG_IDENTITY = { name: "S438 Citation Form", version: "1.0" };
 
+/** Defines the S438 citation form loader. */
 export default function S438FormLoader(): React.JSX.Element {
     const reportViewerService = useService<IReportViewerService>(IReportViewerService);
     const params = useParams();

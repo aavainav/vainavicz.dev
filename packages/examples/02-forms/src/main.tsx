@@ -11,7 +11,7 @@ await WorkbenchBootstrapper.start({
     ],
     settings: {
         "report-viewer": {
-            isReadOnly: true
+            isReadOnly: false
         }
     }
 });

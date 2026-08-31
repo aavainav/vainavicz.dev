@@ -1,10 +1,10 @@
 import { IReportViewerData } from "@forms/core";
 import { createOptions } from "@shrub/core";
 
+export type { IReportViewerData } from "@forms/core";
+
 export const IReportViewerOptions = createOptions<IReportViewerOptions>("report-viewer-module-options", {
 });
-
-export type { IReportViewerData } from "@forms/core";
 
 /** Defines the options for the report viewer. */
 export interface IReportViewerOptions {

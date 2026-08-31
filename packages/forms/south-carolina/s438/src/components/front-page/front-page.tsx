@@ -16,9 +16,12 @@ import FooterSection from "./footer-section";
 interface IFrontPageProps {
     readonly frontPage: FrontPageModel;
     onChange?: (page: FrontPageModel) => void;
+    /** When true, the drag-and-drop import targets are not offered. */
+    readonly isReadOnly?: boolean;
 }
 
-export default function FrontPage({ frontPage, onChange }: IFrontPageProps): React.JSX.Element {
+/** Defines the front page of the S438 citation form. */
+export default function FrontPage({ frontPage, onChange, isReadOnly }: IFrontPageProps): React.JSX.Element {
     const violatorSection = frontPage.getViolatorSection();
     const ownerSection = frontPage.getOwnerSection();
     const vehicleSection = frontPage.getVehicleSection();
@@ -29,7 +32,7 @@ export default function FrontPage({ frontPage, onChange }: IFrontPageProps): Rea
             <FDropzone
                 dropzone={frontPage.getDropzone("front-page-violator-dropzone")}
                 type="person"
-                onDrop={(dropzone) => {
+                onDrop={isReadOnly ? undefined : (dropzone) => {
                     const updatedSection = applyDropzoneFields(violatorSection, dropzone, {
                         first_name: violatorSection.firstName,
                         middle_name: violatorSection.middleName,
@@ -48,7 +51,7 @@ export default function FrontPage({ frontPage, onChange }: IFrontPageProps): Rea
             <FDropzone
                 dropzone={frontPage.getDropzone("front-page-vehicle-dropzone")}
                 type="vehicle"
-                onDrop={(dropzone) => {
+                onDrop={isReadOnly ? undefined : (dropzone) => {
                     const updatedSection = applyDropzoneFields(vehicleSection, dropzone, {
                         make: vehicleSection.make,
                         year: vehicleSection.year
@@ -61,7 +64,7 @@ export default function FrontPage({ frontPage, onChange }: IFrontPageProps): Rea
             <FDropzone
                 dropzone={frontPage.getDropzone("front-page-owner-dropzone")}
                 type="person"
-                onDrop={(dropzone) => {
+                onDrop={isReadOnly ? undefined : (dropzone) => {
                     const updatedSection = applyDropzoneFields(ownerSection, dropzone, {
                         first_name: ownerSection.firstName,
                         middle_name: ownerSection.middleName,

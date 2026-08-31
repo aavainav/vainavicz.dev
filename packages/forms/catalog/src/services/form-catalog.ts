@@ -7,7 +7,10 @@ export const IFormCatalogRegistrationService = createService<IFormCatalogRegistr
 
 /** Defines the props required by a form catalog item's rendering component. */
 export interface IFormComponentProps<TForm extends FormModel = FormModel> {
+    /** The form model to pass into the form component. */
     readonly form: TForm;
+    /** When true, the form's editing affordances (add/delete page, drag-and-drop import) should not be offered; individual fields report their own disabled state via `FieldModel.isEnabled`. */
+    readonly isReadOnly: boolean;
     onChange?: (form: TForm) => void;
 }
 
@@ -17,10 +20,14 @@ export interface IFormCatalogItem<TForm extends FormModel = FormModel, TSchema e
     readonly description: string;
     readonly version: string;
 
+    /** The form model constructor used to create and build the initial model. */
     readonly ctor: FormModelConstructor<TForm>;
+    /** The form schema. Used to define the form model structure. */
     readonly schema: SchemaConstructor<TSchema>;
+    /** The form factory. This is used to create the new form model and any additional pages. */
     readonly formFactory: FormFactoryConstructor<TForm>;
 
+    /** The main form component to render the form in the ui. */
     readonly component: () => Promise<ComponentType<IFormComponentProps<TForm>>>;
 
     /** Optionally populates a newly created form instance with report data resolved by the report viewer. */

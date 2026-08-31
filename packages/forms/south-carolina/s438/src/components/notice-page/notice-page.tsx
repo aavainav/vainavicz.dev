@@ -5,6 +5,7 @@ interface INoticePageProps {
     readonly noticePage: NoticePageModel;
 }
 
+/** Defines the notice page of the S438 citation form. */
 export default function NoticePage(_props: INoticePageProps): React.JSX.Element {
     return (
         <div>

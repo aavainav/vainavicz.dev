@@ -23,21 +23,38 @@ export interface IForm {
 
 /** Defines the model of a form. */
 export interface IFormModel extends IEntity<PageDefinition> {
+    /** The display name of the form. */
     readonly name: string;
+    /** A human-readable description of the form. */
     readonly description?: string;
+    /** The version of the form definition. */
     readonly version: string;
+    /** The type of the form. */
     readonly type: FormType;
 
+    /** Creates and initializes a page for each child page definition, adding it to the form. */
     initialize(): Promise<this>;
+    /** Adds a page to the page collection for the specified page definition. */
     addPage(page: PageModel, pageDefinition: PageDefinition): this;
+    /** Adds a rule collection used to validate the form. */
     addRuleCollection(ruleCollection: RuleCollection): this;
+    /** Gets the child entity registered for the specified page definition. */
     get<TPage>(pageDefinition: PageDefinition): TPage;
+    /** Gets the first field across all pages that matches the specified field definition. */
     getFirstField<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): TField;
+    /** Gets every field matching the specified field definition, grouped by the page it belongs to. */
     getFields<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): Map<PageModel, Array<TField>>;
+    /** Gets every page on the form, across all page definitions. */
     getPages(): Array<PageModel>;
+    /** Gets the rule collection used to validate the form. */
     getRuleCollection(): RuleCollection;
+    /** Removes the page at the specified index from the page collection for the specified page definition. */
     removePage(index: number, pageDefinition: PageDefinition): this;
+    /** Disables every field on the form, so it renders read-only. */
+    setReadOnly(): this;
+    /** Marks every field on the form as not dirty. */
     clean(): this;
+    /** Releases resources held by the form model, such as registered schemas and definitions. */
     dispose(): void;
 }
 
@@ -131,6 +148,37 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         }
 
         return this.set(pageDefinition, pageCollection.remove(index));
+    }
+
+    public setReadOnly(): this {
+        let form = this;
+
+        form.getChildDefinitions().forEach(pageDefinition => {
+            const pageCollection = form.get<PageCollection>(pageDefinition);
+
+            const pages = pageCollection.getPages<PageModel>().map(page => {
+                let updatedPage = page;
+
+                pageDefinition.children.forEach(sectionDefinition => {
+                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
+
+                    sectionDefinition.children.forEach(fieldDefinition => {
+                        if (fieldDefinition instanceof FieldDefinition) {
+                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
+                            section = section.set(fieldDefinition, field.setIsEnabled(false));
+                        }
+                    });
+
+                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
+                });
+
+                return updatedPage;
+            });
+
+            form = form.set(pageDefinition, new PageCollection(pages));
+        });
+
+        return form;
     }
 
     public clean(): this {

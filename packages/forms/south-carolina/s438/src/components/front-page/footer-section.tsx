@@ -9,6 +9,7 @@ interface IFooterSectionProps {
 
 const smallTextStyle: React.CSSProperties = { fontSize: "0.65rem" };
 
+/** Defines the footer section for the front page of the S438 citation form. */
 export default function FooterSection({ section, onChange }: IFooterSectionProps): React.JSX.Element {
     const ticketNumber = section.getTicketNumber();
 
