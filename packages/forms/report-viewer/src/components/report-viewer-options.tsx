@@ -9,7 +9,7 @@ interface IFormViewerOptionsProps<TForm extends FormModel> {
     onAddPage?: (pageDefinition: PageDefinition<PageModel>) => void;
 }
 
-export default function ReportViewerOptions<TForm extends FormModel>({ form, formFactory, onAddPage }: IFormViewerOptionsProps<TForm>): React.JSX.Element {
+export default function ReportViewerOptions<TForm extends FormModel>({ form }: IFormViewerOptionsProps<TForm>): React.JSX.Element {
     return (
         <div id="report-viewer-options" className="d-flex position-fixed bottom-0 end-0 m-4">
             <ValidateOption form={form} />

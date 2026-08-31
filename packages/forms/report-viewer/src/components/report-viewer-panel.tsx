@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { useService } from "@common/react";
-import { IFormCatalogService } from "@forms/catalog";
 import { FAsyncLoader, FormModel, IReportViewerData } from "@forms/core";
 
-import { IInitialForm } from "./report-viewer";
-import { IFormReportIdentity, loadForm } from "../utils";
+import { IFormReportIdentity, IInitialForm, IReportViewerService } from "../services";
 
 import "@forms/core/theme/_main.scss";
 
@@ -21,10 +19,10 @@ interface IReportViewerPanelProps {
 
 /** A data-driven, router-agnostic report viewer for hosts that have already resolved and mapped their own report data and just want to mount the matching catalog form. */
 export default function ReportViewerPanel({ data, options }: IReportViewerPanelProps): React.JSX.Element {
-    const formCatalogService = useService<IFormCatalogService>(IFormCatalogService);
+    const reportViewerService = useService<IReportViewerService>(IReportViewerService);
 
     return (
-        <FAsyncLoader<IInitialForm | undefined> op={() => loadForm(formCatalogService, data, options)}>
+        <FAsyncLoader<IInitialForm | undefined> op={() => reportViewerService.loadForm(data, options)}>
             {(initialForm) => initialForm && <ReportViewerForm initialForm={initialForm} readOnly={options?.readOnly} />}
         </FAsyncLoader>
     );
