@@ -10,4 +10,6 @@ export type { IReportViewerData } from "@forms/core";
 export interface IReportViewerOptions {
     /** Optional report data to load and render at startup, resolved against the form catalog by name and version. */
     readonly data?: IReportViewerData;
+    /** When true, forms are rendered read-only by default unless a panel explicitly overrides it. */
+    readonly isReadOnly?: boolean;
 }

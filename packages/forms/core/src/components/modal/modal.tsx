@@ -106,7 +106,6 @@ const FModal = forwardRef<IModal, React.PropsWithChildren<IFModalProps>>(functio
         if (show) {
             showModal();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const invokeAction = async (action: IModalAction | IModalCloseAction): Promise<void> => {

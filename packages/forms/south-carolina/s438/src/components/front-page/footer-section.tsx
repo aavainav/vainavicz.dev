@@ -33,7 +33,7 @@ export default function FooterSection({ section, onChange }: IFooterSectionProps
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <FFieldControl label={ticketNumber.label} labelFor={ticketNumber.id} borderEdges={["left", "top"]}>
-                    <FFieldInput id={ticketNumber.id} value={ticketNumber.getValue()} disabled={!ticketNumber.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.ticketNumber, ticketNumber.setValue(value)))} />
+                        <FFieldInput id={ticketNumber.id} value={ticketNumber.getValue()} disabled={!ticketNumber.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.ticketNumber, ticketNumber.setValue(value)))} />
                     </FFieldControl>
                 </div>
             </FFormStackPanel>

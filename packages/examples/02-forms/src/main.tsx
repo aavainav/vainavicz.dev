@@ -9,5 +9,9 @@ await WorkbenchBootstrapper.start({
         ExampleDataBootstrapper,
         S438CitationFormBootstrapper
     ],
-    settings: {}
+    settings: {
+        "report-viewer": {
+            isReadOnly: true
+        }
+    }
 });

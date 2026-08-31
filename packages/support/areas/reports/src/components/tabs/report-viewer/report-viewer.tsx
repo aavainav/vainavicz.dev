@@ -27,7 +27,7 @@ export default function ReportViewerTab({ success, errors }: IReportViewerTabPro
                         <CAlert key={index} type="danger">{error.message}</CAlert>
                     ))
                 ) : (
-                    <ReportViewerPanel data={reportViewerTabService.model.data} options={{ readOnly: true }} />
+                    <ReportViewerPanel data={reportViewerTabService.model.data} options={{ isReadOnly: true }} />
                 )}
             </CPageContent>
         </CPage>

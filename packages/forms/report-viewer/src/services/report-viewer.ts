@@ -37,6 +37,8 @@ export interface IFormDataProvider {
 }
 
 export interface IReportViewerService {
+    /** Gets whether forms should render read-only by default, from the module options/settings. */
+    readonly isReadOnly: boolean;
     /** Gets the forms registered with this report viewer. */
     getForms: () => Promise<Array<IFormRegistration>>;
     /** Gets the report data to load for the given context, from the registered data provider if one exists, otherwise falling back to the static data supplied via module options/settings. */
@@ -76,6 +78,10 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
 
     get forms(): Array<IFormRegistration> {
         return Array.from(this._forms.values());
+    }
+
+    get isReadOnly(): boolean {
+        return this.options.isReadOnly ?? false;
     }
 
     async getForms(): Promise<Array<IFormRegistration>> {
