@@ -12,6 +12,7 @@ import { FormConfigurationPreview } from "./configuration";
 import { IFormConfiguration } from "../models";
 import { IFormConfigurationService } from "../services";
 
+/** Defines the component that displays a collection of form configurations for the logged in user. */
 export default function FormConfigurations(): React.JSX.Element {
     const formConfigurationService = useService<IFormConfigurationService>(IFormConfigurationService);
 

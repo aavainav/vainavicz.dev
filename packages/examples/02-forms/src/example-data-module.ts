@@ -1,6 +1,7 @@
 import { IModule, IModuleConfigurator } from "@shrub/core";
 import { IReportViewerData } from "@forms/core";
-import { IModuleBootstrapper, IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
+import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
+import { IModuleBootstrapper } from "@forms/workbench";
 
 import { mockCitations } from "./mock-citation-data";
 

@@ -1,6 +1,7 @@
 import { AgencyBootstrapper } from "@areas/agencies";
 import { CodeListBootstrapper } from "@areas/code-lists";
 import { FormConfigurationBootstrapper } from "@areas/form-configurations";
+import { S438CitationFormBootstrapper } from "@forms/s438";
 import { LoginBootstrapper } from "@support/login";
 import { LogoutBootstrapper } from "@support/logout";
 import { OverviewBootstrapper } from "@areas/overview";
@@ -23,6 +24,7 @@ await WorkbenchBootstrapper.start({
         OverviewBootstrapper,
         QueueBootstrapper,
         ReportBootstrapper,
+        S438CitationFormBootstrapper,
         TicketNumberBootstrapper,
         UserBootstrapper
     ], 

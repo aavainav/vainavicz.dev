@@ -1,11 +1,11 @@
 {
-    "name": "01-workbench",
+    "name": "01-support",
     "private": true,
     "version": "1.0.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build-workbench": "tsc -b && vite build",
+        "build-support": "tsc -b && vite build",
         "preview": "vite preview"
     },
     "dependencies": {
@@ -19,6 +19,7 @@
         "@areas/users": "1.0.0",
         "@common/react": "1.0.0",
         "@common/ui": "1.0.0",
+        "@forms/s438": "1.0.0",
         "@support/login": "1.0.0",
         "@support/logout": "1.0.0",
         "@support/workbench": "1.0.0",

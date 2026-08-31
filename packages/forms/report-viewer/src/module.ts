@@ -1,8 +1,4 @@
-import { createElement, StrictMode } from "react";
-import { RouterProvider } from "react-router";
-
-import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
-import { IReactRouterService, ReactRouterModule } from "@common/react-router";
+import { ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
@@ -33,7 +29,6 @@ export interface IReportViewerConfiguration {
 export class ReportViewerModule implements IModule {
     readonly name = "report-viewer";
     readonly dependencies = [
-        ReactModule,
         ReactRouterModule
     ];
 
@@ -59,35 +54,17 @@ export class ReportViewerModule implements IModule {
         registration.registerSingleton<IRulesManagerFactory, RulesManagerFactory>(IRulesManagerFactory, new SingletonServiceFactory(RulesManagerFactory));
     }
 
-    async configure({ config, services, next }: IModuleConfigurator): Promise<void> {
-        const routerService = services.get<IReactRouterService>(IReactRouterService);
-
+    async configure({ services, next }: IModuleConfigurator): Promise<void> {
         // We need to initialize the top level report viewer route so that the modules can register their child routes.
         const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
-        registration.registerRoute({ 
+        registration.registerRoute({
             id: "report-viewer",
             path: "/",
             lazy: () => import("./components/").then(module => ({ Component: module.ReportViewerLoader })) });
 
         registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/").then(module => ({ Component: module.NotFound })) });
 
-        // allow other modules the ability to configure the report viewer before attempting to render.
+        // allow other modules the ability to configure the report viewer before the host renders.
         await next();
-
-        // We want to create the router instance after modules have had time to register their routes with the report viewer.
-        // This is because when initializing the react router, the router expects a non-empty array of routes, so we can't
-        // just initialize a router object with an empty array and then patch them. We will just gather all the routes first 
-        // and then set them during creation.
-        routerService.createRouter();
-
-        // Programmatically wrap the report viewer app component with the following two elements:
-        // 1. <ServicesContext.Provider> - This context allows for the services to be injected into the report viewer. 
-        // 2. <RouterProvider> - The router needs to wrap <report viewer> component, but also be a child of <ServicesContext.Provider>. It needs to be a child of 
-        // <ServicesContext.Provider> so that services can be used with routing as well.
-        const router = createElement(RouterProvider, { router: routerService.router });
-        const servicesProvider = createElement(ServicesContext.Provider, { value: services }, router);
-        const app = createElement(StrictMode, undefined, servicesProvider);
-
-        config.get<IReactConfiguration>(IReactConfiguration).render(app);
     }
 }

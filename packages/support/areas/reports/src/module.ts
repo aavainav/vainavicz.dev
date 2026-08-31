@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { FormCatalogModule } from "@forms/catalog";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { 
@@ -23,13 +24,14 @@ import {
     FloridaTabService,
     IllinoisTabService,
     OklahomaTabService,
+    ReportViewerTabService,
     ScionTabService,
     SouthCarolinaTabService
 } from "./services/tabs";
 
 export class ReportModule implements IModule {
     readonly name = "report";
-    readonly dependencies = [WorkbenchModule];
+    readonly dependencies = [WorkbenchModule, FormCatalogModule];
 
     initialize({ settings }: IModuleInitializer): void {
         //settings.bindToOptions(IReportOptions);
@@ -45,6 +47,7 @@ export class ReportModule implements IModule {
         registration.register<IFloridaTabService, FloridaTabService>(IFloridaTabService, FloridaTabService);
         registration.register<IIllinoisTabService, IllinoisTabService>(IIllinoisTabService, IllinoisTabService);
         registration.register<IOklahomaTabService, OklahomaTabService>(IOklahomaTabService, OklahomaTabService);
+        registration.register<IReportViewerTabService, ReportViewerTabService>(IReportViewerTabService, ReportViewerTabService);
         registration.register<IScionTabService, ScionTabService>(IScionTabService, ScionTabService);
         registration.register<ISouthCarolinaTabService, SouthCarolinaTabService>(ISouthCarolinaTabService, SouthCarolinaTabService);
     }
