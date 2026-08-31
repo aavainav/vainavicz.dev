@@ -150,7 +150,7 @@ export class EthosTabService implements IEthosTabService {
         }
 
         // Gets the collection of unique identifiers from the parsed results. We need to use this collection of unique identifiers to fetch the companion report data.
-        const uniqueIdentifiers = parsed.data.data.uniqueIdentifiers;
+        const uniqueIdentifiers = parsed.data.uniqueIdentifiers;
 
         const outcomes = await Promise.all(
             uniqueIdentifiers.map(async (uniqueIdentifier): Promise<ILoadCompanionResult> => {

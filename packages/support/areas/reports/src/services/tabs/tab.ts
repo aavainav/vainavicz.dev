@@ -1,5 +1,6 @@
 import { IModel } from "@common/model";
 
+/** Defines the error level for the tab error. */
 export enum ErrorLevel {
     info = "info",
     warning = "warning",

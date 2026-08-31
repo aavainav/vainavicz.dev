@@ -138,7 +138,8 @@ export const schema = zod.object({
     locationState: nameValuePairSchema,
     locationStreetAddress: zod.string().optional(),
     locationStreetNumber: zod.string(),
-    masterRecordNumber: zod.string(),
+    // TODO: Hopefully this can not br optional in the future.
+    masterRecordNumber: zod.string().optional(),
     miscellaneousArrestAsResultOfCollision: zod.boolean(),
     moped: zod.boolean(),
     motorcycle: zod.boolean(),

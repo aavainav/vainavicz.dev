@@ -1,17 +1,17 @@
 import * as zod from "zod";
 import { createValidation, IModel, IModelValidation, Model } from "@common/model";
-import { FormModel } from "@forms/core";
+import { IReportViewerData } from "@forms/core";
 
 /** Defines the properties of the report viewer tab. */
 export interface IReportViewerTab {
     readonly id: string;
-    /** The form model of the report viewer. This form model is used to initialize and populate data in the report viewer. */
-    readonly form: FormModel;
+    /** The report data mapped for the report viewer to load and render. */
+    readonly data: IReportViewerData;
 }
 
 export interface ICreateReportViewerOptions {
     id?: string;
-    form: FormModel;
+    data: IReportViewerData;
 }
 
 export interface IReportViewerTabModel extends IModel<IReportViewerTab>, IReportViewerTab {
@@ -20,18 +20,18 @@ export interface IReportViewerTabModel extends IModel<IReportViewerTab>, IReport
 
 /** Defines the model for the report viewer tab. */
 export class ReportViewerTabModel extends Model<IReportViewerTab> implements IReportViewerTabModel {
-    public form: FormModel;
+    public data: IReportViewerData;
 
     constructor(options: ICreateReportViewerOptions) {
         super(options.id);
 
-        this.form = options.form;
+        this.data = options.data;
     }
 
     public getSnapshot(): IReportViewerTab {
         return {
             id: this.id,
-            form: this.form
+            data: this.data
         };
     }
 
@@ -39,7 +39,7 @@ export class ReportViewerTabModel extends Model<IReportViewerTab> implements IRe
     static create(options: ICreateReportViewerOptions): ReportViewerTabModel {
         return new ReportViewerTabModel({
             id: options.id ?? crypto.randomUUID(),
-            form: options.form
+            data: options.data
         });
     }
 

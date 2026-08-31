@@ -1,40 +1,37 @@
-import React from "react";
+import React, { useState } from "react";
 import { useService } from "@common/react";
 import { IFormCatalogService } from "@forms/catalog";
-import { FAsyncLoader } from "@forms/core";
+import { FAsyncLoader, FormModel, IReportViewerData } from "@forms/core";
 
-import { IInitialForm, ReportViewer } from "./report-viewer";
-import { IFormDataContext, IFormRegistration, IReportViewerService } from "../services";
-import { IFormReportIdentity, loadFormReport } from "../utils";
+import { IInitialForm } from "./report-viewer";
+import { IFormReportIdentity, loadForm } from "../utils";
 
-interface IReportViewerPanelResult {
-    readonly forms: Array<IFormRegistration>;
-    readonly initialForm?: IInitialForm;
+import "@forms/core/theme/_main.scss";
+
+export interface IReportViewerPanelOptions extends IFormReportIdentity {
+    /** When true, the form is rendered without wiring up local change handling. */
+    readonly readOnly?: boolean;
 }
 
 interface IReportViewerPanelProps {
-    /** The data context used to resolve which report to load, supplied directly by the host instead of being read from a router. */
-    readonly context: IFormDataContext;
-    /** Identifies a specific catalog form to load, for hosts that already know which form to render rather than resolving it from the loaded data. */
-    readonly identity?: IFormReportIdentity;
+    /** Report data the host has already resolved and mapped into the shape the target catalog form expects. */
+    readonly data: IReportViewerData | undefined;
+    readonly options?: IReportViewerPanelOptions;
 }
 
-/** A controlled, router-agnostic counterpart to `ReportViewerLoader` for hosts that resolve their own data context and want to embed the report viewer without adopting its router. */
-export default function ReportViewerPanel({ context, identity }: IReportViewerPanelProps): React.JSX.Element {
-    const reportViewerService = useService<IReportViewerService>(IReportViewerService);
+/** A data-driven, router-agnostic report viewer for hosts that have already resolved and mapped their own report data and just want to mount the matching catalog form. */
+export default function ReportViewerPanel({ data, options }: IReportViewerPanelProps): React.JSX.Element {
     const formCatalogService = useService<IFormCatalogService>(IFormCatalogService);
 
     return (
-        <FAsyncLoader<IReportViewerPanelResult> op={async () => {
-            const [forms, initialForm] = await Promise.all([
-                reportViewerService.getForms(),
-                loadFormReport(reportViewerService, formCatalogService, context, identity)
-            ]);
-            return { forms, initialForm };
-        }}>
-            {(result) => (
-                <ReportViewer forms={result.forms} initialForm={result.initialForm} />
-            )}
+        <FAsyncLoader<IInitialForm | undefined> op={() => loadForm(formCatalogService, data, options)}>
+            {(initialForm) => initialForm && <ReportViewerForm initialForm={initialForm} readOnly={options?.readOnly} />}
         </FAsyncLoader>
     );
+}
+
+function ReportViewerForm({ initialForm, readOnly }: { initialForm: IInitialForm; readOnly?: boolean }): React.JSX.Element {
+    const [form, setForm] = useState<FormModel>(initialForm.form);
+
+    return <initialForm.Component form={form} onChange={readOnly ? undefined : setForm} />;
 }

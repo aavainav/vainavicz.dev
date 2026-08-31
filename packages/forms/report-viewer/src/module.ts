@@ -1,4 +1,5 @@
 import { ReactRouterModule } from "@common/react-router";
+import { FormCatalogModule } from "@forms/catalog";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
@@ -29,7 +30,8 @@ export interface IReportViewerConfiguration {
 export class ReportViewerModule implements IModule {
     readonly name = "report-viewer";
     readonly dependencies = [
-        ReactRouterModule
+        ReactRouterModule,
+        FormCatalogModule
     ];
 
     initialize(init: IModuleInitializer): void {

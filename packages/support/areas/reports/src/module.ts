@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import { IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
-import { FormCatalogModule } from "@forms/catalog";
+import { ReportViewerModule } from "@forms/report-viewer";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@support/workbench";
 
 import { 
@@ -31,7 +31,7 @@ import {
 
 export class ReportModule implements IModule {
     readonly name = "report";
-    readonly dependencies = [WorkbenchModule, FormCatalogModule];
+    readonly dependencies = [WorkbenchModule, ReportViewerModule];
 
     initialize({ settings }: IModuleInitializer): void {
         //settings.bindToOptions(IReportOptions);

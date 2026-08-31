@@ -61,7 +61,21 @@ export class ScionTabService implements IScionTabService {
             };
         }
 
-        const extractResponse = await this.scionClientService.extract(parseResult.data.data.masterRecordNumber);
+        const masterRecordNumber = parseResult.data.data.masterRecordNumber;
+        if (!masterRecordNumber) {
+            return { 
+                success: false,
+                errors: [
+                    {
+                        title: "Master Record Number",
+                        message: "The master record number was not set for the current report.",
+                        errorLevel: ErrorLevel.error
+                    }
+                ] 
+            };
+        }
+
+        const extractResponse = await this.scionClientService.extract(masterRecordNumber);
 
         if (!extractResponse.success && extractResponse.error) {
             return { 
