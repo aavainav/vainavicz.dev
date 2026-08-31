@@ -5,6 +5,7 @@ import { PageModel } from "../page";
 import { IImportablePerson, schema as ImportablePersonSchema } from "./importable-person";
 import { IImportableVehicle, schema as ImportableVehicleSchema } from "./importable-vehicle";
 
+/** Marker interface implemented by the dropzone helper. */
 export interface IDropzoneHelper {
 }
 

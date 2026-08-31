@@ -3,16 +3,24 @@ import { withChanges } from "../utils/clone";
 export type FieldModelConstructor<T> = new (field: IField) => T;
 export type TValueType = string | number | boolean | string[] | number[] | boolean[];
 
+/** Describes the raw shape of a field, as provided to a `FieldModel` constructor. */
 export interface IField {
+    /** The unique identifier of the field. */
     readonly id?: string;
+    /** The display label for the field. */
     readonly label: string;
+    /** The name of the field. */
     readonly name: string;
+    /** The current value of the field. */
     readonly value: TValueType;
 
+    /** Whether the field is enabled for editing. */
     readonly isEnabled?: boolean;
+    /** Whether the field's value has been changed from its default. */
     readonly isDirty?: boolean;
 }
 
+/** Defines the model of a form field. */
 export interface IFieldModel<T extends TValueType> extends IField {
     readonly id?: string;
     readonly label: string;
@@ -22,13 +30,21 @@ export interface IFieldModel<T extends TValueType> extends IField {
     readonly isEnabled?: boolean;
     readonly isDirty?: boolean;
 
+    /** Returns whether the field's value has been changed from its default. */
     getIsDirty(): boolean;
+    /** Returns whether the field's value is empty. */
     getIsEmpty(): boolean;
+    /** Returns whether the field is enabled for editing. */
     getIsEnabled(): boolean;
+    /** Returns the field's current value. */
     getValue(): T;
+    /** Returns a new field with its value reset to the type's default. */
     setDefaultValue(): this;
+    /** Returns a new field with the given dirty state. */
     setIsDirty(isDirty: boolean): this;
+    /** Returns a new field with the given enabled state. */
     setIsEnabled(isEnabled: boolean): this;
+    /** Returns a new field with the given value. */
     setValue(value: T): this;
 }
 

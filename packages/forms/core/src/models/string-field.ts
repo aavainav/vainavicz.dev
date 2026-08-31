@@ -2,6 +2,7 @@ import { FieldModel, IField } from "./field";
 
 type StringValueType = string | string[];
 
+/** Defines the model of a string field in a form. */
 export interface IStringField extends IField {
     readonly value: StringValueType;
 }

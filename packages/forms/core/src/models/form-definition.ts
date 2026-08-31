@@ -10,8 +10,11 @@ export type FormDefinitionConstructor<
     ctor: FormModelConstructor<TForm>
 ) => TDefinition;
 
+/** Defines the definition of a form. */
 export interface IFormDefinition extends IDefinition {
+    /** Registers a page definition as a child of this form. */
     registerPage(pageDefinition: IPageDefinition): void;
+    /** Not supported for form definitions; use the `FormModel` constructor directly instead. */
     createNew(): FormModel;
 }
 

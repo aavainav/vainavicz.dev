@@ -1,11 +1,17 @@
 import { IEntity } from "./entity";
 
+/** Describes a hierarchical entity definition with a unique identifier and an optional parent-child relationship. */
 export interface IDefinition {
+    /** The unique identifier of the definition. */
     readonly id: string;
+    /** The name of the definition. */
     readonly name: string;
+    /** The entity type that values conforming to this definition resolve to. */
     readonly valueType: IEntity<Definition>;
+    /** The parent definition, if any. */
     readonly parent?: IDefinition;
 
+    /** The child definitions declared beneath this definition. */
     readonly children: ReadonlyArray<IDefinition>;
 }
 

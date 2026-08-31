@@ -3,15 +3,23 @@ import { withChanges } from "../utils/clone";
 
 export type EntityConstructor<TChildDefinition extends Definition> = new (id?: string, revision?: number, definition?: Definition) => Entity<TChildDefinition>;
 
+/** Represents an entity defined by a specific definition type. */
 export interface IEntity<TChildDefinition extends Definition> {
+    /** The unique identifier of the entity. */
     readonly id?: string;
+    /** The revision number of the entity. */
     readonly revision?: number;
 
+    /** The definition that describes this entity's shape. */
     readonly definition: Definition;
 
+    /** Returns the entity's definition cast to the requested type. */
     getDefinition<TDefinition>(): TDefinition;
+    /** Returns the child definitions declared by this entity's definition. */
     getChildDefinitions(): TChildDefinition[];
+    /** Returns the child definition with the given name, throwing if none is found. */
     getDefinitionByName(name: string): Definition;
+    /** Returns a new entity with the value set for the given child definition. */
     set<TValue>(definition: TChildDefinition, value: TValue): this;
 };
 

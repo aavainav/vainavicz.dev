@@ -12,13 +12,21 @@ export const schema = z.object({
 
 export type ImportablePerson = z.infer<typeof schema>;
 
+/** Describes a person's data as it arrives from an import source. */
 export interface IImportablePerson {
+    /** The person's first name. */
     readonly firstName: string;
+    /** The person's middle name. */
     readonly middleName?: string;
+    /** The person's last name. */
     readonly lastName: string;
+    /** The person's street address. */
     readonly address?: string;
+    /** The person's city. */
     readonly city?: string;
+    /** The person's state. */
     readonly state?: string;
+    /** The person's zip code. */
     readonly zipCode?: string;
 }
 

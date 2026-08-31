@@ -12,6 +12,7 @@ export enum VehicleDropzoneFields {
     year = "year",
 }
 
+/** Defines a dropzone for handling importable vehicle data. */
 export interface IVehicleDropzone extends IDropzone<IImportableVehicle> {
 }
 

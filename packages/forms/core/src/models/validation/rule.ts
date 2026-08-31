@@ -1,10 +1,15 @@
 import { IRuleViolation, RuleViolationSeverity } from "./rule-violation";
 
+/** Defines a validation rule that can be used to validate a value. */
 export interface IRule {
+    /** The name of the rule. */
     readonly name: string;
+    /** The message reported when the rule is violated. */
     readonly message: string;
+    /** The severity reported when the rule is violated. */
     readonly severity: RuleViolationSeverity;
 
+    /** Validates the given value, returning any resulting violations. */
     validate(value: any): Array<IRuleViolation>;
 }
 

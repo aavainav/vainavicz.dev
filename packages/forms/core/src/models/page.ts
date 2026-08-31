@@ -9,20 +9,32 @@ import { Dropzone } from "./import/dropzone";
 
 export type PageModelConstructor<T extends PageModel> = new () => T;
 
+/** Describes the raw shape of a page. */
 export interface IPage extends IEntity<Definition> {
+    /** The name of the page. */
     readonly name: string;
+    /** A human-readable description of the page. */
     readonly description?: string;
 
+    /** The dropzones registered on this page, keyed by name. */
     readonly dropzones: ReadonlyMap<string, Dropzone>;
 }
 
+/** Defines the model of a page. */
 export interface IPageModel extends IPage {
+    /** Creates and initializes the page's sections. */
     initialize(): Promise<this>;
+    /** Gets the child entity registered for the specified section definition. */
     get<TSection>(sectionDefinition: SectionDefinition): TSection;
+    /** Gets the dropzone registered under the specified id. */
     getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone;
+    /** Gets every dropzone registered on the page. */
     getDropzones(): Array<Dropzone>;
+    /** Gets every field on the page that matches the specified field definition. */
     getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField>;
+    /** Returns a new page with the dropzone registered under the specified id. */
     setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): this;
+    /** Returns a new page with the given name. */
     setName(name: string): this;
 }
 

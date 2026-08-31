@@ -1,11 +1,16 @@
 import { IForm, FormModel, FormType } from "./form";
 import { ICrash } from "../mapping/data/crash";
 
+/** Defines the crash form. */
 export interface ICrashForm extends IForm {
+    /** Gets the mapped crash data. */
     getCrashData(): ICrash;
 
+    /** Sets the crash number. */
     setCrashNumber(): void;
+    /** Sets the date of the crash. */
     setDateOfCrash(): void;
+    /** Sets the time of the crash. */
     setTimeOfCrash(): void;
 }
 

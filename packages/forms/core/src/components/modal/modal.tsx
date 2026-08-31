@@ -1,7 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
+import { buildClasses } from "../../utils/class-names";
 
-export type ModalSize = "sm" | "lg" | "xl";
+export type FModalSize = "sm" | "lg" | "xl";
 
 /** Defines public functions for the modal component. */
 export interface IModal {
@@ -29,7 +29,7 @@ export interface IModalResult {
 
 interface IFModalProps {
     readonly title?: string;
-    readonly size?: ModalSize;
+    readonly size?: FModalSize;
     readonly fullScreen?: boolean;
     readonly show?: boolean;
     readonly backdrop?: boolean;

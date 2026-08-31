@@ -6,9 +6,13 @@ import { PageModel, PageModelConstructor } from "./page";
 import { PageCollection } from "./page-collection";
 import { ISectionDefinition } from "./section-definition";
 
+/** Defines the definition of a page within a form. */
 export interface IPageDefinition extends IDefinition {
+    /** Registers a section definition as a child of this page. */
     registerSection(sectionDefinition: ISectionDefinition): void;
+    /** Creates a new, empty page collection for this definition. */
     createNew(): PageCollection;
+    /** Creates a new page model instance from this definition. */
     createPage(parent: Entity<Definition>): PageModel;
 }
 

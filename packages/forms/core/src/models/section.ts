@@ -6,12 +6,17 @@ import { withChanges } from "../utils/clone";
 
 export type SectionModelConstructor<T> = new () => T;
 
+/** Describes the raw shape of a section. */
 export interface ISection extends IEntity<Definition> {
+    /** The name of the section. */
     readonly name: string;
 }
 
+/** Defines the model of a section within a page. */
 export interface ISectionModel extends ISection {
+    /** Returns a new section with the given name. */
     setName(name: string): this;
+    /** Gets the child entity registered for the specified field definition. */
     get<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): TField;
 }
 

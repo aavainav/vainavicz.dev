@@ -15,6 +15,7 @@ export enum PersonDropzoneFields {
     zipCode = "zip_code",
 }
 
+/** Defines a dropzone for handling importable person data. */
 export interface IPersonDropzone extends IDropzone<IImportablePerson> {
 }
 

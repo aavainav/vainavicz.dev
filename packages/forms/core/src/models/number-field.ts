@@ -2,6 +2,7 @@ import { FieldModel, IField } from "./field";
 
 type NumberValueType = number | number[];
 
+/** Defines the model of a number field in a form. */
 export interface INumberField extends IField {
     readonly value: NumberValueType;
 }

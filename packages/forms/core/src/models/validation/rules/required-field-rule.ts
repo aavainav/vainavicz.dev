@@ -2,6 +2,7 @@ import { FieldModel, TValueType } from "../../field";
 import { IRule, Rule } from "../rule";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
+/** Defines a validation rule that ensures a field is not empty. */
 export interface IRequiredFieldRule extends IRule {
 }
 

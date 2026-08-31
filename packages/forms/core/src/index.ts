@@ -45,7 +45,7 @@ export type {
     InputFontWeight,
     InputType
 } from "./components/field-input";
-export type { IModal, IModalAction, IModalCloseAction, IModalResult, ModalSize } from "./components/modal";
+export type { IModal, IModalAction, IModalCloseAction, IModalResult, FModalSize } from "./components/modal";
 export type { IndicatorType } from "./components/loading-indicator";
 export type { StackPanelDirection } from "./components/form-stackpanel";
 

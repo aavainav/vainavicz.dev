@@ -7,12 +7,18 @@ import { SectionDefinition } from "./section-definition";
 
 export type TValueType = string | number | boolean | string[] | number[] | boolean[] | any;
 
+/** Defines the definition of a field within a section. */
 export interface IFieldDefinition extends IDefinition {
+    /** The display label for the field. */
     readonly label: string;
+    /** Whether the field is deprecated and should no longer be used. */
     readonly isDeprecated?: boolean;
 
+    /** Returns the section definition that this field belongs to. */
     getSectionDefinition(): SectionDefinition<SectionModel>;
+    /** Returns the page definition that this field's section belongs to. */
     getPageDefinition(): PageDefinition<PageModel>;
+    /** Creates a new field model instance from this definition. */
     createNew(): FieldModel<TValueType>;
 }
 

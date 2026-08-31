@@ -6,20 +6,33 @@ import { PageModel } from "../page";
 import { SectionModel } from "../section";
 import { withChanges } from "../../utils/clone";
 
+/** Defines a drop target that accepts an importable item and maps it onto a set of fields. */
 export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
+    /** The name of the dropzone. */
     readonly name: string;
+    /** The page the dropzone belongs to. */
     readonly page: PageModel;
+    /** The section the dropzone belongs to. */
     readonly section: SectionModel;
+    /** The fields the dropzone maps dropped data onto, keyed by field name. */
     readonly fields: Record<string, FieldModel<TValueType> | undefined>;
 
+    /** The type of importable item this dropzone accepts. */
     readonly type: T;
 
+    /** Gets the fields the dropzone maps dropped data onto. */
     getFields(): Record<string, FieldModel<TValueType> | undefined>;
+    /** Returns whether the dropzone's current fields are valid. */
     getIsValid(): boolean;
+    /** Gets the page the dropzone belongs to. */
     getPage(): PageModel;
+    /** Gets the section the dropzone belongs to. */
     getSection(): SectionModel;
+    /** Returns a new dropzone with the given fields. */
     setFields(fields: Record<string, FieldModel<TValueType> | undefined>): this;
+    /** Returns a new dropzone with the given validity. */
     setIsValid(isValid: boolean): this;
+    /** Returns a new dropzone with its fields populated from the dropped data. */
     onDrop(data: IImportablePerson | IImportableVehicle): this;
 }
 

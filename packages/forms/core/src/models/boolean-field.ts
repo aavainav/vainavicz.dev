@@ -2,6 +2,7 @@ import { FieldModel, IField } from "./field";
 
 type BooleanValueType = boolean | boolean[];
 
+/** Defines the model of a boolean field in a form. */
 export interface IBooleanField extends IField {
     readonly value: BooleanValueType;
 }

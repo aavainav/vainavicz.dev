@@ -2,8 +2,11 @@ import { FieldModel, TValueType } from "../../field";
 import { IRule, Rule } from "../rule";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
+/** Defines a validation rule that enforces a minimum and maximum length constraint on a field's value. */
 export interface IMaxLengthFieldRule extends IRule {
+    /** The minimum allowed length of the field's value. */
     readonly minimumLength: number;
+    /** The maximum allowed length of the field's value. */
     readonly maximumLength: number;
 }
 

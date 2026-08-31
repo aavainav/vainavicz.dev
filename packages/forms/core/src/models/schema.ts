@@ -2,6 +2,7 @@ import { FormModel } from "./form";
 
 export type SchemaConstructor<TSchema extends Schema> = new () => TSchema;
 
+/** Marker interface implemented by form schemas. */
 export interface ISchema {
 }
 
