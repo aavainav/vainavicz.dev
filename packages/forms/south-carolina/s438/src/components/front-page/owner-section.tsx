@@ -43,7 +43,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={lastName.label} labelFor={lastName.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={lastName.label} labelFor={lastName.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={lastName.id}
                             disabled={!lastName.getIsEnabled()}

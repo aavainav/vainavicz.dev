@@ -42,7 +42,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={sccjaOfficerNumber.label} labelFor={sccjaOfficerNumber.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={sccjaOfficerNumber.label} labelFor={sccjaOfficerNumber.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={sccjaOfficerNumber.id}
                             disabled={!sccjaOfficerNumber.getIsEnabled()}
@@ -77,7 +77,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={bondAmountRequested.label} labelFor={bondAmountRequested.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={bondAmountRequested.label} labelFor={bondAmountRequested.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={bondAmountRequested.id}
                             disabled={!bondAmountRequested.getIsEnabled()}

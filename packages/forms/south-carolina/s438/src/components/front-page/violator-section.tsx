@@ -169,7 +169,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
             <FFormStackPanel direction="horizontal">
                 {/* race/sex are not yet wired to a dropdown input */}
                 <div className="w-100">
-                    <FFieldControl label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={dateOfBirth.id}
                             disabled={!dateOfBirth.getIsEnabled()}
@@ -180,7 +180,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={height.label} labelFor={height.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl label={height.label} labelFor={height.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={height.id}
                             disabled={!height.getIsEnabled()}
@@ -191,7 +191,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={weight.label} labelFor={weight.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl label={weight.label} labelFor={weight.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={weight.id}
                             disabled={!weight.getIsEnabled()}
@@ -202,7 +202,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={hairColor.label} labelFor={hairColor.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl label={hairColor.label} labelFor={hairColor.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={hairColor.id}
                             disabled={!hairColor.getIsEnabled()}

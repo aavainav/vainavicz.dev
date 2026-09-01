@@ -42,6 +42,7 @@ export const ReportViewer = ({ initialForm }: IReportViewerProps): React.JSX.Ele
                     form={form}
                     formFactory={initialForm.formFactory}
                     onAddPage={pageDefinition => setForm(form.addPage(pageDefinition.createPage(form), pageDefinition))}
+                    onChange={setForm}
                 />
             )}
             <ModalManager />

@@ -344,7 +344,7 @@ const FFieldInput = forwardRef<IFieldInputComponent, IFFieldInputProps>(function
             maxLength={typeof maxlength === "string" ? parseInt(maxlength, 10) : maxlength}
             value={displayValue}
             className={buildClasses(
-                "form-control", "form-input", "border-0", "bg-transparent", "ps-2", "pt-3", "pe-2", "pb-1", "rounded-0", "shadow-none",
+                "form-control", "form-input", "border-0", "bg-transparent", "ps-2", "pt-3", "pe-2", "pb-1", "rounded-0",
                 fontWeight === "bold" ? "fw-bold" : "",
                 fontWeight === "normal" ? "fw-normal" : "",
                 invalid ? "is-invalid" : "",

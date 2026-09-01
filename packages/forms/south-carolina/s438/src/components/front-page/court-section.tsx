@@ -32,7 +32,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={streetAddress.label} labelFor={streetAddress.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={streetAddress.label} labelFor={streetAddress.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={streetAddress.id}
                             disabled={!streetAddress.getIsEnabled()}
@@ -89,7 +89,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={zipCode.label} labelFor={zipCode.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={zipCode.label} labelFor={zipCode.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={zipCode.id}
                             disabled={!zipCode.getIsEnabled()}

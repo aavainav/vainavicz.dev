@@ -31,7 +31,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={description.label} labelFor={description.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={description.label} labelFor={description.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={description.id}
                             disabled={!description.getIsEnabled()}
@@ -78,7 +78,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={bloodAlcoholLevel.label} labelFor={bloodAlcoholLevel.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={bloodAlcoholLevel.label} labelFor={bloodAlcoholLevel.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={bloodAlcoholLevel.id}
                             disabled={!bloodAlcoholLevel.getIsEnabled()}

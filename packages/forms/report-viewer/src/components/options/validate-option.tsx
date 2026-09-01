@@ -10,12 +10,13 @@ import { CTooltip } from "@common/ui/dist/components/tooltip";
 import { Validation } from "../validation";
 import { IAlertService, IRulesManagerFactory } from "../../services";
 
-interface IValidateOptionProps {
-    readonly form: FormModel;
+interface IValidateOptionProps<TForm extends FormModel> {
+    readonly form: TForm;
+    onChange?: (form: TForm) => void;
 }
 
 /** Defines the option for validating the current report. */
-export const ValidateOption = ({ form }: IValidateOptionProps): React.JSX.Element => {
+export const ValidateOption = <TForm extends FormModel>({ form, onChange }: IValidateOptionProps<TForm>): React.JSX.Element => {
     const rulesManagerFactory = useService<IRulesManagerFactory>(IRulesManagerFactory);
     const alertService = useService<IAlertService>(IAlertService);
 
@@ -30,9 +31,12 @@ export const ValidateOption = ({ form }: IValidateOptionProps): React.JSX.Elemen
     const handleValidate = (): void => {
         rulesManager.validate();
 
-        const result = rulesManager.getViolationCollection().getViolations();
+        const violationCollection = rulesManager.getViolationCollection();
+        const result = violationCollection.getViolations();
         setViolations(result);
         if (result.length > 0) setShowViolations(true);
+
+        onChange?.(form.validate(violationCollection));
 
         alertService.showAlert(
             result.length === 0

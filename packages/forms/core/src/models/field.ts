@@ -45,6 +45,8 @@ export interface IFieldModel<T extends TValueType> extends IField {
     getValue(): T;
     /** Returns a new field with its value reset to the type's default. */
     setDefaultValue(): this;
+    /** Returns a new field with the given has error state. */
+    setHasError(hasError: boolean): this;
     /** Returns a new field with the given dirty state. */
     setIsDirty(isDirty: boolean): this;
     /** Returns a new field with the given enabled state. */
@@ -93,6 +95,10 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     }
 
     abstract setDefaultValue(): this;
+
+    public setHasError(hasError: boolean): this {
+        return withChanges(this, { hasError });
+    }
 
     public setIsDirty(isDirty: boolean): this {
         return withChanges(this, { isDirty });

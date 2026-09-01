@@ -9,6 +9,8 @@ import type { SectionModel } from "./section";
 import type { SectionDefinition } from "./section-definition";
 import { ISchema } from "./schema";
 import { RuleCollection } from "./validation/rule-collection";
+import { RuleViolationSeverity } from "./validation/rule-violation";
+import { ViolationCollection } from "./validation/violation-collection";
 import { withChanges } from "../utils/clone";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
@@ -55,6 +57,8 @@ export interface IFormModel extends IEntity<PageDefinition> {
     setReadOnly(): this;
     /** Marks every field on the form as not dirty. */
     clean(): this;
+    /** Applies the given violation collection, setting the has error state for every field on the form. */
+    validate(violationCollection: ViolationCollection): this;
     /** Releases resources held by the form model, such as registered schemas and definitions. */
     dispose(): void;
 }
@@ -199,6 +203,44 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
                         if (fieldDefinition instanceof FieldDefinition) {
                             const field = section.get<FieldModel<TValueType>>(fieldDefinition);
                             section = section.set(fieldDefinition, field.setIsDirty(false));
+                        }
+                    });
+
+                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
+                });
+
+                return updatedPage;
+            });
+
+            form = form.set(pageDefinition, new PageCollection(pages));
+        });
+
+        return form;
+    }
+
+    public validate(violationCollection: ViolationCollection): this {
+        const erroredFields = new Set(
+            violationCollection
+                .getViolations()
+                .filter(violation => violation.severity === RuleViolationSeverity.error)
+                .map(violation => violation.field)
+        );
+
+        let form = this;
+
+        form.getChildDefinitions().forEach(pageDefinition => {
+            const pageCollection = form.get<PageCollection>(pageDefinition);
+
+            const pages = pageCollection.getPages<PageModel>().map(page => {
+                let updatedPage = page;
+
+                pageDefinition.children.forEach(sectionDefinition => {
+                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
+
+                    sectionDefinition.children.forEach(fieldDefinition => {
+                        if (fieldDefinition instanceof FieldDefinition) {
+                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
+                            section = section.set(fieldDefinition, field.setHasError(erroredFields.has(field)));
                         }
                     });
 

@@ -30,7 +30,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={county.id}
                             disabled={!county.getIsEnabled()}
@@ -65,7 +65,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={city.label} labelFor={city.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={city.label} labelFor={city.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
                             id={city.id}
                             disabled={!city.getIsEnabled()}
