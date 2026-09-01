@@ -2,7 +2,7 @@ import React from "react";
 import { RecordPageModel } from "../../models/record-page/record-page";
 
 import { AgencySection } from "./agency-section";
-import { SubjectSection } from "./subject-section";
+import { PersonSection } from "./person-section";
 import { RouteSection } from "./route-section";
 import { StopSection } from "./stop-section";
 import { VehicleSection } from "./vehicle-section";
@@ -25,7 +25,7 @@ export default function RecordPage({ recordPage, onChange }: IRecordPageProps): 
     return (
         <>
             <AgencySection section={recordPage.getAgencySection()} onChange={(section) => onChange?.(recordPage.set(recordPage.agencySection, section))} />
-            <SubjectSection section={recordPage.getSubjectSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.subjectSection, section))} />
+            <PersonSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
             <RouteSection section={recordPage.getRouteSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.routeSection, section))} />
             <StopSection section={recordPage.getStopSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.stopSection, section))} />
             <VehicleSection section={recordPage.getVehicleSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.vehicleSection, section))} />

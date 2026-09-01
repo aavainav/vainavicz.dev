@@ -1,16 +1,16 @@
 import React from "react";
 import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
-import { SubjectSectionModel } from "../../models/record-page/subject-section";
+import { PersonSectionModel } from "../../models/record-page/person-section";
 
-interface ISubjectSectionProps {
-    /** The subject section's current field values. */
-    readonly section: SubjectSectionModel;
-    /** Invoked when a field in the subject section changes. */
-    onChange?: (section: SubjectSectionModel) => void;
+interface IPersonSectionProps {
+    /** The person section's current field values. */
+    readonly section: PersonSectionModel;
+    /** Invoked when a field in the person section changes. */
+    onChange?: (section: PersonSectionModel) => void;
 }
 
-/** Defines the subject section (the person contacted) of the public contact/warning record. */
-export const SubjectSection = ({ section, onChange }: ISubjectSectionProps): React.JSX.Element => {
+/** Defines the person section (the person contacted) of the public contact/warning record. */
+export const PersonSection = ({ section, onChange }: IPersonSectionProps): React.JSX.Element => {
     const firstName = section.getFirstName();
     const middleInitial = section.getMiddleInitial();
     const lastName = section.getLastName();

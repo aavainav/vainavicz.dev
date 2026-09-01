@@ -27,7 +27,7 @@ export class PublicContactOrWarningFormModel extends FormModel implements IPubli
     }
 
     /**
-     * Populates the record's agency, subject, stop, and vehicle sections from the given citation-shaped data.
+     * Populates the record's agency, person, stop, and vehicle sections from the given citation-shaped data.
      * `ICitation` is the cross-state citation data shape (e.g. from a CAD/RMS integration) and has no counterpart
      * for this form's route/officer/nature-of-contact/primary-reason/searches fields, so only the fields with a
      * genuine match are applied; each is guarded so untouched fields keep their defaults.
@@ -41,28 +41,28 @@ export class PublicContactOrWarningFormModel extends FormModel implements IPubli
             page = page.set(page.agencySection, agency);
         }
 
-        let subject = page.getSubjectSection();
+        let person = page.getPersonSection();
         if (data.violatorFirstName !== undefined) {
-            subject = subject.set(subject.firstName, subject.getFirstName().setValue(data.violatorFirstName));
+            person = person.set(person.firstName, person.getFirstName().setValue(data.violatorFirstName));
         }
 
         if (data.violatorMiddleName !== undefined) {
-            subject = subject.set(subject.middleInitial, subject.getMiddleInitial().setValue(data.violatorMiddleName));
+            person = person.set(person.middleInitial, person.getMiddleInitial().setValue(data.violatorMiddleName));
         }
 
         if (data.violatorLastName !== undefined) {
-            subject = subject.set(subject.lastName, subject.getLastName().setValue(data.violatorLastName));
+            person = person.set(person.lastName, person.getLastName().setValue(data.violatorLastName));
         }
 
         if (data.violatorDateOfBirth !== undefined) {
-            subject = subject.set(subject.dateOfBirth, subject.getDateOfBirth().setValue(data.violatorDateOfBirth));
+            person = person.set(person.dateOfBirth, person.getDateOfBirth().setValue(data.violatorDateOfBirth));
         }
 
         if (data.violatorGender !== undefined) {
-            subject = subject.set(subject.gender, subject.getGender().setValue(data.violatorGender));
+            person = person.set(person.gender, person.getGender().setValue(data.violatorGender));
         }
 
-        page = page.set(page.subjectSection, subject);
+        page = page.set(page.personSection, person);
 
         if (data.issuedDate !== undefined || data.issuedTime !== undefined) {
             let stop = page.getStopSection();

@@ -1,7 +1,7 @@
 import { FormModel, PageModel, SectionDefinition } from "@forms/core";
 import { PublicContactOrWarningFormSchema } from "../public-contact-or-warning-form-schema";
 import { AgencySectionModel } from "./agency-section";
-import { SubjectSectionModel } from "./subject-section";
+import { PersonSectionModel } from "./person-section";
 import { RouteSectionModel } from "./route-section";
 import { StopSectionModel } from "./stop-section";
 import { VehicleSectionModel } from "./vehicle-section";
@@ -21,7 +21,7 @@ export class RecordPageModel extends PageModel implements IRecordPageModel {
     private schema: PublicContactOrWarningFormSchema = FormModel.getSchema<PublicContactOrWarningFormSchema>(PublicContactOrWarningFormSchema);
 
     public readonly agencySection: SectionDefinition<AgencySectionModel> = this.schema.agencySection;
-    public readonly subjectSection: SectionDefinition<SubjectSectionModel> = this.schema.subjectSection;
+    public readonly personSection: SectionDefinition<PersonSectionModel> = this.schema.personSection;
     public readonly routeSection: SectionDefinition<RouteSectionModel> = this.schema.routeSection;
     public readonly stopSection: SectionDefinition<StopSectionModel> = this.schema.stopSection;
     public readonly vehicleSection: SectionDefinition<VehicleSectionModel> = this.schema.vehicleSection;
@@ -31,7 +31,7 @@ export class RecordPageModel extends PageModel implements IRecordPageModel {
     public readonly searchesSection: SectionDefinition<SearchesSectionModel> = this.schema.searchesSection;
 
     public getAgencySection(): AgencySectionModel { return this.get<AgencySectionModel>(this.agencySection); }
-    public getSubjectSection(): SubjectSectionModel { return this.get<SubjectSectionModel>(this.subjectSection); }
+    public getPersonSection(): PersonSectionModel { return this.get<PersonSectionModel>(this.personSection); }
     public getRouteSection(): RouteSectionModel { return this.get<RouteSectionModel>(this.routeSection); }
     public getStopSection(): StopSectionModel { return this.get<StopSectionModel>(this.stopSection); }
     public getVehicleSection(): VehicleSectionModel { return this.get<VehicleSectionModel>(this.vehicleSection); }

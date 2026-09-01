@@ -16,7 +16,7 @@ import {
 import { PublicContactOrWarningFormModel } from "./public-contact-or-warning-form";
 import { RecordPageModel } from "./record-page/record-page";
 import { AgencySectionModel } from "./record-page/agency-section";
-import { SubjectSectionModel } from "./record-page/subject-section";
+import { PersonSectionModel } from "./record-page/person-section";
 import { RouteSectionModel } from "./record-page/route-section";
 import { StopSectionModel } from "./record-page/stop-section";
 import { VehicleSectionModel } from "./record-page/vehicle-section";
@@ -35,18 +35,18 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
         readonly agencyCounty: FieldDefinition<StringFieldModel>;
     };
 
-    readonly subjectSection: SectionDefinition<SubjectSectionModel>;
-    readonly subjectFields: {
-        readonly subjectFirstName: FieldDefinition<StringFieldModel>;
-        readonly subjectMiddleInitial: FieldDefinition<StringFieldModel>;
-        readonly subjectLastName: FieldDefinition<StringFieldModel>;
-        readonly subjectLicensedState: FieldDefinition<StringFieldModel>;
-        readonly subjectDriverLicenseNumber: FieldDefinition<StringFieldModel>;
-        readonly subjectRace: FieldDefinition<StringFieldModel>;
-        readonly subjectGender: FieldDefinition<StringFieldModel>;
-        readonly subjectDateOfBirth: FieldDefinition<StringFieldModel>;
-        readonly subjectLatitude: FieldDefinition<StringFieldModel>;
-        readonly subjectLongitude: FieldDefinition<StringFieldModel>;
+    readonly personSection: SectionDefinition<PersonSectionModel>;
+    readonly personFields: {
+        readonly personFirstName: FieldDefinition<StringFieldModel>;
+        readonly personMiddleInitial: FieldDefinition<StringFieldModel>;
+        readonly personLastName: FieldDefinition<StringFieldModel>;
+        readonly personLicensedState: FieldDefinition<StringFieldModel>;
+        readonly personDriverLicenseNumber: FieldDefinition<StringFieldModel>;
+        readonly personRace: FieldDefinition<StringFieldModel>;
+        readonly personGender: FieldDefinition<StringFieldModel>;
+        readonly personDateOfBirth: FieldDefinition<StringFieldModel>;
+        readonly personLatitude: FieldDefinition<StringFieldModel>;
+        readonly personLongitude: FieldDefinition<StringFieldModel>;
     };
 
     readonly routeSection: SectionDefinition<RouteSectionModel>;
@@ -149,18 +149,18 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         agencyCounty: { label: "County Of", ctor: StringFieldModel }
     });
 
-    readonly subjectSection: SectionDefinition<SubjectSectionModel> = DefinitionFactory.section<SubjectSectionModel>("subject-section", this.recordPage, SubjectSectionModel);
-    readonly subjectFields = defineFields(this.subjectSection, {
-        subjectFirstName: { label: "First Name", ctor: StringFieldModel },
-        subjectMiddleInitial: { label: "M.I.", ctor: StringFieldModel },
-        subjectLastName: { label: "Last Name", ctor: StringFieldModel },
-        subjectLicensedState: { label: "ST. Licensed", ctor: StringFieldModel },
-        subjectDriverLicenseNumber: { label: "Driver's License No.", ctor: StringFieldModel },
-        subjectRace: { label: "Race / Ethnicity", ctor: StringFieldModel },
-        subjectGender: { label: "Gender", ctor: StringFieldModel },
-        subjectDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
-        subjectLatitude: { label: "Latitude", ctor: StringFieldModel },
-        subjectLongitude: { label: "Longitude", ctor: StringFieldModel }
+    readonly personSection: SectionDefinition<PersonSectionModel> = DefinitionFactory.section<PersonSectionModel>("person-section", this.recordPage, PersonSectionModel);
+    readonly personFields = defineFields(this.personSection, {
+        personFirstName: { label: "First Name", ctor: StringFieldModel },
+        personMiddleInitial: { label: "M.I.", ctor: StringFieldModel },
+        personLastName: { label: "Last Name", ctor: StringFieldModel },
+        personLicensedState: { label: "ST. Licensed", ctor: StringFieldModel },
+        personDriverLicenseNumber: { label: "Driver's License No.", ctor: StringFieldModel },
+        personRace: { label: "Race / Ethnicity", ctor: StringFieldModel },
+        personGender: { label: "Gender", ctor: StringFieldModel },
+        personDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
+        personLatitude: { label: "Latitude", ctor: StringFieldModel },
+        personLongitude: { label: "Longitude", ctor: StringFieldModel }
     });
 
     readonly routeSection: SectionDefinition<RouteSectionModel> = DefinitionFactory.section<RouteSectionModel>("route-section", this.recordPage, RouteSectionModel);
@@ -249,6 +249,6 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
 
     readonly ruleCollection: RuleCollection = new RuleCollection([
         new RequiredFieldRule(this.agencyFields.agencyName),
-        new RequiredFieldRule(this.subjectFields.subjectLastName)
+        new RequiredFieldRule(this.personFields.personLastName)
     ]);
 }
