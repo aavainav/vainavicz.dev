@@ -101,67 +101,101 @@ function getInputValue(value: any, converter: IValueConverter | undefined, forma
 }
 
 interface IFFieldInputProps {
-    readonly id?: string;
-    readonly placeholder?: string;
-    readonly placeholderItalic?: boolean;
-    readonly icon?: string;
-    readonly iconColor?: IconColor;
-    readonly iconTooltip?: string;
-    readonly fontWeight?: InputFontWeight;
-    readonly async?: IAsyncCallback;
-    readonly converter?: IValueConverter;
-    readonly formatter?: IInputFormatter;
-    readonly filterFor?: IFieldInputFilterTarget<any>;
-    readonly autocomplete?: InputAutocomplete;
-    readonly type?: InputType;
+    /** Whether alphanumeric letters are accepted as input. Defaults to true. */
     readonly alphanumeric?: boolean;
-    readonly number?: boolean;
-    readonly symbols?: string[];
+    /** Configuration for invoking an async callback (e.g. a lookup) once the input reaches the minimum number of characters. */
+    readonly async?: IAsyncCallback;
+    /** The browser autocomplete behavior for the input. Forced to "off" while `async` is set. Defaults to "on". */
+    readonly autocomplete?: InputAutocomplete;
+    /** Whether the input receives focus automatically when it mounts. */
     readonly autofocus?: boolean;
-    readonly clearOnBlur?: boolean;
-    readonly enableClear?: boolean;
-    readonly max?: number | string;
-    readonly maxlength?: number | string;
-    readonly disabled?: boolean;
-    readonly invalid?: boolean;
-    readonly valid?: boolean;
+    /** Additional CSS class(es) applied to the input element. */
     readonly className?: string;
+    /** Whether the input value is cleared when the input loses focus. */
+    readonly clearOnBlur?: boolean;
+    /** Converts between the displayed input string and the bound property value. */
+    readonly converter?: IValueConverter;
+    /** Whether the input is disabled. */
+    readonly disabled?: boolean;
+    /** Whether a clear affordance (icon and Escape key) is enabled while the input has a value. */
+    readonly enableClear?: boolean;
+    /** A filterable target that is filtered using the current input value as the user types. */
+    readonly filterFor?: IFieldInputFilterTarget<any>;
+    /** The font weight applied to the input text. Defaults to "bold". */
+    readonly fontWeight?: InputFontWeight;
+    /** Formats the input value as the user types and again, non-partially, on blur. */
+    readonly formatter?: IInputFormatter;
+    /** An icon class name displayed alongside the input. */
+    readonly icon?: string;
+    /** The color applied to the icon. */
+    readonly iconColor?: IconColor;
+    /** Tooltip text displayed for the icon. */
+    readonly iconTooltip?: string;
+    /** The id attribute applied to the input element. */
+    readonly id?: string;
+    /** Whether the input is marked as invalid. */
+    readonly invalid?: boolean;
+    /** The maximum value accepted by the input. */
+    readonly max?: number | string;
+    /** The maximum number of characters accepted by the input. */
+    readonly maxlength?: number | string;
+    /** Whether numeric digits are accepted as input. Defaults to true. */
+    readonly number?: boolean;
+    /** Placeholder text displayed when the input is empty. */
+    readonly placeholder?: string;
+    /** Whether the placeholder text is styled in italics. */
+    readonly placeholderItalic?: boolean;
+    /** Additional characters, beyond letters and digits, accepted as input. */
+    readonly symbols?: string[];
+    /** The input type attribute. Defaults to "text". */
+    readonly type?: InputType;
+    /** Whether the input is marked as valid. */
+    readonly valid?: boolean;
+    /** The bound property value displayed in the input. */
     readonly value?: any;
+
+    /** Invoked with the converted property value whenever the input value changes. */
     onChange?: (value: any) => void;
+    /** Invoked when the input value is cleared. */
     onClear?: () => void;
+    /** Invoked with the raw input string whenever the input value changes. */
     onInput?: (input: string) => void;
+    /** Invoked on key down, after the Escape-to-clear behavior is handled. */
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** Invoked on key press, after keys disallowed by `alphanumeric`/`number`/`symbols` are rejected. */
     onKeyPress?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** Invoked on key up. */
     onKeyUp?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    /** Invoked with the result of the `async` callback. */
     onResult?: (result: any) => void;
 }
 
 const FFieldInput = forwardRef<IFieldInputComponent, IFFieldInputProps>(function FFieldInput({
-    id,
-    placeholder,
-    placeholderItalic = false,
+    alphanumeric = true,
+    async,
+    autocomplete = "on",
+    autofocus = false,
+    className,
+    clearOnBlur = false,
+    converter,
+    disabled = false,
+    enableClear = false,
+    filterFor,
+    fontWeight = "bold",
+    formatter,
     icon,
     iconColor,
     iconTooltip,
-    fontWeight = "bold",
-    async,
-    converter,
-    formatter,
-    filterFor,
-    autocomplete = "on",
-    type = "text",
-    alphanumeric = true,
-    number = true,
-    symbols = [],
-    autofocus = false,
-    clearOnBlur = false,
-    enableClear = false,
+    id,
+    invalid = false,
     max,
     maxlength,
-    disabled = false,
-    invalid = false,
+    number = true,
+    placeholder,
+    placeholderItalic = false,
+    symbols = [],
+    type = "text",
     valid = false,
-    className,
     value,
     onChange,
     onClear,
@@ -169,7 +203,7 @@ const FFieldInput = forwardRef<IFieldInputComponent, IFFieldInputProps>(function
     onKeyDown,
     onKeyPress,
     onKeyUp,
-    onResult
+    onResult,
 }, ref) {
     const [displayValue, setDisplayValue] = useState<string>(() => getInputValue(value, converter, formatter));
     const displayValueRef = useRef(displayValue);
