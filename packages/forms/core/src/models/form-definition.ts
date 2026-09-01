@@ -30,6 +30,7 @@ export class FormDefinition<TForm extends FormModel = FormModel> extends Definit
     constructor(name: string, ctor: FormModelConstructor<TForm>) {
         super(
             name,
+            ctor,
             undefined, // No parent for the form definition
         );
 

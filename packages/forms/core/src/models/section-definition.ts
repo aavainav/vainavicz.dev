@@ -20,22 +20,21 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
     constructor(
         name: string,
         pageDefinition: PageDefinition<PageModel>,
-        private readonly ctor: SectionModelConstructor<TSection>
+        ctor: SectionModelConstructor<TSection>
     ) {
         super(
             name,
+            ctor,
             pageDefinition
         );
 
         pageDefinition.registerSection(this);
 
-        this.ensureCtorExists();
-        SectionModel.registerDefinition(this.ctor, this);
+        SectionModel.registerDefinition(ctor, this);
     }
 
     public createNew(parent: Entity<Definition>): TSection {
-        this.ensureCtorExists();
-        return Entity.create(this.ctor, parent);
+        return Entity.create(this.valueType as SectionModelConstructor<TSection>, parent);
     }
 
     public getPageDefinition(): PageDefinition<PageModel> {
@@ -44,11 +43,5 @@ export class SectionDefinition<TSection extends SectionModel = SectionModel> ext
 
     public registerField(fieldDefinition: IFieldDefinition): void {
         this.registerChild(fieldDefinition);
-    }
-
-    private ensureCtorExists(): void {
-        if (!this.ctor) {
-            throw new Error(`SectionDefinition.ensureCtorExists: No constructor defined for section '${this.name}'.`);
-        }
     }
 }

@@ -31,9 +31,10 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
         name: string,
         label: string,
         sectionDefinition: SectionDefinition<SectionModel>,
-        private readonly ctor: FieldModelConstructor<TField>) {
+        ctor: FieldModelConstructor<TField>) {
         super(
             name,
+            ctor,
             sectionDefinition
         );
 
@@ -50,6 +51,7 @@ export class FieldDefinition<TField extends FieldModel<TValueType>> extends Defi
     }
 
     public createNew(): TField {
-        return new this.ctor({ name: this.name, label: this.label, value: "" });
+        const ctor = this.valueType as FieldModelConstructor<TField>;
+        return new ctor({ name: this.name, label: this.label, value: "" });
     }
 }

@@ -21,16 +21,16 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
     constructor(
         name: string,
         formDefinition: FormDefinition<FormModel>,
-        private readonly ctor: PageModelConstructor<TPage>) {
+        ctor: PageModelConstructor<TPage>) {
         super(
             name,
+            ctor,
             formDefinition
         );
 
         formDefinition?.registerPage(this);
 
-        this.ensureCtorExists();
-        PageModel.registerDefinition(this.ctor, this);
+        PageModel.registerDefinition(ctor, this);
     }
 
     public registerSection(sectionDefinition: ISectionDefinition): void {
@@ -42,15 +42,8 @@ export class PageDefinition<TPage extends PageModel = PageModel> extends Definit
     }
 
     public createPage(parent: Entity<Definition>): TPage {
-        this.ensureCtorExists();
-        const page = <TPage>Entity.create(this.ctor, parent);
+        const page = <TPage>Entity.create(this.valueType as PageModelConstructor<TPage>, parent);
 
         return page.setName(this.name);
-    }
-
-    private ensureCtorExists(): void {
-        if (!this.ctor) {
-            throw new Error(`PageDefinition.ensureCtorExists: No constructor defined for page '${this.name}'.`);
-        }
     }
 }
