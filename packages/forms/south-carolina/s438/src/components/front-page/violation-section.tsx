@@ -21,12 +21,24 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <FFieldControl label={sectionNumber.label} labelFor={sectionNumber.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={sectionNumber.id} value={sectionNumber.getValue()} disabled={!sectionNumber.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.sectionNumber, sectionNumber.setValue(value)))} />
+                        <FFieldInput
+                            id={sectionNumber.id}
+                            disabled={!sectionNumber.getIsEnabled()}
+                            invalid={sectionNumber.getHasError()}
+                            value={sectionNumber.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.sectionNumber, sectionNumber.setValue(value)))}
+                        />
                     </FFieldControl>
                 </div>
                 <div className="w-100">
                     <FFieldControl label={description.label} labelFor={description.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={description.id} value={description.getValue()} disabled={!description.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.description, description.setValue(value)))} />
+                        <FFieldInput
+                            id={description.id}
+                            disabled={!description.getIsEnabled()}
+                            invalid={description.getHasError()}
+                            value={description.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.description, description.setValue(value)))}
+                        />
                     </FFieldControl>
                 </div>
                 {/* courtAppearanceRequiredYes/No are not yet wired to an input */}
@@ -34,22 +46,46 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <FFieldControl label={dateOfViolation.label} labelFor={dateOfViolation.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={dateOfViolation.id} value={dateOfViolation.getValue()} disabled={!dateOfViolation.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.dateOfViolation, dateOfViolation.setValue(value)))} />
+                        <FFieldInput
+                            id={dateOfViolation.id}
+                            disabled={!dateOfViolation.getIsEnabled()}
+                            invalid={dateOfViolation.getHasError()}
+                            value={dateOfViolation.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.dateOfViolation, dateOfViolation.setValue(value)))}
+                        />
                     </FFieldControl>
                 </div>
                 <div className="w-100">
                     <FFieldControl label={timeOfViolation.label} labelFor={timeOfViolation.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={timeOfViolation.id} value={timeOfViolation.getValue()} disabled={!timeOfViolation.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.timeOfViolation, timeOfViolation.setValue(value)))} />
+                        <FFieldInput
+                            id={timeOfViolation.id}
+                            disabled={!timeOfViolation.getIsEnabled()}
+                            invalid={timeOfViolation.getHasError()}
+                            value={timeOfViolation.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.timeOfViolation, timeOfViolation.setValue(value)))}
+                        />
                     </FFieldControl>
                 </div>
                 <div className="w-100">
                     <FFieldControl label={scPoints.label} labelFor={scPoints.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={scPoints.id} value={scPoints.getValue()} disabled={!scPoints.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.scPoints, scPoints.setValue(Number(value))))} />
+                        <FFieldInput
+                            id={scPoints.id}
+                            disabled={!scPoints.getIsEnabled()}
+                            invalid={scPoints.getHasError()}
+                            value={scPoints.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.scPoints, scPoints.setValue(Number(value))))}
+                        />
                     </FFieldControl>
                 </div>
                 <div className="w-100">
                     <FFieldControl label={bloodAlcoholLevel.label} labelFor={bloodAlcoholLevel.id} borderEdges={["left", "top"]}>
-                        <FFieldInput id={bloodAlcoholLevel.id} value={bloodAlcoholLevel.getValue()} disabled={!bloodAlcoholLevel.getIsEnabled()} onChange={(value) => onChange?.(section.set(section.bloodAlcoholLevel, bloodAlcoholLevel.setValue(value)))} />
+                        <FFieldInput
+                            id={bloodAlcoholLevel.id}
+                            disabled={!bloodAlcoholLevel.getIsEnabled()}
+                            invalid={bloodAlcoholLevel.getHasError()}
+                            value={bloodAlcoholLevel.getValue()}
+                            onChange={(value) => onChange?.(section.set(section.bloodAlcoholLevel, bloodAlcoholLevel.setValue(value)))}
+                        />
                     </FFieldControl>
                 </div>
             </FFormStackPanel>

@@ -14,6 +14,8 @@ export interface IField {
     /** The current value of the field. */
     readonly value: TValueType;
 
+    /** Whether the field has a validation error or not. */
+    readonly hasError?: boolean;
     /** Whether the field is enabled for editing. */
     readonly isEnabled?: boolean;
     /** Whether the field's value has been changed from its default. */
@@ -27,9 +29,12 @@ export interface IFieldModel<T extends TValueType> extends IField {
     readonly name: string;
     readonly value: TValueType;
 
+    readonly hasError?: boolean;
     readonly isEnabled?: boolean;
     readonly isDirty?: boolean;
 
+    /** Returns whether the field has a validation error or not. */
+    getHasError(): boolean;
     /** Returns whether the field's value has been changed from its default. */
     getIsDirty(): boolean;
     /** Returns whether the field's value is empty. */
@@ -56,6 +61,7 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
 
     public readonly value: T;
 
+    public readonly hasError?: boolean = false;
     public readonly isEnabled?: boolean = true;
     public readonly isDirty?: boolean = false;
 
@@ -64,6 +70,10 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
         this.label = field.label;
 
         this.value = <T>field.value;
+    }
+
+    public getHasError(): boolean {
+        return this.hasError!;
     }
 
     public getIsDirty(): boolean {

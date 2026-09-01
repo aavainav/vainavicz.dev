@@ -1,9 +1,8 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 
-import { buildClasses } from "@common/ui/dist/utils/class-names";
-import { Filter, IFilterable, IFilterRef } from "@common/ui/dist/utils/filterable";
-
 import { FTooltip } from "../tooltip";
+import { buildClasses } from "../../utils/class-names";
+import { IFilterable, IFilterRef, Filter } from "../../utils/filterable";
 
 export type IconColor = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "light" | "dark";
 export type InputAutocomplete = "off" | "on";
