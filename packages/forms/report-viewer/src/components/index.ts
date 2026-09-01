@@ -1,4 +1,5 @@
 export { default as NotFound } from "./not-found";
+export { ModalManager } from "./modal";
 
 export { ReportViewer } from "./report-viewer";
 export { default as ReportViewerLoader } from "./report-viewer-loader";

@@ -6,7 +6,7 @@ export type CIconSize = "sm" | "md" | "lg";
 interface ICIconProps {
     /** The icon to display. */
     readonly icon: string;
-    /** Sets and optional size for the icon; default to 'md'. */
+    /** Sets an optional size for the icon; default to 'md'. */
     readonly size?: CIconSize;
 }
 

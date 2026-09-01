@@ -1,15 +1,18 @@
 import {
+    defineFields,
     ISchema,
     BooleanFieldModel,
     DefinitionFactory,
     FieldDefinition,
     FormDefinition,
+    MaxLengthFieldRule,
     NumberFieldModel,
     PageDefinition,
+    RequiredFieldRule,
+    RuleCollection,
     Schema,
     SectionDefinition,
-    StringFieldModel,
-    defineFields
+    StringFieldModel
 } from "@forms/core";
 import { S438FormModel } from "./s438-form";
 import { FrontPageModel } from "./front-page/front-page";
@@ -128,6 +131,8 @@ export interface IS438FormSchema extends ISchema {
     };
 
     readonly noticePage: PageDefinition<NoticePageModel>;
+
+    readonly ruleCollection: RuleCollection;
 }
 
 /** Represents the schema definition for the S438 form, defining its pages, sections, and fields. */
@@ -237,4 +242,10 @@ export class S438FormSchema extends Schema implements IS438FormSchema {
     });
 
     readonly noticePage: PageDefinition<NoticePageModel> = DefinitionFactory.page<NoticePageModel>("notice-page", this.formDefinition, NoticePageModel);
+
+    readonly ruleCollection: RuleCollection = new RuleCollection([
+        new RequiredFieldRule(this.violatorFields.violatorFirstName),
+        new RequiredFieldRule(this.violatorFields.violatorLastName),
+        new MaxLengthFieldRule(this.violatorFields.violatorZipCode, 0, 5)
+    ]);
 }

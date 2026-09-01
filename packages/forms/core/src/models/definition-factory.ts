@@ -9,7 +9,9 @@ import { SectionModel, SectionModelConstructor } from "./section";
 
 /** Describes a single field to be created by `defineFields`. */
 export interface FieldDescriptor<TField extends FieldModel<TValueType> = FieldModel<any>> {
+    /** The labe for the field. */
     readonly label: string;
+    /** The constructor used to construct a new field instance. */
     readonly ctor: FieldModelConstructor<TField>;
     /** Overrides the field's wire name when it can't be mechanically derived from the spec's key. */
     readonly name?: string;

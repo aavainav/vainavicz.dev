@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { createService, Singleton } from "@shrub/core";
-import { FormFactoryConstructor, FormModel, FormModelConstructor, IReportViewerData, Schema, SchemaConstructor } from "@forms/core";
+import { FormFactoryConstructor, FormModel, FormModelConstructor, IReportViewerData, PageModel, Schema, SchemaConstructor } from "@forms/core";
 
 export const IFormCatalogService = createService<IFormCatalogService>("forms-catalog-service");
 export const IFormCatalogRegistrationService = createService<IFormCatalogRegistrationService>("forms-catalog-registration-service");
@@ -11,6 +11,9 @@ export interface IFormComponentProps<TForm extends FormModel = FormModel> {
     readonly form: TForm;
     /** When true, the form's editing affordances (add/delete page, drag-and-drop import) should not be offered; individual fields report their own disabled state via `FieldModel.isEnabled`. */
     readonly isReadOnly: boolean;
+    /** Invoked to confirm deleting a page before it is removed; if omitted, the page is removed without confirmation. */
+    confirmDeletePage?: (page: PageModel) => Promise<boolean>;
+    /** Invoked with the updated form model whenever the form component changes it; omitted when the form is read-only. */
     onChange?: (form: TForm) => void;
 }
 

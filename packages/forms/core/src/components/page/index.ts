@@ -1,1 +1,1 @@
-export { default as FPage } from "./page";
+export { FPage } from "./page";

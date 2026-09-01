@@ -45,7 +45,7 @@ export type {
     InputFontWeight,
     InputType
 } from "./components/field-input";
-export type { IModal, IModalAction, IModalCloseAction, IModalResult, FModalSize } from "./components/modal";
+export type { IFModal, IModalAction, IModalCloseAction, IModalResult, FModalSize } from "./components/modal";
 export type { IndicatorType } from "./components/loading-indicator";
 export type { StackPanelDirection } from "./components/form-stackpanel";
 
@@ -110,7 +110,7 @@ export { DefinitionFactory, defineFields } from "./models/definition-factory";
 
 export { RuleCollection } from "./models/validation/rule-collection";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
-export type { IRulesManager } from "./services/rules-manager";
-export { RulesManager } from "./services/rules-manager";
+export type { IRulesManager } from "./models/validation/rules-manager";
+export { RulesManager } from "./models/validation/rules-manager";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";

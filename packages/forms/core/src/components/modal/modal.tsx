@@ -4,8 +4,10 @@ import { buildClasses } from "../../utils/class-names";
 export type FModalSize = "sm" | "lg" | "xl";
 
 /** Defines public functions for the modal component. */
-export interface IModal {
+export interface IFModal {
+    /** The hide function for the modal. */
     hideModal(): void;
+    /** The show function for the modal. */
     showModal(): void;
 }
 
@@ -30,21 +32,23 @@ export interface IModalResult {
 interface IFModalProps {
     readonly title?: string;
     readonly size?: FModalSize;
-    readonly fullScreen?: boolean;
+    readonly fullscreen?: boolean;
     readonly show?: boolean;
     readonly backdrop?: boolean;
+    readonly persistent?: boolean;
     readonly modalIndex?: number;
     readonly close?: IModalCloseAction;
     readonly actions?: IModalAction[];
     onClose?: () => void;
 }
 
-const FModal = forwardRef<IModal, React.PropsWithChildren<IFModalProps>>(function FModal({
+const FModal = forwardRef<IFModal, React.PropsWithChildren<IFModalProps>>(function FModal({
     title,
     size,
-    fullScreen = false,
+    fullscreen = false,
     show = true,
     backdrop = true,
+    persistent = false,
     modalIndex = 0,
     close,
     actions,
@@ -56,6 +60,29 @@ const FModal = forwardRef<IModal, React.PropsWithChildren<IFModalProps>>(functio
     const [isShown, setIsShown] = useState(false);
     const [pendingAction, setPendingAction] = useState(false);
     const [currentAction, setCurrentAction] = useState<IModalAction | IModalCloseAction>();
+
+    const invokeAction = useCallback(async (action: IModalAction | IModalCloseAction): Promise<void> => {
+        setCurrentAction(action);
+        setPendingAction(true);
+
+        // TODO: handle error when invoking action
+        const result = await action.invoke();
+
+        if (result.result) {
+            onClose?.();
+        }
+
+        setCurrentAction(undefined);
+        setPendingAction(false);
+    }, [onClose]);
+
+    const dismiss = useCallback((): void => {
+        if (close) {
+            void invokeAction(close);
+        } else {
+            onClose?.();
+        }
+    }, [close, invokeAction, onClose]);
 
     const hideModal = useCallback((): void => {
         if (isShown && rootRef.current) {
@@ -94,40 +121,42 @@ const FModal = forwardRef<IModal, React.PropsWithChildren<IFModalProps>>(functio
                     backdropElement.style.zIndex = (1060 + modalIndex).toString();
                 }
 
+                if (!persistent) {
+                    backdropElement.addEventListener("click", dismiss);
+                }
+
                 document.body.append(backdropElement);
                 backdropElementRef.current = backdropElement;
             }
         }
-    }, [isShown, backdrop, modalIndex]);
+    }, [isShown, backdrop, modalIndex, persistent, dismiss]);
 
     useImperativeHandle(ref, () => ({ hideModal, showModal }), [hideModal, showModal]);
 
     useEffect(() => {
         if (show) {
             showModal();
+        } else {
+            hideModal();
         }
+    }, [show, showModal, hideModal]);
+
+    useEffect(() => {
+        return () => {
+            document.body.classList.remove("modal-open");
+
+            if (backdropElementRef.current) {
+                backdropElementRef.current.remove();
+                backdropElementRef.current = undefined;
+            }
+        };
     }, []);
-
-    const invokeAction = async (action: IModalAction | IModalCloseAction): Promise<void> => {
-        setCurrentAction(action);
-        setPendingAction(true);
-
-        // TODO: handle error when invoking action
-        const result = await action.invoke();
-
-        if (result.result) {
-            onClose?.();
-        }
-
-        setCurrentAction(undefined);
-        setPendingAction(false);
-    };
 
     return (
         <div ref={rootRef} className="modal fade" tabIndex={-1} style={{ display: isShown ? "block" : "none", zIndex: 1060 + modalIndex + 1 }}>
             <div className={buildClasses(
                 "modal-dialog", "modal-dialog-centered", "modal-dialog-scrollable",
-                fullScreen ? "fullscreen" : "",
+                fullscreen ? "modal-fullscreen" : "",
                 size === "sm" ? "modal-sm" : "",
                 size === "lg" ? "modal-lg" : "",
                 size === "xl" ? "modal-xl" : ""

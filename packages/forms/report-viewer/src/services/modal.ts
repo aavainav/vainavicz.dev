@@ -15,17 +15,44 @@ export interface IModalEvent {
 
 /** Defines a service showing modal dialogs for the application. */
 export interface IModalService {
+    /** An event that is raised when a modal is closed. */
     readonly onCloseModal: IEvent<IModalEvent>;
+    /** An event that is raised when a modal is shown. */
     readonly onShowModal: IEvent<IModalEvent>;
+
+    /** Closes the modal with the specified id. */
     closeModal(id: number): void;
+    /** Shows a modal with the specified options. */
     showModal(options: IModalOptions): IModal;
+    /** Shows a modal prompting the user to confirm an action. */
+    showConfirmModal(options: IConfirmOptions): IModal;
+    /** Shows a modal prompting the user to save, discard, or cancel when leaving with unsaved changes. */
     showSaveChangesModal(options: ISaveChangesOptions): IModal;
 }
 
+/** Defines options for showing a save changes confirmation modal. */
 export interface ISaveChangesOptions {
+    /** Invoked when the user cancels and chooses to continue editing. */
     readonly onCancel: () => Promise<void>;
+    /** Invoked when the user chooses to discard their changes. */
     readonly onDiscard: () => Promise<void>;
+    /** Invoked when the user chooses to save their changes. */
     readonly onSave: () => Promise<void>;
+}
+
+/** Defines options for showing a confirmation modal. */
+export interface IConfirmOptions {
+    /** An optional title for the modal. Defaults to "Please confirm". */
+    readonly title?: string;
+    /** The message to display in the modal. */
+    readonly message: string;
+    /** An optional label for the confirm button. Defaults to "Confirm". */
+    readonly confirmText?: string;
+
+    /** Invoked when the user cancels the confirmation. */
+    readonly onCancel: () => Promise<void>;
+    /** Invoked when the user confirms the action. */
+    readonly onConfirm: () => Promise<void>;
 }
 
 export interface IModal {
@@ -89,6 +116,26 @@ export class ModalService implements IModalService {
         return {
             close: () => this.closeModal(id)
         };
+    }
+
+    showConfirmModal(options: IConfirmOptions): IModal {
+        return this.showModal({
+            title: options.title ?? "Please confirm",
+            content: options.message,
+            contentProps: {},
+            actions: [
+                {
+                    title: "Cancel",
+                    invoke: () => options.onCancel().then(() => ({ result: true }))
+                },
+                {
+                    title: options.confirmText ?? "Confirm",
+                    primary: true,
+                    invoke: () => options.onConfirm().then(() => ({ result: true }))
+                },
+            ],
+            persistent: true
+        });
     }
 
     showSaveChangesModal(options: ISaveChangesOptions): IModal {

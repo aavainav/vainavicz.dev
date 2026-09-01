@@ -17,6 +17,11 @@ export class S438FormModel extends CitationForm implements IS438Form {
     public readonly frontPage: PageDefinition<FrontPageModel> = this.schema.frontPage;
     public readonly noticePage: PageDefinition<NoticePageModel> = this.schema.noticePage;
 
+    public async initialize(): Promise<this> {
+        const form = await super.initialize();
+        return form.addRuleCollection(this.schema.ruleCollection);
+    }
+
     /** Retrieves the collection of front pages for the form. */
     public getFrontPageCollection(): PageCollection {
         return this.get<PageCollection>(this.frontPage);

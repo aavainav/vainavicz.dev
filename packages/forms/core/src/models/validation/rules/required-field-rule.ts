@@ -1,18 +1,20 @@
 import { FieldModel, TValueType } from "../../field";
+import { FieldDefinition } from "../../field-definition";
 import { IRule, Rule } from "../rule";
+import { RegisterRule } from "../rules-manager";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 /** Defines a validation rule that ensures a field is not empty. */
 export interface IRequiredFieldRule extends IRule {
 }
 
-// TODO: reintroduce @RegisterRule once a rules-manager service exists to register rule types with.
 /** Represents a validation rule that ensures a field is not empty. */
+@RegisterRule(RequiredFieldRule.name)
 export class RequiredFieldRule extends Rule implements IRequiredFieldRule  {
     static readonly defaultMessage = "This field is required.";
 
-    constructor(message?: string, severity?: RuleViolationSeverity) {
-        super(RequiredFieldRule.name, message ?? RequiredFieldRule.defaultMessage, severity);
+    constructor(fieldDefinition: FieldDefinition<FieldModel<TValueType>>, message?: string, severity?: RuleViolationSeverity) {
+        super(RequiredFieldRule.name, fieldDefinition, message ?? RequiredFieldRule.defaultMessage, severity);
     }
 
     public validate(field: FieldModel<TValueType>): Array<IRuleViolation> {

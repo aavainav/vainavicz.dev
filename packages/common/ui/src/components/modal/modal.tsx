@@ -1,4 +1,5 @@
 import * as React from "react";
+import { buildClasses } from "../../utils/class-names";
 
 export type CModalSize = "sm" | "lg" | "xl";
 
@@ -8,29 +9,6 @@ export interface ICModal {
     hideModal(): void;
     /** The show function for the modal. */
     showModal(): void;
-}
-
-interface ICModalProps {
-    /** The title of the modal. */
-    readonly title?: string;
-    /** The size of the modal. */
-    readonly size?: CModalSize;
-    /** Whether the modal is persistent. */
-    readonly persistent?: boolean;
-    /** Whether the modal is fullscreen. */
-    readonly fullscreen?: boolean;
-    /** Whether the modal is shown. */
-    readonly show?: boolean;
-    /** Whether the modal has a backdrop. */
-    readonly backdrop?: boolean;
-    /** The index of the modal. */
-    readonly modalIndex?: number;
-    /** The actions for the modal footer. */
-    readonly actions?: ICModalAction[];
-    /** The close action for the modal. */
-    readonly close?: ICModalCloseAction;
-    /** Invoked when the modal is closed. */
-    readonly onClose?: () => void;
 }
 
 /** Defines an action that will be appended to the modal footer. */
@@ -51,102 +29,180 @@ export interface ICModalResult {
     readonly result: boolean;
 }
 
-const CModal = React.forwardRef<ICModal, React.PropsWithChildren<ICModalProps>>((props, ref) => {
-    const [visible, setVisible] = React.useState(props.show ?? false);
+interface ICModalProps {
+    /** The title of the modal. */
+    readonly title?: string;
+    /** The size of the modal. */
+    readonly size?: CModalSize;
+    /** Whether the modal is fullscreen. */
+    readonly fullscreen?: boolean;
+    /** Whether the modal is shown. */
+    readonly show?: boolean;
+    /** Whether the modal has a backdrop. */
+    readonly backdrop?: boolean;
+    /** Whether the modal remains open when clicking outside of it. */
+    readonly persistent?: boolean;
+    /** The index of the modal. */
+    readonly modalIndex?: number;
+    /** The close action for the modal. */
+    readonly close?: ICModalCloseAction;
+    /** The actions for the modal footer. */
+    readonly actions?: ICModalAction[];
+    /** Invoked when the modal is closed. */
+    readonly onClose?: () => void;
+}
 
-    React.useImperativeHandle(ref, () => ({
-        hideModal: () => setVisible(false),
-        showModal: () => setVisible(true)
-    }), []);
+const CModal = React.forwardRef<ICModal, React.PropsWithChildren<ICModalProps>>(function CModal({
+    title,
+    size,
+    fullscreen = false,
+    show = true,
+    backdrop = true,
+    persistent = false,
+    modalIndex = 0,
+    close,
+    actions,
+    children,
+    onClose
+}, ref) {
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    const backdropElementRef = React.useRef<HTMLElement | undefined>(undefined);
+    const [isShown, setIsShown] = React.useState(false);
+    const [pendingAction, setPendingAction] = React.useState(false);
+    const [currentAction, setCurrentAction] = React.useState<ICModalAction | ICModalCloseAction>();
 
-    React.useEffect(() => {
-        setVisible(props.show ?? false);
-    }, [props.show]);
+    const invokeAction = React.useCallback(async (action: ICModalAction | ICModalCloseAction): Promise<void> => {
+        setCurrentAction(action);
+        setPendingAction(true);
 
-    if (!visible) {
-        return null;
-    }
+        // TODO: handle error when invoking action
+        const result = await action.invoke();
 
-    const fullscreen = props.fullscreen ?? false;
-    const maxWidth = fullscreen ? "100%" : props.size === "sm" ? "420px" : props.size === "xl" ? "1100px" : "720px";
-
-    const close = async () => {
-        if (props.close) {
-            await props.close.invoke();
+        if (result.result) {
+            onClose?.();
         }
 
-        props.onClose?.();
-    };
+        setCurrentAction(undefined);
+        setPendingAction(false);
+    }, [onClose]);
 
-    // TODO: clean up the styling on the html elements.
-    return (
-        <div
-            role="presentation"
-            style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 1000 + (props.modalIndex ?? 0),
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "1rem",
-                backgroundColor: "rgba(0, 0, 0, 0.35)"
-            }}
-            onClick={() => {
-                if (!props.persistent) {
-                    void close();
+    const dismiss = React.useCallback((): void => {
+        if (close) {
+            void invokeAction(close);
+        } else {
+            onClose?.();
+        }
+    }, [close, invokeAction, onClose]);
+
+    const hideModal = React.useCallback((): void => {
+        if (isShown && rootRef.current) {
+            setIsShown(false);
+
+            document.body.classList.remove("modal-open");
+
+            rootRef.current.removeAttribute("aria-modal");
+            rootRef.current.removeAttribute("role");
+            rootRef.current.setAttribute("aria-hidden", "true");
+            rootRef.current.classList.remove("show");
+
+            if (backdropElementRef.current) {
+                backdropElementRef.current.remove();
+                backdropElementRef.current = undefined;
+            }
+        }
+    }, [isShown]);
+
+    const showModal = React.useCallback((): void => {
+        if (!isShown && rootRef.current) {
+            setIsShown(true);
+            document.body.classList.add("modal-open");
+
+            rootRef.current.removeAttribute("aria-hidden");
+            rootRef.current.setAttribute("aria-modal", "true");
+            rootRef.current.setAttribute("role", "dialog");
+            rootRef.current.classList.add("show");
+
+            if (backdrop) {
+                const backdropElement = document.createElement("div");
+                backdropElement.classList.add("modal-backdrop", "fade", "show");
+
+                if (modalIndex > 0) {
+                    // 1060 is the z-index used by Bootstrap 5 for modals: https://getbootstrap.com/docs/5.0/layout/z-index/
+                    backdropElement.style.zIndex = (1060 + modalIndex).toString();
                 }
-            }}
-        >
-            <div
-                role="dialog"
-                aria-modal="true"
-                style={{
-                    width: fullscreen ? "100%" : "100%",
-                    maxWidth,
-                    maxHeight: fullscreen ? "100%" : "90vh",
-                    overflow: "auto",
-                    backgroundColor: "#fff",
-                    borderRadius: "0.5rem",
-                    boxShadow: "0 16px 40px rgba(0, 0, 0, 0.2)"
-                }}
-                onClick={event => event.stopPropagation()}
-            >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1rem 1.25rem", borderBottom: "1px solid #e5e7eb" }}>
-                    <h3 style={{ margin: 0, fontSize: "1.1rem" }}>{props.title ?? "Modal"}</h3>
-                    {props.close ? (
-                        <button type="button" onClick={() => void close()} style={{ border: "none", background: "transparent", cursor: "pointer", fontSize: "1.25rem" }}>
-                            ×
-                        </button>
-                    ) : null}
+
+                if (!persistent) {
+                    backdropElement.addEventListener("click", dismiss);
+                }
+
+                document.body.append(backdropElement);
+                backdropElementRef.current = backdropElement;
+            }
+        }
+    }, [isShown, backdrop, modalIndex, persistent, dismiss]);
+
+    React.useImperativeHandle(ref, () => ({ hideModal, showModal }), [hideModal, showModal]);
+
+    React.useEffect(() => {
+        if (show) {
+            showModal();
+        } else {
+            hideModal();
+        }
+    }, [show, showModal, hideModal]);
+
+    React.useEffect(() => {
+        return () => {
+            document.body.classList.remove("modal-open");
+
+            if (backdropElementRef.current) {
+                backdropElementRef.current.remove();
+                backdropElementRef.current = undefined;
+            }
+        };
+    }, []);
+
+    return (
+        <div ref={rootRef} className="modal fade" tabIndex={-1} style={{ display: isShown ? "block" : "none", zIndex: 1060 + modalIndex + 1 }}>
+            <div className={buildClasses(
+                "modal-dialog", "modal-dialog-centered", "modal-dialog-scrollable",
+                fullscreen ? "modal-fullscreen" : "",
+                size === "sm" ? "modal-sm" : "",
+                size === "lg" ? "modal-lg" : "",
+                size === "xl" ? "modal-xl" : ""
+            )}>
+                <span tabIndex={0} />
+                <div className="modal-content rounded-0 border-dark">
+                    <header className="modal-header">
+                        <h5 className="modal-title">{title}</h5>
+                        {close && (
+                            <button type="button" className="btn-close" aria-label="Close" onClick={() => void invokeAction(close)} />
+                        )}
+                    </header>
+                    <div className="modal-body">{children}</div>
+                    {actions && actions.length > 0 && (
+                        <footer className="modal-footer">
+                            {actions.map((action) => (
+                                <button
+                                    key={action.title}
+                                    type="button"
+                                    className={buildClasses("btn", action.primary ? "btn-primary" : "btn-outline-secondary")}
+                                    disabled={pendingAction}
+                                    onClick={() => void invokeAction(action)}
+                                >
+                                    {currentAction === action && (
+                                        <>
+                                            <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
+                                            <span className="visually-hidden">Waiting...</span>
+                                        </>
+                                    )}
+                                    {action.title}
+                                </button>
+                            ))}
+                        </footer>
+                    )}
                 </div>
-                <div style={{ padding: "1.25rem" }}>{props.children}</div>
-                {props.actions?.length ? (
-                    <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem", padding: "1rem 1.25rem", borderTop: "1px solid #e5e7eb" }}>
-                        {props.actions.map(action => (
-                            <button
-                                key={action.title}
-                                type="button"
-                                onClick={async () => {
-                                    const result = await action.invoke();
-                                    if (result.result) {
-                                        props.onClose?.();
-                                    }
-                                }}
-                                style={{
-                                    padding: "0.5rem 0.9rem",
-                                    borderRadius: "0.375rem",
-                                    border: action.primary ? "none" : "1px solid #d1d5db",
-                                    backgroundColor: action.primary ? "#2563eb" : "#fff",
-                                    color: action.primary ? "#fff" : "#111827",
-                                    cursor: "pointer"
-                                }}
-                            >
-                                {action.title}
-                            </button>
-                        ))}
-                    </div>
-                ) : null}
+                <span tabIndex={0} />
             </div>
         </div>
     );

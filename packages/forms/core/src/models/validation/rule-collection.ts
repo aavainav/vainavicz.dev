@@ -7,8 +7,6 @@ export interface IRuleCollection {
     addRuleCollection: (ruleCollection: RuleCollection) => RuleCollection;
     /** Gets the rules from the collection. */
     getRules: () => Array<Rule>;
-    /** Validates all the rules in the collection. */
-    validate: () => void;
 }
 
 /**
@@ -33,11 +31,5 @@ export class RuleCollection implements IRuleCollection {
 
     public getRules(): Array<Rule> {
         return [...this.rules];
-    }
-
-    public validate(): void {
-        this.rules.forEach((rule) => {
-            rule.validate(undefined);
-        });
     }
 }

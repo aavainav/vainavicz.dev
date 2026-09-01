@@ -9,6 +9,7 @@ import type { SectionModel } from "./section";
 import type { SectionDefinition } from "./section-definition";
 import { ISchema } from "./schema";
 import { RuleCollection } from "./validation/rule-collection";
+import { withChanges } from "../utils/clone";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type FormType = "crash" | "citation" | "tow" | "none";
@@ -65,6 +66,8 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public readonly version: string;
     public readonly type: FormType;
 
+    public readonly ruleCollection: RuleCollection = new RuleCollection([]);
+
     private static readonly schema: Map<Function, ISchema> = new Map<Function, ISchema>();
 
     public async initialize(): Promise<this> {
@@ -88,8 +91,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     }
 
     public addRuleCollection(ruleCollection: RuleCollection): this {
-        // TODO: reintroduce a rules-manager service once the React app defines one; this is currently a no-op.
-        return this;
+        return withChanges(this, { ruleCollection: this.ruleCollection.addRuleCollection(ruleCollection) });
     }
 
     public get<TPage>(pageDefinition: PageDefinition): TPage {
@@ -138,7 +140,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     }
 
     public getRuleCollection(): RuleCollection {
-        throw new Error("getRuleCollection() should be implemented in subclasses.");
+        return this.ruleCollection;
     }
 
     public removePage(index: number, pageDefinition: PageDefinition): this {

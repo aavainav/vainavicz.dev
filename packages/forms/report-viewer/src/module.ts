@@ -6,6 +6,7 @@ import { IReportViewerOptions } from "./options";
 import {
     IAlertService,
     IFormDataProvider,
+    IModalService,
     INavigationRegistrationService,
     INavigationService,
     IReportViewerRegistrationService,
@@ -13,6 +14,7 @@ import {
     IReportViewerService,
     IRulesManagerFactory,
     AlertService,
+    ModalService,
     NavigationService,
     ReportViewerService,
     RulesManagerFactory,
@@ -44,6 +46,7 @@ export class ReportViewerModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAlertService, AlertService>(IAlertService, AlertService);
+        registration.register<IModalService, ModalService>(IModalService, ModalService);
 
         const navigationServiceFactory = new SingletonServiceFactory(NavigationService);
         registration.registerSingleton<INavigationService, NavigationService>(INavigationService, navigationServiceFactory);

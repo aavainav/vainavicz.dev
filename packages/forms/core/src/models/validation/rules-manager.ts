@@ -1,7 +1,7 @@
-import { FormModel } from "../models/form";
-import { Rule } from "../models/validation/rule";
-import { RuleCollection } from "../models/validation/rule-collection";
-import { ViolationCollection } from "../models/validation/violation-collection";
+import { FormModel } from "../form";
+import { Rule } from "./rule";
+import { RuleCollection } from "./rule-collection";
+import { ViolationCollection } from "./violation-collection";
 
 type RuleConstructor<T> = new (...args: any[]) => T;
 
@@ -45,8 +45,8 @@ export class RulesManager implements IRulesManager {
 
     readonly form: FormModel;
 
-    readonly violationCollection: ViolationCollection;
-    readonly ruleCollection: RuleCollection;
+    violationCollection: ViolationCollection;
+    ruleCollection: RuleCollection;
 
     constructor(form: FormModel, ruleCollection: RuleCollection = new RuleCollection([])) {
         this.form = form;
@@ -55,7 +55,7 @@ export class RulesManager implements IRulesManager {
     }
 
     public addRuleCollection(ruleCollection: RuleCollection): void {
-        this.ruleCollection.addRuleCollection(ruleCollection);
+        this.ruleCollection = this.ruleCollection.addRuleCollection(ruleCollection);
     }
 
     public getRuleCollection(): RuleCollection {
@@ -76,6 +76,20 @@ export class RulesManager implements IRulesManager {
     }
 
     public validate(): void {
-        this.ruleCollection.validate();
+        let violationCollection = new ViolationCollection();
+
+        for (const rule of this.ruleCollection.getRules()) {
+            const fieldsByPage = this.form.getFields(rule.fieldDefinition);
+
+            for (const fields of fieldsByPage.values()) {
+                for (const field of fields) {
+                    for (const violation of rule.validate(field)) {
+                        violationCollection = violationCollection.addViolation(violation);
+                    }
+                }
+            }
+        }
+
+        this.violationCollection = violationCollection;
     }
 }
