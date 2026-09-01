@@ -19,7 +19,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
         <FSection>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
-                    <FFieldControl label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["top", "bottom"]}>
                         <FFieldInput
                             id={issuedBy.id}
                             disabled={!issuedBy.getIsEnabled()}
@@ -30,7 +30,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={rank.label} labelFor={rank.id} borderEdges={["top"]}>
+                    <FFieldControl label={rank.label} labelFor={rank.id} borderEdges={["left", "top", "bottom"]}>
                         <FFieldInput
                             id={rank.id}
                             disabled={!rank.getIsEnabled()}
@@ -41,7 +41,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={scCjaNumber.label} labelFor={scCjaNumber.id} borderEdges={["top", "right"]}>
+                    <FFieldControl label={scCjaNumber.label} labelFor={scCjaNumber.id} borderEdges={["left", "top", "bottom"]}>
                         <FFieldInput
                             id={scCjaNumber.id}
                             disabled={!scCjaNumber.getIsEnabled()}

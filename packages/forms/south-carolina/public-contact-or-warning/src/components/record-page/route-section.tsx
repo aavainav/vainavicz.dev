@@ -18,7 +18,7 @@ export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.J
         <FSection>
             <FFormStackPanel direction="horizontal">
                 <div className="w-50">
-                    <FFieldControl label={type.label} labelFor={type.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={type.label} labelFor={type.id} borderEdges={["top"]}>
                         <FFieldInput
                             id={type.id}
                             disabled={!type.getIsEnabled()}
@@ -29,7 +29,7 @@ export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.J
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["top", "right"]}>
+                    <FFieldControl label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={numberOrName.id}
                             disabled={!numberOrName.getIsEnabled()}

@@ -21,7 +21,7 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
         <FSection>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
-                    <FFieldControl label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["top"]}>
                         <FFieldInput
                             id={licenseNumber.id}
                             disabled={!licenseNumber.getIsEnabled()}
@@ -32,7 +32,7 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={state.label} labelFor={state.id} borderEdges={["top"]}>
+                    <FFieldControl label={state.label} labelFor={state.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={state.id}
                             disabled={!state.getIsEnabled()}
@@ -43,7 +43,7 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={make.label} labelFor={make.id} borderEdges={["top"]}>
+                    <FFieldControl label={make.label} labelFor={make.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={make.id}
                             disabled={!make.getIsEnabled()}
@@ -54,7 +54,7 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={year.label} labelFor={year.id} borderEdges={["top"]}>
+                    <FFieldControl label={year.label} labelFor={year.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={year.id}
                             disabled={!year.getIsEnabled()}
@@ -64,7 +64,7 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
                         />
                     </FFieldControl>
                 </div>
-                <FBorder borderEdges={["top", "right"]}>
+                <FBorder borderEdges={["left", "top"]}>
                     <FFieldCheckbox
                         id={cmv.id}
                         label={cmv.label}

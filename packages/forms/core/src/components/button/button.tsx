@@ -25,6 +25,7 @@ export type FButtonVariant =
     "outline-dark";
 
 interface IFButtonProps {
+    readonly id?: string;
     readonly buttonStyle?: FButtonStyle;
     readonly className?: string;
     readonly disabled?: boolean;
@@ -65,6 +66,7 @@ function getButtonVisualClasses(buttonStyle: FButtonStyle, variant: FButtonVaria
 }
 
 export default function FButton({
+    id,
     buttonStyle = "default",
     type = "default",
     variant = "primary",
@@ -93,6 +95,7 @@ export default function FButton({
 
         return (
             <a
+                id={id}
                 href={href}
                 role={href[0] === "#" ? "button" : "link"}
                 aria-disabled={disabled ? "true" : undefined}
@@ -106,7 +109,7 @@ export default function FButton({
     }
 
     return (
-        <button type={resolvedType as "button" | "reset" | "submit"} className={buildClasses(visualClasses, className)} disabled={disabled} onClick={onClick}>
+        <button id={id} type={resolvedType as "button" | "reset" | "submit"} className={buildClasses(visualClasses, className)} disabled={disabled} onClick={onClick}>
             {content}
         </button>
     );

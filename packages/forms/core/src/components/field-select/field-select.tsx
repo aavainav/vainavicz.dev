@@ -1,9 +1,10 @@
 import { createPopper, Instance, Options, Placement } from "@popperjs/core";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { FButton } from "../button";
 import FFieldInput, { IFieldInputComponent } from "../field-input/field-input";
-import { buildClasses } from "../../utils/class-names";
 import { IOptionValue } from "./model";
+import { buildClasses } from "../../utils/class-names";
 
 export type { Placement };
 
@@ -193,15 +194,16 @@ export default function FFieldSelect({
     return (
         <div className="f-field-select">
             <div ref={toggleRef} className={isOpen ? "show" : ""}>
-                <button
+                <FButton
                     id={id}
                     type="button"
-                    className={buildClasses("f-field-select__toggle form-select", invalid ? "is-invalid" : "")}
+                    className={buildClasses("f-field-select__toggle form-select", invalid ? "is-invalid" : "", "rounded-0")}
                     disabled={disabled}
+                    variant="none"
                     onClick={toggleMenu}
                 >
-                    <span className={selectedOptions.length === 0 ? "text-muted" : ""}>{title}</span>
-                </button>
+                    <span className={buildClasses("fw-bold", selectedOptions.length === 0 ? "text-muted" : "")}>{title}</span>
+                </FButton>
             </div>
             <div
                 ref={menuRef}

@@ -20,7 +20,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
         <FSection>
             <FFormStackPanel direction="horizontal">
                 <div className="w-50">
-                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
                         <FFieldInput
                             id={county.id}
                             disabled={!county.getIsEnabled()}
@@ -31,7 +31,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={date.label} labelFor={date.id} borderEdges={["top"]}>
+                    <FFieldControl label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
                         <FFieldInput
                             type="date"
                             id={date.id}
@@ -43,7 +43,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={time.label} labelFor={time.id} borderEdges={["top"]}>
+                    <FFieldControl label={time.label} labelFor={time.id} borderEdges={["left", "top", "bottom"]}>
                         <FFieldInput
                             id={time.id}
                             disabled={!time.getIsEnabled()}
@@ -54,7 +54,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={cadCallNumber.label} labelFor={cadCallNumber.id} borderEdges={["top", "right"]}>
+                    <FFieldControl label={cadCallNumber.label} labelFor={cadCallNumber.id} borderEdges={["left", "top", "bottom"]}>
                         <FFieldInput
                             id={cadCallNumber.id}
                             disabled={!cadCallNumber.getIsEnabled()}

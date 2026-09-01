@@ -32,7 +32,7 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
         <FSection>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
-                    <FFieldControl label={firstName.label} labelFor={firstName.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={firstName.label} labelFor={firstName.id} borderEdges={["top"]}>
                         <FFieldInput
                             id={firstName.id}
                             disabled={!firstName.getIsEnabled()}
@@ -43,7 +43,7 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                     </FFieldControl>
                 </div>
                 <div className="w-25">
-                    <FFieldControl label={middleInitial.label} labelFor={middleInitial.id} borderEdges={["top"]}>
+                    <FFieldControl label={middleInitial.label} labelFor={middleInitial.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={middleInitial.id}
                             disabled={!middleInitial.getIsEnabled()}
@@ -54,7 +54,7 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={lastName.label} labelFor={lastName.id} borderEdges={["top", "right"]}>
+                    <FFieldControl label={lastName.label} labelFor={lastName.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={lastName.id}
                             disabled={!lastName.getIsEnabled()}
@@ -66,8 +66,8 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                 </div>
             </FFormStackPanel>
             <FFormStackPanel direction="horizontal">
-                <div className="w-50">
-                    <FFieldControl label={licensedState.label} labelFor={licensedState.id} borderEdges={["left", "top"]}>
+                <div className="w-25">
+                    <FFieldControl label={licensedState.label} labelFor={licensedState.id} borderEdges={["top"]}>
                         <FFieldInput
                             id={licensedState.id}
                             disabled={!licensedState.getIsEnabled()}
@@ -78,7 +78,7 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                     </FFieldControl>
                 </div>
                 <div className="w-100">
-                    <FFieldControl label={driverLicenseNumber.label} labelFor={driverLicenseNumber.id} borderEdges={["top"]}>
+                    <FFieldControl label={driverLicenseNumber.label} labelFor={driverLicenseNumber.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={driverLicenseNumber.id}
                             disabled={!driverLicenseNumber.getIsEnabled()}
@@ -88,7 +88,9 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                         />
                     </FFieldControl>
                 </div>
-                <div className="w-50">
+            </FFormStackPanel>
+            <FFormStackPanel direction="horizontal">
+                <div className="w-25">
                     <FFieldControl label={race.label} labelFor={race.id} borderEdges={["top"]}>
                         <FFieldInput
                             id={race.id}
@@ -99,11 +101,12 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                         />
                     </FFieldControl>
                 </div>
-                <div className="w-50">
-                    <FFieldControl label={gender.label} labelFor={gender.id} borderEdges={["top", "right"]}>
+                <div className="w-25">
+                    <FFieldControl label={gender.label} labelFor={gender.id} borderEdges={["left", "top"]}>
                         <FFieldSelect
                             id={gender.id}
                             disabled={!gender.getIsEnabled()}
+                            format="valueOnly"
                             invalid={gender.getHasError()}
                             options={genderOptions}
                             value={gender.getValue()}
@@ -111,9 +114,7 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                         />
                     </FFieldControl>
                 </div>
-            </FFormStackPanel>
-            <FFormStackPanel direction="horizontal">
-                <div className="w-50">
+                <div className="w-100">
                     <FFieldControl label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             type="date"
@@ -125,6 +126,8 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                         />
                     </FFieldControl>
                 </div>
+            </FFormStackPanel>
+            <FFormStackPanel direction="horizontal">
                 <div className="w-50">
                     <FFieldControl label={latitude.label} labelFor={latitude.id} borderEdges={["top"]}>
                         <FFieldInput

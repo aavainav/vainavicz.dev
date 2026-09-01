@@ -17,13 +17,13 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
 
     return (
         <FSection>
-            <div className="border border-bottom-0 border-dark text-center">
-                <h4>STATE OF SOUTH CAROLINA</h4>
-                <h6 className="mb-0">PUBLIC CONTACT / WARNING</h6>
+            <div className="text-center">
+                <h4 className="fw-bold mb-0">STATE OF SOUTH CAROLINA</h4>
+                <h4 className="fw-bold mb-0">PUBLIC CONTACT / WARNING</h4>
             </div>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
-                    <FFieldControl label={agencyName.label} labelFor={agencyName.id} borderEdges={["left", "top"]}>
+                    <FFieldControl label={agencyName.label} labelFor={agencyName.id} border="hidden">
                         <FFieldInput
                             id={agencyName.id}
                             disabled={!agencyName.getIsEnabled()}
@@ -34,7 +34,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={city.label} labelFor={city.id} borderEdges={["top"]}>
+                    <FFieldControl label={city.label} labelFor={city.id} border="hidden">
                         <FFieldInput
                             id={city.id}
                             disabled={!city.getIsEnabled()}
@@ -45,7 +45,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                     </FFieldControl>
                 </div>
                 <div className="w-50">
-                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["top", "right"]}>
+                    <FFieldControl label={county.label} labelFor={county.id} border="hidden">
                         <FFieldInput
                             id={county.id}
                             disabled={!county.getIsEnabled()}
