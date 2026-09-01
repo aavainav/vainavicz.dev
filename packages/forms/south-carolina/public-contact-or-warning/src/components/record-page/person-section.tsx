@@ -1,5 +1,7 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { useService } from "@common/react";
+import { FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection, IOptionValue } from "@forms/core";
+import { IPublicContactOrWarningService } from "../../services";
 import { PersonSectionModel } from "../../models/record-page/person-section";
 
 interface IPersonSectionProps {
@@ -11,6 +13,8 @@ interface IPersonSectionProps {
 
 /** Defines the person section (the person contacted) of the public contact/warning record. */
 export const PersonSection = ({ section, onChange }: IPersonSectionProps): React.JSX.Element => {
+    const publicContactOrWarningService = useService<IPublicContactOrWarningService>(IPublicContactOrWarningService);
+
     const firstName = section.getFirstName();
     const middleInitial = section.getMiddleInitial();
     const lastName = section.getLastName();
@@ -21,6 +25,8 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
     const dateOfBirth = section.getDateOfBirth();
     const latitude = section.getLatitude();
     const longitude = section.getLongitude();
+
+    const genderOptions = publicContactOrWarningService.getGenderOptions();
 
     return (
         <FSection>
@@ -95,12 +101,13 @@ export const PersonSection = ({ section, onChange }: IPersonSectionProps): React
                 </div>
                 <div className="w-50">
                     <FFieldControl label={gender.label} labelFor={gender.id} borderEdges={["top", "right"]}>
-                        <FFieldInput
+                        <FFieldSelect
                             id={gender.id}
                             disabled={!gender.getIsEnabled()}
                             invalid={gender.getHasError()}
+                            options={genderOptions}
                             value={gender.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.gender, gender.setValue(value)))}
+                            onChange={(value) => onChange?.(section.set(section.gender, gender.setValue(value as IOptionValue)))}
                         />
                     </FFieldControl>
                 </div>

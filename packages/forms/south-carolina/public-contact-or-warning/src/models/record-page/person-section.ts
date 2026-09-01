@@ -1,4 +1,4 @@
-import { ISection, FieldDefinition, FormModel, SectionModel, StringFieldModel } from "@forms/core";
+import { ISection, FieldDefinition, FormModel, OptionFieldModel, SectionModel, StringFieldModel } from "@forms/core";
 import { PublicContactOrWarningFormSchema } from "../public-contact-or-warning-form-schema";
 
 export interface IPersonSection extends ISection {
@@ -17,7 +17,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
     public readonly licensedState: FieldDefinition<StringFieldModel> = this.schema.personFields.personLicensedState;
     public readonly driverLicenseNumber: FieldDefinition<StringFieldModel> = this.schema.personFields.personDriverLicenseNumber;
     public readonly race: FieldDefinition<StringFieldModel> = this.schema.personFields.personRace;
-    public readonly gender: FieldDefinition<StringFieldModel> = this.schema.personFields.personGender;
+    public readonly gender: FieldDefinition<OptionFieldModel> = this.schema.personFields.personGender;
     public readonly dateOfBirth: FieldDefinition<StringFieldModel> = this.schema.personFields.personDateOfBirth;
     public readonly latitude: FieldDefinition<StringFieldModel> = this.schema.personFields.personLatitude;
     public readonly longitude: FieldDefinition<StringFieldModel> = this.schema.personFields.personLongitude;
@@ -28,7 +28,7 @@ export class PersonSectionModel extends SectionModel implements IPersonSectionMo
     public getLicensedState(): StringFieldModel { return this.get<StringFieldModel>(this.licensedState); }
     public getDriverLicenseNumber(): StringFieldModel { return this.get<StringFieldModel>(this.driverLicenseNumber); }
     public getRace(): StringFieldModel { return this.get<StringFieldModel>(this.race); }
-    public getGender(): StringFieldModel { return this.get<StringFieldModel>(this.gender); }
+    public getGender(): OptionFieldModel { return this.get<OptionFieldModel>(this.gender); }
     public getDateOfBirth(): StringFieldModel { return this.get<StringFieldModel>(this.dateOfBirth); }
     public getLatitude(): StringFieldModel { return this.get<StringFieldModel>(this.latitude); }
     public getLongitude(): StringFieldModel { return this.get<StringFieldModel>(this.longitude); }

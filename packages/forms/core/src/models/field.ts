@@ -1,7 +1,14 @@
 import { withChanges } from "../utils/clone";
 
 export type FieldModelConstructor<T> = new (field: IField) => T;
-export type TValueType = string | number | boolean | string[] | number[] | boolean[];
+
+/** Represents a value/description pair */
+export interface IOptionValue {
+    readonly value: string;
+    readonly description: string;
+}
+
+export type TValueType = string | number | boolean | string[] | number[] | boolean[] | IOptionValue;
 
 /** Describes the raw shape of a field, as provided to a `FieldModel` constructor. */
 export interface IField {

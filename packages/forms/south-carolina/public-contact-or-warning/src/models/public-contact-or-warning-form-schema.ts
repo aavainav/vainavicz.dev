@@ -6,6 +6,7 @@ import {
     FieldDefinition,
     FormDefinition,
     NumberFieldModel,
+    OptionFieldModel,
     PageDefinition,
     RequiredFieldRule,
     RuleCollection,
@@ -43,7 +44,7 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
         readonly personLicensedState: FieldDefinition<StringFieldModel>;
         readonly personDriverLicenseNumber: FieldDefinition<StringFieldModel>;
         readonly personRace: FieldDefinition<StringFieldModel>;
-        readonly personGender: FieldDefinition<StringFieldModel>;
+        readonly personGender: FieldDefinition<OptionFieldModel>;
         readonly personDateOfBirth: FieldDefinition<StringFieldModel>;
         readonly personLatitude: FieldDefinition<StringFieldModel>;
         readonly personLongitude: FieldDefinition<StringFieldModel>;
@@ -157,7 +158,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         personLicensedState: { label: "ST. Licensed", ctor: StringFieldModel },
         personDriverLicenseNumber: { label: "Driver's License No.", ctor: StringFieldModel },
         personRace: { label: "Race / Ethnicity", ctor: StringFieldModel },
-        personGender: { label: "Gender", ctor: StringFieldModel },
+        personGender: { label: "Gender", ctor: OptionFieldModel },
         personDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
         personLatitude: { label: "Latitude", ctor: StringFieldModel },
         personLongitude: { label: "Longitude", ctor: StringFieldModel }

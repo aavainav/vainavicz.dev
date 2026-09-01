@@ -59,7 +59,7 @@ export class PublicContactOrWarningFormModel extends FormModel implements IPubli
         }
 
         if (data.violatorGender !== undefined) {
-            person = person.set(person.gender, person.getGender().setValue(data.violatorGender));
+            person = person.set(person.gender, person.getGender().setValue({ value: data.violatorGender, description: "" }));
         }
 
         page = page.set(page.personSection, person);
