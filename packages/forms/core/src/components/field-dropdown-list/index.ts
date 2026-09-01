@@ -1,6 +1,6 @@
 export { default as FFieldDropdownList } from "./field-dropdown-list";
 export type {
-    DropdownListSearchPredicate,
+    FDropdownListSearchPredicate,
     IDropdownListFilterTarget,
     IDropdownListInfo,
     IDropdownListItem,

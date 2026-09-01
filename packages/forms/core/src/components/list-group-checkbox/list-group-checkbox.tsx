@@ -4,11 +4,12 @@ import FFieldCheckbox from "../field-checkbox/field-checkbox";
 
 interface IFListGroupCheckboxProps {
     readonly id?: string;
+    readonly checked?: boolean;
     readonly disabled?: boolean;
+    readonly indeterminate?: boolean;
     readonly label?: string;
     readonly value?: string;
-    readonly checked?: boolean;
-    readonly indeterminate?: boolean;
+    
     onChange?: (checked: boolean) => void;
 }
 

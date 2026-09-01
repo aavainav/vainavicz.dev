@@ -1,6 +1,7 @@
 import React from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
+
 import { IDropdownController } from "../field-dropdown/field-dropdown";
+import { buildClasses } from "../../utils/class-names";
 
 /** Defines an item for the drop down when loading from a set of data-driven items. */
 export interface IDropdownItem {
@@ -8,9 +9,10 @@ export interface IDropdownItem {
     readonly icon?: string;
     /** True to keep the drop down open when the item is clicked; the default is false. */
     readonly keepOpen?: boolean;
-    readonly onClick: () => void;
-    readonly text: string | (() => string);
     readonly subText?: string | (() => string);
+    readonly text: string | (() => string);
+    
+    readonly onClick: () => void;
 }
 
 interface IFFieldDropdownItemProps {

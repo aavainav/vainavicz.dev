@@ -1,10 +1,10 @@
 import React from "react";
 import { buildClasses } from "@common/ui/dist/utils/class-names";
 
-export type ButtonSize = "large" | "normal" | "small";
-export type ButtonStyle = "default" | "muted";
-export type ButtonType = "button" | "default" | "link" | "reset" | "submit";
-export type ButtonVariant =
+export type FButtonSize = "large" | "normal" | "small";
+export type FButtonStyle = "default" | "muted";
+export type FButtonType = "button" | "default" | "link" | "reset" | "submit";
+export type FButtonVariant =
     "primary" |
     "secondary" |
     "success" |
@@ -25,21 +25,21 @@ export type ButtonVariant =
     "outline-dark";
 
 interface IFButtonProps {
-    readonly buttonStyle?: ButtonStyle;
-    readonly type?: ButtonType;
-    readonly variant?: ButtonVariant;
-    readonly size?: ButtonSize;
+    readonly buttonStyle?: FButtonStyle;
+    readonly className?: string;
+    readonly disabled?: boolean;
     readonly icon?: string;
     readonly link?: string;
-    readonly text?: string;
-    /** True to show the button active/focus shadow or false to hide it; the default is true. */
     readonly shadow?: boolean;
-    readonly disabled?: boolean;
-    readonly className?: string;
+    readonly size?: FButtonSize;
+    readonly text?: string;
+    readonly type?: FButtonType;
+    readonly variant?: FButtonVariant;
+    
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
 }
 
-function getButtonVisualClasses(buttonStyle: ButtonStyle, variant: ButtonVariant, size: ButtonSize, shadow: boolean): string {
+function getButtonVisualClasses(buttonStyle: FButtonStyle, variant: FButtonVariant, size: FButtonSize, shadow: boolean): string {
     const classes = [
         "btn",
         size === "small" ? "btn-sm" : "",

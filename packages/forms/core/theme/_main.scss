@@ -14,6 +14,8 @@
 
 @use "bootstrap-icons/font/bootstrap-icons.css";
 
+@use "./components/field-check";
+@use "./components/field-control";
+@use "./components/field-input";
 @use "./components/form";
-@use "./components/form-control";
 @use "./components/page";

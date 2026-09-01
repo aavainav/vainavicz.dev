@@ -1,14 +1,15 @@
 import { createPopper, Instance, Options, Placement, State } from "@popperjs/core";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
-import FButton, { ButtonSize, ButtonStyle, ButtonType, ButtonVariant } from "../button/button";
+
+import FButton, { FButtonSize, FButtonStyle, FButtonType, FButtonVariant } from "../button/button";
 import FFieldDropdownItem, { IDropdownItem } from "../field-dropdown-item/field-dropdown-item";
+import { buildClasses } from "../../utils/class-names";
 
 export type { Placement, State };
 
-export type DropdownArrowDisplay = "right" | "hidden";
-export type DropdownMenuWidth = "auto" | "stretch";
-export type DropdownMenuPadding = "default" | "none";
+export type FDropdownArrowDisplay = "right" | "hidden";
+export type FDropdownMenuWidth = "auto" | "stretch";
+export type FDropdownMenuPadding = "default" | "none";
 
 export interface IDropdownController {
     hideMenu(): void;
@@ -17,26 +18,26 @@ export interface IDropdownController {
 }
 
 interface IFFieldDropdownProps {
-    readonly arrowDisplay?: DropdownArrowDisplay;
-    readonly disabled?: boolean;
+    readonly arrowDisplay?: FDropdownArrowDisplay;
     /** Specifies custom CSS classes to add to the drop down button. */
     readonly buttonClass?: string;
     /** Specifies the type of button to use for the dropdown; the default is a link (anchor tag). */
-    readonly buttonType?: ButtonType;
-    readonly buttonStyle?: ButtonStyle;
-    readonly buttonSize?: ButtonSize;
-    readonly buttonVariant?: ButtonVariant;
+    readonly buttonType?: FButtonType;
+    readonly buttonStyle?: FButtonStyle;
+    readonly buttonSize?: FButtonSize;
+    readonly buttonVariant?: FButtonVariant;
     readonly buttonShadow?: boolean;
     readonly className?: string;
-    readonly menuPlacement?: Placement;
+    readonly disabled?: boolean;
     readonly fallbackPlacements?: Placement[];
-    readonly menuWidth?: DropdownMenuWidth;
-    readonly menuPadding?: DropdownMenuPadding;
+    readonly icon?: string;
+    readonly items?: IDropdownItem[];
     /** The menu offset is based on the popper js options: https://popper.js.org/docs/v2/modifiers/offset/ */
     readonly menuOffset?: [number, number];
-    readonly icon?: string;
+    readonly menuPadding?: FDropdownMenuPadding;
+    readonly menuPlacement?: Placement;
+    readonly menuWidth?: FDropdownMenuWidth;
     readonly title?: string;
-    readonly items?: IDropdownItem[];
     readonly renderToggle?: (controller: IDropdownController, isOpen: boolean) => React.ReactNode;
     readonly renderTitle?: (title: string | undefined) => React.ReactNode;
     readonly renderMenu?: (controller: IDropdownController) => React.ReactNode;

@@ -1,33 +1,28 @@
 import React from "react";
 import { buildClasses } from "@common/ui/dist/utils/class-names";
 
-export type ControlBorderEdge = "all" | "top" | "right" | "bottom" | "left";
-export type ControlBorderEdges = ControlBorderEdge | ControlBorderEdge[];
-// TODO: support "wizard" style borders that only have a bottom border.
-export type ControlBorderStyle = "form" | "wizard";
-export type ControlBorderVisibility = "visible" | "hidden";
-export type ControlLabelFontWeight = "normal" | "bold";
-export type ControlLabelTextCase = "uppercase" | "capitalize" | "none";
+export type FControlBorderEdge = "all" | "top" | "right" | "bottom" | "left";
+export type FControlBorderEdges = FControlBorderEdge | FControlBorderEdge[];
+export type FControlBorderStyle = "form" | "wizard";
+export type FControlBorderVisibility = "visible" | "hidden";
+export type FControlLabelFontWeight = "normal" | "bold";
+export type FControlLabelTextCase = "uppercase" | "capitalize" | "none";
 
 interface IFFieldControlProps {
-    readonly border?: ControlBorderVisibility;
-    readonly borderEdges?: ControlBorderEdges;
-    readonly borderStyle?: ControlBorderStyle;
+    readonly border?: FControlBorderVisibility;
+    readonly borderEdges?: FControlBorderEdges;
+    readonly borderStyle?: FControlBorderStyle;
     readonly description?: string;
-    /** Feedback message will only work for wizard style fields. Form style fields will display the feedback message in the violation summary component. */
-    readonly feedback?: string;
     readonly label?: string;
     readonly labelFor?: string;
-    readonly labelFontWeight?: ControlLabelFontWeight;
-    readonly labelTextCase?: ControlLabelTextCase;
+    readonly labelFontWeight?: FControlLabelFontWeight;
+    readonly labelTextCase?: FControlLabelTextCase;
     readonly required?: boolean;
-    readonly invalid?: boolean;
-    readonly valid?: boolean;
 }
 
-function getBorderEdges(edges: ControlBorderEdges): Record<ControlBorderEdge, boolean> {
-    const allEdges: ControlBorderEdge[] = ["top", "right", "bottom", "left"];
-    const map = {} as Record<ControlBorderEdge, boolean>;
+function getBorderEdges(edges: FControlBorderEdges): Record<FControlBorderEdge, boolean> {
+    const allEdges: FControlBorderEdge[] = ["top", "right", "bottom", "left"];
+    const map = {} as Record<FControlBorderEdge, boolean>;
 
     allEdges.forEach(edge => {
         map[edge] = edges === "all" || (Array.isArray(edges) && edges.includes(edge));
@@ -41,14 +36,11 @@ export default function FFieldControl({
     border = "visible",
     borderEdges = "all",
     description,
-    feedback,
     label,
     labelFor,
     labelFontWeight = "normal",
     labelTextCase = "uppercase",
     required = false,
-    invalid = false,
-    valid = false,
     children
 }: React.PropsWithChildren<IFFieldControlProps>): React.JSX.Element {
     const edges = getBorderEdges(borderEdges);
@@ -74,14 +66,9 @@ export default function FFieldControl({
                 </label>
             )}
             {children}
-            {feedback ? (
-                <div className={buildClasses(invalid || !valid ? "invalid-feedback" : "", valid ? "valid-feedback" : "")}>
-                    {feedback}
-                </div>
-            ) : description ? (
-                // TODO: move description to outside the border.
+            {description && (
                 <small className="form-text text-muted d-inline-block">{description}</small>
-            ) : null}
+            )}
         </div>
     );
 }

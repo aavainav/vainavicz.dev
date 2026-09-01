@@ -1,31 +1,34 @@
 import React, { useEffect, useRef } from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
+import { buildClasses } from "../../utils/class-names";
 
-export type CheckboxType = "checkbox" | "radio";
+export type FCheckboxLabelTextCase = "uppercase" | "capitalize" | "none";
+export type FCheckboxType = "checkbox" | "radio";
 
 interface IFFieldCheckboxProps {
     readonly id?: string;
-    readonly type?: CheckboxType;
-    readonly className?: string;
-    readonly label?: string;
-    readonly value?: string;
     readonly checked?: boolean;
-    readonly indeterminate?: boolean;
+    readonly className?: string;
     readonly disabled?: boolean;
+    readonly indeterminate?: boolean;
+    readonly label?: string;
+    readonly labelTextCase?: FCheckboxLabelTextCase;
     readonly switch?: boolean;
+    readonly type?: FCheckboxType;
+    readonly value?: string;
     onChange?: (checked: boolean) => void;
 }
 
 export default function FFieldCheckbox({
     id,
-    type = "checkbox",
-    className = "",
-    label,
-    value,
     checked = false,
-    indeterminate = false,
+    className = "",
     disabled = false,
+    indeterminate = false,
+    label,
+    labelTextCase = "uppercase",
     switch: isSwitch = false,
+    type = "checkbox",
+    value,
     children,
     onChange
 }: React.PropsWithChildren<IFFieldCheckboxProps>): React.JSX.Element {
@@ -51,7 +54,7 @@ export default function FFieldCheckbox({
                 value={value}
                 onChange={(event) => onChange?.(event.target.checked)}
             />
-            {labelContent ? <label htmlFor={id} className="form-check-label">{labelContent}</label> : null}
+            {labelContent ? <label htmlFor={id} className={buildClasses("form-check-label", labelTextCase === "uppercase" ? "text-uppercase" : "")}>{labelContent}</label> : null}
         </div>
     );
 }

@@ -1,19 +1,19 @@
 import React from "react";
 import { buildClasses } from "@common/ui/dist/utils/class-names";
 
-export type BorderEdge = "all" | "top" | "right" | "bottom" | "left";
-export type BorderEdges = BorderEdge | BorderEdge[];
-export type BorderVisibility = "visible" | "hidden";
+export type FBorderEdge = "all" | "top" | "right" | "bottom" | "left";
+export type FBorderEdges = FBorderEdge | FBorderEdge[];
+export type FBorderVisibility = "visible" | "hidden";
 
 interface IFBorderProps {
-    readonly border?: BorderVisibility;
+    readonly border?: FBorderVisibility;
     /** The edges to apply the border to; pass an array (e.g. `["top", "bottom"]`) or "all". Defaults to "all". */
-    readonly borderEdges?: BorderEdges;
+    readonly borderEdges?: FBorderEdges;
 }
 
-function getBorderEdges(edges: BorderEdges): Record<BorderEdge, boolean> {
-    const allEdges: BorderEdge[] = ["top", "right", "bottom", "left"];
-    const map = {} as Record<BorderEdge, boolean>;
+function getBorderEdges(edges: FBorderEdges): Record<FBorderEdge, boolean> {
+    const allEdges: FBorderEdge[] = ["top", "right", "bottom", "left"];
+    const map = {} as Record<FBorderEdge, boolean>;
 
     allEdges.forEach(edge => {
         map[edge] = edges === "all" || (Array.isArray(edges) && edges.includes(edge));

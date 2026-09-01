@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
-import { Filter, IFilterable, IFilterRef } from "@common/ui/dist/utils/filterable";
+
 import FFieldDropdown, { IDropdownController, Placement, State } from "../field-dropdown/field-dropdown";
 import FFieldInput, { IAsyncCallback, IFieldInputComponent } from "../field-input/field-input";
 import FListGroup from "../list-group/list-group";
 import FListGroupCheckbox from "../list-group-checkbox/list-group-checkbox";
 
-export type DropdownListSearchPredicate = (item: IDropdownListItem, text: string) => boolean;
+import { Filter, IFilterable, IFilterRef } from "../../utils/filterable";
+import { buildClasses } from "../../utils/class-names";
+
+export type FDropdownListSearchPredicate = (item: IDropdownListItem, text: string) => boolean;
 
 export interface IDropdownListItem {
     readonly key: string;
@@ -50,17 +52,18 @@ interface IFFieldDropdownListProps {
     readonly disabled?: boolean;
     readonly disableSearch?: boolean;
     readonly filterFor?: IDropdownListFilterTarget<any>;
-    readonly multiple?: boolean;
     readonly invalid?: boolean;
-    readonly valid?: boolean;
-    readonly placeholder?: string;
-    readonly selection?: string[] | string;
+    readonly items: string[] | IDropdownListItem[] | (() => Promise<string[]>) | (() => Promise<IDropdownListItem[]>);
     readonly maxHeight?: number;
     readonly menuPlacement?: Placement;
-    readonly items: string[] | IDropdownListItem[] | (() => Promise<string[]>) | (() => Promise<IDropdownListItem[]>);
-    readonly titleProvider?: IDropdownListTitleProvider | (() => Promise<IDropdownListTitleProvider>);
-    readonly search?: DropdownListSearchPredicate;
+    readonly multiple?: boolean;
+    readonly placeholder?: string;
+    readonly selection?: string[] | string;
     readonly showCheckAll?: boolean;
+    readonly titleProvider?: IDropdownListTitleProvider | (() => Promise<IDropdownListTitleProvider>);
+    readonly valid?: boolean;
+    readonly search?: FDropdownListSearchPredicate;
+
     onUpdateAll?: (allChecked: boolean) => void;
     onUpdateSelection?: (selection: string | string[] | undefined) => void;
 }

@@ -1,2 +1,2 @@
 export { default as FButton } from "./button";
-export type { ButtonSize, ButtonStyle, ButtonType, ButtonVariant } from "./button";
+export type { FButtonSize, FButtonStyle, FButtonType, FButtonVariant } from "./button";
