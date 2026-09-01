@@ -1,21 +1,21 @@
 import { FormModel, PageDefinition, PageModel } from "@forms/core";
-import { S438FormModel } from "./models/s438-form";
-import { S438FormSchema } from "./models/s438-form-schema";
+import { PublicContactOrWarningFormModel } from "./models/public-contact-or-warning-form";
+import { PublicContactOrWarningFormSchema } from "./models/public-contact-or-warning-form-schema";
+import { RecordPageModel } from "./models/record-page/record-page";
 
-export class S438FormFactory {
-    readonly name: string = "S438 Form";
+export class PublicContactOrWarningFormFactory {
+    readonly name: string = "Public Contact or Warning Form";
     readonly version: string = "v2025";
 
-    public createForm(): S438FormModel {
-        return new S438FormModel();
+    public createForm(): PublicContactOrWarningFormModel {
+        return new PublicContactOrWarningFormModel();
     }
 
     public getPageTypes(): Map<string, PageDefinition<PageModel>> {
-        const schema = FormModel.getSchema<S438FormSchema>(S438FormSchema);
+        const schema = FormModel.getSchema<PublicContactOrWarningFormSchema>(PublicContactOrWarningFormSchema);
 
         return new Map<string, PageDefinition<PageModel>>([
-            ["front-page", schema.frontPage as PageDefinition<PageModel>],
-            ["notice-page", schema.noticePage as PageDefinition<PageModel>]
+            ["record-page", schema.recordPage as PageDefinition<RecordPageModel>]
         ]);
     }
 }

@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { ViolationSectionModel } from "../../models/front-page/violation-section";
 
 interface IViolationSectionProps {
+    /** The violation section's current field values. */
     readonly section: ViolationSectionModel;
+    /** Invoked when a field in the violation section changes. */
     onChange?: (section: ViolationSectionModel) => void;
 }
 

@@ -1,8 +1,8 @@
 import { createOptions } from "@shrub/core";
 
-export const IS438CitationOptions = createOptions<IS438CitationOptions>("s438-citation-module-options", {
+export const IPublicContactOrWarningOptions = createOptions<IPublicContactOrWarningOptions>("public-contact-or-warning-module-options", {
 });
 
-/** Defines the options for the s438 citation form. */
-export interface IS438CitationOptions {
+/** Defines the options for the public contact/warning form. */
+export interface IPublicContactOrWarningOptions {
 }

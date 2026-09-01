@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { ArrestingOfficerSectionModel } from "../../models/front-page/arresting-officer-section";
 
 interface IArrestingOfficerSectionProps {
+    /** The arresting officer section's current field values. */
     readonly section: ArrestingOfficerSectionModel;
+    /** Invoked when a field in the arresting officer section changes. */
     onChange?: (section: ArrestingOfficerSectionModel) => void;
 }
 

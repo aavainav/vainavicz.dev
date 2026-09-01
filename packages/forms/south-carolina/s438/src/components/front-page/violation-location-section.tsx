@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { ViolationLocationSectionModel } from "../../models/front-page/violation-location-section";
 
 interface IViolationLocationSectionProps {
+    /** The violation location section's current field values. */
     readonly section: ViolationLocationSectionModel;
+    /** Invoked when a field in the violation location section changes. */
     onChange?: (section: ViolationLocationSectionModel) => void;
 }
 

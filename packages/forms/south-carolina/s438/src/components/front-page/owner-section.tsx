@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { OwnerSectionModel } from "../../models/front-page/owner-section";
 
 interface IOwnerSectionProps {
+    /** The owner section's current field values. */
     readonly section: OwnerSectionModel;
+    /** Invoked when a field in the owner section changes. */
     onChange?: (section: OwnerSectionModel) => void;
 }
 

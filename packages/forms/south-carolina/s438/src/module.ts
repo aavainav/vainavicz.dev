@@ -32,7 +32,7 @@ export class S438CitationModule implements IModule {
         const version = "1.0";
 
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
-        reportViewer .registerRoute("report-viewer", { path: "/sc/s438", lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader }))) });
+        reportViewer .registerRoute("report-viewer", { path: "sc/s438", lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader }))) });
 
         new S438FormSchema();
 

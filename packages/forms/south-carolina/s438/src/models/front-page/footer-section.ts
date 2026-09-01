@@ -18,8 +18,5 @@ export class FooterSectionModel extends SectionModel implements IFooterSectionMo
 
     public readonly ticketNumber: FieldDefinition<StringFieldModel> = this.schema.footerFields.footerTicketNumber;
 
-    /** Retrieves the ticket number field model. */
-    public getTicketNumber(): StringFieldModel {
-        return this.get<StringFieldModel>(this.ticketNumber);
-    }
+    public getTicketNumber(): StringFieldModel { return this.get<StringFieldModel>(this.ticketNumber); }
 } 

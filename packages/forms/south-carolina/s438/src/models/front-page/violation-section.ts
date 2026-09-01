@@ -27,43 +27,12 @@ export class ViolationSectionModel extends SectionModel implements IViolationSec
     public readonly scPoints: FieldDefinition<NumberFieldModel> = this.schema.violationFields.violationScPoints;
     public readonly bloodAlcoholLevel: FieldDefinition<StringFieldModel> = this.schema.violationFields.violationBloodAlcoholLevel;
 
-    /** Retrieves the section number field model. */
-    public getSectionNumber(): StringFieldModel {
-        return this.get<StringFieldModel>(this.sectionNumber);
-    }
-
-    /** Retrieves the description field model. */
-    public getDescription(): StringFieldModel {
-        return this.get<StringFieldModel>(this.description);
-    }
-
-    /** Retrieves the court appearance required yes field model. */
-    public getCourtAppearanceRequiredYes(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.courtAppearanceRequiredYes);
-    }
-
-    /** Retrieves the court appearance required no field model. */
-    public getCourtAppearanceRequiredNo(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.courtAppearanceRequiredNo);
-    }
-
-    /** Retrieves the date of the violation field model. */
-    public getDateOfViolation(): StringFieldModel {
-        return this.get<StringFieldModel>(this.dateOfViolation);
-    }
-
-    /** Retrieves the time of the violation field model. */
-    public getTimeOfViolation(): StringFieldModel {
-        return this.get<StringFieldModel>(this.timeOfViolation);
-    }
-
-    /** Retrieves the South Carolina points field model. */
-    public getScPoints(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.scPoints);
-    }
-
-    /** Retrieves the blood alcohol level field model. */
-    public getBloodAlcoholLevel(): StringFieldModel {
-        return this.get<StringFieldModel>(this.bloodAlcoholLevel);
-    }
+    public getSectionNumber(): StringFieldModel { return this.get<StringFieldModel>(this.sectionNumber); }
+    public getDescription(): StringFieldModel { return this.get<StringFieldModel>(this.description); }
+    public getCourtAppearanceRequiredYes(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.courtAppearanceRequiredYes); }
+    public getCourtAppearanceRequiredNo(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.courtAppearanceRequiredNo); }
+    public getDateOfViolation(): StringFieldModel { return this.get<StringFieldModel>(this.dateOfViolation); }
+    public getTimeOfViolation(): StringFieldModel { return this.get<StringFieldModel>(this.timeOfViolation); }
+    public getScPoints(): NumberFieldModel { return this.get<NumberFieldModel>(this.scPoints); }
+    public getBloodAlcoholLevel(): StringFieldModel { return this.get<StringFieldModel>(this.bloodAlcoholLevel); }
 }

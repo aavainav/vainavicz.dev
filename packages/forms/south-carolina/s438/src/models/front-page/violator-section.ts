@@ -38,98 +38,23 @@ export class ViolatorSectionModel extends SectionModel implements IViolatorSecti
     public readonly hairColor: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorHairColor;
     public readonly eyeColor: FieldDefinition<StringFieldModel> = this.schema.violatorFields.violatorEyeColor;
 
-    /** Retrieves the first name field model. */
-    public getFirstName(): StringFieldModel {
-        return this.get<StringFieldModel>(this.firstName);
-    }
-
-    /** Retrieves the middle name field model. */
-    public getMiddleName(): StringFieldModel {
-        return this.get<StringFieldModel>(this.middleName);
-    }
-
-    /** Retrieves the last name field model. */
-    public getLastName(): StringFieldModel {
-        return this.get<StringFieldModel>(this.lastName);
-    }
-
-    /** Retrieves the street address field model. */
-    public getStreetAddress(): StringFieldModel {
-        return this.get<StringFieldModel>(this.streetAddress);
-    }
-
-    /** Retrieves the city field model. */
-    public getCity(): StringFieldModel {
-        return this.get<StringFieldModel>(this.city);
-    }
-
-    /** Retrieves the state field model. */
-    public getState(): StringFieldModel {
-        return this.get<StringFieldModel>(this.state);
-    }
-
-    /** Retrieves the zip code field model. */
-    public getZipCode(): StringFieldModel {
-        return this.get<StringFieldModel>(this.zipCode);
-    }
-
-    /** Retrieves the driver license state field model. */
-    public getDriverLicenseState(): StringFieldModel {
-        return this.get<StringFieldModel>(this.driverLicenseState);
-    }
-
-    /** Retrieves the driver license number field model. */
-    public getDriverLicenseNumber(): StringFieldModel {
-        return this.get<StringFieldModel>(this.driverLicenseNumber);
-    }
-
-    /** Retrieves the driver license class field model. */
-    public getDriverLicenseClass(): StringFieldModel {
-        return this.get<StringFieldModel>(this.driverLicenseClass);
-    }
-
-    /** Retrieves the commercial driver license yes field model. */
-    public getCommercialDriverLicenseYes(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.commercialDriverLicenseYes);
-    }
-
-    /** Retrieves the commercial driver license no field model. */
-    public getCommercialDriverLicenseNo(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.commercialDriverLicenseNo);
-    }
-
-    /** Retrieves the race field model. */
-    public getRace(): StringFieldModel {
-        return this.get<StringFieldModel>(this.race);
-    }
-
-    /** Retrieves the sex field model. */
-    public getSex(): StringFieldModel {
-        return this.get<StringFieldModel>(this.sex);
-    }
-
-    /** Retrieves the date of birth field model. */
-    public getDateOfBirth(): StringFieldModel {
-        return this.get<StringFieldModel>(this.dateOfBirth);
-    }
-
-    /** Retrieves the height field model. */
-    public getHeight(): StringFieldModel {
-        return this.get<StringFieldModel>(this.height);
-    }
-
-    /** Retrieves the weight field model. */
-    public getWeight(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.weight);
-    }
-
-    /** Retrieves the hair color field model. */
-    public getHairColor(): StringFieldModel {
-        return this.get<StringFieldModel>(this.hairColor);
-    }
-
-    /** Retrieves the eye color field model. */
-    public getEyeColor(): StringFieldModel {
-        return this.get<StringFieldModel>(this.eyeColor);
-    }
+    public getFirstName(): StringFieldModel { return this.get<StringFieldModel>(this.firstName); }
+    public getMiddleName(): StringFieldModel { return this.get<StringFieldModel>(this.middleName); }
+    public getLastName(): StringFieldModel { return this.get<StringFieldModel>(this.lastName); }
+    public getStreetAddress(): StringFieldModel { return this.get<StringFieldModel>(this.streetAddress); }
+    public getCity(): StringFieldModel { return this.get<StringFieldModel>(this.city); }
+    public getState(): StringFieldModel { return this.get<StringFieldModel>(this.state); }
+    public getZipCode(): StringFieldModel { return this.get<StringFieldModel>(this.zipCode); }
+    public getDriverLicenseState(): StringFieldModel { return this.get<StringFieldModel>(this.driverLicenseState); }
+    public getDriverLicenseNumber(): StringFieldModel { return this.get<StringFieldModel>(this.driverLicenseNumber); }
+    public getDriverLicenseClass(): StringFieldModel { return this.get<StringFieldModel>(this.driverLicenseClass); }
+    public getCommercialDriverLicenseYes(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.commercialDriverLicenseYes); }
+    public getCommercialDriverLicenseNo(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.commercialDriverLicenseNo); }
+    public getRace(): StringFieldModel { return this.get<StringFieldModel>(this.race); }
+    public getSex(): StringFieldModel { return this.get<StringFieldModel>(this.sex); }
+    public getDateOfBirth(): StringFieldModel { return this.get<StringFieldModel>(this.dateOfBirth); }
+    public getHeight(): StringFieldModel { return this.get<StringFieldModel>(this.height); }
+    public getWeight(): NumberFieldModel { return this.get<NumberFieldModel>(this.weight); }
+    public getHairColor(): StringFieldModel { return this.get<StringFieldModel>(this.hairColor); }
+    public getEyeColor(): StringFieldModel { return this.get<StringFieldModel>(this.eyeColor); }
 } 

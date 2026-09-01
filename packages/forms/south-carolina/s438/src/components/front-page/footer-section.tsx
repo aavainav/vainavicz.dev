@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { FooterSectionModel } from "../../models/front-page/footer-section";
 
 interface IFooterSectionProps {
+    /** The footer section's current field values. */
     readonly section: FooterSectionModel;
+    /** Invoked when a field in the footer section changes. */
     onChange?: (section: FooterSectionModel) => void;
 }
 

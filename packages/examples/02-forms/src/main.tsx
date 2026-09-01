@@ -1,4 +1,5 @@
 import { WorkbenchBootstrapper } from "@forms/workbench";
+import { PublicContactOrWarningFormBootstrapper } from "@forms/public-contact-or-warning";
 import { S438CitationFormBootstrapper } from "@forms/s438";
 
 import { bootstrapper as ExampleDataBootstrapper } from "./example-data-module";
@@ -7,7 +8,8 @@ import { bootstrapper as ExampleDataBootstrapper } from "./example-data-module";
 await WorkbenchBootstrapper.start({
     bootstrappers: [
         ExampleDataBootstrapper,
-        S438CitationFormBootstrapper
+        PublicContactOrWarningFormBootstrapper,
+        S438CitationFormBootstrapper,
     ],
     settings: {
         "report-viewer": {

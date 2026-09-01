@@ -24,38 +24,11 @@ export class CourtSectionModel extends SectionModel implements ICourtSectionMode
     public readonly state: FieldDefinition<StringFieldModel> = this.schema.courtFields.courtState;
     public readonly zipCode: FieldDefinition<StringFieldModel> = this.schema.courtFields.courtZipCode;
 
-    /** Retrieves the court name field model. */
-    public getCourtName(): StringFieldModel {
-        return this.get<StringFieldModel>(this.courtName);
-    }
-
-    /** Retrieves the street address field model. */
-    public getStreetAddress(): StringFieldModel {
-        return this.get<StringFieldModel>(this.streetAddress);
-    }
-
-    /** Retrieves the date of trial field model. */
-    public getDateOfTrial(): StringFieldModel {
-        return this.get<StringFieldModel>(this.dateOfTrial);
-    }
-
-    /** Retrieves the time of trial field model. */
-    public getTimeOfTrial(): StringFieldModel {
-        return this.get<StringFieldModel>(this.timeOfTrial);
-    }
-
-    /** Retrieves the city field model. */
-    public getCity(): StringFieldModel {
-        return this.get<StringFieldModel>(this.city);
-    }
-
-    /** Retrieves the state field model. */
-    public getState(): StringFieldModel {
-        return this.get<StringFieldModel>(this.state);
-    }
-
-    /** Retrieves the zip code field model. */
-    public getZipCode(): StringFieldModel {
-        return this.get<StringFieldModel>(this.zipCode);
-    }
+    public getCourtName(): StringFieldModel { return this.get<StringFieldModel>(this.courtName); }
+    public getStreetAddress(): StringFieldModel { return this.get<StringFieldModel>(this.streetAddress); }
+    public getDateOfTrial(): StringFieldModel { return this.get<StringFieldModel>(this.dateOfTrial); }
+    public getTimeOfTrial(): StringFieldModel { return this.get<StringFieldModel>(this.timeOfTrial); }
+    public getCity(): StringFieldModel { return this.get<StringFieldModel>(this.city); }
+    public getState(): StringFieldModel { return this.get<StringFieldModel>(this.state); }
+    public getZipCode(): StringFieldModel { return this.get<StringFieldModel>(this.zipCode); }
 } 

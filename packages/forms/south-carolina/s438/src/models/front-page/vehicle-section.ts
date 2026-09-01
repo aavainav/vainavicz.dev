@@ -32,68 +32,17 @@ export class VehicleSectionModel extends SectionModel implements IVehicleSection
     public readonly pedestrian: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehiclePedestrian;
     public readonly other: FieldDefinition<BooleanFieldModel> = this.schema.vehicleFields.vehicleOther;
 
-    /** Retrieves the license number field model. */
-    public getLicenseNumber(): StringFieldModel {
-        return this.get<StringFieldModel>(this.licenseNumber);
-    }
-
-    /** Retrieves the license state field model. */
-    public getLicenseState(): StringFieldModel {
-        return this.get<StringFieldModel>(this.licenseState);
-    }
-
-    /** Retrieves the make field model. */
-    public getMake(): StringFieldModel {
-        return this.get<StringFieldModel>(this.make);
-    }
-
-    /** Retrieves the year field model. */
-    public getYear(): NumberFieldModel {
-        return this.get<NumberFieldModel>(this.year);
-    }
-
-    /** Retrieves the auto field model. */
-    public getAuto(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.auto);
-    }
-
-    /** Retrieves the bicycle field model. */
-    public getBicycle(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.bicycle);
-    }
-
-    /** Retrieves the combination field model. */
-    public getCombination(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.combination);
-    }
-
-    /** Retrieves the commercial field model. */
-    public getCommercial(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.commercial);
-    }
-
-    /** Retrieves the hazardous materials field model. */
-    public getHazardousMaterials(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.hazardousMaterials);
-    }
-
-    /** Retrieves the moped field model. */
-    public getMoped(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.moped);
-    }
-
-    /** Retrieves the motorcycle field model. */
-    public getMotorcycle(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.motorcycle);
-    }
-
-    /** Retrieves the pedestrian field model. */
-    public getPedestrian(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.pedestrian);
-    }
-
-    /** Retrieves the other field model. */
-    public getOther(): BooleanFieldModel {
-        return this.get<BooleanFieldModel>(this.other);
-    }
+    public getLicenseNumber(): StringFieldModel { return this.get<StringFieldModel>(this.licenseNumber); }
+    public getLicenseState(): StringFieldModel { return this.get<StringFieldModel>(this.licenseState); }
+    public getMake(): StringFieldModel { return this.get<StringFieldModel>(this.make); }
+    public getYear(): NumberFieldModel { return this.get<NumberFieldModel>(this.year); }
+    public getAuto(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.auto); }
+    public getBicycle(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.bicycle); }
+    public getCombination(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.combination); }
+    public getCommercial(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.commercial); }
+    public getHazardousMaterials(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.hazardousMaterials); }
+    public getMoped(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.moped); }
+    public getMotorcycle(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.motorcycle); }
+    public getPedestrian(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.pedestrian); }
+    public getOther(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.other); }
 } 

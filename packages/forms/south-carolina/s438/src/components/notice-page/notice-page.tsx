@@ -2,6 +2,7 @@ import React from "react";
 import { NoticePageModel } from "../../models/notice-page/notice-page";
 
 interface INoticePageProps {
+    /** The notice page's current field values. */
     readonly noticePage: NoticePageModel;
 }
 

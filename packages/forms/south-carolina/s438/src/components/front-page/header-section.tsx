@@ -3,6 +3,7 @@ import { FSection } from "@forms/core";
 import { HeaderSectionModel } from "../../models/front-page/header-section";
 
 interface IHeaderSectionProps {
+    /** The header section's current field values. */
     readonly section: HeaderSectionModel;
 }
 

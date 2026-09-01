@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { CourtSectionModel } from "../../models/front-page/court-section";
 
 interface ICourtSectionProps {
+    /** The court section's current field values. */
     readonly section: CourtSectionModel;
+    /** Invoked when a field in the court section changes. */
     onChange?: (section: CourtSectionModel) => void;
 }
 

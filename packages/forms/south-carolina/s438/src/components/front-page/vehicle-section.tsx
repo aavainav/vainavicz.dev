@@ -3,7 +3,9 @@ import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/co
 import { VehicleSectionModel } from "../../models/front-page/vehicle-section";
 
 interface IVehicleSectionProps {
+    /** The vehicle section's current field values. */
     readonly section: VehicleSectionModel;
+    /** Invoked when a field in the vehicle section changes. */
     onChange?: (section: VehicleSectionModel) => void;
 }
 

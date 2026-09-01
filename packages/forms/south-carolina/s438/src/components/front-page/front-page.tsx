@@ -14,7 +14,9 @@ import ArrestingOfficerSection from "./arresting-officer-section";
 import FooterSection from "./footer-section";
 
 interface IFrontPageProps {
+    /** The front page's current field values. */
     readonly frontPage: FrontPageModel;
+    /** Invoked when a field in the front page changes. */
     onChange?: (page: FrontPageModel) => void;
     /** When true, the drag-and-drop import targets are not offered. */
     readonly isReadOnly?: boolean;

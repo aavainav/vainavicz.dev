@@ -47,48 +47,13 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
         return page;
     }
 
-    /** Retrieves the header section of the s438 front page. */
-    public getHeaderSection(): HeaderSectionModel {
-        return this.get<HeaderSectionModel>(this.headerSection);
-    }
-
-    /** Retrieves the violator section of the s438 front page. */
-    public getViolatorSection(): ViolatorSectionModel {
-        return this.get<ViolatorSectionModel>(this.violatorSection);
-    }
-
-    /** Retrieves the vehicle section of the s438 front page. */
-    public getVehicleSection(): VehicleSectionModel {
-        return this.get<VehicleSectionModel>(this.vehicleSection);
-    }
-
-    /** Retrieves the violation section of the s438 front page. */
-    public getViolationSection(): ViolationSectionModel {
-        return this.get<ViolationSectionModel>(this.violationSection);
-    }
-
-    /** Retrieves the owner section of the s438 front page. */
-    public getOwnerSection(): OwnerSectionModel {
-        return this.get<OwnerSectionModel>(this.ownerSection);
-    }
-
-    /** Retrieves the court section of the s438 front page. */
-    public getCourtSection(): CourtSectionModel {
-        return this.get<CourtSectionModel>(this.courtSection);
-    }
-
-    /** Retrieves the violation location section of the s438 front page. */
-    public getViolationLocationSection(): ViolationLocationSectionModel {
-        return this.get<ViolationLocationSectionModel>(this.violationLocationSection);
-    }
-
-    /** Retrieves the arresting officer section of the s438 front page. */
-    public getArrestingOfficerSection(): ArrestingOfficerSectionModel {
-        return this.get<ArrestingOfficerSectionModel>(this.arrestingOfficerSection);
-    }
-
-    /** Retrieves the footer section of the s438 front page. */
-    public getFooterSection(): FooterSectionModel {
-        return this.get<FooterSectionModel>(this.footerSection);
-    }
+    public getHeaderSection(): HeaderSectionModel { return this.get<HeaderSectionModel>(this.headerSection); }
+    public getViolatorSection(): ViolatorSectionModel { return this.get<ViolatorSectionModel>(this.violatorSection); }
+    public getVehicleSection(): VehicleSectionModel { return this.get<VehicleSectionModel>(this.vehicleSection); }
+    public getViolationSection(): ViolationSectionModel { return this.get<ViolationSectionModel>(this.violationSection); }
+    public getOwnerSection(): OwnerSectionModel { return this.get<OwnerSectionModel>(this.ownerSection); }
+    public getCourtSection(): CourtSectionModel { return this.get<CourtSectionModel>(this.courtSection); }
+    public getViolationLocationSection(): ViolationLocationSectionModel { return this.get<ViolationLocationSectionModel>(this.violationLocationSection); }
+    public getArrestingOfficerSection(): ArrestingOfficerSectionModel { return this.get<ArrestingOfficerSectionModel>(this.arrestingOfficerSection); }
+    public getFooterSection(): FooterSectionModel { return this.get<FooterSectionModel>(this.footerSection); }
 }

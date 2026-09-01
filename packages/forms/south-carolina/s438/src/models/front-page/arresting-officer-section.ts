@@ -23,33 +23,10 @@ export class ArrestingOfficerSectionModel extends SectionModel implements IArres
     public readonly dateOfArrest: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerDateOfArrest;
     public readonly bondAmountRequested: FieldDefinition<StringFieldModel> = this.schema.arrestingOfficerFields.arrestingOfficerBondAmountRequested;
     
-    /** Retrieves the officer's name field model. */
-    public getOfficerName(): StringFieldModel {
-        return this.get<StringFieldModel>(this.officerName);
-    }
-
-    /** Retrieves the officer's rank field model. */
-    public getOfficerRank(): StringFieldModel {
-        return this.get<StringFieldModel>(this.officerRank);
-    }
-
-    /** Retrieves the SCCJA (South Carolina Criminal Justice Academy) officer number field model. */
-    public getSccjaOfficerNumber(): StringFieldModel {
-        return this.get<StringFieldModel>(this.sccjaOfficerNumber);
-    }
-
-    /** Retrieves the bail deposited field model. */
-    public getBailDeposited(): StringFieldModel {
-        return this.get<StringFieldModel>(this.bailDeposited);
-    }
-
-    /** Retrieves the date of arrest field model. */
-    public getDateOfArrest(): StringFieldModel {
-        return this.get<StringFieldModel>(this.dateOfArrest);
-    }
-
-    /** Retrieves the bond amount requested field model. */
-    public getBondAmountRequested(): StringFieldModel {
-        return this.get<StringFieldModel>(this.bondAmountRequested);
-    }
+    public getOfficerName(): StringFieldModel { return this.get<StringFieldModel>(this.officerName); }
+    public getOfficerRank(): StringFieldModel { return this.get<StringFieldModel>(this.officerRank); }
+    public getSccjaOfficerNumber(): StringFieldModel { return this.get<StringFieldModel>(this.sccjaOfficerNumber); }
+    public getBailDeposited(): StringFieldModel { return this.get<StringFieldModel>(this.bailDeposited); }
+    public getDateOfArrest(): StringFieldModel { return this.get<StringFieldModel>(this.dateOfArrest); }
+    public getBondAmountRequested(): StringFieldModel { return this.get<StringFieldModel>(this.bondAmountRequested); }
 } 

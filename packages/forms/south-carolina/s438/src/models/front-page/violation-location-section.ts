@@ -22,28 +22,9 @@ export class ViolationLocationSectionModel extends SectionModel implements IViol
     public readonly violationLocationLongitude: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationLongitude;
     public readonly violationLocationCity: FieldDefinition<StringFieldModel> = this.schema.violationLocationFields.violationLocationCity;
 
-    /** Retrieves the violation location field model. */
-    public getLocation(): StringFieldModel {
-        return this.get<StringFieldModel>(this.violationLocation);
-    }
-
-    /** Retrieves the violation location county field model. */
-    public getCounty(): StringFieldModel {
-        return this.get<StringFieldModel>(this.violationLocationCounty);
-    }
-
-    /** Retrieves the violation latitude field model. */
-    public getLatitude(): StringFieldModel {
-        return this.get<StringFieldModel>(this.violationLocationLatitude);
-    }
-
-    /** Retrieves the violation longitude field model. */
-    public getLongitude(): StringFieldModel {
-        return this.get<StringFieldModel>(this.violationLocationLongitude);
-    }
-
-    /** Retrieves the violation location city field model. */
-    public getCity(): StringFieldModel {
-        return this.get<StringFieldModel>(this.violationLocationCity);
-    }
+    public getLocation(): StringFieldModel { return this.get<StringFieldModel>(this.violationLocation); }
+    public getCounty(): StringFieldModel { return this.get<StringFieldModel>(this.violationLocationCounty); }
+    public getLatitude(): StringFieldModel { return this.get<StringFieldModel>(this.violationLocationLatitude); }
+    public getLongitude(): StringFieldModel { return this.get<StringFieldModel>(this.violationLocationLongitude); }
+    public getCity(): StringFieldModel { return this.get<StringFieldModel>(this.violationLocationCity); }
 } 

@@ -61,11 +61,15 @@ export class ReportViewerModule implements IModule {
 
     async configure({ services, next }: IModuleConfigurator): Promise<void> {
         // We need to initialize the top level report viewer route so that the modules can register their child routes.
+        // The route itself is just a layout that renders the matched child via <Outlet />: the generic, data-driven
+        // ReportViewerLoader registered below as its index route, or a form-specific route registered by a form package.
         const registration = services.get<INavigationRegistrationService>(INavigationRegistrationService);
         registration.registerRoute({
             id: "report-viewer",
             path: "/",
-            lazy: () => import("./components/").then(module => ({ Component: module.ReportViewerLoader })) });
+            lazy: () => import("./components/").then(module => ({ Component: module.ReportViewerLayout })) });
+
+        registration.registerChildRoute("report-viewer", { index: true, lazy: () => import("./components/").then(module => ({ Component: module.ReportViewerLoader })) });
 
         registration.registerRoute({ id: "not-found", path: "*", lazy: () => import("./components/").then(module => ({ Component: module.NotFound })) });
 

@@ -8,7 +8,7 @@ interface IFFormProps {
 
 export default function FForm({ form, children }: React.PropsWithChildren<IFFormProps>): React.JSX.Element {
     return (
-        <div id="f-form" className={buildClasses("container-fluid", "min-vh-100", form.type === "citation" ? "citation" : "crash")}>
+        <div id="f-form" className={buildClasses("container-fluid", "min-vh-100", form.type === "citation" ? "citation" : form.type === "none" ? "none" : "crash")}>
             <div className="d-flex flex-column align-items-center">{children}</div>
         </div>
     );

@@ -3,7 +3,9 @@ import { FBorder, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, F
 import { ViolatorSectionModel } from "../../models/front-page/violator-section";
 
 interface IViolatorSectionProps {
+    /** The violator section's current field values. */
     readonly section: ViolatorSectionModel;
+    /** Invoked when a field in the violator section changes. */
     onChange?: (section: ViolatorSectionModel) => void;
 }
 
