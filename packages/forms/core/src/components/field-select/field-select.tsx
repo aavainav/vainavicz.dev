@@ -30,21 +30,28 @@ function isSelected(option: IOptionValue, value: IOptionValue | IOptionValue[] |
 }
 
 interface IFFieldSelectProps {
+    /** Disables the toggle button, preventing the menu from being opened. Default false. */
     readonly disabled?: boolean;
     /** Controls how each option's text is displayed; the default is `"valueAndDescription"`. */
     readonly format?: FSelectFormat;
+    /** The `id` attribute applied to the toggle button. */
     readonly id?: string;
+    /** Applies invalid styling to the toggle button. Default false. */
     readonly invalid?: boolean;
+    /** Popper.js placement of the dropdown menu relative to the toggle button; default `"bottom-start"`. */
     readonly menuPlacement?: Placement;
     /** Whether more than one option can be selected at a time; when true, `value`/`onChange` deal in arrays. Default false. */
     readonly multiple?: boolean;
+    /** The selectable options, or a function that asynchronously loads them when the menu is opened. */
     readonly options: IOptionValue[] | (() => Promise<IOptionValue[]>);
     /** Text shown when nothing is selected; default "Select...". */
     readonly placeholder?: string;
     /** Shows a search box to filter options by value/description; recommended for long option lists. Default false. */
     readonly searchable?: boolean;
+    /** The currently selected option, or options when `multiple` is true. */
     readonly value?: IOptionValue | IOptionValue[];
 
+    /** Called with the updated selection whenever the user selects or deselects an option. */
     onChange?: (value: IOptionValue | IOptionValue[]) => void;
 }
 
@@ -89,7 +96,6 @@ export default function FFieldSelect({
         });
 
         return () => { isMounted = false; };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [options]);
 
     const destroyPopper = useCallback((): void => {
@@ -128,7 +134,6 @@ export default function FFieldSelect({
         }
 
         return destroyPopper;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen]);
 
     // close the menu on an outside click/focus
@@ -186,12 +191,12 @@ export default function FFieldSelect({
     };
 
     return (
-        <div className="dropdown">
+        <div className="f-field-select">
             <div ref={toggleRef} className={isOpen ? "show" : ""}>
                 <button
                     id={id}
                     type="button"
-                    className={buildClasses("form-select c-field-select__toggle", invalid ? "is-invalid" : "")}
+                    className={buildClasses("f-field-select__toggle form-select", invalid ? "is-invalid" : "")}
                     disabled={disabled}
                     onClick={toggleMenu}
                 >
@@ -206,7 +211,7 @@ export default function FFieldSelect({
                 onClick={(event) => event.stopPropagation()}
             >
                 {searchable && (
-                    <div className="c-field-select__search px-1 pb-1">
+                    <div className="f-field-select__search px-1 pb-1">
                         <FFieldInput
                             ref={searchInputRef}
                             id={id ? `${id}-search` : undefined}

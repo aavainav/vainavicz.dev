@@ -47,7 +47,7 @@ export default function FFieldControl({
 
     return (
         <div className={buildClasses(
-            "position-relative border-dark",
+            "f-field-control position-relative border-dark",
             border === "hidden" ? "border-0" : "",
             border === "visible" && borderEdges === "all" ? "border-dark" : "",
             border === "visible" && edges.top ? "border-top" : "",
@@ -57,7 +57,7 @@ export default function FFieldControl({
         )}>
             {label && (
                 <label htmlFor={labelFor} className={buildClasses(
-                    "form-label", "position-absolute", "ms-1", "mb-0", "fs-6",
+                    "f-field-control-label", "form-label", "position-absolute", "ms-1", "mb-0", "fs-6",
                     labelFontWeight === "bold" ? "fw-bold" : "",
                     labelTextCase === "uppercase" ? "text-uppercase" : "",
                     labelTextCase === "capitalize" ? "text-capitalize" : ""

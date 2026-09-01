@@ -1,13 +1,13 @@
 @use "../variables";
 
-.form-control:focus {
+.f-field-control.form-control:focus {
     box-shadow: inset 0 0 4px variables.$primary !important;
 }
 
-.form-control.is-invalid {
+.f-field-control.form-control.is-invalid {
     box-shadow: inset 0 0 4px variables.$danger;
 }
 
-.form-label {
+.f-field-control-label {
     font-size: 0.65rem !important;
 }
