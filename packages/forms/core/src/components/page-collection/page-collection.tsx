@@ -56,6 +56,7 @@ export default function FPageCollection<TForm extends FormModel>({ form, groups,
                     {entries.map((entry) => (
                         <CNavTab.Pane key={entry.page.id} id={entry.page.id ?? ""}>
                             <FPage
+                                formType={form.type}
                                 onAddPage={isReadOnly ? undefined : async () => {
                                     const page = await entry.group.pageDefinition.createPage(form).initialize();
                                     onChange?.(form.addPage(page, entry.group.pageDefinition));

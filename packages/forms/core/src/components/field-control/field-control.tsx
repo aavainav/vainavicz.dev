@@ -9,15 +9,28 @@ export type FControlLabelFontWeight = "normal" | "bold";
 export type FControlLabelTextCase = "uppercase" | "capitalize" | "none";
 
 interface IFFieldControlProps {
+    /** Whether the border is drawn around the control. */
     readonly border?: FControlBorderVisibility;
+    /** Which edges of the border are drawn when the border is visible. */
     readonly borderEdges?: FControlBorderEdges;
+    /** Visual style of the border. */
     readonly borderStyle?: FControlBorderStyle;
+    /** Helper text rendered below the control. */
     readonly description?: string;
+    /** Exact height in pixels. The control content is stretched to fill this height rather than overflowing it. */
+    readonly height?: number;
+    /** Label text displayed above the control. */
     readonly label?: string;
+    /** ID of the input the label is associated with, used as the label's htmlFor. */
     readonly labelFor?: string;
+    /** Font weight of the label text. */
     readonly labelFontWeight?: FControlLabelFontWeight;
+    /** Text case transform applied to the label. */
     readonly labelTextCase?: FControlLabelTextCase;
+    /** Whether a required indicator is shown next to the label. */
     readonly required?: boolean;
+    /** Exact width in pixels. */
+    readonly width?: number;
 }
 
 function getBorderEdges(edges: FControlBorderEdges): Record<FControlBorderEdge, boolean> {
@@ -36,17 +49,30 @@ export default function FFieldControl({
     border = "visible",
     borderEdges = "all",
     description,
+    height,
     label,
     labelFor,
     labelFontWeight = "normal",
     labelTextCase = "uppercase",
     required = false,
+    width,
     children
 }: React.PropsWithChildren<IFFieldControlProps>): React.JSX.Element {
     const edges = getBorderEdges(borderEdges);
+    const style: React.CSSProperties = {};
+
+    if (width !== undefined) {
+        style.width = width;
+        style.flexShrink = 0;
+    }
+
+    if (height !== undefined) {
+        style.height = height;
+        style.flexShrink = 0;
+    }
 
     return (
-        <div className={buildClasses(
+        <div style={style} className={buildClasses(
             "f-field-control position-relative border-dark",
             border === "hidden" ? "border-0" : "",
             border === "visible" && borderEdges === "all" ? "border-dark" : "",
@@ -65,7 +91,9 @@ export default function FFieldControl({
                     {label} {required && <span className="text-danger">*</span>}
                 </label>
             )}
-            {children}
+            <div className="f-field-control-content">
+                {children}
+            </div>
             {description && (
                 <small className="form-text text-muted d-inline-block">{description}</small>
             )}

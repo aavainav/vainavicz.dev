@@ -1,8 +1,12 @@
 import React from "react";
+import { FFormStackPanel } from "@forms/core";
+
 import { RecordPageModel } from "../../models/record-page/record-page";
 
 import { AgencySection } from "./agency-section";
 import { PersonSection } from "./person-section";
+import { PersonRaceSection } from "./person-race-section";
+import { LatitudeLongitudeSection } from "./latitude-longitude-section";
 import { RouteSection } from "./route-section";
 import { StopSection } from "./stop-section";
 import { VehicleSection } from "./vehicle-section";
@@ -26,6 +30,12 @@ export default function RecordPage({ recordPage, onChange }: IRecordPageProps): 
         <>
             <AgencySection section={recordPage.getAgencySection()} onChange={(section) => onChange?.(recordPage.set(recordPage.agencySection, section))} />
             <PersonSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
+
+            <FFormStackPanel direction="horizontal">
+                <PersonRaceSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
+                <LatitudeLongitudeSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
+            </FFormStackPanel>
+
             <RouteSection section={recordPage.getRouteSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.routeSection, section))} />
             <StopSection section={recordPage.getStopSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.stopSection, section))} />
             <VehicleSection section={recordPage.getVehicleSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.vehicleSection, section))} />

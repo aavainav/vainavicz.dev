@@ -157,11 +157,11 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         personLastName: { label: "Last Name", ctor: StringFieldModel },
         personLicensedState: { label: "ST. Licensed", ctor: StringFieldModel },
         personDriverLicenseNumber: { label: "Driver's License No.", ctor: StringFieldModel },
-        personRace: { label: "Race / Ethnicity", ctor: StringFieldModel },
+        personRace: { label: "Race / Ethn.", ctor: StringFieldModel },
         personGender: { label: "Gender", ctor: OptionFieldModel },
         personDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
-        personLatitude: { label: "Latitude", ctor: StringFieldModel },
-        personLongitude: { label: "Longitude", ctor: StringFieldModel }
+        personLatitude: { label: "", ctor: StringFieldModel },
+        personLongitude: { label: "", ctor: StringFieldModel }
     });
 
     readonly routeSection: SectionDefinition<RouteSectionModel> = DefinitionFactory.section<RouteSectionModel>("route-section", this.recordPage, RouteSectionModel);

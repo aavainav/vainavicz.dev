@@ -22,6 +22,7 @@ export const PrimaryReasonSection = ({ section, onChange }: IPrimaryReasonSectio
     return (
         <FSection>
             <div className="text-center">
+                <h6 className="fw-bold mb-0">RECORD CONTACT</h6>
                 <h6 className="fw-bold mb-0">PRIMARY REASON FOR CONTACT (CHECK ONLY ONE)</h6>
             </div>
             <FFormStackPanel direction="horizontal">

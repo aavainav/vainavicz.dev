@@ -17,28 +17,24 @@ export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.J
     return (
         <FSection>
             <FFormStackPanel direction="horizontal">
-                <div className="w-50">
-                    <FFieldControl label={type.label} labelFor={type.id} borderEdges={["top"]}>
-                        <FFieldInput
-                            id={type.id}
-                            disabled={!type.getIsEnabled()}
-                            invalid={type.getHasError()}
-                            value={type.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.type, type.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-100">
-                    <FFieldControl label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
-                        <FFieldInput
-                            id={numberOrName.id}
-                            disabled={!numberOrName.getIsEnabled()}
-                            invalid={numberOrName.getHasError()}
-                            value={numberOrName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.numberOrName, numberOrName.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
+                <FFieldControl width={75} label={type.label} labelFor={type.id} borderEdges={["top"]}>
+                    <FFieldInput
+                        id={type.id}
+                        disabled={!type.getIsEnabled()}
+                        invalid={type.getHasError()}
+                        value={type.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.type, type.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={515} label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
+                    <FFieldInput
+                        id={numberOrName.id}
+                        disabled={!numberOrName.getIsEnabled()}
+                        invalid={numberOrName.getHasError()}
+                        value={numberOrName.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.numberOrName, numberOrName.setValue(value)))}
+                    />
+                </FFieldControl>
             </FFormStackPanel>
         </FSection>
     );

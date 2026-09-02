@@ -1,5 +1,4 @@
 import React from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
 import { FormModel } from "../../models/form";
 
 interface IFFormProps {
@@ -8,7 +7,7 @@ interface IFFormProps {
 
 export default function FForm({ form, children }: React.PropsWithChildren<IFFormProps>): React.JSX.Element {
     return (
-        <div id="f-form" className={buildClasses("container-fluid", "min-vh-100", form.type === "citation" ? "citation" : form.type === "none" ? "none" : "crash")}>
+        <div id={form.id} className="f-form container-fluid min-vh-100">
             <div className="d-flex flex-column align-items-center">{children}</div>
         </div>
     );

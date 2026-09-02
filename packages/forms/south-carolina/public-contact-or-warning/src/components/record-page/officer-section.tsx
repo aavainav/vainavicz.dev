@@ -18,39 +18,33 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
     return (
         <FSection>
             <FFormStackPanel direction="horizontal">
-                <div className="w-100">
-                    <FFieldControl label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["top", "bottom"]}>
-                        <FFieldInput
-                            id={issuedBy.id}
-                            disabled={!issuedBy.getIsEnabled()}
-                            invalid={issuedBy.getHasError()}
-                            value={issuedBy.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.issuedBy, issuedBy.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={rank.label} labelFor={rank.id} borderEdges={["left", "top", "bottom"]}>
-                        <FFieldInput
-                            id={rank.id}
-                            disabled={!rank.getIsEnabled()}
-                            invalid={rank.getHasError()}
-                            value={rank.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.rank, rank.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={scCjaNumber.label} labelFor={scCjaNumber.id} borderEdges={["left", "top", "bottom"]}>
-                        <FFieldInput
-                            id={scCjaNumber.id}
-                            disabled={!scCjaNumber.getIsEnabled()}
-                            invalid={scCjaNumber.getHasError()}
-                            value={scCjaNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.scCjaNumber, scCjaNumber.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
+                <FFieldControl width={375} label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["top", "bottom"]}>
+                    <FFieldInput
+                        id={issuedBy.id}
+                        disabled={!issuedBy.getIsEnabled()}
+                        invalid={issuedBy.getHasError()}
+                        value={issuedBy.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.issuedBy, issuedBy.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={100} label={rank.label} labelFor={rank.id} borderEdges={["left", "top", "bottom"]}>
+                    <FFieldInput
+                        id={rank.id}
+                        disabled={!rank.getIsEnabled()}
+                        invalid={rank.getHasError()}
+                        value={rank.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.rank, rank.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={115} label={scCjaNumber.label} labelFor={scCjaNumber.id} borderEdges={["left", "top", "bottom"]}>
+                    <FFieldInput
+                        id={scCjaNumber.id}
+                        disabled={!scCjaNumber.getIsEnabled()}
+                        invalid={scCjaNumber.getHasError()}
+                        value={scCjaNumber.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.scCjaNumber, scCjaNumber.setValue(value)))}
+                    />
+                </FFieldControl>
             </FFormStackPanel>
         </FSection>
     );

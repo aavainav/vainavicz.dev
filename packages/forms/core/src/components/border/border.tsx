@@ -9,6 +9,10 @@ interface IFBorderProps {
     readonly border?: FBorderVisibility;
     /** The edges to apply the border to; pass an array (e.g. `["top", "bottom"]`) or "all". Defaults to "all". */
     readonly borderEdges?: FBorderEdges;
+    /** Exact height in pixels. The content is stretched to fill this height rather than overflowing it. */
+    readonly height?: number;
+    /** Exact width in pixels. */
+    readonly width?: number;
 }
 
 function getBorderEdges(edges: FBorderEdges): Record<FBorderEdge, boolean> {
@@ -22,11 +26,22 @@ function getBorderEdges(edges: FBorderEdges): Record<FBorderEdge, boolean> {
     return map;
 }
 
-export default function FBorder({ border = "visible", borderEdges = "all", children }: React.PropsWithChildren<IFBorderProps>): React.JSX.Element {
+export default function FBorder({ border = "visible", borderEdges = "all", height, width, children }: React.PropsWithChildren<IFBorderProps>): React.JSX.Element {
     const edges = getBorderEdges(borderEdges);
+    const style: React.CSSProperties = {};
+    
+    if (width !== undefined) {
+        style.width = width;
+        style.flexShrink = 0;
+    }
+
+    if (height !== undefined) {
+        style.height = height;
+        style.flexShrink = 0;
+    }
 
     return (
-        <div className={buildClasses(
+        <div style={style} className={buildClasses(
             "border-dark",
             border === "hidden" ? "border-0" : "",
             border === "visible" && borderEdges === "all" ? "border" : "",
@@ -35,7 +50,9 @@ export default function FBorder({ border = "visible", borderEdges = "all", child
             edges.bottom ? "border-bottom" : "",
             edges.left ? "border-start" : ""
         )}>
-            {children}
+            <div className="f-border-content">
+                {children}
+            </div>
         </div>
     );
 }

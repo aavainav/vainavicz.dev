@@ -41,10 +41,7 @@ export class DefinitionFactory {
 }
 
 /** Declares a group of fields on a section in one call, keyed by property name. */
-export function defineFields<TSpecs extends Record<string, FieldDescriptor>>(
-    section: SectionDefinition<SectionModel>,
-    specs: TSpecs
-): FieldDefinitionsOf<TSpecs> {
+export function defineFields<TSpecs extends Record<string, FieldDescriptor>>(section: SectionDefinition<SectionModel>, specs: TSpecs): FieldDefinitionsOf<TSpecs> {
     const result = {} as FieldDefinitionsOf<TSpecs>;
 
     for (const key of Object.keys(specs) as (keyof TSpecs & string)[]) {

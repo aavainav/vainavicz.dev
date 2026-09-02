@@ -37,7 +37,7 @@ export const NatureOfContactSection = ({ section, onChange }: INatureOfContactSe
     return (
         <FSection>
             <div className="text-center">
-                <h6 className="fw-bold mb-0">NATURE OF CONTACT</h6>
+                <h6 className="fw-bold mt-4 mb-0">NATURE OF CONTACT</h6>
             </div>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">

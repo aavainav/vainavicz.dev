@@ -20,51 +20,43 @@ export const VehicleSection = ({ section, onChange }: IVehicleSectionProps): Rea
     return (
         <FSection>
             <FFormStackPanel direction="horizontal">
-                <div className="w-100">
-                    <FFieldControl label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["top"]}>
-                        <FFieldInput
-                            id={licenseNumber.id}
-                            disabled={!licenseNumber.getIsEnabled()}
-                            invalid={licenseNumber.getHasError()}
-                            value={licenseNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.licenseNumber, licenseNumber.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={state.label} labelFor={state.id} borderEdges={["left", "top"]}>
-                        <FFieldInput
-                            id={state.id}
-                            disabled={!state.getIsEnabled()}
-                            invalid={state.getHasError()}
-                            value={state.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.state, state.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-100">
-                    <FFieldControl label={make.label} labelFor={make.id} borderEdges={["left", "top"]}>
-                        <FFieldInput
-                            id={make.id}
-                            disabled={!make.getIsEnabled()}
-                            invalid={make.getHasError()}
-                            value={make.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.make, make.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={year.label} labelFor={year.id} borderEdges={["left", "top"]}>
-                        <FFieldInput
-                            id={year.id}
-                            disabled={!year.getIsEnabled()}
-                            invalid={year.getHasError()}
-                            value={year.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.year, year.setValue(Number(value))))}
-                        />
-                    </FFieldControl>
-                </div>
-                <FBorder borderEdges={["left", "top"]}>
+                <FFieldControl width={175} label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["top"]}>
+                    <FFieldInput
+                        id={licenseNumber.id}
+                        disabled={!licenseNumber.getIsEnabled()}
+                        invalid={licenseNumber.getHasError()}
+                        value={licenseNumber.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.licenseNumber, licenseNumber.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={85} label={state.label} labelFor={state.id} borderEdges={["left", "top"]}>
+                    <FFieldInput
+                        id={state.id}
+                        disabled={!state.getIsEnabled()}
+                        invalid={state.getHasError()}
+                        value={state.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.state, state.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={150} label={make.label} labelFor={make.id} borderEdges={["left", "top"]}>
+                    <FFieldInput
+                        id={make.id}
+                        disabled={!make.getIsEnabled()}
+                        invalid={make.getHasError()}
+                        value={make.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.make, make.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={65} label={year.label} labelFor={year.id} borderEdges={["left", "top"]}>
+                    <FFieldInput
+                        id={year.id}
+                        disabled={!year.getIsEnabled()}
+                        invalid={year.getHasError()}
+                        value={year.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.year, year.setValue(Number(value))))}
+                    />
+                </FFieldControl>
+                <FBorder width={115} height={44} borderEdges={["left", "top"]}>
                     <FFieldCheckbox
                         id={cmv.id}
                         label={cmv.label}

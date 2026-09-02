@@ -19,51 +19,43 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
     return (
         <FSection>
             <FFormStackPanel direction="horizontal">
-                <div className="w-50">
-                    <FFieldControl label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
-                        <FFieldInput
-                            id={county.id}
-                            disabled={!county.getIsEnabled()}
-                            invalid={county.getHasError()}
-                            value={county.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.county, county.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
-                        <FFieldInput
-                            type="date"
-                            id={date.id}
-                            disabled={!date.getIsEnabled()}
-                            invalid={date.getHasError()}
-                            value={date.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.date, date.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={time.label} labelFor={time.id} borderEdges={["left", "top", "bottom"]}>
-                        <FFieldInput
-                            id={time.id}
-                            disabled={!time.getIsEnabled()}
-                            invalid={time.getHasError()}
-                            value={time.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.time, time.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-100">
-                    <FFieldControl label={cadCallNumber.label} labelFor={cadCallNumber.id} borderEdges={["left", "top", "bottom"]}>
-                        <FFieldInput
-                            id={cadCallNumber.id}
-                            disabled={!cadCallNumber.getIsEnabled()}
-                            invalid={cadCallNumber.getHasError()}
-                            value={cadCallNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.cadCallNumber, cadCallNumber.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
+                <FFieldControl width={75} label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
+                    <FFieldInput
+                        id={county.id}
+                        disabled={!county.getIsEnabled()}
+                        invalid={county.getHasError()}
+                        value={county.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.county, county.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={180} label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
+                    <FFieldInput
+                        type="date"
+                        id={date.id}
+                        disabled={!date.getIsEnabled()}
+                        invalid={date.getHasError()}
+                        value={date.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.date, date.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={130} label={time.label} labelFor={time.id} borderEdges={["left", "top", "bottom"]}>
+                    <FFieldInput
+                        id={time.id}
+                        disabled={!time.getIsEnabled()}
+                        invalid={time.getHasError()}
+                        value={time.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.time, time.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFieldControl width={205} label={cadCallNumber.label} labelFor={cadCallNumber.id} borderEdges={["left", "top", "bottom"]}>
+                    <FFieldInput
+                        id={cadCallNumber.id}
+                        disabled={!cadCallNumber.getIsEnabled()}
+                        invalid={cadCallNumber.getHasError()}
+                        value={cadCallNumber.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.cadCallNumber, cadCallNumber.setValue(value)))}
+                    />
+                </FFieldControl>
             </FFormStackPanel>
         </FSection>
     );

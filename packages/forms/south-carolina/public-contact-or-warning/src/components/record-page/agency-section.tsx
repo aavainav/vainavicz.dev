@@ -22,19 +22,17 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                 <h4 className="fw-bold mb-0">PUBLIC CONTACT / WARNING</h4>
             </div>
             <FFormStackPanel direction="horizontal">
-                <div className="w-100">
-                    <FFieldControl label={agencyName.label} labelFor={agencyName.id} border="hidden">
-                        <FFieldInput
-                            id={agencyName.id}
-                            disabled={!agencyName.getIsEnabled()}
-                            invalid={agencyName.getHasError()}
-                            value={agencyName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.agencyName, agencyName.setValue(value)))}
-                        />
-                    </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={city.label} labelFor={city.id} border="hidden">
+                <FFieldControl width={350} label={agencyName.label} labelFor={agencyName.id} border="hidden">
+                    <FFieldInput
+                        id={agencyName.id}
+                        disabled={!agencyName.getIsEnabled()}
+                        invalid={agencyName.getHasError()}
+                        value={agencyName.getValue()}
+                        onChange={(value) => onChange?.(section.set(section.agencyName, agencyName.setValue(value)))}
+                    />
+                </FFieldControl>
+                <FFormStackPanel direction="vertical">
+                    <FFieldControl width={240} height={20} label={city.label} labelFor={city.id} border="hidden">
                         <FFieldInput
                             id={city.id}
                             disabled={!city.getIsEnabled()}
@@ -43,9 +41,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                             onChange={(value) => onChange?.(section.set(section.city, city.setValue(value)))}
                         />
                     </FFieldControl>
-                </div>
-                <div className="w-50">
-                    <FFieldControl label={county.label} labelFor={county.id} border="hidden">
+                    <FFieldControl width={240} height={20} label={county.label} labelFor={county.id} border="hidden">
                         <FFieldInput
                             id={county.id}
                             disabled={!county.getIsEnabled()}
@@ -54,7 +50,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                             onChange={(value) => onChange?.(section.set(section.county, county.setValue(value)))}
                         />
                     </FFieldControl>
-                </div>
+                </FFormStackPanel>
             </FFormStackPanel>
         </FSection>
     );
