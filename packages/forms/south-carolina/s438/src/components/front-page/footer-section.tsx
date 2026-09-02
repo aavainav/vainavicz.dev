@@ -1,18 +1,18 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { FooterSectionModel } from "../../models/front-page/footer-section";
 
 interface IFooterSectionProps {
-    /** The footer section's current field values. */
-    readonly section: FooterSectionModel;
-    /** Invoked when a field in the footer section changes. */
-    onChange?: (section: FooterSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<FooterSectionModel>;
 }
 
 const smallTextStyle: React.CSSProperties = { fontSize: "0.65rem" };
 
 /** Defines the footer section for the front page of the S438 citation form. */
-export default function FooterSection({ section, onChange }: IFooterSectionProps): React.JSX.Element {
+export default function FooterSection({ binding }: IFooterSectionProps): React.JSX.Element {
+    const section = binding.get();
     const ticketNumber = section.getTicketNumber();
 
     return (
@@ -41,7 +41,7 @@ export default function FooterSection({ section, onChange }: IFooterSectionProps
                             disabled={!ticketNumber.getIsEnabled()}
                             invalid={ticketNumber.getHasError()}
                             value={ticketNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.ticketNumber, ticketNumber.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.ticketNumber, value)}
                         />
                     </FFieldControl>
                 </div>

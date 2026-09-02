@@ -1,16 +1,15 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
 import { RouteSectionModel } from "../../models/record-page/route-section";
 
 interface IRouteSectionProps {
-    /** The route section's current field values. */
-    readonly section: RouteSectionModel;
-    /** Invoked when a field in the route section changes. */
-    onChange?: (section: RouteSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<RouteSectionModel>;
 }
 
 /** Defines the route section of the public contact/warning record. */
-export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.JSX.Element => {
+export const RouteSection = ({ binding }: IRouteSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const type = section.getType();
     const numberOrName = section.getNumberOrName();
 
@@ -23,7 +22,7 @@ export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.J
                         disabled={!type.getIsEnabled()}
                         invalid={type.getHasError()}
                         value={type.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.type, type.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.type, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={515} label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
@@ -32,7 +31,7 @@ export const RouteSection = ({ section, onChange }: IRouteSectionProps): React.J
                         disabled={!numberOrName.getIsEnabled()}
                         invalid={numberOrName.getHasError()}
                         value={numberOrName.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.numberOrName, numberOrName.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.numberOrName, value)}
                     />
                 </FFieldControl>
             </FFormStackPanel>

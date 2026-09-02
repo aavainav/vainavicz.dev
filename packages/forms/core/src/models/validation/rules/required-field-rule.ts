@@ -1,7 +1,7 @@
 import { FieldModel, TValueType } from "../../field";
 import { FieldDefinition } from "../../field-definition";
 import { IRule, Rule } from "../rule";
-import { RegisterRule } from "../rules-manager";
+import { RegisterRule } from "../rules-controller";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 /** Defines a validation rule that ensures a field is not empty. */

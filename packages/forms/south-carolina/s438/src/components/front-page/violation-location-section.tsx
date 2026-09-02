@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { ViolationLocationSectionModel } from "../../models/front-page/violation-location-section";
 
 interface IViolationLocationSectionProps {
-    /** The violation location section's current field values. */
-    readonly section: ViolationLocationSectionModel;
-    /** Invoked when a field in the violation location section changes. */
-    onChange?: (section: ViolationLocationSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<ViolationLocationSectionModel>;
 }
 
 /** Defines the violation location section for the front page of the S438 citation form. */
-export default function ViolationLocationSection({ section, onChange }: IViolationLocationSectionProps): React.JSX.Element {
+export default function ViolationLocationSection({ binding }: IViolationLocationSectionProps): React.JSX.Element {
+    const section = binding.get();
     const location = section.getLocation();
     const county = section.getCounty();
     const latitude = section.getLatitude();
@@ -27,7 +27,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                             disabled={!location.getIsEnabled()}
                             invalid={location.getHasError()}
                             value={location.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.violationLocation, location.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.violationLocation, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -38,7 +38,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                             disabled={!county.getIsEnabled()}
                             invalid={county.getHasError()}
                             value={county.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.violationLocationCounty, county.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.violationLocationCounty, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -51,7 +51,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                             disabled={!latitude.getIsEnabled()}
                             invalid={latitude.getHasError()}
                             value={latitude.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.violationLocationLatitude, latitude.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.violationLocationLatitude, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -62,7 +62,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                             disabled={!longitude.getIsEnabled()}
                             invalid={longitude.getHasError()}
                             value={longitude.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.violationLocationLongitude, longitude.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.violationLocationLongitude, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -73,7 +73,7 @@ export default function ViolationLocationSection({ section, onChange }: IViolati
                             disabled={!city.getIsEnabled()}
                             invalid={city.getHasError()}
                             value={city.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.violationLocationCity, city.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.violationLocationCity, value)}
                         />
                     </FFieldControl>
                 </div>

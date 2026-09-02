@@ -1,19 +1,18 @@
 import React from "react";
 import { useService } from "@common/react";
-import { FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection, IOptionValue } from "@forms/core";
+import { IOptionValue, ISectionBinding, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
 import { IPublicContactOrWarningService } from "../../services";
 
 interface IPersonRaceSectionProps {
-    /** The person section's current field values. */
-    readonly section: PersonSectionModel;
-    /** Invoked when a field in the person section changes. */
-    onChange?: (section: PersonSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<PersonSectionModel>;
 }
 
 /** Defines the person race section (the person contacted) of the public contact/warning record. */
-export const PersonRaceSection = ({ section, onChange }: IPersonRaceSectionProps): React.JSX.Element => {
+export const PersonRaceSection = ({ binding }: IPersonRaceSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const publicContactOrWarningService = useService<IPublicContactOrWarningService>(IPublicContactOrWarningService);
 
     const race = section.getRace();
@@ -31,7 +30,7 @@ export const PersonRaceSection = ({ section, onChange }: IPersonRaceSectionProps
                         disabled={!race.getIsEnabled()}
                         invalid={race.getHasError()}
                         value={race.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.race, race.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.race, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={85} label={gender.label} labelFor={gender.id} borderEdges={["left", "top"]}>
@@ -42,7 +41,7 @@ export const PersonRaceSection = ({ section, onChange }: IPersonRaceSectionProps
                         invalid={gender.getHasError()}
                         options={genderOptions}
                         value={gender.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.gender, gender.setValue(value as IOptionValue)))}
+                        onChange={(value) => binding.setValue(section.gender, value as IOptionValue)}
                     />
                 </FFieldControl>
                 <FFieldControl width={180} label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top"]}>
@@ -52,7 +51,7 @@ export const PersonRaceSection = ({ section, onChange }: IPersonRaceSectionProps
                         disabled={!dateOfBirth.getIsEnabled()}
                         invalid={dateOfBirth.getHasError()}
                         value={dateOfBirth.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.dateOfBirth, dateOfBirth.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.dateOfBirth, value)}
                     />
                 </FFieldControl>
             </FFormStackPanel>

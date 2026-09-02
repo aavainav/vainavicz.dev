@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection,  } from "@forms/core";
+
 import { OwnerSectionModel } from "../../models/front-page/owner-section";
 
 interface IOwnerSectionProps {
-    /** The owner section's current field values. */
-    readonly section: OwnerSectionModel;
-    /** Invoked when a field in the owner section changes. */
-    onChange?: (section: OwnerSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<OwnerSectionModel>;
 }
 
 /** Defines the owner section for the front page of the S438 citation form. */
-export default function OwnerSection({ section, onChange }: IOwnerSectionProps): React.JSX.Element {
+export default function OwnerSection({ binding }: IOwnerSectionProps): React.JSX.Element {
+    const section = binding.get();
     const firstName = section.getFirstName();
     const middleName = section.getMiddleName();
     const lastName = section.getLastName();
@@ -29,7 +29,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!firstName.getIsEnabled()}
                             invalid={firstName.getHasError()}
                             value={firstName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.firstName, firstName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.firstName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -40,7 +40,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!middleName.getIsEnabled()}
                             invalid={middleName.getHasError()}
                             value={middleName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.middleName, middleName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.middleName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -51,7 +51,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!lastName.getIsEnabled()}
                             invalid={lastName.getHasError()}
                             value={lastName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.lastName, lastName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.lastName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -64,7 +64,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!streetAddress.getIsEnabled()}
                             invalid={streetAddress.getHasError()}
                             value={streetAddress.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.streetAddress, streetAddress.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.streetAddress, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -75,7 +75,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!city.getIsEnabled()}
                             invalid={city.getHasError()}
                             value={city.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.city, city.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.city, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -86,7 +86,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!state.getIsEnabled()}
                             invalid={state.getHasError()}
                             value={state.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.state, state.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.state, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -97,7 +97,7 @@ export default function OwnerSection({ section, onChange }: IOwnerSectionProps):
                             disabled={!zipCode.getIsEnabled()}
                             invalid={zipCode.getHasError()}
                             value={zipCode.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.zipCode, zipCode.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.zipCode, value)}
                         />
                     </FFieldControl>
                 </div>

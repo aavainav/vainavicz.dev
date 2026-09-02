@@ -1,5 +1,5 @@
 import React from "react";
-import { FFormStackPanel } from "@forms/core";
+import { IControllerManager, IPageBinding, FDropzone, FFormStackPanel } from "@forms/core";
 
 import { RecordPageModel } from "../../models/record-page/record-page";
 
@@ -16,33 +16,67 @@ import { PrimaryReasonSection } from "./primary-reason-section";
 import { SearchesSection } from "./searches-section";
 
 interface IRecordPageProps {
+    /** The controllers belonging to the form this page is part of. */
+    readonly controllers: IControllerManager;
+    /** Binds this page instance to the form controller. */
+    readonly binding: IPageBinding<RecordPageModel>;
     /** Whether the record page's fields are read-only. */
     readonly isReadOnly?: boolean;
-    /** The record page's current field values. */
-    readonly recordPage: RecordPageModel;
-    /** Invoked when a field in the record page changes. */
-    onChange?: (page: RecordPageModel) => void;
 }
 
 /** Defines the record page of the public contact/warning form. */
-export default function RecordPage({ recordPage, onChange }: IRecordPageProps): React.JSX.Element {
+export default function RecordPage({ controllers, binding, isReadOnly }: IRecordPageProps): React.JSX.Element {
+    const dragAndDropController = controllers.getDragAndDropController();
+    const recordPage = binding.get();
+
     return (
         <>
-            <AgencySection section={recordPage.getAgencySection()} onChange={(section) => onChange?.(recordPage.set(recordPage.agencySection, section))} />
-            <PersonSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
+            <AgencySection binding={binding.getSection(recordPage.agencySection)} />
+            <FDropzone
+                controller={dragAndDropController}
+                dropzone={recordPage.getDropzone("record-page-person-dropzone")}
+                type="person"
+                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => {
+                    const personSection = page.getPersonSection();
+                    const updatedSection = dropzone.applyTo(personSection, {
+                        first_name: personSection.firstName,
+                        middle_name: personSection.middleInitial,
+                        last_name: personSection.lastName
+                    });
+
+                    return page.set(page.personSection, updatedSection).setDropzone(dropzone.name, dropzone);
+                })}
+            >
+                <PersonSection binding={binding.getSection(recordPage.personSection)} />
+            </FDropzone>
 
             <FFormStackPanel direction="horizontal">
-                <PersonRaceSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
-                <LatitudeLongitudeSection section={recordPage.getPersonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.personSection, section))} />
+                <PersonRaceSection binding={binding.getSection(recordPage.personSection)} />
+                <LatitudeLongitudeSection binding={binding.getSection(recordPage.personSection)} />
             </FFormStackPanel>
 
-            <RouteSection section={recordPage.getRouteSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.routeSection, section))} />
-            <StopSection section={recordPage.getStopSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.stopSection, section))} />
-            <VehicleSection section={recordPage.getVehicleSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.vehicleSection, section))} />
-            <OfficerSection section={recordPage.getOfficerSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.officerSection, section))} />
-            <NatureOfContactSection section={recordPage.getNatureOfContactSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.natureOfContactSection, section))} />
-            <PrimaryReasonSection section={recordPage.getPrimaryReasonSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.primaryReasonSection, section))} />
-            <SearchesSection section={recordPage.getSearchesSection()} onChange={(section) => onChange?.(recordPage.set(recordPage.searchesSection, section))} />
+            <RouteSection binding={binding.getSection(recordPage.routeSection)} />
+            <StopSection binding={binding.getSection(recordPage.stopSection)} />
+            <FDropzone
+                controller={dragAndDropController}
+                dropzone={recordPage.getDropzone("record-page-vehicle-dropzone")}
+                type="vehicle"
+                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => {
+                    const vehicleSection = page.getVehicleSection();
+                    const updatedSection = dropzone.applyTo(vehicleSection, {
+                        make: vehicleSection.make,
+                        year: vehicleSection.year
+                    });
+
+                    return page.set(page.vehicleSection, updatedSection).setDropzone(dropzone.name, dropzone);
+                })}
+            >
+                <VehicleSection binding={binding.getSection(recordPage.vehicleSection)} />
+            </FDropzone>
+            <OfficerSection binding={binding.getSection(recordPage.officerSection)} />
+            <NatureOfContactSection binding={binding.getSection(recordPage.natureOfContactSection)} />
+            <PrimaryReasonSection binding={binding.getSection(recordPage.primaryReasonSection)} />
+            <SearchesSection binding={binding.getSection(recordPage.searchesSection)} />
         </>
     );
 }

@@ -2,8 +2,10 @@ import { createPopper, Instance, Options, Placement } from "@popperjs/core";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { FButton } from "../button";
+import { IValueListController } from "../../controllers/value-list-controller";
 import FFieldInput, { IFieldInputComponent } from "../field-input/field-input";
 import { IOptionValue } from "./model";
+
 import { buildClasses } from "../../utils/class-names";
 
 export type { Placement };
@@ -31,6 +33,10 @@ function isSelected(option: IOptionValue, value: IOptionValue | IOptionValue[] |
 }
 
 interface IFFieldSelectProps {
+    /** Identifies this value list in the `controller`'s cache; caching is only applied when a `controller` is also given. */
+    readonly cacheKey?: string;
+    /** An optional value list controller used to cache the resolved options, so selects sharing a `cacheKey` only load them once. */
+    readonly controller?: IValueListController;
     /** Disables the toggle button, preventing the menu from being opened. Default false. */
     readonly disabled?: boolean;
     /** Controls how each option's text is displayed; the default is `"valueAndDescription"`. */
@@ -58,6 +64,8 @@ interface IFFieldSelectProps {
 
 /** A field control for selecting one or more value/description options, bound directly to a field model's value via `value`/`onChange`. */
 export default function FFieldSelect({
+    cacheKey,
+    controller,
     disabled = false,
     format = "valueAndDescription",
     id,
@@ -88,7 +96,12 @@ export default function FFieldSelect({
         let isMounted = true;
         setIsLoading(true);
 
-        const loadOptions = Array.isArray(options) ? Promise.resolve(options) : options();
+        const loadOptions = Array.isArray(options)
+            ? Promise.resolve(options)
+            : cacheKey && controller
+                ? controller.getOptions(cacheKey, options)
+                : options();
+
         loadOptions.then(resolved => {
             if (isMounted) {
                 setLoadedOptions(resolved);
@@ -97,7 +110,7 @@ export default function FFieldSelect({
         });
 
         return () => { isMounted = false; };
-    }, [options]);
+    }, [options, cacheKey, controller]);
 
     const destroyPopper = useCallback((): void => {
         if (popperRef.current) {

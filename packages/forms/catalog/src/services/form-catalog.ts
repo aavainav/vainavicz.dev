@@ -1,20 +1,16 @@
 import { ComponentType } from "react";
 import { createService, Singleton } from "@shrub/core";
-import { FormFactoryConstructor, FormModel, FormModelConstructor, IReportViewerData, PageModel, Schema, SchemaConstructor } from "@forms/core";
+import { IControllerManager, IReportViewerData, FormFactoryConstructor, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
 
 export const IFormCatalogService = createService<IFormCatalogService>("forms-catalog-service");
 export const IFormCatalogRegistrationService = createService<IFormCatalogRegistrationService>("forms-catalog-registration-service");
 
 /** Defines the props required by a form catalog item's rendering component. */
-export interface IFormComponentProps<TForm extends FormModel = FormModel> {
-    /** The form model to pass into the form component. */
-    readonly form: TForm;
+export interface IFormComponentProps {
+    /** The controllers belonging to this form. The form controller owns the form model and is how every edit is applied. */
+    readonly controllers: IControllerManager;
     /** When true, the form's editing affordances (add/delete page, drag-and-drop import) should not be offered; individual fields report their own disabled state via `FieldModel.isEnabled`. */
     readonly isReadOnly: boolean;
-    /** Invoked to confirm deleting a page before it is removed; if omitted, the page is removed without confirmation. */
-    confirmDeletePage?: (page: PageModel) => Promise<boolean>;
-    /** Invoked with the updated form model whenever the form component changes it; omitted when the form is read-only. */
-    onChange?: (form: TForm) => void;
 }
 
 /** Defines a form registered with the form catalog, keyed by name and version. */
@@ -31,7 +27,7 @@ export interface IFormCatalogItem<TForm extends FormModel = FormModel, TSchema e
     readonly formFactory: FormFactoryConstructor<TForm>;
 
     /** The main form component to render the form in the ui. */
-    readonly component: () => Promise<ComponentType<IFormComponentProps<TForm>>>;
+    readonly component: () => Promise<ComponentType<IFormComponentProps>>;
 
     /** Optionally populates a newly created form instance with report data resolved by the report viewer. */
     readonly populate?: (form: TForm, data: IReportViewerData) => TForm | Promise<TForm>;

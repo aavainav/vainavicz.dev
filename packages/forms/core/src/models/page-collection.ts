@@ -6,7 +6,11 @@ export interface IPageCollection {
 
     add(page: PageModel): PageCollection;
     findPageByIndex(index: number): PageModel;
-    getPages<TPage extends PageModel>(): TPage[];
+    /** Returns the page with the given id, or undefined if it is no longer in the collection. */
+    findPageById<TPage extends PageModel>(pageId: string): TPage | undefined;
+    /** Returns the index of the page with the given id, or -1 if it is no longer in the collection. */
+    indexOfPage(pageId: string): number;
+    getPages<TPage extends PageModel>(): Array<TPage>;
     getFirstPage<TPage extends PageModel>(): TPage;
     remove(index: number): PageCollection;
     replace(index: number, page: PageModel): PageCollection;
@@ -32,6 +36,14 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
         }
 
         return page;
+    }
+
+    public findPageById<TPage extends PageModel>(pageId: string): TPage | undefined {
+        return this.pages.find(page => page.id === pageId) as TPage | undefined;
+    }
+
+    public indexOfPage(pageId: string): number {
+        return this.pages.findIndex(page => page.id === pageId);
     }
 
     public getPages<TPage extends PageModel>(): TPage[] {

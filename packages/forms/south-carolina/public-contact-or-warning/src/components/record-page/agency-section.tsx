@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { AgencySectionModel } from "../../models/record-page/agency-section";
 
 interface IAgencySectionProps {
-    /** The agency section's current field values. */
-    readonly section: AgencySectionModel;
-    /** Invoked when a field in the agency section changes. */
-    onChange?: (section: AgencySectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<AgencySectionModel>;
 }
 
 /** Defines the agency section of the public contact/warning record. */
-export const AgencySection = ({ section, onChange }: IAgencySectionProps): React.JSX.Element => {
+export const AgencySection = ({ binding }: IAgencySectionProps): React.JSX.Element => {
+    const section = binding.get();
     const agencyName = section.getAgencyName();
     const city = section.getCity();
     const county = section.getCounty();
@@ -28,7 +28,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                         disabled={!agencyName.getIsEnabled()}
                         invalid={agencyName.getHasError()}
                         value={agencyName.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.agencyName, agencyName.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.agencyName, value)}
                     />
                 </FFieldControl>
                 <FFormStackPanel direction="vertical">
@@ -38,7 +38,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                             disabled={!city.getIsEnabled()}
                             invalid={city.getHasError()}
                             value={city.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.city, city.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.city, value)}
                         />
                     </FFieldControl>
                     <FFieldControl width={240} height={20} label={county.label} labelFor={county.id} border="hidden">
@@ -47,7 +47,7 @@ export const AgencySection = ({ section, onChange }: IAgencySectionProps): React
                             disabled={!county.getIsEnabled()}
                             invalid={county.getHasError()}
                             value={county.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.county, county.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.county, value)}
                         />
                     </FFieldControl>
                 </FFormStackPanel>

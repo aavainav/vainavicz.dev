@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { StopSectionModel } from "../../models/record-page/stop-section";
 
 interface IStopSectionProps {
-    /** The stop section's current field values. */
-    readonly section: StopSectionModel;
-    /** Invoked when a field in the stop section changes. */
-    onChange?: (section: StopSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<StopSectionModel>;
 }
 
 /** Defines the stop section (CTY/Date/Time/CAD Call Number) of the public contact/warning record. */
-export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX.Element => {
+export const StopSection = ({ binding }: IStopSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const county = section.getCounty();
     const date = section.getDate();
     const time = section.getTime();
@@ -25,7 +25,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                         disabled={!county.getIsEnabled()}
                         invalid={county.getHasError()}
                         value={county.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.county, county.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.county, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={180} label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
@@ -35,7 +35,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                         disabled={!date.getIsEnabled()}
                         invalid={date.getHasError()}
                         value={date.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.date, date.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.date, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={130} label={time.label} labelFor={time.id} borderEdges={["left", "top", "bottom"]}>
@@ -44,7 +44,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                         disabled={!time.getIsEnabled()}
                         invalid={time.getHasError()}
                         value={time.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.time, time.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.time, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={205} label={cadCallNumber.label} labelFor={cadCallNumber.id} borderEdges={["left", "top", "bottom"]}>
@@ -53,7 +53,7 @@ export const StopSection = ({ section, onChange }: IStopSectionProps): React.JSX
                         disabled={!cadCallNumber.getIsEnabled()}
                         invalid={cadCallNumber.getHasError()}
                         value={cadCallNumber.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.cadCallNumber, cadCallNumber.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.cadCallNumber, value)}
                     />
                 </FFieldControl>
             </FFormStackPanel>

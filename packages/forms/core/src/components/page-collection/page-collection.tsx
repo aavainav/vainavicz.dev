@@ -1,43 +1,49 @@
 import React from "react";
 import { CNavTab, CNavTabsContext } from "@common/ui/dist/components/nav-tab";
-import { FormModel } from "../../models/form";
+
+import { IFormController, IPageBinding } from "../../controllers/form-controller";
+
+import { useForm } from "../../hooks/use-form";
+
 import { PageCollection } from "../../models/page-collection";
 import { PageDefinition } from "../../models/page-definition";
 import { PageModel } from "../../models/page";
 
 import { FPage } from "../page/page";
 
-interface IPageCollectionGroup {
+interface IPageCollectionGroup<TPage extends PageModel = PageModel> {
     /** The page definition identifying a certain page type, e.g. the front page; its pages are looked up on the form directly. */
-    readonly pageDefinition: PageDefinition;
-    readonly children: (page: PageModel, index: number) => React.ReactNode;
+    readonly pageDefinition: PageDefinition<TPage>;
+    /** Renders the page for the given binding, which is scoped to that one page instance. */
+    readonly children: (binding: IPageBinding<TPage>) => React.ReactNode;
 }
 
-interface IFPageCollectionProps<TForm extends FormModel> {
-    /** The form model. */
-    readonly form: TForm;
+interface IFPageCollectionProps {
+    /** The controller owning the form these pages belong to. */
+    readonly controller: IFormController;
     /** The page collections to render as one continuous tab strip, in display order. */
-    readonly groups: ReadonlyArray<IPageCollectionGroup>;
+    readonly groups: ReadonlyArray<IPageCollectionGroup<any>>;
     /** When true, the add/delete page affordances are not offered. */
     readonly isReadOnly?: boolean;
-
-    /** Invoked with the updated form whenever a page is added or deleted. */
-    onChange?: (form: TForm) => void;
-    /** Invoked to confirm deleting a page before it is removed; if omitted, the page is removed without confirmation. */
-    confirmDeletePage?: (page: PageModel) => Promise<boolean>;
 }
 
 interface IPageEntry {
-    readonly group: IPageCollectionGroup;
+    readonly group: IPageCollectionGroup<any>;
     readonly page: PageModel;
-    readonly pageIndex: number;
+    readonly binding: IPageBinding<any>;
 }
 
 /** A page collection is a group of related pages rendered together as a single continuous tab strip. Pages are numbered by position across all `groups` combined, not per group — e.g. adding a second front page numbers it "Page 2", even though front pages are their own group. */
-export default function FPageCollection<TForm extends FormModel>({ form, groups, isReadOnly, onChange, confirmDeletePage }: IFPageCollectionProps<TForm>): React.JSX.Element {
+export default function FPageCollection({ controller, groups, isReadOnly }: IFPageCollectionProps): React.JSX.Element {
+    const form = useForm(controller);
+
     const entries: Array<IPageEntry> = groups.flatMap((group) => {
         const pageCollection = form.get<PageCollection>(group.pageDefinition);
-        return pageCollection.pages.map((page, pageIndex) => ({ group, page, pageIndex }));
+        return pageCollection.pages.map((page) => ({
+            group,
+            page,
+            binding: controller.getPageBinding(group.pageDefinition, page.id!)
+        }));
     });
 
     const [activeId, setActiveId] = React.useState<string | undefined>(entries[0]?.page.id);
@@ -57,19 +63,11 @@ export default function FPageCollection<TForm extends FormModel>({ form, groups,
                         <CNavTab.Pane key={entry.page.id} id={entry.page.id ?? ""}>
                             <FPage
                                 formType={form.type}
-                                onAddPage={isReadOnly ? undefined : async () => {
-                                    const page = await entry.group.pageDefinition.createPage(form).initialize();
-                                    onChange?.(form.addPage(page, entry.group.pageDefinition));
-                                }}
-                                onDeletePage={isReadOnly ? undefined : async () => {
-                                    if (confirmDeletePage && !(await confirmDeletePage(entry.page))) {
-                                        return;
-                                    }
-
-                                    onChange?.(form.removePage(entry.pageIndex, entry.group.pageDefinition));
-                                }}
+                                onAddPage={isReadOnly ? undefined : () => controller.addPage(entry.group.pageDefinition)}
+                                // the controller asks its confirm-delete policy, so the confirmation cannot be skipped by a host that forgets to supply one
+                                onDeletePage={isReadOnly ? undefined : () => controller.removePage(entry.group.pageDefinition, entry.page.id!)}
                             >
-                                {entry.group.children(entry.page, entry.pageIndex)}
+                                {entry.group.children(entry.binding)}
                             </FPage>
                         </CNavTab.Pane>
                     ))}

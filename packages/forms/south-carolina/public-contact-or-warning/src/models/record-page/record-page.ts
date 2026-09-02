@@ -9,6 +9,8 @@ import { OfficerSectionModel } from "./officer-section";
 import { NatureOfContactSectionModel } from "./nature-of-contact-section";
 import { PrimaryReasonSectionModel } from "./primary-reason-section";
 import { SearchesSectionModel } from "./searches-section";
+import { RecordPagePersonDropzone } from "./dropzones/record-page-person-dropzone";
+import { RecordPageVehicleDropzone } from "./dropzones/record-page-vehicle-dropzone";
 
 export interface IRecordPage {
 }
@@ -29,6 +31,19 @@ export class RecordPageModel extends PageModel implements IRecordPageModel {
     public readonly natureOfContactSection: SectionDefinition<NatureOfContactSectionModel> = this.schema.natureOfContactSection;
     public readonly primaryReasonSection: SectionDefinition<PrimaryReasonSectionModel> = this.schema.primaryReasonSection;
     public readonly searchesSection: SectionDefinition<SearchesSectionModel> = this.schema.searchesSection;
+
+    /** Initializes the page and registers its person/vehicle dropzones. */
+    public async initialize(): Promise<this> {
+        let page = await super.initialize();
+
+        const personDropzone = new RecordPagePersonDropzone(page, page.schema);
+        const vehicleDropzone = new RecordPageVehicleDropzone(page, page.schema);
+
+        page = page.setDropzone(personDropzone.name, personDropzone);
+        page = page.setDropzone(vehicleDropzone.name, vehicleDropzone);
+
+        return page;
+    }
 
     public getAgencySection(): AgencySectionModel { return this.get<AgencySectionModel>(this.agencySection); }
     public getPersonSection(): PersonSectionModel { return this.get<PersonSectionModel>(this.personSection); }

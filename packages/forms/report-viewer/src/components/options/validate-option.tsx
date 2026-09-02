@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { useService } from "@common/react";
-import { FormModel, IRulesManager, IRuleViolation } from "@forms/core";
+import { IControllerManager, IRuleViolation } from "@forms/core";
 
 import { CButton } from "@common/ui/dist/components/button";
 import { CIcon } from "@common/ui/dist/components/icon";
@@ -8,35 +8,33 @@ import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
 import { Validation } from "../validation";
-import { IAlertService, IRulesManagerFactory } from "../../services";
+import { IAlertService } from "../../services";
 
-interface IValidateOptionProps<TForm extends FormModel> {
-    readonly form: TForm;
-    onChange?: (form: TForm) => void;
+interface IValidateOptionProps {
+    /** The controllers belonging to the form being validated. */
+    readonly controllers: IControllerManager;
 }
 
 /** Defines the option for validating the current report. */
-export const ValidateOption = <TForm extends FormModel>({ form, onChange }: IValidateOptionProps<TForm>): React.JSX.Element => {
-    const rulesManagerFactory = useService<IRulesManagerFactory>(IRulesManagerFactory);
+export const ValidateOption = ({ controllers }: IValidateOptionProps): React.JSX.Element => {
     const alertService = useService<IAlertService>(IAlertService);
 
     const [violations, setViolations] = useState<Array<IRuleViolation>>([]);
     const [showViolations, setShowViolations] = useState(false);
 
-    const rulesManager = useMemo<IRulesManager>(
-        () => rulesManagerFactory.create(form, form.getRuleCollection()),
-        [form, rulesManagerFactory]
-    );
-
     const handleValidate = (): void => {
-        rulesManager.validate();
+        const formController = controllers.getFormController();
 
-        const violationCollection = rulesManager.getViolationCollection();
+        // the rules controller is cached by the manager and reads the current form, so its violations survive edits
+        const rulesController = controllers.getRulesController();
+        rulesController.validate();
+
+        const violationCollection = rulesController.getViolationCollection();
         const result = violationCollection.getViolations();
         setViolations(result);
         if (result.length > 0) setShowViolations(true);
 
-        onChange?.(form.validate(violationCollection));
+        formController.update(form => form.validate(violationCollection));
 
         alertService.showAlert(
             result.length === 0

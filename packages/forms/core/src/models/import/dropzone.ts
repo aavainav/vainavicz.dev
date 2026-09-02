@@ -2,6 +2,7 @@ import { IImportablePerson } from "./importable-person";
 import { IImportableVehicle } from "./importable-vehicle";
 import { DropzoneHelper } from "./dropzone-helper";
 import { FieldModel, TValueType } from "../field";
+import { FieldDefinition } from "../field-definition";
 import { PageModel } from "../page";
 import { SectionModel } from "../section";
 import { withChanges } from "../../utils/clone";
@@ -20,6 +21,8 @@ export interface IDropzone<T = IImportablePerson | IImportableVehicle> {
     /** The type of importable item this dropzone accepts. */
     readonly type: T;
 
+    /** Returns a new section with this dropzone's fields applied onto it. */
+    applyTo<TSection extends SectionModel>(section: TSection, fieldMap: Record<string, FieldDefinition<FieldModel<TValueType>> | undefined>): TSection;
     /** Gets the fields the dropzone maps dropped data onto. */
     getFields(): Record<string, FieldModel<TValueType> | undefined>;
     /** Returns whether the dropzone's current fields are valid. */
@@ -51,6 +54,22 @@ export abstract class Dropzone<T = IImportablePerson | IImportableVehicle> imple
         this.section = section;
 
         this.fields = DropzoneHelper.cleanFieldRecord(fields);
+    }
+
+    /** Returns a new section with this dropzone's fields applied onto it; the section is passed in because {@link section} is the snapshot captured when the dropzone was created, not the page's current one. */
+    public applyTo<TSection extends SectionModel>(section: TSection, fieldMap: Record<string, FieldDefinition<FieldModel<TValueType>> | undefined>): TSection {
+        let updated = section;
+
+        for (const key of Object.keys(fieldMap)) {
+            const definition = fieldMap[key];
+            const field = this.fields[key];
+
+            if (definition && field !== undefined) {
+                updated = updated.set(definition, field);
+            }
+        }
+
+        return updated;
     }
 
     public getFields(): Record<string, FieldModel<TValueType> | undefined> {

@@ -1,17 +1,16 @@
 import React from "react";
-import { FBorder, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FBorder, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
 
 interface ILatitudeLongitudeSectionProps {
-    /** The person section's current field values. */
-    readonly section: PersonSectionModel;
-    /** Invoked when a field in the person section changes. */
-    onChange?: (section: PersonSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<PersonSectionModel>;
 }
 
 /** Defines the latitude/longitude section of the public contact/warning record. */
-export const LatitudeLongitudeSection = ({ section, onChange }: ILatitudeLongitudeSectionProps): React.JSX.Element => {
+export const LatitudeLongitudeSection = ({ binding }: ILatitudeLongitudeSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const latitude = section.getLatitude();
     const longitude = section.getLongitude();
 
@@ -28,7 +27,7 @@ export const LatitudeLongitudeSection = ({ section, onChange }: ILatitudeLongitu
                             disabled={!latitude.getIsEnabled()}
                             invalid={latitude.getHasError()}
                             value={latitude.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.latitude, latitude.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.latitude, value)}
                         />
                     </FFieldControl>
                 </FFormStackPanel>
@@ -42,7 +41,7 @@ export const LatitudeLongitudeSection = ({ section, onChange }: ILatitudeLongitu
                             disabled={!longitude.getIsEnabled()}
                             invalid={longitude.getHasError()}
                             value={longitude.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.longitude, longitude.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.longitude, value)}
                         />
                     </FFieldControl>
                 </FFormStackPanel>

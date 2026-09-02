@@ -12,12 +12,10 @@ import {
     IReportViewerRegistrationService,
     IReportViewerRoute,
     IReportViewerService,
-    IRulesManagerFactory,
     AlertService,
     ModalService,
     NavigationService,
     ReportViewerService,
-    RulesManagerFactory,
 } from "./services";
 
 export const IReportViewerConfiguration = createConfig<IReportViewerConfiguration>();
@@ -55,8 +53,6 @@ export class ReportViewerModule implements IModule {
         const reportViewerServiceFactory = new SingletonServiceFactory(ReportViewerService);
         registration.registerSingleton<IReportViewerService, ReportViewerService>(IReportViewerService, reportViewerServiceFactory);
         registration.registerSingleton<IReportViewerRegistrationService, ReportViewerService>(IReportViewerRegistrationService, reportViewerServiceFactory);
-
-        registration.registerSingleton<IRulesManagerFactory, RulesManagerFactory>(IRulesManagerFactory, new SingletonServiceFactory(RulesManagerFactory));
     }
 
     async configure({ services, next }: IModuleConfigurator): Promise<void> {

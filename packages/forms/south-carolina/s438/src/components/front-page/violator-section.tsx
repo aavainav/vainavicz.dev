@@ -1,16 +1,16 @@
 import React from "react";
-import { FBorder, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FBorder, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { ViolatorSectionModel } from "../../models/front-page/violator-section";
 
 interface IViolatorSectionProps {
-    /** The violator section's current field values. */
-    readonly section: ViolatorSectionModel;
-    /** Invoked when a field in the violator section changes. */
-    onChange?: (section: ViolatorSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<ViolatorSectionModel>;
 }
 
 /** Defines the violator section for the front page of the S438 citation form. */
-export default function ViolatorSection({ section, onChange }: IViolatorSectionProps): React.JSX.Element {
+export default function ViolatorSection({ binding }: IViolatorSectionProps): React.JSX.Element {
+    const section = binding.get();
     const firstName = section.getFirstName();
     const middleName = section.getMiddleName();
     const lastName = section.getLastName();
@@ -39,7 +39,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!firstName.getIsEnabled()}
                             invalid={firstName.getHasError()}
                             value={firstName.getValue()} 
-                            onChange={(value) => onChange?.(section.set(section.firstName, firstName.setValue(value)))} 
+                            onChange={(value) => binding.setValue(section.firstName, value)} 
                         />
                     </FFieldControl>
                 </div>
@@ -50,7 +50,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!middleName.getIsEnabled()}
                             invalid={middleName.getHasError()}
                             value={middleName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.middleName, middleName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.middleName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -61,7 +61,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!lastName.getIsEnabled()}
                             invalid={lastName.getHasError()}
                             value={lastName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.lastName, lastName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.lastName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -74,7 +74,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!streetAddress.getIsEnabled()}
                             invalid={streetAddress.getHasError()}
                             value={streetAddress.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.streetAddress, streetAddress.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.streetAddress, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -87,7 +87,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!city.getIsEnabled()}
                             invalid={city.getHasError()}
                             value={city.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.city, city.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.city, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -98,7 +98,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!state.getIsEnabled()}
                             invalid={state.getHasError()}
                             value={state.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.state, state.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.state, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -109,7 +109,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!zipCode.getIsEnabled()}
                             invalid={zipCode.getHasError()}
                             value={zipCode.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.zipCode, zipCode.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.zipCode, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -122,7 +122,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!driverLicenseState.getIsEnabled()}
                             invalid={driverLicenseState.getHasError()}
                             value={driverLicenseState.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.driverLicenseState, driverLicenseState.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.driverLicenseState, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -133,7 +133,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!driverLicenseNumber.getIsEnabled()}
                             invalid={driverLicenseNumber.getHasError()}
                             value={driverLicenseNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.driverLicenseNumber, driverLicenseNumber.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.driverLicenseNumber, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -144,7 +144,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!driverLicenseClass.getIsEnabled()}
                             invalid={driverLicenseClass.getHasError()}
                             value={driverLicenseClass.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.driverLicenseClass, driverLicenseClass.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.driverLicenseClass, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -156,14 +156,14 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             label={commercialDriverLicenseYes.label}
                             checked={commercialDriverLicenseYes.getValue() as boolean}
                             disabled={!commercialDriverLicenseYes.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.commercialDriverLicenseYes, commercialDriverLicenseYes.setValue(checked)))}
+                            onChange={(checked) => binding.setValue(section.commercialDriverLicenseYes, checked)}
                         />
                         <FFieldCheckbox
                             id={commercialDriverLicenseNo.id}
                             label={commercialDriverLicenseNo.label}
                             checked={commercialDriverLicenseNo.getValue() as boolean}
                             disabled={!commercialDriverLicenseNo.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.commercialDriverLicenseNo, commercialDriverLicenseNo.setValue(checked)))}
+                            onChange={(checked) => binding.setValue(section.commercialDriverLicenseNo, checked)}
                         />
                     </div>
                 </FBorder>
@@ -177,7 +177,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!dateOfBirth.getIsEnabled()}
                             invalid={dateOfBirth.getHasError()}
                             value={dateOfBirth.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.dateOfBirth, dateOfBirth.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.dateOfBirth, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -188,7 +188,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!height.getIsEnabled()}
                             invalid={height.getHasError()}
                             value={height.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.height, height.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.height, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -199,7 +199,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!weight.getIsEnabled()}
                             invalid={weight.getHasError()}
                             value={weight.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.weight, weight.setValue(Number(value))))}
+                            onChange={(value) => binding.setValue(section.weight, Number(value))}
                         />
                     </FFieldControl>
                 </div>
@@ -210,7 +210,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!hairColor.getIsEnabled()}
                             invalid={hairColor.getHasError()}
                             value={hairColor.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.hairColor, hairColor.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.hairColor, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -221,7 +221,7 @@ export default function ViolatorSection({ section, onChange }: IViolatorSectionP
                             disabled={!eyeColor.getIsEnabled()}
                             invalid={eyeColor.getHasError()}
                             value={eyeColor.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.eyeColor, eyeColor.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.eyeColor, value)}
                         />
                     </FFieldControl>
                 </div>

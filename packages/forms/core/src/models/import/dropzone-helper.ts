@@ -2,8 +2,8 @@ import { IDraggableItem } from "./draggable-item";
 import { Dropzone, IDropzone } from "./dropzone";
 import { FieldModel, TValueType } from "../field";
 import { PageModel } from "../page";
-import { IImportablePerson, schema as ImportablePersonSchema } from "./importable-person";
-import { IImportableVehicle, schema as ImportableVehicleSchema } from "./importable-vehicle";
+import { IImportablePerson, schema as importablePersonSchema } from "./importable-person";
+import { IImportableVehicle, schema as importableVehicleSchema } from "./importable-vehicle";
 
 /** Marker interface implemented by the dropzone helper. */
 export interface IDropzoneHelper {
@@ -37,11 +37,11 @@ export class DropzoneHelper implements IDropzoneHelper {
 
     public static isValidType<TData = IImportablePerson | IImportableVehicle>(data: IDraggableItem<TData>): boolean {
         if (data.type === "person") {
-            return ImportablePersonSchema.safeParse(data.data).success;
+            return importablePersonSchema.safeParse(data.data).success;
         }
 
         if (data.type === "vehicle") {
-            return ImportableVehicleSchema.safeParse(data.data).success;
+            return importableVehicleSchema.safeParse(data.data).success;
         }
 
         return false;

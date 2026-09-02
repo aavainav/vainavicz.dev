@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { NatureOfContactSectionModel } from "../../models/record-page/nature-of-contact-section";
 
 interface INatureOfContactSectionProps {
-    /** The nature-of-contact section's current field values. */
-    readonly section: NatureOfContactSectionModel;
-    /** Invoked when a field in the nature-of-contact section changes. */
-    onChange?: (section: NatureOfContactSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<NatureOfContactSectionModel>;
 }
 
 /** Defines the "Nature of Contact" section (check all that apply) of the public contact/warning record. */
-export const NatureOfContactSection = ({ section, onChange }: INatureOfContactSectionProps): React.JSX.Element => {
+export const NatureOfContactSection = ({ binding }: INatureOfContactSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const speeding = section.getSpeeding();
     const contactOnly = section.getContactOnly();
     const improperLaneUse = section.getImproperLaneUse();
@@ -43,51 +43,51 @@ export const NatureOfContactSection = ({ section, onChange }: INatureOfContactSe
                 <div className="w-100">
                     <div className="p-2">
                         <FFieldCheckbox id={speeding.id} label={speeding.label} checked={speeding.getValue() as boolean} disabled={!speeding.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.speeding, speeding.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.speeding, checked)} />
                         <FFieldCheckbox id={contactOnly.id} label={contactOnly.label} checked={contactOnly.getValue() as boolean} disabled={!contactOnly.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.contactOnly, contactOnly.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.contactOnly, checked)} />
                         <FFieldCheckbox id={improperLaneUse.id} label={improperLaneUse.label} checked={improperLaneUse.getValue() as boolean} disabled={!improperLaneUse.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.improperLaneUse, improperLaneUse.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.improperLaneUse, checked)} />
                         <FFieldCheckbox id={failureToDimLights.id} label={failureToDimLights.label} checked={failureToDimLights.getValue() as boolean} disabled={!failureToDimLights.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.failureToDimLights, failureToDimLights.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.failureToDimLights, checked)} />
                         <FFieldCheckbox id={improperBacking.id} label={improperBacking.label} checked={improperBacking.getValue() as boolean} disabled={!improperBacking.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.improperBacking, improperBacking.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.improperBacking, checked)} />
                         <FFieldCheckbox id={improperLights.id} label={improperLights.label} checked={improperLights.getValue() as boolean} disabled={!improperLights.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.improperLights, improperLights.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.improperLights, checked)} />
                         <FFieldCheckbox id={improperTurn.id} label={improperTurn.label} checked={improperTurn.getValue() as boolean} disabled={!improperTurn.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.improperTurn, improperTurn.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.improperTurn, checked)} />
                         <FFieldCheckbox id={disregardingStopSign.id} label={disregardingStopSign.label} checked={disregardingStopSign.getValue() as boolean} disabled={!disregardingStopSign.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.disregardingStopSign, disregardingStopSign.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.disregardingStopSign, checked)} />
                         <FFieldCheckbox id={seatBeltViolation.id} label={seatBeltViolation.label} checked={seatBeltViolation.getValue() as boolean} disabled={!seatBeltViolation.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.seatBeltViolation, seatBeltViolation.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.seatBeltViolation, checked)} />
                         <FFieldCheckbox id={handsFreeViolation.id} label={handsFreeViolation.label} checked={handsFreeViolation.getValue() as boolean} disabled={!handsFreeViolation.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.handsFreeViolation, handsFreeViolation.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.handsFreeViolation, checked)} />
                     </div>
                 </div>
                 <div className="w-100">
                     <div className="p-2">
                         <FFieldCheckbox id={disregardingTrafficSignal.id} label={disregardingTrafficSignal.label} checked={disregardingTrafficSignal.getValue() as boolean} disabled={!disregardingTrafficSignal.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.disregardingTrafficSignal, disregardingTrafficSignal.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.disregardingTrafficSignal, checked)} />
                         <FFieldCheckbox id={followingTooClose.id} label={followingTooClose.label} checked={followingTooClose.getValue() as boolean} disabled={!followingTooClose.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.followingTooClose, followingTooClose.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.followingTooClose, checked)} />
                         <FFieldCheckbox id={changingLanesUnlawfully.id} label={changingLanesUnlawfully.label} checked={changingLanesUnlawfully.getValue() as boolean} disabled={!changingLanesUnlawfully.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.changingLanesUnlawfully, changingLanesUnlawfully.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.changingLanesUnlawfully, checked)} />
                         <FFieldCheckbox id={noRightOfWay.id} label={noRightOfWay.label} checked={noRightOfWay.getValue() as boolean} disabled={!noRightOfWay.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.noRightOfWay, noRightOfWay.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.noRightOfWay, checked)} />
                         <FFieldCheckbox id={defectiveEquipment.id} label={defectiveEquipment.label} checked={defectiveEquipment.getValue() as boolean} disabled={!defectiveEquipment.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.defectiveEquipment, defectiveEquipment.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.defectiveEquipment, checked)} />
                         <FFieldCheckbox id={improperPassing.id} label={improperPassing.label} checked={improperPassing.getValue() as boolean} disabled={!improperPassing.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.improperPassing, improperPassing.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.improperPassing, checked)} />
                         <FFieldCheckbox id={driversLicenseViolation.id} label={driversLicenseViolation.label} checked={driversLicenseViolation.getValue() as boolean} disabled={!driversLicenseViolation.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.driversLicenseViolation, driversLicenseViolation.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.driversLicenseViolation, checked)} />
                         <FFieldCheckbox id={vehicleLicenseViolation.id} label={vehicleLicenseViolation.label} checked={vehicleLicenseViolation.getValue() as boolean} disabled={!vehicleLicenseViolation.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.vehicleLicenseViolation, vehicleLicenseViolation.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.vehicleLicenseViolation, checked)} />
                         <FFieldCheckbox id={pedestrian.id} label={pedestrian.label} checked={pedestrian.getValue() as boolean} disabled={!pedestrian.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.pedestrian, pedestrian.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.pedestrian, checked)} />
                         <FFieldCheckbox id={immigrationStop.id} label={immigrationStop.label} checked={immigrationStop.getValue() as boolean} disabled={!immigrationStop.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.immigrationStop, immigrationStop.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.immigrationStop, checked)} />
                         <FFieldCheckbox id={other.id} label={other.label} checked={other.getValue() as boolean} disabled={!other.getIsEnabled()}
-                            onChange={(checked) => onChange?.(section.set(section.other, other.setValue(checked)))} />
+                            onChange={(checked) => binding.setValue(section.other, checked)} />
                     </div>
                 </div>
             </FFormStackPanel>
@@ -97,7 +97,7 @@ export const NatureOfContactSection = ({ section, onChange }: INatureOfContactSe
                     disabled={!otherSpecify.getIsEnabled()}
                     invalid={otherSpecify.getHasError()}
                     value={otherSpecify.getValue()}
-                    onChange={(value) => onChange?.(section.set(section.otherSpecify, otherSpecify.setValue(value)))}
+                    onChange={(value) => binding.setValue(section.otherSpecify, value)}
                 />
             </FFieldControl>
         </FSection>

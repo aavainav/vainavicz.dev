@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { ViolationSectionModel } from "../../models/front-page/violation-section";
 
 interface IViolationSectionProps {
-    /** The violation section's current field values. */
-    readonly section: ViolationSectionModel;
-    /** Invoked when a field in the violation section changes. */
-    onChange?: (section: ViolationSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<ViolationSectionModel>;
 }
 
 /** Defines the violation section for the front page of the S438 citation form. */
-export default function ViolationSection({ section, onChange }: IViolationSectionProps): React.JSX.Element {
+export default function ViolationSection({ binding }: IViolationSectionProps): React.JSX.Element {
+    const section = binding.get();
     const sectionNumber = section.getSectionNumber();
     const description = section.getDescription();
     const dateOfViolation = section.getDateOfViolation();
@@ -28,7 +28,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!sectionNumber.getIsEnabled()}
                             invalid={sectionNumber.getHasError()}
                             value={sectionNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.sectionNumber, sectionNumber.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.sectionNumber, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -39,7 +39,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!description.getIsEnabled()}
                             invalid={description.getHasError()}
                             value={description.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.description, description.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.description, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -53,7 +53,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!dateOfViolation.getIsEnabled()}
                             invalid={dateOfViolation.getHasError()}
                             value={dateOfViolation.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.dateOfViolation, dateOfViolation.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.dateOfViolation, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -64,7 +64,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!timeOfViolation.getIsEnabled()}
                             invalid={timeOfViolation.getHasError()}
                             value={timeOfViolation.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.timeOfViolation, timeOfViolation.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.timeOfViolation, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -75,7 +75,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!scPoints.getIsEnabled()}
                             invalid={scPoints.getHasError()}
                             value={scPoints.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.scPoints, scPoints.setValue(Number(value))))}
+                            onChange={(value) => binding.setValue(section.scPoints, Number(value))}
                         />
                     </FFieldControl>
                 </div>
@@ -86,7 +86,7 @@ export default function ViolationSection({ section, onChange }: IViolationSectio
                             disabled={!bloodAlcoholLevel.getIsEnabled()}
                             invalid={bloodAlcoholLevel.getHasError()}
                             value={bloodAlcoholLevel.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.bloodAlcoholLevel, bloodAlcoholLevel.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.bloodAlcoholLevel, value)}
                         />
                     </FFieldControl>
                 </div>

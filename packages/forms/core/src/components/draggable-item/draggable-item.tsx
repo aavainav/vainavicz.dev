@@ -1,25 +1,27 @@
 import React from "react";
+
+import { IDragAndDropController } from "../../controllers/drag-and-drop-controller";
+
 import { IDraggableItem } from "../../models/import/draggable-item";
 import { IImportablePerson } from "../../models/import/importable-person";
 import { IImportableVehicle } from "../../models/import/importable-vehicle";
-import { useDragAndDropContext } from "../dropzone/drag-and-drop-context";
 
 interface IFDraggableItemProps {
+    /** The drag-and-drop controller belonging to the form this item can be dropped onto. */
+    readonly controller: IDragAndDropController;
     readonly itemData: IDraggableItem<IImportablePerson | IImportableVehicle>;
 }
 
-export default function FDraggableItem({ itemData, children }: React.PropsWithChildren<IFDraggableItemProps>): React.JSX.Element {
-    const { onDragStart, onDragEnd } = useDragAndDropContext();
-
+export default function FDraggableItem({ controller, itemData, children }: React.PropsWithChildren<IFDraggableItemProps>): React.JSX.Element {
     const handleDragStart = (event: React.DragEvent): void => {
         const dataType = `application/f-importable-${itemData.type}`;
         event.dataTransfer.setData(dataType, JSON.stringify(itemData));
 
-        onDragStart(itemData);
+        controller.dragStart(itemData);
     };
 
     return (
-        <div draggable onDragStart={handleDragStart} onDragEnd={onDragEnd}>
+        <div draggable onDragStart={handleDragStart} onDragEnd={() => controller.dragEnd()}>
             {children}
         </div>
     );

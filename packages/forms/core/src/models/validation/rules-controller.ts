@@ -1,3 +1,5 @@
+import { EventEmitter, IEvent } from "@common/event-emitter";
+import { IController } from "../../controllers/controller";
 import { FormModel } from "../form";
 import { Rule } from "./rule";
 import { RuleCollection } from "./rule-collection";
@@ -5,15 +7,15 @@ import { ViolationCollection } from "./violation-collection";
 
 type RuleConstructor<T> = new (...args: any[]) => T;
 
-export interface IRulesManager {
-    /** The form model that this rules manager is associated with. */
+export interface IRulesController extends IController {
+    /** The form model that this rules controller is associated with. */
     readonly form: FormModel;
     /** The collection of violations for the form. */
     readonly violationCollection: ViolationCollection;
     /** The collection of rules that help validate the form. */
     readonly ruleCollection: RuleCollection;
 
-    /** Adds a collection of rules to this manager. */
+    /** Adds a collection of rules to this controller. */
     addRuleCollection(ruleCollection: RuleCollection): void;
     /** Gets the collection of rules. */
     getRuleCollection(): RuleCollection;
@@ -27,23 +29,28 @@ export interface IRulesManager {
 
 /**
  * A decorator function used to register a validation rule by associating a name with a rule constructor.
- * This allows the rule to be stored in the `RulesManager` type registry for later retrieval.
+ * This allows the rule to be stored in the `RulesController` type registry for later retrieval.
  */
 export function RegisterRule(name: string) {
     return function <T extends RuleConstructor<Rule>>(target: T) {
-        RulesManager.typeRegistry.set(name, target);
+        RulesController.typeRegistry.set(name, target);
     };
 }
 
 /**
- * The `RulesManager` class is responsible for managing validation rules and their associated violations
+ * The `RulesController` class is responsible for managing validation rules and their associated violations
  * for a given form. It provides methods to validate fields, manage rule violations, and interact with
  * the form's structure.
+ *
+ * The form and rule collection are reassigned by the controller manager each time the controller is requested,
+ * since the form model is immutable and is replaced by a new instance whenever the form is edited.
  */
-export class RulesManager implements IRulesManager {
+export class RulesController implements IRulesController {
     public static readonly typeRegistry: Map<string, RuleConstructor<Rule>> = new Map<string, RuleConstructor<Rule>>();
 
-    readonly form: FormModel;
+    private readonly _changed = new EventEmitter<void>("rules:changed");
+
+    form: FormModel;
 
     violationCollection: ViolationCollection;
     ruleCollection: RuleCollection;
@@ -52,6 +59,10 @@ export class RulesManager implements IRulesManager {
         this.form = form;
         this.ruleCollection = ruleCollection;
         this.violationCollection = new ViolationCollection();
+    }
+
+    get onChanged(): IEvent<void> {
+        return this._changed.event;
     }
 
     public addRuleCollection(ruleCollection: RuleCollection): void {
@@ -63,7 +74,7 @@ export class RulesManager implements IRulesManager {
     }
 
     public getTypeByName(name: string): RuleConstructor<Rule> {
-        const type = RulesManager.typeRegistry.get(name);
+        const type = RulesController.typeRegistry.get(name);
         if (!type) {
             throw new Error(`Rule type with name '${name}' not found in the registry.`);
         }
@@ -91,5 +102,10 @@ export class RulesManager implements IRulesManager {
         }
 
         this.violationCollection = violationCollection;
+        this._changed.emit();
+    }
+
+    public dispose(): void {
+        this.violationCollection = new ViolationCollection();
     }
 }

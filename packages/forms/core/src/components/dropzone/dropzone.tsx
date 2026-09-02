@@ -1,21 +1,36 @@
-import React from "react";
-import { buildClasses } from "@common/ui/dist/utils/class-names";
+import React, { useEffect, useState } from "react";
+
+import { IDragAndDropController } from "../../controllers/drag-and-drop-controller";
+
 import { IDraggableItem, DraggableItemType } from "../../models/import/draggable-item";
 import { Dropzone } from "../../models/import/dropzone";
 import { DropzoneHelper } from "../../models/import/dropzone-helper";
 import { IImportablePerson } from "../../models/import/importable-person";
 import { IImportableVehicle } from "../../models/import/importable-vehicle";
-import { useDragAndDropContext } from "./drag-and-drop-context";
+
+import { buildClasses } from "../../utils/class-names";
 
 interface IFDropzoneProps {
+    /** The form's drag-and-drop controller, used to track the item currently being dragged. */
+    readonly controller: IDragAndDropController;
     readonly dropzone: Dropzone<IImportablePerson | IImportableVehicle>;
     readonly type: DraggableItemType;
     /** Invoked with the updated dropzone once an item has been dropped; the caller is responsible for storing it back onto the owning page. */
     onDrop?: (dropzone: Dropzone<IImportablePerson | IImportableVehicle>) => void;
 }
 
-export default function FDropzone({ dropzone, type, children, onDrop }: React.PropsWithChildren<IFDropzoneProps>): React.JSX.Element {
-    const { draggingItem } = useDragAndDropContext();
+export default function FDropzone({ controller, dropzone, type, children, onDrop }: React.PropsWithChildren<IFDropzoneProps>): React.JSX.Element {
+    const [draggingItem, setDraggingItem] = useState<IDraggableItem<IImportablePerson | IImportableVehicle>>();
+
+    useEffect(() => {
+        const startListener = controller.onDragStart(setDraggingItem);
+        const endListener = controller.onDragEnd(() => setDraggingItem(undefined));
+
+        return () => {
+            startListener.remove();
+            endListener.remove();
+        };
+    }, [controller]);
 
     const isDragging = draggingItem !== undefined;
     const isValid = !draggingItem || draggingItem.type === type;

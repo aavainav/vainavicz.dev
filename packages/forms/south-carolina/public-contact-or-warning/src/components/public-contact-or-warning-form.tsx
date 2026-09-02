@@ -1,37 +1,31 @@
 import React from "react";
-import { FForm, FPageCollection, PageModel } from "@forms/core";
-import { RecordPageModel } from "../models/record-page/record-page";
+import { useForm, IControllerManager, FForm, FPageCollection } from "@forms/core";
+
 import { PublicContactOrWarningFormModel } from "../models/public-contact-or-warning-form";
 import RecordPage from "./record-page/record-page";
 
 interface IPublicContactOrWarningFormProps {
-    /** The public contact/warning form model. */
-    readonly form: PublicContactOrWarningFormModel;
+    /** The controllers belonging to this form. The form controller owns the form model. */
+    readonly controllers: IControllerManager;
     /** An indicator whether the report should be rendered read only. */
     readonly isReadOnly: boolean;
-    /** Invoked to confirm deleting a page before it is removed; if omitted, the page is removed without confirmation. */
-    readonly confirmDeletePage?: (page: PageModel) => Promise<boolean>;
-    readonly onChange?: (form: PublicContactOrWarningFormModel) => void;
 }
 
 /** Defines the public contact/warning form. */
-export default function PublicContactOrWarningForm({ form, isReadOnly, onChange, confirmDeletePage }: IPublicContactOrWarningFormProps): React.JSX.Element {
+export default function PublicContactOrWarningForm({ controllers, isReadOnly }: IPublicContactOrWarningFormProps): React.JSX.Element {
+    const controller = controllers.getFormController<PublicContactOrWarningFormModel>();
+    const form = useForm(controller);
+
     return (
         <FForm form={form}>
             <FPageCollection
-                form={form}
-                onChange={onChange}
+                controller={controller}
                 isReadOnly={isReadOnly}
-                confirmDeletePage={confirmDeletePage}
                 groups={[
                     {
                         pageDefinition: form.recordPage,
-                        children: (page, index) => (
-                            <RecordPage
-                                recordPage={page as RecordPageModel}
-                                isReadOnly={isReadOnly}
-                                onChange={(updated) => onChange?.(form.set(form.recordPage, form.getRecordPageCollection().replace(index, updated)))}
-                            />
+                        children: (binding) => (
+                            <RecordPage controllers={controllers} binding={binding} isReadOnly={isReadOnly} />
                         )
                     }
                 ]}

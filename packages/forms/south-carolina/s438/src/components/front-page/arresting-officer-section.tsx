@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { ArrestingOfficerSectionModel } from "../../models/front-page/arresting-officer-section";
 
 interface IArrestingOfficerSectionProps {
-    /** The arresting officer section's current field values. */
-    readonly section: ArrestingOfficerSectionModel;
-    /** Invoked when a field in the arresting officer section changes. */
-    onChange?: (section: ArrestingOfficerSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<ArrestingOfficerSectionModel>;
 }
 
 /** Defines the arresting officer section for the front page of the S438 citation form. */
-export default function ArrestingOfficerSection({ section, onChange }: IArrestingOfficerSectionProps): React.JSX.Element {
+export default function ArrestingOfficerSection({ binding }: IArrestingOfficerSectionProps): React.JSX.Element {
+    const section = binding.get();
     const name = section.getOfficerName();
     const rank = section.getOfficerRank();
     const sccjaOfficerNumber = section.getSccjaOfficerNumber();
@@ -28,7 +28,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!name.getIsEnabled()}
                             invalid={name.getHasError()}
                             value={name.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.officerName, name.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.officerName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -39,7 +39,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!rank.getIsEnabled()}
                             invalid={rank.getHasError()}
                             value={rank.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.officerRank, rank.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.officerRank, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -50,7 +50,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!sccjaOfficerNumber.getIsEnabled()}
                             invalid={sccjaOfficerNumber.getHasError()}
                             value={sccjaOfficerNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.sccjaOfficerNumber, sccjaOfficerNumber.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.sccjaOfficerNumber, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -63,7 +63,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!bailDeposited.getIsEnabled()}
                             invalid={bailDeposited.getHasError()}
                             value={bailDeposited.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.bailDeposited, bailDeposited.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.bailDeposited, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -74,7 +74,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!dateOfArrest.getIsEnabled()}
                             invalid={dateOfArrest.getHasError()}
                             value={dateOfArrest.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.dateOfArrest, dateOfArrest.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.dateOfArrest, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -85,7 +85,7 @@ export default function ArrestingOfficerSection({ section, onChange }: IArrestin
                             disabled={!bondAmountRequested.getIsEnabled()}
                             invalid={bondAmountRequested.getHasError()}
                             value={bondAmountRequested.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.bondAmountRequested, bondAmountRequested.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.bondAmountRequested, value)}
                         />
                     </FFieldControl>
                 </div>

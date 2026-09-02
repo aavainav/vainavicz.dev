@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { OfficerSectionModel } from "../../models/record-page/officer-section";
 
 interface IOfficerSectionProps {
-    /** The officer section's current field values. */
-    readonly section: OfficerSectionModel;
-    /** Invoked when a field in the officer section changes. */
-    onChange?: (section: OfficerSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<OfficerSectionModel>;
 }
 
 /** Defines the officer section of the public contact/warning record. */
-export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): React.JSX.Element => {
+export const OfficerSection = ({ binding }: IOfficerSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const issuedBy = section.getIssuedBy();
     const rank = section.getRank();
     const scCjaNumber = section.getScCjaNumber();
@@ -24,7 +24,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
                         disabled={!issuedBy.getIsEnabled()}
                         invalid={issuedBy.getHasError()}
                         value={issuedBy.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.issuedBy, issuedBy.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.issuedBy, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={100} label={rank.label} labelFor={rank.id} borderEdges={["left", "top", "bottom"]}>
@@ -33,7 +33,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
                         disabled={!rank.getIsEnabled()}
                         invalid={rank.getHasError()}
                         value={rank.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.rank, rank.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.rank, value)}
                     />
                 </FFieldControl>
                 <FFieldControl width={115} label={scCjaNumber.label} labelFor={scCjaNumber.id} borderEdges={["left", "top", "bottom"]}>
@@ -42,7 +42,7 @@ export const OfficerSection = ({ section, onChange }: IOfficerSectionProps): Rea
                         disabled={!scCjaNumber.getIsEnabled()}
                         invalid={scCjaNumber.getHasError()}
                         value={scCjaNumber.getValue()}
-                        onChange={(value) => onChange?.(section.set(section.scCjaNumber, scCjaNumber.setValue(value)))}
+                        onChange={(value) => binding.setValue(section.scCjaNumber, value)}
                     />
                 </FFieldControl>
             </FFormStackPanel>

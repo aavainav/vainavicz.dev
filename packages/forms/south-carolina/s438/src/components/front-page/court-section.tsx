@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { CourtSectionModel } from "../../models/front-page/court-section";
 
 interface ICourtSectionProps {
-    /** The court section's current field values. */
-    readonly section: CourtSectionModel;
-    /** Invoked when a field in the court section changes. */
-    onChange?: (section: CourtSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<CourtSectionModel>;
 }
 
 /** Defines the court section for the front page of the S438 citation form. */
-export default function CourtSection({ section, onChange }: ICourtSectionProps): React.JSX.Element {
+export default function CourtSection({ binding }: ICourtSectionProps): React.JSX.Element {
+    const section = binding.get();
     const courtName = section.getCourtName();
     const streetAddress = section.getStreetAddress();
     const dateOfTrial = section.getDateOfTrial();
@@ -29,7 +29,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!courtName.getIsEnabled()}
                             invalid={courtName.getHasError()}
                             value={courtName.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.courtName, courtName.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.courtName, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -40,7 +40,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!streetAddress.getIsEnabled()}
                             invalid={streetAddress.getHasError()}
                             value={streetAddress.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.streetAddress, streetAddress.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.streetAddress, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -53,7 +53,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!dateOfTrial.getIsEnabled()}
                             invalid={dateOfTrial.getHasError()}
                             value={dateOfTrial.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.dateOfTrial, dateOfTrial.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.dateOfTrial, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -64,7 +64,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!timeOfTrial.getIsEnabled()}
                             invalid={timeOfTrial.getHasError()}
                             value={timeOfTrial.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.timeOfTrial, timeOfTrial.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.timeOfTrial, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -75,7 +75,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!city.getIsEnabled()}
                             invalid={city.getHasError()}
                             value={city.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.city, city.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.city, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -86,7 +86,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!state.getIsEnabled()}
                             invalid={state.getHasError()}
                             value={state.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.state, state.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.state, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -97,7 +97,7 @@ export default function CourtSection({ section, onChange }: ICourtSectionProps):
                             disabled={!zipCode.getIsEnabled()}
                             invalid={zipCode.getHasError()}
                             value={zipCode.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.zipCode, zipCode.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.zipCode, value)}
                         />
                     </FFieldControl>
                 </div>

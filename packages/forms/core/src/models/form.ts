@@ -157,65 +157,11 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
     }
 
     public setReadOnly(): this {
-        let form = this;
-
-        form.getChildDefinitions().forEach(pageDefinition => {
-            const pageCollection = form.get<PageCollection>(pageDefinition);
-
-            const pages = pageCollection.getPages<PageModel>().map(page => {
-                let updatedPage = page;
-
-                pageDefinition.children.forEach(sectionDefinition => {
-                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
-
-                    sectionDefinition.children.forEach(fieldDefinition => {
-                        if (fieldDefinition instanceof FieldDefinition) {
-                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
-                            section = section.set(fieldDefinition, field.setIsEnabled(false));
-                        }
-                    });
-
-                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
-                });
-
-                return updatedPage;
-            });
-
-            form = form.set(pageDefinition, new PageCollection(pages));
-        });
-
-        return form;
+        return this.mapFields(field => field.setIsEnabled(false));
     }
 
     public clean(): this {
-        let form = this;
-
-        form.getChildDefinitions().forEach(pageDefinition => {
-            const pageCollection = form.get<PageCollection>(pageDefinition);
-
-            const pages = pageCollection.getPages<PageModel>().map(page => {
-                let updatedPage = page;
-
-                pageDefinition.children.forEach(sectionDefinition => {
-                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
-
-                    sectionDefinition.children.forEach(fieldDefinition => {
-                        if (fieldDefinition instanceof FieldDefinition) {
-                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
-                            section = section.set(fieldDefinition, field.setIsDirty(false));
-                        }
-                    });
-
-                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
-                });
-
-                return updatedPage;
-            });
-
-            form = form.set(pageDefinition, new PageCollection(pages));
-        });
-
-        return form;
+        return this.mapFields(field => field.setIsDirty(false));
     }
 
     public validate(violationCollection: ViolationCollection): this {
@@ -226,34 +172,7 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
                 .map(violation => violation.field)
         );
 
-        let form = this;
-
-        form.getChildDefinitions().forEach(pageDefinition => {
-            const pageCollection = form.get<PageCollection>(pageDefinition);
-
-            const pages = pageCollection.getPages<PageModel>().map(page => {
-                let updatedPage = page;
-
-                pageDefinition.children.forEach(sectionDefinition => {
-                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
-
-                    sectionDefinition.children.forEach(fieldDefinition => {
-                        if (fieldDefinition instanceof FieldDefinition) {
-                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
-                            section = section.set(fieldDefinition, field.setHasError(erroredFields.has(field)));
-                        }
-                    });
-
-                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
-                });
-
-                return updatedPage;
-            });
-
-            form = form.set(pageDefinition, new PageCollection(pages));
-        });
-
-        return form;
+        return this.mapFields(field => field.setHasError(erroredFields.has(field)));
     }
 
     public dispose(): void {
@@ -276,5 +195,37 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
 
     public static registerSchema(ctor: Function, schema: ISchema): void {
         FormModel.schema.set(ctor, schema);
+    }
+
+    /** Returns a new form with every field on every page replaced by the result of the given mapping. */
+    private mapFields(map: (field: FieldModel<TValueType>) => FieldModel<TValueType>): this {
+        let form = this;
+
+        form.getChildDefinitions().forEach(pageDefinition => {
+            const pageCollection = form.get<PageCollection>(pageDefinition);
+
+            const pages = pageCollection.getPages<PageModel>().map(page => {
+                let updatedPage = page;
+
+                pageDefinition.children.forEach(sectionDefinition => {
+                    let section = updatedPage.get<SectionModel>(sectionDefinition as SectionDefinition);
+
+                    sectionDefinition.children.forEach(fieldDefinition => {
+                        if (fieldDefinition instanceof FieldDefinition) {
+                            const field = section.get<FieldModel<TValueType>>(fieldDefinition);
+                            section = section.set(fieldDefinition, map(field));
+                        }
+                    });
+
+                    updatedPage = updatedPage.set(sectionDefinition as SectionDefinition, section);
+                });
+
+                return updatedPage;
+            });
+
+            form = form.set(pageDefinition, new PageCollection(pages));
+        });
+
+        return form;
     }
 }

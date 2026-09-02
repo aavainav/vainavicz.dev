@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldCheckbox, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { SearchesSectionModel } from "../../models/record-page/searches-section";
 
 interface ISearchesSectionProps {
-    /** The searches section's current field values. */
-    readonly section: SearchesSectionModel;
-    /** Invoked when a field in the searches section changes. */
-    onChange?: (section: SearchesSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<SearchesSectionModel>;
 }
 
 /** Defines the "Searches" section of the public contact/warning record. */
-export const SearchesSection = ({ section, onChange }: ISearchesSectionProps): React.JSX.Element => {
+export const SearchesSection = ({ binding }: ISearchesSectionProps): React.JSX.Element => {
+    const section = binding.get();
     const ofDriver = section.getOfDriver();
     const ofPedestrian = section.getOfPedestrian();
     const ofVehicle = section.getOfVehicle();
@@ -34,22 +34,22 @@ export const SearchesSection = ({ section, onChange }: ISearchesSectionProps): R
             </div>
             <FFormStackPanel direction="horizontal">
                 <FFieldCheckbox id={ofDriver.id} label={ofDriver.label} checked={ofDriver.getValue() as boolean} disabled={!ofDriver.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.ofDriver, ofDriver.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.ofDriver, checked)} />
                 <FFieldCheckbox id={ofPedestrian.id} label={ofPedestrian.label} checked={ofPedestrian.getValue() as boolean} disabled={!ofPedestrian.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.ofPedestrian, ofPedestrian.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.ofPedestrian, checked)} />
                 <FFieldCheckbox id={ofVehicle.id} label={ofVehicle.label} checked={ofVehicle.getValue() as boolean} disabled={!ofVehicle.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.ofVehicle, ofVehicle.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.ofVehicle, checked)} />
                 <FFieldCheckbox id={ofPassenger.id} label={ofPassenger.label} checked={ofPassenger.getValue() as boolean} disabled={!ofPassenger.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.ofPassenger, ofPassenger.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.ofPassenger, checked)} />
             </FFormStackPanel>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <div className="p-2">
                         <div className="d-flex justify-content-evenly">
                             <FFieldCheckbox id={consentRequestedYes.id} label={consentRequestedYes.label} type="radio" checked={consentRequestedYes.getValue() as boolean} disabled={!consentRequestedYes.getIsEnabled()}
-                                onChange={() => onChange?.(section.selectConsentRequested(section.consentRequestedYes))} />
+                                onChange={() => binding.update((current) => current.selectConsentRequested(current.consentRequestedYes))} />
                             <FFieldCheckbox id={consentRequestedNo.id} label={consentRequestedNo.label} type="radio" checked={consentRequestedNo.getValue() as boolean} disabled={!consentRequestedNo.getIsEnabled()}
-                                onChange={() => onChange?.(section.selectConsentRequested(section.consentRequestedNo))} />
+                                onChange={() => binding.update((current) => current.selectConsentRequested(current.consentRequestedNo))} />
                         </div>
                     </div>
                 </div>
@@ -57,22 +57,22 @@ export const SearchesSection = ({ section, onChange }: ISearchesSectionProps): R
                     <div className="p-2">
                         <div className="d-flex justify-content-evenly">
                             <FFieldCheckbox id={consentGivenYes.id} label={consentGivenYes.label} type="radio" checked={consentGivenYes.getValue() as boolean} disabled={!consentGivenYes.getIsEnabled()}
-                                onChange={() => onChange?.(section.selectConsentGiven(section.consentGivenYes))} />
+                                onChange={() => binding.update((current) => current.selectConsentGiven(current.consentGivenYes))} />
                             <FFieldCheckbox id={consentGivenNo.id} label={consentGivenNo.label} type="radio" checked={consentGivenNo.getValue() as boolean} disabled={!consentGivenNo.getIsEnabled()}
-                                onChange={() => onChange?.(section.selectConsentGiven(section.consentGivenNo))} />
+                                onChange={() => binding.update((current) => current.selectConsentGiven(current.consentGivenNo))} />
                         </div>
                     </div>
                 </div>
             </FFormStackPanel>
             <div className="d-flex justify-content-evenly p-2">
                 <FFieldCheckbox id={madeByConsent.id} label={madeByConsent.label} checked={madeByConsent.getValue() as boolean} disabled={!madeByConsent.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.madeByConsent, madeByConsent.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.madeByConsent, checked)} />
                 <FFieldCheckbox id={incidentToArrest.id} label={incidentToArrest.label} checked={incidentToArrest.getValue() as boolean} disabled={!incidentToArrest.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.incidentToArrest, incidentToArrest.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.incidentToArrest, checked)} />
                 <FFieldCheckbox id={inventoryVehicleTowed.id} label={inventoryVehicleTowed.label} checked={inventoryVehicleTowed.getValue() as boolean} disabled={!inventoryVehicleTowed.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.inventoryVehicleTowed, inventoryVehicleTowed.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.inventoryVehicleTowed, checked)} />
                 <FFieldCheckbox id={probableCause.id} label={probableCause.label} checked={probableCause.getValue() as boolean} disabled={!probableCause.getIsEnabled()}
-                    onChange={(checked) => onChange?.(section.set(section.probableCause, probableCause.setValue(checked)))} />
+                    onChange={(checked) => binding.setValue(section.probableCause, checked)} />
             </div>
             <FFieldControl label={basisOtherSpecify.label} labelFor={basisOtherSpecify.id}>
                 <FFieldInput
@@ -80,7 +80,7 @@ export const SearchesSection = ({ section, onChange }: ISearchesSectionProps): R
                     disabled={!basisOtherSpecify.getIsEnabled()}
                     invalid={basisOtherSpecify.getHasError()}
                     value={basisOtherSpecify.getValue()}
-                    onChange={(value) => onChange?.(section.set(section.basisOtherSpecify, basisOtherSpecify.setValue(value)))}
+                    onChange={(value) => binding.setValue(section.basisOtherSpecify, value)}
                 />
             </FFieldControl>
         </FSection>

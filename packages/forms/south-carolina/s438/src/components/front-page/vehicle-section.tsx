@@ -1,16 +1,16 @@
 import React from "react";
-import { FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+
 import { VehicleSectionModel } from "../../models/front-page/vehicle-section";
 
 interface IVehicleSectionProps {
-    /** The vehicle section's current field values. */
-    readonly section: VehicleSectionModel;
-    /** Invoked when a field in the vehicle section changes. */
-    onChange?: (section: VehicleSectionModel) => void;
+    /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
+    readonly binding: ISectionBinding<VehicleSectionModel>;
 }
 
 /** Defines the vehicle section for the front page of the S438 citation form. */
-export default function VehicleSection({ section, onChange }: IVehicleSectionProps): React.JSX.Element {
+export default function VehicleSection({ binding }: IVehicleSectionProps): React.JSX.Element {
+    const section = binding.get();
     const vehicleLicenseNumber = section.getLicenseNumber();
     const vehicleState = section.getLicenseState();
     const vehicleMake = section.getMake();
@@ -26,7 +26,7 @@ export default function VehicleSection({ section, onChange }: IVehicleSectionPro
                             disabled={!vehicleLicenseNumber.getIsEnabled()}
                             invalid={vehicleLicenseNumber.getHasError()}
                             value={vehicleLicenseNumber.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.licenseNumber, vehicleLicenseNumber.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.licenseNumber, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -37,7 +37,7 @@ export default function VehicleSection({ section, onChange }: IVehicleSectionPro
                             disabled={!vehicleState.getIsEnabled()}
                             invalid={vehicleState.getHasError()}
                             value={vehicleState.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.licenseState, vehicleState.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.licenseState, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -48,7 +48,7 @@ export default function VehicleSection({ section, onChange }: IVehicleSectionPro
                             disabled={!vehicleMake.getIsEnabled()}
                             invalid={vehicleMake.getHasError()}
                             value={vehicleMake.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.make, vehicleMake.setValue(value)))}
+                            onChange={(value) => binding.setValue(section.make, value)}
                         />
                     </FFieldControl>
                 </div>
@@ -59,7 +59,7 @@ export default function VehicleSection({ section, onChange }: IVehicleSectionPro
                             disabled={!vehicleYear.getIsEnabled()}
                             invalid={vehicleYear.getHasError()}
                             value={vehicleYear.getValue()}
-                            onChange={(value) => onChange?.(section.set(section.year, vehicleYear.setValue(Number(value))))}
+                            onChange={(value) => binding.setValue(section.year, Number(value))}
                         />
                     </FFieldControl>
                 </div>
