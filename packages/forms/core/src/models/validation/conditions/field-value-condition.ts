@@ -47,27 +47,12 @@ export class FieldValueCondition extends Condition implements IFieldValueConditi
             case ComparisonOperator.notEquals:
                 return this.toComparable(field.getValue()) !== this.toComparable(this.value);
             case ComparisonOperator.isEmpty:
-                return this.getIsEmpty(field.getValue());
+                return field.getIsEmpty();
             case ComparisonOperator.isNotEmpty:
-                return !this.getIsEmpty(field.getValue());
+                return !field.getIsEmpty();
             default:
                 return false;
         }
-    }
-
-    /**
-     * Returns whether the given value counts as empty.
-     *
-     * This deliberately does not use `FieldModel.getIsEmpty`, which reports an unselected option field as non-empty
-     * because its default value is a value/description pair rather than an empty string.
-     */
-    private getIsEmpty(value?: TValueType): boolean {
-        if (Array.isArray(value)) {
-            return value.length === 0;
-        }
-
-        const comparable = this.toComparable(value);
-        return comparable === null || comparable === undefined || comparable === "";
     }
 
     /** Unwraps an option field's value/description pair to the underlying value that comparisons are made against. */

@@ -1,24 +1,19 @@
 import {
     defineFields,
     ISchema,
-    AlphanumericFieldRule,
     BooleanFieldModel,
-    ComparisonOperator,
-    CompositeRule,
     DefinitionFactory,
     FieldDefinition,
-    FieldValueCondition,
     FormDefinition,
-    MaxLengthFieldRule,
     NumberFieldModel,
     OptionFieldModel,
     PageDefinition,
-    RequiredFieldRule,
     RuleCollection,
     Schema,
     SectionDefinition,
     StringFieldModel
 } from "@forms/core";
+import { createRuleCollection } from "./public-contact-or-warning-rules";
 import { PublicContactOrWarningFormModel } from "./public-contact-or-warning-form";
 import { RecordPageModel } from "./record-page/record-page";
 import { AgencySectionModel } from "./record-page/agency-section";
@@ -165,6 +160,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         personRace: { label: "Race / Ethn.", ctor: StringFieldModel },
         personGender: { label: "Gender", ctor: OptionFieldModel },
         personDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
+        // The latitude/longitude labels need to stay blank since the form label component will handle displaying it.
         personLatitude: { label: "", ctor: StringFieldModel },
         personLongitude: { label: "", ctor: StringFieldModel }
     });
@@ -253,16 +249,6 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         searchesBasisOtherSpecify: { label: "Other (Specify)", ctor: StringFieldModel }
     });
 
-    readonly ruleCollection: RuleCollection = new RuleCollection([
-        new RequiredFieldRule(this.agencyFields.agencyName),
-        new RequiredFieldRule(this.personFields.personLastName),
-
-        CompositeRule.and(this.stopFields.stopCadCallNumber, field => [
-            new MaxLengthFieldRule(field, 0, 15),
-            new AlphanumericFieldRule(field)
-        ]),
-
-        new RequiredFieldRule(this.natureOfContactFields.natureOtherSpecify)
-            .when(new FieldValueCondition(this.natureOfContactFields.natureOther, ComparisonOperator.equals, true))
-    ]);
+    // declared last so that every field group above is initialized before the rules referencing them are built.
+    readonly ruleCollection: RuleCollection = createRuleCollection(this);
 }

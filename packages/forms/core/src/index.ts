@@ -82,9 +82,12 @@ export type { ICompositeCondition } from "./models/validation/conditions/composi
 export type { IFieldValueCondition } from "./models/validation/conditions/field-value-condition";
 export type { IAlphanumericFieldRule } from "./models/validation/rules/alphanumeric-field-rule";
 export type { ICompositeRule } from "./models/validation/rules/composite-rule";
+export type { IDateRange, IDateRangeFieldRule } from "./models/validation/rules/date-range-field-rule";
 export type { IMaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
+export type { INumberRangeFieldRule } from "./models/validation/rules/number-range-field-rule";
 export type { IPatternFieldRule } from "./models/validation/rules/pattern-field-rule";
 export type { IRequiredFieldRule } from "./models/validation/rules/required-field-rule";
+export type { IRequiredSelectionRule } from "./models/validation/rules/required-selection-rule";
 
 export type { ISchema, SchemaConstructor } from "./models/schema";
 export type { FieldDescriptor } from "./models/definition-factory";
@@ -133,6 +136,9 @@ export { CompositeCondition } from "./models/validation/conditions/composite-con
 export { ComparisonOperator, FieldValueCondition } from "./models/validation/conditions/field-value-condition";
 export { AlphanumericFieldRule } from "./models/validation/rules/alphanumeric-field-rule";
 export { CompositeRule } from "./models/validation/rules/composite-rule";
+export { DateRangeFieldRule } from "./models/validation/rules/date-range-field-rule";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
+export { NumberRangeFieldRule } from "./models/validation/rules/number-range-field-rule";
 export { PatternFieldRule } from "./models/validation/rules/pattern-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
+export { RequiredSelectionRule } from "./models/validation/rules/required-selection-rule";
