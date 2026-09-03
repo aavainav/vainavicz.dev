@@ -1,11 +1,11 @@
-import { FieldModel, TValueType } from "../../field";
-import { FieldDefinition } from "../../field-definition";
-import { IRule, Rule } from "../rule";
+import type { FieldModel, TValueType } from "../../field";
+import type { FieldDefinition } from "../../field-definition";
+import { FieldRule, IFieldRule } from "../field-rule";
 import { RegisterRule } from "../rules-controller";
 import { IRuleViolation, RuleViolationSeverity } from "../rule-violation";
 
 /** Defines a validation rule that enforces a minimum and maximum length constraint on a field's value. */
-export interface IMaxLengthFieldRule extends IRule {
+export interface IMaxLengthFieldRule extends IFieldRule {
     /** The minimum allowed length of the field's value. */
     readonly minimumLength: number;
     /** The maximum allowed length of the field's value. */
@@ -14,7 +14,7 @@ export interface IMaxLengthFieldRule extends IRule {
 
 /** Represents a validation rule that enforces a minimum and maximum length constraint on a field's value. */
 @RegisterRule(MaxLengthFieldRule.name)
-export class MaxLengthFieldRule extends Rule implements IMaxLengthFieldRule  {
+export class MaxLengthFieldRule extends FieldRule implements IMaxLengthFieldRule  {
     static readonly defaultMessage = "This field exceeds the maximum length of {maxLength} char(s).";
     readonly minimumLength: number;
     readonly maximumLength: number;
@@ -26,7 +26,7 @@ export class MaxLengthFieldRule extends Rule implements IMaxLengthFieldRule  {
         this.maximumLength = maximumLength;
     }
 
-    public validate(field: FieldModel<TValueType>): Array<IRuleViolation> {
+    protected validateField(field: FieldModel<TValueType>): Array<IRuleViolation> {
         const valueLength = (field.value as string)?.length ?? 0;
 
         if (valueLength < this.minimumLength || valueLength > this.maximumLength) {

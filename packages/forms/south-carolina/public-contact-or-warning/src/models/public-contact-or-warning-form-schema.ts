@@ -1,10 +1,15 @@
 import {
     defineFields,
     ISchema,
+    AlphanumericFieldRule,
     BooleanFieldModel,
+    ComparisonOperator,
+    CompositeRule,
     DefinitionFactory,
     FieldDefinition,
+    FieldValueCondition,
     FormDefinition,
+    MaxLengthFieldRule,
     NumberFieldModel,
     OptionFieldModel,
     PageDefinition,
@@ -250,6 +255,14 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
 
     readonly ruleCollection: RuleCollection = new RuleCollection([
         new RequiredFieldRule(this.agencyFields.agencyName),
-        new RequiredFieldRule(this.personFields.personLastName)
+        new RequiredFieldRule(this.personFields.personLastName),
+
+        CompositeRule.and(this.stopFields.stopCadCallNumber, field => [
+            new MaxLengthFieldRule(field, 0, 15),
+            new AlphanumericFieldRule(field)
+        ]),
+
+        new RequiredFieldRule(this.natureOfContactFields.natureOtherSpecify)
+            .when(new FieldValueCondition(this.natureOfContactFields.natureOther, ComparisonOperator.equals, true))
     ]);
 }

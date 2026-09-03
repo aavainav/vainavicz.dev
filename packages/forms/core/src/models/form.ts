@@ -49,6 +49,8 @@ export interface IFormModel extends IEntity<PageDefinition> {
     getFields<TField extends FieldModel<TValueType>>(fieldDefinition: FieldDefinition<TField>): Map<PageModel, Array<TField>>;
     /** Gets every page on the form, across all page definitions. */
     getPages(): Array<PageModel>;
+    /** Gets the pages belonging to the specified page definition, or an empty array when the form has none. */
+    getPagesFor(pageDefinition: PageDefinition): Array<PageModel>;
     /** Gets the rule collection used to validate the form. */
     getRuleCollection(): RuleCollection;
     /** Removes the page at the specified index from the page collection for the specified page definition. */
@@ -141,6 +143,20 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
         });
 
         return pages;
+    }
+
+    /**
+     * Unlike `getFields`, this returns an empty array rather than throwing when the page collection is missing or
+     * empty, so that validating a rule bound to a page the form has no instances of skips the rule instead of
+     * aborting the whole run.
+     */
+    public getPagesFor(pageDefinition: PageDefinition): Array<PageModel> {
+        // `get` throws for an unregistered definition, so check ownership rather than letting that escape.
+        if (!this.getChildDefinitions().includes(pageDefinition)) {
+            return [];
+        }
+
+        return this.get<PageCollection>(pageDefinition).getPages<PageModel>();
     }
 
     public getRuleCollection(): RuleCollection {

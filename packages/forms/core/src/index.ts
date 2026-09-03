@@ -73,8 +73,18 @@ export type { ISectionDefinition } from "./models/section-definition";
 export type { IPageDefinition } from "./models/page-definition";
 export type { IFormDefinition, FormDefinitionConstructor } from "./models/form-definition";
 
+export type { ICondition, Condition } from "./models/validation/condition";
+export type { IFieldRule, FieldRule } from "./models/validation/field-rule";
 export type { IRule, Rule } from "./models/validation/rule";
+export type { IRuleContext } from "./models/validation/rule-context";
 export type { IRuleViolation } from "./models/validation/rule-violation";
+export type { ICompositeCondition } from "./models/validation/conditions/composite-condition";
+export type { IFieldValueCondition } from "./models/validation/conditions/field-value-condition";
+export type { IAlphanumericFieldRule } from "./models/validation/rules/alphanumeric-field-rule";
+export type { ICompositeRule } from "./models/validation/rules/composite-rule";
+export type { IMaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
+export type { IPatternFieldRule } from "./models/validation/rules/pattern-field-rule";
+export type { IRequiredFieldRule } from "./models/validation/rules/required-field-rule";
 
 export type { ISchema, SchemaConstructor } from "./models/schema";
 export type { FieldDescriptor } from "./models/definition-factory";
@@ -113,9 +123,16 @@ export { FormDefinition } from "./models/form-definition";
 export { Schema } from "./models/schema";
 export { DefinitionFactory, defineFields } from "./models/definition-factory";
 
+export { LogicalOperator } from "./models/validation/logical-operator";
 export { RuleCollection } from "./models/validation/rule-collection";
+export { RuleContext } from "./models/validation/rule-context";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export type { IRulesController } from "./models/validation/rules-controller";
 export { RulesController } from "./models/validation/rules-controller";
+export { CompositeCondition } from "./models/validation/conditions/composite-condition";
+export { ComparisonOperator, FieldValueCondition } from "./models/validation/conditions/field-value-condition";
+export { AlphanumericFieldRule } from "./models/validation/rules/alphanumeric-field-rule";
+export { CompositeRule } from "./models/validation/rules/composite-rule";
 export { MaxLengthFieldRule } from "./models/validation/rules/max-length-field-rule";
+export { PatternFieldRule } from "./models/validation/rules/pattern-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";

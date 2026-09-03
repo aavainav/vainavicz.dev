@@ -3,6 +3,7 @@ import { IController } from "../../controllers/controller";
 import { FormModel } from "../form";
 import { Rule } from "./rule";
 import { RuleCollection } from "./rule-collection";
+import { RuleContext } from "./rule-context";
 import { ViolationCollection } from "./violation-collection";
 
 type RuleConstructor<T> = new (...args: any[]) => T;
@@ -90,13 +91,11 @@ export class RulesController implements IRulesController {
         let violationCollection = new ViolationCollection();
 
         for (const rule of this.ruleCollection.getRules()) {
-            const fieldsByPage = this.form.getFields(rule.fieldDefinition);
-
-            for (const fields of fieldsByPage.values()) {
-                for (const field of fields) {
-                    for (const violation of rule.validate(field)) {
-                        violationCollection = violationCollection.addViolation(violation);
-                    }
+            // a rule is evaluated once per page instance, so a rule reading several fields always compares
+            // fields from the same page rather than fields from different copies of a repeatable page.
+            for (const page of this.form.getPagesFor(rule.getPageDefinition())) {
+                for (const violation of rule.validate(new RuleContext(this.form, page))) {
+                    violationCollection = violationCollection.addViolation(violation);
                 }
             }
         }
