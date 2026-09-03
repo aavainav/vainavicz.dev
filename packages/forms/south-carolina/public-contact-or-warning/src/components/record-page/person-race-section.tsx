@@ -28,7 +28,7 @@ export const PersonRaceSection = ({ binding, valueListController }: IPersonRaceS
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
+            <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={118} label={race.label} labelFor={race.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={race.id}
@@ -51,7 +51,7 @@ export const PersonRaceSection = ({ binding, valueListController }: IPersonRaceS
                         onChange={(value) => binding.setValue(section.gender, value as IOptionValue)}
                     />
                 </FFieldControl>
-                <FFieldControl width={180} label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top"]}>
+                <FFieldControl width={178} label={dateOfBirth.label} labelFor={dateOfBirth.id} borderEdges={["left", "top"]}>
                     <FFieldInput
                         type="date"
                         id={dateOfBirth.id}

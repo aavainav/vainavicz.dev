@@ -18,7 +18,7 @@ export const StopSection = ({ binding }: IStopSectionProps): React.JSX.Element =
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
+            <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={75} label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
                     <FFieldInput
                         id={county.id}
@@ -28,7 +28,7 @@ export const StopSection = ({ binding }: IStopSectionProps): React.JSX.Element =
                         onChange={(value) => binding.setValue(section.county, value)}
                     />
                 </FFieldControl>
-                <FFieldControl width={180} label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
+                <FFieldControl width={178} label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>
                     <FFieldInput
                         type="date"
                         id={date.id}

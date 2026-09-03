@@ -17,8 +17,8 @@ export const OfficerSection = ({ binding }: IOfficerSectionProps): React.JSX.Ele
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
-                <FFieldControl width={375} label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["top", "bottom"]}>
+            <FFormStackPanel height={44} direction="horizontal">
+                <FFieldControl width={373} label={issuedBy.label} labelFor={issuedBy.id} borderEdges={["top", "bottom"]}>
                     <FFieldInput
                         id={issuedBy.id}
                         disabled={!issuedBy.getIsEnabled()}

@@ -19,7 +19,7 @@ export const PersonSection = ({ binding }: IPersonSectionProps): React.JSX.Eleme
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
+            <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={323} label={firstName.label} labelFor={firstName.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={firstName.id}
@@ -48,7 +48,7 @@ export const PersonSection = ({ binding }: IPersonSectionProps): React.JSX.Eleme
                     />
                 </FFieldControl>
             </FFormStackPanel>
-            <FFormStackPanel direction="horizontal">
+            <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={118} label={licensedState.label} labelFor={licensedState.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={licensedState.id}

@@ -19,8 +19,8 @@ export const VehicleSection = ({ binding }: IVehicleSectionProps): React.JSX.Ele
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
-                <FFieldControl width={175} label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["top"]}>
+            <FFormStackPanel height={44} direction="horizontal">
+                <FFieldControl width={173} label={licenseNumber.label} labelFor={licenseNumber.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={licenseNumber.id}
                         disabled={!licenseNumber.getIsEnabled()}

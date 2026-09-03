@@ -15,7 +15,7 @@ export const RouteSection = ({ binding }: IRouteSectionProps): React.JSX.Element
 
     return (
         <FSection>
-            <FFormStackPanel direction="horizontal">
+            <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={75} label={type.label} labelFor={type.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={type.id}
@@ -25,7 +25,7 @@ export const RouteSection = ({ binding }: IRouteSectionProps): React.JSX.Element
                         onChange={(value) => binding.setValue(section.type, value)}
                     />
                 </FFieldControl>
-                <FFieldControl width={515} label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
+                <FFieldControl width={513} label={numberOrName.label} labelFor={numberOrName.id} borderEdges={["left", "top"]}>
                     <FFieldInput
                         id={numberOrName.id}
                         disabled={!numberOrName.getIsEnabled()}
