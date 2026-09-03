@@ -14,12 +14,14 @@ import { ViolationCollection } from "./validation/violation-collection";
 import { withChanges } from "../utils/clone";
 
 export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
+export type FormStatus = "canceled" | "draft" | "rejected" | "inProgress" | "issued" | "voided";
 export type FormType = "crash" | "citation" | "tow" | "none";
 
 /** Defines the model properties of a form. */
 export interface IForm {
     readonly name: string;
     readonly description?: string;
+    readonly status: FormStatus;
     readonly type: FormType;
     readonly version: string;
 }
@@ -30,10 +32,12 @@ export interface IFormModel extends IEntity<PageDefinition> {
     readonly name: string;
     /** A human-readable description of the form. */
     readonly description?: string;
-    /** The version of the form definition. */
-    readonly version: string;
+    /** The status of the form. This will also determine if a watermark is needed to be displayed. */
+    readonly status: FormStatus;
     /** The type of the form. */
     readonly type: FormType;
+    /** The version of the form definition. */
+    readonly version: string;
 
     /** Creates and initializes a page for each child page definition, adding it to the form. */
     initialize(): Promise<this>;
@@ -57,6 +61,8 @@ export interface IFormModel extends IEntity<PageDefinition> {
     removePage(index: number, pageDefinition: PageDefinition): this;
     /** Disables every field on the form, so it renders read-only. */
     setReadOnly(): this;
+    /** Returns a form with the given status, which determines the watermark stamped across its pages. */
+    setStatus(status: FormStatus): this;
     /** Marks every field on the form as not dirty. */
     clean(): this;
     /** Applies the given violation collection, setting the has error state for every field on the form. */
@@ -69,8 +75,9 @@ export interface IFormModel extends IEntity<PageDefinition> {
 export class FormModel extends Entity<PageDefinition> implements IFormModel {
     public readonly name: string;
     public readonly description?: string;
-    public readonly version: string;
+    public readonly status: FormStatus = "draft";
     public readonly type: FormType;
+    public readonly version: string;
 
     public readonly ruleCollection: RuleCollection = new RuleCollection([]);
 
@@ -174,6 +181,10 @@ export class FormModel extends Entity<PageDefinition> implements IFormModel {
 
     public setReadOnly(): this {
         return this.mapFields(field => field.setIsEnabled(false));
+    }
+
+    public setStatus(status: FormStatus): this {
+        return withChanges(this, { status });
     }
 
     public clean(): this {

@@ -10,6 +10,7 @@ import { PageDefinition } from "../../models/page-definition";
 import { PageModel } from "../../models/page";
 
 import { FPage } from "../page/page";
+import { getStatusWatermark } from "../watermark/watermark-status";
 
 interface IPageCollectionGroup<TPage extends PageModel = PageModel> {
     /** The page definition identifying a certain page type, e.g. the front page; its pages are looked up on the form directly. */
@@ -25,6 +26,8 @@ interface IFPageCollectionProps {
     readonly groups: ReadonlyArray<IPageCollectionGroup<any>>;
     /** When true, the add/delete page affordances are not offered. */
     readonly isReadOnly?: boolean;
+    /** The content stamped diagonally across every page in the collection, overriding the watermark the form's status would otherwise carry. */
+    readonly watermark?: React.ReactNode;
 }
 
 interface IPageEntry {
@@ -34,8 +37,12 @@ interface IPageEntry {
 }
 
 /** A page collection is a group of related pages rendered together as a single continuous tab strip. Pages are numbered by position across all `groups` combined, not per group — e.g. adding a second front page numbers it "Page 2", even though front pages are their own group. */
-export default function FPageCollection({ controller, groups, isReadOnly }: IFPageCollectionProps): React.JSX.Element {
+export default function FPageCollection({ controller, groups, isReadOnly, watermark }: IFPageCollectionProps): React.JSX.Element {
     const form = useForm(controller);
+
+    // a read-only form is a record of something already settled, so its status is stamped across it; an editable form is
+    // still being written and carries none. an explicitly supplied watermark wins over the status-derived one.
+    const pageWatermark = watermark ?? (isReadOnly ? getStatusWatermark(form.status) : undefined);
 
     const entries: Array<IPageEntry> = groups.flatMap((group) => {
         const pageCollection = form.get<PageCollection>(group.pageDefinition);
@@ -63,6 +70,7 @@ export default function FPageCollection({ controller, groups, isReadOnly }: IFPa
                         <CNavTab.Pane key={entry.page.id} id={entry.page.id ?? ""}>
                             <FPage
                                 formType={form.type}
+                                watermark={pageWatermark}
                                 onAddPage={isReadOnly ? undefined : () => controller.addPage(entry.group.pageDefinition)}
                                 // the controller asks its confirm-delete policy, so the confirmation cannot be skipped by a host that forgets to supply one
                                 onDeletePage={isReadOnly ? undefined : () => controller.removePage(entry.group.pageDefinition, entry.page.id!)}

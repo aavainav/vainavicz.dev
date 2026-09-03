@@ -22,6 +22,7 @@ export { FModal } from "./components/modal";
 export { FPage } from "./components/page";
 export { FPageCollection } from "./components/page-collection";
 export { FSection } from "./components/section";
+export { getStatusWatermark, FWatermark } from "./components/watermark";
 
 export type { IAsyncOperation, IAsyncLoaderController } from "./components/async-loader";
 export type { FBorderEdge, FBorderEdges, FBorderVisibility } from "./components/border";
@@ -61,7 +62,7 @@ export type { IFieldModel, IField, IOptionValue } from "./models/field";
 export type { IOptionField } from "./models/option-field";
 export type { ISectionModel, ISection, SectionModelConstructor } from "./models/section";
 export type { IPageModel, IPage, PageModelConstructor } from "./models/page";
-export type { IForm, IFormModel, FormModelConstructor } from "./models/form";
+export type { IForm, IFormModel, FormModelConstructor, FormStatus, FormType } from "./models/form";
 export type { FormFactory, FormFactoryConstructor } from "./models/form-factory";
 
 export type { ICitationForm } from "./models/citation-form";

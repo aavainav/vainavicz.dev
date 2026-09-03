@@ -2,6 +2,7 @@ import React from "react";
 
 import { FButton } from "../button";
 import { FIcon } from "../icon";
+import { FWatermark } from "../watermark";
 
 import { FormType } from "../../models/form";
 import { buildClasses } from "../../utils/class-names";
@@ -9,6 +10,8 @@ import { buildClasses } from "../../utils/class-names";
 interface IFPageProps {
     /** The type of form that is being rendered. */
     readonly formType: FormType;
+    /** The content stamped diagonally across the page, from its top left corner to its bottom right; when omitted the page carries no watermark. */
+    readonly watermark?: React.ReactNode;
      /** Invoked when adding a new page to the form. */
     onAddPage?: () => void;
     /** Invoked when deleting a page from the form. */
@@ -16,7 +19,7 @@ interface IFPageProps {
 }
 
 /** Defines the page component. This component wraps the actual page of a form, allowing for functionality to modify pages. */
-export const FPage = ({ formType, children, onAddPage, onDeletePage }: React.PropsWithChildren<IFPageProps>): React.JSX.Element => {
+export const FPage = ({ formType, watermark, children, onAddPage, onDeletePage }: React.PropsWithChildren<IFPageProps>): React.JSX.Element => {
     return (
         <div className={buildClasses(formType === "citation" ? "f-citation" : formType === "none" ? "f-none" : "f-crash", "f-page", "bg-white", "border", "border-dark", "mb-3")}>
             {onDeletePage && (
@@ -34,6 +37,7 @@ export const FPage = ({ formType, children, onAddPage, onDeletePage }: React.Pro
                     </FButton>
                 </div>
             )}
+            {watermark && <FWatermark>{watermark}</FWatermark>}
         </div>
     );
 }
