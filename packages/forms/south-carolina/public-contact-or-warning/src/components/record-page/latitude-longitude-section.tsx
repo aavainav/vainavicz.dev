@@ -1,5 +1,5 @@
 import React from "react";
-import { ISectionBinding, FBorder, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import { ISectionBinding, FBorder, FFieldControl, FFieldInput, FFormStackPanel, FSection, FLabel } from "@forms/core";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
 
@@ -18,8 +18,8 @@ export const LatitudeLongitudeSection = ({ binding }: ILatitudeLongitudeSectionP
         <FSection>
             <FFormStackPanel direction="vertical">
                 <FFormStackPanel direction="horizontal">
-                    <FBorder width={100}>
-                        <span>LATITUDE</span>
+                    <FBorder width={100} height={22} borderEdges={["left", "top"]}>
+                        <FLabel fontSize="6" textAlignment="center">LATITUDE</FLabel>
                     </FBorder>
                     <FFieldControl width={107} height={22} label={latitude.label} labelFor={latitude.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput
@@ -32,8 +32,8 @@ export const LatitudeLongitudeSection = ({ binding }: ILatitudeLongitudeSectionP
                     </FFieldControl>
                 </FFormStackPanel>
                 <FFormStackPanel direction="horizontal">
-                    <FBorder width={100}>
-                        <span>LONGITUDE</span>
+                    <FBorder width={100} height={22} borderEdges={["left", "top"]}>
+                        <FLabel fontSize="6" textAlignment="center">LONGITUDE</FLabel>
                     </FBorder>
                     <FFieldControl width={107} height={22} label={longitude.label} labelFor={longitude.id} borderEdges={["left", "top", "right"]}>
                         <FFieldInput

@@ -40,9 +40,9 @@ export class FrontPageModel extends PageModel implements IFrontPageModel {
         const ownerDropzone = new FrontPageOwnerDropzone(page, page.schema);
         const vehicleDropzone = new FrontPageVehicleDropzone(page, page.schema);
 
-        page = page.setDropzone(violatorDropzone.name, violatorDropzone);
-        page = page.setDropzone(ownerDropzone.name, ownerDropzone);
-        page = page.setDropzone(vehicleDropzone.name, vehicleDropzone);
+        page = page.setDropzone(violatorDropzone);
+        page = page.setDropzone(ownerDropzone);
+        page = page.setDropzone(vehicleDropzone);
 
         return page;
     }

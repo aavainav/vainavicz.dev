@@ -8,8 +8,6 @@ export interface IFrontPageVehicleDropzone extends IVehicleDropzone {
 
 /** Represents the dropzone for importing vehicle data onto the s438 form's front page. */
 export class FrontPageVehicleDropzone extends VehicleDropzone implements IFrontPageVehicleDropzone {
-    readonly name: string = "front-page-vehicle-dropzone";
-
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 

@@ -44,11 +44,10 @@ export default function FBorder({ border = "visible", borderEdges = "all", heigh
         <div style={style} className={buildClasses(
             "border-dark",
             border === "hidden" ? "border-0" : "",
-            border === "visible" && borderEdges === "all" ? "border" : "",
-            edges.top ? "border-top" : "",
-            edges.right ? "border-end" : "",
-            edges.bottom ? "border-bottom" : "",
-            edges.left ? "border-start" : ""
+            border === "visible" && edges.top ? "border-top" : "",
+            border === "visible" && edges.right ? "border-end" : "",
+            border === "visible" && edges.bottom ? "border-bottom" : "",
+            border === "visible" && edges.left ? "border-start" : ""
         )}>
             <div className="f-border-content">
                 {children}

@@ -1,3 +1,4 @@
+import { DraggableItemType } from "./draggable-item";
 import { IDropzone, Dropzone } from "./dropzone";
 import { DropzoneHelper } from "./dropzone-helper";
 import { IImportableVehicle } from "./importable-vehicle";
@@ -18,7 +19,7 @@ export interface IVehicleDropzone extends IDropzone<IImportableVehicle> {
 
 /** Represents a dropzone for handling importable vehicle data. */
 export class VehicleDropzone extends Dropzone<IImportableVehicle> implements IVehicleDropzone {
-    readonly type: IImportableVehicle;
+    readonly type: DraggableItemType = "vehicle";
 
     constructor(
         page: PageModel,

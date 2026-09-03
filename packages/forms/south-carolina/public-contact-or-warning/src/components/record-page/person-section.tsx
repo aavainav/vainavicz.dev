@@ -20,7 +20,7 @@ export const PersonSection = ({ binding }: IPersonSectionProps): React.JSX.Eleme
     return (
         <FSection>
             <FFormStackPanel direction="horizontal">
-                <FFieldControl width={325} label={firstName.label} labelFor={firstName.id} borderEdges={["top"]}>
+                <FFieldControl width={323} label={firstName.label} labelFor={firstName.id} borderEdges={["top"]}>
                     <FFieldInput
                         id={firstName.id}
                         disabled={!firstName.getIsEnabled()}
@@ -58,7 +58,7 @@ export const PersonSection = ({ binding }: IPersonSectionProps): React.JSX.Eleme
                         onChange={(value) => binding.setValue(section.licensedState, value)}
                     />
                 </FFieldControl>
-                <FFieldControl width={472} label={driverLicenseNumber.label} labelFor={driverLicenseNumber.id} borderEdges={["left", "top"]}>
+                <FFieldControl width={470} label={driverLicenseNumber.label} labelFor={driverLicenseNumber.id} borderEdges={["left", "top"]}>
                     <FFieldInput
                         id={driverLicenseNumber.id}
                         disabled={!driverLicenseNumber.getIsEnabled()}

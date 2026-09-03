@@ -1,7 +1,11 @@
 import React from "react";
+import { useService } from "@common/react";
 import { IControllerManager, IPageBinding, FDropzone, FFormStackPanel } from "@forms/core";
 
 import { RecordPageModel } from "../../models/record-page/record-page";
+import { RecordPagePersonDropzone } from "../../models/record-page/dropzones/record-page-person-dropzone";
+import { RecordPageVehicleDropzone } from "../../models/record-page/dropzones/record-page-vehicle-dropzone";
+import { IPublicContactOrWarningService } from "../../services";
 
 import { AgencySection } from "./agency-section";
 import { PersonSection } from "./person-section";
@@ -27,6 +31,9 @@ interface IRecordPageProps {
 /** Defines the record page of the public contact/warning form. */
 export default function RecordPage({ controllers, binding, isReadOnly }: IRecordPageProps): React.JSX.Element {
     const dragAndDropController = controllers.getDragAndDropController();
+    const valueListController = controllers.getValueListController();
+    
+    const publicContactOrWarningService = useService<IPublicContactOrWarningService>(IPublicContactOrWarningService);
     const recordPage = binding.get();
 
     return (
@@ -34,24 +41,14 @@ export default function RecordPage({ controllers, binding, isReadOnly }: IRecord
             <AgencySection binding={binding.getSection(recordPage.agencySection)} />
             <FDropzone
                 controller={dragAndDropController}
-                dropzone={recordPage.getDropzone("record-page-person-dropzone")}
-                type="person"
-                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => {
-                    const personSection = page.getPersonSection();
-                    const updatedSection = dropzone.applyTo(personSection, {
-                        first_name: personSection.firstName,
-                        middle_name: personSection.middleInitial,
-                        last_name: personSection.lastName
-                    });
-
-                    return page.set(page.personSection, updatedSection).setDropzone(dropzone.name, dropzone);
-                })}
+                dropzone={recordPage.getDropzone(RecordPagePersonDropzone)}
+                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => publicContactOrWarningService.applyPersonDropzone(page, dropzone))}
             >
                 <PersonSection binding={binding.getSection(recordPage.personSection)} />
             </FDropzone>
 
             <FFormStackPanel direction="horizontal">
-                <PersonRaceSection binding={binding.getSection(recordPage.personSection)} />
+                <PersonRaceSection binding={binding.getSection(recordPage.personSection)} valueListController={valueListController} />
                 <LatitudeLongitudeSection binding={binding.getSection(recordPage.personSection)} />
             </FFormStackPanel>
 
@@ -59,17 +56,8 @@ export default function RecordPage({ controllers, binding, isReadOnly }: IRecord
             <StopSection binding={binding.getSection(recordPage.stopSection)} />
             <FDropzone
                 controller={dragAndDropController}
-                dropzone={recordPage.getDropzone("record-page-vehicle-dropzone")}
-                type="vehicle"
-                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => {
-                    const vehicleSection = page.getVehicleSection();
-                    const updatedSection = dropzone.applyTo(vehicleSection, {
-                        make: vehicleSection.make,
-                        year: vehicleSection.year
-                    });
-
-                    return page.set(page.vehicleSection, updatedSection).setDropzone(dropzone.name, dropzone);
-                })}
+                dropzone={recordPage.getDropzone(RecordPageVehicleDropzone)}
+                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => publicContactOrWarningService.applyVehicleDropzone(page, dropzone))}
             >
                 <VehicleSection binding={binding.getSection(recordPage.vehicleSection)} />
             </FDropzone>

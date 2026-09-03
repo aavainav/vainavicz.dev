@@ -8,8 +8,6 @@ export interface IFrontPageViolatorDropzone extends IPersonDropzone {
 
 /** Represents the dropzone for importing violator data onto the s438 form's front page. */
 export class FrontPageViolatorDropzone extends PersonDropzone implements IFrontPageViolatorDropzone {
-    readonly name: string = "front-page-violator-dropzone";
-
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 

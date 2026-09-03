@@ -15,13 +15,18 @@ export type FSelectFormat = "valueOnly" | "valueAndDescription" | "descriptionOn
 
 const eventListenerOptions = { passive: true, capture: true };
 
-/** Resolves the display text for an option according to the given format. */
-function formatOptionText(option: IOptionValue, format: FSelectFormat): string {
+/** Resolves the display text for the current selection according to the given format. */
+function formatSelectedText(option: IOptionValue, format: FSelectFormat): string {
     if (format === "descriptionOnly") {
         return option.description;
     }
 
-    return format === "valueOnly" ? option.value : `${option.value}-${option.description}`;
+    return format === "valueOnly" ? option.value : getOptionText(option);
+}
+
+/** Resolves the text for an option in the dropdown menu, which always shows both the value and description. */
+function getOptionText(option: IOptionValue): string {
+    return `${option.value} - ${option.description}`;
 }
 
 function isSelected(option: IOptionValue, value: IOptionValue | IOptionValue[] | undefined): boolean {
@@ -39,7 +44,7 @@ interface IFFieldSelectProps {
     readonly controller?: IValueListController;
     /** Disables the toggle button, preventing the menu from being opened. Default false. */
     readonly disabled?: boolean;
-    /** Controls how each option's text is displayed; the default is `"valueAndDescription"`. */
+    /** Controls how the selected option's text is displayed; the dropdown menu always shows the value and description. The default is `"valueAndDescription"`. */
     readonly format?: FSelectFormat;
     /** The `id` attribute applied to the toggle button. */
     readonly id?: string;
@@ -190,7 +195,7 @@ export default function FFieldSelect({
     const title = selectedOptions.length === 0
         ? placeholder
         : selectedOptions.length === 1
-            ? formatOptionText(selectedOptions[0], format)
+            ? formatSelectedText(selectedOptions[0], format)
             : `${selectedOptions.length} selected`;
 
     const handleSelect = (option: IOptionValue): void => {
@@ -247,8 +252,8 @@ export default function FFieldSelect({
                             className="dropdown-item d-flex align-items-center justify-content-between"
                             onClick={(event) => { event.preventDefault(); handleSelect(option); }}
                         >
-                            <span>{formatOptionText(option, format)}</span>
-                            {isSelected(option, value) && <i className="bi-check" />}
+                            <span>{getOptionText(option)}</span>
+                            {isSelected(option, value) && <i className="bi-check-circle-fill" />}
                         </a>
                     ))
                 ) : (

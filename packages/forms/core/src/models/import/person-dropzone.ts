@@ -1,3 +1,4 @@
+import { DraggableItemType } from "./draggable-item";
 import { IDropzone, Dropzone } from "./dropzone";
 import { DropzoneHelper } from "./dropzone-helper";
 import { IImportablePerson } from "./importable-person";
@@ -21,7 +22,7 @@ export interface IPersonDropzone extends IDropzone<IImportablePerson> {
 
 /** Represents a dropzone for handling importable person data. */
 export class PersonDropzone extends Dropzone<IImportablePerson> implements IPersonDropzone {
-    readonly type: IImportablePerson;
+    readonly type: DraggableItemType = "person";
 
     constructor(
         page: PageModel,

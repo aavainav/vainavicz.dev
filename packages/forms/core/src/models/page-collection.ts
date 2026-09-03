@@ -2,18 +2,26 @@ import { PageModel } from "./page";
 
 /** Defines the model of a page collection. */
 export interface IPageCollection {
+    /** The pages the collection holds, in display order. */
     readonly pages: ReadonlyArray<PageModel>;
 
+    /** Returns a new collection with the given page appended to the end. */
     add(page: PageModel): PageCollection;
+    /** Returns the page at the given index, throwing if the index is out of range. */
     findPageByIndex(index: number): PageModel;
     /** Returns the page with the given id, or undefined if it is no longer in the collection. */
     findPageById<TPage extends PageModel>(pageId: string): TPage | undefined;
     /** Returns the index of the page with the given id, or -1 if it is no longer in the collection. */
     indexOfPage(pageId: string): number;
+    /** Gets the pages the collection holds, in display order. */
     getPages<TPage extends PageModel>(): Array<TPage>;
+    /** Returns the first page in the collection, throwing if the collection is empty. */
     getFirstPage<TPage extends PageModel>(): TPage;
+    /** Returns a new collection with the page at the given index removed. */
     remove(index: number): PageCollection;
+    /** Returns a new collection with the page at the given index replaced, throwing if the index is out of range. */
     replace(index: number, page: PageModel): PageCollection;
+    /** Returns a new, empty collection. */
     clear(): PageCollection;
 }
 
@@ -46,8 +54,8 @@ export class PageCollection implements Iterable<PageModel>, IPageCollection {
         return this.pages.findIndex(page => page.id === pageId);
     }
 
-    public getPages<TPage extends PageModel>(): TPage[] {
-        return this.pages as TPage[];
+    public getPages<TPage extends PageModel>(): Array<TPage> {
+        return this.pages as Array<TPage>;
     }
 
     public getFirstPage<TPage extends PageModel>(): TPage {

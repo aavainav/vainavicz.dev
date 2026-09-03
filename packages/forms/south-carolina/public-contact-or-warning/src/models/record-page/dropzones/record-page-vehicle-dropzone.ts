@@ -8,8 +8,6 @@ export interface IRecordPageVehicleDropzone extends IVehicleDropzone {
 
 /** Represents the dropzone for importing vehicle data onto the public contact/warning record's vehicle section. */
 export class RecordPageVehicleDropzone extends VehicleDropzone implements IRecordPageVehicleDropzone {
-    readonly name: string = "record-page-vehicle-dropzone";
-
     constructor(page: RecordPageModel, schema: PublicContactOrWarningFormSchema) {
         super(
             page,

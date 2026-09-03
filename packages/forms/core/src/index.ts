@@ -11,6 +11,7 @@ export { FFieldSelect } from "./components/field-select";
 export { FDropzone } from "./components/dropzone";
 export { FForm } from "./components/form";
 export { FFieldInput } from "./components/field-input";
+export { FLabel } from "./components/form-label";
 export { FFormStackPanel } from "./components/form-stackpanel";
 export { FListGroup } from "./components/list-group";
 export { FListGroupCheckbox } from "./components/list-group-checkbox";
@@ -45,6 +46,7 @@ export type { IndicatorType } from "./components/loading-indicator";
 export type { StackPanelDirection } from "./components/form-stackpanel";
 
 export type { IDraggableItem, DraggableItemType } from "./models/import/draggable-item";
+export type { IDropzone, DropzoneConstructor } from "./models/import/dropzone";
 export type { IPersonDropzone } from "./models/import/person-dropzone";
 export type { IVehicleDropzone } from "./models/import/vehicle-dropzone";
 export type { IImportablePerson } from "./models/import/importable-person";
@@ -87,6 +89,7 @@ export { PageCollection } from "./models/page-collection";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
 
+export { Dropzone } from "./models/import/dropzone";
 export { PersonDropzone } from "./models/import/person-dropzone";
 export { VehicleDropzone } from "./models/import/vehicle-dropzone";
 

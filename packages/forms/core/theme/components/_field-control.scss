@@ -1,7 +1,7 @@
 @use "../variables";
 
 .f-field-control-label {
-    font-size: 0.65rem !important;
+    font-size: variables.$label-font-size-6 !important;
 }
 
 .f-field-control-content {

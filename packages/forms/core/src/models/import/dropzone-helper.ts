@@ -28,7 +28,7 @@ export class DropzoneHelper implements IDropzoneHelper {
 
         page.getDropzones().forEach((dropzone) => {
             if (dropzone.type === currentDropzone.type) {
-                updatedPage = updatedPage.setDropzone(dropzone.name, dropzone.setIsValid(true));
+                updatedPage = updatedPage.setDropzone(dropzone.setIsValid(true));
             }
         });
 

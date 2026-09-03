@@ -39,8 +39,8 @@ export class RecordPageModel extends PageModel implements IRecordPageModel {
         const personDropzone = new RecordPagePersonDropzone(page, page.schema);
         const vehicleDropzone = new RecordPageVehicleDropzone(page, page.schema);
 
-        page = page.setDropzone(personDropzone.name, personDropzone);
-        page = page.setDropzone(vehicleDropzone.name, vehicleDropzone);
+        page = page.setDropzone(personDropzone);
+        page = page.setDropzone(vehicleDropzone);
 
         return page;
     }

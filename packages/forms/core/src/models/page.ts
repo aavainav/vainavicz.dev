@@ -5,7 +5,7 @@ import { FieldDefinition } from "./field-definition";
 import { SectionDefinition } from "./section-definition";
 import { SectionModel } from "./section";
 import { withChanges } from "../utils/clone";
-import { Dropzone } from "./import/dropzone";
+import { Dropzone, DropzoneConstructor } from "./import/dropzone";
 
 export type PageModelConstructor<T extends PageModel> = new () => T;
 
@@ -16,8 +16,8 @@ export interface IPage extends IEntity<Definition> {
     /** A human-readable description of the page. */
     readonly description?: string;
 
-    /** The dropzones registered on this page, keyed by name. */
-    readonly dropzones: ReadonlyMap<string, Dropzone>;
+    /** The dropzones registered on this page, keyed by the dropzone type that produced them. */
+    readonly dropzones: ReadonlyMap<DropzoneConstructor, Dropzone>;
 }
 
 /** Defines the model of a page. */
@@ -26,14 +26,14 @@ export interface IPageModel extends IPage {
     initialize(): Promise<this>;
     /** Gets the child entity registered for the specified section definition. */
     get<TSection>(sectionDefinition: SectionDefinition): TSection;
-    /** Gets the dropzone registered under the specified id. */
-    getDropzone<TDropzone extends Dropzone>(dropzoneId: string): TDropzone;
+    /** Gets the dropzone registered for the specified dropzone type. */
+    getDropzone<TDropzone extends Dropzone>(dropzoneType: DropzoneConstructor<TDropzone>): TDropzone;
     /** Gets every dropzone registered on the page. */
     getDropzones(): Array<Dropzone>;
     /** Gets every field on the page that matches the specified field definition. */
     getFields<TField>(fieldDefinition: FieldDefinition<FieldModel<TValueType>>): Array<TField>;
-    /** Returns a new page with the dropzone registered under the specified id. */
-    setDropzone<TDropzone extends Dropzone>(dropzoneId: string, dropzone: TDropzone): this;
+    /** Returns a new page with the given dropzone registered under its own type. */
+    setDropzone<TDropzone extends Dropzone>(dropzone: TDropzone): this;
     /** Returns a new page with the given name. */
     setName(name: string): this;
 }
@@ -43,7 +43,7 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
     public readonly name: string;
     public readonly description?: string;
 
-    public readonly dropzones: ReadonlyMap<string, Dropzone> = new Map<string, Dropzone>();
+    public readonly dropzones: ReadonlyMap<DropzoneConstructor, Dropzone> = new Map<DropzoneConstructor, Dropzone>();
 
     public async initialize(): Promise<this> {
         // Initialization logic if needed
@@ -54,14 +54,10 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
         return super.get<TSection>(sectionDefinition);
     }
 
-    public getDropzone<TDropzone extends Dropzone>(name: string): TDropzone {
-        if (!name) {
-            throw new Error(`A dropzone name must be provided when fetching a dropzone from page ${name}.`);
-        }
-
-        const dropzone = this.dropzones.get(name) as TDropzone;
+    public getDropzone<TDropzone extends Dropzone>(dropzoneType: DropzoneConstructor<TDropzone>): TDropzone {
+        const dropzone = this.dropzones.get(dropzoneType) as TDropzone | undefined;
         if (!dropzone) {
-            throw new Error(`Dropzone with name ${name} must be registered before accessing.`);
+            throw new Error(`Dropzone ${dropzoneType.name} must be registered on page ${this.name} before accessing.`);
         }
 
         return dropzone;
@@ -75,8 +71,8 @@ export class PageModel extends Entity<SectionDefinition> implements IPageModel {
         return this.getFieldsInPage<TField>(fieldDefinition);
     }
 
-    public setDropzone<TDropzone extends Dropzone>(name: string, dropzone: TDropzone): this {
-        const dropzones = new Map(this.dropzones).set(name, dropzone);
+    public setDropzone<TDropzone extends Dropzone>(dropzone: TDropzone): this {
+        const dropzones = new Map(this.dropzones).set(dropzone.constructor as DropzoneConstructor, dropzone);
         return withChanges(this, { dropzones });
     }
 

@@ -75,7 +75,6 @@ export default function FFieldControl({
         <div style={style} className={buildClasses(
             "f-field-control position-relative border-dark",
             border === "hidden" ? "border-0" : "",
-            border === "visible" && borderEdges === "all" ? "border-dark" : "",
             border === "visible" && edges.top ? "border-top" : "",
             border === "visible" && edges.right ? "border-end" : "",
             border === "visible" && edges.bottom ? "border-bottom" : "",

@@ -8,8 +8,6 @@ export interface IRecordPagePersonDropzone extends IPersonDropzone {
 
 /** Represents the dropzone for importing person data onto the public contact/warning record's person section. */
 export class RecordPagePersonDropzone extends PersonDropzone implements IRecordPagePersonDropzone {
-    readonly name: string = "record-page-person-dropzone";
-
     constructor(page: RecordPageModel, schema: PublicContactOrWarningFormSchema) {
         super(
             page,

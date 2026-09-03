@@ -8,8 +8,6 @@ export interface IFrontPageOwnerDropzone extends IPersonDropzone {
 
 /** Represents the dropzone for importing owner data onto the s438 form's front page. */
 export class FrontPageOwnerDropzone extends PersonDropzone implements IFrontPageOwnerDropzone {
-    readonly name: string = "front-page-owner-dropzone";
-
     constructor(page: FrontPageModel, schema: S438FormSchema) {
         super(
             page, 
