@@ -1,3 +1,5 @@
+import { IOptionValue } from "@forms/core";
+
 /** Represents the data contract for the SC Form 432 (Public Contact / Warning) record. */
 export interface IPublicContactOrWarningData {
     /** The city the issuing agency belongs to; at most 25 characters. */
@@ -62,8 +64,8 @@ export interface IPublicContactOrWarningData {
     readonly personDriverLicenseNumber?: string;
     /** The first name of the person contacted; required, and at most 30 characters. */
     readonly personFirstName?: string;
-    /** The gender code of the person contacted. */
-    readonly personGender?: string;
+    /** The gender of the person contacted, as a code and its description. */
+    readonly personGender?: IOptionValue;
     /** The last name of the person contacted; required, and at most 30 characters. */
     readonly personLastName?: string;
     /** The latitude of the contact, as a signed decimal carrying exactly five decimal digits; required, and between -90 and 90. */

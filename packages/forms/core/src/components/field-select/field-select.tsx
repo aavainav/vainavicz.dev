@@ -225,7 +225,7 @@ export default function FFieldSelect({
             </div>
             <div
                 ref={menuRef}
-                className={buildClasses("dropdown-menu dropdown-menu-stretch p-0", isOpen ? "show" : "")}
+                className={buildClasses("f-field-select__dropdown-menu dropdown-menu dropdown-menu-stretch p-0", isOpen ? "show" : "")}
                 style={{ margin: 0 }}
                 tabIndex={-1}
                 onClick={(event) => event.stopPropagation()}
@@ -249,7 +249,7 @@ export default function FFieldSelect({
                         <a
                             key={option.value}
                             href="#"
-                            className="dropdown-item d-flex align-items-center justify-content-between"
+                            className="f-field-select__dropdown-item dropdown-item d-flex align-items-center justify-content-between"
                             onClick={(event) => { event.preventDefault(); handleSelect(option); }}
                         >
                             <span>{getOptionText(option)}</span>

@@ -1,0 +1,9 @@
+@use "../variables";
+
+.f-field-select__dropdown-menu {
+    .f-field-select__dropdown-item {
+        font-size: variables.$font-size-5;
+        font-weight: variables.$font-weight-bold;
+        padding: variables.$padding-xs variables.$padding-xl variables.$padding-xs variables.$padding-md;
+    }
+}

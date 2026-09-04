@@ -30,13 +30,21 @@ $font-size-sm:                                  $font-size-base * .88;
 $font-weight-bold:                              700;
 $font-weight-normal:                            300;
 
+// Font size
+$font-size-1:                                   2rem;
+$font-size-2:                                   1.75rem;
+$font-size-3:                                   1.5rem;
+$font-size-4:                                   1.25rem;
+$font-size-5:                                   1rem;
+$font-size-6:                                   0.65rem;
+
 // Links
 $link-decoration:                               none;
 
 // Margin
 $margin-0:                                      0;
 $margin-xxs:                                    0.45rem;
-$margin-xs:                                     0.65rem;
+$margin-xs:                                     0.75rem;
 $margin-sm:                                     1rem;
 $margin-md:                                     2rem;
 $margin-lg:                                     3rem;
@@ -50,7 +58,7 @@ $min-contrast-ratio:                            3.35;
 // Padding
 $padding-0:                                     0;
 $padding-xxs:                                   0.45rem;
-$padding-xs:                                    0.65rem;
+$padding-xs:                                    0.75rem;
 $padding-sm:                                    1rem;
 $padding-md:                                    2rem;
 $padding-lg:                                    3rem;
@@ -64,17 +72,11 @@ $device-breakpoint-sm:                          767.98px;
 $device-breakpoint-md:                          991.98px;
 $device-breakpoint-lg:                          1199.98px;
 
+// 
+
 // Dropzone
 $dropzone-dragging:                             #b5ffdf;
 $dropzone-invalid:                              #ffb9be;
-
-// Label
-$label-font-size-1:                             0.65rem;
-$label-font-size-2:                             0.65rem;
-$label-font-size-3:                             0.65rem;
-$label-font-size-4:                             0.65rem;
-$label-font-size-5:                             0.65rem;
-$label-font-size-6:                             0.65rem;
 
 // Page
 $page-padding:                                  25px;

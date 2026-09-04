@@ -1,5 +1,5 @@
 import { IFormInstance } from "@api/ethos";
-import { FormStatus } from "@forms/core";
+import { IOptionValue, FormStatus } from "@forms/core";
 import { IPublicContactOrWarningData } from "@forms/public-contact-or-warning";
 import { publicContactOrWarningSchema, CodedValue, PublicContactOrWarningForm } from "@support/workbench";
 
@@ -62,7 +62,7 @@ export class PublicContactOrWarningDataMapper extends DataMapper implements IDat
             personDateOfBirth: toIsoDate(data.personDateOfBirth),
             personDriverLicenseNumber: this.readText(data.personLicenseNumber),
             personFirstName: this.readText(data.personFirstName),
-            personGender: this.readCodeValue(data.personSex),
+            personGender: this.readCode(data.personSex),
             personLastName: this.readText(data.personLastName),
             personLatitude: this.readText(data.locationLatitude),
             personLicensedState: this.readCodeValue(data.personLicenseState),
@@ -142,6 +142,12 @@ export class PublicContactOrWarningDataMapper extends DataMapper implements IDat
             searchesOfVehicle: data.searchesOfVehicle,
             searchesProbableCause: data.searchesProbableCause
         };
+    }
+
+    /** Reads a coded lookup value as the code/description pair an option field holds, e.g. `M`/`MALE` for a sex. */
+    private readCode(value: CodedValue | undefined): IOptionValue | undefined {
+        const code = this.readCodeValue(value);
+        return code === undefined ? undefined : { value: code, description: this.readCodeName(value) ?? "" };
     }
 
     /** Reads the display name of a coded lookup value, e.g. `RICHLAND` for a county. */

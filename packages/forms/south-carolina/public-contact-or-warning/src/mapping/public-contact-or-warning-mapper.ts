@@ -76,33 +76,27 @@ export class PublicContactOrWarningMapper extends FormMapper<PublicContactOrWarn
         this.read(data, "personDateOfBirth", section.getDateOfBirth());
         this.read(data, "personDriverLicenseNumber", section.getDriverLicenseNumber());
         this.read(data, "personFirstName", section.getFirstName());
+        this.read(data, "personGender", section.getGender());
         this.read(data, "personLastName", section.getLastName());
         this.read(data, "personLatitude", section.getLatitude());
         this.read(data, "personLicensedState", section.getLicensedState());
         this.read(data, "personLongitude", section.getLongitude());
         this.read(data, "personMiddleInitial", section.getMiddleInitial());
         this.read(data, "personRace", section.getRace());
-
-        // the contract carries the gender code alone; its description is display state resolved from the form's
-        // gender options, so it is deliberately not round-tripped.
-        const gender = section.getGender();
-        if (!gender.getIsEmpty()) {
-            data.personGender = gender.getValue().value;
-        }
     }
 
     private populatePerson(section: PersonSectionModel, data: IPublicContactOrWarningData): PersonSectionModel {
         let updated = this.write(section, section.dateOfBirth, data.personDateOfBirth);
         updated = this.write(updated, section.driverLicenseNumber, data.personDriverLicenseNumber);
         updated = this.write(updated, section.firstName, data.personFirstName);
+        updated = this.write(updated, section.gender, data.personGender);
         updated = this.write(updated, section.lastName, data.personLastName);
         updated = this.write(updated, section.latitude, data.personLatitude);
         updated = this.write(updated, section.licensedState, data.personLicensedState);
         updated = this.write(updated, section.longitude, data.personLongitude);
         updated = this.write(updated, section.middleInitial, data.personMiddleInitial);
-        updated = this.write(updated, section.race, data.personRace);
 
-        return this.write(updated, section.gender, data.personGender === undefined ? undefined : { value: data.personGender, description: "" });
+        return this.write(updated, section.race, data.personRace);
     }
 
     private extractRoute(section: RouteSectionModel, data: FormValues<IPublicContactOrWarningData>): void {
