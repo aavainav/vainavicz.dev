@@ -53,12 +53,12 @@ export type { IVehicleDropzone } from "./models/import/vehicle-dropzone";
 export type { IImportablePerson } from "./models/import/importable-person";
 export type { IImportableVehicle } from "./models/import/importable-vehicle";
 
-export type { ICitation } from "./mapping/data/citation";
 export type { ICrash } from "./mapping/data/crash";
 export type { IReportViewerData } from "./mapping/data/report-data";
+export type { IFormMapper, FormValues } from "./mapping/form-mapper";
 
 export type { IEntity, EntityConstructor } from "./models/entity";
-export type { IFieldModel, IField, IOptionValue } from "./models/field";
+export type { IFieldModel, IField, IOptionValue, TValueType } from "./models/field";
 export type { IOptionField } from "./models/option-field";
 export type { ISectionModel, ISection, SectionModelConstructor } from "./models/section";
 export type { IPageModel, IPage, PageModelConstructor } from "./models/page";
@@ -94,6 +94,7 @@ export type { ISchema, SchemaConstructor } from "./models/schema";
 export type { FieldDescriptor } from "./models/definition-factory";
 
 export { Entity } from "./models/entity";
+export { FieldModel } from "./models/field";
 export { BooleanFieldModel } from "./models/boolean-field";
 export { NumberFieldModel } from "./models/number-field";
 export { StringFieldModel } from "./models/string-field";
@@ -102,6 +103,7 @@ export { SectionModel } from "./models/section";
 export { PageCollection } from "./models/page-collection";
 export { PageModel } from "./models/page";
 export { FormModel } from "./models/form";
+export { FormMapper } from "./mapping/form-mapper";
 
 export { Dropzone } from "./models/import/dropzone";
 export { PersonDropzone } from "./models/import/person-dropzone";

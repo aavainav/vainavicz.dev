@@ -1,0 +1,49 @@
+import React from "react";
+import { useParams, useSearchParams } from "react-router";
+import { useService } from "@common/react";
+import { IFormCatalogItem } from "@forms/catalog";
+import { IControllerManager } from "@forms/core";
+
+import { CButton } from "@common/ui/dist/components/button";
+import { CIcon } from "@common/ui/dist/components/icon";
+import { CTooltip } from "@common/ui/dist/components/tooltip";
+
+import { IAlertService, IReportViewerService } from "../../services";
+
+interface ISaveOptionProps {
+    /** The catalog item the form was loaded from; it supplies the extract hook and the identity the saved data is stamped with. */
+    readonly catalogItem: IFormCatalogItem;
+    /** The controllers belonging to the form being saved. */
+    readonly controllers: IControllerManager;
+}
+
+/** Defines the option for saving the current report through the data sink the host registered. */
+export const SaveOption = ({ catalogItem, controllers }: ISaveOptionProps): React.JSX.Element => {
+    const alertService = useService<IAlertService>(IAlertService);
+    const reportViewerService = useService<IReportViewerService>(IReportViewerService);
+
+    // the same route context the form was loaded under, so a sink can identify the record it is writing back to
+    const params = useParams();
+    const [searchParams] = useSearchParams();
+
+    const handleSave = async (): Promise<void> => {
+        // the form controller owns the current model and replaces it on every edit, so it is read at click time
+        const form = controllers.getFormController().form;
+
+        try {
+            await reportViewerService.saveForm(form, catalogItem, { params, searchParams });
+            alertService.showAlert({ type: "success", message: "Report saved." });
+        }
+        catch (error) {
+            alertService.showAlert({ type: "danger", message: error instanceof Error ? error.message : "The report could not be saved." });
+        }
+    };
+
+    return (
+        <CTooltip text="Save" placement="top">
+            <CButton id="save-button" variant="light" type="button" onClick={handleSave}>
+                <CIcon icon="floppy" />
+            </CButton>
+        </CTooltip>
+    );
+}

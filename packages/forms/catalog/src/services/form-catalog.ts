@@ -29,6 +29,15 @@ export interface IFormCatalogItem<TForm extends FormModel = FormModel, TSchema e
     /** The main form component to render the form in the ui. */
     readonly component: () => Promise<ComponentType<IFormComponentProps>>;
 
+    /**
+     * Optionally extracts the form's current values into the data contract the form publishes, so a host can
+     * persist them. Only the fields the form owns are produced; merging them into a wider record is the host's
+     * responsibility. The catalog itself never persists anything.
+     *
+     * Each form publishes its own contract, so `object` is the only shape they share here; the concrete contract
+     * is named by the form's own `extract` method and exported from its package for a host to map against.
+     */
+    readonly extract?: (form: TForm) => object | Promise<object>;
     /** Optionally populates a newly created form instance with report data resolved by the report viewer. */
     readonly populate?: (form: TForm, data: IReportViewerData) => TForm | Promise<TForm>;
 }

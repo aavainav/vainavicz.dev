@@ -19,6 +19,7 @@
         "@areas/users": "1.0.0",
         "@common/react": "1.0.0",
         "@common/ui": "1.0.0",
+        "@forms/public-contact-or-warning": "1.0.0",
         "@forms/s438": "1.0.0",
         "@support/login": "1.0.0",
         "@support/logout": "1.0.0",

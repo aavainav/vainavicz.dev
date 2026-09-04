@@ -10,7 +10,7 @@ import { PageDefinition } from "../../models/page-definition";
 import { PageModel } from "../../models/page";
 
 import { FPage } from "../page/page";
-import { getStatusWatermark } from "../watermark/watermark-status";
+import { getStatusWatermark } from "../watermark";
 
 interface IPageCollectionGroup<TPage extends PageModel = PageModel> {
     /** The page definition identifying a certain page type, e.g. the front page; its pages are looked up on the form directly. */

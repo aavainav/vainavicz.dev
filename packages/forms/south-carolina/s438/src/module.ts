@@ -1,9 +1,9 @@
-import { ICitation } from "@forms/core";
 import { FormCatalogModule, IFormCatalogConfiguration } from "@forms/catalog";
 import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { S438FormFactory } from "./form-factory";
+import { IS438Data, S438Mapper } from "./mapping";
 import { S438FormModel } from "./models/s438-form";
 import { S438FormSchema } from "./models/s438-form-schema";
 import { IS438CitationOptions } from "./options";
@@ -36,6 +36,7 @@ export class S438CitationModule implements IModule {
 
         new S438FormSchema();
 
+        const mapper = new S438Mapper();
         const catalog = config.get<IFormCatalogConfiguration>(IFormCatalogConfiguration);
         catalog.registerCatalogItem({
             name,
@@ -45,7 +46,10 @@ export class S438CitationModule implements IModule {
             schema: S438FormSchema,
             formFactory: S438FormFactory,
             component: () => import("./components/").then(module => module.S438CitationForm),
-            populate: (form, data) => form.populate(data as unknown as ICitation)
+            // the report data is an erased record, so it is asserted to this form's contract here; a host is
+            // responsible for mapping its own data into that contract before handing it to the report viewer.
+            extract: form => mapper.extract(form),
+            populate: (form, data) => mapper.populate(form, data as IS438Data)
         });
     }
 }

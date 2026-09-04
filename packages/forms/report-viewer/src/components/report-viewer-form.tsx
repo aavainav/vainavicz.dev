@@ -49,7 +49,7 @@ export function ReportViewerForm({ controllers, initialForm, isReadOnly, showOpt
     return (
         <>
             <initialForm.Component controllers={formControllers} isReadOnly={isReadOnly} />
-            {showOptions && <ReportViewerOptions controllers={formControllers} />}
+            {showOptions && <ReportViewerOptions catalogItem={initialForm.catalogItem} controllers={formControllers} />}
             <ModalManager />
         </>
     );

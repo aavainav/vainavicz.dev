@@ -1,70 +1,86 @@
-import { ICitation } from "@forms/core";
+import { IS438Data } from "@forms/s438";
 
 /**
- * Mock citation records for exercising `S438FormModel.populate()` through the report viewer's
- * data provider. Keyed by the `?citation=` query param recognized by `ExampleDataModule`.
+ * Mock records for exercising `S438Mapper.populate()` and `extract()` through the report viewer's data provider.
+ * Keyed by the `?citation=` query param recognized by `ExampleDataModule`.
+ *
+ * The `full` record covers every section of the front page, so it shows the court, violation location and
+ * arresting officer populating - the parts of the form the old cross-form citation shape had no way to reach.
+ * The `minimal` record covers only the violator and the violation, so it shows a partial record leaving the
+ * rest of the form alone, including the date of violation and ticket number the form stamps on itself.
  */
-export const mockCitations: Record<string, ICitation> = {
+export const mockCitations: Record<string, IS438Data> = {
     full: {
-        id: "full",
-        name: "S438 Citation Form",
-        version: "1.0",
-        type: "citation",
-        agencyOri: "SC0230000",
-        agencyName: "Charleston Police Department",
-        issuedDate: "2026-08-30",
-        issuedTime: "14:32",
+        violatorCity: "Charleston",
+        violatorCommercialDriverLicenseNo: true,
+        violatorDateOfBirth: "1988-03-14",
+        violatorDriverLicenseClass: "D",
+        violatorDriverLicenseNumber: "104938271",
+        violatorDriverLicenseState: "SC",
+        violatorEyeColor: "BROWN",
         violatorFirstName: "James",
+        violatorHairColor: "BLACK",
+        violatorHeight: "5'11\"",
         violatorLastName: "Whitfield",
         violatorMiddleName: "Robert",
-        violatorDateOfBirth: "1988-03-14",
-        violatorAge: 38,
-        violatorGender: "M",
-        violatorStreet: "412 Meeting Street",
-        violatorCity: "Charleston",
+        violatorRace: "W",
+        violatorSex: "M",
         violatorState: "SC",
-        violatorZip: "29403",
+        violatorStreetAddress: "412 Meeting Street",
+        violatorWeight: 185,
+        violatorZipCode: "29403",
+
+        vehicleAuto: true,
+        vehicleLicenseNumber: "SC 4471 KD",
+        vehicleLicenseState: "SC",
+        vehicleMake: "Toyota",
+        vehicleYear: 2021,
+
+        ownerCity: "Charleston",
         ownerFirstName: "James",
         ownerLastName: "Whitfield",
         ownerMiddleName: "Robert",
-        ownerStreet: "412 Meeting Street",
-        ownerCity: "Charleston",
         ownerState: "SC",
-        ownerZip: "29403",
-        vehicleMake: "Toyota",
-        vehicleModel: "Camry",
-        vehicleYear: 2021,
-        vehicleColor: "Silver",
-        violations: [{
-            violationId: "v-1",
-            ticketNumber: "20260000012345",
-            code: "56-5-1520",
-            description: "Speeding, 15 mph over posted limit",
-        }],
+        ownerStreetAddress: "412 Meeting Street",
+        ownerZipCode: "29403",
+
+        courtCity: "Charleston",
+        courtDateOfTrial: "2026-10-14",
+        courtName: "Charleston Municipal Court",
+        courtState: "SC",
+        courtStreetAddress: "180 Lockwood Boulevard",
+        courtTimeOfTrial: "09:00",
+        courtZipCode: "29403",
+
+        violationCourtAppearanceRequiredNo: true,
+        violationDescription: "Speeding, 15 mph over posted limit",
+        violationScPoints: 4,
+        violationSectionNumber: "56-5-1520",
+        violationTimeOfViolation: "14:32",
+
+        violationLocation: "Meeting Street at Calhoun Street",
+        violationLocationCity: "Charleston",
+        violationLocationCounty: "CHARLESTON",
+        violationLocationLatitude: "32.78745",
+        violationLocationLongitude: "-79.93594",
+
+        arrestingOfficerName: "A Vainavicz",
+        arrestingOfficerRank: "SGT",
+        arrestingOfficerSccjaOfficerNumber: "0000",
+
+        footerTicketNumber: "20260000012345"
     },
     minimal: {
-        id: "minimal",
-        name: "S438 Citation Form",
-        version: "1.0",
-        type: "citation",
-        agencyOri: "SC0230000",
-        agencyName: "Charleston Police Department",
-        issuedDate: "2026-08-30",
-        issuedTime: "09:05",
+        violatorCity: "Charleston",
+        violatorDateOfBirth: "1989-03-15",
         violatorFirstName: "Ana",
         violatorLastName: "Delgado",
-        violatorDateOfBirth: "1989-03-15",
-        violatorAge: 30,
-        violatorGender: "F",
-        violatorStreet: "88 King Street",
-        violatorCity: "Charleston",
+        violatorSex: "F",
         violatorState: "SC",
-        violatorZip: "29401",
-        violations: [{
-            violationId: "v-1",
-            ticketNumber: "20260000067890",
-            code: "56-5-2110",
-            description: "Failure to stop at a stop sign",
-        }],
-    },
+        violatorStreetAddress: "88 King Street",
+        violatorZipCode: "29401",
+
+        violationDescription: "Failure to stop at a stop sign",
+        violationSectionNumber: "56-5-2110"
+    }
 };

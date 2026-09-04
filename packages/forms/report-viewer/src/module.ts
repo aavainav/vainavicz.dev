@@ -6,6 +6,7 @@ import { IReportViewerOptions } from "./options";
 import {
     IAlertService,
     IFormDataProvider,
+    IFormDataSink,
     IModalService,
     INavigationRegistrationService,
     INavigationService,
@@ -24,6 +25,8 @@ export interface IReportViewerConfiguration {
     registerRoute: (name: string, route: IReportViewerRoute) => void;
     /** Registers the provider responsible for supplying report data to load, from whatever source(s) the host app defines. */
     registerDataProvider: (provider: IFormDataProvider) => void;
+    /** Registers the sink responsible for persisting saved report data, to whatever destination the host app defines. */
+    registerDataSink: (sink: IFormDataSink) => void;
 }
 
 /** Defines the report viewer module. This module handles displaying and interacting with reports. */
@@ -39,6 +42,7 @@ export class ReportViewerModule implements IModule {
         init.config(IReportViewerConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
             registerDataProvider: provider => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataProvider(provider),
+            registerDataSink: sink => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataSink(sink),
         }));
     }
 

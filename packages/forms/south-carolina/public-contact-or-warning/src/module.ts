@@ -1,9 +1,9 @@
-import { ICitation } from "@forms/core";
 import { FormCatalogModule, IFormCatalogConfiguration } from "@forms/catalog";
 import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { PublicContactOrWarningFormFactory } from "./form-factory";
+import { IPublicContactOrWarningData, PublicContactOrWarningMapper } from "./mapping";
 import { PublicContactOrWarningFormModel } from "./models/public-contact-or-warning-form";
 import { PublicContactOrWarningFormSchema } from "./models/public-contact-or-warning-form-schema";
 import { IPublicContactOrWarningOptions } from "./options";
@@ -36,6 +36,7 @@ export class PublicContactOrWarningModule implements IModule {
 
         new PublicContactOrWarningFormSchema();
 
+        const mapper = new PublicContactOrWarningMapper();
         const catalog = config.get<IFormCatalogConfiguration>(IFormCatalogConfiguration);
         catalog.registerCatalogItem({
             name,
@@ -45,7 +46,10 @@ export class PublicContactOrWarningModule implements IModule {
             schema: PublicContactOrWarningFormSchema,
             formFactory: PublicContactOrWarningFormFactory,
             component: () => import("./components").then(module => module.PublicContactOrWarningForm),
-            populate: (form, data) => form.populate(data as unknown as ICitation)
+            // the report data is an erased record, so it is asserted to this form's contract here; a host is
+            // responsible for mapping its own data into that contract before handing it to the report viewer.
+            extract: form => mapper.extract(form),
+            populate: (form, data) => mapper.populate(form, data as IPublicContactOrWarningData)
         });
     }
 }

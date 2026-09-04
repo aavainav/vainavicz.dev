@@ -1,12 +1,7 @@
 import { IForm, FormModel, FormType } from "./form";
-import { ICitation } from "../mapping/data/citation";
 
 /** Defines the citation form. */
 export interface ICitationForm extends IForm {
-    /** Gets the mapped citation data. */
-    getCitationData(): ICitation;
-    /** Populate the citation form with the provided data. */
-    populate(data: ICitation): this;
     /** Sets the date of violation. */
     setDateOfViolation(): void;
     /** Sets the time of violation. */
@@ -32,8 +27,6 @@ export abstract class CitationForm extends FormModel implements ICitationForm {
         return form;
     }
 
-    abstract getCitationData(): ICitation;
-    abstract populate(data: ICitation): this;
     abstract setDateOfViolation(): void;
     abstract setTimeOfViolation(): void;
     abstract setIssuedDate(): void;

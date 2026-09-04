@@ -1,11 +1,17 @@
 import { createService, Singleton } from "@shrub/core";
 
 import { ReportViewerTabModel } from "../../models";
-import { getStateFromOri } from "../../utils";
 import { INavTabService } from "../nav-tab";
-import { notAvailableError, reportDataMappers } from "./report-data-mappers";
+import {
+    notAvailableError,
+    FloridaDataMapper,
+    IDataMapper,
+    IllinoisDataMapper,
+    OklahomaDataMapper,
+    SouthCarolinaDataMapper
+} from "./report-data-mappers";
 import { ICreateModelResult, ITabService, ErrorLevel } from "./tab";
-import { Mutable } from "../../utils/mutable";
+import { getStateFromOri, Mutable } from "../../utils";
 
 export const IReportViewerTabService = createService<IReportViewerTabService>("area-report-report-viewer-tab-service");
 
@@ -14,6 +20,13 @@ export interface IReportViewerTabService extends ITabService<ReportViewerTabMode
 
 @Singleton
 export class ReportViewerTabService implements IReportViewerTabService {
+    /** The report data mappers registered for each supported state, keyed by lowercase state abbreviation. */
+    private readonly _dataMappers: Map<string, IDataMapper> = new Map<string, IDataMapper>([
+        ["fl", new FloridaDataMapper()],
+        ["il", new IllinoisDataMapper()],
+        ["ok", new OklahomaDataMapper()],
+        ["sc", new SouthCarolinaDataMapper()]
+    ]);
     private readonly _model: ReportViewerTabModel;
 
     constructor(
@@ -41,13 +54,13 @@ export class ReportViewerTabService implements IReportViewerTabService {
         }
 
         const stateAbbreviation = getStateFromOri(report.id, report.agencyOri);
-        const mapper = reportDataMappers[stateAbbreviation];
+        const mapper = this._dataMappers.get(stateAbbreviation);
 
         if (!mapper) {
             return { success: false, errors: [notAvailableError] };
         }
 
-        const mapResult = await mapper(report);
+        const mapResult = await mapper.map(report);
 
         if (!mapResult.success) {
             return { success: false, errors: mapResult.errors };

@@ -1,4 +1,3 @@
-import { IFormInstance } from "@api/ethos";
 import { IReportViewerData } from "@forms/core";
 
 import { ErrorLevel, ITabError } from "../tab";
@@ -16,9 +15,6 @@ export interface IReportDataMapSuccess {
 }
 
 export type ReportDataMapResult = IReportDataMapSuccess | IReportDataMapError;
-
-/** Maps a report's raw serialized data into the shape the form catalog needs to resolve and populate a form for it. */
-export type ReportDataMapper = (report: IFormInstance) => ReportDataMapResult | Promise<ReportDataMapResult>;
 
 /** The shared "unsupported report type" error returned by mappers (and the report viewer tab itself) for reports the catalog has no form for yet. */
 export const notAvailableError: ITabError = {

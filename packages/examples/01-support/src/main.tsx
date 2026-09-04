@@ -5,6 +5,7 @@ import { S438CitationFormBootstrapper } from "@forms/s438";
 import { LoginBootstrapper } from "@support/login";
 import { LogoutBootstrapper } from "@support/logout";
 import { OverviewBootstrapper } from "@areas/overview";
+import { PublicContactOrWarningFormBootstrapper } from "@forms/public-contact-or-warning";
 import { QueueBootstrapper } from "@areas/queues";
 import { ReportBootstrapper } from "@areas/reports";
 import { TicketNumberBootstrapper } from "@areas/ticket-numbers";
@@ -22,6 +23,7 @@ await WorkbenchBootstrapper.start({
         LoginBootstrapper,
         LogoutBootstrapper,
         OverviewBootstrapper,
+        PublicContactOrWarningFormBootstrapper,
         QueueBootstrapper,
         ReportBootstrapper,
         S438CitationFormBootstrapper,

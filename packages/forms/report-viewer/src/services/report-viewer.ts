@@ -1,10 +1,12 @@
 import { ComponentType } from "react";
-import { IFormCatalogService, IFormComponentProps } from "@forms/catalog";
+import { IFormCatalogItem, IFormCatalogService, IFormComponentProps } from "@forms/catalog";
 import { IForm, FormFactory, FormModel } from "@forms/core";
 import { createService, Singleton } from "@shrub/core";
 
 import { IReportViewerData, IReportViewerOptions } from "../options";
 import { INavigationRegistrationService, IReportViewerRoute } from "./navigation";
+
+type Mutable<T> = { -readonly [P in keyof T]: T[P] };
 
 export const IReportViewerService = createService<IReportViewerService>("forms-report-viewer-service");
 export const IReportViewerRegistrationService = createService<IReportViewerRegistrationService>("forms-report-viewer-registration-service");
@@ -23,6 +25,8 @@ export interface IFormReportIdentity {
 
 /** Describes a form resolved from the form catalog and ready to render. */
 export interface IInitialForm {
+    /** The catalog item the form was resolved from; it carries the identity a saved report must be stamped with. */
+    readonly catalogItem: IFormCatalogItem;
     /** The form model. */
     readonly form: FormModel;
     /** The form factory used to create the form, and pages. */
@@ -34,6 +38,11 @@ export interface IInitialForm {
 /** Defines a host-supplied source of report data. Implementations are responsible for fetching from whatever source(s) they need and mapping the result into the shape the target form expects. */
 export interface IFormDataProvider {
     getData(context: IFormDataContext): Promise<IReportViewerData | undefined>;
+}
+
+/** Defines a host-supplied destination for report data. Implementations own persistence and any mapping back into the host's own record shape; the report viewer only hands the data over. */
+export interface IFormDataSink {
+    saveData(data: IReportViewerData, context: IFormDataContext): Promise<void>;
 }
 
 export interface IReportViewerService {
@@ -50,6 +59,11 @@ export interface IReportViewerService {
      * When `identity` is omitted, the catalog form is resolved from the loaded data's `name`/`version` instead.
      */
     loadFormReport: (context: IFormDataContext, identity?: IFormReportIdentity) => Promise<IInitialForm | undefined>;
+    /**
+     * Extracts report data from the given form and hands it to the registered data sink, if one exists. The data
+     * is returned whether or not a sink consumed it, so a host that persists the data itself can use this too.
+     */
+    saveForm: (form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext) => Promise<IReportViewerData>;
 }
 
 /** Defines the model for registering a form with the report viewer. */
@@ -63,12 +77,15 @@ export interface IReportViewerRegistrationService {
     registerForm: (registration: IFormRegistration) => void;
     /** Registers the provider responsible for supplying report data to load. Only one provider may be registered. */
     registerDataProvider: (provider: IFormDataProvider) => void;
+    /** Registers the sink responsible for persisting saved report data. Only one sink may be registered. */
+    registerDataSink: (sink: IFormDataSink) => void;
 }
 
 @Singleton
 export class ReportViewerService implements IReportViewerService, IReportViewerRegistrationService {
     private readonly _forms: Map<string, IFormRegistration> = new Map<string, IFormRegistration>();
-    private _dataProvider?: IFormDataProvider;
+    private readonly _dataProvider?: IFormDataProvider;
+    private readonly _dataSink?: IFormDataSink;
 
     constructor(
         @IFormCatalogService private readonly formCatalogService: IFormCatalogService,
@@ -106,13 +123,32 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
         if (data && catalogItem.populate) {
             form = await catalogItem.populate(form, data);
         }
-    
-        return { form, formFactory, Component };
+
+        return { catalogItem, form, formFactory, Component };
     }
 
     async loadFormReport(context: IFormDataContext, identity?: IFormReportIdentity): Promise<IInitialForm | undefined> {
         const data = await this.getData(context);
         return this.loadForm(data, identity);
+    }
+
+    async saveForm(form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext): Promise<IReportViewerData> {
+        const values = catalogItem.extract ? await catalogItem.extract(form) : {};
+
+        // a form model never assigns its own name/version, so the identity is stamped from the catalog item the
+        // form was resolved under; without it, saved data could not be resolved back to a form by loadForm.
+        const data: IReportViewerData = {
+            ...values,
+            name: catalogItem.name,
+            description: catalogItem.description,
+            status: form.status,
+            type: form.type,
+            version: catalogItem.version
+        };
+
+        await this._dataSink?.saveData(data, context);
+
+        return data;
     }
 
     registerForm(registration: IFormRegistration): void {
@@ -129,6 +165,14 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
             throw new Error("A data provider has already been registered with the report viewer.");
         }
 
-        this._dataProvider = provider;
+        (<Mutable<IFormDataProvider | undefined>>this._dataProvider) = provider;
+    }
+
+    registerDataSink(sink: IFormDataSink): void {
+        if (this._dataSink) {
+            throw new Error("A data sink has already been registered with the report viewer.");
+        }
+
+        (<Mutable<IFormDataSink | undefined>>this._dataSink) = sink;
     }
 }
