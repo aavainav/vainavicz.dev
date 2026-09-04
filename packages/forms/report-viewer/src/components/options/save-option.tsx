@@ -8,7 +8,7 @@ import { CButton } from "@common/ui/dist/components/button";
 import { CIcon } from "@common/ui/dist/components/icon";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
-import { IAlertService, IReportViewerService } from "../../services";
+import { INotificationService, IReportViewerService } from "../../services";
 
 interface ISaveOptionProps {
     /** The catalog item the form was loaded from; it resolves the mapper that extracts the data and carries the identity the saved data is stamped with. */
@@ -19,7 +19,7 @@ interface ISaveOptionProps {
 
 /** Defines the option for saving the current report through the data writer the host registered. */
 export const SaveOption = ({ catalogItem, controllers }: ISaveOptionProps): React.JSX.Element => {
-    const alertService = useService<IAlertService>(IAlertService);
+    const notificationService = useService<INotificationService>(INotificationService);
     const reportViewerService = useService<IReportViewerService>(IReportViewerService);
 
     // the same route context the form was loaded under, so a sink can identify the record it is writing back to
@@ -32,10 +32,10 @@ export const SaveOption = ({ catalogItem, controllers }: ISaveOptionProps): Reac
 
         try {
             await reportViewerService.saveForm(form, catalogItem, { params, searchParams });
-            alertService.showAlert({ type: "success", message: "Report saved." });
+            notificationService.showNotification({ type: "success", message: "Report saved." });
         }
         catch (error) {
-            alertService.showAlert({ type: "danger", message: error instanceof Error ? error.message : "The report could not be saved." });
+            notificationService.showNotification({ type: "danger", message: error instanceof Error ? error.message : "The report could not be saved." });
         }
     };
 

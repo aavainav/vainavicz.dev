@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import { useService } from "@common/react";
-import { ControllerManager, IControllerManager, useFormController } from "@forms/core";
+import { useFormController, IControllerManager, ControllerManager, FAlert } from "@forms/core";
 
 import { ModalManager } from "./modal";
 import { ReportViewerOptions } from "./report-viewer-options";
-import { IInitialForm, IModalService } from "../services";
+import { IInitialForm, IModalService, INotificationService } from "../services";
 
 interface IReportViewerFormProps {
     /** The controllers to use for the form; when omitted a set is created and owned here. Supply this when something rendered outside the form, such as a panel of draggable items, needs the same controllers. */
@@ -17,6 +17,7 @@ interface IReportViewerFormProps {
 
 /** Renders a loaded form, owning the controllers that drive it. Both the report viewer and the report viewer panel render this, so the two wire a form up identically. */
 export function ReportViewerForm({ controllers, initialForm, isReadOnly, showOptions }: IReportViewerFormProps): React.JSX.Element {
+    const notificationService = useService<INotificationService>(INotificationService);
     const modalService = useService<IModalService>(IModalService);
 
     const ownedControllers = useMemo(() => controllers ? undefined : new ControllerManager(), [controllers, initialForm]);
@@ -40,6 +41,7 @@ export function ReportViewerForm({ controllers, initialForm, isReadOnly, showOpt
 
     return (
         <>
+            <FAlert type="success"></FAlert>
             <initialForm.Component controllers={formControllers} isReadOnly={isReadOnly} />
             {showOptions && <ReportViewerOptions catalogItem={initialForm.catalogItem} controllers={formControllers} />}
             <ModalManager />

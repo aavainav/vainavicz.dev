@@ -5,18 +5,18 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 
 import { IReportViewerOptions } from "./options";
 import {
-    IAlertService,
     IFormDataReader,
     IFormDataWriter,
     IModalService,
     INavigationRegistrationService,
     INavigationService,
+    INotificationService,
     IReportViewerRegistrationService,
     IReportViewerRoute,
     IReportViewerService,
-    AlertService,
     ModalService,
     NavigationService,
+    NotificationService,
     ReportViewerService,
 } from "./services";
 
@@ -51,8 +51,8 @@ export class ReportViewerModule implements IModule {
     }
 
     configureServices(registration: IServiceRegistration): void {
-        registration.register<IAlertService, AlertService>(IAlertService, AlertService);
         registration.register<IModalService, ModalService>(IModalService, ModalService);
+        registration.register<INotificationService, NotificationService>(INotificationService, NotificationService);
 
         const navigationServiceFactory = new SingletonServiceFactory(NavigationService);
         registration.registerSingleton<INavigationService, NavigationService>(INavigationService, navigationServiceFactory);

@@ -8,7 +8,7 @@ import { COffCanvasContext } from "@common/ui/dist/components/off-canvas";
 import { CTooltip } from "@common/ui/dist/components/tooltip";
 
 import { Validation } from "../validation";
-import { IAlertService } from "../../services";
+import { INotificationService } from "../../services";
 
 interface IValidateOptionProps {
     /** The controllers belonging to the form being validated. */
@@ -17,7 +17,7 @@ interface IValidateOptionProps {
 
 /** Defines the option for validating the current report. */
 export const ValidateOption = ({ controllers }: IValidateOptionProps): React.JSX.Element => {
-    const alertService = useService<IAlertService>(IAlertService);
+    const notificationService = useService<INotificationService>(INotificationService);
 
     const [violations, setViolations] = useState<Array<IRuleViolation>>([]);
     const [showViolations, setShowViolations] = useState(false);
@@ -36,7 +36,7 @@ export const ValidateOption = ({ controllers }: IValidateOptionProps): React.JSX
 
         formController.update(form => form.validate(violationCollection));
 
-        alertService.showAlert(
+        notificationService.showNotification(
             result.length === 0
                 ? { type: "success", message: "No validation issues found." }
                 : { type: "danger", message: `${result.length} validation issue(s) found.` }

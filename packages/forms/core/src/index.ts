@@ -1,4 +1,5 @@
 export { FAccordion } from "./components/accordion";
+export { FAlert } from "./components/alert";
 export { FAsyncLoader } from "./components/async-loader";
 export { FBorder } from "./components/border";
 export { FButton } from "./components/button";
