@@ -129,6 +129,7 @@ export class PublicContactOrWarningMapper extends FormMapper<PublicContactOrWarn
         this.read(data, "vehicleCmv", section.getCmv());
         this.read(data, "vehicleLicenseNumber", section.getLicenseNumber());
         this.read(data, "vehicleMake", section.getMake());
+        this.read(data, "vehicleModel", section.getModel());
         this.read(data, "vehicleState", section.getState());
         this.read(data, "vehicleYear", section.getYear());
     }
@@ -137,6 +138,7 @@ export class PublicContactOrWarningMapper extends FormMapper<PublicContactOrWarn
         let updated = this.write(section, section.cmv, data.vehicleCmv);
         updated = this.write(updated, section.licenseNumber, data.vehicleLicenseNumber);
         updated = this.write(updated, section.make, data.vehicleMake);
+        updated = this.write(updated, section.model, data.vehicleModel);
         updated = this.write(updated, section.state, data.vehicleState);
 
         return this.write(updated, section.year, data.vehicleYear);

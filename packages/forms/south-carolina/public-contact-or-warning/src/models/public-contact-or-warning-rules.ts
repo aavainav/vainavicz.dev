@@ -81,8 +81,9 @@ export function createRuleCollection(schema: PublicContactOrWarningFormSchema): 
         new MaxLengthFieldRule(person.personMiddleInitial, 0, 1, "Middle Initial cannot be more than 1 character"),
         new RequiredFieldRule(person.personLastName, "Person Last Name is required"),
         new MaxLengthFieldRule(person.personLastName, 0, 30, "Last Name can not be more than 30 characters"),
+        // the licensed state is chosen from the state list, so its code is as long as that list says it is and
+        // there is no length left to check; a max length rule here would read the pair as a string and never fire
         new RequiredFieldRule(person.personLicensedState, "Driver License State is required"),
-        new MaxLengthFieldRule(person.personLicensedState, 0, 2, "DL State cannot be more than 2 characters"),
         new RequiredFieldRule(person.personDriverLicenseNumber, "DL Number is required"),
         new MaxLengthFieldRule(person.personDriverLicenseNumber, 0, 25, "License Number can not be more than 25 characters"),
         new RequiredFieldRule(person.personRace, "Race is required"),

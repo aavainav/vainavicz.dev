@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { FButton } from "../button";
 import { IValueListController } from "../../controllers/value-list-controller";
 import FFieldInput, { IFieldInputComponent } from "../field-input/field-input";
-import { IOptionValue } from "./model";
+import { IOptionValue } from "../../models/field";
 
 import { buildClasses } from "../../utils/class-names";
 
@@ -14,6 +14,9 @@ export type { Placement };
 export type FSelectFormat = "valueOnly" | "valueAndDescription" | "descriptionOnly";
 
 const eventListenerOptions = { passive: true, capture: true };
+
+/** The number of matching options rendered at once when a select does not ask for another; the rest are reached by searching. */
+const defaultMaxVisibleItems = 50;
 
 /** Resolves the display text for the current selection according to the given format. */
 function formatSelectedText(option: IOptionValue, format: FSelectFormat): string {
@@ -27,6 +30,11 @@ function formatSelectedText(option: IOptionValue, format: FSelectFormat): string
 /** Resolves the text for an option in the dropdown menu, which always shows both the value and description. */
 function getOptionText(option: IOptionValue): string {
     return `${option.value} - ${option.description}`;
+}
+
+/** An option field always holds a value/description pair, so a pair with neither half filled in is no selection at all. */
+function hasSelection(option: IOptionValue): boolean {
+    return !!option.value || !!option.description;
 }
 
 function isSelected(option: IOptionValue, value: IOptionValue | IOptionValue[] | undefined): boolean {
@@ -50,6 +58,8 @@ interface IFFieldSelectProps {
     readonly id?: string;
     /** Applies invalid styling to the toggle button. Default false. */
     readonly invalid?: boolean;
+    /** The number of matching options shown at once, the rest being reached by searching; default 50. */
+    readonly maxVisibleItems?: number;
     /** Popper.js placement of the dropdown menu relative to the toggle button; default `"bottom-start"`. */
     readonly menuPlacement?: Placement;
     /** Whether more than one option can be selected at a time; when true, `value`/`onChange` deal in arrays. Default false. */
@@ -75,6 +85,7 @@ export default function FFieldSelect({
     format = "valueAndDescription",
     id,
     invalid = false,
+    maxVisibleItems = defaultMaxVisibleItems,
     menuPlacement = "bottom-start",
     multiple = false,
     options,
@@ -88,6 +99,7 @@ export default function FFieldSelect({
     }
 
     const [isOpen, setIsOpen] = useState(false);
+    const [hasOpened, setHasOpened] = useState(false);
     const [loadedOptions, setLoadedOptions] = useState<IOptionValue[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
@@ -97,7 +109,16 @@ export default function FFieldSelect({
     const popperRef = useRef<Instance | undefined>(undefined);
     const searchInputRef = useRef<IFieldInputComponent>(null);
 
+    // the options are not loaded until the menu has been opened once, so a select backed by a large lazily
+    // imported value list costs nothing on a form nobody opens it on. The toggle's text is read off `value`
+    // rather than looked up here, so a field that already holds a selection still reads correctly beforehand.
+    // The flag is sticky rather than tied to `isOpen` because a later cache key change - a model list whose
+    // make has changed - must still reload while the menu is closed.
     useEffect(() => {
+        if (!hasOpened) {
+            return;
+        }
+
         let isMounted = true;
         setIsLoading(true);
 
@@ -115,7 +136,7 @@ export default function FFieldSelect({
         });
 
         return () => { isMounted = false; };
-    }, [options, cacheKey, controller]);
+    }, [hasOpened, options, cacheKey, controller]);
 
     const destroyPopper = useCallback((): void => {
         if (popperRef.current) {
@@ -136,7 +157,10 @@ export default function FFieldSelect({
         });
     }, [destroyPopper]);
 
-    const toggleMenu = useCallback((): void => setIsOpen(current => !current), []);
+    const toggleMenu = useCallback((): void => {
+        setHasOpened(true);
+        setIsOpen(current => !current);
+    }, []);
 
     // create the popper instance once the menu is open and its elements exist
     useEffect(() => {
@@ -190,7 +214,16 @@ export default function FFieldSelect({
             option.value.toLowerCase().includes(query) || option.description.toLowerCase().includes(query));
     }, [loadedOptions, searchable, searchTerm]);
 
-    const selectedOptions = useMemo(() => loadedOptions.filter(option => isSelected(option, value)), [loadedOptions, value]);
+    // a long list is trimmed rather than rendered whole: a value list can run to thousands of options, and the
+    // menu is meant to be narrowed by searching rather than scrolled end to end
+    const visibleOptions = useMemo(() => filteredOptions.slice(0, maxVisibleItems), [filteredOptions, maxVisibleItems]);
+
+    // the selection is a value/description pair in its own right, so it is read straight off `value` rather than
+    // looked up in the loaded list: the toggle then reads correctly before the list has been loaded, and a code
+    // the list no longer carries still shows what the record holds instead of quietly reading as unset
+    const selectedOptions = useMemo(
+        () => (value ? (Array.isArray(value) ? value : [value]) : []).filter(hasSelection),
+        [value]);
 
     const title = selectedOptions.length === 0
         ? placeholder
@@ -242,22 +275,32 @@ export default function FFieldSelect({
                         />
                     </div>
                 )}
-                {isLoading ? (
-                    <small className="text-muted fst-italic px-2">Loading...</small>
-                ) : filteredOptions.length > 0 ? (
-                    filteredOptions.map(option => (
-                        <a
-                            key={option.value}
-                            href="#"
-                            className="f-field-select__dropdown-item dropdown-item d-flex align-items-center justify-content-between"
-                            onClick={(event) => { event.preventDefault(); handleSelect(option); }}
-                        >
-                            <span>{getOptionText(option)}</span>
-                            {isSelected(option, value) && <i className="bi-check-circle-fill" />}
-                        </a>
-                    ))
-                ) : (
-                    <small className="text-muted fst-italic px-2">No results found</small>
+                <div className="f-field-select__options">
+                    {isLoading ? (
+                        <small className="text-muted fst-italic px-2">Loading...</small>
+                    ) : visibleOptions.length > 0 ? (
+                        visibleOptions.map((option, index) => (
+                            <a
+                                // the key carries the index because a caller's list may repeat a code; the items
+                                // hold no state of their own and the list is replaced wholesale whenever the
+                                // filter changes, so there is nothing for an index key to tear
+                                key={`${index}-${option.value}`}
+                                href="#"
+                                className="f-field-select__dropdown-item dropdown-item d-flex align-items-center justify-content-between"
+                                onClick={(event) => { event.preventDefault(); handleSelect(option); }}
+                            >
+                                <span>{getOptionText(option)}</span>
+                                {isSelected(option, value) && <i className="bi-check-circle-fill" />}
+                            </a>
+                        ))
+                    ) : (
+                        <small className="text-muted fst-italic px-2">No results found</small>
+                    )}
+                </div>
+                {!isLoading && filteredOptions.length > visibleOptions.length && (
+                    <small className="f-field-select__more d-block border-top text-muted fst-italic px-2 py-1">
+                        Showing {visibleOptions.length} of {filteredOptions.length} &mdash; refine your search to see more.
+                    </small>
                 )}
             </div>
         </div>

@@ -4,8 +4,8 @@ import { IOptionValue } from "@forms/core";
 export interface IPublicContactOrWarningData {
     /** The city the issuing agency belongs to; at most 25 characters. */
     readonly agencyCity?: string;
-    /** The county the issuing agency belongs to; required. */
-    readonly agencyCounty?: string;
+    /** The county the issuing agency belongs to, as a code and its name; required. */
+    readonly agencyCounty?: IOptionValue;
     /** The name of the agency making the contact. */
     readonly agencyName?: string;
     /** Checked when the contact was for changing lanes unlawfully. */
@@ -70,14 +70,14 @@ export interface IPublicContactOrWarningData {
     readonly personLastName?: string;
     /** The latitude of the contact, as a signed decimal carrying exactly five decimal digits; required, and between -90 and 90. */
     readonly personLatitude?: string;
-    /** The two letter state that licensed the person contacted; required. */
-    readonly personLicensedState?: string;
+    /** The state that licensed the person contacted, as a code and its name; required. */
+    readonly personLicensedState?: IOptionValue;
     /** The longitude of the contact, as a signed decimal carrying exactly five decimal digits; required, and between -180 and 180. */
     readonly personLongitude?: string;
     /** The middle initial of the person contacted; a single character. */
     readonly personMiddleInitial?: string;
-    /** The race/ethnicity code of the person contacted; required. */
-    readonly personRace?: string;
+    /** The race/ethnicity of the person contacted, as a code and its description; required. */
+    readonly personRace?: IOptionValue;
     /** Checked when the contact was made on a BOLO. */
     readonly primaryReasonBolo?: boolean;
     /** Checked when the contact was made to assist a motorist. */
@@ -127,8 +127,8 @@ export interface IPublicContactOrWarningData {
     readonly searchesProbableCause?: boolean;
     /** The CAD call number for the contact; letters and digits only, and at most 15 characters. */
     readonly stopCadCallNumber?: string;
-    /** The county the contact took place in; required. */
-    readonly stopCounty?: string;
+    /** The county the contact took place in, as a code and its name; required. */
+    readonly stopCounty?: IOptionValue;
     /** The date of the contact. */
     readonly stopDate?: string;
     /** The time of the contact; required, and carried as free text since the form enforces no format of its own. */
@@ -137,10 +137,12 @@ export interface IPublicContactOrWarningData {
     readonly vehicleCmv?: boolean;
     /** The vehicle's license number; required, at most 20 characters, and letters, digits, spaces and dashes only. */
     readonly vehicleLicenseNumber?: string;
-    /** The make of the vehicle; required. */
-    readonly vehicleMake?: string;
-    /** The state that licensed the vehicle; required. */
-    readonly vehicleState?: string;
+    /** The make of the vehicle, as a code and its name; required. */
+    readonly vehicleMake?: IOptionValue;
+    /** The model of the vehicle, as a code and its name. The models available are those belonging to `vehicleMake`. */
+    readonly vehicleModel?: IOptionValue;
+    /** The state that licensed the vehicle, as a code and its name; required. */
+    readonly vehicleState?: IOptionValue;
     /** The model year of the vehicle; required. An unanswered year is left absent rather than reported as 0. */
     readonly vehicleYear?: number;
 }

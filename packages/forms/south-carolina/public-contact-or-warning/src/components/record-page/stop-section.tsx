@@ -1,31 +1,43 @@
-import React from "react";
-import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import React, { useCallback } from "react";
+import { useService } from "@common/react";
+import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { StopSectionModel } from "../../models/record-page/stop-section";
+import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
 
 interface IStopSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
     readonly binding: ISectionBinding<StopSectionModel>;
+    /** Caches the value lists backing this section's option fields, so they are only loaded once per form. */
+    readonly valueListController: IValueListController;
 }
 
 /** Defines the stop section (CTY/Date/Time/CAD Call Number) of the public contact/warning record. */
-export const StopSection = ({ binding }: IStopSectionProps): React.JSX.Element => {
+export const StopSection = ({ binding, valueListController }: IStopSectionProps): React.JSX.Element => {
     const section = binding.get();
+    const publicContactOrWarningService = useService<IPublicContactOrWarningService>(IPublicContactOrWarningService);
+
     const county = section.getCounty();
     const date = section.getDate();
     const time = section.getTime();
     const cadCallNumber = section.getCadCallNumber();
 
+    const loadCountyOptions = useCallback(() => publicContactOrWarningService.getCountyOptions(), [publicContactOrWarningService]);
+
     return (
         <FSection>
             <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={75} label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
-                    <FFieldInput
+                    <FFieldSelect
                         id={county.id}
+                        cacheKey={ValueListCacheKey.county}
+                        controller={valueListController}
                         disabled={!county.getIsEnabled()}
+                        format="descriptionOnly"
                         invalid={county.getHasError()}
+                        options={loadCountyOptions}
                         value={county.getValue()}
-                        onChange={(value) => binding.setValue(section.county, value)}
+                        onChange={(value) => binding.setValue(section.county, value as IOptionValue)}
                     />
                 </FFieldControl>
                 <FFieldControl width={178} label={date.label} labelFor={date.id} borderEdges={["left", "top", "bottom"]}>

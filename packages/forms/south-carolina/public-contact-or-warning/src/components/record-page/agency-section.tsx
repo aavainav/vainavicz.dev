@@ -1,19 +1,27 @@
-import React from "react";
-import { ISectionBinding, FFieldControl, FFieldInput, FFormStackPanel, FSection } from "@forms/core";
+import React, { useCallback } from "react";
+import { useService } from "@common/react";
+import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { AgencySectionModel } from "../../models/record-page/agency-section";
+import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
 
 interface IAgencySectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
     readonly binding: ISectionBinding<AgencySectionModel>;
+    /** Caches the value lists backing this section's option fields, so they are only loaded once per form. */
+    readonly valueListController: IValueListController;
 }
 
 /** Defines the agency section of the public contact/warning record. */
-export const AgencySection = ({ binding }: IAgencySectionProps): React.JSX.Element => {
+export const AgencySection = ({ binding, valueListController }: IAgencySectionProps): React.JSX.Element => {
     const section = binding.get();
+    const publicContactOrWarningService = useService<IPublicContactOrWarningService>(IPublicContactOrWarningService);
+
     const agencyName = section.getAgencyName();
     const city = section.getCity();
     const county = section.getCounty();
+
+    const loadCountyOptions = useCallback(() => publicContactOrWarningService.getCountyOptions(), [publicContactOrWarningService]);
 
     return (
         <FSection>
@@ -42,12 +50,16 @@ export const AgencySection = ({ binding }: IAgencySectionProps): React.JSX.Eleme
                         />
                     </FFieldControl>
                     <FFieldControl width={240} height={20} label={county.label} labelFor={county.id} border="hidden">
-                        <FFieldInput
+                        <FFieldSelect
                             id={county.id}
+                            cacheKey={ValueListCacheKey.county}
+                            controller={valueListController}
                             disabled={!county.getIsEnabled()}
+                            format="descriptionOnly"
                             invalid={county.getHasError()}
+                            options={loadCountyOptions}
                             value={county.getValue()}
-                            onChange={(value) => binding.setValue(section.county, value)}
+                            onChange={(value) => binding.setValue(section.county, value as IOptionValue)}
                         />
                     </FFieldControl>
                 </FFormStackPanel>

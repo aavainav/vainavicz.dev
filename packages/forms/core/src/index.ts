@@ -107,7 +107,7 @@ export { FormMapper } from "./mapping/form-mapper";
 
 export { Dropzone } from "./models/import/dropzone";
 export { PersonDropzone } from "./models/import/person-dropzone";
-export { VehicleDropzone } from "./models/import/vehicle-dropzone";
+export { VehicleDropzone, VehicleDropzoneFields } from "./models/import/vehicle-dropzone";
 
 export { ControllerKey, ControllerManager, DragAndDropController, FormController, ValueListController } from "./controllers";
 export type { ConfirmPageDelete, IController, IControllerChangedEventArgs, IControllerManager, IDragAndDropController, IFormController, IPageBinding, ISectionBinding, IValueListController } from "./controllers";

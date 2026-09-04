@@ -1,4 +1,4 @@
-import { ISection, FieldDefinition, FormModel, SectionModel, StringFieldModel } from "@forms/core";
+import { ISection, FieldDefinition, FormModel, OptionFieldModel, SectionModel, StringFieldModel } from "@forms/core";
 import { PublicContactOrWarningFormSchema } from "../public-contact-or-warning-form-schema";
 
 export interface IAgencySection extends ISection {
@@ -13,9 +13,9 @@ export class AgencySectionModel extends SectionModel implements IAgencySectionMo
 
     public readonly agencyName: FieldDefinition<StringFieldModel> = this.schema.agencyFields.agencyName;
     public readonly city: FieldDefinition<StringFieldModel> = this.schema.agencyFields.agencyCity;
-    public readonly county: FieldDefinition<StringFieldModel> = this.schema.agencyFields.agencyCounty;
+    public readonly county: FieldDefinition<OptionFieldModel> = this.schema.agencyFields.agencyCounty;
 
     public getAgencyName(): StringFieldModel { return this.get<StringFieldModel>(this.agencyName); }
     public getCity(): StringFieldModel { return this.get<StringFieldModel>(this.city); }
-    public getCounty(): StringFieldModel { return this.get<StringFieldModel>(this.county); }
+    public getCounty(): OptionFieldModel { return this.get<OptionFieldModel>(this.county); }
 }

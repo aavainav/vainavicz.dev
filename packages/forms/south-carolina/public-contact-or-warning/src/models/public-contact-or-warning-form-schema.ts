@@ -33,7 +33,7 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
     readonly agencyFields: {
         readonly agencyName: FieldDefinition<StringFieldModel>;
         readonly agencyCity: FieldDefinition<StringFieldModel>;
-        readonly agencyCounty: FieldDefinition<StringFieldModel>;
+        readonly agencyCounty: FieldDefinition<OptionFieldModel>;
     };
 
     readonly personSection: SectionDefinition<PersonSectionModel>;
@@ -41,9 +41,9 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
         readonly personFirstName: FieldDefinition<StringFieldModel>;
         readonly personMiddleInitial: FieldDefinition<StringFieldModel>;
         readonly personLastName: FieldDefinition<StringFieldModel>;
-        readonly personLicensedState: FieldDefinition<StringFieldModel>;
+        readonly personLicensedState: FieldDefinition<OptionFieldModel>;
         readonly personDriverLicenseNumber: FieldDefinition<StringFieldModel>;
-        readonly personRace: FieldDefinition<StringFieldModel>;
+        readonly personRace: FieldDefinition<OptionFieldModel>;
         readonly personGender: FieldDefinition<OptionFieldModel>;
         readonly personDateOfBirth: FieldDefinition<StringFieldModel>;
         readonly personLatitude: FieldDefinition<StringFieldModel>;
@@ -58,7 +58,7 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
 
     readonly stopSection: SectionDefinition<StopSectionModel>;
     readonly stopFields: {
-        readonly stopCounty: FieldDefinition<StringFieldModel>;
+        readonly stopCounty: FieldDefinition<OptionFieldModel>;
         readonly stopDate: FieldDefinition<StringFieldModel>;
         readonly stopTime: FieldDefinition<StringFieldModel>;
         readonly stopCadCallNumber: FieldDefinition<StringFieldModel>;
@@ -67,8 +67,9 @@ export interface IPublicContactOrWarningFormSchema extends ISchema {
     readonly vehicleSection: SectionDefinition<VehicleSectionModel>;
     readonly vehicleFields: {
         readonly vehicleLicenseNumber: FieldDefinition<StringFieldModel>;
-        readonly vehicleState: FieldDefinition<StringFieldModel>;
-        readonly vehicleMake: FieldDefinition<StringFieldModel>;
+        readonly vehicleState: FieldDefinition<OptionFieldModel>;
+        readonly vehicleMake: FieldDefinition<OptionFieldModel>;
+        readonly vehicleModel: FieldDefinition<OptionFieldModel>;
         readonly vehicleYear: FieldDefinition<NumberFieldModel>;
         readonly vehicleCmv: FieldDefinition<BooleanFieldModel>;
     };
@@ -147,7 +148,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
     readonly agencyFields = defineFields(this.agencySection, {
         agencyName: { label: "Agency Name", ctor: StringFieldModel },
         agencyCity: { label: "City", ctor: StringFieldModel },
-        agencyCounty: { label: "County Of", ctor: StringFieldModel }
+        agencyCounty: { label: "County Of", ctor: OptionFieldModel }
     });
 
     readonly personSection: SectionDefinition<PersonSectionModel> = DefinitionFactory.section<PersonSectionModel>("person-section", this.recordPage, PersonSectionModel);
@@ -155,9 +156,9 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         personFirstName: { label: "First Name", ctor: StringFieldModel },
         personMiddleInitial: { label: "M.I.", ctor: StringFieldModel },
         personLastName: { label: "Last Name", ctor: StringFieldModel },
-        personLicensedState: { label: "ST. Licensed", ctor: StringFieldModel },
+        personLicensedState: { label: "ST. Licensed", ctor: OptionFieldModel },
         personDriverLicenseNumber: { label: "Driver's License No.", ctor: StringFieldModel },
-        personRace: { label: "Race / Ethn.", ctor: StringFieldModel },
+        personRace: { label: "Race / Ethn.", ctor: OptionFieldModel },
         personGender: { label: "Gender", ctor: OptionFieldModel },
         personDateOfBirth: { label: "Date of Birth", ctor: StringFieldModel },
         // The latitude/longitude labels need to stay blank since the form label component will handle displaying it.
@@ -173,7 +174,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
 
     readonly stopSection: SectionDefinition<StopSectionModel> = DefinitionFactory.section<StopSectionModel>("stop-section", this.recordPage, StopSectionModel);
     readonly stopFields = defineFields(this.stopSection, {
-        stopCounty: { label: "CTY", ctor: StringFieldModel },
+        stopCounty: { label: "CTY", ctor: OptionFieldModel },
         stopDate: { label: "Date", ctor: StringFieldModel },
         stopTime: { label: "Time", ctor: StringFieldModel },
         stopCadCallNumber: { label: "CAD Call Number", ctor: StringFieldModel }
@@ -182,8 +183,9 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
     readonly vehicleSection: SectionDefinition<VehicleSectionModel> = DefinitionFactory.section<VehicleSectionModel>("vehicle-section", this.recordPage, VehicleSectionModel);
     readonly vehicleFields = defineFields(this.vehicleSection, {
         vehicleLicenseNumber: { label: "Veh. License No.", ctor: StringFieldModel },
-        vehicleState: { label: "State", ctor: StringFieldModel },
-        vehicleMake: { label: "Veh. Make", ctor: StringFieldModel },
+        vehicleState: { label: "State", ctor: OptionFieldModel },
+        vehicleMake: { label: "Veh. Make", ctor: OptionFieldModel },
+        vehicleModel: { label: "Veh. Model", ctor: OptionFieldModel },
         vehicleYear: { label: "Year", ctor: NumberFieldModel },
         vehicleCmv: { label: "CMV", ctor: BooleanFieldModel }
     });

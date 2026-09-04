@@ -55,7 +55,7 @@ export class PublicContactOrWarningDataMapper extends DataMapper implements IDat
         return {
             // agency; the county field shows the county's name rather than its numeric code
             agencyCity: this.readText(data.agencyCity),
-            agencyCounty: this.readCodeName(data.agencyCounty),
+            agencyCounty: this.readCode(data.agencyCounty),
             agencyName: this.readText(data.agencyName),
 
             // person; the record's contact location is what the form shows as the person's coordinates
@@ -65,10 +65,10 @@ export class PublicContactOrWarningDataMapper extends DataMapper implements IDat
             personGender: this.readCode(data.personSex),
             personLastName: this.readText(data.personLastName),
             personLatitude: this.readText(data.locationLatitude),
-            personLicensedState: this.readCodeValue(data.personLicenseState),
+            personLicensedState: this.readCode(data.personLicenseState),
             personLongitude: this.readText(data.locationLongitude),
             personMiddleInitial: this.readText(data.personMiddleName)?.charAt(0),
-            personRace: this.readCodeValue(data.personRace),
+            personRace: this.readCode(data.personRace),
 
             // route
             routeNumberOrName: this.readText(data.locationPrimaryRoad),
@@ -76,15 +76,16 @@ export class PublicContactOrWarningDataMapper extends DataMapper implements IDat
 
             // stop
             stopCadCallNumber: this.readText(data.cadCallNumber),
-            stopCounty: this.readCodeName(data.locationCounty),
+            stopCounty: this.readCode(data.locationCounty),
             stopDate: toIsoDate(data.contactDate),
             stopTime: this.readText(data.contactTime),
 
             // vehicle
             vehicleCmv: data.commercialVehicle,
             vehicleLicenseNumber: this.readText(data.vehicleLicenseNumber),
-            vehicleMake: this.readCodeName(data.vehicleMake),
-            vehicleState: this.readCodeValue(data.vehicleState),
+            vehicleMake: this.readCode(data.vehicleMake),
+            vehicleModel: this.readCode(data.vehicleModel),
+            vehicleState: this.readCode(data.vehicleState),
             vehicleYear: this.readNumber(data.vehicleYear),
 
             // officer

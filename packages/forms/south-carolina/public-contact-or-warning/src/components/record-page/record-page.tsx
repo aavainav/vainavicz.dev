@@ -38,13 +38,13 @@ export default function RecordPage({ controllers, binding, isReadOnly }: IRecord
 
     return (
         <>
-            <AgencySection binding={binding.getSection(recordPage.agencySection)} />
+            <AgencySection binding={binding.getSection(recordPage.agencySection)} valueListController={valueListController} />
             <FDropzone
                 controller={dragAndDropController}
                 dropzone={recordPage.getDropzone(RecordPagePersonDropzone)}
                 onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => publicContactOrWarningService.applyPersonDropzone(page, dropzone))}
             >
-                <PersonSection binding={binding.getSection(recordPage.personSection)} />
+                <PersonSection binding={binding.getSection(recordPage.personSection)} valueListController={valueListController} />
             </FDropzone>
 
             <FFormStackPanel direction="horizontal">
@@ -53,13 +53,19 @@ export default function RecordPage({ controllers, binding, isReadOnly }: IRecord
             </FFormStackPanel>
 
             <RouteSection binding={binding.getSection(recordPage.routeSection)} />
-            <StopSection binding={binding.getSection(recordPage.stopSection)} />
+            <StopSection binding={binding.getSection(recordPage.stopSection)} valueListController={valueListController} />
             <FDropzone
                 controller={dragAndDropController}
                 dropzone={recordPage.getDropzone(RecordPageVehicleDropzone)}
-                onDrop={isReadOnly ? undefined : (dropzone) => binding.update((page) => publicContactOrWarningService.applyVehicleDropzone(page, dropzone))}
+                // the dropped make and model arrive as names, and turning them into the codes the record stores
+                // means consulting value lists that have to be loaded, so the dropzone is resolved before it is
+                // applied rather than inside the update
+                onDrop={isReadOnly ? undefined : (dropzone) => {
+                    publicContactOrWarningService.resolveVehicleDropzone(dropzone)
+                        .then((resolved) => binding.update((page) => publicContactOrWarningService.applyVehicleDropzone(page, resolved)));
+                }}
             >
-                <VehicleSection binding={binding.getSection(recordPage.vehicleSection)} />
+                <VehicleSection binding={binding.getSection(recordPage.vehicleSection)} valueListController={valueListController} />
             </FDropzone>
             <OfficerSection binding={binding.getSection(recordPage.officerSection)} />
             <NatureOfContactSection binding={binding.getSection(recordPage.natureOfContactSection)} />

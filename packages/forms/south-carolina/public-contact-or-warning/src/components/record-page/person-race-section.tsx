@@ -3,10 +3,7 @@ import { useService } from "@common/react";
 import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
-import { IPublicContactOrWarningService } from "../../services";
-
-/** Identifies the gender value list in the value list controller's cache. */
-const genderCacheKey = "gender";
+import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
 
 interface IPersonRaceSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -25,23 +22,28 @@ export const PersonRaceSection = ({ binding, valueListController }: IPersonRaceS
     const dateOfBirth = section.getDateOfBirth();
 
     const loadGenderOptions = useCallback(() => publicContactOrWarningService.getGenderOptions(), [publicContactOrWarningService]);
+    const loadRaceOptions = useCallback(() => publicContactOrWarningService.getRaceOptions(), [publicContactOrWarningService]);
 
     return (
         <FSection>
             <FFormStackPanel height={44} direction="horizontal">
                 <FFieldControl width={118} label={race.label} labelFor={race.id} borderEdges={["top"]}>
-                    <FFieldInput
+                    <FFieldSelect
                         id={race.id}
+                        cacheKey={ValueListCacheKey.race}
+                        controller={valueListController}
                         disabled={!race.getIsEnabled()}
+                        format="valueOnly"
                         invalid={race.getHasError()}
+                        options={loadRaceOptions}
                         value={race.getValue()}
-                        onChange={(value) => binding.setValue(section.race, value)}
+                        onChange={(value) => binding.setValue(section.race, value as IOptionValue)}
                     />
                 </FFieldControl>
                 <FFieldControl width={85} label={gender.label} labelFor={gender.id} borderEdges={["left", "top"]}>
                     <FFieldSelect
                         id={gender.id}
-                        cacheKey={genderCacheKey}
+                        cacheKey={ValueListCacheKey.gender}
                         controller={valueListController}
                         disabled={!gender.getIsEnabled()}
                         format="valueOnly"
