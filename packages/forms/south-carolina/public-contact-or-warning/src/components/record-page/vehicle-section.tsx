@@ -106,6 +106,7 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                         label={cmv.label}
                         checked={cmv.getValue() as boolean}
                         disabled={!cmv.getIsEnabled()}
+                        invalid={cmv.getHasError()}
                         onChange={(checked) => binding.setValue(section.cmv, checked)}
                     />
                 </FBorder>

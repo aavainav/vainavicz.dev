@@ -37,10 +37,10 @@ export type {
     IFormatOptions,
     IInputFormatter,
     IValueConverter,
-    IconColor,
-    InputAutocomplete,
-    InputFontWeight,
-    InputType
+    FIconColor,
+    FInputAutocomplete,
+    FInputFontWeight,
+    FInputType
 } from "./components/field-input";
 export type { IFModal, IModalAction, IModalCloseAction, IModalResult, FModalSize } from "./components/modal";
 export type { IndicatorType } from "./components/loading-indicator";

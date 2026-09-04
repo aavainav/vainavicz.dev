@@ -13,6 +13,8 @@ interface IFFieldCheckboxProps {
     readonly disabled?: boolean;
     /** Renders the input in the indeterminate visual state, independent of `checked`. Default false. */
     readonly indeterminate?: boolean;
+    /** Whether the input is marked as invalid. */
+    readonly invalid?: boolean;
     /** Text shown next to the input; ignored when `children` is given instead. */
     readonly label?: string;
     /** Text casing applied to the label. Default "uppercase". */
@@ -32,6 +34,7 @@ export default function FFieldCheckbox({
     checked = false,
     disabled = false,
     indeterminate = false,
+    invalid = false,
     label,
     labelTextCase = "uppercase",
     switch: isSwitch = false,
@@ -50,17 +53,24 @@ export default function FFieldCheckbox({
     const labelContent = children ?? label ?? "";
 
     return (
-        <div className={buildClasses("form-check", isSwitch ? "form-switch" : "", !labelContent ? "ps-0" : "")}>
+        <div className={buildClasses("f-field-checkbox form-check", isSwitch ? "form-switch" : "", !labelContent ? "ps-0" : "")}>
             <input
                 ref={inputRef}
                 id={id}
                 type={type}
-                className={buildClasses("form-check-input", "border-2", "border-dark", "rounded-0", !labelContent ? "ms-0" : "")}
+                className={buildClasses(
+                    "f-field-checkbox-input",
+                    "form-check-input", 
+                    "border-2",
+                    invalid ? "is-invalid" : "",
+                    "rounded-0", 
+                    !labelContent ? "ms-0" : ""
+                )}
                 checked={checked}
                 disabled={disabled}
                 onChange={(event) => onChange?.(event.target.checked)}
             />
-            {labelContent ? <label htmlFor={id} className={buildClasses("form-check-label", labelTextCase === "uppercase" ? "text-uppercase" : "")}>{labelContent}</label> : null}
+            {labelContent ? <label htmlFor={id} className={buildClasses("f-field-checkbox-label", "form-check-label", labelTextCase === "uppercase" ? "text-uppercase" : "")}>{labelContent}</label> : null}
         </div>
     );
 }

@@ -90,7 +90,7 @@ export abstract class FieldModel<T extends TValueType> implements IFieldModel<T>
     }
 
     public getIsEmpty(): boolean {
-        return this.value === null || this.value === undefined || this.value === "";
+        return this.value === null || this.value === undefined || this.value === "" || this.value === false;
     }
 
     public getIsEnabled(): boolean {

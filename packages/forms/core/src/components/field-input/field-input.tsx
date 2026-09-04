@@ -4,10 +4,10 @@ import { FTooltip } from "../tooltip";
 import { buildClasses } from "../../utils/class-names";
 import { IFilterable, IFilterRef, Filter } from "../../utils/filterable";
 
-export type IconColor = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "light" | "dark";
-export type InputAutocomplete = "off" | "on";
-export type InputFontWeight = "normal" | "bold";
-export type InputType = "text" | "number" | "email" | "date";
+export type FIconColor = "primary" | "secondary" | "success" | "info" | "warning" | "danger" | "light" | "dark";
+export type FInputAutocomplete = "off" | "on";
+export type FInputFontWeight = "normal" | "bold";
+export type FInputType = "text" | "number" | "email" | "date";
 
 export interface IAsyncCallback<TResult = any> {
     /** The minimum number of characters before the input callback is invoked. */
@@ -106,7 +106,7 @@ interface IFFieldInputProps {
     /** Configuration for invoking an async callback (e.g. a lookup) once the input reaches the minimum number of characters. */
     readonly async?: IAsyncCallback;
     /** The browser autocomplete behavior for the input. Forced to "off" while `async` is set. Defaults to "on". */
-    readonly autocomplete?: InputAutocomplete;
+    readonly autocomplete?: FInputAutocomplete;
     /** Whether the input receives focus automatically when it mounts. */
     readonly autofocus?: boolean;
     /** Additional CSS class(es) applied to the input element. */
@@ -122,13 +122,13 @@ interface IFFieldInputProps {
     /** A filterable target that is filtered using the current input value as the user types. */
     readonly filterFor?: IFieldInputFilterTarget<any>;
     /** The font weight applied to the input text. Defaults to "bold". */
-    readonly fontWeight?: InputFontWeight;
+    readonly fontWeight?: FInputFontWeight;
     /** Formats the input value as the user types and again, non-partially, on blur. */
     readonly formatter?: IInputFormatter;
     /** An icon class name displayed alongside the input. */
     readonly icon?: string;
     /** The color applied to the icon. */
-    readonly iconColor?: IconColor;
+    readonly iconColor?: FIconColor;
     /** Tooltip text displayed for the icon. */
     readonly iconTooltip?: string;
     /** The id attribute applied to the input element. */
@@ -148,7 +148,7 @@ interface IFFieldInputProps {
     /** Additional characters, beyond letters and digits, accepted as input. */
     readonly symbols?: string[];
     /** The input type attribute. Defaults to "text". */
-    readonly type?: InputType;
+    readonly type?: FInputType;
     /** Whether the input is marked as valid. */
     readonly valid?: boolean;
     /** The bound property value displayed in the input. */

@@ -28,21 +28,21 @@ export const PrimaryReasonSection = ({ binding }: IPrimaryReasonSectionProps): R
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <div className="p-2">
-                        <FFieldCheckbox id={movingViolation.id} label={movingViolation.label} type="radio" checked={movingViolation.getValue() as boolean} disabled={!movingViolation.getIsEnabled()}
+                        <FFieldCheckbox id={movingViolation.id} label={movingViolation.label} type="radio" checked={movingViolation.getValue() as boolean} disabled={!movingViolation.getIsEnabled()} invalid={movingViolation.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.movingViolation))} />
-                        <FFieldCheckbox id={nonMovingViolation.id} label={nonMovingViolation.label} type="radio" checked={nonMovingViolation.getValue() as boolean} disabled={!nonMovingViolation.getIsEnabled()}
+                        <FFieldCheckbox id={nonMovingViolation.id} label={nonMovingViolation.label} type="radio" checked={nonMovingViolation.getValue() as boolean} disabled={!nonMovingViolation.getIsEnabled()} invalid={nonMovingViolation.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.nonMovingViolation))} />
-                        <FFieldCheckbox id={motoristAssistance.id} label={motoristAssistance.label} type="radio" checked={motoristAssistance.getValue() as boolean} disabled={!motoristAssistance.getIsEnabled()}
+                        <FFieldCheckbox id={motoristAssistance.id} label={motoristAssistance.label} type="radio" checked={motoristAssistance.getValue() as boolean} disabled={!motoristAssistance.getIsEnabled()} invalid={motoristAssistance.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.motoristAssistance))} />
                     </div>
                 </div>
                 <div className="w-100">
                     <div className="p-2">
-                        <FFieldCheckbox id={bolo.id} label={bolo.label} type="radio" checked={bolo.getValue() as boolean} disabled={!bolo.getIsEnabled()}
+                        <FFieldCheckbox id={bolo.id} label={bolo.label} type="radio" checked={bolo.getValue() as boolean} disabled={!bolo.getIsEnabled()} invalid={bolo.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.bolo))} />
-                        <FFieldCheckbox id={trafficCollision.id} label={trafficCollision.label} type="radio" checked={trafficCollision.getValue() as boolean} disabled={!trafficCollision.getIsEnabled()}
+                        <FFieldCheckbox id={trafficCollision.id} label={trafficCollision.label} type="radio" checked={trafficCollision.getValue() as boolean} disabled={!trafficCollision.getIsEnabled()} invalid={trafficCollision.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.trafficCollision))} />
-                        <FFieldCheckbox id={suspiciousActivity.id} label={suspiciousActivity.label} type="radio" checked={suspiciousActivity.getValue() as boolean} disabled={!suspiciousActivity.getIsEnabled()}
+                        <FFieldCheckbox id={suspiciousActivity.id} label={suspiciousActivity.label} type="radio" checked={suspiciousActivity.getValue() as boolean} disabled={!suspiciousActivity.getIsEnabled()} invalid={suspiciousActivity.getHasError()}
                             onChange={() => binding.update((current) => current.selectReason(current.suspiciousActivity))} />
                     </div>
                 </div>

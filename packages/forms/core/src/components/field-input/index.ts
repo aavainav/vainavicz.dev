@@ -6,8 +6,8 @@ export type {
     IFormatOptions,
     IInputFormatter,
     IValueConverter,
-    IconColor,
-    InputAutocomplete,
-    InputFontWeight,
-    InputType
+    FIconColor,
+    FInputAutocomplete,
+    FInputFontWeight,
+    FInputType
 } from "./field-input";
