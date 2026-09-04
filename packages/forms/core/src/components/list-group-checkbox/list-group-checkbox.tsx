@@ -8,8 +8,7 @@ interface IFListGroupCheckboxProps {
     readonly disabled?: boolean;
     readonly indeterminate?: boolean;
     readonly label?: string;
-    readonly value?: string;
-    
+
     onChange?: (checked: boolean) => void;
 }
 
@@ -17,7 +16,6 @@ export default function FListGroupCheckbox({
     id,
     disabled = false,
     label,
-    value,
     checked = false,
     indeterminate = false,
     children,
@@ -25,7 +23,7 @@ export default function FListGroupCheckbox({
 }: React.PropsWithChildren<IFListGroupCheckboxProps>): React.JSX.Element {
     return (
         <FListGroupItem id={id} disabled={disabled} href="#" preventDefault onClick={() => onChange?.(!checked)}>
-            <FFieldCheckbox className="list-group-checkbox" label={label} checked={checked} indeterminate={indeterminate} value={value} onChange={onChange}>
+            <FFieldCheckbox label={label} checked={checked} indeterminate={indeterminate} onChange={onChange}>
                 {children}
             </FFieldCheckbox>
         </FListGroupItem>
