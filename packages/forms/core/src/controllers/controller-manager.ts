@@ -68,8 +68,6 @@ export class ControllerManager implements IControllerManager {
         // edits; only a genuinely different form resets the controllers, leaving repeat renders a no-op
         if (existing && existing.form.id !== form.id) {
             this.disposeController(ControllerKey.form);
-
-            // the rules controller's violations belong to the form that was replaced
             this.disposeController(ControllerKey.rules);
         }
 

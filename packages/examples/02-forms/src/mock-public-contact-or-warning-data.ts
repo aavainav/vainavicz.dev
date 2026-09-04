@@ -2,7 +2,7 @@ import { IPublicContactOrWarningData } from "@forms/public-contact-or-warning";
 
 /**
  * Mock records for exercising `PublicContactOrWarningFormModel.populate()` and `extract()` through the report
- * viewer's data provider. Keyed by the `?record=` query param recognized by `ExampleDataModule`.
+ * viewer's data reader. Keyed by the `?record=` query param recognized by `ExampleDataModule`.
  *
  * The `full` record covers every section, so it shows the nature-of-contact, primary-reason and searches
  * checkboxes populating - the parts of the form the old cross-form citation shape had no way to reach. The

@@ -17,6 +17,12 @@ export type FormModelConstructor<TForm extends FormModel> = new () => TForm;
 export type FormStatus = "canceled" | "draft" | "rejected" | "inProgress" | "issued" | "voided";
 export type FormType = "crash" | "citation" | "tow" | "none";
 
+/** Identifies a form registered with the form catalog. A missing version resolves to the latest. */
+export interface IFormIdentity {
+    readonly name: string;
+    readonly version?: string;
+}
+
 /** Defines the model properties of a form. */
 export interface IForm {
     readonly name: string;

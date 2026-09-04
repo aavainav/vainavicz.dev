@@ -13,9 +13,10 @@ interface IReportViewerLoaderResult {
 
 /** Defines the report viewer loader. This is used to load report data, if any, before mounting the report viewer. */
 export default function ReportViewerLoader(): React.JSX.Element {
-    const reportViewerService = useService<IReportViewerService>(IReportViewerService);
-    const params = useParams();
+     const params = useParams();
     const [searchParams] = useSearchParams();
+
+    const reportViewerService = useService<IReportViewerService>(IReportViewerService);
 
     return (
         <FAsyncLoader<IReportViewerLoaderResult> op={async () => {

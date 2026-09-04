@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { IFormCatalogItem, IFormCatalogService, IFormComponentProps } from "@forms/catalog";
-import { IForm, FormFactory, FormModel } from "@forms/core";
+import { IForm, IFormIdentity, IFormMapper, FormFactory, FormModel } from "@forms/core";
 import { createService, Singleton } from "@shrub/core";
 
 import { IReportViewerData, IReportViewerOptions } from "../options";
@@ -11,17 +11,14 @@ type Mutable<T> = { -readonly [P in keyof T]: T[P] };
 export const IReportViewerService = createService<IReportViewerService>("forms-report-viewer-service");
 export const IReportViewerRegistrationService = createService<IReportViewerRegistrationService>("forms-report-viewer-registration-service");
 
-/** Defines the route/request context a form was loaded under (e.g. matched route params and the current query string), so a data provider can resolve a specific record. */
+/** Defines the route/request context a form was loaded under (e.g. matched route params and the current query string), so a data reader can resolve a specific record. */
 export interface IFormDataContext {
     readonly params: Readonly<Record<string, string | undefined>>;
     readonly searchParams: URLSearchParams;
 }
 
-/** Identifies a specific catalog form to load, for hosts that are already bound to one form rather than resolving it from the loaded data. */
-export interface IFormReportIdentity {
-    readonly name?: string;
-    readonly version?: string;
-}
+/** Identifies a specific catalog form to load, for hosts that are already bound to one form rather than resolving it from the loaded data. Every part is optional, since an omitted one falls back to the loaded data. */
+export type IFormReportIdentity = Partial<IFormIdentity>;
 
 /** Describes a form resolved from the form catalog and ready to render. */
 export interface IInitialForm {
@@ -35,22 +32,32 @@ export interface IInitialForm {
     readonly Component: ComponentType<IFormComponentProps>;
 }
 
-/** Defines a host-supplied source of report data. Implementations are responsible for fetching from whatever source(s) they need and mapping the result into the shape the target form expects. */
-export interface IFormDataProvider {
+/**
+ * Defines the read half of the host data boundary: a host-supplied source of report data. Implementations are responsible
+ * for fetching from whatever source(s) they need and mapping the result into the shape the target form expects.
+ * The write half is IFormDataWriter.
+ */
+export interface IFormDataReader {
     getData(context: IFormDataContext): Promise<IReportViewerData | undefined>;
 }
 
-/** Defines a host-supplied destination for report data. Implementations own persistence and any mapping back into the host's own record shape; the report viewer only hands the data over. */
-export interface IFormDataSink {
+/**
+ * Defines the write half of the host data boundary: a host-supplied destination for report data. Implementations own
+ * persistence and any mapping back into the host's own record shape; the report viewer only hands the data over.
+ * The read half is IFormDataReader.
+ */
+export interface IFormDataWriter {
     saveData(data: IReportViewerData, context: IFormDataContext): Promise<void>;
 }
 
 export interface IReportViewerService {
     /** Gets whether forms should render read-only by default, from the module options/settings. */
     readonly isReadOnly: boolean;
+    /** Gets whether the form with the given identity can be saved, which it can once a mapper is registered to extract its data. */
+    canSaveForm: (identity: IFormIdentity) => boolean;
     /** Gets the forms registered with this report viewer. */
     getForms: () => Promise<Array<IFormRegistration>>;
-    /** Gets the report data to load for the given context, from the registered data provider if one exists, otherwise falling back to the static data supplied via module options/settings. */
+    /** Gets the report data to load for the given context, from the registered data reader if one exists, otherwise falling back to the static data supplied via module options/settings. */
     getData: (context: IFormDataContext) => Promise<IReportViewerData | undefined>;
     /** Loads the catalog form matching `identity` (or, when omitted, the given data's `name`/`version`) and populates it with that data. */
     loadForm: (data: IReportViewerData | undefined, identity?: IFormReportIdentity) => Promise<IInitialForm | undefined>;
@@ -60,8 +67,8 @@ export interface IReportViewerService {
      */
     loadFormReport: (context: IFormDataContext, identity?: IFormReportIdentity) => Promise<IInitialForm | undefined>;
     /**
-     * Extracts report data from the given form and hands it to the registered data sink, if one exists. The data
-     * is returned whether or not a sink consumed it, so a host that persists the data itself can use this too.
+     * Extracts report data from the given form and hands it to the registered data writer, if one exists. The data
+     * is returned whether or not a writer consumed it, so a host that persists the data itself can use this too.
      */
     saveForm: (form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext) => Promise<IReportViewerData>;
 }
@@ -75,17 +82,23 @@ export interface IFormRegistration extends IForm {
 /** Defines a service for registering forms with the report viewer. */
 export interface IReportViewerRegistrationService {
     registerForm: (registration: IFormRegistration) => void;
-    /** Registers the provider responsible for supplying report data to load. Only one provider may be registered. */
-    registerDataProvider: (provider: IFormDataProvider) => void;
-    /** Registers the sink responsible for persisting saved report data. Only one sink may be registered. */
-    registerDataSink: (sink: IFormDataSink) => void;
+    /** Registers the reader responsible for supplying report data to load. Only one reader may be registered. */
+    registerDataReader: (reader: IFormDataReader) => void;
+    /** Registers the writer responsible for persisting saved report data. Only one writer may be registered. */
+    registerDataWriter: (writer: IFormDataWriter) => void;
+    /**
+     * Registers the mapper that translates between the identified catalog form and the data contract it publishes.
+     * Only one mapper may be registered per identity, and a form without one simply neither populates nor saves.
+     */
+    registerMapper: <TForm extends FormModel, TData extends object>(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>) => void;
 }
 
 @Singleton
 export class ReportViewerService implements IReportViewerService, IReportViewerRegistrationService {
     private readonly _forms: Map<string, IFormRegistration> = new Map<string, IFormRegistration>();
-    private readonly _dataProvider?: IFormDataProvider;
-    private readonly _dataSink?: IFormDataSink;
+    private readonly _mappers: Map<string, IFormMapper<FormModel, IReportViewerData>> = new Map<string, IFormMapper<FormModel, IReportViewerData>>();
+    private readonly _dataReader?: IFormDataReader;
+    private readonly _dataWriter?: IFormDataWriter;
 
     constructor(
         @IFormCatalogService private readonly formCatalogService: IFormCatalogService,
@@ -101,12 +114,16 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
         return this.options.isReadOnly ?? false;
     }
 
+    canSaveForm(identity: IFormIdentity): boolean {
+        return !!this.getMapper(identity);
+    }
+
     async getForms(): Promise<Array<IFormRegistration>> {
         return this.forms;
     }
 
     async getData(context: IFormDataContext): Promise<IReportViewerData | undefined> {
-        return this._dataProvider ? await this._dataProvider.getData(context) : this.options.data;
+        return this._dataReader ? await this._dataReader.getData(context) : this.options.data;
     }
 
     async loadForm(data: IReportViewerData | undefined, identity?: IFormReportIdentity): Promise<IInitialForm | undefined> {
@@ -115,13 +132,17 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
             return undefined;
         }
     
-        const catalogItem = await this.formCatalogService.get(name, identity?.version ?? data?.version);
+        const catalogItem = await this.formCatalogService.get({ name, version: identity?.version ?? data?.version });
         const Component = await catalogItem.component();
         const formFactory = new catalogItem.formFactory();
         let form = await formFactory.createForm().initialize();
-    
-        if (data && catalogItem.populate) {
-            form = await catalogItem.populate(form, data);
+
+        // the mapper is resolved from the catalog item rather than the requested identity, which may have named no
+        // version and so been answered with the latest
+        const mapper = this.getMapper(catalogItem);
+
+        if (data && mapper) {
+            form = mapper.populate(form, data);
         }
 
         return { catalogItem, form, formFactory, Component };
@@ -133,7 +154,8 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
     }
 
     async saveForm(form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext): Promise<IReportViewerData> {
-        const values = catalogItem.extract ? await catalogItem.extract(form) : {};
+        const mapper = this.getMapper(catalogItem);
+        const values = mapper ? mapper.extract(form) : {};
 
         // a form model never assigns its own name/version, so the identity is stamped from the catalog item the
         // form was resolved under; without it, saved data could not be resolved back to a form by loadForm.
@@ -146,7 +168,7 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
             version: catalogItem.version
         };
 
-        await this._dataSink?.saveData(data, context);
+        await this._dataWriter?.saveData(data, context);
 
         return data;
     }
@@ -160,19 +182,48 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
         this._forms.set(registration.name, registration);
     }
 
-    registerDataProvider(provider: IFormDataProvider): void {
-        if (this._dataProvider) {
-            throw new Error("A data provider has already been registered with the report viewer.");
+    registerDataReader(reader: IFormDataReader): void {
+        if (this._dataReader) {
+            throw new Error("A data reader has already been registered with the report viewer.");
         }
 
-        (<Mutable<IFormDataProvider | undefined>>this._dataProvider) = provider;
+        (<Mutable<IFormDataReader | undefined>>this._dataReader) = reader;
     }
 
-    registerDataSink(sink: IFormDataSink): void {
-        if (this._dataSink) {
-            throw new Error("A data sink has already been registered with the report viewer.");
+    registerDataWriter(writer: IFormDataWriter): void {
+        if (this._dataWriter) {
+            throw new Error("A data writer has already been registered with the report viewer.");
         }
 
-        (<Mutable<IFormDataSink | undefined>>this._dataSink) = sink;
+        (<Mutable<IFormDataWriter | undefined>>this._dataWriter) = writer;
     }
+
+    registerMapper<TForm extends FormModel, TData extends object>(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>): void {
+        // a mapper is always looked up against a resolved catalog item, which names a concrete version, so a mapper
+        // registered without one could never be matched; that would surface as a form that silently refuses to
+        // populate or save rather than as an error here.
+        if (!identity.version) {
+            throw new Error(`A mapper must be registered with the version of the form it maps, but the mapper for ${identity.name} named none.`);
+        }
+
+        const key = getMapperKey(identity);
+
+        if (this._mappers.has(key)) {
+            throw new Error(`A mapper for the form with the name of ${identity.name} and version ${identity.version} has already been registered with the report viewer.`);
+        }
+
+        // each form publishes its own contract, so the registry can only hold them erased; this is the one place the
+        // concrete pair is widened, which keeps the cast off every form module's registration.
+        this._mappers.set(key, <IFormMapper<FormModel, IReportViewerData>><unknown>mapper);
+    }
+
+    /** Gets the mapper registered for the given form, if one was registered. */
+    private getMapper(identity: IFormIdentity): IFormMapper<FormModel, IReportViewerData> | undefined {
+        return this._mappers.get(getMapperKey(identity));
+    }
+}
+
+/** Keys a mapper by the form it belongs to. Registration rejects an identity without a version, so both sides of the lookup name a concrete one. */
+function getMapperKey({ name, version }: IFormIdentity): string {
+    return `${name}@${version}`;
 }

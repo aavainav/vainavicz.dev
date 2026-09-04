@@ -1,12 +1,13 @@
 import { ReactRouterModule } from "@common/react-router";
 import { FormCatalogModule } from "@forms/catalog";
+import { IFormIdentity, IFormMapper, FormModel } from "@forms/core";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration, SingletonServiceFactory } from "@shrub/core";
 
 import { IReportViewerOptions } from "./options";
 import {
     IAlertService,
-    IFormDataProvider,
-    IFormDataSink,
+    IFormDataReader,
+    IFormDataWriter,
     IModalService,
     INavigationRegistrationService,
     INavigationService,
@@ -23,10 +24,12 @@ export const IReportViewerConfiguration = createConfig<IReportViewerConfiguratio
 export interface IReportViewerConfiguration {
     /** Registers a route with the report viewer. */
     registerRoute: (name: string, route: IReportViewerRoute) => void;
-    /** Registers the provider responsible for supplying report data to load, from whatever source(s) the host app defines. */
-    registerDataProvider: (provider: IFormDataProvider) => void;
-    /** Registers the sink responsible for persisting saved report data, to whatever destination the host app defines. */
-    registerDataSink: (sink: IFormDataSink) => void;
+    /** Registers the reader responsible for supplying report data to load, from whatever source(s) the host app defines. */
+    registerDataReader: (reader: IFormDataReader) => void;
+    /** Registers the writer responsible for persisting saved report data, to whatever destination the host app defines. */
+    registerDataWriter: (writer: IFormDataWriter) => void;
+    /** Registers the mapper that translates between the identified catalog form and the data contract it publishes. */
+    registerMapper: <TForm extends FormModel, TData extends object>(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>) => void;
 }
 
 /** Defines the report viewer module. This module handles displaying and interacting with reports. */
@@ -41,8 +44,9 @@ export class ReportViewerModule implements IModule {
         init.settings.bindToOptions<IReportViewerOptions>(IReportViewerOptions);
         init.config(IReportViewerConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
-            registerDataProvider: provider => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataProvider(provider),
-            registerDataSink: sink => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataSink(sink),
+            registerDataReader: reader => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataReader(reader),
+            registerDataWriter: writer => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataWriter(writer),
+            registerMapper: (identity, mapper) => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerMapper(identity, mapper),
         }));
     }
 

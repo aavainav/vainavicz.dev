@@ -38,7 +38,7 @@ export class ExampleDataModule implements IModule {
     async configure({ config }: IModuleConfigurator): Promise<void> {
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
 
-        reportViewer.registerDataProvider({
+        reportViewer.registerDataReader({
             getData: async context => {
                 if (context.searchParams.has("reset")) {
                     sessionStorage.removeItem(getStorageKey());
@@ -48,7 +48,7 @@ export class ExampleDataModule implements IModule {
             }
         });
 
-        reportViewer.registerDataSink({
+        reportViewer.registerDataWriter({
             saveData: async data => sessionStorage.setItem(getStorageKey(), JSON.stringify(data))
         });
     }

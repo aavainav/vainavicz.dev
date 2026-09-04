@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { createService, Singleton } from "@shrub/core";
-import { IControllerManager, IReportViewerData, FormFactoryConstructor, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
+import { IControllerManager, IFormIdentity, FormFactoryConstructor, FormModel, FormModelConstructor, Schema, SchemaConstructor } from "@forms/core";
 
 export const IFormCatalogService = createService<IFormCatalogService>("forms-catalog-service");
 export const IFormCatalogRegistrationService = createService<IFormCatalogRegistrationService>("forms-catalog-registration-service");
@@ -28,25 +28,13 @@ export interface IFormCatalogItem<TForm extends FormModel = FormModel, TSchema e
 
     /** The main form component to render the form in the ui. */
     readonly component: () => Promise<ComponentType<IFormComponentProps>>;
-
-    /**
-     * Optionally extracts the form's current values into the data contract the form publishes, so a host can
-     * persist them. Only the fields the form owns are produced; merging them into a wider record is the host's
-     * responsibility. The catalog itself never persists anything.
-     *
-     * Each form publishes its own contract, so `object` is the only shape they share here; the concrete contract
-     * is named by the form's own `extract` method and exported from its package for a host to map against.
-     */
-    readonly extract?: (form: TForm) => object | Promise<object>;
-    /** Optionally populates a newly created form instance with report data resolved by the report viewer. */
-    readonly populate?: (form: TForm, data: IReportViewerData) => TForm | Promise<TForm>;
 }
 
 /** Defines a service for resolving forms registered with the form catalog. */
 export interface IFormCatalogService {
     readonly catalogItems: ReadonlyMap<string, ReadonlyMap<string, IFormCatalogItem>>;
-    /** Gets the catalog item for the specified name, returning its latest version if a version is not specified. */
-    get(name: string, version?: string): Promise<IFormCatalogItem>;
+    /** Gets the catalog item matching the given identity, returning its latest version if the identity does not specify one. */
+    get(identity: IFormIdentity): Promise<IFormCatalogItem>;
     /** Gets the latest version of every registered catalog item, keyed by name. */
     getLatestVersions(): Promise<Map<string, IFormCatalogItem>>;
 }
@@ -78,7 +66,7 @@ export class FormCatalogService implements IFormCatalogService, IFormCatalogRegi
         versionMap.set(catalogItem.version, catalogItem as unknown as IFormCatalogItem);
     }
 
-    async get(name: string, version?: string): Promise<IFormCatalogItem> {
+    async get({ name, version }: IFormIdentity): Promise<IFormCatalogItem> {
         const versionMap = this.getVersionMap(name);
 
         if (version) {

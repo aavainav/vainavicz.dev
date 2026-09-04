@@ -3,7 +3,7 @@ import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-vi
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { PublicContactOrWarningFormFactory } from "./form-factory";
-import { IPublicContactOrWarningData, PublicContactOrWarningMapper } from "./mapping";
+import { PublicContactOrWarningMapper } from "./mapping";
 import { PublicContactOrWarningFormModel } from "./models/public-contact-or-warning-form";
 import { PublicContactOrWarningFormSchema } from "./models/public-contact-or-warning-form-schema";
 import { IPublicContactOrWarningOptions } from "./options";
@@ -34,9 +34,12 @@ export class PublicContactOrWarningModule implements IModule {
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
         reportViewer.registerRoute("report-viewer", { path: "sc/432", lazy: (() => import("./components").then(module => ({ Component: module.PublicContactOrWarningFormLoader }))) });
 
+        // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
+        // mapping its own data into that contract before handing it to the report viewer.
+        reportViewer.registerMapper({ name, version }, new PublicContactOrWarningMapper());
+
         new PublicContactOrWarningFormSchema();
 
-        const mapper = new PublicContactOrWarningMapper();
         const catalog = config.get<IFormCatalogConfiguration>(IFormCatalogConfiguration);
         catalog.registerCatalogItem({
             name,
@@ -45,11 +48,7 @@ export class PublicContactOrWarningModule implements IModule {
             ctor: PublicContactOrWarningFormModel,
             schema: PublicContactOrWarningFormSchema,
             formFactory: PublicContactOrWarningFormFactory,
-            component: () => import("./components").then(module => module.PublicContactOrWarningForm),
-            // the report data is an erased record, so it is asserted to this form's contract here; a host is
-            // responsible for mapping its own data into that contract before handing it to the report viewer.
-            extract: form => mapper.extract(form),
-            populate: (form, data) => mapper.populate(form, data as IPublicContactOrWarningData)
+            component: () => import("./components").then(module => module.PublicContactOrWarningForm)
         });
     }
 }

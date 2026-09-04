@@ -19,14 +19,9 @@ interface IReportViewerFormProps {
 export function ReportViewerForm({ controllers, initialForm, isReadOnly, showOptions }: IReportViewerFormProps): React.JSX.Element {
     const modalService = useService<IModalService>(IModalService);
 
-    // the manager is keyed on the loaded form rather than the form model, which the form controller now owns and
-    // replaces on every edit. it holds only in-memory state, so it is left to be collected when this unmounts rather
-    // than disposed from an effect cleanup, which strict mode would run while this memo survives.
     const ownedControllers = useMemo(() => controllers ? undefined : new ControllerManager(), [controllers, initialForm]);
     const formControllers = controllers ?? ownedControllers!;
 
-    // read-only is applied before the form is loaded so it is the form's initial state rather than a first edit;
-    // setReadOnly preserves the form's id, so this does not read as a different form to the controller
     const initialState = useMemo(() => isReadOnly ? initialForm.form.setReadOnly() : initialForm.form, [initialForm, isReadOnly]);
 
     const controller = useFormController(formControllers, initialState);
@@ -40,9 +35,6 @@ export function ReportViewerForm({ controllers, initialForm, isReadOnly, showOpt
 
     useEffect(() => {
         controller.setConfirmDeletePage(confirmDeletePage);
-
-        // only the policy is cleared, which this effect re-establishes when strict mode remounts it; the controller
-        // itself is not disposed, since the memo above would not create another one
         return () => controller.setConfirmDeletePage(undefined);
     }, [controller, confirmDeletePage]);
 

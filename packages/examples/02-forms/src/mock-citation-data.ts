@@ -1,7 +1,7 @@
 import { IS438Data } from "@forms/s438";
 
 /**
- * Mock records for exercising `S438Mapper.populate()` and `extract()` through the report viewer's data provider.
+ * Mock records for exercising `S438Mapper.populate()` and `extract()` through the report viewer's data reader.
  * Keyed by the `?citation=` query param recognized by `ExampleDataModule`.
  *
  * The `full` record covers every section of the front page, so it shows the court, violation location and
