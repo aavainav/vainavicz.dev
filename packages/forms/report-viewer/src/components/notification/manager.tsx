@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
-import { FAlert } from "@forms/core";
-
-import { useDisposables } from "@common/ui/dist/utils/disposable";
+import { useDisposables, FNotification } from "@forms/core";
 
 import { INotificationService, IReportViewerNotification } from "../../services/notification";
 
@@ -34,19 +32,21 @@ export default function NotificationManager(): React.JSX.Element | null {
         }));
     }, [notificationService]);
 
-    const removeNotification = (id: number) => {
+    const removeNotification = (id: number): void => {
         setNotifications(prev => prev.filter(notification => notification.id !== id));
     };
 
     return (
-        <div className="alert-container report-viewer-notification-container position-fixed p-3 bottom-0 end-0">
+        <div className="notification-container report-viewer-notification-container">
             {notifications.map(notification => (
-                <FAlert
+                <FNotification
+                    dismissible={true}
                     key={notification.id}
-                    message={notification.message}
                     type={notification.type}
                     onClose={() => removeNotification(notification.id)}
-                />
+                >
+                    {notification.message}
+                </FNotification>
             ))}
         </div>
     );

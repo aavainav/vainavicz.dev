@@ -100,7 +100,7 @@ export default function FFieldSelect({
 
     const [isOpen, setIsOpen] = useState(false);
     const [hasOpened, setHasOpened] = useState(false);
-    const [loadedOptions, setLoadedOptions] = useState<IOptionValue[]>([]);
+    const [loadedOptions, setLoadedOptions] = useState<Array<IOptionValue>>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
 

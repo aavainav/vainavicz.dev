@@ -1,5 +1,4 @@
 export { FAccordion } from "./components/accordion";
-export { FAlert } from "./components/alert";
 export { FAsyncLoader } from "./components/async-loader";
 export { FBorder } from "./components/border";
 export { FButton } from "./components/button";
@@ -19,6 +18,7 @@ export { FListGroupCheckbox } from "./components/list-group-checkbox";
 export { FListGroupItem } from "./components/list-group-item";
 export { FLoadingIndicator } from "./components/loading-indicator";
 export { FModal } from "./components/modal";
+export { FNotification } from "./components/notification";
 
 export { FPage } from "./components/page";
 export { FPageCollection } from "./components/page-collection";
@@ -136,8 +136,10 @@ export { RuleContext } from "./models/validation/rule-context";
 export { RuleViolationSeverity } from "./models/validation/rule-violation";
 export type { IRulesController } from "./models/validation/rules-controller";
 export { RulesController } from "./models/validation/rules-controller";
+
 export { CompositeCondition } from "./models/validation/conditions/composite-condition";
 export { ComparisonOperator, FieldValueCondition } from "./models/validation/conditions/field-value-condition";
+
 export { AlphanumericFieldRule } from "./models/validation/rules/alphanumeric-field-rule";
 export { CompositeRule } from "./models/validation/rules/composite-rule";
 export { DateRangeFieldRule } from "./models/validation/rules/date-range-field-rule";
@@ -146,3 +148,5 @@ export { NumberRangeFieldRule } from "./models/validation/rules/number-range-fie
 export { PatternFieldRule } from "./models/validation/rules/pattern-field-rule";
 export { RequiredFieldRule } from "./models/validation/rules/required-field-rule";
 export { RequiredSelectionRule } from "./models/validation/rules/required-selection-rule";
+
+export * from "./utils";
