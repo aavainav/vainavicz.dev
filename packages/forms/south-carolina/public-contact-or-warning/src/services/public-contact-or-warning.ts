@@ -1,8 +1,9 @@
 import { Dropzone, IOptionValue, VehicleDropzoneFields } from "@forms/core";
-import { counties, loadVehicleMakes, loadVehicleModels, raceEthnicities, states } from "@forms/value-lists";
+import { IValueListService, ValueListId } from "@forms/value-lists";
 import { createService, Singleton } from "@shrub/core";
 
 import { RecordPageModel } from "../models/record-page/record-page";
+import { PublicContactOrWarningValueListId } from "../value-lists";
 
 export const IPublicContactOrWarningService = createService<IPublicContactOrWarningService>("forms-public-contact-or-warning-service");
 
@@ -10,9 +11,9 @@ export const IPublicContactOrWarningService = createService<IPublicContactOrWarn
  * Defines the service backing the public contact/warning record.
  *
  * Every value list the record's option fields draw on is reached through here rather than imported by the
- * component that renders it, so a host can register a service of its own to serve the lists from somewhere else.
- * The loaders are asynchronous even where the data is already in hand, so that seam does not change shape the
- * day a list starts coming from an API.
+ * component that renders it, so the components speak the record's language - counties, makes, models - while the
+ * lists themselves come from the value list registry, where a host can serve any of them from somewhere else by
+ * registering over its id.
  */
 export interface IPublicContactOrWarningService {
     /** Returns a new page with the dropped person data applied to the record's person section. */
@@ -39,15 +40,11 @@ export interface IPublicContactOrWarningService {
     resolveVehicleDropzone(dropzone: Dropzone): Promise<Dropzone>;
 }
 
-/** Finds the option whose description matches the given name, ignoring case and surrounding whitespace. */
-function findByDescription(options: Array<IOptionValue>, name: string): IOptionValue | undefined {
-    const match = name.trim().toLowerCase();
-
-    return match ? options.find(option => option.description.toLowerCase() === match) : undefined;
-}
-
 @Singleton
 export class PublicContactOrWarningService implements IPublicContactOrWarningService {
+    constructor(@IValueListService private readonly valueListService: IValueListService) {
+    }
+
     applyPersonDropzone(page: RecordPageModel, dropzone: Dropzone): RecordPageModel {
         const personSection = page.getPersonSection();
         const updatedSection = dropzone.applyTo(personSection, {
@@ -71,33 +68,27 @@ export class PublicContactOrWarningService implements IPublicContactOrWarningSer
     }
 
     async getCountyOptions(): Promise<Array<IOptionValue>> {
-        return counties;
+        return this.getOptions(PublicContactOrWarningValueListId.county);
     }
 
-    // the genders are the one list the record does not draw from the generated value lists; there are three of
-    // them and no code list to export
     async getGenderOptions(): Promise<Array<IOptionValue>> {
-        return [
-            { value: "M", description: "MALE" },
-            { value: "F", description: "FEMALE" },
-            { value: "U", description: "UNKNOWN" }
-        ];
+        return this.getOptions(PublicContactOrWarningValueListId.gender);
     }
 
     async getRaceOptions(): Promise<Array<IOptionValue>> {
-        return raceEthnicities;
+        return this.getOptions(PublicContactOrWarningValueListId.raceEthnicity);
     }
 
     async getStateOptions(): Promise<Array<IOptionValue>> {
-        return states;
+        return this.getOptions(ValueListId.state);
     }
 
     async getVehicleMakeOptions(): Promise<Array<IOptionValue>> {
-        return loadVehicleMakes();
+        return this.getOptions(ValueListId.vehicleMake);
     }
 
     async getVehicleModelOptions(makeCode: string): Promise<Array<IOptionValue>> {
-        return loadVehicleModels(makeCode);
+        return this.getOptions(ValueListId.vehicleModel, makeCode);
     }
 
     async resolveVehicleDropzone(dropzone: Dropzone): Promise<Dropzone> {
@@ -107,14 +98,29 @@ export class PublicContactOrWarningService implements IPublicContactOrWarningSer
 
         // the dropzone carries the names the drop arrived with and no codes; a name the lists do not recognize
         // is cleared rather than carried onto the form, since a make the record cannot resolve is worse than
-        // one the user picks themselves
-        const make = makeField && findByDescription(await this.getVehicleMakeOptions(), (<IOptionValue>makeField.getValue()).description);
-        const model = make && modelField && findByDescription(await this.getVehicleModelOptions(make.value), (<IOptionValue>modelField.getValue()).description);
+        // one the user picks themselves. The make is resolved first because a model's name only identifies a
+        // model underneath a make - there are more models than there are distinct model names.
+        const make = makeField && await this.valueListService.findByDescription(
+            ValueListId.vehicleMake,
+            (<IOptionValue>makeField.getValue()).description);
+
+        const model = make && modelField && await this.valueListService.findByDescription(
+            ValueListId.vehicleModel,
+            (<IOptionValue>modelField.getValue()).description,
+            make.value);
 
         return dropzone.setFields({
             ...fields,
             [VehicleDropzoneFields.make]: makeField?.setValue(make ?? { value: "", description: "" }),
             [VehicleDropzoneFields.model]: modelField?.setValue(model ?? { value: "", description: "" })
         });
+    }
+
+    /**
+     * Copies the registry's options before handing them out, so the list a select ends up holding is not the one
+     * the value list service is caching and cannot be mutated out from under the next form that asks for it.
+     */
+    private async getOptions(listId: string, parentValue?: string): Promise<Array<IOptionValue>> {
+        return [...await this.valueListService.getOptions(listId, parentValue)];
     }
 }

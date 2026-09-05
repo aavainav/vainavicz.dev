@@ -1,9 +1,10 @@
 import React, { useCallback } from "react";
 import { useService } from "@common/react";
 import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
+import { ValueListId } from "@forms/value-lists";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
-import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
+import { IPublicContactOrWarningService } from "../../services";
 
 interface IPersonSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -60,7 +61,7 @@ export const PersonSection = ({ binding, valueListController }: IPersonSectionPr
                 <FFieldControl width={118} label={licensedState.label} labelFor={licensedState.id} borderEdges={["top"]}>
                     <FFieldSelect
                         id={licensedState.id}
-                        cacheKey={ValueListCacheKey.state}
+                        cacheKey={ValueListId.state}
                         controller={valueListController}
                         disabled={!licensedState.getIsEnabled()}
                         format="valueOnly"

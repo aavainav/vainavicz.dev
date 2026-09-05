@@ -3,7 +3,8 @@ import { useService } from "@common/react";
 import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { StopSectionModel } from "../../models/record-page/stop-section";
-import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
+import { IPublicContactOrWarningService } from "../../services";
+import { PublicContactOrWarningValueListId } from "../../value-lists";
 
 interface IStopSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -30,7 +31,7 @@ export const StopSection = ({ binding, valueListController }: IStopSectionProps)
                 <FFieldControl width={75} label={county.label} labelFor={county.id} borderEdges={["top", "bottom"]}>
                     <FFieldSelect
                         id={county.id}
-                        cacheKey={ValueListCacheKey.county}
+                        cacheKey={PublicContactOrWarningValueListId.county}
                         controller={valueListController}
                         disabled={!county.getIsEnabled()}
                         format="descriptionOnly"

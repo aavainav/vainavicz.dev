@@ -1,9 +1,10 @@
 import React, { useCallback } from "react";
 import { useService } from "@common/react";
-import { IOptionValue, ISectionBinding, IValueListController, FBorder, FFieldCheckbox, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
+import { IOptionValue, ISectionBinding, IValueListController, FBorder, FFieldCheckbox, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection, setOptionWithDependents } from "@forms/core";
+import { ValueListId } from "@forms/value-lists";
 
 import { VehicleSectionModel } from "../../models/record-page/vehicle-section";
-import { getVehicleModelCacheKey, IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
+import { IPublicContactOrWarningService } from "../../services";
 
 interface IVehicleSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -27,15 +28,18 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
     const loadStateOptions = useCallback(() => publicContactOrWarningService.getStateOptions(), [publicContactOrWarningService]);
     const loadMakeOptions = useCallback(() => publicContactOrWarningService.getVehicleMakeOptions(), [publicContactOrWarningService]);
 
-    // The model list is the one value list on this record that depends on another field, and the dependency lives
-    // here rather than in the schema: the chosen make's code goes into both the cache key and the loader, and the
-    // select reloads whenever either changes. That is all a parent/child list needs, so no field has to carry any
-    // notion of another field.
+    // The model list is the one value list on this record that hangs off another field, and the whole of that
+    // dependency is the `parentValue` handed to the model select below: the chosen make's code reaches the loader
+    // as its argument and goes into the select's cache key, so the loader is not rebuilt when the make changes
+    // and no field has to carry any notion of another field.
     const makeCode = make.getValue().value;
-    const modelCacheKey = getVehicleModelCacheKey(makeCode);
     const loadModelOptions = useCallback(
-        () => publicContactOrWarningService.getVehicleModelOptions(makeCode),
-        [publicContactOrWarningService, makeCode]);
+        (parentValue?: string) => publicContactOrWarningService.getVehicleModelOptions(parentValue ?? ""),
+        [publicContactOrWarningService]);
+
+    // changing the make clears the model in the same update, so the record is never momentarily holding a model
+    // belonging to a make it no longer has
+    const setMake = setOptionWithDependents(binding, section.make, [section.model]);
 
     return (
         <FSection>
@@ -52,7 +56,7 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                 <FFieldControl width={85} label={state.label} labelFor={state.id} borderEdges={["left", "top"]}>
                     <FFieldSelect
                         id={state.id}
-                        cacheKey={ValueListCacheKey.state}
+                        cacheKey={ValueListId.state}
                         controller={valueListController}
                         disabled={!state.getIsEnabled()}
                         format="valueOnly"
@@ -66,7 +70,7 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                 <FFieldControl width={150} label={make.label} labelFor={make.id} borderEdges={["left", "top"]}>
                     <FFieldSelect
                         id={make.id}
-                        cacheKey={ValueListCacheKey.vehicleMake}
+                        cacheKey={ValueListId.vehicleMake}
                         controller={valueListController}
                         disabled={!make.getIsEnabled()}
                         format="descriptionOnly"
@@ -74,21 +78,7 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                         options={loadMakeOptions}
                         searchable
                         value={make.getValue()}
-                        onChange={(value) => {
-                            const selected = value as IOptionValue;
-
-                            // both fields move in one update, so the form is never momentarily holding a model
-                            // belonging to a make it no longer has. The comparison is against the section handed
-                            // to the callback rather than the one captured during render, and re-picking the make
-                            // already chosen leaves the model alone.
-                            binding.update(current => {
-                                const updated = current.set(current.make, current.getMake().setValue(selected));
-
-                                return selected.value === current.getMake().getValue().value
-                                    ? updated
-                                    : updated.set(current.model, current.getModel().setDefaultValue());
-                            });
-                        }}
+                        onChange={(value) => setMake(value as IOptionValue)}
                     />
                 </FFieldControl>
                 <FFieldControl width={65} label={year.label} labelFor={year.id} borderEdges={["left", "top"]}>
@@ -115,7 +105,8 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                 <FFieldControl width={588} label={model.label} labelFor={model.id} borderEdges={["top"]}>
                     <FFieldSelect
                         id={model.id}
-                        cacheKey={modelCacheKey}
+                        cacheKey={ValueListId.vehicleModel}
+                        parentValue={makeCode}
                         controller={valueListController}
                         // a model only means anything underneath a make, so the field stays shut until one is
                         // chosen - which also keeps the model list from being fetched at all until then

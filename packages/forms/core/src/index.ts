@@ -115,6 +115,8 @@ export type { ConfirmPageDelete, IController, IControllerChangedEventArgs, ICont
 
 export { useForm, useFormController } from "./hooks";
 
+export { setOptionWithDependents } from "./utils/dependent-fields";
+
 export { schema as ImportablePersonSchema, validateImportablePerson } from "./models/import/importable-person";
 export { schema as ImportableVehicleSchema, validateImportableVehicle } from "./models/import/importable-vehicle";
 

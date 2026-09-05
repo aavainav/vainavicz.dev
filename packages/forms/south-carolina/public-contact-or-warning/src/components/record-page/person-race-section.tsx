@@ -3,7 +3,8 @@ import { useService } from "@common/react";
 import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { PersonSectionModel } from "../../models/record-page/person-section";
-import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
+import { IPublicContactOrWarningService } from "../../services";
+import { PublicContactOrWarningValueListId } from "../../value-lists";
 
 interface IPersonRaceSectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -30,7 +31,7 @@ export const PersonRaceSection = ({ binding, valueListController }: IPersonRaceS
                 <FFieldControl width={118} label={race.label} labelFor={race.id} borderEdges={["top"]}>
                     <FFieldSelect
                         id={race.id}
-                        cacheKey={ValueListCacheKey.race}
+                        cacheKey={PublicContactOrWarningValueListId.raceEthnicity}
                         controller={valueListController}
                         disabled={!race.getIsEnabled()}
                         format="valueOnly"
@@ -43,7 +44,7 @@ export const PersonRaceSection = ({ binding, valueListController }: IPersonRaceS
                 <FFieldControl width={85} label={gender.label} labelFor={gender.id} borderEdges={["left", "top"]}>
                     <FFieldSelect
                         id={gender.id}
-                        cacheKey={ValueListCacheKey.gender}
+                        cacheKey={PublicContactOrWarningValueListId.gender}
                         controller={valueListController}
                         disabled={!gender.getIsEnabled()}
                         format="valueOnly"

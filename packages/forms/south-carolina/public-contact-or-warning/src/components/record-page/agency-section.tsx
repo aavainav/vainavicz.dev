@@ -3,7 +3,8 @@ import { useService } from "@common/react";
 import { IOptionValue, ISectionBinding, IValueListController, FFieldControl, FFieldInput, FFieldSelect, FFormStackPanel, FSection } from "@forms/core";
 
 import { AgencySectionModel } from "../../models/record-page/agency-section";
-import { IPublicContactOrWarningService, ValueListCacheKey } from "../../services";
+import { IPublicContactOrWarningService } from "../../services";
+import { PublicContactOrWarningValueListId } from "../../value-lists";
 
 interface IAgencySectionProps {
     /** Binds this section to the form controller, supplying its current values and applying changes back to the form. */
@@ -52,7 +53,7 @@ export const AgencySection = ({ binding, valueListController }: IAgencySectionPr
                     <FFieldControl width={240} height={20} label={county.label} labelFor={county.id} border="hidden">
                         <FFieldSelect
                             id={county.id}
-                            cacheKey={ValueListCacheKey.county}
+                            cacheKey={PublicContactOrWarningValueListId.county}
                             controller={valueListController}
                             disabled={!county.getIsEnabled()}
                             format="descriptionOnly"

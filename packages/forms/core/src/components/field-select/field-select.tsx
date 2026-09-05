@@ -64,8 +64,16 @@ interface IFFieldSelectProps {
     readonly menuPlacement?: Placement;
     /** Whether more than one option can be selected at a time; when true, `value`/`onChange` deal in arrays. Default false. */
     readonly multiple?: boolean;
-    /** The selectable options, or a function that asynchronously loads them when the menu is opened. */
-    readonly options: IOptionValue[] | (() => Promise<IOptionValue[]>);
+    /** The selectable options, or a function that asynchronously loads them for `parentValue` when the menu is opened. */
+    readonly options: IOptionValue[] | ((parentValue?: string) => Promise<IOptionValue[]>);
+    /**
+     * The value of the parent option this select's list hangs off, for a list that depends on another field.
+     *
+     * It is folded into the cache key and handed to the loader, and those two things are the whole of a parent/child
+     * dependency: a different parent is a different key, which is what makes this select reload, and the loader is
+     * told which parent to load for without having to be rebuilt when it changes.
+     */
+    readonly parentValue?: string;
     /** Text shown when nothing is selected; default "Select...". */
     readonly placeholder?: string;
     /** Shows a search box to filter options by value/description; recommended for long option lists. Default false. */
@@ -89,6 +97,7 @@ export default function FFieldSelect({
     menuPlacement = "bottom-start",
     multiple = false,
     options,
+    parentValue,
     placeholder = "Select...",
     searchable = false,
     value,
@@ -109,6 +118,16 @@ export default function FFieldSelect({
     const popperRef = useRef<Instance | undefined>(undefined);
     const searchInputRef = useRef<IFieldInputComponent>(null);
 
+    // A list hanging off another field caches under a key carrying the parent's value, so each parent's options
+    // are cached separately and, more importantly, so that choosing a different parent changes the key this
+    // select is bound to.
+    //
+    // The separator is a pipe because a list id may carry a colon - they are namespaced by the form that owns
+    // them - and joining on a character an id can contain would let two different pairs collide on one key. A
+    // pipe cannot appear in either half: ids are hand-written and option values are asserted pipe-free where
+    // they are generated.
+    const resolvedCacheKey = cacheKey !== undefined && parentValue !== undefined ? `${cacheKey}|${parentValue}` : cacheKey;
+
     // the options are not loaded until the menu has been opened once, so a select backed by a large lazily
     // imported value list costs nothing on a form nobody opens it on. The toggle's text is read off `value`
     // rather than looked up here, so a field that already holds a selection still reads correctly beforehand.
@@ -124,9 +143,9 @@ export default function FFieldSelect({
 
         const loadOptions = Array.isArray(options)
             ? Promise.resolve(options)
-            : cacheKey && controller
-                ? controller.getOptions(cacheKey, options)
-                : options();
+            : resolvedCacheKey && controller
+                ? controller.getOptions(resolvedCacheKey, () => options(parentValue))
+                : options(parentValue);
 
         loadOptions.then(resolved => {
             if (isMounted) {
@@ -136,7 +155,7 @@ export default function FFieldSelect({
         });
 
         return () => { isMounted = false; };
-    }, [hasOpened, options, cacheKey, controller]);
+    }, [hasOpened, options, resolvedCacheKey, parentValue, controller]);
 
     const destroyPopper = useCallback((): void => {
         if (popperRef.current) {

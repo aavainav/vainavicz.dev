@@ -1,11 +1,9 @@
-export type { IValueListOption } from "./model";
+export { IValueListsConfiguration, ValueListsModule } from "./module";
+export { IValueListRegistrationService, IValueListService, ValueListService } from "./services";
+export { ValueList, toOptions } from "./models";
+export { standardValueLists, ValueListId } from "./value-lists";
 
-export { counties } from "./generated/counties";
-export { raceEthnicities } from "./generated/race-ethnicities";
-export { states } from "./generated/states";
+export type { IValueListDefinition, IChildValueListOption, IValueListOption, ValueListRow } from "./models";
 
-// The vehicle make and model data is far larger than every other list put together, and is reached only through
-// these loaders, which import it dynamically so it is fetched when a select first needs it rather than when the
-// form loads. Never re-export ./generated/vehicle-makes or ./generated/vehicle-models from here: a static export
-// folds the data straight back into whichever chunk this barrel lands in, and the split silently stops working.
-export { loadVehicleMakes, loadVehicleModels } from "./vehicles";
+// Nothing here reaches ./generated, and nothing should: each list is loaded through the dynamic import in its
+// definition in ./value-lists, which is where the reasoning behind that lives.
