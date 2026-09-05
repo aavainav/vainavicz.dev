@@ -17,6 +17,7 @@ export class PrimaryReasonSectionModel extends SectionModel implements IPrimaryR
     public readonly bolo: FieldDefinition<BooleanFieldModel> = this.schema.primaryReasonFields.primaryReasonBolo;
     public readonly trafficCollision: FieldDefinition<BooleanFieldModel> = this.schema.primaryReasonFields.primaryReasonTrafficCollision;
     public readonly suspiciousActivity: FieldDefinition<BooleanFieldModel> = this.schema.primaryReasonFields.primaryReasonSuspiciousActivity;
+    public readonly other: FieldDefinition<BooleanFieldModel> = this.schema.primaryReasonFields.primaryReasonOther;
     public readonly otherSpecify: FieldDefinition<StringFieldModel> = this.schema.primaryReasonFields.primaryReasonOtherSpecify;
 
     /** The mutually-exclusive boolean fields making up the "check only one" group (excludes the free-text field). */
@@ -26,7 +27,8 @@ export class PrimaryReasonSectionModel extends SectionModel implements IPrimaryR
         this.motoristAssistance,
         this.bolo,
         this.trafficCollision,
-        this.suspiciousActivity
+        this.suspiciousActivity,
+        this.other
     ];
 
     public getMovingViolation(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.movingViolation); }
@@ -35,6 +37,7 @@ export class PrimaryReasonSectionModel extends SectionModel implements IPrimaryR
     public getBolo(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.bolo); }
     public getTrafficCollision(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.trafficCollision); }
     public getSuspiciousActivity(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.suspiciousActivity); }
+    public getOther(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.other); }
     public getOtherSpecify(): StringFieldModel { return this.get<StringFieldModel>(this.otherSpecify); }
 
     /**

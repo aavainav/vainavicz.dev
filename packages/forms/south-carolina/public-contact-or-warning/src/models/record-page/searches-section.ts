@@ -25,6 +25,7 @@ export class SearchesSectionModel extends SectionModel implements ISearchesSecti
     public readonly incidentToArrest: FieldDefinition<BooleanFieldModel> = this.schema.searchesFields.searchesIncidentToArrest;
     public readonly inventoryVehicleTowed: FieldDefinition<BooleanFieldModel> = this.schema.searchesFields.searchesInventoryVehicleTowed;
     public readonly probableCause: FieldDefinition<BooleanFieldModel> = this.schema.searchesFields.searchesProbableCause;
+    public readonly basisOther: FieldDefinition<BooleanFieldModel> = this.schema.searchesFields.searchesBasisOther;
     public readonly basisOtherSpecify: FieldDefinition<StringFieldModel> = this.schema.searchesFields.searchesBasisOtherSpecify;
 
     private readonly consentRequestedFields: FieldDefinition<BooleanFieldModel>[] = [this.consentRequestedYes, this.consentRequestedNo];
@@ -44,6 +45,7 @@ export class SearchesSectionModel extends SectionModel implements ISearchesSecti
     public getIncidentToArrest(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.incidentToArrest); }
     public getInventoryVehicleTowed(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.inventoryVehicleTowed); }
     public getProbableCause(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.probableCause); }
+    public getBasisOther(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.basisOther); }
     public getBasisOtherSpecify(): StringFieldModel { return this.get<StringFieldModel>(this.basisOtherSpecify); }
 
     /** Selects Yes/No for "Consent Search Requested", unchecking the other option - true radio behavior. */

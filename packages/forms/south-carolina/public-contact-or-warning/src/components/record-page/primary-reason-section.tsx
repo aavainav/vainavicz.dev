@@ -17,6 +17,7 @@ export const PrimaryReasonSection = ({ binding }: IPrimaryReasonSectionProps): R
     const bolo = section.getBolo();
     const trafficCollision = section.getTrafficCollision();
     const suspiciousActivity = section.getSuspiciousActivity();
+    const other = section.getOther();
     const otherSpecify = section.getOtherSpecify();
 
     return (
@@ -47,15 +48,20 @@ export const PrimaryReasonSection = ({ binding }: IPrimaryReasonSectionProps): R
                     </div>
                 </div>
             </FFormStackPanel>
-            <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["bottom"]}>
-                <FFieldInput
-                    id={otherSpecify.id}
-                    disabled={!otherSpecify.getIsEnabled()}
-                    invalid={otherSpecify.getHasError()}
-                    value={otherSpecify.getValue()}
-                    onChange={(value) => binding.setValue(section.otherSpecify, value)}
-                />
-            </FFieldControl>
+            <FFormStackPanel height={22} direction="horizontal">
+                <FFieldCheckbox id={other.id} label={other.label} type="radio" checked={other.getValue() as boolean} disabled={!other.getIsEnabled()} invalid={other.getHasError()}
+                    onChange={() => binding.update((current) => current.selectReason(current.other))} />
+                    
+                 <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["bottom"]}>
+                    <FFieldInput
+                        id={otherSpecify.id}
+                        disabled={!otherSpecify.getIsEnabled() || other.getIsEmpty()}
+                        invalid={otherSpecify.getHasError()}
+                        value={otherSpecify.getValue()}
+                        onChange={(value) => binding.setValue(section.otherSpecify, value)}
+                    />
+                </FFieldControl>
+            </FFormStackPanel>
         </FSection>
     );
 };

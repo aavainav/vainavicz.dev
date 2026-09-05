@@ -231,6 +231,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         primaryReasonBolo: { label: "BOLO", ctor: BooleanFieldModel },
         primaryReasonTrafficCollision: { label: "Traffic Collision", ctor: BooleanFieldModel },
         primaryReasonSuspiciousActivity: { label: "Suspicious Activity", ctor: BooleanFieldModel },
+        primaryReasonOther: { label: "Other (Specify)", ctor: BooleanFieldModel },
         primaryReasonOtherSpecify: { label: "", ctor: StringFieldModel }
     });
 
@@ -248,6 +249,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         searchesIncidentToArrest: { label: "Incident to Arrest", ctor: BooleanFieldModel },
         searchesInventoryVehicleTowed: { label: "Inventory (Vehicle Towed)", ctor: BooleanFieldModel },
         searchesProbableCause: { label: "Probable Cause", ctor: BooleanFieldModel },
+        searchesBasisOther: { label: "Other (Specify)", ctor: BooleanFieldModel },
         searchesBasisOtherSpecify: { label: "", ctor: StringFieldModel }
     });
 

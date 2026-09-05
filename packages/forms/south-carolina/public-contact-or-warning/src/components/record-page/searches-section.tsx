@@ -25,6 +25,7 @@ export const SearchesSection = ({ binding }: ISearchesSectionProps): React.JSX.E
     const incidentToArrest = section.getIncidentToArrest();
     const inventoryVehicleTowed = section.getInventoryVehicleTowed();
     const probableCause = section.getProbableCause();
+    const basisOther = section.getBasisOther();
     const basisOtherSpecify = section.getBasisOtherSpecify();
 
     return (
@@ -74,15 +75,21 @@ export const SearchesSection = ({ binding }: ISearchesSectionProps): React.JSX.E
                 <FFieldCheckbox id={probableCause.id} label={probableCause.label} checked={probableCause.getValue() as boolean} disabled={!probableCause.getIsEnabled()} invalid={probableCause.getHasError()}
                     onChange={(checked) => binding.setValue(section.probableCause, checked)} />
             </div>
-            <FFieldControl label={basisOtherSpecify.label} labelFor={basisOtherSpecify.id} borderEdges={["bottom"]}>
-                <FFieldInput
-                    id={basisOtherSpecify.id}
-                    disabled={!basisOtherSpecify.getIsEnabled()}
-                    invalid={basisOtherSpecify.getHasError()}
-                    value={basisOtherSpecify.getValue()}
-                    onChange={(value) => binding.setValue(section.basisOtherSpecify, value)}
-                />
-            </FFieldControl>
+            <FFormStackPanel height={22} direction="horizontal">
+                <FFieldCheckbox id={basisOther.id} label={basisOther.label} checked={basisOther.getValue() as boolean} disabled={!basisOther.getIsEnabled()} invalid={basisOther.getHasError()}
+                    onChange={(checked) => binding.setValue(section.basisOther, checked)} />
+                    
+                <FFieldControl label={basisOtherSpecify.label} labelFor={basisOtherSpecify.id} borderEdges={["bottom"]}>
+                    <FFieldInput
+                        id={basisOtherSpecify.id}
+                        disabled={!basisOtherSpecify.getIsEnabled() || basisOther.getIsEmpty()}
+                        invalid={basisOtherSpecify.getHasError()}
+                        value={basisOtherSpecify.getValue()}
+                        onChange={(value) => binding.setValue(section.basisOtherSpecify, value)}
+                    />
+                </FFieldControl>
+            </FFormStackPanel>
+            
         </FSection>
     );
 };

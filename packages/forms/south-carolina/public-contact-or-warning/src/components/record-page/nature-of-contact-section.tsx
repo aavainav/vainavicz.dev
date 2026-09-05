@@ -94,7 +94,7 @@ export const NatureOfContactSection = ({ binding }: INatureOfContactSectionProps
                             <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["bottom"]}>
                                 <FFieldInput
                                     id={otherSpecify.id}
-                                    disabled={!otherSpecify.getIsEnabled()}
+                                    disabled={!otherSpecify.getIsEnabled() || other.getIsEmpty()}
                                     invalid={otherSpecify.getHasError()}
                                     value={otherSpecify.getValue()}
                                     onChange={(value) => binding.setValue(section.otherSpecify, value)}
