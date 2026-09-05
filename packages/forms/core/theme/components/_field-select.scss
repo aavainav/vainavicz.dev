@@ -1,4 +1,23 @@
+@use "sass:color";
 @use "../variables";
+
+.f-field-select {
+    .f-field-select__toggle {
+        border: 0;
+    }
+
+    .f-field-select__toggle:active {
+        box-shadow: 0 0 0 0.25rem color.change(variables.$primary, $alpha: 0.25) !important;
+    }
+
+    .f-field-select__toggle:focus {
+        box-shadow: 0 0 0 0.25rem color.change(variables.$primary, $alpha: 0.25) !important;
+    }
+
+    .form-control.is-invalid {
+        box-shadow: 0 0 0 0.25rem color.change(variables.$danger, $alpha: 0.25);
+    }
+}
 
 .f-field-select__dropdown-menu {
     .f-field-select__dropdown-item {
@@ -7,8 +26,6 @@
         padding: variables.$padding-xs variables.$padding-xl variables.$padding-xs variables.$padding-md;
     }
 
-    // the options scroll rather than the menu, so a long list leaves the search box and the count below it in
-    // place instead of pushing them out of reach, and the menu keeps a height popper can place against
     .f-field-select__options {
         max-height: 20rem;
         overflow-x: hidden;

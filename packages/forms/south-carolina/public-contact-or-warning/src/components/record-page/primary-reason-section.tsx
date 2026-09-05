@@ -47,7 +47,7 @@ export const PrimaryReasonSection = ({ binding }: IPrimaryReasonSectionProps): R
                     </div>
                 </div>
             </FFormStackPanel>
-            <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["left", "top", "right"]}>
+            <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["bottom"]}>
                 <FFieldInput
                     id={otherSpecify.id}
                     disabled={!otherSpecify.getIsEnabled()}

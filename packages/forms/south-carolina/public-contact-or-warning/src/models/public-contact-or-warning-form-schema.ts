@@ -220,7 +220,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         naturePedestrian: { label: "Pedestrian", ctor: BooleanFieldModel },
         natureImmigrationStop: { label: "Immigration Stop", ctor: BooleanFieldModel },
         natureOther: { label: "Other (Specify)", ctor: BooleanFieldModel },
-        natureOtherSpecify: { label: "Other - Specify", ctor: StringFieldModel }
+        natureOtherSpecify: { label: "", ctor: StringFieldModel }
     });
 
     readonly primaryReasonSection: SectionDefinition<PrimaryReasonSectionModel> = DefinitionFactory.section<PrimaryReasonSectionModel>("primary-reason-section", this.recordPage, PrimaryReasonSectionModel);
@@ -231,7 +231,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         primaryReasonBolo: { label: "BOLO", ctor: BooleanFieldModel },
         primaryReasonTrafficCollision: { label: "Traffic Collision", ctor: BooleanFieldModel },
         primaryReasonSuspiciousActivity: { label: "Suspicious Activity", ctor: BooleanFieldModel },
-        primaryReasonOtherSpecify: { label: "Other (Specify)", ctor: StringFieldModel }
+        primaryReasonOtherSpecify: { label: "", ctor: StringFieldModel }
     });
 
     readonly searchesSection: SectionDefinition<SearchesSectionModel> = DefinitionFactory.section<SearchesSectionModel>("searches-section", this.recordPage, SearchesSectionModel);
@@ -248,7 +248,7 @@ export class PublicContactOrWarningFormSchema extends Schema implements IPublicC
         searchesIncidentToArrest: { label: "Incident to Arrest", ctor: BooleanFieldModel },
         searchesInventoryVehicleTowed: { label: "Inventory (Vehicle Towed)", ctor: BooleanFieldModel },
         searchesProbableCause: { label: "Probable Cause", ctor: BooleanFieldModel },
-        searchesBasisOtherSpecify: { label: "Other (Specify)", ctor: StringFieldModel }
+        searchesBasisOtherSpecify: { label: "", ctor: StringFieldModel }
     });
 
     // declared last so that every field group above is initialized before the rules referencing them are built.

@@ -21,7 +21,7 @@ export const LatitudeLongitudeSection = ({ binding }: ILatitudeLongitudeSectionP
                     <FBorder width={100} height={22} borderEdges={["left", "top"]}>
                         <FLabel fontSize="6" textAlignment="center">LATITUDE</FLabel>
                     </FBorder>
-                    <FFieldControl width={107} height={22} label={latitude.label} labelFor={latitude.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl width={107} height={22} label={latitude.label} labelFor={latitude.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={latitude.id}
                             disabled={!latitude.getIsEnabled()}
@@ -35,7 +35,7 @@ export const LatitudeLongitudeSection = ({ binding }: ILatitudeLongitudeSectionP
                     <FBorder width={100} height={22} borderEdges={["left", "top"]}>
                         <FLabel fontSize="6" textAlignment="center">LONGITUDE</FLabel>
                     </FBorder>
-                    <FFieldControl width={107} height={22} label={longitude.label} labelFor={longitude.id} borderEdges={["left", "top", "right"]}>
+                    <FFieldControl width={107} height={22} label={longitude.label} labelFor={longitude.id} borderEdges={["left", "top"]}>
                         <FFieldInput
                             id={longitude.id}
                             disabled={!longitude.getIsEnabled()}

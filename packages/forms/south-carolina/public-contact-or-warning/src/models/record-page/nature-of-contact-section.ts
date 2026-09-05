@@ -7,7 +7,7 @@ export interface INatureOfContactSection extends ISection {
 export interface INatureOfContactSectionModel extends INatureOfContactSection {
 }
 
-/** Represents the model for the "Nature of Contact" section (check all that apply) of the public contact/warning record. */
+/** Represents the model for the "Nature of Contact" section (check only one) of the public contact/warning record. */
 export class NatureOfContactSectionModel extends SectionModel implements INatureOfContactSectionModel {
     private schema: PublicContactOrWarningFormSchema = FormModel.getSchema<PublicContactOrWarningFormSchema>(PublicContactOrWarningFormSchema);
 
@@ -34,6 +34,31 @@ export class NatureOfContactSectionModel extends SectionModel implements INature
     public readonly other: FieldDefinition<BooleanFieldModel> = this.schema.natureOfContactFields.natureOther;
     public readonly otherSpecify: FieldDefinition<StringFieldModel> = this.schema.natureOfContactFields.natureOtherSpecify;
 
+    /** The mutually-exclusive boolean fields making up the "check all that apply" group turned "check only one" (excludes the free-text field). */
+    private readonly exclusiveFields: FieldDefinition<BooleanFieldModel>[] = [
+        this.speeding,
+        this.contactOnly,
+        this.improperLaneUse,
+        this.failureToDimLights,
+        this.improperBacking,
+        this.improperLights,
+        this.improperTurn,
+        this.disregardingStopSign,
+        this.seatBeltViolation,
+        this.handsFreeViolation,
+        this.disregardingTrafficSignal,
+        this.followingTooClose,
+        this.changingLanesUnlawfully,
+        this.noRightOfWay,
+        this.defectiveEquipment,
+        this.improperPassing,
+        this.driversLicenseViolation,
+        this.vehicleLicenseViolation,
+        this.pedestrian,
+        this.immigrationStop,
+        this.other
+    ];
+
     public getSpeeding(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.speeding); }
     public getContactOnly(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.contactOnly); }
     public getImproperLaneUse(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.improperLaneUse); }
@@ -56,4 +81,15 @@ export class NatureOfContactSectionModel extends SectionModel implements INature
     public getImmigrationStop(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.immigrationStop); }
     public getOther(): BooleanFieldModel { return this.get<BooleanFieldModel>(this.other); }
     public getOtherSpecify(): StringFieldModel { return this.get<StringFieldModel>(this.otherSpecify); }
+
+    /**
+     * Selects the given nature of contact, unchecking every other option in the group in the same update so exactly
+     * one (or none) is ever checked - true radio behavior, since the underlying framework has no radio/enum field type.
+     */
+    public selectNature(selected: FieldDefinition<BooleanFieldModel>): this {
+        return this.exclusiveFields.reduce(
+            (section, fieldDefinition) => section.set(fieldDefinition, section.get<BooleanFieldModel>(fieldDefinition).setValue(fieldDefinition === selected)),
+            this as this
+        );
+    }
 }

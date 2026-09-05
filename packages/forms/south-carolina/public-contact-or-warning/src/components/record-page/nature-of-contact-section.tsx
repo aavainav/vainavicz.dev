@@ -8,7 +8,7 @@ interface INatureOfContactSectionProps {
     readonly binding: ISectionBinding<NatureOfContactSectionModel>;
 }
 
-/** Defines the "Nature of Contact" section (check all that apply) of the public contact/warning record. */
+/** Defines the "Nature of Contact" section (check only one) of the public contact/warning record. */
 export const NatureOfContactSection = ({ binding }: INatureOfContactSectionProps): React.JSX.Element => {
     const section = binding.get();
     const speeding = section.getSpeeding();
@@ -37,69 +37,73 @@ export const NatureOfContactSection = ({ binding }: INatureOfContactSectionProps
     return (
         <FSection>
             <div className="text-center">
-                <h6 className="fw-bold mt-4 mb-0">NATURE OF CONTACT</h6>
+                <h6 className="fw-bold mt-4 mb-0">NATURE OF CONTACT (CHECK ONLY ONE)</h6>
             </div>
             <FFormStackPanel direction="horizontal">
                 <div className="w-100">
                     <div className="p-2">
-                        <FFieldCheckbox id={speeding.id} label={speeding.label} checked={speeding.getValue() as boolean} disabled={!speeding.getIsEnabled()} invalid={speeding.getHasError()}
-                            onChange={(checked) => binding.setValue(section.speeding, checked)} />
-                        <FFieldCheckbox id={contactOnly.id} label={contactOnly.label} checked={contactOnly.getValue() as boolean} disabled={!contactOnly.getIsEnabled()} invalid={contactOnly.getHasError()}
-                            onChange={(checked) => binding.setValue(section.contactOnly, checked)} />
-                        <FFieldCheckbox id={improperLaneUse.id} label={improperLaneUse.label} checked={improperLaneUse.getValue() as boolean} disabled={!improperLaneUse.getIsEnabled()} invalid={improperLaneUse.getHasError()}
-                            onChange={(checked) => binding.setValue(section.improperLaneUse, checked)} />
-                        <FFieldCheckbox id={failureToDimLights.id} label={failureToDimLights.label} checked={failureToDimLights.getValue() as boolean} disabled={!failureToDimLights.getIsEnabled()} invalid={failureToDimLights.getHasError()}
-                            onChange={(checked) => binding.setValue(section.failureToDimLights, checked)} />
-                        <FFieldCheckbox id={improperBacking.id} label={improperBacking.label} checked={improperBacking.getValue() as boolean} disabled={!improperBacking.getIsEnabled()} invalid={improperBacking.getHasError()}
-                            onChange={(checked) => binding.setValue(section.improperBacking, checked)} />
-                        <FFieldCheckbox id={improperLights.id} label={improperLights.label} checked={improperLights.getValue() as boolean} disabled={!improperLights.getIsEnabled()} invalid={improperLights.getHasError()}
-                            onChange={(checked) => binding.setValue(section.improperLights, checked)} />
-                        <FFieldCheckbox id={improperTurn.id} label={improperTurn.label} checked={improperTurn.getValue() as boolean} disabled={!improperTurn.getIsEnabled()} invalid={improperTurn.getHasError()}
-                            onChange={(checked) => binding.setValue(section.improperTurn, checked)} />
-                        <FFieldCheckbox id={disregardingStopSign.id} label={disregardingStopSign.label} checked={disregardingStopSign.getValue() as boolean} disabled={!disregardingStopSign.getIsEnabled()} invalid={disregardingStopSign.getHasError()}
-                            onChange={(checked) => binding.setValue(section.disregardingStopSign, checked)} />
-                        <FFieldCheckbox id={seatBeltViolation.id} label={seatBeltViolation.label} checked={seatBeltViolation.getValue() as boolean} disabled={!seatBeltViolation.getIsEnabled()} invalid={seatBeltViolation.getHasError()}
-                            onChange={(checked) => binding.setValue(section.seatBeltViolation, checked)} />
-                        <FFieldCheckbox id={handsFreeViolation.id} label={handsFreeViolation.label} checked={handsFreeViolation.getValue() as boolean} disabled={!handsFreeViolation.getIsEnabled()} invalid={handsFreeViolation.getHasError()}
-                            onChange={(checked) => binding.setValue(section.handsFreeViolation, checked)} />
+                        <FFieldCheckbox id={speeding.id} label={speeding.label} type="radio" checked={speeding.getValue() as boolean} disabled={!speeding.getIsEnabled()} invalid={speeding.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.speeding))} />
+                        <FFieldCheckbox id={contactOnly.id} label={contactOnly.label} type="radio" checked={contactOnly.getValue() as boolean} disabled={!contactOnly.getIsEnabled()} invalid={contactOnly.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.contactOnly))} />
+                        <FFieldCheckbox id={improperLaneUse.id} label={improperLaneUse.label} type="radio" checked={improperLaneUse.getValue() as boolean} disabled={!improperLaneUse.getIsEnabled()} invalid={improperLaneUse.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.improperLaneUse))} />
+                        <FFieldCheckbox id={failureToDimLights.id} label={failureToDimLights.label} type="radio" checked={failureToDimLights.getValue() as boolean} disabled={!failureToDimLights.getIsEnabled()} invalid={failureToDimLights.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.failureToDimLights))} />
+                        <FFieldCheckbox id={improperBacking.id} label={improperBacking.label} type="radio" checked={improperBacking.getValue() as boolean} disabled={!improperBacking.getIsEnabled()} invalid={improperBacking.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.improperBacking))} />
+                        <FFieldCheckbox id={improperLights.id} label={improperLights.label} type="radio" checked={improperLights.getValue() as boolean} disabled={!improperLights.getIsEnabled()} invalid={improperLights.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.improperLights))} />
+                        <FFieldCheckbox id={improperTurn.id} label={improperTurn.label} type="radio" checked={improperTurn.getValue() as boolean} disabled={!improperTurn.getIsEnabled()} invalid={improperTurn.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.improperTurn))} />
+                        <FFieldCheckbox id={disregardingStopSign.id} label={disregardingStopSign.label} type="radio" checked={disregardingStopSign.getValue() as boolean} disabled={!disregardingStopSign.getIsEnabled()} invalid={disregardingStopSign.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.disregardingStopSign))} />
+                        <FFieldCheckbox id={seatBeltViolation.id} label={seatBeltViolation.label} type="radio" checked={seatBeltViolation.getValue() as boolean} disabled={!seatBeltViolation.getIsEnabled()} invalid={seatBeltViolation.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.seatBeltViolation))} />
+                        <FFieldCheckbox id={handsFreeViolation.id} label={handsFreeViolation.label} type="radio" checked={handsFreeViolation.getValue() as boolean} disabled={!handsFreeViolation.getIsEnabled()} invalid={handsFreeViolation.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.handsFreeViolation))} />
                     </div>
                 </div>
                 <div className="w-100">
                     <div className="p-2">
-                        <FFieldCheckbox id={disregardingTrafficSignal.id} label={disregardingTrafficSignal.label} checked={disregardingTrafficSignal.getValue() as boolean} disabled={!disregardingTrafficSignal.getIsEnabled()} invalid={disregardingTrafficSignal.getHasError()}
-                            onChange={(checked) => binding.setValue(section.disregardingTrafficSignal, checked)} />
-                        <FFieldCheckbox id={followingTooClose.id} label={followingTooClose.label} checked={followingTooClose.getValue() as boolean} disabled={!followingTooClose.getIsEnabled()} invalid={followingTooClose.getHasError()}
-                            onChange={(checked) => binding.setValue(section.followingTooClose, checked)} />
-                        <FFieldCheckbox id={changingLanesUnlawfully.id} label={changingLanesUnlawfully.label} checked={changingLanesUnlawfully.getValue() as boolean} disabled={!changingLanesUnlawfully.getIsEnabled()} invalid={changingLanesUnlawfully.getHasError()}
-                            onChange={(checked) => binding.setValue(section.changingLanesUnlawfully, checked)} />
-                        <FFieldCheckbox id={noRightOfWay.id} label={noRightOfWay.label} checked={noRightOfWay.getValue() as boolean} disabled={!noRightOfWay.getIsEnabled()} invalid={noRightOfWay.getHasError()}
-                            onChange={(checked) => binding.setValue(section.noRightOfWay, checked)} />
-                        <FFieldCheckbox id={defectiveEquipment.id} label={defectiveEquipment.label} checked={defectiveEquipment.getValue() as boolean} disabled={!defectiveEquipment.getIsEnabled()} invalid={defectiveEquipment.getHasError()}
-                            onChange={(checked) => binding.setValue(section.defectiveEquipment, checked)} />
-                        <FFieldCheckbox id={improperPassing.id} label={improperPassing.label} checked={improperPassing.getValue() as boolean} disabled={!improperPassing.getIsEnabled()} invalid={improperPassing.getHasError()}
-                            onChange={(checked) => binding.setValue(section.improperPassing, checked)} />
-                        <FFieldCheckbox id={driversLicenseViolation.id} label={driversLicenseViolation.label} checked={driversLicenseViolation.getValue() as boolean} disabled={!driversLicenseViolation.getIsEnabled()} invalid={driversLicenseViolation.getHasError()}
-                            onChange={(checked) => binding.setValue(section.driversLicenseViolation, checked)} />
-                        <FFieldCheckbox id={vehicleLicenseViolation.id} label={vehicleLicenseViolation.label} checked={vehicleLicenseViolation.getValue() as boolean} disabled={!vehicleLicenseViolation.getIsEnabled()} invalid={vehicleLicenseViolation.getHasError()}
-                            onChange={(checked) => binding.setValue(section.vehicleLicenseViolation, checked)} />
-                        <FFieldCheckbox id={pedestrian.id} label={pedestrian.label} checked={pedestrian.getValue() as boolean} disabled={!pedestrian.getIsEnabled()} invalid={pedestrian.getHasError()}
-                            onChange={(checked) => binding.setValue(section.pedestrian, checked)} />
-                        <FFieldCheckbox id={immigrationStop.id} label={immigrationStop.label} checked={immigrationStop.getValue() as boolean} disabled={!immigrationStop.getIsEnabled()} invalid={immigrationStop.getHasError()}
-                            onChange={(checked) => binding.setValue(section.immigrationStop, checked)} />
-                        <FFieldCheckbox id={other.id} label={other.label} checked={other.getValue() as boolean} disabled={!other.getIsEnabled()} invalid={other.getHasError()}
-                            onChange={(checked) => binding.setValue(section.other, checked)} />
+                        <FFieldCheckbox id={disregardingTrafficSignal.id} label={disregardingTrafficSignal.label} type="radio" checked={disregardingTrafficSignal.getValue() as boolean} disabled={!disregardingTrafficSignal.getIsEnabled()} invalid={disregardingTrafficSignal.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.disregardingTrafficSignal))} />
+                        <FFieldCheckbox id={followingTooClose.id} label={followingTooClose.label} type="radio" checked={followingTooClose.getValue() as boolean} disabled={!followingTooClose.getIsEnabled()} invalid={followingTooClose.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.followingTooClose))} />
+                        <FFieldCheckbox id={changingLanesUnlawfully.id} label={changingLanesUnlawfully.label} type="radio" checked={changingLanesUnlawfully.getValue() as boolean} disabled={!changingLanesUnlawfully.getIsEnabled()} invalid={changingLanesUnlawfully.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.changingLanesUnlawfully))} />
+                        <FFieldCheckbox id={noRightOfWay.id} label={noRightOfWay.label} type="radio" checked={noRightOfWay.getValue() as boolean} disabled={!noRightOfWay.getIsEnabled()} invalid={noRightOfWay.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.noRightOfWay))} />
+                        <FFieldCheckbox id={defectiveEquipment.id} label={defectiveEquipment.label} type="radio" checked={defectiveEquipment.getValue() as boolean} disabled={!defectiveEquipment.getIsEnabled()} invalid={defectiveEquipment.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.defectiveEquipment))} />
+                        <FFieldCheckbox id={improperPassing.id} label={improperPassing.label} type="radio" checked={improperPassing.getValue() as boolean} disabled={!improperPassing.getIsEnabled()} invalid={improperPassing.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.improperPassing))} />
+                        <FFieldCheckbox id={driversLicenseViolation.id} label={driversLicenseViolation.label} type="radio" checked={driversLicenseViolation.getValue() as boolean} disabled={!driversLicenseViolation.getIsEnabled()} invalid={driversLicenseViolation.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.driversLicenseViolation))} />
+                        <FFieldCheckbox id={vehicleLicenseViolation.id} label={vehicleLicenseViolation.label} type="radio" checked={vehicleLicenseViolation.getValue() as boolean} disabled={!vehicleLicenseViolation.getIsEnabled()} invalid={vehicleLicenseViolation.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.vehicleLicenseViolation))} />
+                        <FFieldCheckbox id={pedestrian.id} label={pedestrian.label} type="radio" checked={pedestrian.getValue() as boolean} disabled={!pedestrian.getIsEnabled()} invalid={pedestrian.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.pedestrian))} />
+                        <FFieldCheckbox id={immigrationStop.id} label={immigrationStop.label} type="radio" checked={immigrationStop.getValue() as boolean} disabled={!immigrationStop.getIsEnabled()} invalid={immigrationStop.getHasError()}
+                            onChange={() => binding.update((current) => current.selectNature(current.immigrationStop))} />
+
+                        <FFormStackPanel height={22} direction="horizontal">
+                            <FFieldCheckbox id={other.id} label={other.label} type="radio" checked={other.getValue() as boolean} disabled={!other.getIsEnabled()} invalid={other.getHasError()}
+                                onChange={() => binding.update((current) => current.selectNature(current.other))} />
+                                
+                            <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["bottom"]}>
+                                <FFieldInput
+                                    id={otherSpecify.id}
+                                    disabled={!otherSpecify.getIsEnabled()}
+                                    invalid={otherSpecify.getHasError()}
+                                    value={otherSpecify.getValue()}
+                                    onChange={(value) => binding.setValue(section.otherSpecify, value)}
+                                />
+                            </FFieldControl>
+                        </FFormStackPanel>
                     </div>
                 </div>
             </FFormStackPanel>
-            <FFieldControl label={otherSpecify.label} labelFor={otherSpecify.id} borderEdges={["left", "top", "right"]}>
-                <FFieldInput
-                    id={otherSpecify.id}
-                    disabled={!otherSpecify.getIsEnabled()}
-                    invalid={otherSpecify.getHasError()}
-                    value={otherSpecify.getValue()}
-                    onChange={(value) => binding.setValue(section.otherSpecify, value)}
-                />
-            </FFieldControl>
         </FSection>
     );
 };

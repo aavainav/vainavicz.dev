@@ -74,7 +74,7 @@ export const SearchesSection = ({ binding }: ISearchesSectionProps): React.JSX.E
                 <FFieldCheckbox id={probableCause.id} label={probableCause.label} checked={probableCause.getValue() as boolean} disabled={!probableCause.getIsEnabled()} invalid={probableCause.getHasError()}
                     onChange={(checked) => binding.setValue(section.probableCause, checked)} />
             </div>
-            <FFieldControl label={basisOtherSpecify.label} labelFor={basisOtherSpecify.id}>
+            <FFieldControl label={basisOtherSpecify.label} labelFor={basisOtherSpecify.id} borderEdges={["bottom"]}>
                 <FFieldInput
                     id={basisOtherSpecify.id}
                     disabled={!basisOtherSpecify.getIsEnabled()}

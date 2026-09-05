@@ -73,7 +73,7 @@ export const VehicleSection = ({ binding, valueListController }: IVehicleSection
                         cacheKey={ValueListId.vehicleMake}
                         controller={valueListController}
                         disabled={!make.getIsEnabled()}
-                        format="descriptionOnly"
+                        format="valueOnly"
                         invalid={make.getHasError()}
                         options={loadMakeOptions}
                         searchable
