@@ -1,6 +1,7 @@
 import { WorkbenchBootstrapper } from "@forms/workbench";
 import { PublicContactOrWarningFormBootstrapper } from "@forms/public-contact-or-warning";
 import { S438CitationFormBootstrapper } from "@forms/s438";
+import { TR310CrashFormBootstrapper } from "@forms/tr310";
 
 import { bootstrapper as DropzoneDemoBootstrapper } from "./demos/dropzone";
 import { bootstrapper as ExampleDataBootstrapper } from "./example-data-module";
@@ -13,6 +14,7 @@ await WorkbenchBootstrapper.start({
         ExampleDataBootstrapper,
         PublicContactOrWarningFormBootstrapper,
         S438CitationFormBootstrapper,
+        TR310CrashFormBootstrapper,
         WatermarkDemoBootstrapper,
     ],
     settings: {

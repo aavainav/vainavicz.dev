@@ -5,21 +5,36 @@ import { IModuleBootstrapper } from "@forms/workbench";
 
 import { mockCitations } from "./mock-citation-data";
 import { mockPublicContactOrWarningRecords } from "./mock-public-contact-or-warning-data";
+import { mockTR310Records } from "./mock-tr310-data";
 
-/** The route the public contact/warning form is registered under. */
-const publicContactOrWarningPath = "sc/432";
-
-/** The identity the public contact/warning form is registered with in the form catalog. */
-const publicContactOrWarningIdentity = {
-    name: "SC Form 432 - Public Contact / Warning",
-    version: "1.0"
-};
-
-/** The identity the s438 citation form is registered with in the form catalog. */
-const s438Identity = {
-    name: "S438 Citation Form",
-    version: "1.0"
-};
+/**
+ * The fixtures each form's route is served from, together with the identity and form type a record loaded for it
+ * is stamped with.
+ *
+ * Keyed by route rather than by anything in the data context, because a context carries only the matched route's
+ * params and query string and all three form routes are static paths with neither. A host fetching from a real
+ * source already knows which record it is asking for.
+ */
+const forms = [
+    {
+        path: "sc/432",
+        identity: { name: "SC Form 432 - Public Contact / Warning", version: "1.0" },
+        type: "none",
+        records: mockPublicContactOrWarningRecords
+    },
+    {
+        path: "sc/tr310",
+        identity: { name: "SC TR-310 - Traffic Collision Report", version: "1.0" },
+        type: "crash",
+        records: mockTR310Records
+    },
+    {
+        path: "sc/s438",
+        identity: { name: "S438 Citation Form", version: "1.0" },
+        type: "citation",
+        records: mockCitations
+    }
+] as const;
 
 /**
  * Demonstrates how a host app both supplies report data to the report viewer and persists it back again.
@@ -54,35 +69,24 @@ export class ExampleDataModule implements IModule {
     }
 }
 
-/**
- * Returns the fixture for the form being rendered, keyed off the location rather than the data context: a
- * context carries only the matched route's params and query string, and both form routes are static paths with
- * neither. A host fetching from a real source already knows which record it is asking for.
- */
+/** Returns the fixture for the form being rendered, chosen by the route the browser is on. */
 function getFixtureData(context: IFormDataContext): IReportViewerData {
     const scenario = context.searchParams.get("record") ?? context.searchParams.get("citation") ?? "full";
+    const form = getForm();
 
     // each fixture is the target form's own contract, which carries no identity of its own, so the host stamps
     // the one it is asking for - the same identity saveForm stamps a saved record with.
-    if (!getIsPublicContactOrWarning()) {
-        return {
-            ...(mockCitations[scenario] ?? mockCitations.full),
-            ...s438Identity,
-            status: "draft",
-            type: "citation"
-        };
-    }
-
     return {
-        ...(mockPublicContactOrWarningRecords[scenario] ?? mockPublicContactOrWarningRecords.full),
-        ...publicContactOrWarningIdentity,
+        ...(form.records[scenario] ?? form.records.full),
+        ...form.identity,
         status: "draft",
-        type: "none"
+        type: form.type
     };
 }
 
-function getIsPublicContactOrWarning(): boolean {
-    return window.location.pathname.includes(publicContactOrWarningPath);
+/** Returns the form the browser is on, falling back to the last entry so an unmatched route still serves something. */
+function getForm(): (typeof forms)[number] {
+    return forms.find(form => window.location.pathname.includes(form.path)) ?? forms[forms.length - 1];
 }
 
 /** Returns the record last saved for the form being rendered, or undefined when nothing has been saved for it. */

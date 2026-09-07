@@ -107,7 +107,7 @@ export { FormModel } from "./models/form";
 export { FormMapper } from "./mapping/form-mapper";
 
 export { Dropzone } from "./models/import/dropzone";
-export { PersonDropzone } from "./models/import/person-dropzone";
+export { PersonDropzone, PersonDropzoneFields } from "./models/import/person-dropzone";
 export { VehicleDropzone, VehicleDropzoneFields } from "./models/import/vehicle-dropzone";
 
 export { ControllerKey, ControllerManager, DragAndDropController, FormController, ValueListController } from "./controllers";

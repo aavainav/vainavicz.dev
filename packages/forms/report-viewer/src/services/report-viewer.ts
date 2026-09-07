@@ -142,7 +142,9 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
         const mapper = this.getMapper(catalogItem);
 
         if (data && mapper) {
-            form = mapper.populate(form, data);
+            // a mapper for a form whose pages repeat has to create a page per record the data carries, which it
+            // can only do asynchronously; one for a form of fixed pages returns the form itself and this awaits nothing
+            form = await mapper.populate(form, data);
         }
 
         return { catalogItem, form, formFactory, Component };

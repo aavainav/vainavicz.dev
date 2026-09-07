@@ -10,8 +10,14 @@ export type FormValues<TData> = { -readonly [TKey in keyof TData]: TData[TKey] }
 export interface IFormMapper<TForm extends FormModel, TData extends object> {
     /** Returns the form's current values as its data contract, emitting only the fields the form owns. */
     extract(form: TForm): TData;
-    /** Returns a new form with the given data applied; fields the data does not mention keep the values they hold. */
-    populate(form: TForm, data: TData): TForm;
+    /**
+     * Returns a new form with the given data applied; fields the data does not mention keep the values they hold.
+     *
+     * A form whose pages repeat has to create a page per record the data carries, and creating a page means
+     * awaiting its `initialize`, so a mapper may answer with a promise. A mapper over a form of fixed pages has
+     * nothing to await and returns the form directly.
+     */
+    populate(form: TForm, data: TData): TForm | Promise<TForm>;
 }
 
 /**
@@ -23,17 +29,20 @@ export interface IFormMapper<TForm extends FormModel, TData extends object> {
  */
 export abstract class FormMapper<TForm extends FormModel, TData extends object> implements IFormMapper<TForm, TData> {
     abstract extract(form: TForm): TData;
-    abstract populate(form: TForm, data: TData): TForm;
+    abstract populate(form: TForm, data: TData): TForm | Promise<TForm>;
 
     /**
      * Assigns the field's value to the given key, leaving the key absent when the field is empty so that an
      * unanswered field reads as missing rather than as its type's default - an untouched number field holds 0,
      * which would otherwise be reported as a vehicle year of 0. A boolean field is never empty, so every checkbox
      * reports its true/false state.
+     *
+     * The target is any object rather than the mapper's own contract, so a contract that nests a record per
+     * repeated page can be filled through the same rule about empty fields as the flat part of it is.
      */
-    protected read<TKey extends keyof TData>(data: FormValues<TData>, key: TKey, field: FieldModel<TValueType>): void {
+    protected read<TTarget extends object, TKey extends keyof TTarget>(data: FormValues<TTarget>, key: TKey, field: FieldModel<TValueType>): void {
         if (!field.getIsEmpty()) {
-            data[key] = <TData[TKey]>(<unknown>field.getValue());
+            data[key] = <TTarget[TKey]>(<unknown>field.getValue());
         }
     }
 
