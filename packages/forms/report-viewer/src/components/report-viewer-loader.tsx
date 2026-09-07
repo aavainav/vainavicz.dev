@@ -4,10 +4,14 @@ import { useService } from "@common/react";
 import { FAsyncLoader } from "@forms/core";
 
 import { ReportViewer } from "./report-viewer";
-import { IFormRegistration, IInitialForm, IReportViewerService } from "../services";
+import { IInitialForm, IReportViewerService } from "../services";
 
+/**
+ * The loaded form, wrapped rather than returned bare because `FAsyncLoader` renders nothing at all for an undefined
+ * result: the viewer must still mount for a route the data reader has no report for, since that is what renders the
+ * matched child route and the modal manager.
+ */
 interface IReportViewerLoaderResult {
-    readonly forms: Array<IFormRegistration>;
     readonly initialForm?: IInitialForm;
 }
 
@@ -19,13 +23,7 @@ export default function ReportViewerLoader(): React.JSX.Element {
     const reportViewerService = useService<IReportViewerService>(IReportViewerService);
 
     return (
-        <FAsyncLoader<IReportViewerLoaderResult> op={async () => {
-            const [forms, initialForm] = await Promise.all([
-                reportViewerService.getForms(),
-                reportViewerService.loadFormReport({ params, searchParams })
-            ]);
-            return { forms, initialForm };
-        }}>
+        <FAsyncLoader<IReportViewerLoaderResult> op={async () => ({ initialForm: await reportViewerService.loadFormReport({ params, searchParams }) })}>
             {(result) => (
                 <ReportViewer initialForm={result.initialForm} />
             )}

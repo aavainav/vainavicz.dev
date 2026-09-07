@@ -32,20 +32,24 @@ runs `tsc -b && vite build` here after lerna has built every package it depends 
 | `/demo/dropzone` · `/demo/watermark` | the demo pages | [src/demos/](src/demos/) |
 | `*` | `NotFound` | `@forms/report-viewer` |
 
-Every route here is a **child** of the report viewer's `report-viewer` layout route, registered through
-`IReportViewerConfiguration.registerRoute("report-viewer", …)`. The three modules in this package
+Every route here is a **child** of the report viewer's `report-viewer` layout route, but registered through one of
+two seams: a **form package** declares its route as part of `IReportViewerConfiguration.registerForm({ name, version,
+route })`, so the route and the catalog identity are registered together; the three non-form modules in this package
 ([home](src/home/home-module.ts), [dropzone](src/demos/dropzone/dropzone-demo-module.ts),
-[watermark](src/demos/watermark/watermark-demo-module.ts)) are the same eighteen lines with a different path and lazy
-import — copy one to add another.
+[watermark](src/demos/watermark/watermark-demo-module.ts)) use `registerRoute("report-viewer", …)` and are the same
+eighteen lines with a different path and lazy import — copy one to add another.
 
 ## The home page
 
-`/home` lists every form and demo as a link into its route. It reads a form's **title, description and version from
-the form catalog** at render time — `IFormCatalogService.getLatestVersions()`, whose only caller this is — so the only
-thing [home-page.tsx](src/home/home-page.tsx) hardcodes is a catalog-name → path map, the one thing an
-`IFormCatalogItem` does not carry. A catalog form with no entry in that map is still listed, greyed out and marked
-"no route registered", so registering a form's bootstrapper without adding its route shows up as a visible gap rather
-than a silently missing row.
+`/home` lists every form and demo as a link into its route, and **hardcodes nothing about the forms**. It joins two
+registries on the form's name at render time: `IFormCatalogService.getLatestVersions()` (whose only caller this is)
+for the title, description and version, and `IReportViewerService.getForms()` for the route each form registered
+through `registerForm`. A catalog form the report viewer has no registration for is still listed, greyed out and
+marked "no route registered", so registering a form's bootstrapper without registering its route shows up as a
+visible gap rather than a silently missing row.
+
+Registered paths are relative (`sc/tr310`) because every form route is a child of the report viewer's layout route
+at `/`; `getLinkPath` in [home-page.tsx](src/home/home-page.tsx) makes them absolute for the anchor.
 
 Rows are real anchors (`href` set) whose plain click is intercepted and handed to `INavigationService.navigateTo`, so
 the url shows on hover and ctrl/cmd/shift-click still open a new tab, while a plain click routes without reloading.
@@ -83,12 +87,12 @@ source already knows which record it is asking for.
 
 ## Recipes
 
-**Add a form to the sandbox** — three lines, all in this package:
+**Add a form to the sandbox** — two steps, both in this package:
 
-1. import its bootstrapper in [src/main.ts](src/main.ts) and add it to the `bootstrappers` array (kept alphabetical);
-2. add `{ name, path }` to `formRoutes` in [src/home/home-page.tsx](src/home/home-page.tsx), where `name` is the exact
-   string the form registered with the catalog — everything else on the home page comes from the catalog;
-3. optionally add a fixture module and an entry in the `forms` table in
+1. import its bootstrapper in [src/main.ts](src/main.ts) and add it to the `bootstrappers` array (kept alphabetical).
+   The home page picks the form up from there — it lists whatever the catalog and the report viewer hold, so there is
+   no table to edit;
+2. optionally add a fixture module and an entry in the `forms` table in
    [src/example-data-module.ts](src/example-data-module.ts) so the form loads with data.
 
 **Add a demo route**: copy [src/demos/watermark/](src/demos/watermark/) — module, page, barrel — change the path, and

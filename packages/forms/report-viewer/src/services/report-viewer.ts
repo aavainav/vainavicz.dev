@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { IFormCatalogItem, IFormCatalogService, IFormComponentProps } from "@forms/catalog";
-import { IForm, IFormIdentity, IFormMapper, FormFactory, FormModel } from "@forms/core";
+import { IFormIdentity, IFormMapper, FormFactory, FormModel } from "@forms/core";
 import { createService, Singleton } from "@shrub/core";
 
 import { IReportViewerData, IReportViewerOptions } from "../options";
@@ -55,7 +55,7 @@ export interface IReportViewerService {
     readonly isReadOnly: boolean;
     /** Gets whether the form with the given identity can be saved, which it can once a mapper is registered to extract its data. */
     canSaveForm: (identity: IFormIdentity) => boolean;
-    /** Gets the forms registered with this report viewer. */
+    /** Gets the forms registered with this report viewer, each paired with the route it is reachable at. */
     getForms: () => Promise<Array<IFormRegistration>>;
     /** Gets the report data to load for the given context, from the registered data reader if one exists, otherwise falling back to the static data supplied via module options/settings. */
     getData: (context: IFormDataContext) => Promise<IReportViewerData | undefined>;
@@ -73,14 +73,22 @@ export interface IReportViewerService {
     saveForm: (form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext) => Promise<IReportViewerData>;
 }
 
-/** Defines the model for registering a form with the report viewer. */
-export interface IFormRegistration extends IForm {
+/**
+ * Defines the model for registering a catalog form with the report viewer. The identity is the one the form
+ * registered with the catalog, so a host can resolve a registered form's route back to what the catalog knows
+ * about it; the form's status and type are per-instance state and so are no part of a registration.
+ */
+export interface IFormRegistration extends IFormIdentity {
     /** The route for the form. The route will handle loading/initializing a form. */
     readonly route: IReportViewerRoute;
 }
 
 /** Defines a service for registering forms with the report viewer. */
 export interface IReportViewerRegistrationService {
+    /**
+     * Registers a catalog form and the route it is reachable at, which is where the form is loaded and initialized.
+     * Only one route may be registered per form name, since a route belongs to a form rather than to one of its versions.
+     */
     registerForm: (registration: IFormRegistration) => void;
     /** Registers the reader responsible for supplying report data to load. Only one reader may be registered. */
     registerDataReader: (reader: IFormDataReader) => void;

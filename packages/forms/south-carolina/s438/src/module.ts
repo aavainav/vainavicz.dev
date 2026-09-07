@@ -32,7 +32,11 @@ export class S438CitationModule implements IModule {
         const version = "1.0";
 
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
-        reportViewer .registerRoute("report-viewer", { path: "sc/s438", lazy: (() => import("./components/").then(module => ({ Component: module.S438CitationFormLoader }))) });
+        reportViewer.registerForm({
+            name,
+            version,
+            route: { path: "sc/s438", lazy: () => import("./components/").then(module => ({ Component: module.S438CitationFormLoader })) }
+        });
 
         // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
         // mapping its own data into that contract before handing it to the report viewer.

@@ -42,7 +42,11 @@ export class TR310Module implements IModule {
         }
 
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
-        reportViewer.registerRoute("report-viewer", { path: "sc/tr310", lazy: (() => import("./components").then(module => ({ Component: module.TR310FormLoader }))) });
+        reportViewer.registerForm({
+            name,
+            version,
+            route: { path: "sc/tr310", lazy: () => import("./components").then(module => ({ Component: module.TR310FormLoader })) }
+        });
 
         // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
         // mapping its own data into that contract before handing it to the report viewer.

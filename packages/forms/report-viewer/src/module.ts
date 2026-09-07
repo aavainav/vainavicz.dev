@@ -7,6 +7,7 @@ import { IReportViewerOptions } from "./options";
 import {
     IFormDataReader,
     IFormDataWriter,
+    IFormRegistration,
     IModalService,
     INavigationRegistrationService,
     INavigationService,
@@ -22,7 +23,9 @@ import {
 
 export const IReportViewerConfiguration = createConfig<IReportViewerConfiguration>();
 export interface IReportViewerConfiguration {
-    /** Registers a route with the report viewer. */
+    /** Registers a catalog form with the report viewer, along with the route it is reachable at. */
+    registerForm: (registration: IFormRegistration) => void;
+    /** Registers a route with the report viewer. For a catalog form, use `registerForm` so the form and its route are registered together. */
     registerRoute: (name: string, route: IReportViewerRoute) => void;
     /** Registers the reader responsible for supplying report data to load, from whatever source(s) the host app defines. */
     registerDataReader: (reader: IFormDataReader) => void;
@@ -43,6 +46,7 @@ export class ReportViewerModule implements IModule {
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IReportViewerOptions>(IReportViewerOptions);
         init.config(IReportViewerConfiguration).register(({ services }: IModuleConfigurator) => ({
+            registerForm: registration => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerForm(registration),
             registerRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
             registerDataReader: reader => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataReader(reader),
             registerDataWriter: writer => services.get<IReportViewerRegistrationService>(IReportViewerRegistrationService).registerDataWriter(writer),

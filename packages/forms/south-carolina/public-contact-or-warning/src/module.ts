@@ -42,7 +42,11 @@ export class PublicContactOrWarningModule implements IModule {
         }
 
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
-        reportViewer.registerRoute("report-viewer", { path: "sc/432", lazy: (() => import("./components").then(module => ({ Component: module.PublicContactOrWarningFormLoader }))) });
+        reportViewer.registerForm({
+            name,
+            version,
+            route: { path: "sc/432", lazy: () => import("./components").then(module => ({ Component: module.PublicContactOrWarningFormLoader })) }
+        });
 
         // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
         // mapping its own data into that contract before handing it to the report viewer.

@@ -20,7 +20,7 @@ notice-page  0 sections (static printed notice text)
 
 | Path | Contents |
 | --- | --- |
-| [src/module.ts](src/module.ts) | `S438CitationModule`. Registers the route, the mapper, constructs `new S438FormSchema()`, registers the catalog item. |
+| [src/module.ts](src/module.ts) | `S438CitationModule`. Registers the form and its route with the report viewer, registers the mapper, constructs `new S438FormSchema()`, registers the catalog item. |
 | [src/form-factory.ts](src/form-factory.ts) | `S438FormFactory` — `createForm()` and `getPageTypes()` (`front-page`, `notice-page`). |
 | [src/bootstrapper.ts](src/bootstrapper.ts) · [src/options.ts](src/options.ts) · [src/index.ts](src/index.ts) | Wiring. `options.ts` is currently empty. |
 | [src/models/s438-form-schema.ts](src/models/s438-form-schema.ts) | **The one file to read first.** The whole definition tree plus an inline `ruleCollection`. |

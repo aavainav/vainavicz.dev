@@ -10,7 +10,7 @@ Module dependencies: `ReactRouterModule`, `FormCatalogModule`.
 
 | Path | Contents |
 | --- | --- |
-| [src/module.ts](src/module.ts) | `ReportViewerModule` + `IReportViewerConfiguration` (`registerRoute`, `registerDataReader`, `registerDataWriter`, `registerMapper`). Registers the `report-viewer` layout route, its index route, and the `*` not-found route. |
+| [src/module.ts](src/module.ts) | `ReportViewerModule` + `IReportViewerConfiguration` (`registerForm`, `registerRoute`, `registerDataReader`, `registerDataWriter`, `registerMapper`). Registers the `report-viewer` layout route, its index route, and the `*` not-found route. |
 | [src/options.ts](src/options.ts) | `IReportViewerOptions`: `data?` (static report data) and `isReadOnly?`. Bound to module settings. |
 | [src/services/report-viewer.ts](src/services/report-viewer.ts) | The heart: `IReportViewerService`, `IReportViewerRegistrationService`, `IFormDataReader`, `IFormDataWriter`, `IInitialForm`, `IFormDataContext`. |
 | [src/services/navigation.ts](src/services/navigation.ts) | `INavigationService` (`navigateTo`, `currentLocation`, `router`) / `INavigationRegistrationService` (`registerRoute`, `registerChildRoute`). |
@@ -80,8 +80,16 @@ the data either way.
 - `not-found` (path `*`).
 
 then `await next()` so form modules can register their own child routes before the host renders.
-`IReportViewerConfiguration.registerRoute(name, route)` is `registerChildRoute` on the navigation service — a form
-package calls it with `"report-viewer"` and its own path.
+
+Two seams register a child route, and which one to use depends on what is being routed:
+
+- **`registerForm({ name, version, route })`** — for a **catalog form**. It registers the child route under
+  `report-viewer` *and* records the identity ↔ route pairing, so the route is declared once and a host can ask
+  `getForms()` which forms are reachable and where. One route per form name (a route belongs to a form, not to one
+  of its versions); a duplicate name throws. `IFormRegistration` extends `IFormIdentity` — a registration carries no
+  `status` or `type`, since those are per-instance form state.
+- **`registerRoute(name, route)`** — for anything that is **not** a catalog form (the sandbox's home page and demo
+  routes). It is `registerChildRoute` on the navigation service and records nothing.
 
 ## Two ways to mount a form
 

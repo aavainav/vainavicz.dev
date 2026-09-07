@@ -42,7 +42,11 @@ export class OKParkingModule implements IModule {
         }
 
         const reportViewer = config.get<IReportViewerConfiguration>(IReportViewerConfiguration);
-        reportViewer.registerRoute("report-viewer", { path: "ok/parking", lazy: (() => import("./components").then(module => ({ Component: module.OKParkingFormLoader }))) });
+        reportViewer.registerForm({
+            name,
+            version,
+            route: { path: "ok/parking", lazy: () => import("./components").then(module => ({ Component: module.OKParkingFormLoader })) }
+        });
 
         // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
         // mapping its own data into that contract before handing it to the report viewer.
