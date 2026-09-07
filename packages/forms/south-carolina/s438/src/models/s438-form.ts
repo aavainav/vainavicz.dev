@@ -1,4 +1,4 @@
-import { IForm, CitationForm, FormModel, PageDefinition, PageCollection } from "@forms/core";
+import { IForm, CitationForm, FieldDefinition, FormModel, PageCollection, PageDefinition, SectionDefinition, SectionModel, StringFieldModel } from "@forms/core";
 import { S438FormSchema } from "./s438-form-schema";
 import { FrontPageModel } from "./front-page/front-page";
 import { NoticePageModel } from "./notice-page/notice-page";
@@ -9,6 +9,14 @@ export interface IS438Form extends IForm {
 export interface IS438FormModel extends IS438Form {
     readonly frontPage: PageDefinition<FrontPageModel>;
     readonly noticePage: PageDefinition<NoticePageModel>;
+}
+
+/** Formats a date as the `MM/DD/YYYY` the citation's date boxes carry. */
+function formatDate(date: Date): string {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${month}/${day}/${date.getFullYear()}`;
 }
 
 /** Represents the S438 form model, providing access to its schema and its front and notice pages. */
@@ -32,38 +40,55 @@ export class S438FormModel extends CitationForm implements IS438Form {
         return this.get<PageCollection>(this.noticePage);
     }
 
-    /** Sets the date of violation in the citation form. */
-    public setDateOfViolation(): void {
-        // TODO: Move date formatting to a utility function
-        const date = new Date();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-        const year = date.getFullYear();
-        const formattedDate = `${month}/${day}/${year}`;
-        const violationDateField = this.getFirstField(this.schema.violationFields.violationDateOfViolation);
-
-        violationDateField.setIsEnabled(false);
-        violationDateField.setValue(formattedDate);
+    /** Returns a form with today's date stamped as the date of violation, and that box closed to editing. */
+    public setDateOfViolation(): this {
+        return this.setFrontPageValue(
+            this.schema.violationSection,
+            this.schema.violationFields.violationDateOfViolation,
+            formatDate(new Date()),
+            false);
     }
 
-    /** Sets the time of violation in the citation form. */
-    public setTimeOfViolation(): void {
-        this.getFirstField(this.schema.violationFields.violationTimeOfViolation).setValue(new Date().toLocaleTimeString());
+    /** Returns the form unchanged; the citation does not record the date it was issued separately from the arrest date. */
+    public setIssuedDate(): this {
+        return this;
     }
 
-    /** Sets the issued date in the citation form. */
-    public setIssuedDate(): void {
+    /** Returns the form unchanged; the citation does not record the time it was issued separately from the time of violation. */
+    public setIssuedTime(): this {
+        return this;
     }
 
-    /** Sets the issued time in the citation form. */
-    public setIssuedTime(): void {
+    /** Returns a form with the ticket number stamped on the footer, and that box closed to editing. */
+    public setTicketNumber(): this {
+        // TODO: the number is a placeholder until a ticket number source is wired up; the citation cannot issue its own.
+        return this.setFrontPageValue(
+            this.schema.footerSection,
+            this.schema.footerFields.footerTicketNumber,
+            "20250000000000",
+            false);
     }
 
-    /** Sets the ticket number in the citation form. */
-    public setTicketNumber(): void {
-        const ticketNumberField = this.getFirstField(this.schema.footerFields.footerTicketNumber);
+    /** Returns a form with the current time stamped as the time of violation; unlike the date, the officer may correct it. */
+    public setTimeOfViolation(): this {
+        return this.setFrontPageValue(
+            this.schema.violationSection,
+            this.schema.violationFields.violationTimeOfViolation,
+            new Date().toLocaleTimeString(),
+            true);
+    }
 
-        ticketNumberField.setIsEnabled(false);
-        ticketNumberField.setValue("20250000000000");
+    /** Returns a form with the given front page field set, threading the change back up through the page collection. */
+    private setFrontPageValue<TSection extends SectionModel>(
+        sectionDefinition: SectionDefinition<TSection>,
+        definition: FieldDefinition<StringFieldModel>,
+        value: string,
+        isEnabled: boolean): this {
+        const collection = this.getFrontPageCollection();
+        const page = collection.getFirstPage<FrontPageModel>();
+        const section = page.get<TSection>(sectionDefinition);
+        const field = section.get<StringFieldModel>(definition).setValue(value).setIsEnabled(isEnabled);
+
+        return this.set(this.frontPage, collection.replace(0, page.set(sectionDefinition, section.set(definition, field))));
     }
 }

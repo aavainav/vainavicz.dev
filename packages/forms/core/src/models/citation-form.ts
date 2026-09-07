@@ -2,34 +2,38 @@ import { IForm, FormModel, FormType } from "./form";
 
 /** Defines the citation form. */
 export interface ICitationForm extends IForm {
-    /** Sets the date of violation. */
-    setDateOfViolation(): void;
-    /** Sets the time of violation. */
-    setTimeOfViolation(): void;
-    /** Sets the date the citation was issued. */
-    setIssuedDate(): void;
-    /** Sets the time the citation was issued. */
-    setIssuedTime(): void;
-    /** Sets the ticket number for the citation. */
-    setTicketNumber(): void;
+    /** Returns a form with the date of violation set. */
+    setDateOfViolation(): this;
+    /** Returns a form with the date the citation was issued set. */
+    setIssuedDate(): this;
+    /** Returns a form with the time the citation was issued set. */
+    setIssuedTime(): this;
+    /** Returns a form with the ticket number for the citation set. */
+    setTicketNumber(): this;
+    /** Returns a form with the time of violation set. */
+    setTimeOfViolation(): this;
 }
 
-/** Represents an abstract base class for a citation form. */
+/**
+ * Represents an abstract base class for a citation form.
+ *
+ * The setters answer with a form rather than changing the one they are called on, because a form model is
+ * immutable and every edit replaces it; a setter returning nothing here would have its work discarded.
+ */
 export abstract class CitationForm extends FormModel implements ICitationForm {
     readonly type: FormType = "citation";
 
     public async initialize(): Promise<this> {
         const form = await super.initialize();
 
-        form.setDateOfViolation();
-        form.setTicketNumber();
-
-        return form;
+        return form
+            .setDateOfViolation()
+            .setTicketNumber();
     }
 
-    abstract setDateOfViolation(): void;
-    abstract setTimeOfViolation(): void;
-    abstract setIssuedDate(): void;
-    abstract setIssuedTime(): void;
-    abstract setTicketNumber(): void;
+    abstract setDateOfViolation(): this;
+    abstract setIssuedDate(): this;
+    abstract setIssuedTime(): this;
+    abstract setTicketNumber(): this;
+    abstract setTimeOfViolation(): this;
 }
