@@ -71,7 +71,8 @@ in one is a change in all three in the same places.
    `@forms/value-lists` if it has option fields. `tsconfig.json` extends `../../tsconfig.base.json`.
 3. Schema → page/section models → section components → data contract → mapper → rules.
 4. `form-factory.ts`, `services/`, `options.ts`, `module.ts`, `bootstrapper.ts`, `index.ts`.
-5. Register the bootstrapper in `packages/examples/02-forms/src/main.tsx`.
+5. Register the bootstrapper in `packages/examples/02-forms/src/main.ts`, and add the form's catalog name and route
+   to `formRoutes` in `packages/examples/02-forms/src/home/home-page.tsx` so it is listed on the sandbox home page.
 
 ## Build
 

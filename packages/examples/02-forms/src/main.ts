@@ -7,6 +7,7 @@ import { TR310CrashFormBootstrapper } from "@forms/tr310";
 
 import { bootstrapper as DropzoneDemoBootstrapper } from "./demos/dropzone";
 import { bootstrapper as ExampleDataBootstrapper } from "./example-data-module";
+import { bootstrapper as HomeBootstrapper } from "./home";
 import { bootstrapper as WatermarkDemoBootstrapper } from "./demos/watermark";
 
 // Entry point and startup for the report viewer react app. Better place to do this?
@@ -14,6 +15,7 @@ await WorkbenchBootstrapper.start({
     bootstrappers: [
         DropzoneDemoBootstrapper,
         ExampleDataBootstrapper,
+        HomeBootstrapper,
         OKParkingFormBootstrapper,
         OKTrafficFormBootstrapper,
         PublicContactOrWarningFormBootstrapper,

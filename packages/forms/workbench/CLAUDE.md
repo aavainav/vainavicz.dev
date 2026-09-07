@@ -50,7 +50,7 @@ module's options via `init.settings.bindToOptions`.
 ## Recipes
 
 **Add a form to the standalone app**: export its bootstrapper from the form package's `index.ts`, then add it to the
-`bootstrappers` array in [packages/examples/02-forms/src/main.tsx](../../examples/02-forms/src/main.tsx). Run with
+`bootstrappers` array in [packages/examples/02-forms/src/main.ts](../../examples/02-forms/src/main.ts). Run with
 `yarn dev-forms` from the repo root.
 
 **Host the viewer in an existing app instead**: don't use this package — depend on `@forms/report-viewer` directly
