@@ -15,13 +15,15 @@ task recipes; open that one rather than reading the package's source to orient.
 | [south-carolina/s438/](south-carolina/s438/) | `@forms/s438` | SC S438 UTT citation form. |
 | [south-carolina/public-contact-or-warning/](south-carolina/public-contact-or-warning/) | `@forms/public-contact-or-warning` | SC Form 432 public contact / warning. |
 | [south-carolina/tr310/](south-carolina/tr310/) | `@forms/tr310` | SC TR-310 traffic collision report. The largest form. |
+| [oklahoma/parking/](oklahoma/parking/) | `@forms/ok-parking` | OKC parking violation. |
+| [oklahoma/traffic/](oklahoma/traffic/) | `@forms/ok-traffic` | OKC traffic citation and complaint. |
 
 Dependency direction (nothing points back up):
 
 ```
 core  ←  catalog  ←  report-viewer  ←  workbench
   ↑         ↑             ↑              ↑
-  └─────────┴─────value-lists────┴───── form packages (s438, public-contact-or-warning, tr310)
+  └─────────┴─────value-lists────┴───── form packages (south-carolina/*, oklahoma/*)
 ```
 
 ## The five layers of a form package
@@ -54,6 +56,12 @@ in one is a change in all three in the same places.
   explicit props over Context for things like enabled/read-only.
 - **Doc comments are JSDoc `/** */`**, not `//`. Trivial single-field getters are one-liners with no doc comment.
 - **Keep new dependencies to a minimum.**
+- **A section property cannot be called `name`, `id`, `revision` or `definition`** — `SectionModel` and `Entity`
+  already declare those, and a field definition shadowing one is a compile error that cascades through every file
+  touching the section. Prefix instead: `officerName`, `witnessName`, `licenseIdentifier`.
+- **Where a printed form takes a code but no authoritative code list exists, model it as a text field.** Do not
+  invent codes into a `data/*.json` that reads as generated-from-source. Turning it into a coded box later is an
+  entry in the form's `value-lists.ts`, a `get*Options` on its service, and a change of constructor in the schema.
 
 ## Adding a whole new form — the checklist
 
