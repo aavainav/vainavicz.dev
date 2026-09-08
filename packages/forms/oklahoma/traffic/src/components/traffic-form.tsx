@@ -26,7 +26,7 @@ export default function OKTrafficForm({ controllers, isReadOnly }: IOKTrafficFor
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

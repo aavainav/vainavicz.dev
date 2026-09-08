@@ -19,7 +19,7 @@ export default function PublicContactOrWarningForm({ controllers, isReadOnly }: 
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

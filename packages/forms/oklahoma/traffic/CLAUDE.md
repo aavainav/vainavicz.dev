@@ -33,6 +33,21 @@ supplement-page   4 sections: witness, registered-owner, status, notes
 | [src/services/traffic.ts](src/services/traffic.ts) | `IOKTrafficService` — 2 `apply*Dropzone`, 6 `get*Options`, `resolveVehicleDropzone`. |
 | [src/value-lists.ts](src/value-lists.ts) · [data/](data/) · [src/generated/](src/generated/) | The three owned lists and the county source data. |
 
+## Print copies
+
+Registered with `@forms/printing` in [src/module.ts](src/module.ts). The citation is a multi-part set on paper, and
+which pages a part carries depends on who receives it:
+
+| Id | Name | Pages | Layout |
+| --- | --- | --- | --- |
+| `violator` | Violator copy | complaint, warrant | side by side — one landscape sheet |
+| `court` | Court copy | complaint, supplement | top down — a fresh sheet per page |
+
+The complaint page is about 17.5in tall, so the violator copy is scaled to roughly 42% to get both pages onto the
+one sheet, while the court copy prints near full size and lets the complaint run onto a second sheet. Either can be
+flipped to the other layout in the print dialog. To make the violator copy larger, give the profile
+`paper: "legal"` or pin a `scale`.
+
 ## Value lists
 
 | Id | Source |

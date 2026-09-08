@@ -26,7 +26,7 @@ export default function GAUTCForm({ controllers, isReadOnly }: IGAUTCFormProps):
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

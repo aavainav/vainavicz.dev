@@ -19,7 +19,7 @@ export default function S438Form({ controllers, isReadOnly }: IS438FormProps): R
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

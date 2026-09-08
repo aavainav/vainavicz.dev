@@ -11,6 +11,7 @@ task recipes; open that one rather than reading the package's source to orient.
 | [catalog/](catalog/) | `@forms/catalog` | Registry of forms by name+version. Definition data only, never mapping. |
 | [value-lists/](value-lists/) | `@forms/value-lists` | Value-list registry + service, the code generator, and the national (jurisdiction-free) lists. |
 | [report-viewer/](report-viewer/) | `@forms/report-viewer` | Loads a catalog form, populates it from host data, renders it, saves it back. Owns routing, modals, notifications, mappers. |
+| [printing/](printing/) | `@forms/printing` | Printing a form as one of the copies it publishes. Owns the print copies, the print dialog and the `@page` rules; no PDF library. |
 | [workbench/](workbench/) | `@forms/workbench` | Standalone app host: react root, router creation, bootstrapper. |
 | [south-carolina/s438/](south-carolina/s438/) | `@forms/s438` | SC S438 UTT citation form. |
 | [south-carolina/public-contact-or-warning/](south-carolina/public-contact-or-warning/) | `@forms/public-contact-or-warning` | SC Form 432 public contact / warning. |
@@ -23,9 +24,14 @@ Dependency direction (nothing points back up):
 
 ```
 core  ←  catalog  ←  report-viewer  ←  workbench
-  ↑         ↑             ↑              ↑
-  └─────────┴─────value-lists────┴───── form packages (south-carolina/*, oklahoma/*, georgia/*)
+  ↑         ↑             ↑    ↑         ↑
+  │         │             │  printing    │
+  └─────────┴─────value-lists──┴──┴──────┴───── form packages (south-carolina/*, oklahoma/*, georgia/*)
 ```
+
+`printing` sits above `report-viewer` and below the form packages: it registers its button with the report viewer
+through `registerOption` rather than being imported by it, and a form package depends on it only to declare the
+copies it can be printed as.
 
 ## The five layers of a form package
 

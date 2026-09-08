@@ -26,7 +26,7 @@ export default function OKParkingForm({ controllers, isReadOnly }: IOKParkingFor
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

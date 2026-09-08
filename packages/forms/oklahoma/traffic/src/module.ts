@@ -1,4 +1,5 @@
 import { FormCatalogModule, IFormCatalogConfiguration } from "@forms/catalog";
+import { IPrintingConfiguration, PrintingModule } from "@forms/printing";
 import { IReportViewerConfiguration, ReportViewerModule } from "@forms/report-viewer";
 import { IValueListsConfiguration, ValueListsModule } from "@forms/value-lists";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
@@ -18,7 +19,7 @@ export interface IOKTrafficConfiguration {
 /** Defines the Oklahoma City traffic citation module. */
 export class OKTrafficModule implements IModule {
     readonly name = "ok-traffic-form";
-    readonly dependencies = [ReportViewerModule, FormCatalogModule, ValueListsModule];
+    readonly dependencies = [ReportViewerModule, FormCatalogModule, PrintingModule, ValueListsModule];
 
     initialize(init: IModuleInitializer): void {
         init.settings.bindToOptions<IOKTrafficOptions>(IOKTrafficOptions);
@@ -51,6 +52,26 @@ export class OKTrafficModule implements IModule {
         // the report viewer owns the mapping between a form and the contract it publishes; a host is responsible for
         // mapping its own data into that contract before handing it to the report viewer.
         reportViewer.registerMapper({ name, version }, new OKTrafficMapper());
+
+        // the citation is a multi-part set on paper, and which pages a part carries depends on who receives it:
+        // the violator is handed the complaint and the warrant, the court is filed the complaint and the supplement
+        const printing = config.get<IPrintingConfiguration>(IPrintingConfiguration);
+        printing.registerProfiles({ name, version }, [
+            {
+                id: "violator",
+                name: "Violator copy",
+                description: "The complaint and the warrant page, handed to the person cited.",
+                layout: "side-by-side",
+                pages: ["complaint-page", "warrant-page"]
+            },
+            {
+                id: "court",
+                name: "Court copy",
+                description: "The complaint and the supplement, filed with the municipal court.",
+                layout: "top-down",
+                pages: ["complaint-page", "supplement-page"]
+            }
+        ]);
 
         new OKTrafficFormSchema();
 

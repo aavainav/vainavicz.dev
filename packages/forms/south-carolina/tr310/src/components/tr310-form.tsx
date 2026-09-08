@@ -28,7 +28,7 @@ export default function TR310Form({ controllers, isReadOnly }: ITR310FormProps):
     return (
         <FForm form={form}>
             <FPageCollection
-                controller={controller}
+                controllers={controllers}
                 isReadOnly={isReadOnly}
                 groups={[
                     {

@@ -110,10 +110,10 @@ export { Dropzone } from "./models/import/dropzone";
 export { PersonDropzone, PersonDropzoneFields } from "./models/import/person-dropzone";
 export { VehicleDropzone, VehicleDropzoneFields } from "./models/import/vehicle-dropzone";
 
-export { ControllerKey, ControllerManager, DragAndDropController, FormController, ValueListController } from "./controllers";
-export type { ConfirmPageDelete, IController, IControllerChangedEventArgs, IControllerManager, IDragAndDropController, IFormController, IPageBinding, ISectionBinding, IValueListController } from "./controllers";
+export { ControllerKey, ControllerManager, DragAndDropController, FormController, PrintController, ValueListController } from "./controllers";
+export type { ConfirmPageDelete, IController, IControllerChangedEventArgs, IControllerManager, IDragAndDropController, IFormController, IPageBinding, IPrintController, IPrintState, ISectionBinding, IValueListController, PrintLayout } from "./controllers";
 
-export { useForm, useFormController } from "./hooks";
+export { useForm, useFormController, usePrintState } from "./hooks";
 
 export { setOptionWithDependents } from "./utils/dependent-fields";
 

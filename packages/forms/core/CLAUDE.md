@@ -43,7 +43,7 @@ FormModel      ── PageCollection ── PageModel ── SectionModel ──
 | [src/models/validation/](src/models/validation/) | Rules, conditions, contexts, collections, `RulesController`. See below. |
 | [src/models/import/](src/models/import/) | Drag-and-drop import: `Dropzone`, `PersonDropzone`, `VehicleDropzone`, `IDraggableItem`, and the zod-validated `IImportablePerson`/`IImportableVehicle`. |
 | [src/controllers/](src/controllers/) | `ControllerManager` and the four controllers. See below. |
-| [src/hooks/use-form.ts](src/hooks/use-form.ts) | `useForm(controller)` (via `useSyncExternalStore`) and `useFormController(manager, form)`. |
+| [src/hooks/use-form.ts](src/hooks/use-form.ts) · [use-print-state.ts](src/hooks/use-print-state.ts) | `useForm(controller)` (via `useSyncExternalStore`), `useFormController(manager, form)`, and `usePrintState(controller)`. |
 | [src/mapping/](src/mapping/) | `FormMapper` base and the common `ICrash` / `IReportViewerData` contracts. |
 | [src/components/](src/components/) | The `F*` components. See below. |
 | [src/utils/](src/utils/) | `withChanges`, `buildClasses`, `useDisposables`, `IFilterable`, `Mutable`, `setOptionWithDependents`. |
@@ -77,6 +77,11 @@ and re-broadcasts each one's `onChanged` through `onControllerChanged`.
 - **`ValueListController`** caches option lists by key. Caches the *promise*, not the result, so concurrent selects
   share one load; a rejection is evicted so the next request retries.
 - **`DragAndDropController`** relays `onDragStart`/`onDragEnd` between `FDraggableItem` and `FDropzone`. Stateless.
+- **`PrintController`** holds the `IPrintState` (`layout`, `pageNames`, `scale`) of a print in progress, or
+  `undefined` when there is none. `FPageCollection` reads it through `usePrintState` and swaps its tab strip for the
+  pages the print is for. It carries no notion of *what* is being printed or why — `@forms/printing` decides that
+  and `begin`s the state; core only renders it. `state` is stored by reference and replaced only in `begin`/`end`,
+  since it is a `useSyncExternalStore` snapshot.
 - **`RulesController`** (in `models/validation/`) runs the rule collection and holds the resulting
   `ViolationCollection`. The manager reassigns its `form` and `ruleCollection` on every `getRulesController()` call,
   because the form it was constructed with is already stale.
@@ -120,9 +125,16 @@ Presentational and mostly prop-driven; they do not reach for the form themselves
   `FNotification`, `FLoadingIndicator`, `FAsyncLoader`.
 - Import: `FDraggableItem`, `FDropzone`.
 
-`FPageCollection` takes `groups` of `{pageDefinition, children(binding)}` and renders them as **one continuous tab
+`FPageCollection` takes `controllers` (the manager, **not** a form controller — it resolves the form and print
+controllers from it) and `groups` of `{pageDefinition, children(binding)}`, and renders them as **one continuous tab
 strip numbered across all groups combined**. It derives the watermark from `form.status` when read-only, and wires
 the page add/delete buttons to the form controller.
+
+While the print controller holds a state, it renders a second way instead: the pages the print is for, flat, inside
+`<div class="f-print f-print--{layout}">`, with the add and delete affordances omitted — neither belongs on paper.
+Pages are selected by page definition **name** and ordered by the print state's `pageNames`, so a printable copy can
+be declared as plain strings by a form module and a name matching a repeating page type contributes every instance
+of it. The watermark is derived once and passed to both branches, so a read-only form is stamped on paper too.
 
 `FFieldSelect` takes `options` as an array **or** a loader `(parentValue?) => Promise<IOptionValue[]>`, plus
 `cacheKey`, `controller` (an `IValueListController`) and `parentValue`. A dependent select is expressed entirely by

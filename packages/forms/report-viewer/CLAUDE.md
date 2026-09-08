@@ -21,7 +21,7 @@ Module dependencies: `ReactRouterModule`, `FormCatalogModule`.
 | [src/components/report-viewer-loader.tsx](src/components/report-viewer-loader.tsx) | The generic data-driven index route: resolves data from the route context and loads whatever form the data names. |
 | [src/components/report-viewer-panel.tsx](src/components/report-viewer-panel.tsx) | Router-agnostic entry point for a host that already has its data. Also imports `@forms/core/theme/_main.scss`. |
 | [src/components/report-viewer-layout.tsx](src/components/report-viewer-layout.tsx) | Bare `<Outlet />` for the `report-viewer` route. |
-| [src/components/report-viewer-options.tsx](src/components/report-viewer-options.tsx) + [options/](src/components/options/) | The floating bottom-right bar: validate, save (only when `canSaveForm`), day/night. |
+| [src/components/report-viewer-options.tsx](src/components/report-viewer-options.tsx) + [options/](src/components/options/) | The floating bottom-right bar: the three built-ins plus whatever `registerOption` added, in one ordered list. |
 | [src/components/modal/manager.tsx](src/components/modal/manager.tsx) · [notification/manager.tsx](src/components/notification/manager.tsx) | Subscribe to their service's events and render `FModal` / `FNotification`. |
 | [src/components/validation/](src/components/validation/) | Off-canvas list of `IRuleViolation`s. |
 
@@ -71,6 +71,22 @@ registerMapper(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>)
 `status`, `type`, `version` from the catalog item** — a form model never assigns its own identity, and without the
 stamp the saved data could not be resolved back to a form. Hands it to the writer if one is registered, and returns
 the data either way.
+
+## The options bar — the other seam
+
+The bar is built from one ordered list: the three built-ins (validate 100, save 200 — still gated on
+`canSaveForm` — day/night 900) plus everything `registerOption` has added, sorted on `order`. So a registered option
+can sit **between** the built-ins rather than only after them.
+
+```ts
+registerOption({ id, order, Component, canShow? })
+```
+
+`Component` is handed `IReportViewerOptionProps` — `{ catalogItem, controllers }`, the same two things the built-ins
+get. Duplicate ids throw. `canShow(catalogItem)` filters per form; an option without one is always offered.
+
+This exists so a package adding a capability supplies its own button rather than the report viewer taking a
+dependency on that package: `@forms/printing` registers the print option at order 300, and nothing here imports it.
 
 ## Routing
 

@@ -1,13 +1,17 @@
 import React from "react";
 import { CNavTab, CNavTabsContext } from "@common/ui/dist/components/nav-tab";
 
-import { IFormController, IPageBinding } from "../../controllers/form-controller";
+import { IControllerManager } from "../../controllers/controller-manager";
+import { IPageBinding } from "../../controllers/form-controller";
 
 import { useForm } from "../../hooks/use-form";
+import { usePrintState } from "../../hooks/use-print-state";
 
 import { PageCollection } from "../../models/page-collection";
 import { PageDefinition } from "../../models/page-definition";
 import { PageModel } from "../../models/page";
+
+import { buildClasses } from "../../utils/class-names";
 
 import { FPage } from "../page/page";
 import { getStatusWatermark } from "../watermark";
@@ -20,8 +24,8 @@ interface IPageCollectionGroup<TPage extends PageModel = PageModel> {
 }
 
 interface IFPageCollectionProps {
-    /** The controller owning the form these pages belong to. */
-    readonly controller: IFormController;
+    /** The controllers belonging to the form these pages belong to; the form controller owns the form and the print controller decides whether the pages render for print. */
+    readonly controllers: IControllerManager;
     /** The page collections to render as one continuous tab strip, in display order. */
     readonly groups: ReadonlyArray<IPageCollectionGroup<any>>;
     /** When true, the add/delete page affordances are not offered. */
@@ -36,15 +40,17 @@ interface IPageEntry {
     readonly binding: IPageBinding<any>;
 }
 
-/** A page collection is a group of related pages rendered together as a single continuous tab strip. Pages are numbered by position across all `groups` combined, not per group — e.g. adding a second front page numbers it "Page 2", even though front pages are their own group. */
-export default function FPageCollection({ controller, groups, isReadOnly, watermark }: IFPageCollectionProps): React.JSX.Element {
+/** A page collection is a group of related pages rendered together as a single continuous tab strip. Pages are numbered by position across all `groups` combined, not per group — e.g. adding a second front page numbers it "Page 2", even though front pages are their own group. While a print is in progress the tab strip gives way to the pages that print is for, laid out flat. */
+export default function FPageCollection({ controllers, groups, isReadOnly, watermark }: IFPageCollectionProps): React.JSX.Element {
+    const controller = controllers.getFormController();
     const form = useForm(controller);
+    const printState = usePrintState(controllers.getPrintController());
 
     // a read-only form is a record of something already settled, so its status is stamped across it; an editable form is
     // still being written and carries none. an explicitly supplied watermark wins over the status-derived one.
     const pageWatermark = watermark ?? (isReadOnly ? getStatusWatermark(form.status) : undefined);
 
-    const entries: Array<IPageEntry> = groups.flatMap((group) => {
+    const toEntries = (source: ReadonlyArray<IPageCollectionGroup<any>>): Array<IPageEntry> => source.flatMap((group) => {
         const pageCollection = form.get<PageCollection>(group.pageDefinition);
         return pageCollection.pages.map((page) => ({
             group,
@@ -53,9 +59,25 @@ export default function FPageCollection({ controller, groups, isReadOnly, waterm
         }));
     });
 
+    const entries: Array<IPageEntry> = toEntries(groups);
+
     const [activeId, setActiveId] = React.useState<string | undefined>(entries[0]?.page.id);
 
     const activeEntry = entries.find((entry) => entry.page.id === activeId) ?? entries[0];
+
+    if (printState) {
+        // the pages are rendered flat rather than as panes, since a print needs every page of the copy in the
+        // document at once; the add and delete affordances go with the tab strip, as neither belongs on paper
+        return (
+            <div className={buildClasses("f-print", `f-print--${printState.layout}`)} style={getPrintStyle(printState.scale)}>
+                {toEntries(selectPrintGroups(groups, printState.pageNames)).map((entry) => (
+                    <FPage key={entry.page.id} formType={form.type} watermark={pageWatermark}>
+                        {entry.group.children(entry.binding)}
+                    </FPage>
+                ))}
+            </div>
+        );
+    }
 
     return (
         <div className="page-collection">
@@ -83,4 +105,25 @@ export default function FPageCollection({ controller, groups, isReadOnly, waterm
             </CNavTabsContext.Provider>
         </div>
     );
+}
+
+/** Builds the inline style carrying the scale the printed pages are shrunk by; the stylesheet falls back to their natural size when none was measured. */
+function getPrintStyle(scale?: number): React.CSSProperties | undefined {
+    // a custom property is not part of CSSProperties, so the literal is asserted into it
+    return scale === undefined ? undefined : ({ "--f-print-scale": scale } as React.CSSProperties);
+}
+
+/**
+ * Narrows the groups to the pages a print is for, in the order it names them. Selection is by page definition
+ * *name* rather than by the definition itself, so a printable copy can be declared as plain strings by a form
+ * module; a name matching a repeating page type contributes every instance of it.
+ */
+function selectPrintGroups(groups: ReadonlyArray<IPageCollectionGroup<any>>, pageNames?: ReadonlyArray<string>): ReadonlyArray<IPageCollectionGroup<any>> {
+    if (!pageNames) {
+        return groups;
+    }
+
+    return pageNames
+        .map((pageName) => groups.find((group) => group.pageDefinition.name === pageName))
+        .filter((group): group is IPageCollectionGroup<any> => group !== undefined);
 }

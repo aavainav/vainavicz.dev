@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { IFormCatalogItem, IFormCatalogService, IFormComponentProps } from "@forms/catalog";
-import { IFormIdentity, IFormMapper, FormFactory, FormModel } from "@forms/core";
+import { IControllerManager, IFormIdentity, IFormMapper, FormFactory, FormModel } from "@forms/core";
 import { createService, Singleton } from "@shrub/core";
 
 import { IReportViewerData, IReportViewerOptions } from "../options";
@@ -59,6 +59,8 @@ export interface IReportViewerService {
     getForms: () => Promise<Array<IFormRegistration>>;
     /** Gets the report data to load for the given context, from the registered data reader if one exists, otherwise falling back to the static data supplied via module options/settings. */
     getData: (context: IFormDataContext) => Promise<IReportViewerData | undefined>;
+    /** Gets the options registered for the given form, in the order they are rendered in the options bar. */
+    getOptions: (catalogItem: IFormCatalogItem) => Array<IReportViewerOption>;
     /** Loads the catalog form matching `identity` (or, when omitted, the given data's `name`/`version`) and populates it with that data. */
     loadForm: (data: IReportViewerData | undefined, identity?: IFormReportIdentity) => Promise<IInitialForm | undefined>;
     /**
@@ -71,6 +73,30 @@ export interface IReportViewerService {
      * is returned whether or not a writer consumed it, so a host that persists the data itself can use this too.
      */
     saveForm: (form: FormModel, catalogItem: IFormCatalogItem, context: IFormDataContext) => Promise<IReportViewerData>;
+}
+
+/**
+ * Defines an option rendered in the report viewer's options bar. The report viewer owns the bar but not what goes
+ * in it beyond its own built-ins, so a package adding a capability registers the button for it here rather than the
+ * report viewer taking a dependency on that package.
+ */
+export interface IReportViewerOption {
+    /** Identifies the option; registering the same id twice throws. */
+    readonly id: string;
+    /** Where the option sits in the bar, ascending. The built-in options are validate 100, save 200 and day/night 900. */
+    readonly order: number;
+    /** The component rendered for the option. */
+    readonly Component: ComponentType<IReportViewerOptionProps>;
+    /** Whether the option is offered for the given form; it is always offered when omitted. */
+    readonly canShow?: (catalogItem: IFormCatalogItem) => boolean;
+}
+
+/** Defines the props handed to every option rendered in the report viewer's options bar. */
+export interface IReportViewerOptionProps {
+    /** The catalog item the form was loaded from, which carries its identity. */
+    readonly catalogItem: IFormCatalogItem;
+    /** The controllers belonging to the form the option acts on. */
+    readonly controllers: IControllerManager;
 }
 
 /**
@@ -99,12 +125,15 @@ export interface IReportViewerRegistrationService {
      * Only one mapper may be registered per identity, and a form without one simply neither populates nor saves.
      */
     registerMapper: <TForm extends FormModel, TData extends object>(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>) => void;
+    /** Registers an option to render in the report viewer's options bar. Only one option may be registered per id. */
+    registerOption: (option: IReportViewerOption) => void;
 }
 
 @Singleton
 export class ReportViewerService implements IReportViewerService, IReportViewerRegistrationService {
     private readonly _forms: Map<string, IFormRegistration> = new Map<string, IFormRegistration>();
     private readonly _mappers: Map<string, IFormMapper<FormModel, IReportViewerData>> = new Map<string, IFormMapper<FormModel, IReportViewerData>>();
+    private readonly _options: Map<string, IReportViewerOption> = new Map<string, IReportViewerOption>();
     private readonly _dataReader?: IFormDataReader;
     private readonly _dataWriter?: IFormDataWriter;
 
@@ -132,6 +161,12 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
 
     async getData(context: IFormDataContext): Promise<IReportViewerData | undefined> {
         return this._dataReader ? await this._dataReader.getData(context) : this.options.data;
+    }
+
+    getOptions(catalogItem: IFormCatalogItem): Array<IReportViewerOption> {
+        return Array.from(this._options.values())
+            .filter(option => !option.canShow || option.canShow(catalogItem))
+            .sort((a, b) => a.order - b.order);
     }
 
     async loadForm(data: IReportViewerData | undefined, identity?: IFormReportIdentity): Promise<IInitialForm | undefined> {
@@ -225,6 +260,14 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
         // each form publishes its own contract, so the registry can only hold them erased; this is the one place the
         // concrete pair is widened, which keeps the cast off every form module's registration.
         this._mappers.set(key, <IFormMapper<FormModel, IReportViewerData>><unknown>mapper);
+    }
+
+    registerOption(option: IReportViewerOption): void {
+        if (this._options.has(option.id)) {
+            throw new Error(`An option with the id of ${option.id} has already been registered with the report viewer.`);
+        }
+
+        this._options.set(option.id, option);
     }
 
     /** Gets the mapper registered for the given form, if one was registered. */
