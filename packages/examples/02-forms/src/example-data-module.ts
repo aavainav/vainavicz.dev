@@ -4,6 +4,7 @@ import { IFormDataContext, IReportViewerConfiguration, ReportViewerModule } from
 import { IModuleBootstrapper } from "@forms/workbench";
 
 import { mockCitations } from "./mock-citation-data";
+import { mockGAUTCRecords } from "./mock-ga-utc-data";
 import { mockPublicContactOrWarningRecords } from "./mock-public-contact-or-warning-data";
 import { mockTR310Records } from "./mock-tr310-data";
 
@@ -12,10 +13,19 @@ import { mockTR310Records } from "./mock-tr310-data";
  * is stamped with.
  *
  * Keyed by route rather than by anything in the data context, because a context carries only the matched route's
- * params and query string and all three form routes are static paths with neither. A host fetching from a real
- * source already knows which record it is asking for.
+ * params and query string and every form route is a static path with neither. A host fetching from a real source
+ * already knows which record it is asking for.
+ *
+ * The **last** entry is also the fallback `getForm()` serves to any unmatched route, which is what keeps `/`
+ * rendering a form at all - so add a new entry above it rather than after it, or `/` quietly changes form.
  */
 const forms = [
+    {
+        path: "ga/utc",
+        identity: { name: "GA Uniform Traffic Citation", version: "1.0" },
+        type: "citation",
+        records: mockGAUTCRecords
+    },
     {
         path: "sc/432",
         identity: { name: "SC Form 432 - Public Contact / Warning", version: "1.0" },
