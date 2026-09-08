@@ -53,7 +53,7 @@ export interface IFormDataWriter {
 export interface IReportViewerService {
     /** Gets whether forms should render read-only by default, from the module options/settings. */
     readonly isReadOnly: boolean;
-    /** Gets whether the form with the given identity can be saved, which it can once a mapper is registered to extract its data. */
+    /** Gets whether the form with the given identity can be saved, which it can once a mapper is registered to extract its data and a writer is registered to persist it. */
     canSaveForm: (identity: IFormIdentity) => boolean;
     /** Gets the forms registered with this report viewer, each paired with the route it is reachable at. */
     getForms: () => Promise<Array<IFormRegistration>>;
@@ -152,7 +152,9 @@ export class ReportViewerService implements IReportViewerService, IReportViewerR
     }
 
     canSaveForm(identity: IFormIdentity): boolean {
-        return !!this.getMapper(identity);
+        // save is only offered when the data can both be extracted and be put somewhere; without a writer the
+        // extracted data would be discarded and the user still told the report had been saved
+        return !!this._dataWriter && !!this.getMapper(identity);
     }
 
     async getForms(): Promise<Array<IFormRegistration>> {

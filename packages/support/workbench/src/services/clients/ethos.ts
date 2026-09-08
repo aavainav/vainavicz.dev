@@ -206,13 +206,9 @@ export class EthosClientService implements IEthosClientService {
         }
 
         if (response.status === ResponseStatus.success && response.payload) {
-            const configurationIds = response.payload.configurationIds;
-
-            if (configurationIds && configurationIds.length === 0) {
-                return { success: false, error: "No form configurations ids were returned." };
-            }
-
-            return { success: true, result: configurationIds };
+            // an agency with nothing assigned to it is an empty result, not a failure; reporting it as an error
+            // leaves a caller unable to tell it apart from a call that did not succeed
+            return { success: true, result: response.payload.configurationIds ?? [] };
         }
 
         return { success: false, error: "Could not fetch the form configuration ids."};

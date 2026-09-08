@@ -19,11 +19,7 @@ const layouts: ReadonlyArray<{ readonly layout: PrintLayout; readonly name: stri
     { layout: "side-by-side", name: "Side by side", description: "The pages beside one another on one sheet, scaled to fit." }
 ];
 
-/**
- * Defines the body of the print dialog, for choosing which copy of a form to print and how its pages are laid out
- * on the sheet. The dialog chrome belongs to the modal service, which is handed its actions when the modal opens,
- * so the choice is reported back through `onChange` rather than read off this component.
- */
+/** Defines the body of the print dialog, for choosing which copy of a form to print. */
 export const PrintDialog = ({ initial, profiles, onChange }: IPrintDialogProps): React.JSX.Element => {
     const [profileId, setProfileId] = useState(initial.profileId);
     const [layout, setLayout] = useState<PrintLayout>(initial.layout ?? "top-down");

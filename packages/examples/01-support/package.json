@@ -11,6 +11,7 @@
     "dependencies": {
         "@areas/agencies": "1.0.0",
         "@areas/code-lists": "1.0.0",
+        "@areas/data-entry": "1.0.0",
         "@areas/form-configurations": "1.0.0",
         "@areas/overview": "1.0.0",
         "@areas/queues": "1.0.0",
@@ -19,6 +20,7 @@
         "@areas/users": "1.0.0",
         "@common/react": "1.0.0",
         "@common/ui": "1.0.0",
+        "@forms/printing": "1.0.0",
         "@forms/public-contact-or-warning": "1.0.0",
         "@forms/s438": "1.0.0",
         "@support/login": "1.0.0",

@@ -10,6 +10,8 @@ import "@forms/core/theme/_main.scss";
 export interface IReportViewerPanelOptions extends IFormReportIdentity {
     /** When true, every field on the form is disabled and its editing affordances (add/delete page, drag-and-drop import) are not offered. */
     readonly isReadOnly?: boolean;
+    /** Whether the options bar is rendered beneath the form. */
+    readonly showOptions?: boolean;
 }
 
 interface IReportViewerPanelProps {
@@ -26,7 +28,7 @@ export default function ReportViewerPanel({ data, options }: IReportViewerPanelP
 
     return (
         <FAsyncLoader<IInitialForm | undefined> op={() => reportViewerService.loadForm(data, options)}>
-            {(initialForm) => initialForm && <ReportViewerForm initialForm={initialForm} isReadOnly={!!isReadOnly} />}
+            {(initialForm) => initialForm && <ReportViewerForm initialForm={initialForm} isReadOnly={!!isReadOnly} showOptions={options?.showOptions} />}
         </FAsyncLoader>
     );
 }

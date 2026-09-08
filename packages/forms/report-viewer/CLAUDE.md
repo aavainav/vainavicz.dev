@@ -19,7 +19,7 @@ Module dependencies: `ReactRouterModule`, `FormCatalogModule`.
 | [src/components/report-viewer.tsx](src/components/report-viewer.tsx) | `ReportViewer` — renders `ReportViewerForm` when handed an `initialForm`, otherwise `<Outlet />`. |
 | [src/components/report-viewer-form.tsx](src/components/report-viewer-form.tsx) | Owns the `ControllerManager`, wires `useFormController`, applies read-only, sets the delete-page confirmation. **Both `ReportViewer` and `ReportViewerPanel` render this**, so every host wires a form identically. |
 | [src/components/report-viewer-loader.tsx](src/components/report-viewer-loader.tsx) | The generic data-driven index route: resolves data from the route context and loads whatever form the data names. |
-| [src/components/report-viewer-panel.tsx](src/components/report-viewer-panel.tsx) | Router-agnostic entry point for a host that already has its data. Also imports `@forms/core/theme/_main.scss`. |
+| [src/components/report-viewer-panel.tsx](src/components/report-viewer-panel.tsx) | Router-agnostic entry point for a host that already has its data. Its `options` carry the form identity plus `isReadOnly` and `showOptions`. Also imports `@forms/core/theme/_main.scss`. |
 | [src/components/report-viewer-layout.tsx](src/components/report-viewer-layout.tsx) | Bare `<Outlet />` for the `report-viewer` route. |
 | [src/components/report-viewer-options.tsx](src/components/report-viewer-options.tsx) + [options/](src/components/options/) | The floating bottom-right bar: the three built-ins plus whatever `registerOption` added, in one ordered list. |
 | [src/components/modal/manager.tsx](src/components/modal/manager.tsx) · [notification/manager.tsx](src/components/notification/manager.tsx) | Subscribe to their service's events and render `FModal` / `FNotification`. |
@@ -53,7 +53,9 @@ registerMapper(identity: IFormIdentity, mapper: IFormMapper<TForm, TData>)
   the latest, and the mapper must match what was actually resolved.
 - One mapper per identity; duplicates throw.
 - This is the one place the concrete `IFormMapper<TForm, TData>` pair is widened, so no form module needs a cast.
-- `canSaveForm(identity)` is simply "is a mapper registered", and gates the save button.
+- `canSaveForm(identity)` is "is a mapper registered **and** a data writer registered", and gates the save button.
+  Both halves matter: with a mapper but no writer, `saveForm` would extract the data, find nothing to hand it to, and
+  the save option would still report the report as saved.
 
 ## Load and save
 
