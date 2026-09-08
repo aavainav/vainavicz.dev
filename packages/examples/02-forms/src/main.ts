@@ -1,4 +1,5 @@
 import { WorkbenchBootstrapper } from "@forms/workbench";
+import { GAUTCFormBootstrapper } from "@forms/ga-utc";
 import { OKParkingFormBootstrapper } from "@forms/ok-parking";
 import { OKTrafficFormBootstrapper } from "@forms/ok-traffic";
 import { PublicContactOrWarningFormBootstrapper } from "@forms/public-contact-or-warning";
@@ -15,6 +16,7 @@ await WorkbenchBootstrapper.start({
     bootstrappers: [
         DropzoneDemoBootstrapper,
         ExampleDataBootstrapper,
+        GAUTCFormBootstrapper,
         HomeBootstrapper,
         OKParkingFormBootstrapper,
         OKTrafficFormBootstrapper,

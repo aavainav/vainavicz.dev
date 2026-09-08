@@ -17,13 +17,14 @@ task recipes; open that one rather than reading the package's source to orient.
 | [south-carolina/tr310/](south-carolina/tr310/) | `@forms/tr310` | SC TR-310 traffic collision report. The largest form. |
 | [oklahoma/parking/](oklahoma/parking/) | `@forms/ok-parking` | OKC parking violation. |
 | [oklahoma/traffic/](oklahoma/traffic/) | `@forms/ok-traffic` | OKC traffic citation and complaint. |
+| [georgia/utc/](georgia/utc/) | `@forms/ga-utc` | GA uniform traffic citation, summons, and accusation (Atlanta). The checkbox-heavy form. |
 
 Dependency direction (nothing points back up):
 
 ```
 core  ←  catalog  ←  report-viewer  ←  workbench
   ↑         ↑             ↑              ↑
-  └─────────┴─────value-lists────┴───── form packages (south-carolina/*, oklahoma/*)
+  └─────────┴─────value-lists────┴───── form packages (south-carolina/*, oklahoma/*, georgia/*)
 ```
 
 ## The five layers of a form package
@@ -66,7 +67,8 @@ in one is a change in all three in the same places.
 ## Adding a whole new form — the checklist
 
 1. New package under `packages/forms/<jurisdiction>/<form>/` (copy [s438](south-carolina/s438/) for a
-   fixed-page form, [tr310](south-carolina/tr310/) for one with repeating pages).
+   fixed-page form, [tr310](south-carolina/tr310/) for one with repeating pages,
+   [ga-utc](georgia/utc/) for one whose answers are printed rows of checkboxes rather than coded boxes).
 2. `package.json` deps: `@forms/catalog`, `@forms/core`, `@forms/report-viewer`, `@forms/workbench`, plus
    `@forms/value-lists` if it has option fields. `tsconfig.json` extends `../../tsconfig.base.json`.
 3. Schema → page/section models → section components → data contract → mapper → rules.

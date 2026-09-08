@@ -28,7 +28,7 @@ runs `tsc -b && vite build` here after lerna has built every package it depends 
 | --- | --- | --- |
 | `/` | `ReportViewerLoader` — resolves the form from whatever the data reader returns | `@forms/report-viewer` |
 | `/home` | `HomePage` | [src/home/home-module.ts](src/home/home-module.ts) |
-| `/ok/parking` · `/ok/traffic` · `/sc/432` · `/sc/s438` · `/sc/tr310` | each form package's `*FormLoader`, pinned to one `CATALOG_IDENTITY` | the form packages |
+| `/ga/utc` · `/ok/parking` · `/ok/traffic` · `/sc/432` · `/sc/s438` · `/sc/tr310` | each form package's `*FormLoader`, pinned to one `CATALOG_IDENTITY` | the form packages |
 | `/demo/dropzone` · `/demo/watermark` | the demo pages | [src/demos/](src/demos/) |
 | `*` | `NotFound` | `@forms/report-viewer` |
 
