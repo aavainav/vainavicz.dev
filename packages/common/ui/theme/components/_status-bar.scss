@@ -1,0 +1,31 @@
+@use "../variables" as v;
+
+// the status bar along the bottom of the shell, kept in sight at the bottom of the window as the page scrolls
+
+.status-bar {
+    background-color: var(--ui-background);
+    border-top: v.$line-width solid var(--ui-line);
+    bottom: 0;
+    color: var(--ui-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    gap: 16px;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    letter-spacing: 0.06em;
+    padding: 8px 20px;
+    position: sticky;
+}
+
+.status-bar__entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+// deep space's signal; the entries keep their case, since they are file names
+.status-bar__signal {
+    text-transform: uppercase;
+}

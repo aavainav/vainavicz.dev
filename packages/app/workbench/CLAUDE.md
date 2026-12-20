@@ -2,8 +2,8 @@
 
 The shell every area of the site plugs into, modelled on atom.workbench's: `WorkbenchModule` owns the routes and
 renders the app, and each area is a shrub module that registers itself through `IWorkbenchConfiguration`. The shell
-is a header (with the light/dark toggle), an explorer with a section for every area, and an editor the current route
-draws in.
+is a header (with the light/dark toggle), an explorer with a section for every area, an editor the current route
+draws in, and a status bar along the bottom.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
@@ -19,6 +19,7 @@ own.
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
+| `IStatusService` / `StatusService` | Holds what the status bar says about the open page: `entries`, `setEntries(entries)`, and `onChanged` raised with each new list. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
 | `IWorkbenchArea`, `IWorkbenchMenu`, `IWorkbenchMenuItem`, `IWorkbenchRoute` | The shapes an area registers. |
@@ -39,6 +40,17 @@ own.
   is its section of the explorer: the `title` is the section's heading and the `items` its links (`href`, `title`),
   so one area can list many (the workspace lists every project). Sections sit in menu `order`.
 - Every route is lazy: `lazy: () => import("./components").then(module => ({ Component: module.default }))`.
+
+## Status bar
+
+- `StatusBar` runs along the bottom of the shell, under the explorer and the editor: deep space's signal
+  (`● All systems nominal`), then what the open page says about itself, and `© <year> Adam` at the far end. It sticks
+  to the bottom of the window as the page scrolls, so it has the page's background.
+- **The page in the editor says what it is through `IStatusService`**, which any area can use: it sets its entries
+  as it is drawn and clears them (`setEntries([])`) as it goes, in an effect, so moving between pages clears the old
+  one's before the new one sets its own. A page that sets nothing (not-found) leaves only the signal.
+- The page is drawn before the bar, so its effect sets its entries before the bar's effect listens; **`StatusBar`
+  reads the entries again once it listens**, so it never misses the first page's.
 
 ## Storage
 
@@ -74,7 +86,7 @@ own.
 
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-header`, `workbench-header__brand`,
 `workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
-`workbench-editor`, `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
+`workbench-editor`, `workbench-status`, `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
 classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
 
 ## Tests
@@ -83,7 +95,9 @@ classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, 
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
 real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
-their links, and not-found; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
+their links, not-found, and the status bar after the editor; `status-service.test.ts` covers starting empty and
+setting entries; `status-bar.test.ts` draws the bar over a real status service: the signal and copyright, entries set
+before it was drawn, and entries following the service; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
 a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real
 storage service; `theme-toggle.test.ts` clicks the switch. The storage and theme tests clear the storage they use

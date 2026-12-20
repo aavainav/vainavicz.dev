@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router";
+import { IStatusService } from "@app/workbench";
 import { useService } from "@common/react";
 
 import { IProjectService } from "../services";
@@ -8,6 +9,13 @@ import Tabs from "./tabs";
 /** The workspace's front page, `overview.md`: a course from the origin to a project, who built the site, and the manifest of its projects. */
 export default function Overview(): React.JSX.Element {
     const projects = useService<IProjectService>(IProjectService).getProjects();
+    const statusService = useService<IStatusService>(IStatusService);
+
+    // the status bar names the open file while it shows
+    useEffect(() => {
+        statusService.setEntries(["overview.md", "Markdown"]);
+        return () => statusService.setEntries([]);
+    }, [statusService]);
 
     return (
         <section id="workspace-overview" className="workspace">

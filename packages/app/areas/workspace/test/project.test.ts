@@ -35,6 +35,12 @@ describe("Project", () => {
             .toEqual([["1", "export class FormsProject {"], ["2", "}"]]);
     });
 
+    it("names its file and the file's length in the status bar", async () => {
+        const { statusService } = await drawWorkspace("/project/forms", [project]);
+
+        expect(statusService.entries).toEqual(["forms.project.ts", "2 lines · TypeScript"]);
+    });
+
     it("asks to be run before it has, in both of the panel's tabs", async () => {
         const container = await drawProject("/project/forms");
         const body = (): string | null | undefined => container.querySelector("#workspace-panel__body")?.textContent;
@@ -61,5 +67,13 @@ describe("Project", () => {
         const container = await drawProject("/project/nowhere");
 
         expect(container.querySelector("#workbench-not-found")?.textContent).toContain("/project/nowhere");
+    });
+
+    it("takes its entries out of the status bar when the visitor moves on", async () => {
+        const { router, statusService } = await drawWorkspace("/project/forms", [project]);
+
+        await act(() => router.navigate("/project/nowhere"));
+
+        expect(statusService.entries).toEqual([]);
     });
 });

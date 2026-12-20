@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { IStatusService } from "@app/workbench";
 import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
@@ -33,9 +34,11 @@ export interface IEditorProps {
 /** A project open in the editor: its file under the tab strip, which ends in ▶ Run, and the panel under it. */
 export default function Editor({ project }: IEditorProps): React.JSX.Element {
     const runService = useService<IRunService>(IRunService);
+    const statusService = useService<IStatusService>(IStatusService);
     const tabService = useService<ITabService>(ITabService);
     const run = useRun(project.id);
     const [chosenTab, setChosenTab] = useState<PanelTab>();
+    const lines = project.file.source.split("\n").length;
 
     // until the visitor picks a tab, the panel follows the run: its output while it prints, its preview once it is done
     const tab = chosenTab ?? (run?.status === "done" ? "preview" : "output");
@@ -50,6 +53,12 @@ export default function Editor({ project }: IEditorProps): React.JSX.Element {
     useEffect(() => {
         tabService.open(project.id);
     }, [project.id, tabService]);
+
+    // the status bar names the open file and its length while it shows
+    useEffect(() => {
+        statusService.setEntries([project.file.name, `${lines} lines · TypeScript`]);
+        return () => statusService.setEntries([]);
+    }, [lines, project.file.name, statusService]);
 
     return (
         <section id="workspace-project" className="workspace">

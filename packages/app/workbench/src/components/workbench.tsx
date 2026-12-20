@@ -3,9 +3,10 @@ import { Link, NavLink, Outlet } from "react-router";
 import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
+import StatusBar from "./status-bar";
 import ThemeToggle from "./theme-toggle";
 
-/** The workbench: a header, an explorer with a section for every area, and the editor the current route draws in. */
+/** The workbench: a header, an explorer with a section for every area, the editor the current route draws in, and the status bar under them. */
 export default function Workbench(): React.JSX.Element {
     const areas = useService<IAreaService>(IAreaService).getAreas();
 
@@ -28,6 +29,7 @@ export default function Workbench(): React.JSX.Element {
             <main id="workbench-editor" className="workbench__editor">
                 <Outlet />
             </main>
+            <StatusBar />
         </div>
     );
 }

@@ -1,7 +1,7 @@
 @use "../variables" as v;
 
-// the page, and the shell every area draws in: the header across the top, the explorer down the left and the editor
-// beside it. square edges and one-pixel lines, in light and dark
+// the page, and the shell every area draws in: the header across the top, the explorer down the left, the editor
+// beside it and the status bar (_status-bar.scss) along the bottom. square edges and one-pixel lines, in light and dark
 
 body {
     background-attachment: fixed;
@@ -43,7 +43,8 @@ code {
 .workbench {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    // the header, the explorer and editor side by side, then the status bar
+    grid-template-rows: auto minmax(0, 1fr) auto;
     min-height: 100vh;
 }
 
@@ -136,7 +137,7 @@ code {
 @media (max-width: 1080px) {
     .workbench {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
     }
 
     .workbench__explorer {

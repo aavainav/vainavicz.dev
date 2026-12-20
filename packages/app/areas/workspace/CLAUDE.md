@@ -51,6 +51,8 @@ The services and components are the workspace's own and are not exported.
   `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens the one to its left**:
   the project before it, or overview.md at `/`. `Editor` opens its project's tab as it is drawn, so a project opened
   from the explorer or the overview gets one.
+- **Each page tells the workbench's status bar what it is** (`IStatusService.setEntries`), and clears that as it
+  goes: the overview `overview.md` and `Markdown`, a project its file's name and `<n> lines · TypeScript`.
 - **`RunService` runs projects and keeps each one's last run** (`IRun`: the `lines` printed so far and a `status`,
   `running` or `done`). `run(project)` prints the project's `output` one line every 120ms, then finishes; running
   again starts over and clears the old timer. `onChanged` is raised at the start and with every line. Runs outlive
@@ -92,12 +94,14 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
   ids, passed over).
 - `draw-workspace.ts` is the page tests' helper, not a test: `drawWorkspace(path, projects)` draws the overview (`/`)
-  and the project route (`/project/:id`) in a memory router over the real services, and answers the `container` and
-  the `router`. Each page test clears `sessionStorage` after itself, since the tabs are kept there.
-- `project.test.ts`: the open file's tab and numbered lines, both panel tabs' hints before a run, a run printing its
-  output and then showing the preview, and not-found for an unknown id.
+  and the project route (`/project/:id`) in a memory router over the real services, and answers the `container`,
+  the `router` and the `statusService` the pages set their entries on. Each page test clears `sessionStorage` after
+  itself, since the tabs are kept there.
+- `project.test.ts`: the open file's tab and numbered lines, its status entries, both panel tabs' hints before a
+  run, a run printing its output and then showing the preview, not-found for an unknown id, and its status entries
+  cleared when the visitor moves on.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
-  projects registered in, and a row opening its project's file.
+  projects registered in, its status entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the
   overview, closing the open tab (to the one on its left, or overview.md for the last), and closing another tab
   leaving the editor where it is.

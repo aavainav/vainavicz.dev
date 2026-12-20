@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { waitFor } from "@common/testing";
 
 import { IProject, ProjectKind } from "../src/models/project";
-import { drawWorkspace } from "./draw-workspace";
+import { drawWorkspace, IDrawnWorkspace } from "./draw-workspace";
 
 /** A project with a one-line file, named after its id. */
 function createProject(id: string, title: string, kind: ProjectKind, order: number): IProject {
@@ -20,9 +20,9 @@ function createProject(id: string, title: string, kind: ProjectKind, order: numb
 }
 
 /** Draws the overview, with atom.workbench registered before atom.forms but ordered after it. */
-async function drawOverview(): Promise<HTMLElement> {
+async function drawOverview(): Promise<IDrawnWorkspace> {
     const projects = [createProject("atom-workbench", "atom.workbench", "app", 2), createProject("atom-forms", "atom.forms", "lib", 1)];
-    return (await drawWorkspace("/", projects)).container;
+    return drawWorkspace("/", projects);
 }
 
 describe("Overview", () => {
@@ -31,7 +31,7 @@ describe("Overview", () => {
     });
 
     it("lists every project in the manifest, numbered in order, each linking to its file", async () => {
-        const container = await drawOverview();
+        const { container } = await drawOverview();
 
         const rows = [...container.querySelectorAll("#workspace-overview__manifest .overview__project")];
         expect(rows.map(row => [
@@ -45,8 +45,14 @@ describe("Overview", () => {
         ]);
     });
 
+    it("names overview.md in the status bar", async () => {
+        const { statusService } = await drawOverview();
+
+        expect(statusService.entries).toEqual(["overview.md", "Markdown"]);
+    });
+
     it("opens a project's file from the manifest", async () => {
-        const container = await drawOverview();
+        const { container } = await drawOverview();
 
         act(() => container.querySelector<HTMLAnchorElement>(".overview__project")!.click());
 
