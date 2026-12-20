@@ -12,6 +12,8 @@ export interface IProject {
     readonly file: IProjectFile;
     /** Names the project in its address: `/project/<id>`. */
     readonly id: string;
+    /** What the project is, as the overview's manifest names it. */
+    readonly kind: ProjectKind;
     /** Where the project sits in the manifest; lower comes first. */
     readonly order?: number;
     /** What running the project prints in the Output tab, a line at a time. */
@@ -30,3 +32,6 @@ export interface IProjectFile {
     /** The file's text. */
     readonly source: string;
 }
+
+/** Defines what a project is: an app, a library, or this site. */
+export type ProjectKind = "app" | "lib" | "site";

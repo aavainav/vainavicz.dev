@@ -31,7 +31,7 @@ file it shows, the module's `name` (`project-atom-forms`) and class, and the cla
 1. Copy the package, and rename it `@projects/<name>` in `package.json`, `<name>` being the project's own name in
    kebab case (`atom.workbench` is `atom-workbench`).
 2. Rename the module class, its `name` (`project-<name>`) and the bootstrapper export in `src/index.ts`.
-3. Give the project its own `id`, `title`, `order`, file, output and preview.
+3. Give the project its own `id`, `title`, `kind` (`"app"`, `"lib"` or `"site"`), `order`, file, output and preview.
 4. Add the bootstrapper to the web app's `main.tsx` and the package to its `package.json`; until then the project
    does not load.
 5. Add a `CLAUDE.md`.

@@ -13,6 +13,7 @@ export class AtomFormsProjectModule implements IModule {
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
             file: { name: "atom-forms.project.ts", source },
             id: "atom-forms",
+            kind: "lib",
             order: 1,
             output,
             preview: () => import("./components/preview"),

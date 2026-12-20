@@ -2,9 +2,10 @@ import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
-import { IRun, IRunService } from "../services";
+import { IRun, IRunService, ITabService } from "../services";
 import Code from "./code";
 import Panel, { PanelTab } from "./panel";
+import Tabs from "./tabs";
 
 /** Follows a project's last run: what it has printed, and whether it is done. */
 function useRun(projectId: string): IRun | undefined {
@@ -29,9 +30,10 @@ export interface IEditorProps {
     readonly project: IProject;
 }
 
-/** A project open in the editor: its file under a strip of tabs ending in ▶ Run, and the panel under it. */
+/** A project open in the editor: its file under the tab strip, which ends in ▶ Run, and the panel under it. */
 export default function Editor({ project }: IEditorProps): React.JSX.Element {
     const runService = useService<IRunService>(IRunService);
+    const tabService = useService<ITabService>(ITabService);
     const run = useRun(project.id);
     const [chosenTab, setChosenTab] = useState<PanelTab>();
 
@@ -44,14 +46,18 @@ export default function Editor({ project }: IEditorProps): React.JSX.Element {
         runService.run(project);
     };
 
+    // opening a project's file gives it a tab, which stays when the visitor moves on
+    useEffect(() => {
+        tabService.open(project.id);
+    }, [project.id, tabService]);
+
     return (
         <section id="workspace-project" className="workspace">
-            <div className="workspace__tabs">
-                <span id="workspace-project__file" className="workspace__tab workspace__tab--open">{project.file.name}</span>
+            <Tabs projectId={project.id}>
                 <button id="workspace-project__run" className="workspace__run" type="button" disabled={running} onClick={start}>
                     <span aria-hidden="true">▶</span> {running ? "Running" : "Run"}
                 </button>
-            </div>
+            </Tabs>
             <div className="workspace__file">
                 <Code source={project.file.source} />
             </div>

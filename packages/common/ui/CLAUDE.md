@@ -12,7 +12,7 @@ no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_
 | `theme/_main.scss` | The entry: `@use`s the themes, then each component's partial, alphabetically. |
 | `theme/_variables.scss` | What light and dark share: the fonts' `@import`, `$accent`, the three font stacks, `$line-width`. |
 | `theme/_theme.scss` | What differs: the `$colors` map, each name a `(light, dark)` pair, emitted as `--ui-<name>` custom properties. |
-| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_code.scss` (the code view: numbered lines, a colour per token kind), `_not-found.scss`, `_panel.scss` (the Output and Preview panel under the editor), `_theme-toggle.scss`, `_workspace.scss` (the open file's tab strip and ▶ Run). |
+| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_code.scss` (the code view: numbered lines, a colour per token kind), `_not-found.scss`, `_overview.scss` (the front page, `overview.md`: the course drawing, the headline and the manifest), `_panel.scss` (the Output and Preview panel under the editor), `_theme-toggle.scss`, `_workspace.scss` (the editor's tab strip, each tab's link and ×, and ▶ Run). |
 
 ## How the themes work
 

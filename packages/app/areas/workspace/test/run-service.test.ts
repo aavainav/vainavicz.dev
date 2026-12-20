@@ -7,6 +7,7 @@ import { RunService } from "../src/services";
 const project: IProject = {
     file: { name: "forms.project.ts", source: "" },
     id: "forms",
+    kind: "lib",
     output: ["compiling", "ready"],
     preview: async () => ({ default: () => null }),
     title: "atom.forms"

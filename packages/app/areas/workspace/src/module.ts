@@ -2,7 +2,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { IProject } from "./models/project";
-import { HighlightService, IHighlightService, IProjectService, IRunService, ProjectService, RunService } from "./services";
+import { HighlightService, IHighlightService, IProjectService, IRunService, ITabService, ProjectService, RunService, TabService } from "./services";
 
 export const IWorkspaceConfiguration = createConfig<IWorkspaceConfiguration>();
 
@@ -12,7 +12,7 @@ export interface IWorkspaceConfiguration {
     registerProject: (project: IProject) => void;
 }
 
-/** Defines the workspace, the IDE every project opens in: the manifest in the explorer, and a project's file in the editor. */
+/** Defines the workspace, the IDE every project opens in: the overview and the manifest in the explorer, and the open file in the editor. */
 export class WorkspaceModule implements IModule {
     readonly name = "workspace";
     readonly dependencies = [WorkbenchModule];
@@ -27,15 +27,27 @@ export class WorkspaceModule implements IModule {
         registration.register<IHighlightService, HighlightService>(IHighlightService, HighlightService);
         registration.register<IProjectService, ProjectService>(IProjectService, ProjectService);
         registration.register<IRunService, RunService>(IRunService, RunService);
+        registration.register<ITabService, TabService>(ITabService, TabService);
     }
 
     async configure({ config, next, services }: IModuleConfigurator): Promise<void> {
         // every project registers here, so the manifest can list them all
         await next();
 
-        const projects = services.get<IProjectService>(IProjectService).getProjects();
-        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerArea({
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+        workbench.registerArea({
             name: "workspace",
+            menu: {
+                items: [{ href: "/", title: "overview.md" }],
+                order: 1,
+                route: { index: true, lazy: () => import("./components/overview").then(module => ({ Component: module.default })) },
+                title: "Workspace"
+            }
+        });
+
+        const projects = services.get<IProjectService>(IProjectService).getProjects();
+        workbench.registerArea({
+            name: "manifest",
             menu: {
                 items: projects.map(project => ({ href: `/project/${project.id}`, title: project.title })),
                 order: 2,

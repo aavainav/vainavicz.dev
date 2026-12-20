@@ -13,6 +13,7 @@ export class VainaviczDevProjectModule implements IModule {
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
             file: { name: "vainavicz-dev.project.ts", source },
             id: "vainavicz-dev",
+            kind: "site",
             order: 3,
             output,
             preview: () => import("./components/preview"),

@@ -13,6 +13,7 @@ export class AtomWorkbenchProjectModule implements IModule {
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
             file: { name: "atom-workbench.project.ts", source },
             id: "atom-workbench",
+            kind: "app",
             order: 2,
             output,
             preview: () => import("./components/preview"),

@@ -1,0 +1,56 @@
+import { act } from "react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { waitFor } from "@common/testing";
+
+import { IProject, ProjectKind } from "../src/models/project";
+import { drawWorkspace } from "./draw-workspace";
+
+/** A project with a one-line file, named after its id. */
+function createProject(id: string, title: string, kind: ProjectKind, order: number): IProject {
+    return {
+        file: { name: `${id}.project.ts`, source: "export class Project {}" },
+        id,
+        kind,
+        order,
+        output: [],
+        preview: async () => ({ default: () => null }),
+        title
+    };
+}
+
+/** Draws the overview, with atom.workbench registered before atom.forms but ordered after it. */
+async function drawOverview(): Promise<HTMLElement> {
+    const projects = [createProject("atom-workbench", "atom.workbench", "app", 2), createProject("atom-forms", "atom.forms", "lib", 1)];
+    return (await drawWorkspace("/", projects)).container;
+}
+
+describe("Overview", () => {
+    afterEach(() => {
+        sessionStorage.clear();
+    });
+
+    it("lists every project in the manifest, numbered in order, each linking to its file", async () => {
+        const container = await drawOverview();
+
+        const rows = [...container.querySelectorAll("#workspace-overview__manifest .overview__project")];
+        expect(rows.map(row => [
+            row.querySelector(".overview__number")?.textContent,
+            row.querySelector(".overview__name")?.textContent,
+            row.querySelector(".overview__kind")?.textContent,
+            row.getAttribute("href")
+        ])).toEqual([
+            ["01", "atom.forms", "lib →", "/project/atom-forms"],
+            ["02", "atom.workbench", "app →", "/project/atom-workbench"]
+        ]);
+    });
+
+    it("opens a project's file from the manifest", async () => {
+        const container = await drawOverview();
+
+        act(() => container.querySelector<HTMLAnchorElement>(".overview__project")!.click());
+
+        await waitFor(() => container.querySelector("#workspace-project") !== null);
+        expect(container.querySelector("#workspace-tabs__atom-forms .workspace__tab-link")?.textContent).toBe("atom-forms.project.ts");
+    });
+});
