@@ -18,10 +18,11 @@ export interface IWorkbenchRoute {
     readonly id?: string;
     /** Whether this is the index route of its parent; a route needs this or a path. */
     readonly index?: boolean;
-    /** Loads the route's component. */
-    readonly lazy: LazyRouteFunction<BaseRouteObject>;
     /** The route's path; a route needs this or index. */
     readonly path?: string;
+
+    /** Loads the route's component. */
+    lazy: LazyRouteFunction<BaseRouteObject>;
 }
 
 @Singleton

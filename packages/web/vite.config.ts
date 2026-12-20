@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 /**
- * Names a lazy chunk after the workspace package it comes from and the file it starts at (`overview-module`,
- * `overview-components`, `workbench-not-found`), since Vite would name it after the file alone and every area's are
+ * Names a lazy chunk after the workspace package it comes from and the file it starts at (`atom-forms-module`,
+ * `atom-forms-preview`, `workspace-project`), since Vite would name it after the file alone and every area's are
  * `module` and `index`. A chunk from anywhere else keeps Vite's own name.
  */
 function nameChunk(facadeModuleId: string | null): string {

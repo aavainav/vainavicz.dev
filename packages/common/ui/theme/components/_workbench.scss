@@ -126,6 +126,9 @@ code {
 }
 
 .workbench__editor {
+    // a column, so the page drawn in it can fill its height
+    display: flex;
+    flex-direction: column;
     min-width: 0;
 }
 

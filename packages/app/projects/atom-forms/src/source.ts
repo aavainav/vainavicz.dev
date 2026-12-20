@@ -1,7 +1,7 @@
-/** The text of `forms.project.ts`, the file the workspace shows for atom.forms. */
+/** The text of `atom-forms.project.ts`, the file the workspace shows for atom.forms. */
 export const source = `/** Citations, crash reports and warnings, drawn as
  *  the paper form or as a step-by-step wizard. */
-export class FormsProject implements IProject {
+export class AtomFormsProject implements IProject {
     readonly name = "atom.forms";
     readonly dependencies = [ShrubCore];
     readonly packages = [

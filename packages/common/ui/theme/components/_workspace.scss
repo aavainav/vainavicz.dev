@@ -4,7 +4,39 @@
 
 .workspace {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
+}
+
+// the open file, taking whatever height the panel leaves
+.workspace__file {
+    flex: 1 1 auto;
+}
+
+// ▶ Run, at the strip's far end, after its line
+.workspace__run {
+    background-color: transparent;
+    border: 0;
+    border-bottom: v.$line-width solid var(--ui-line);
+    border-left: v.$line-width solid var(--ui-line);
+    color: var(--ui-keyword);
+    cursor: pointer;
+    font-family: v.$font-mono;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 44px;
+    order: 1;
+    padding: 0 18px;
+
+    &:hover:not(:disabled) {
+        background-color: v.$accent;
+        color: var(--ui-on-accent);
+    }
+
+    &:disabled {
+        color: var(--ui-muted);
+        cursor: default;
+    }
 }
 
 .workspace__tabs {

@@ -1,0 +1,68 @@
+@use "../variables" as v;
+
+// the panel under the editor: what running the project printed, and what it drew
+
+.panel {
+    border-top: v.$line-width solid var(--ui-line);
+    display: flex;
+    flex-direction: column;
+    height: 280px;
+}
+
+.panel__tabs {
+    border-bottom: v.$line-width solid var(--ui-line);
+    display: flex;
+    padding: 0 8px;
+}
+
+.panel__tab {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ui-muted);
+    cursor: pointer;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 12px 10px 10px;
+    text-transform: uppercase;
+
+    &:hover {
+        color: var(--ui-ink);
+    }
+}
+
+.panel__tab--open {
+    border-bottom-color: var(--ui-keyword);
+    color: var(--ui-ink);
+}
+
+.panel__body {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 16px 20px;
+}
+
+.panel__output {
+    font-family: v.$font-mono;
+    font-size: 13px;
+    line-height: 22px;
+}
+
+// a line keeps its indent
+.panel__line {
+    white-space: pre;
+}
+
+// the command the run started with
+.panel__line--command {
+    color: var(--ui-keyword);
+}
+
+.panel__hint {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 13px;
+    margin: 0;
+}

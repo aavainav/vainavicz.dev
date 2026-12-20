@@ -5,7 +5,7 @@ import { ProjectService } from "../src/services";
 
 /** A project with an empty file, ordered when given an order. */
 function createProject(id: string, order?: number): IProject {
-    return { file: { name: `${id}.project.ts`, source: "" }, id, order, title: id };
+    return { file: { name: `${id}.project.ts`, source: "" }, id, order, output: [], preview: async () => ({ default: () => null }), title: id };
 }
 
 describe("ProjectService", () => {

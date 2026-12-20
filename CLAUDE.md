@@ -9,7 +9,7 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | --- | --- |
 | `packages/app/workbench` | `@app/workbench`: the shell every area plugs into, with the routes and the explorer. |
 | `packages/app/areas/*` | The site's areas, each a shrub module the workbench loads: `workspace`, the IDE the projects open in. |
-| `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `forms`. |
+| `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |
@@ -31,7 +31,10 @@ Code follows atom.forms' style:
 
 - 4-space indents and double quotes.
 - Interfaces are `I`-prefixed, each member documented with `/** */` (never `//` on a member): `readonly` properties,
-  then a blank line and the methods as function properties (`setTheme: (theme: Theme) => void;`).
+  then a blank line and the methods as function properties (`setTheme: (theme: Theme) => void;`). Any member whose
+  type is a function is a method, loaders and callbacks included (`preview: () => Promise<IPreviewModule>;`,
+  `onSelect: (tab: PanelTab) => void;`).
+- An object type in a signature gets an interface of its own (`Promise<IPreviewModule>`), not an inline `{ ... }`.
 - Members are alphabetical within a group: properties, then public methods; private and protected last.
 - Behaviour lives in DI-registered services (`createService` plus `@Singleton`/`@Transient`), never in module-scope
   state.

@@ -1,6 +1,6 @@
 {
-    "name": "@projects/forms",
-    "description": "atom.forms, as a project the workspace opens.",
+    "name": "@projects/atom-workbench",
+    "description": "atom.workbench, as a project the workspace opens.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",
