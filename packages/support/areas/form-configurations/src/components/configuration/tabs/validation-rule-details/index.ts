@@ -1,1 +1,0 @@
-export { default as ValidationRuleDetails } from "./validation-rule-details";

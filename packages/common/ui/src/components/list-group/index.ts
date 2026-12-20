@@ -1,1 +1,0 @@
-export { default as CListGroup } from "./list-group";

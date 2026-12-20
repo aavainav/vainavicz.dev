@@ -1,0 +1,20 @@
+{
+    "name": "web",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "dev": "vite",
+        "build-web": "tsc -b && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@common/react": "1.0.0",
+        "@shrub/core": "0.5.91"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^6.0.2",
+        "vite": "^8.1.0"
+    }
+}

@@ -1,1 +1,0 @@
-export { default as EthosTab } from "./ethos";

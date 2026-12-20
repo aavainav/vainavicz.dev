@@ -1,1 +1,0 @@
-export { IndexedDbData } from "./indexed-db-data";

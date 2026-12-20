@@ -9,12 +9,13 @@ export const IReactRouterService = createService<IReactRouterService>("react-rou
 export interface IReactRouterService {
     /** The router instance used for routing in the react app. */
     readonly router: BrowserRouterType;
+
     /** Adds the specified route to the router. */
-    addRoute(route: RouteObject): void;
+    addRoute: (route: RouteObject) => void;
     /** Adds a child route to the specified route parent. The name should match the RouteObject.id property. The addRoute function will make the id required. */
-    addChildRoute(name: string, child: RouteObject): void;
+    addChildRoute: (name: string, child: RouteObject) => void;
     /** The creation of the react router. */
-    createRouter(): void;
+    createRouter: () => void;
 }
 
 /** Defines the react router module, used for collecting and creating the router instance for a react app. */

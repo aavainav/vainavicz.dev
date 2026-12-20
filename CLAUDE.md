@@ -1,0 +1,38 @@
+# vainavicz.dev
+
+A developer portfolio, front end only for now: React + TypeScript, built the way atom.workbench is — a workbench
+shell that each area of the site plugs into as an `@shrub/core` module, wired together with shrub's DI.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
+| `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `yarn install` | Installs and links the workspaces. |
+| `yarn build` | Compiles every package to its `dist/`, in dependency order. The web app imports those, so run it before `yarn dev`. |
+| `yarn dev` | Serves the web app on port 3003. |
+| `yarn build-web` | Type-checks and bundles the web app. |
+| `yarn test` / `yarn test-types` | Runs every package's tests / type-checks them. |
+| `yarn clean` | Removes every package's build output. |
+
+## Conventions
+
+Code follows atom.forms' style:
+
+- 4-space indents and double quotes.
+- Interfaces are `I`-prefixed with `readonly` members, each documented with `/** */`; never `//` on a member.
+- Members are alphabetical within a group: properties, then public methods; private and protected last.
+- Behaviour lives in DI-registered services (`createService` plus `@Singleton`/`@Transient`), never in module-scope
+  state.
+- Objects are not mutated: a change builds a new one.
+- Broadcasts go through `@common/event-emitter`, not React context.
+- Generic calls name their type argument: `useService<IFooService>(IFooService)`.
+- Components are `export default function X(): React.JSX.Element`.
+- Tests live in each package's `test/` folder and run on vitest with `@common/testing`.
+- New dependencies are kept to a minimum. Every package has a `CLAUDE.md`.

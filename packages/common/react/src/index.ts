@@ -8,9 +8,9 @@ export const IReactConfiguration = createConfig<IReactConfiguration>();
 /** Defines configuration for the react module. */
 export interface IReactConfiguration {
     /** Allows configuring the root object of the app before rendering. */
-    configure(callback: (root: Root) => void): void;
+    configure: (callback: (root: Root) => void) => void;
     /** Renders the provided component at the root of the react app. */
-    render(node: React.ReactNode): void;
+    render: (node: React.ReactNode) => void;
 }
 
 /** Defines the service for the react module. */
