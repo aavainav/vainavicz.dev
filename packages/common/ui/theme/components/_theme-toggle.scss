@@ -1,0 +1,26 @@
+@use "../variables" as v;
+
+// the header's switch between light and dark: both options side by side, the one on filled with the accent, as an
+// instrument's switch shows its setting
+
+.theme-toggle {
+    background: transparent;
+    border: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    cursor: pointer;
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+.theme-toggle__option {
+    padding: 8px 12px;
+}
+
+.theme-toggle__option--on {
+    background-color: v.$accent;
+    color: var(--ui-on-accent);
+}

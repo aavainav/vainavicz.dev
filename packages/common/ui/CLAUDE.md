@@ -1,0 +1,36 @@
+# `@common/ui`
+
+The site's look, in SCSS: its fonts, the light and dark themes, and the styles of every component. Nothing else —
+no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_main.scss` and Vite compiles it
+(`sass-embedded` is the web app's dependency). The theme *service*, which picks light or dark, is
+`@app/workbench`'s `IThemeService`.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `theme/_main.scss` | The entry: `@use`s the themes, then each component's partial, alphabetically. |
+| `theme/_variables.scss` | What light and dark share: the fonts' `@import`, `$accent`, the three font stacks, `$line-width`. |
+| `theme/_theme.scss` | What differs: the `$colors` map, each name a `(light, dark)` pair, emitted as `--ui-<name>` custom properties. |
+| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_theme-toggle.scss`, `_not-found.scss`. |
+
+## How the themes work
+
+- `:root` and `[data-theme="light"]` take each pair's light side, `[data-theme="dark"]` its dark side. Until
+  `IThemeService` sets `data-theme` on `<html>`, a `prefers-color-scheme: dark` block gives `:root` the dark side,
+  so the page follows the system before the JavaScript runs.
+- **A component reads `var(--ui-...)` and never carries a `[data-theme]` selector of its own**, so everything that
+  changes between light and dark is in `_theme.scss`. A value the same in both is a Sass variable in
+  `_variables.scss` instead (`v.$accent`).
+- The starfield is `body`'s background in `_workbench.scss`, drawn in the `star` colours, which are transparent in
+  light — so it is there in both themes and only seen in dark.
+- Light is the "instrument" look and dark is "deep space"; both use the same fonts (Sora, Inter, JetBrains Mono).
+
+## Conventions
+
+- Classes are BEM (`.workbench__explorer-item`, `.theme-toggle__option--on`); a component's element ids are for its
+  tests, not for styling.
+- Properties are alphabetical within a rule; a comment says what a rule is for, when its selector doesn't.
+- Each partial `@use "../variables" as v;` for the shared values.
+- **Adding a component's styles**: a new `theme/components/_<component>.scss`, `@use`d from `_main.scss` in
+  alphabetical order.

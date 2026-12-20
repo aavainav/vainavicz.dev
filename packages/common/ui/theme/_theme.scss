@@ -1,0 +1,46 @@
+@use "sass:list";
+
+// everything that differs between light and dark lives here: the site's colours as custom properties, set once for
+// each theme. a component reads var(--ui-...) and carries no [data-theme] selector of its own
+
+// each name's colour, (light, dark): light is the instrument look, dark is deep space
+$colors: (
+    "background": (#FFFFFF, #07070D),
+    "ink": (#16161D, #E9E6F5),
+    "keyword": (#6A4FE0, #C7B8FF),
+    "line": (#E3E3EA, rgba(233, 230, 245, 0.16)),
+    "muted": (#62626F, #9A96B0),
+    "on-accent": (#16161D, #07070D),
+    // the starfield's, transparent in light so the stars only show in dark
+    "star": (transparent, #FFFFFF),
+    "star-accent": (transparent, #C7B8FF),
+    "star-dim": (transparent, #9C8FC9),
+    // the tab strip, and the wash over an item the pointer is on
+    "tab": (#FAFAFC, rgba(255, 255, 255, 0.03))
+);
+
+// every colour, from the pair's light (1) or dark (2) side
+@mixin colors($index) {
+    @each $name, $pair in $colors {
+        --ui-#{$name}: #{list.nth($pair, $index)};
+    }
+}
+
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+    @include colors(1);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    @include colors(2);
+}
+
+// until the theme service sets one, the page follows the system
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        @include colors(2);
+    }
+}

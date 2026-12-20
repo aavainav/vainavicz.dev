@@ -1,0 +1,23 @@
+@use "../variables" as v;
+
+// the editor's page for a path no area answers
+
+.not-found {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(28px, 4.5vw, 56px);
+}
+
+.not-found__title {
+    font-family: v.$font-display;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 200;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.not-found__text {
+    color: var(--ui-muted);
+    margin: 0;
+}

@@ -1,0 +1,55 @@
+import { createService, Singleton } from "@shrub/core";
+import { INavigationRegistrationService, IWorkbenchRoute } from "./navigation";
+
+export const IAreaService = createService<IAreaService>("workbench-area-service");
+
+/** Defines the service holding the workbench's areas. */
+export interface IAreaService {
+    /** Gets every area in menu order; those with no order come last, in the order they registered. */
+    getAreas(): IWorkbenchArea[];
+    /** Registers an area, and its route as a child of the workbench route. */
+    registerArea(area: IWorkbenchArea): void;
+}
+
+/** Defines an area of the site: a section the workbench lists in its explorer and draws in its editor. */
+export interface IWorkbenchArea {
+    /** A unique name for the area. */
+    readonly name: string;
+    /** The area's entry in the explorer. */
+    readonly menu: IWorkbenchMenu;
+}
+
+/** Defines an area's entry in the explorer. */
+export interface IWorkbenchMenu {
+    /** Where the entry links; the route's path when not given, or `/` for an index route. */
+    readonly href?: string;
+    /** Where the entry sits among the others; lower comes first. */
+    readonly order?: number;
+    /** The route the area draws in the editor. */
+    readonly route: IWorkbenchRoute;
+    /** The entry's label. */
+    readonly title: string;
+}
+
+@Singleton
+export class AreaService implements IAreaService {
+    private readonly areas = new Map<string, IWorkbenchArea>();
+
+    constructor(
+        @INavigationRegistrationService private readonly navigationRegistrationService: INavigationRegistrationService) {
+    }
+
+    getAreas(): IWorkbenchArea[] {
+        const order = (area: IWorkbenchArea): number => area.menu.order ?? Number.MAX_SAFE_INTEGER;
+        return [...this.areas.values()].sort((left, right) => order(left) - order(right));
+    }
+
+    registerArea(area: IWorkbenchArea): void {
+        if (this.areas.has(area.name)) {
+            throw new Error(`An area named ${area.name} is already registered.`);
+        }
+
+        this.navigationRegistrationService.registerChildRoute("workbench", area.menu.route);
+        this.areas.set(area.name, area);
+    }
+}

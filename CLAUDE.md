@@ -7,7 +7,9 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 
 | Path | What it is |
 | --- | --- |
+| `packages/app/workbench` | `@app/workbench`: the shell every area plugs into, with the routes and the explorer. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
+| `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |
 
 ## Commands
@@ -35,4 +37,5 @@ Code follows atom.forms' style:
 - Generic calls name their type argument: `useService<IFooService>(IFooService)`.
 - Components are `export default function X(): React.JSX.Element`.
 - Tests live in each package's `test/` folder and run on vitest with `@common/testing`.
+- Styles are SCSS in `@common/ui`, by BEM class; element ids are for tests.
 - New dependencies are kept to a minimum. Every package has a `CLAUDE.md`.

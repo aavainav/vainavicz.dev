@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=JetBrains+Mono:wght@300..600&family=Sora:wght@200..600&display=swap');
+
+// the theme's values that light and dark share; what differs between them lives in _theme.scss
+
+// the accent, lavender in both themes
+$accent:                                        #C7B8FF;
+
+// Font
+$font-body:                                     Inter, system-ui, sans-serif;
+$font-display:                                  Sora, "Helvetica Neue", Arial, sans-serif;
+$font-mono:                                     "JetBrains Mono", ui-monospace, monospace;
+
+// Lines: square edges, one pixel
+$line-width:                                    1px;

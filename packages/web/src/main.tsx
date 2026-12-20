@@ -1,11 +1,6 @@
-import { IReactConfiguration, ReactModule } from "@common/react";
-import { ModuleLoader } from "@shrub/core";
+import { WorkbenchBootstrapper } from "@app/workbench";
 
-// a placeholder until the workbench lands: proves the shrub loader boots the react module
-await ModuleLoader.load({
-    modules: [{
-        name: "web",
-        dependencies: [ReactModule],
-        configure: ({ config }) => config.get<IReactConfiguration>(IReactConfiguration).render(<p>vainavicz.dev</p>)
-    }]
-});
+import "@common/ui/theme/_main.scss";
+
+// an area joins the site by adding its bootstrapper here
+await WorkbenchBootstrapper.start({ bootstrappers: [] });

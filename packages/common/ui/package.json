@@ -1,0 +1,6 @@
+{
+    "name": "@common/ui",
+    "description": "The site's look, in SCSS: its fonts, the light and dark themes, and the styles of every component.",
+    "version": "1.0.0",
+    "private": true
+}

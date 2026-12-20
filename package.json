@@ -2,6 +2,7 @@
     "name": "root",
     "private": true,
     "workspaces": [
+        "packages/app/*",
         "packages/common/*",
         "packages/web"
     ],

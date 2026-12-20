@@ -10,8 +10,9 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@common/react": "1.0.0",
-        "@shrub/core": "0.5.91"
+        "@app/workbench": "1.0.0",
+        "@common/ui": "1.0.0",
+        "sass-embedded": "1.100.0"
     },
     "devDependencies": {
         "@vitejs/plugin-react": "^6.0.2",
