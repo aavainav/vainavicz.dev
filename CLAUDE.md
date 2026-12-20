@@ -28,12 +28,14 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 Code follows atom.forms' style:
 
 - 4-space indents and double quotes.
-- Interfaces are `I`-prefixed with `readonly` members, each documented with `/** */`; never `//` on a member.
+- Interfaces are `I`-prefixed, each member documented with `/** */` (never `//` on a member): `readonly` properties,
+  then a blank line and the methods as function properties (`setTheme: (theme: Theme) => void;`).
 - Members are alphabetical within a group: properties, then public methods; private and protected last.
 - Behaviour lives in DI-registered services (`createService` plus `@Singleton`/`@Transient`), never in module-scope
   state.
 - Objects are not mutated: a change builds a new one.
 - Broadcasts go through `@common/event-emitter`, not React context.
+- Values read from outside the code (storage, later the API) are checked with a zod schema.
 - Generic calls name their type argument: `useService<IFooService>(IFooService)`.
 - Components are `export default function X(): React.JSX.Element`.
 - Tests live in each package's `test/` folder and run on vitest with `@common/testing`.

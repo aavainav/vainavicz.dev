@@ -5,7 +5,7 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import ThemeToggle from "../src/components/theme-toggle";
-import { IThemeService, ThemeService } from "../src/services";
+import { IThemeService, StorageService, ThemeService } from "../src/services";
 
 describe("ThemeToggle", () => {
     afterEach(() => {
@@ -14,7 +14,7 @@ describe("ThemeToggle", () => {
     });
 
     it("switches the theme, and then offers the other one", () => {
-        const services = createServices(registration => registration.registerInstance<IThemeService, ThemeService>(IThemeService, new ThemeService()));
+        const services = createServices(registration => registration.registerInstance<IThemeService, ThemeService>(IThemeService, new ThemeService(new StorageService())));
         const { container } = mount(createElement(ServicesContext.Provider, { value: services }, createElement(ThemeToggle)));
         const button = container.querySelector("button")!;
         expect(button.getAttribute("aria-label")).toBe("Switch to the dark theme");

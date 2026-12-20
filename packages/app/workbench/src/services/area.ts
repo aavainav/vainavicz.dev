@@ -6,9 +6,9 @@ export const IAreaService = createService<IAreaService>("workbench-area-service"
 /** Defines the service holding the workbench's areas. */
 export interface IAreaService {
     /** Gets every area in menu order; those with no order come last, in the order they registered. */
-    getAreas(): IWorkbenchArea[];
+    getAreas: () => IWorkbenchArea[];
     /** Registers an area, and its route as a child of the workbench route. */
-    registerArea(area: IWorkbenchArea): void;
+    registerArea: (area: IWorkbenchArea) => void;
 }
 
 /** Defines an area of the site: a section the workbench lists in its explorer and draws in its editor. */

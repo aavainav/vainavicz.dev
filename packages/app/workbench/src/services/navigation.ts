@@ -7,9 +7,9 @@ export const INavigationRegistrationService = createService<INavigationRegistrat
 /** Defines the service other modules register their routes through. */
 export interface INavigationRegistrationService {
     /** Registers a child route of the top level route whose id is `name`. */
-    registerChildRoute(name: string, route: IWorkbenchRoute): void;
+    registerChildRoute: (name: string, route: IWorkbenchRoute) => void;
     /** Registers a top level route; a route drawn inside the workbench is a child route instead. */
-    registerRoute(route: IWorkbenchRoute): void;
+    registerRoute: (route: IWorkbenchRoute) => void;
 }
 
 /** Defines a route registered with the workbench; its component loads lazily. */

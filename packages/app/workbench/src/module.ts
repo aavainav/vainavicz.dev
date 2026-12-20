@@ -8,11 +8,13 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 import {
     IAreaService,
     INavigationRegistrationService,
+    IStorageService,
     IThemeService,
     IWorkbenchArea,
     IWorkbenchRoute,
     AreaService,
     NavigationService,
+    StorageService,
     ThemeService
 } from "./services";
 
@@ -21,11 +23,11 @@ export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 /** Defines how other modules plug into the workbench. */
 export interface IWorkbenchConfiguration {
     /** Registers an area: its entry in the explorer, and its route as a child of the workbench route (`/`). */
-    registerArea(area: IWorkbenchArea): void;
+    registerArea: (area: IWorkbenchArea) => void;
     /** Registers a child route of the top level route whose id is `name`; the workbench route's id is `workbench`. */
-    registerChildRoute(name: string, route: IWorkbenchRoute): void;
+    registerChildRoute: (name: string, route: IWorkbenchRoute) => void;
     /** Registers a top level route, drawn outside the workbench. */
-    registerRoute(route: IWorkbenchRoute): void;
+    registerRoute: (route: IWorkbenchRoute) => void;
 }
 
 /** Defines the workbench module, which hosts and renders every area of the site. */
@@ -44,6 +46,7 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAreaService, AreaService>(IAreaService, AreaService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
+        registration.register<IStorageService, StorageService>(IStorageService, StorageService);
         registration.register<IThemeService, ThemeService>(IThemeService, ThemeService);
     }
 

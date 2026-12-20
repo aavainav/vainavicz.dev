@@ -1,10 +1,16 @@
 import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
+import * as zod from "zod";
+
+import { IStorageService } from "./storage";
 
 export const IThemeService = createService<IThemeService>("workbench-theme-service");
 
+/** The themes, as a schema to check what storage hands back. */
+const themeSchema = zod.enum(["dark", "light"]);
+
 /** The themes the site draws in: light is the instrument look, dark is deep space. */
-export type Theme = "dark" | "light";
+export type Theme = zod.infer<typeof themeSchema>;
 
 /** Defines the service holding the site's theme. */
 export interface IThemeService {
@@ -19,15 +25,17 @@ export interface IThemeService {
     toggleTheme: () => void;
 }
 
-/** Holds the theme: the one the visitor last chose, else the system's. Draws the page in it by setting `data-theme` on `<html>`, which the tokens read. */
+/** Holds the theme: the one the visitor last chose, kept in local storage, else the system's. Draws the page in it by setting `data-theme` on `<html>`, which the tokens read. */
 @Singleton
 export class ThemeService implements IThemeService {
     private readonly changed = new EventEmitter<Theme>("theme-changed");
     private current: Theme;
     private readonly storageKey = "theme";
 
-    constructor() {
-        this.current = this.readChoice() ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    constructor(
+        @IStorageService private readonly storageService: IStorageService) {
+        this.current = this.storageService.get("local", this.storageKey, themeSchema)
+            ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         this.draw();
     }
 
@@ -41,7 +49,7 @@ export class ThemeService implements IThemeService {
 
         this.current = theme;
         this.draw();
-        this.storeChoice(theme);
+        this.storageService.set("local", this.storageKey, theme);
         void this.changed.emit(theme);
     }
 
@@ -51,23 +59,5 @@ export class ThemeService implements IThemeService {
 
     private draw(): void {
         document.documentElement.dataset.theme = this.current;
-    }
-
-    private readChoice(): Theme | undefined {
-        try {
-            const choice = localStorage.getItem(this.storageKey);
-            return choice === "dark" || choice === "light" ? choice : undefined;
-        } catch {
-            // storage can be switched off; the system's theme stands in
-            return undefined;
-        }
-    }
-
-    private storeChoice(theme: Theme): void {
-        try {
-            localStorage.setItem(this.storageKey, theme);
-        } catch {
-            // without storage the choice lasts until the page closes
-        }
     }
 }

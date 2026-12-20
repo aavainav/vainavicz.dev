@@ -5,7 +5,8 @@ renders the app, and each area is a shrub module that registers itself through `
 is a header (with the light/dark toggle), an explorer listing every area, and an editor the current route draws in.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
-`@common/react`, `@common/react-router`, `@shrub/core`, `react-router`. Its styles are `@common/ui`'s, not its own.
+`@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
+own.
 
 ## Exports
 
@@ -17,6 +18,7 @@ Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
+| `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
 | `IWorkbenchArea`, `IWorkbenchMenu`, `IWorkbenchRoute` | The shapes an area registers. |
 
@@ -35,12 +37,23 @@ Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `
   explorer entry links to its `href`, else its route's `path`, else `/` for an index route.
 - Every route is lazy: `lazy: () => import("./components").then(module => ({ Component: module.default }))`.
 
+## Storage
+
+- **One `StorageService` covers both of the browser's stores**: each call names its location, `"local"` (kept between
+  visits) or `"session"` (kept until the tab closes).
+- Values are kept as JSON, and **`get` checks what it reads against a zod schema**: anything could have written the key
+  (an older version of the site, devtools), so a value that isn't JSON or fails the schema answers `undefined`, as
+  does a key with nothing under it.
+- Storage the browser has switched off (or that is full) never throws: reads answer `undefined` and writes are
+  ignored, so a caller only has to handle `undefined`.
+
 ## Theme
 
-- **`ThemeService` starts in the theme the visitor last chose** (`localStorage` key `theme`), else the system's
-  (`prefers-color-scheme`), and draws the page in it by setting `data-theme` on `<html>`, which `@common/ui`'s
-  `_theme.scss` reads. It does that as it is constructed, so **`WorkbenchModule.configure` resolves it first**,
-  before anything renders. Storage that is switched off is tolerated: the choice then lasts until the page closes.
+- **`ThemeService` starts in the theme the visitor last chose**, kept through `storageService` under the local key
+  `theme` and checked with `themeSchema`, else the system's (`prefers-color-scheme`). `Theme` is inferred from that
+  schema. It draws the page in the theme by setting `data-theme` on `<html>`, which `@common/ui`'s `_theme.scss`
+  reads. It does that as it is constructed, so **`WorkbenchModule.configure` resolves it first**, before anything
+  renders. Storage that is switched off is tolerated: the choice then lasts until the page closes.
 - `setTheme` draws, stores and raises `onChanged`; setting the theme already on does nothing.
 - `ThemeToggle` (the header's switch) keeps the theme in state, follows `onChanged` in an effect, and shows both
   options with the one on filled. Its `aria-label` names the theme a click switches to.
@@ -67,6 +80,8 @@ defines (`workbench__header`, `theme-toggle__option--on`, `not-found__title`, ..
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
 real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's links and
-not-found; `theme-service.test.ts` covers the starting theme (stored, else the system's), drawing, storing and
-`onChanged`; `theme-toggle.test.ts` clicks the switch. The theme tests clear `localStorage` and `data-theme` after
-each test.
+not-found; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
+fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
+a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real
+storage service; `theme-toggle.test.ts` clicks the switch. The storage and theme tests clear the storage they use
+(and `data-theme`) after each test.
