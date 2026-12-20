@@ -8,6 +8,8 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | Path | What it is |
 | --- | --- |
 | `packages/app/workbench` | `@app/workbench`: the shell every area plugs into, with the routes and the explorer. |
+| `packages/app/areas/*` | The site's areas, each a shrub module the workbench loads: `workspace`, the IDE the projects open in. |
+| `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `forms`. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |

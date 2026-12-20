@@ -12,7 +12,7 @@ no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_
 | `theme/_main.scss` | The entry: `@use`s the themes, then each component's partial, alphabetically. |
 | `theme/_variables.scss` | What light and dark share: the fonts' `@import`, `$accent`, the three font stacks, `$line-width`. |
 | `theme/_theme.scss` | What differs: the `$colors` map, each name a `(light, dark)` pair, emitted as `--ui-<name>` custom properties. |
-| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_theme-toggle.scss`, `_not-found.scss`. |
+| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_code.scss` (the code view: numbered lines, a colour per token kind), `_not-found.scss`, `_theme-toggle.scss`, `_workspace.scss` (the open file's tab strip). |
 
 ## How the themes work
 
@@ -25,6 +25,10 @@ no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_
 - The starfield is `body`'s background in `_workbench.scss`, drawn in the `star` colours, which are transparent in
   light — so it is there in both themes and only seen in dark.
 - Light is the "instrument" look and dark is "deep space"; both use the same fonts (Sora, Inter, JetBrains Mono).
+- The code view's colours come from the two design concepts: keywords are `keyword`, comments `muted`, and the
+  `code-*` names cover line numbers, types and strings (whose lavender wash is light's alone).
+- **A new partial needs the dev server restarted**: its long-running Sass compiler remembers a file it could not find,
+  so a `@use` written before its partial exists keeps failing until `yarn dev` starts again.
 
 ## Conventions
 

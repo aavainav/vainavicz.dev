@@ -5,7 +5,7 @@ import { AreaService, IWorkbenchArea, NavigationService } from "../src/services"
 
 /** An area at its own path, ordered when given an order. */
 function createArea(name: string, order?: number): IWorkbenchArea {
-    return { name, menu: { order, route: { path: name, lazy: async () => ({}) }, title: name } };
+    return { name, menu: { items: [], order, route: { path: name, lazy: async () => ({}) }, title: name } };
 }
 
 /** The area service, over a navigation service that only records the routes it is handed. */

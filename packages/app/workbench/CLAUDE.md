@@ -2,7 +2,8 @@
 
 The shell every area of the site plugs into, modelled on atom.workbench's: `WorkbenchModule` owns the routes and
 renders the app, and each area is a shrub module that registers itself through `IWorkbenchConfiguration`. The shell
-is a header (with the light/dark toggle), an explorer listing every area, and an editor the current route draws in.
+is a header (with the light/dark toggle), an explorer with a section for every area, and an editor the current route
+draws in.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
@@ -20,7 +21,8 @@ own.
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
-| `IWorkbenchArea`, `IWorkbenchMenu`, `IWorkbenchRoute` | The shapes an area registers. |
+| `IWorkbenchArea`, `IWorkbenchMenu`, `IWorkbenchMenuItem`, `IWorkbenchRoute` | The shapes an area registers. |
+| `NotFound` | The editor's page for a path nothing answers, for an area that finds nothing at a path it does answer (`/project/<unknown id>`). |
 
 ## How it works
 
@@ -33,8 +35,9 @@ own.
   then `await next()`, where every area registers. Only after that does it build the router, since react-router needs
   every route at creation. It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's
   components can `useService`.
-- `registerArea` adds the area's route as a child of `workbench`, so the area draws inside the shell. An area's
-  explorer entry links to its `href`, else its route's `path`, else `/` for an index route.
+- `registerArea` adds the area's route as a child of `workbench`, so the area draws inside the shell. An area's menu
+  is its section of the explorer: the `title` is the section's heading and the `items` its links (`href`, `title`),
+  so one area can list many (the workspace lists every project). Sections sit in menu `order`.
 - Every route is lazy: `lazy: () => import("./components").then(module => ({ Component: module.default }))`.
 
 ## Storage
@@ -64,23 +67,23 @@ own.
 - Not found draws inside the shell, not as a bare page.
 - No module settings: nothing reads any yet.
 - `AreaService` answers `getAreas()` in menu order in place of `getMenus`/`getArea`; names are not kebab-cased (no
-  lodash), and a menu has no `icon` or `subtitle`.
+  lodash), and a menu is a section of links rather than one link with an `icon` and `subtitle`.
 - `NavigationService` only registers routes; `INavigationService` (`navigateTo`) comes back when an area needs it.
 
 ## Element ids
 
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-header`, `workbench-header__brand`,
-`workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>`, `workbench-editor`,
-`workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM classes `@common/ui`
-defines (`workbench__header`, `theme-toggle__option--on`, `not-found__title`, ...).
+`workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
+`workbench-editor`, `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
+classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
 
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the shared packages' source through the vitest
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
-real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's links and
-not-found; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
+real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
+their links, and not-found; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
 a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real
 storage service; `theme-toggle.test.ts` clicks the switch. The storage and theme tests clear the storage they use

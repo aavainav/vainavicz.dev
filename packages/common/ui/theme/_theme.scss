@@ -6,6 +6,11 @@
 // each name's colour, (light, dark): light is the instrument look, dark is deep space
 $colors: (
     "background": (#FFFFFF, #07070D),
+    // the code view's line numbers, strings and types
+    "code-number": (#A3A3B2, #5C5874),
+    "code-string": (#3F3F4E, #F5D6A8),
+    "code-string-background": (#F1EDFF, transparent),
+    "code-type": (#16161D, #FFFFFF),
     "ink": (#16161D, #E9E6F5),
     "keyword": (#6A4FE0, #C7B8FF),
     "line": (#E3E3EA, rgba(233, 230, 245, 0.16)),

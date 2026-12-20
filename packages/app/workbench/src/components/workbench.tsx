@@ -2,15 +2,10 @@ import React from "react";
 import { Link, NavLink, Outlet } from "react-router";
 import { useService } from "@common/react";
 
-import { IAreaService, IWorkbenchArea } from "../services";
+import { IAreaService } from "../services";
 import ThemeToggle from "./theme-toggle";
 
-/** Where an area's explorer entry links: its href, else its route's path, else `/` for an index route. */
-function toHref(area: IWorkbenchArea): string {
-    return area.menu.href ?? area.menu.route.path ?? "/";
-}
-
-/** The workbench: a header, an explorer listing every area, and the editor the current route draws in. */
+/** The workbench: a header, an explorer with a section for every area, and the editor the current route draws in. */
 export default function Workbench(): React.JSX.Element {
     const areas = useService<IAreaService>(IAreaService).getAreas();
 
@@ -22,7 +17,12 @@ export default function Workbench(): React.JSX.Element {
             </header>
             <nav id="workbench-explorer" className="workbench__explorer">
                 {areas.map(area => (
-                    <NavLink key={area.name} id={`workbench-explorer__${area.name}`} className="workbench__explorer-item" end to={toHref(area)}>{area.menu.title}</NavLink>
+                    <section key={area.name} id={`workbench-explorer__${area.name}`} className="workbench__explorer-section">
+                        <h2 className="workbench__explorer-title">{area.menu.title}</h2>
+                        {area.menu.items.map(item => (
+                            <NavLink key={item.href} className="workbench__explorer-item" end to={item.href}>{item.title}</NavLink>
+                        ))}
+                    </section>
                 ))}
             </nav>
             <main id="workbench-editor" className="workbench__editor">

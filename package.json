@@ -3,6 +3,8 @@
     "private": true,
     "workspaces": [
         "packages/app/*",
+        "packages/app/areas/*",
+        "packages/app/projects/*",
         "packages/common/*",
         "packages/web"
     ],

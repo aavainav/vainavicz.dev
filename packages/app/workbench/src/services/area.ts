@@ -19,15 +19,23 @@ export interface IWorkbenchArea {
     readonly menu: IWorkbenchMenu;
 }
 
-/** Defines an area's entry in the explorer. */
+/** Defines an area's section of the explorer, and the route it draws in the editor. */
 export interface IWorkbenchMenu {
-    /** Where the entry links; the route's path when not given, or `/` for an index route. */
-    readonly href?: string;
-    /** Where the entry sits among the others; lower comes first. */
+    /** The links the section lists, under its title. */
+    readonly items: IWorkbenchMenuItem[];
+    /** Where the section sits among the others; lower comes first. */
     readonly order?: number;
     /** The route the area draws in the editor. */
     readonly route: IWorkbenchRoute;
-    /** The entry's label. */
+    /** The section's heading. */
+    readonly title: string;
+}
+
+/** Defines a link in an area's section of the explorer. */
+export interface IWorkbenchMenuItem {
+    /** Where the link goes. */
+    readonly href: string;
+    /** The link's label. */
     readonly title: string;
 }
 

@@ -11,7 +11,9 @@
     },
     "dependencies": {
         "@app/workbench": "1.0.0",
+        "@areas/workspace": "1.0.0",
         "@common/ui": "1.0.0",
+        "@projects/forms": "1.0.0",
         "sass-embedded": "1.100.0"
     },
     "devDependencies": {

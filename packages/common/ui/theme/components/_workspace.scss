@@ -1,0 +1,40 @@
+@use "../variables" as v;
+
+// the workspace: a project's file open in the editor, under its strip of tabs
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace__tabs {
+    background-color: var(--ui-tab);
+    display: flex;
+    overflow-x: auto;
+
+    // the rest of the strip's bottom line, beside the last tab
+    &::after {
+        border-bottom: v.$line-width solid var(--ui-line);
+        content: "";
+        flex: 1 1 auto;
+    }
+}
+
+.workspace__tab {
+    align-items: center;
+    border-bottom: v.$line-width solid var(--ui-line);
+    border-right: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 12px;
+    min-height: 44px;
+    padding: 0 18px;
+}
+
+.workspace__tab--open {
+    background-color: var(--ui-background);
+    // no line under the open tab, so it runs into its file
+    border-bottom-color: transparent;
+    color: var(--ui-ink);
+}

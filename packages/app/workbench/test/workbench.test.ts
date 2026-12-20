@@ -26,15 +26,20 @@ async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<
 }
 
 describe("Workbench", () => {
-    it("links each area from the explorer: its href, else its path, else / for an index route", async () => {
+    it("lists each area's links under its title, in menu order", async () => {
         const lazy = async () => ({});
         const container = await drawWorkbench("/",
-            { name: "overview", menu: { order: 1, route: { index: true, lazy }, title: "README.md" } },
-            { name: "projects", menu: { href: "/project/forms", order: 2, route: { path: "project/:id", lazy }, title: "projects" } },
-            { name: "about", menu: { order: 3, route: { path: "about", lazy }, title: "about.md" } });
+            { name: "projects", menu: { items: [{ href: "/project/forms", title: "atom.forms" }, { href: "/project/site", title: "vainavicz.dev" }], order: 2, route: { path: "project/:id", lazy }, title: "Manifest" } },
+            { name: "overview", menu: { items: [{ href: "/", title: "overview.md" }], order: 1, route: { index: true, lazy }, title: "Workspace" } });
 
-        const links = [...container.querySelectorAll("#workbench-explorer a")].map(link => [link.textContent, link.getAttribute("href")]);
-        expect(links).toEqual([["README.md", "/"], ["projects", "/project/forms"], ["about.md", "/about"]]);
+        const sections = [...container.querySelectorAll("#workbench-explorer section")].map(section => [
+            section.querySelector("h2")?.textContent,
+            [...section.querySelectorAll("a")].map(link => [link.textContent, link.getAttribute("href")])
+        ]);
+        expect(sections).toEqual([
+            ["Workspace", [["overview.md", "/"]]],
+            ["Manifest", [["atom.forms", "/project/forms"], ["vainavicz.dev", "/project/site"]]]
+        ]);
     });
 
     it("draws not-found inside the workbench for a path no area answers", async () => {

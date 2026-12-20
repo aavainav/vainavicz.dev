@@ -1,0 +1,49 @@
+@use "../variables" as v;
+
+// code as the editor draws it: numbered lines, each token coloured by what it is
+
+.code {
+    font-family: v.$font-mono;
+    font-size: 13px;
+    line-height: 26px;
+    overflow-x: auto;
+    padding: 24px 0;
+}
+
+.code__line {
+    display: flex;
+}
+
+.code__number {
+    box-sizing: border-box;
+    color: var(--ui-code-number);
+    flex: 0 0 56px;
+    padding-right: 20px;
+    text-align: right;
+    user-select: none;
+}
+
+.code__text {
+    font: inherit;
+    white-space: pre;
+}
+
+.code__token--comment {
+    color: var(--ui-muted);
+    font-style: italic;
+}
+
+.code__token--keyword {
+    color: var(--ui-keyword);
+    font-weight: 700;
+}
+
+.code__token--string {
+    background-color: var(--ui-code-string-background);
+    color: var(--ui-code-string);
+}
+
+.code__token--type {
+    color: var(--ui-code-type);
+    font-weight: 700;
+}
