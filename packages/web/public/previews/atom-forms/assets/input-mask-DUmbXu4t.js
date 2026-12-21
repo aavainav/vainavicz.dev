@@ -1,0 +1,1 @@
+var e={"MM/dd/yyyy":`##/##/####`,"yyyy-MM-dd":`####-##-##`},t={HHmm:`####`,"HH:mm":`##:##`},n={inputMode:`numeric`,minSlots:5,pattern:`#####-####`};function r(t){return{inputMode:`numeric`,pattern:e[t]}}function i(e){return{inputMode:`numeric`,pattern:t[e]}}export{i as n,n as r,r as t};

@@ -66,9 +66,26 @@
     font-style: italic;
 }
 
+.code__token--function {
+    color: var(--ui-code-function);
+}
+
 .code__token--keyword {
     color: var(--ui-keyword);
     font-weight: 700;
+}
+
+.code__token--literal {
+    color: var(--ui-code-literal);
+}
+
+.code__token--property {
+    color: var(--ui-code-property);
+}
+
+// brackets and operators, quieter than the code between them
+.code__token--punctuation {
+    color: var(--ui-code-punctuation);
 }
 
 .code__token--string {

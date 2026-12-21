@@ -82,12 +82,23 @@ The other services and components are the workspace's own and are not exported.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
   loading, and draws it with the file as the visitor has it (`source`). A project's preview loads as its page opens,
   in a chunk of its own (`atom-forms-preview`).
-- `HighlightService` splits code into tokens: strings, the keywords `async`, `await`, `class`, `const`, `export`,
-  `false`, `from`, `if`, `implements`, `import`, `interface`, `new`, `readonly`, `throw`, `true` and `void`, types (a
-  word starting with a capital, a JSX component's name among them), plain text between them, and comment lines: a
-  `//` line, or a `/** */` that closes on the line it opens. It knows only what the projects' files use; a new keyword means adding
-  it to `tokenPattern`. `Code` draws each line as a number (hidden from screen readers) and a `<code>` of
-  `code__token--<kind>` spans; a line too long for its half wraps.
+- `HighlightService` colours TypeScript and JSX the way an editor does, in one pass over the whole file (`tokenPattern`),
+  so a `/* */` comment or a template string can run over lines; it then splits the tokens at each line's end, and joins
+  pieces of a kind side by side (`={{`). The kinds (`TokenKind`):
+  - `comment`: `//` to the line's end, after code too, or `/* */`;
+  - `string`: in `"`, `'` or a template, whose `${}` stays part of it;
+  - `keyword`: TypeScript's own words (`keywords`), never after a `.`, so `module.default` is a member;
+  - `literal`: a number, `true`, `false`, `null` or `undefined`;
+  - `property`: a name just before `:` or `?:` (an object's key, a member, a parameter), a string before `:` (a key in
+    quotes), or a name just before `=` but not `==` or `=>` (a JSX attribute, dashes and all);
+  - `type`: a word starting with a capital, a JSX component's name among them;
+  - `function`: a name just before `(`, after any type arguments (`get<IThemeService>(`);
+  - `punctuation`: brackets and operators;
+  - `plain`: whatever else, the spaces between and the names of values.
+
+  A regular expression isn't told from a division, so its slashes are punctuation; none of the projects' files has
+  one. `Code` draws each line as a number (hidden from screen readers) and a `<code>` of `code__token--<kind>` spans; a
+  line too long for its half wraps.
 - A project whose preview is a page built elsewhere (atom.forms', from `public/previews/`) draws a `PreviewFrame`.
 
 ## Preview frames
@@ -148,8 +159,11 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `code-input.test.ts` draws the box alone, its `onChange` watched: Tab putting four spaces in at the cursor, Enter
   keeping the indent, Escape then Tab leaving the box untouched, and the edit going through `execCommand` where there
   is one (the test gives jsdom one, and takes it away after).
-- `highlight-service.test.ts`: an import line, a string holding capitals, a check that throws with `true` and
-  `false`, a class's declaration with a doc comment, a comment line.
+- `highlight-service.test.ts`: an import; a call, and a member's call with type arguments; an object's keys, quoted
+  or not, apart from their values; every way of writing a number; a JSX tag and its attributes, a dashed one among them;
+  an optional member and a parameter as keys; `==`, `=>`, a ternary's colon and a member named `default` taken for
+  none of those; a comment after code and one over lines; a template over lines and a string in single quotes; a
+  class's declaration with its doc comment; and a line kept for every line, an empty one empty.
 - `tab-service.test.ts`: tabs in the order they opened, a project opened again keeping its place, closing, the
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
   ids, passed over).

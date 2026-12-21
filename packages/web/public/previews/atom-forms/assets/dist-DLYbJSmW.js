@@ -1,0 +1,1 @@
+import{n as e,t}from"./module-Bd6Pesh7.js";import{t as n}from"./dist-Bquv-AJs.js";export{t as CATALOG_IDENTITY,n as DemoCitation,e as DemoCitationModule};

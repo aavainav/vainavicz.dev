@@ -1,0 +1,1 @@
+import{k as e}from"./dist-C2_yH02p.js";var t=class extends e{constructor(e,t){let n=e.get(t.personSection);super(e,n,n.getFirstName(),void 0,n.getLastName(),n.getAddress(),n.getCity(),n.getState(),n.getZipCode())}};export{t};

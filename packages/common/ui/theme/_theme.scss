@@ -6,8 +6,13 @@
 // each name's colour, (light, dark): light is the instrument look, dark is deep space
 $colors: (
     "background": (#FFFFFF, #07070D),
-    // the code view's line numbers, strings and types
+    // the code view's names called as functions, values (numbers, true, false), line numbers, keys, brackets and
+    // operators, strings and types
+    "code-function": (#2457C5, #8CC8FF),
+    "code-literal": (#B0306F, #FF9BC8),
     "code-number": (#A3A3B2, #5C5874),
+    "code-property": (#0F766E, #86E1CF),
+    "code-punctuation": (#8E8E9C, #77738F),
     "code-string": (#3F3F4E, #F5D6A8),
     "code-string-background": (#F1EDFF, transparent),
     "code-type": (#16161D, #FFFFFF),

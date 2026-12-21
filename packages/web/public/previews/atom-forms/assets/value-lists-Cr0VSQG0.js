@@ -1,0 +1,1 @@
+import{n as e,t}from"./value-lists-Bafqyiix.js";var n={...t,plateType:`demo-crash:plate-type`},r=[...e,{id:n.plateType,load:async()=>[{value:`PC`,description:`PASSENGER CAR`},{value:`TK`,description:`TRUCK`},{value:`MC`,description:`MOTORCYCLE`},{value:`TL`,description:`TRAILER`}]}];export{r as n,n as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./module-CayJjcJU.js";export{e as DemoCrashModule};
