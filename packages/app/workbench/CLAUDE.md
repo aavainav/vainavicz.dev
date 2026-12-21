@@ -3,7 +3,7 @@
 The shell every area of the site plugs into, modelled on atom.workbench's: `WorkbenchModule` owns the routes and
 renders the app, and each area is a shrub module that registers itself through `IWorkbenchConfiguration`. The shell
 is a header (with the light/dark toggle), an explorer with a section for every area, an editor the current route
-draws in, and a status bar along the bottom.
+draws in, and a status bar along the bottom, over dark's sky.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
@@ -19,6 +19,7 @@ own.
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
+| `ISkyService` / `SkyService` | Draws deep space's sky on a canvas: `draw(canvas)`. |
 | `IStatusService` / `StatusService` | Holds what the status bar says about the open page: `entries`, `setEntries(entries)`, and `onChanged` raised with each new list. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
@@ -73,6 +74,21 @@ own.
 - `ThemeToggle` (the header's switch) keeps the theme in state, follows `onChanged` in an effect, and shows both
   options with the one on filled. Its `aria-label` names the theme a click switches to.
 
+## Sky
+
+- **Dark's background is a sky drawn on a canvas**: `Sky`, the shell's first child, is a `<canvas>` fixed behind
+  everything (`workbench__sky`), and `SkyService.draw(canvas)` paints it: three layers of stars for depth, many far
+  and faint, fewer nearer, and a few bright, scattered across the whole window rather than tiled.
+- **The same sky every time**: each layer draws from a seeded sequence of its own (Park and Miller's), with positions
+  as fractions of the window and counts per million square pixels. So a reload draws the same sky, and a bigger window
+  adds stars to each layer without moving the ones already there.
+- It draws at the screen's pixel ratio, so it stays sharp; sizing the canvas clears it. **In light it draws nothing**,
+  as the stars never showed there, and it never asks for a context.
+- Its colours are the theme's: `--ui-star`, `--ui-star-accent` and `--ui-star-dim` in `@common/ui`'s `_theme.scss`,
+  read from the canvas's computed style.
+- `Sky` draws once it is mounted, again on the theme's `onChanged`, and again on a resize, at most once a frame
+  (`requestAnimationFrame`); it stops listening when it goes.
+
 ## Differences from atom.workbench
 
 - No session, login, API clients, gateways, forms, modals, toasts or cache: the site needs none of them.
@@ -84,7 +100,7 @@ own.
 
 ## Element ids
 
-`<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-header`, `workbench-header__brand`,
+`<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-sky`, `workbench-header`, `workbench-header__brand`,
 `workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
 `workbench-editor`, `workbench-status`, `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
 classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
@@ -100,5 +116,8 @@ setting entries; `status-bar.test.ts` draws the bar over a real status service: 
 before it was drawn, and entries following the service; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
 a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real
-storage service; `theme-toggle.test.ts` clicks the switch. The storage and theme tests clear the storage they use
+storage service; `theme-toggle.test.ts` clicks the switch; `sky-service.test.ts` checks the canvas is sized to its box
+at the pixel ratio, and left clear in light; `sky.test.ts` draws the sky over a real sky service whose `draw` is
+watched: drawn once mounted, again on a theme change and on a resize, and not after it is gone. jsdom has no canvas,
+so the sky's drawing itself is checked in a browser. The storage, theme and sky tests clear the storage they use
 (and `data-theme`) after each test.

@@ -12,7 +12,7 @@ no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_
 | `theme/_main.scss` | The entry: `@use`s the themes, then each component's partial, alphabetically. |
 | `theme/_variables.scss` | What light and dark share: the fonts' `@import`, `$accent`, the three font stacks, `$line-width`. |
 | `theme/_theme.scss` | What differs: the `$colors` map, each name a `(light, dark)` pair, emitted as `--ui-<name>` custom properties. |
-| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus), `_code.scss` (the code view: numbered lines, wrapped when too long for their half, a colour per token kind), `_not-found.scss`, `_overview.scss` (the front page, `overview.md`: the orbit drawing, its sun, orbits, planet and named bodies, the headline and the manifest), `_status-bar.scss` (the bar along the bottom of the shell, sticking to the bottom of the window), `_theme-toggle.scss`, `_workflow.scss` (a flowchart drawn in SVG: rounded terminals, step boxes, decision diamonds in the accent, links with arrowheads and their yes/no labels, and a credit under it; @shrub/core's preview), `_workspace.scss` (the editor's tab strip, each tab's link and ×, and the split under it: a project's file beside its preview, stacked on a narrow screen, the frame a preview page built elsewhere fills it with, at least 640px tall, and the hint a preview shows until it has something to draw). |
+| `theme/components/_<component>.scss` | One partial per component: `_workbench.scss` (also the page itself: `body`, links, `code`, focus, and the sky's canvas behind the shell), `_code.scss` (the code view: numbered lines, wrapped when too long for their half, a colour per token kind), `_not-found.scss`, `_overview.scss` (the front page, `overview.md`: the orbit drawing, its sun, orbits, planet and named bodies, the headline and the manifest), `_status-bar.scss` (the bar along the bottom of the shell, sticking to the bottom of the window), `_theme-toggle.scss`, `_workflow.scss` (a flowchart drawn in SVG: rounded terminals, step boxes, decision diamonds in the accent, links with arrowheads and their yes/no labels, and a credit under it; @shrub/core's preview), `_workspace.scss` (the editor's tab strip, each tab's link and ×, and the split under it: a project's file beside its preview, stacked on a narrow screen, the frame a preview page built elsewhere fills it with, at least 640px tall, and the hint a preview shows until it has something to draw). |
 
 ## How the themes work
 
@@ -22,8 +22,10 @@ no TypeScript and no build; the web app's `main.tsx` imports `@common/ui/theme/_
 - **A component reads `var(--ui-...)` and never carries a `[data-theme]` selector of its own**, so everything that
   changes between light and dark is in `_theme.scss`. A value the same in both is a Sass variable in
   `_variables.scss` instead (`v.$accent`).
-- The starfield is `body`'s background in `_workbench.scss`, drawn in the `star` colours, which are transparent in
-  light — so it is there in both themes and only seen in dark.
+- Dark's sky is a canvas, not a stylesheet: `@app/workbench`'s `SkyService` draws stars on it, in the `star`,
+  `star-accent` and `star-dim` colours, which it reads from the canvas's computed style.
+  `_workbench.scss` only places it (`workbench__sky`, fixed behind the shell). Light draws no sky, so those names are
+  transparent in light.
 - Light is the "instrument" look and dark is "deep space"; both use the same fonts (Sora, Inter, JetBrains Mono).
 - The code view's colours come from the two design concepts: keywords are `keyword`, comments `muted`, and the
   `code-*` names cover line numbers, types and strings (whose lavender wash is light's alone).

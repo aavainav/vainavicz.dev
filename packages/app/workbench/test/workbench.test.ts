@@ -7,17 +7,19 @@ import { createServices, fake, mount, waitFor } from "@common/testing";
 
 import NotFound from "../src/components/not-found";
 import Workbench from "../src/components/workbench";
-import { AreaService, IAreaService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, StatusService, StorageService, ThemeService } from "../src/services";
+import { AreaService, IAreaService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
 
 /** Draws the workbench at `path` holding the areas given, with not-found as its catch-all, as the module registers it. */
 async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<HTMLElement> {
     const areaService = new AreaService(fake(NavigationService, { registerChildRoute: vi.fn() }));
     areas.forEach(area => areaService.registerArea(area));
 
+    const themeService = new ThemeService(new StorageService());
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
+        registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));
         registration.registerInstance<IStatusService, StatusService>(IStatusService, new StatusService());
-        registration.registerInstance<IThemeService, ThemeService>(IThemeService, new ThemeService(new StorageService()));
+        registration.registerInstance<IThemeService, ThemeService>(IThemeService, themeService);
     });
     const router = createMemoryRouter([{ path: "/", Component: Workbench, children: [{ path: "*", Component: NotFound }] }], { initialEntries: [path] });
     const { container } = mount(createElement(ServicesContext.Provider, { value: services }, createElement(RouterProvider, { router })));

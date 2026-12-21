@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from "react-router";
 import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
+import Sky from "./sky";
 import StatusBar from "./status-bar";
 import ThemeToggle from "./theme-toggle";
 
@@ -12,6 +13,7 @@ export default function Workbench(): React.JSX.Element {
 
     return (
         <div id="workbench" className="workbench">
+            <Sky />
             <header id="workbench-header" className="workbench__header">
                 <Link id="workbench-header__brand" className="workbench__brand" to="/">vainavicz<span className="workbench__brand-tld">.dev</span></Link>
                 <ThemeToggle />
