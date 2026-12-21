@@ -21,6 +21,7 @@
         "@common/react": "1.0.0",
         "@shrub/core": "0.5.91",
         "react-router": "8.1.0",
+        "sucrase": "3.35.1",
         "zod": "4.6.7"
     },
     "devDependencies": {

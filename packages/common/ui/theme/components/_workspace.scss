@@ -9,13 +9,9 @@
     flex-direction: column;
 }
 
-// the open file, on the left of the split
-.workspace__file {
-    min-width: 0;
-}
-
-// above a file the visitor can edit: whether they have, and Reset, which puts it back as written
-.workspace__file-bar {
+// a row above a file the visitor can edit (whether they have, and Reset) and above the preview that runs it (what it
+// shows), the two level across the split
+.workspace__bar {
     align-items: center;
     border-bottom: v.$line-width solid var(--ui-line);
     color: var(--ui-muted);
@@ -29,12 +25,34 @@
     text-transform: uppercase;
 }
 
+// the open file, on the left of the split
+.workspace__file {
+    min-width: 0;
+}
+
 // a preview page, framed: it fills the preview, and keeps a height of its own when the preview sits under the file
 .workspace__frame {
     border: 0;
     flex: 1 1 auto;
     min-height: 640px;
     width: 100%;
+}
+
+// the next run's frame, loading behind the one on show until its edit has run: hidden, but laid out at full size, so
+// the page draws as it will show
+.workspace__frame--pending {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    visibility: hidden;
+}
+
+// the frames of a preview page, one on show and maybe one loading behind it
+.workspace__frames {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    position: relative;
 }
 
 // a message where something is yet to show
@@ -52,6 +70,23 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+}
+
+// what stopped the visitor's edit from running, under the preview's bar; nothing shows while nothing has
+.workspace__problem {
+    border-bottom: v.$line-width solid var(--ui-line);
+    color: var(--ui-error);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    line-height: 20px;
+    margin: 0;
+    overflow-wrap: anywhere;
+    padding: 12px 24px;
+    white-space: pre-wrap;
+
+    &:empty {
+        display: none;
+    }
 }
 
 // the file bar's switch back to the file as written, drawn as the theme toggle is; dimmed until there is an edit
@@ -74,6 +109,13 @@
     &:hover:not(:disabled) {
         background-color: var(--ui-line);
     }
+}
+
+// a preview page that runs the visitor's edits: its bar, what went wrong, and its frames, a column filling the preview
+.workspace__sandbox {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
 }
 
 // the open project's file and what it draws, side by side, filling the height the tab strip leaves

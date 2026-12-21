@@ -2,8 +2,8 @@ import { ComponentType } from "react";
 
 /** Defines what loading a project's preview answers: a module whose default export is the component it draws. */
 export interface IPreviewModule {
-    /** The component the preview draws. */
-    readonly default: ComponentType;
+    /** The component the preview draws, given the project's file as the visitor has it. */
+    readonly default: ComponentType<IProjectPreviewProps>;
 }
 
 /** Defines a project the workspace opens: its entry in the manifest, and the file and preview the editor shows side by side. */
@@ -30,6 +30,12 @@ export interface IProjectFile {
     /** The file's name, as its tab shows it: `atom-forms/main.tsx`. */
     readonly name: string;
     /** The file's text. */
+    readonly source: string;
+}
+
+/** Defines what a project's preview is drawn with. */
+export interface IProjectPreviewProps {
+    /** The project's file as the visitor has it: as written, or as they have edited it. */
     readonly source: string;
 }
 

@@ -11,6 +11,8 @@ $colors: (
     "code-string": (#3F3F4E, #F5D6A8),
     "code-string-background": (#F1EDFF, transparent),
     "code-type": (#16161D, #FFFFFF),
+    // what went wrong: an edit that didn't run
+    "error": (#B42318, #FF8A80),
     "ink": (#16161D, #E9E6F5),
     "keyword": (#6A4FE0, #C7B8FF),
     "line": (#E3E3EA, rgba(233, 230, 245, 0.16)),

@@ -4,12 +4,18 @@ import react from "@vitejs/plugin-react";
 /**
  * Names a lazy chunk after the workspace package it comes from and the file it starts at (`atom-forms-module`,
  * `atom-forms-preview`, `workspace-project`), since Vite would name it after the file alone and every area's are
- * `module` and `index`. A chunk from anywhere else keeps Vite's own name.
+ * `module` and `index`. A chunk from a dependency is named after its package (`sucrase`), and one from anywhere else
+ * keeps Vite's own name.
  */
 function nameChunk(facadeModuleId: string | null): string {
     const id = facadeModuleId?.replaceAll("\\", "/") ?? "";
+    if (id.includes("/node_modules/")) {
+        const [scope, name] = id.split("/node_modules/").pop()!.split("/");
+        return scope.startsWith("@") ? `${scope.slice(1)}-${name}` : scope;
+    }
+
     const match = /\/packages\/(?:[^/]+\/)*([^/]+)\/dist\/(.+)\.js$/.exec(id);
-    if (!match || id.includes("/node_modules/")) {
+    if (!match) {
         return "[name]";
     }
 

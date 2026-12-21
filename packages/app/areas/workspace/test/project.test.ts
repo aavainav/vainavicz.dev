@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { StorageService } from "@app/workbench";
 import { unmountAll, waitFor } from "@common/testing";
 
-import { IProject } from "../src/models/project";
+import { IProject, IProjectPreviewProps } from "../src/models/project";
 import { DraftService } from "../src/services";
 import { drawWorkspace } from "./draw-workspace";
 
@@ -58,14 +58,25 @@ describe("Project", () => {
 
     it("lets the visitor edit a file that can be edited, its colours, line numbers and status bar following", async () => {
         const { container, statusService } = await drawWorkspace("/project/forms", [editable]);
-        expect(container.querySelector(".workspace__file-bar span")?.textContent).toBe("Editable");
+        expect(container.querySelector(".workspace__file .workspace__bar span")?.textContent).toBe("Editable");
 
         type(container, "await setup();\nawait start();\nrender();");
 
         expect(toLines(container)).toEqual([["1", "await setup();"], ["2", "await start();"], ["3", "render();"]]);
         expect(container.querySelector("#workspace-code .code__token--keyword")?.textContent).toBe("await");
         expect(statusService.entries).toEqual(["forms/main.tsx", "3 lines · TypeScript"]);
-        expect(container.querySelector(".workspace__file-bar span")?.textContent).toBe("Edited");
+        expect(container.querySelector(".workspace__file .workspace__bar span")?.textContent).toBe("Edited");
+    });
+
+    it("draws the preview with the file as the visitor has it", async () => {
+        const echoing: IProject = { ...editable, preview: async () => ({ default: ({ source }: IProjectPreviewProps) => createElement("p", { id: "forms-preview" }, source) }) };
+        const { container } = await drawWorkspace("/project/forms", [echoing]);
+        await waitFor(() => container.querySelector("#forms-preview") !== null);
+        expect(container.querySelector("#forms-preview")?.textContent).toBe(project.file.source);
+
+        type(container, "await setup();");
+
+        expect(container.querySelector("#forms-preview")?.textContent).toBe("await setup();");
     });
 
     it("keeps an edit for the session, and Reset puts the file back as written", async () => {
@@ -87,7 +98,7 @@ describe("Project", () => {
         const container = await drawProject("/project/forms");
 
         expect(toInput(container)).toBeNull();
-        expect(container.querySelector(".workspace__file-bar")).toBeNull();
+        expect(container.querySelector(".workspace__file .workspace__bar")).toBeNull();
         expect(container.querySelector("#workspace-code .code__lines")?.hasAttribute("aria-hidden")).toBe(false);
         expect(toLines(container)).toHaveLength(2);
     });

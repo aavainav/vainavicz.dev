@@ -18,11 +18,10 @@
     "dependencies": {
         "@app/workbench": "1.0.0",
         "@areas/workspace": "1.0.0",
-        "@common/react": "1.0.0",
-        "@shrub/core": "0.5.91",
-        "zod": "4.6.7"
+        "@shrub/core": "0.5.91"
     },
     "devDependencies": {
+        "@common/react": "1.0.0",
         "@common/testing": "1.0.0"
     }
 }

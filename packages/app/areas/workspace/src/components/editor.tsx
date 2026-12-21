@@ -51,7 +51,7 @@ export default function Editor({ project }: IEditorProps): React.JSX.Element {
             <div className="workspace__split">
                 <div className="workspace__file">
                     {file.editable && (
-                        <div className="workspace__file-bar">
+                        <div className="workspace__bar">
                             <span>{source === file.source ? "Editable" : "Edited"}</span>
                             <button id="workspace-reset" type="button" className="workspace__reset" disabled={source === file.source} onClick={() => edit(file.source)}>Reset</button>
                         </div>
@@ -59,7 +59,7 @@ export default function Editor({ project }: IEditorProps): React.JSX.Element {
                     <Code label={file.name} onChange={file.editable ? edit : undefined} source={source} />
                 </div>
                 <section id="workspace-preview" className="workspace__preview" aria-label="Preview">
-                    <Preview load={project.preview} />
+                    <Preview load={project.preview} source={source} />
                 </section>
             </div>
         </section>

@@ -5,10 +5,10 @@ The IDE every project opens in. Projects plug into it the way areas plug into th
 sections to the explorer: **Workspace**, with `overview.md`, the site's front page at `/`, and **Manifest**, a link
 per project. It opens a project at `/project/:id`, under a tab strip (overview.md and every project opened), as a
 split: on the left its file, highlighted -- how the project's app is set up to run, which the visitor can edit where the
-project says so -- and on the right its **preview**, what it draws.
+project says so -- and on the right its **preview**, what it draws, running the file as the visitor has it.
 
 Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, `@common/event-emitter`,
-`@common/react`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`,
+`@common/react`, `@shrub/core`, `react-router`, `sucrase` (which compiles an edit for its preview to run), `zod`. Its styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`,
 `_code.scss`), not its own.
 
 ## Exports
@@ -22,8 +22,11 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 | `ProjectKind` | What a project is: `"app" \| "dep" \| "lib" \| "site"`, `"dep"` being a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
 | `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`), `source`, and whether it is `editable`, set when the project's preview runs what the visitor writes. |
 | `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the preview draws, as `import("./components/preview")` gives it. |
+| `IProjectPreviewProps` | What that component is drawn with: `source`, the project's file as the visitor has it, as written or edited. A preview that runs no code takes none. |
+| `PreviewFrame` / `IPreviewFrameProps` | A preview page built elsewhere, framed, that runs the visitor's edits: see *Preview frames* below. A project's preview draws it with the page's `address`, the `source` it was given, its file as `written`, and a `title`. |
+| `ICompileService` / `CompileService` | Compiles an edit for a preview page to run: `compile(source)`. Exported so a project's tests can register it under a `PreviewFrame`. |
 
-The services and components are the workspace's own and are not exported.
+The other services and components are the workspace's own and are not exported.
 
 ## How it works
 
@@ -63,9 +66,9 @@ The services and components are the workspace's own and are not exported.
   the file. A project's file is the entry of its app -- what a host writes to set it up and run it -- so the left shows
   how the right is made.
 - **A file the project marks `editable` takes the visitor's edits.** `Editor` holds the file as edited, which the
-  colours, the line numbers and the status bar's count all follow, and draws a bar above it: `Editable` or `Edited`,
-  and Reset, which puts the file back as written (dimmed until there is an edit). A file not marked takes no edit,
-  even one kept for it.
+  colours, the line numbers, the status bar's count and the preview all follow, and draws a bar above it (`workspace__bar`):
+  `Editable` or `Edited`, and Reset, which puts the file back as written (dimmed until there is an edit). A file not
+  marked takes no edit, even one kept for it.
 - **`DraftService` keeps the edits for the session**, by project id, in session storage (key `drafts`, checked with
   `draftsSchema`), so moving to another tab or reloading keeps them. An edit that puts the file back as written is
   removed rather than kept.
@@ -77,25 +80,52 @@ The services and components are the workspace's own and are not exported.
   `document.execCommand("insertText")`**: deprecated, but still the one edit a textarea's undo remembers; where it is
   missing (jsdom), the text is set straight in.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
-  loading. A project's preview loads as its page opens, in a chunk of its own (`atom-forms-preview`).
+  loading, and draws it with the file as the visitor has it (`source`). A project's preview loads as its page opens,
+  in a chunk of its own (`atom-forms-preview`).
 - `HighlightService` splits code into tokens: strings, the keywords `async`, `await`, `class`, `const`, `export`,
   `false`, `from`, `if`, `implements`, `import`, `interface`, `new`, `readonly`, `throw`, `true` and `void`, types (a
   word starting with a capital, a JSX component's name among them), plain text between them, and comment lines: a
   `//` line, or a `/** */` that closes on the line it opens. It knows only what the projects' files use; a new keyword means adding
   it to `tokenPattern`. `Code` draws each line as a number (hidden from screen readers) and a `<code>` of
   `code__token--<kind>` spans; a line too long for its half wraps.
-- A project whose preview is a page built elsewhere frames it, in a `workspace__frame` that fills the preview (as
-  atom.forms does, from `public/previews/`).
+- A project whose preview is a page built elsewhere (atom.forms', from `public/previews/`) draws a `PreviewFrame`.
+
+## Preview frames
+
+`PreviewFrame` frames a preview page built elsewhere and runs the file as the visitor has it: **the page as built while
+the file is as written, else their edit, run in the page as a sandbox** (atom.forms' `02-preview/CLAUDE.md`, *The
+sandbox*). A bar above it (`workspace__bar`, level with the file's) says what it shows: `As written`, `Updating…`
+from the first key until an edit is on show, `Your edit`, or `Error`.
+
+- **An edit runs once typing pauses for 600ms**, as each run loads the page afresh, too much for every key.
+  `CompileService` compiles it (sucrase: TypeScript and JSX to JavaScript whose imports are `require` calls and
+  whose JSX calls `react/jsx-runtime`; types are dropped, not checked, and an import whose name goes unused is dropped
+  as TypeScript drops it). **sucrase loads the first time something is compiled**, in a chunk of its own (`sucrase`),
+  so a visitor who never edits never downloads it.
+- **The run loads behind the frame on show**: a new frame of the page at `?sandbox&theme=<the site's theme>`, laid out
+  at full size but hidden (`workspace__frame--pending`). It is sent `{ type: "run", code }` when it says `waiting`,
+  and **takes the shown frame's place when it says `ran`**, so the preview never blanks between runs. A newer edit
+  takes the place of a run still loading. Each frame is drawn under a key of its own, so it loads once and keeps its
+  page as it goes from hidden to shown.
+- **What goes wrong shows under the bar** (`workspace__problem`, a live region, in the theme's `error` colour): an
+  edit that doesn't compile, with its line and column, or what the page reports. A run that fails before it has drawn
+  is dropped, so the last good preview stays; an error once a run is on show leaves it there.
+- **Back as written** (Reset, or an edit undone), the page as built comes back at once, without the pause.
+- **Day or night is the site's**: each frame opens in the theme the site is in (`?theme=`), its address never changing
+  after that; each change of theme is posted to every frame (`{ type: "theme", theme }`), and a frame's
+  `{ type: "ready" }` is answered with the theme. Messages go only to the site's own origin, and only those from one
+  of its frames' windows count, checked with `frameMessageSchema` (zod).
 
 ## Element ids
 
 `workspace-tabs` (the tab strip), `workspace-tabs__overview` and `workspace-tabs__<project id>` (its tabs),
 `workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-project`, `workspace-code`
-and `workspace-preview` (the split's two halves), `workspace-code__input` (the box the visitor edits in) and
-`workspace-reset` (the file bar's Reset). They are for tests; styling is by the BEM classes `@common/ui` defines
-(`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__file-bar`, `workspace__reset`,
-`workspace__preview`, `workspace__frame`, `workspace__hint`, `overview__project`, `code__input`,
-`code__token--keyword`, ...).
+and `workspace-preview` (the split's two halves), `workspace-code__input` (the box the visitor edits in),
+`workspace-reset` (the file bar's Reset), and a preview frame's `workspace-preview__status` (what its bar says it
+shows) and `workspace-preview__problem` (what went wrong). They are for tests; styling is by the BEM classes
+`@common/ui` defines (`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__bar`,
+`workspace__reset`, `workspace__preview`, `workspace__frame`, `workspace__frame--pending`, `workspace__problem`,
+`workspace__hint`, `overview__project`, `code__input`, `code__token--keyword`, ...).
 The explorer's sections are the workbench's: `workbench-explorer__workspace` and `workbench-explorer__manifest`.
 
 ## Tests
@@ -104,6 +134,15 @@ The explorer's sections are the workbench's: `workbench-explorer__workspace` and
 through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
 
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
+- `compile-service.test.ts`, with sucrase itself: imports as `require` calls, JSX through `react/jsx-runtime`, types
+  dropped and a top-level await kept; code that doesn't parse rejected with its line and column.
+- `preview-frame.test.ts` draws a `PreviewFrame` over a real theme service and a compile service whose `compile` is
+  watched (it answers `compiled <the file>`), with fake timers for the pause alone: the page as built in the site's
+  theme; each theme change posted without loading the page again; `ready` answered, and messages from another window
+  or that aren't one passed over; an edit compiled once the pause passes, loaded hidden as a sandbox, sent its code
+  as it waits and shown once it has run; a newer edit taking the place of a run still loading; a compile error, and
+  an error before a run has drawn, each keeping the page on show; an error once an edit is on show leaving it there;
+  and the page as built back at once when the file is as written again.
 - `draft-service.test.ts`: nothing for a file never edited, an edit once kept, removing one and keeping the others,
   the edits kept for the session, and a kept value that isn't edits by project passed over.
 - `code-input.test.ts` draws the box alone, its `onChange` watched: Tab putting four spaces in at the cursor, Enter
@@ -121,7 +160,7 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `project.test.ts`: the open file's tab and numbered lines; an editable file typed over, its colours, numbers, status
   entries and bar following; an edit kept when the editor is drawn again, and Reset putting the file back; a file
   that isn't editable left with no box, no bar and no edit; its status entries, the preview drawn beside the file,
-  not-found for an unknown id, and its status entries cleared when the visitor moves on. It types as a browser does,
+  and drawn with the file as the visitor has it as they type, not-found for an unknown id, and its status entries cleared when the visitor moves on. It types as a browser does,
   through the textarea's own `value` setter and an `input` event, since React tracks the value it last set.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
   projects registered in, the drawing's bodies named in that order and their orbits spread to the last, its status

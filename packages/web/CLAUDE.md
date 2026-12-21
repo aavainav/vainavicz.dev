@@ -38,4 +38,5 @@ published. The page's paths are relative (it is built with `base: "./"`), so it 
 `vite.config.ts` names each lazy chunk after the workspace package it comes from and the file it starts at
 (`atom-forms-module`, `atom-forms-preview`, `workspace-project`), since Vite would otherwise name it after the file
 alone and every area's are `module` and `index`. A chunk whose name would repeat its package is just the package
-(`workbench`). Only the production build has chunks; `yarn dev` serves every file by its own path.
+(`workbench`), and one from a dependency is named after the dependency (`sucrase`, which the workspace loads the
+first time a visitor edits a file; `@scope/name` would be `scope-name`). Only the production build has chunks; `yarn dev` serves every file by its own path.
