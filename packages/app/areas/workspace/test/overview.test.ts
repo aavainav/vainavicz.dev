@@ -13,7 +13,6 @@ function createProject(id: string, title: string, kind: ProjectKind, order: numb
         id,
         kind,
         order,
-        output: [],
         preview: async () => ({ default: () => null }),
         title
     };

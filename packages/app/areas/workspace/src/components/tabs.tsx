@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { useService } from "@common/react";
 
@@ -6,8 +6,6 @@ import { ITabService } from "../services";
 
 /** Defines the tab strip's props. */
 export interface ITabsProps {
-    /** What sits at the strip's far end: the open project's ▶ Run. */
-    readonly children?: ReactNode;
     /** The id of the project open in the editor; without one, overview.md's tab is the open one. */
     readonly projectId?: string;
 }
@@ -18,7 +16,7 @@ function toTabClass(open: boolean): string {
 }
 
 /** The editor's tab strip: overview.md, then a tab for each project opened, each closing with its ×. */
-export default function Tabs({ children, projectId }: ITabsProps): React.JSX.Element {
+export default function Tabs({ projectId }: ITabsProps): React.JSX.Element {
     const tabService = useService<ITabService>(ITabService);
     const navigate = useNavigate();
     const [projects, setProjects] = useState(() => tabService.projects);
@@ -51,7 +49,6 @@ export default function Tabs({ children, projectId }: ITabsProps): React.JSX.Ele
                     </button>
                 </div>
             ))}
-            {children}
         </div>
     );
 }

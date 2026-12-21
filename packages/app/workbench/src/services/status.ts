@@ -5,7 +5,7 @@ export const IStatusService = createService<IStatusService>("workbench-status-se
 
 /** Defines the service holding what the status bar says about the page open in the editor. */
 export interface IStatusService {
-    /** What the status bar says about the open page, left to right: `atom-forms.project.ts`, `12 lines · TypeScript`. */
+    /** What the status bar says about the open page, left to right: `atom-forms/main.tsx`, `18 lines · TypeScript`. */
     readonly entries: string[];
     /** Raised with the entries each time they change. */
     readonly onChanged: IEvent<string[]>;

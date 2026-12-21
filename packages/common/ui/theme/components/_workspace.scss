@@ -1,6 +1,7 @@
 @use "../variables" as v;
 
-// the workspace: the file open in the editor, under the strip of tabs: overview.md and every project opened
+// the workspace: under the strip of tabs (overview.md and every project opened), the open project's file beside what
+// it draws
 
 .workspace {
     display: flex;
@@ -8,35 +9,33 @@
     flex-direction: column;
 }
 
-// the open file, taking whatever height the panel leaves
+// the open file, on the left of the split
 .workspace__file {
-    flex: 1 1 auto;
+    min-width: 0;
 }
 
-// ▶ Run, at the strip's far end, after its line
-.workspace__run {
-    background-color: transparent;
-    border: 0;
-    border-bottom: v.$line-width solid var(--ui-line);
-    border-left: v.$line-width solid var(--ui-line);
-    color: var(--ui-keyword);
-    cursor: pointer;
+// a message where something is yet to show
+.workspace__hint {
+    color: var(--ui-muted);
     font-family: v.$font-mono;
-    font-size: 12px;
-    font-weight: 700;
-    min-height: 44px;
-    order: 1;
-    padding: 0 18px;
+    font-size: 13px;
+    margin: 0;
+    padding: 24px 20px;
+}
 
-    &:hover:not(:disabled) {
-        background-color: v.$accent;
-        color: var(--ui-on-accent);
-    }
+// what the project draws, on the right of the split, after the file's line; a column, so a frame can fill it
+.workspace__preview {
+    border-left: v.$line-width solid var(--ui-line);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
 
-    &:disabled {
-        color: var(--ui-muted);
-        cursor: default;
-    }
+// the open project's file and what it draws, side by side, filling the height the tab strip leaves
+.workspace__split {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .workspace__tabs {
@@ -108,4 +107,16 @@
 
 .workspace__tab--open .workspace__tab-link {
     color: var(--ui-ink);
+}
+
+// a narrow screen puts what the project draws under its file
+@media (max-width: 900px) {
+    .workspace__split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace__preview {
+        border-left: 0;
+        border-top: v.$line-width solid var(--ui-line);
+    }
 }

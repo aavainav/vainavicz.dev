@@ -1,13 +1,19 @@
-/** The text of `atom-forms.project.ts`, the file the workspace shows for atom.forms. */
-export const source = `/** Citations, crash reports and warnings, drawn as
- *  the paper form or as a step-by-step wizard. */
-export class AtomFormsProject implements IProject {
-    readonly name = "atom.forms";
-    readonly dependencies = [ShrubCore];
-    readonly packages = [
-        "@forms/core", "@forms/catalog",
-        "@forms/workflow", "@forms/value-lists",
-        "@forms/report-editor", "@forms/workbench"
-    ];
-    readonly stack = ["React", "TypeScript", "Vitest"];
-}`;
+/** The text of `atom-forms/main.tsx`, the file the workspace shows for atom.forms: a host setting up the report editor and drawing a report. */
+export const source = `import { createRoot } from "react-dom/client";
+import { DemoCitation } from "@forms/demo-citation";
+import { ReportEditor, setupReportEditor } from "@forms/report-editor";
+
+import { createDemoDataManager } from "./demo-data";
+
+// the forms the report editor can open, loaded once
+const setup = await setupReportEditor({ forms: [DemoCitation] });
+
+// the report: which form, where its data lives, and who is writing it
+createRoot(document.getElementById("root")!).render(
+    <ReportEditor
+        dataManager={createDemoDataManager()}
+        identity={{ name: "Demo Citation" }}
+        role="author"
+        setup={setup}
+    />
+);`;

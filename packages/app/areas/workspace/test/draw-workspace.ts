@@ -9,7 +9,7 @@ import { createServices, mount, waitFor } from "@common/testing";
 import Overview from "../src/components/overview";
 import Project from "../src/components/project";
 import { IProject } from "../src/models/project";
-import { HighlightService, IHighlightService, IProjectService, IRunService, ITabService, ProjectService, RunService, TabService } from "../src/services";
+import { HighlightService, IHighlightService, IProjectService, ITabService, ProjectService, TabService } from "../src/services";
 
 /** Defines a drawn workspace: the element it drew in, the router it draws from, and the status service its pages tell what the status bar shows. */
 export interface IDrawnWorkspace {
@@ -30,7 +30,6 @@ export async function drawWorkspace(path: string, projects: IProject[]): Promise
     const services = createServices(registration => {
         registration.registerInstance<IHighlightService, HighlightService>(IHighlightService, new HighlightService());
         registration.registerInstance<IProjectService, ProjectService>(IProjectService, projectService);
-        registration.registerInstance<IRunService, RunService>(IRunService, new RunService());
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
         registration.registerInstance<ITabService, TabService>(ITabService, new TabService(projectService, new StorageService()));
     });

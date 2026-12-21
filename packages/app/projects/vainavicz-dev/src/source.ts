@@ -1,9 +1,18 @@
-/** The text of `vainavicz-dev.project.ts`, the file the workspace shows for vainavicz.dev. */
-export const source = `/** This site: a workbench shell whose areas and
- *  projects each plug in as a module. */
-export class VainaviczDevProject implements IProject {
-    readonly name = "vainavicz.dev";
-    readonly dependencies = [ShrubCore];
-    readonly routes = ["/", "/project/:id"];
-    readonly stack = ["React", "TypeScript", "Vite"];
-}`;
+/** The text of `vainavicz-dev/main.tsx`, the file the workspace shows for vainavicz.dev: this site's own entry, `packages/web/src/main.tsx`. */
+export const source = `import { WorkbenchBootstrapper } from "@app/workbench";
+import { WorkspaceBootstrapper } from "@areas/workspace";
+import { AtomFormsProjectBootstrapper } from "@projects/atom-forms";
+import { AtomWorkbenchProjectBootstrapper } from "@projects/atom-workbench";
+import { VainaviczDevProjectBootstrapper } from "@projects/vainavicz-dev";
+
+import "@common/ui/theme/_main.scss";
+
+// an area or a project joins the site by adding its bootstrapper here
+await WorkbenchBootstrapper.start({
+    bootstrappers: [
+        WorkspaceBootstrapper,
+        AtomFormsProjectBootstrapper,
+        AtomWorkbenchProjectBootstrapper,
+        VainaviczDevProjectBootstrapper
+    ]
+});`;

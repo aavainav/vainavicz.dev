@@ -20,9 +20,9 @@ export interface IToken {
 }
 
 /** A string, a keyword, or a type (a word starting with a capital); whatever lies between them is plain. */
-const tokenPattern = /"[^"]*"|\b(?:class|export|implements|readonly)\b|\b[A-Z]\w*/g;
+const tokenPattern = /"[^"]*"|\b(?:await|const|from|import)\b|\b[A-Z]\w*/g;
 
-/** Highlights the workspace's code. It knows only what that code uses: class declarations, whose comments are whole lines of a doc comment. */
+/** Highlights the workspace's code. It knows only what that code uses: an app's entry file, its imports and its setup, whose comments are whole lines. */
 @Singleton
 export class HighlightService implements IHighlightService {
     highlight(source: string): IToken[][] {
@@ -30,8 +30,8 @@ export class HighlightService implements IHighlightService {
     }
 
     private highlightLine(line: string): IToken[] {
-        // a doc comment's lines start, after the indent, with /** or *
-        if (/^\s*(\/\*\*|\*)/.test(line)) {
+        // a comment is a line of its own: // after the indent
+        if (/^\s*\/\//.test(line)) {
             return [{ kind: "comment", text: line }];
         }
 

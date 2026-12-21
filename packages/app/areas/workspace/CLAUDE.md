@@ -3,13 +3,13 @@
 The IDE every project opens in. Projects plug into it the way areas plug into the workbench: each is a shrub module
 (`@projects/*`) that registers itself through `IWorkspaceConfiguration.registerProject`. The workspace adds two
 sections to the explorer: **Workspace**, with `overview.md`, the site's front page at `/`, and **Manifest**, a link
-per project. It opens a project at `/project/:id`: its file, read-only and highlighted, under a tab strip (overview.md
-and every project opened) ending in **▶ Run**, and under that a panel with two tabs: **Output**, what running the
-project printed, and **Preview**, what it drew.
+per project. It opens a project at `/project/:id`, under a tab strip (overview.md and every project opened), as a
+split: on the left its file, read-only and highlighted -- how the project's app is set up to run -- and on the right
+its **preview**, what it draws.
 
 Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, `@common/event-emitter`,
 `@common/react`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`,
-`_code.scss`, `_panel.scss`), not its own.
+`_code.scss`), not its own.
 
 ## Exports
 
@@ -18,10 +18,10 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 | `WorkspaceBootstrapper` | The lazy module import the web app's `main.tsx` lists. |
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
 | `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
-| `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `order`, the `file` the editor shows, the `output` lines running it prints, and `preview()`, which loads what it draws. |
+| `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
 | `ProjectKind` | What a project is: `"app" \| "lib" \| "site"`. The overview's manifest shows it as it is, beside the project's name. |
-| `IProjectFile` | The file the editor shows: its `name` (the tab's label) and `source`. |
-| `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the Preview tab draws, as `import("./components/preview")` gives it. |
+| `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`) and `source`. |
+| `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the preview draws, as `import("./components/preview")` gives it. |
 
 The services and components are the workspace's own and are not exported.
 
@@ -47,38 +47,30 @@ The services and components are the workspace's own and are not exported.
   with `tabsSchema`), so a reload keeps the tabs and a new visit starts with overview.md alone; an id that names no
   project now is passed over.
 - **`Tabs` is the strip both pages draw**: overview.md's tab, then a tab per project in `TabService`, the one in the
-  editor open (`projectId`, or overview.md's without one), then its `children`: ▶ Run, on a project. A tab is a
+  editor open (`projectId`, or overview.md's without one). A tab is a
   `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens the one to its left**:
   the project before it, or overview.md at `/`. `Editor` opens its project's tab as it is drawn, so a project opened
   from the explorer or the overview gets one.
 - **Each page tells the workbench's status bar what it is** (`IStatusService.setEntries`), and clears that as it
   goes: the overview `overview.md` and `Markdown`, a project its file's name and `<n> lines · TypeScript`.
-- **`RunService` runs projects and keeps each one's last run** (`IRun`: the `lines` printed so far and a `status`,
-  `running` or `done`). `run(project)` prints the project's `output` one line every 120ms, then finishes; running
-  again starts over and clears the old timer. `onChanged` is raised at the start and with every line. Runs outlive
-  the editor, so leaving a project mid-run and coming back picks up where it was.
-- `Editor` follows its project's run (`useRun`) and disables ▶ Run while it prints. **Until the visitor picks a
-  panel tab, the panel follows the run**: Output while it prints, Preview once it is done. Pressing ▶ Run hands the
-  choice back to the run.
-- `Panel` draws the Output tab as the command (`> run <file>`, which the panel adds; a project's `output` holds only
-  what the program prints) and the lines so far, and the Preview tab as the project's component once a run is done.
-  Before a run, each tab says how to get one.
+- **`Editor` draws a project as a split** under the tab strip: its file (`Code`) on the left, and its preview
+  (`Preview`, in `#workspace-preview`) on the right, each half the width; a screen under 900px puts the preview under
+  the file. A project's file is the entry of its app -- what a host writes to set it up and run it -- so the left shows
+  how the right is made.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
-  loading. A project's preview loads only the first time it shows, in a chunk of its own (`atom-forms-preview`).
-- `HighlightService` splits code into tokens: strings, the keywords `class`, `export`, `implements` and `readonly`,
-  types (a word starting with a capital), plain text between them, and whole doc-comment lines. It knows only what
-  the projects' files use; a new keyword means adding it to `tokenPattern`. `Code` draws each line as a number
-  (hidden from screen readers) and a `<code>` of `code__token--<kind>` spans.
+  loading. A project's preview loads as its page opens, in a chunk of its own (`atom-forms-preview`).
+- `HighlightService` splits code into tokens: strings, the keywords `await`, `const`, `from` and `import`, types (a
+  word starting with a capital, a JSX component's name among them), plain text between them, and whole `//` comment
+  lines. It knows only what the projects' files use; a new keyword means adding it to `tokenPattern`. `Code` draws
+  each line as a number (hidden from screen readers) and a `<code>` of `code__token--<kind>` spans.
 
 ## Element ids
 
 `workspace-tabs` (the tab strip), `workspace-tabs__overview` and `workspace-tabs__<project id>` (its tabs),
-`workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-project`,
-`workspace-project__run`, `workspace-code`,
-`workspace-panel`, `workspace-panel__output` and `workspace-panel__preview` (its tabs, `role="tab"`),
-`workspace-panel__body` (`role="tabpanel"`). They are for tests; styling is by the BEM classes `@common/ui` defines
-(`workspace__tab--open`, `workspace__tab-close`, `workspace__run`, `overview__project`, `code__token--keyword`,
-`panel__tab--open`, `panel__line--command`, ...).
+`workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-project`, `workspace-code`
+and `workspace-preview` (the split's two halves). They are for tests; styling is by the BEM classes `@common/ui`
+defines (`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__preview`, `workspace__hint`,
+`overview__project`, `code__token--keyword`, ...).
 The explorer's sections are the workbench's: `workbench-explorer__workspace` and `workbench-explorer__manifest`.
 
 ## Tests
@@ -87,9 +79,7 @@ The explorer's sections are the workbench's: `workbench-explorer__workspace` and
 through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
 
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
-- `run-service.test.ts`, on fake timers: printing a line at a time then finishing, the changes raised, starting
-  over without leaving a timer behind, a project that has not run.
-- `highlight-service.test.ts`: a declaration, a string holding capitals, doc-comment lines.
+- `highlight-service.test.ts`: an import line, a string holding capitals, a comment line.
 - `tab-service.test.ts`: tabs in the order they opened, a project opened again keeping its place, closing, the
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
   ids, passed over).
@@ -97,9 +87,8 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
   and the project route (`/project/:id`) in a memory router over the real services, and answers the `container`,
   the `router` and the `statusService` the pages set their entries on. Each page test clears `sessionStorage` after
   itself, since the tabs are kept there.
-- `project.test.ts`: the open file's tab and numbered lines, its status entries, both panel tabs' hints before a
-  run, a run printing its output and then showing the preview, not-found for an unknown id, and its status entries
-  cleared when the visitor moves on.
+- `project.test.ts`: the open file's tab and numbered lines, its status entries, the preview drawn beside the file,
+  not-found for an unknown id, and its status entries cleared when the visitor moves on.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
   projects registered in, its status entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the

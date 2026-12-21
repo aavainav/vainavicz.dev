@@ -3,39 +3,40 @@ import { describe, expect, it } from "vitest";
 import { HighlightService } from "../src/services";
 
 describe("HighlightService", () => {
-    it("colours a declaration's keywords and types, and leaves the rest plain", () => {
-        const [line] = new HighlightService().highlight("export class FormsProject implements IProject {");
+    it("colours an import's keywords, its names and its module, and leaves the rest plain", () => {
+        const [line] = new HighlightService().highlight("import { ReportEditor } from \"@forms/report-editor\";");
 
         expect(line).toEqual([
-            { kind: "keyword", text: "export" },
+            { kind: "keyword", text: "import" },
+            { kind: "plain", text: " { " },
+            { kind: "type", text: "ReportEditor" },
+            { kind: "plain", text: " } " },
+            { kind: "keyword", text: "from" },
             { kind: "plain", text: " " },
-            { kind: "keyword", text: "class" },
-            { kind: "plain", text: " " },
-            { kind: "type", text: "FormsProject" },
-            { kind: "plain", text: " " },
-            { kind: "keyword", text: "implements" },
-            { kind: "plain", text: " " },
-            { kind: "type", text: "IProject" },
-            { kind: "plain", text: " {" }
+            { kind: "string", text: "\"@forms/report-editor\"" },
+            { kind: "plain", text: ";" }
         ]);
     });
 
     it("colours a string whole, capitals and all", () => {
-        const [line] = new HighlightService().highlight("    readonly stack = [\"React\"];");
+        const [line] = new HighlightService().highlight("        identity={{ name: \"Demo Citation\" }}");
 
         expect(line).toEqual([
-            { kind: "plain", text: "    " },
-            { kind: "keyword", text: "readonly" },
-            { kind: "plain", text: " stack = [" },
-            { kind: "string", text: "\"React\"" },
-            { kind: "plain", text: "];" }
+            { kind: "plain", text: "        identity={{ name: " },
+            { kind: "string", text: "\"Demo Citation\"" },
+            { kind: "plain", text: " }}" }
         ]);
     });
 
-    it("colours each line of a doc comment whole", () => {
-        expect(new HighlightService().highlight("/** Citations, drawn as\n *  the paper form. */")).toEqual([
-            [{ kind: "comment", text: "/** Citations, drawn as" }],
-            [{ kind: "comment", text: " *  the paper form. */" }]
+    it("colours a comment line whole", () => {
+        expect(new HighlightService().highlight("// the forms it can open\nconst setup = await start();")).toEqual([
+            [{ kind: "comment", text: "// the forms it can open" }],
+            [
+                { kind: "keyword", text: "const" },
+                { kind: "plain", text: " setup = " },
+                { kind: "keyword", text: "await" },
+                { kind: "plain", text: " start();" }
+            ]
         ]);
     });
 });
