@@ -34,10 +34,14 @@ The services and components are the workspace's own and are not exported.
   section with a link per project, in `order` (unordered ones last), and the `project/:id` route. One module can own
   two areas because an area is a section of the explorer and its route. The workbench builds its router after that,
   so the routes are in place.
-- **`Overview` is the site's front page**: the tab strip, then the course drawing (from the
-  deep space concept, in both themes: the origin, a dashed course and `/PROJECT/:ID`), who built the site, a thin
+- **`Overview` is the site's front page**: the tab strip, then the orbits, who built the site, a thin
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
   its title, and its `kind` as written, each linking to its file. The text is the design concept's placeholder copy.
+- **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 130 units, hidden from screen
+  readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
+  the innermost orbit, and each project a body on an orbit of its own, in `order`, named, high and low in turn. However
+  many projects there are, their orbits spread evenly from 290 to 530 units, so a project registered adds a body and
+  the drawing keeps its width.
 - `ProjectService` holds the projects; `registerProject` rejects an id already taken. The route's `Project`
   component looks its id up there and draws the workbench's `NotFound` for an id no project has. Otherwise it draws
   an `Editor`, **keyed by the project's id**, so opening another project starts its editor afresh.
@@ -95,7 +99,8 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `project.test.ts`: the open file's tab and numbered lines, its status entries, the preview drawn beside the file,
   not-found for an unknown id, and its status entries cleared when the visitor moves on.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
-  projects registered in, its status entries, and a row opening its project's file.
+  projects registered in, the drawing's bodies named in that order and their orbits spread to the last, its status
+  entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the
   overview, closing the open tab (to the one on its left, or overview.md for the last), and closing another tab
   leaving the editor where it is.

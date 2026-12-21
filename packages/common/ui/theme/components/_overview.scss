@@ -1,6 +1,6 @@
 @use "../variables" as v;
 
-// overview.md, the workspace's front page: deep space's course drawing and thin uppercase headline, in both themes
+// overview.md, the workspace's front page: the orbit drawing and deep space's thin uppercase headline, in both themes
 
 .overview {
     display: flex;
@@ -9,10 +9,13 @@
     padding: clamp(28px, 4.5vw, 56px);
 }
 
-// the drawing's dashed course, from the origin to a project
-.overview__course {
-    stroke: var(--ui-muted);
-    stroke-dasharray: 3 7;
+// the drawing's projects: a dot in a faint ring
+.overview__body {
+    fill: var(--ui-ink);
+}
+
+.overview__body-ring {
+    stroke: var(--ui-line);
 }
 
 .overview__eyebrow {
@@ -45,6 +48,12 @@
     font-family: v.$font-mono;
     font-size: 9px;
     letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+// a project's name beside its body
+.overview__label--ink {
+    fill: var(--ui-ink);
 }
 
 .overview__lede {
@@ -77,10 +86,21 @@
     font-size: 12px;
 }
 
-.overview__origin {
-    fill: v.$accent;
-    fill-opacity: 0.12;
-    stroke: v.$accent;
+// the drawing's orbits, dashed
+.overview__orbit {
+    stroke: var(--ui-muted);
+    stroke-dasharray: 2 6;
+    stroke-opacity: 0.7;
+}
+
+// the workspace, a planet on the innermost orbit; its fill hides the orbit behind it
+.overview__planet {
+    fill: var(--ui-background);
+    stroke: var(--ui-ink);
+}
+
+.overview__planet-core {
+    fill: var(--ui-ink);
 }
 
 // a project's row: its number, name and kind, linking to its file
@@ -104,12 +124,11 @@
     }
 }
 
-.overview__target {
-    stroke: var(--ui-ink);
-}
-
-.overview__target-core {
-    fill: var(--ui-ink);
+// the workbench, the sun every module orbits
+.overview__sun {
+    fill: v.$accent;
+    fill-opacity: 0.14;
+    stroke: v.$accent;
 }
 
 .overview__title {
