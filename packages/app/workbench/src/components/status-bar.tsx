@@ -18,7 +18,7 @@ export default function StatusBar(): React.JSX.Element {
     return (
         <footer id="workbench-status" className="status-bar">
             <span className="status-bar__entries">
-                <span className="status-bar__signal"><span aria-hidden="true">●</span> All systems nominal</span>
+                <span className="status-bar__signal"><span aria-hidden="true">●</span> All modules loaded</span>
                 {entries.map((entry, index) => <span key={index} className="status-bar__entry">{entry}</span>)}
             </span>
             <span className="status-bar__copyright">© {new Date().getFullYear()} Adam</span>

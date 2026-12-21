@@ -25,7 +25,7 @@ describe("StatusBar", () => {
     it("shows the site's signal and the copyright, and no entries until a page sets them", () => {
         const container = drawStatusBar(new StatusService());
 
-        expect(container.querySelector(".status-bar__signal")?.textContent).toBe("● All systems nominal");
+        expect(container.querySelector(".status-bar__signal")?.textContent).toBe("● All modules loaded");
         expect(container.querySelector(".status-bar__copyright")?.textContent).toBe(`© ${new Date().getFullYear()} Adam`);
         expect(toEntries(container)).toEqual([]);
     });

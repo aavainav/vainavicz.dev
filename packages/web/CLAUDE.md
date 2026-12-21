@@ -1,6 +1,7 @@
 # `web`
 
-The Vite app that serves the site: `index.html` with the `#root` element, and `src/main.tsx`, which imports the
+The Vite app that serves the site: `index.html` with the page's title (`Adam · vainavicz.dev`), its description for
+search results and link previews, and the `#root` element; and `src/main.tsx`, which imports the
 site's stylesheet and starts the workbench. It holds no features of its own.
 
 Package dependencies: `@app/workbench`, `@areas/workspace`, `@common/ui`, `@projects/atom-forms`,

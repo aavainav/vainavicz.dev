@@ -24,8 +24,8 @@ export default function Overview(): React.JSX.Element {
             <article className="overview">
                 <Orbits projects={projects} />
                 <p className="overview__eyebrow">Adam · Software developer</p>
-                <h1 className="overview__title">I build software out of small, swappable pieces.</h1>
-                <p className="overview__lede">This README is the front page. Every project is a file in the tree, written in the code style I use every day.</p>
+                <h1 className="overview__title">I build software out of small modular pieces.</h1>
+                <p className="overview__lede">Each piece owns one job and meets the others at an interface, so it can be added, swapped or removed without touching the rest. This site is built that way: the shell, the workspace and every project below are modules.</p>
                 <h2 className="overview__heading">Manifest</h2>
                 <ol id="workspace-overview__manifest" className="overview__manifest">
                     {projects.map((project, index) => (

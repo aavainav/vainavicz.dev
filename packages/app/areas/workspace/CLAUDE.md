@@ -36,7 +36,8 @@ The services and components are the workspace's own and are not exported.
   so the routes are in place.
 - **`Overview` is the site's front page**: the tab strip, then the orbits, who built the site, a thin
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
-  its title, and its `kind` as written, each linking to its file. The text is the design concept's placeholder copy.
+  its title, and its `kind` as written, each linking to its file. The headline and lede say the site is built as
+  modules, the way its projects are.
 - **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 130 units, hidden from screen
   readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
   the innermost orbit, and each project a body on an orbit of its own, in `order`, named, high and low in turn. However

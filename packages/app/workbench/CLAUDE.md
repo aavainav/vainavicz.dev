@@ -45,7 +45,7 @@ own.
 ## Status bar
 
 - `StatusBar` runs along the bottom of the shell, under the explorer and the editor: deep space's signal
-  (`● All systems nominal`), then what the open page says about itself, and `© <year> Adam` at the far end. It sticks
+  (`● All modules loaded`), then what the open page says about itself, and `© <year> Adam` at the far end. It sticks
   to the bottom of the window as the page scrolls, so it has the page's background.
 - **The page in the editor says what it is through `IStatusService`**, which any area can use: it sets its entries
   as it is drawn and clears them (`setEntries([])`) as it goes, in an effect, so moving between pages clears the old

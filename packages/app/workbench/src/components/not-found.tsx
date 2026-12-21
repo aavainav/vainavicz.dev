@@ -8,7 +8,7 @@ export default function NotFound(): React.JSX.Element {
     return (
         <section id="workbench-not-found" className="not-found">
             <h1 className="not-found__title">Not found</h1>
-            <p className="not-found__text">Nothing lives at <code>{pathname}</code>.</p>
+            <p className="not-found__text">No module answers <code>{pathname}</code>.</p>
             <Link id="workbench-not-found__home" to="/">Back to the start</Link>
         </section>
     );
