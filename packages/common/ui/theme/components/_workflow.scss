@@ -1,0 +1,80 @@
+@use "../variables" as v;
+
+// a flowchart, drawn in SVG: boxes, decisions and the links between them, then a credit under it
+
+.workflow {
+    margin: 0;
+    // a narrow screen keeps the drawing legible, and scrolls it sideways
+    overflow-x: auto;
+    padding: 24px 20px;
+}
+
+.workflow__arrowhead {
+    fill: var(--ui-muted);
+}
+
+// the drawing, scaled to the width it has
+.workflow__chart {
+    display: block;
+    height: auto;
+    min-width: 480px;
+    width: 100%;
+}
+
+// who wrote what the chart shows
+.workflow__credit {
+    border-top: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    font-size: 13px;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+// yes or no, beside a decision's links
+.workflow__label {
+    fill: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 11px;
+}
+
+.workflow__link {
+    fill: none;
+    stroke: var(--ui-muted);
+    stroke-width: v.$line-width;
+}
+
+// what the sample does at a step, under its title
+.workflow__note {
+    fill: var(--ui-muted);
+    font-family: v.$font-body;
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+.workflow__number {
+    fill: var(--ui-keyword);
+}
+
+.workflow__shape {
+    fill: var(--ui-background);
+    stroke: var(--ui-line);
+    stroke-width: v.$line-width;
+}
+
+// a question the load answers yes or no
+.workflow__shape--decision {
+    stroke: var(--ui-keyword);
+}
+
+// where the load starts and where it ends
+.workflow__shape--terminal {
+    stroke: var(--ui-ink);
+}
+
+.workflow__title {
+    fill: var(--ui-ink);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    font-weight: 600;
+    text-anchor: middle;
+}

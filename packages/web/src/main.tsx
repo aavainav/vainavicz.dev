@@ -2,6 +2,7 @@ import { WorkbenchBootstrapper } from "@app/workbench";
 import { WorkspaceBootstrapper } from "@areas/workspace";
 import { AtomFormsProjectBootstrapper } from "@projects/atom-forms";
 import { AtomWorkbenchProjectBootstrapper } from "@projects/atom-workbench";
+import { ShrubCoreProjectBootstrapper } from "@projects/shrub-core";
 import { VainaviczDevProjectBootstrapper } from "@projects/vainavicz-dev";
 
 import "@common/ui/theme/_main.scss";
@@ -12,6 +13,7 @@ await WorkbenchBootstrapper.start({
         WorkspaceBootstrapper,
         AtomFormsProjectBootstrapper,
         AtomWorkbenchProjectBootstrapper,
+        ShrubCoreProjectBootstrapper,
         VainaviczDevProjectBootstrapper
     ]
 });

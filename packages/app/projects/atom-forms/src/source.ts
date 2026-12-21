@@ -1,6 +1,6 @@
 /**
  * The text of `atom-forms/main.tsx`: the startup of atom.forms' preview page, `packages/examples/02-preview/src/main.tsx`
- * at 4331f91-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
+ * at 571b47e-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
  */
 export const source = `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,6 +9,7 @@ import { IThemeService, ReportEditor, setupReportEditor } from "@forms/report-ed
 
 import { createDemoDataManager, officer } from "./demo-data";
 import { followParentTheme } from "./parent-theme";
+import "./preview-theme.scss";
 
 const container = document.getElementById("root");
 if (!container) {

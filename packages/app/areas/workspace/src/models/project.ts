@@ -31,5 +31,5 @@ export interface IProjectFile {
     readonly source: string;
 }
 
-/** Defines what a project is: an app, a library, or this site. */
-export type ProjectKind = "app" | "lib" | "site";
+/** Defines what a project is: an app, a library, this site, or a dependency it is built on, written by someone else. */
+export type ProjectKind = "app" | "dep" | "lib" | "site";

@@ -19,7 +19,7 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
 | `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
 | `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
-| `ProjectKind` | What a project is: `"app" \| "lib" \| "site"`. The overview's manifest shows it as it is, beside the project's name. |
+| `ProjectKind` | What a project is: `"app" \| "dep" \| "lib" \| "site"`, `"dep"` being a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
 | `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`) and `source`. |
 | `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the preview draws, as `import("./components/preview")` gives it. |
 
@@ -59,9 +59,10 @@ The services and components are the workspace's own and are not exported.
   how the right is made.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
   loading. A project's preview loads as its page opens, in a chunk of its own (`atom-forms-preview`).
-- `HighlightService` splits code into tokens: strings, the keywords `await`, `const`, `false`, `from`, `if`, `import`,
-  `new`, `throw` and `true`, types (a word starting with a capital, a JSX component's name among them), plain text
-  between them, and whole `//` comment lines. It knows only what the projects' files use; a new keyword means adding
+- `HighlightService` splits code into tokens: strings, the keywords `async`, `await`, `class`, `const`, `export`,
+  `false`, `from`, `if`, `implements`, `import`, `interface`, `new`, `readonly`, `throw`, `true` and `void`, types (a
+  word starting with a capital, a JSX component's name among them), plain text between them, and comment lines: a
+  `//` line, or a `/** */` that closes on the line it opens. It knows only what the projects' files use; a new keyword means adding
   it to `tokenPattern`. `Code` draws each line as a number (hidden from screen readers) and a `<code>` of
   `code__token--<kind>` spans; a line too long for its half wraps.
 - A project whose preview is a page built elsewhere frames it, in a `workspace__frame` that fills the preview (as
@@ -83,7 +84,7 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
 - `highlight-service.test.ts`: an import line, a string holding capitals, a check that throws with `true` and
-  `false`, a comment line.
+  `false`, a class's declaration with a doc comment, a comment line.
 - `tab-service.test.ts`: tabs in the order they opened, a project opened again keeping its place, closing, the
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
   ids, passed over).

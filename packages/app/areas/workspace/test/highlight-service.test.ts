@@ -52,6 +52,24 @@ describe("HighlightService", () => {
         ]);
     });
 
+    it("colours a class's declaration, and a doc comment whole", () => {
+        expect(new HighlightService().highlight("    /** The workspace. */\nexport class WorkspaceModule implements IModule {")).toEqual([
+            [{ kind: "comment", text: "    /** The workspace. */" }],
+            [
+                { kind: "keyword", text: "export" },
+                { kind: "plain", text: " " },
+                { kind: "keyword", text: "class" },
+                { kind: "plain", text: " " },
+                { kind: "type", text: "WorkspaceModule" },
+                { kind: "plain", text: " " },
+                { kind: "keyword", text: "implements" },
+                { kind: "plain", text: " " },
+                { kind: "type", text: "IModule" },
+                { kind: "plain", text: " {" }
+            ]
+        ]);
+    });
+
     it("colours a comment line whole", () => {
         expect(new HighlightService().highlight("// the forms it can open\nconst setup = await start();")).toEqual([
             [{ kind: "comment", text: "// the forms it can open" }],

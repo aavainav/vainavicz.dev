@@ -56,7 +56,7 @@ every project's entry file can be `main.tsx` and still tell its tab apart from t
 1. Copy the package, and rename it `@projects/<name>` in `package.json`, `<name>` being the project's own name in
    kebab case (`atom.workbench` is `atom-workbench`).
 2. Rename the module class, its `name` (`project-<name>`) and the bootstrapper export in `src/index.ts`.
-3. Give the project its own `id`, `title`, `kind` (`"app"`, `"lib"` or `"site"`), `order`, file (`<name>/main.tsx`:
+3. Give the project its own `id`, `title`, `kind` (`"app"`, `"dep"`, `"lib"` or `"site"`), `order`, file (`<name>/main.tsx`:
    how its app is set up to run) and preview. A preview built elsewhere is added to `scripts/previews.mjs`, which
    copies it to `public/previews/<name>/` and writes its `main.tsx` to the project's `source.ts`.
 4. Add the bootstrapper to the web app's `main.tsx` and the package to its `package.json`; until then the project
