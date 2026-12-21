@@ -19,6 +19,16 @@ The workspace packages are imported from their built `dist/`, so run `yarn build
 
 The dev server runs on port 3003 (`strictPort`), clear of atom.workbench (3001) and atom.forms (3002).
 
+## Previews
+
+`public/previews/<project>/` holds the projects' preview pages, each a static site built elsewhere that a project
+frames: today `atom-forms/`, atom.forms' `packages/examples/02-preview`, framed at `/previews/atom-forms/index.html`.
+Vite serves `public/` as it is, in `yarn dev` and in the build, so a page there is never bundled with the site.
+
+**It is generated, and committed.** `yarn previews` at the root builds the page and copies it over whatever was there;
+don't edit the files by hand. It is committed so the site deploys from this repository alone, since atom.forms isn't
+published. The page's paths are relative (it is built with `base: "./"`), so it works from this folder.
+
 ## Chunk names
 
 `vite.config.ts` names each lazy chunk after the workspace package it comes from and the file it starts at

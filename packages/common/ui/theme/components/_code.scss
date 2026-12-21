@@ -25,7 +25,9 @@
 
 .code__text {
     font: inherit;
-    white-space: pre;
+    // a long line wraps rather than scrolls, as the file shares the width with its preview
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .code__token--comment {

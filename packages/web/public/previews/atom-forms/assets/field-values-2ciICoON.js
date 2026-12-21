@@ -1,0 +1,1 @@
+function e(e){return typeof e==`object`&&!!e&&!Array.isArray(e)&&Object.keys(e).length===2&&`value`in e&&`description`in e}function t(e){return typeof e==`object`&&!!e&&!Array.isArray(e)&&`image`in e&&typeof e.image==`string`&&`vendor`in e&&typeof e.vendor==`string`}function n(n){return typeof n==`object`&&!!n&&!Array.isArray(n)&&!e(n)&&!t(n)}export{n,e as r,t};

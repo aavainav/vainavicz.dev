@@ -1,19 +1,39 @@
-/** The text of `atom-forms/main.tsx`, the file the workspace shows for atom.forms: a host setting up the report editor and drawing a report. */
-export const source = `import { createRoot } from "react-dom/client";
+/**
+ * The text of `atom-forms/main.tsx`: the startup of atom.forms' preview page, `packages/examples/02-preview/src/main.tsx`
+ * at 4331f91-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
+ */
+export const source = `import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { DemoCitation } from "@forms/demo-citation";
-import { ReportEditor, setupReportEditor } from "@forms/report-editor";
+import { IThemeService, ReportEditor, setupReportEditor } from "@forms/report-editor";
 
-import { createDemoDataManager } from "./demo-data";
+import { createDemoDataManager, officer } from "./demo-data";
+import { followParentTheme } from "./parent-theme";
+
+const container = document.getElementById("root");
+if (!container) {
+    throw new Error("The preview renders into the element with the id 'root' that index.html defines.");
+}
 
 // the forms the report editor can open, loaded once
 const setup = await setupReportEditor({ forms: [DemoCitation] });
 
+// day or night is for the page framing this one to choose, so the report editor's own switch is left off
+followParentTheme(setup.get<IThemeService>(IThemeService));
+
 // the report: which form, where its data lives, and who is writing it
-createRoot(document.getElementById("root")!).render(
-    <ReportEditor
-        dataManager={createDemoDataManager()}
-        identity={{ name: "Demo Citation" }}
-        role="author"
-        setup={setup}
-    />
+createRoot(container).render(
+    <StrictMode>
+        <ReportEditor
+            dataManager={createDemoDataManager()}
+            identity={{ name: "Demo Citation" }}
+            role="author"
+            settings={{
+                optionRules: { "day-night-mode": { enabled: false } },
+                showOptions: true,
+                user: officer
+            }}
+            setup={setup}
+        />
+    </StrictMode>
 );`;

@@ -12,7 +12,8 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
-| `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |
+| `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules; `public/previews/`, the projects' preview pages. |
+| `scripts/previews.mjs` | What `yarn previews` runs: builds atom.forms' preview page and copies it into `packages/web/public/previews/`. |
 
 ## Commands
 
@@ -22,6 +23,7 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | `yarn build` | Compiles every package to its `dist/`, in dependency order. The web app imports those, so run it before `yarn dev`. |
 | `yarn dev` | Serves the web app on port 3003. |
 | `yarn build-web` | Type-checks and bundles the web app. |
+| `yarn previews` | Builds atom.forms' preview page (`packages/examples/02-preview`, from `ATOM_FORMS_DIR`, else the `atom.forms` folder beside this one), copies it to `packages/web/public/previews/atom-forms/`, and writes its `main.tsx` to `@projects/atom-forms`' `src/source.ts`. atom.forms' packages must be built first (`yarn build` there). Run it when atom.forms changes, and commit what it writes. |
 | `yarn test` / `yarn test-types` | Runs every package's tests / type-checks them. |
 | `yarn clean` | Removes every package's build output. |
 

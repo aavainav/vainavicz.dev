@@ -28,6 +28,30 @@ describe("HighlightService", () => {
         ]);
     });
 
+    it("colours a check that throws, and true and false", () => {
+        expect(new HighlightService().highlight("if (!root) throw new Error(\"No root.\");\n{ shown: true, open: false }")).toEqual([
+            [
+                { kind: "keyword", text: "if" },
+                { kind: "plain", text: " (!root) " },
+                { kind: "keyword", text: "throw" },
+                { kind: "plain", text: " " },
+                { kind: "keyword", text: "new" },
+                { kind: "plain", text: " " },
+                { kind: "type", text: "Error" },
+                { kind: "plain", text: "(" },
+                { kind: "string", text: "\"No root.\"" },
+                { kind: "plain", text: ");" }
+            ],
+            [
+                { kind: "plain", text: "{ shown: " },
+                { kind: "keyword", text: "true" },
+                { kind: "plain", text: ", open: " },
+                { kind: "keyword", text: "false" },
+                { kind: "plain", text: " }" }
+            ]
+        ]);
+    });
+
     it("colours a comment line whole", () => {
         expect(new HighlightService().highlight("// the forms it can open\nconst setup = await start();")).toEqual([
             [{ kind: "comment", text: "// the forms it can open" }],

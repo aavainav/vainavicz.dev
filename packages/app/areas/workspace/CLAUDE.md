@@ -59,17 +59,20 @@ The services and components are the workspace's own and are not exported.
   how the right is made.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
   loading. A project's preview loads as its page opens, in a chunk of its own (`atom-forms-preview`).
-- `HighlightService` splits code into tokens: strings, the keywords `await`, `const`, `from` and `import`, types (a
-  word starting with a capital, a JSX component's name among them), plain text between them, and whole `//` comment
-  lines. It knows only what the projects' files use; a new keyword means adding it to `tokenPattern`. `Code` draws
-  each line as a number (hidden from screen readers) and a `<code>` of `code__token--<kind>` spans.
+- `HighlightService` splits code into tokens: strings, the keywords `await`, `const`, `false`, `from`, `if`, `import`,
+  `new`, `throw` and `true`, types (a word starting with a capital, a JSX component's name among them), plain text
+  between them, and whole `//` comment lines. It knows only what the projects' files use; a new keyword means adding
+  it to `tokenPattern`. `Code` draws each line as a number (hidden from screen readers) and a `<code>` of
+  `code__token--<kind>` spans; a line too long for its half wraps.
+- A project whose preview is a page built elsewhere frames it, in a `workspace__frame` that fills the preview (as
+  atom.forms does, from `public/previews/`).
 
 ## Element ids
 
 `workspace-tabs` (the tab strip), `workspace-tabs__overview` and `workspace-tabs__<project id>` (its tabs),
 `workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-project`, `workspace-code`
 and `workspace-preview` (the split's two halves). They are for tests; styling is by the BEM classes `@common/ui`
-defines (`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__preview`, `workspace__hint`,
+defines (`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__preview`, `workspace__frame`, `workspace__hint`,
 `overview__project`, `code__token--keyword`, ...).
 The explorer's sections are the workbench's: `workbench-explorer__workspace` and `workbench-explorer__manifest`.
 
@@ -79,7 +82,8 @@ The explorer's sections are the workbench's: `workbench-explorer__workspace` and
 through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
 
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
-- `highlight-service.test.ts`: an import line, a string holding capitals, a comment line.
+- `highlight-service.test.ts`: an import line, a string holding capitals, a check that throws with `true` and
+  `false`, a comment line.
 - `tab-service.test.ts`: tabs in the order they opened, a project opened again keeping its place, closing, the
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
   ids, passed over).

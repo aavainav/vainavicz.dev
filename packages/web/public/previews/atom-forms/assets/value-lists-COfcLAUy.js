@@ -1,0 +1,1 @@
+var e={sex:`demo-citation:sex`},t=[{id:e.sex,load:async()=>[{value:`M`,description:`MALE`},{value:`F`,description:`FEMALE`},{value:`U`,description:`UNKNOWN`}]}];export{t as n,e as t};

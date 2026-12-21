@@ -18,6 +18,7 @@
         "clean": "lerna run clean --stream --parallel",
         "dev": "cd ./packages/web && yarn run dev",
         "preview": "cd ./packages/web && yarn run preview",
+        "previews": "node scripts/previews.mjs",
         "test": "lerna run test --stream --concurrency 2",
         "test-types": "lerna run test-types --stream"
     },
