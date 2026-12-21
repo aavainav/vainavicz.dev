@@ -1,0 +1,1 @@
+import{n as e,t}from"./module-CIFQx4PJ.js";import{t as n}from"./dist-o0oOF7kT.js";export{t as CATALOG_IDENTITY,n as DemoCitation,e as DemoCitationModule};

@@ -34,6 +34,12 @@ it (see atom.forms' `02-preview/CLAUDE.md`):
   lost. It posts `{ type: "ready" }` once it listens, and `Preview` answers with the theme the site is in now. Only a
   message from the frame's own window counts, checked with `readyMessageSchema` (zod).
 
+**The page can also run code sent to it** (atom.forms' `02-preview/CLAUDE.md`, *The sandbox*): opened as
+`index.html?sandbox`, it posts `{ type: "waiting" }`, runs the first `{ type: "run", code }` the framing page sends from
+the page's own origin -- `main.tsx` as edited, compiled to JavaScript whose imports are `require` calls -- in place of
+its own `main.tsx`, and answers `{ type: "ran" }` or `{ type: "error", message }`. It can import only what `main.tsx`
+imports, and `react/jsx-runtime`. Nothing here sends it code yet.
+
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's and the shared packages' source through

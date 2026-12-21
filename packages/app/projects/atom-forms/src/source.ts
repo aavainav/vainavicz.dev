@@ -1,6 +1,6 @@
 /**
  * The text of `atom-forms/main.tsx`: the startup of atom.forms' preview page, `packages/examples/02-preview/src/main.tsx`
- * at 571b47e-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
+ * at ac6090e-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
  */
 export const source = `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
