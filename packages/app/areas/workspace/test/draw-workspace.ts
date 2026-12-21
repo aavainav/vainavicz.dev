@@ -9,7 +9,7 @@ import { createServices, mount, waitFor } from "@common/testing";
 import Overview from "../src/components/overview";
 import Project from "../src/components/project";
 import { IProject } from "../src/models/project";
-import { HighlightService, IHighlightService, IProjectService, ITabService, ProjectService, TabService } from "../src/services";
+import { DraftService, HighlightService, IDraftService, IHighlightService, IProjectService, ITabService, ProjectService, TabService } from "../src/services";
 
 /** Defines a drawn workspace: the element it drew in, the router it draws from, and the status service its pages tell what the status bar shows. */
 export interface IDrawnWorkspace {
@@ -21,13 +21,14 @@ export interface IDrawnWorkspace {
     readonly statusService: StatusService;
 }
 
-/** Draws the workspace's pages (the overview at `/`, a project at `/project/:id`) at `path`, over the real services, with the projects given registered. Its tabs are kept in session storage, which the test clears. */
+/** Draws the workspace's pages (the overview at `/`, a project at `/project/:id`) at `path`, over the real services, with the projects given registered. Its tabs and the visitor's edits are kept in session storage, which the test clears. */
 export async function drawWorkspace(path: string, projects: IProject[]): Promise<IDrawnWorkspace> {
     const projectService = new ProjectService();
     projects.forEach(project => projectService.registerProject(project));
     const statusService = new StatusService();
 
     const services = createServices(registration => {
+        registration.registerInstance<IDraftService, DraftService>(IDraftService, new DraftService(new StorageService()));
         registration.registerInstance<IHighlightService, HighlightService>(IHighlightService, new HighlightService());
         registration.registerInstance<IProjectService, ProjectService>(IProjectService, projectService);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);

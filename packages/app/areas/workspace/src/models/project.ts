@@ -25,6 +25,8 @@ export interface IProject {
 
 /** Defines a file the editor shows. */
 export interface IProjectFile {
+    /** Whether the visitor can edit the file: set when the project's preview runs what they write. */
+    readonly editable?: boolean;
     /** The file's name, as its tab shows it: `atom-forms/main.tsx`. */
     readonly name: string;
     /** The file's text. */

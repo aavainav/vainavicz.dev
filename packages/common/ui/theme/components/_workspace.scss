@@ -14,6 +14,21 @@
     min-width: 0;
 }
 
+// above a file the visitor can edit: whether they have, and Reset, which puts it back as written
+.workspace__file-bar {
+    align-items: center;
+    border-bottom: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    justify-content: space-between;
+    letter-spacing: 0.14em;
+    min-height: 40px;
+    padding: 0 24px;
+    text-transform: uppercase;
+}
+
 // a preview page, framed: it fills the preview, and keeps a height of its own when the preview sits under the file
 .workspace__frame {
     border: 0;
@@ -37,6 +52,28 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+}
+
+// the file bar's switch back to the file as written, drawn as the theme toggle is; dimmed until there is an edit
+.workspace__reset {
+    background-color: transparent;
+    border: v.$line-width solid var(--ui-line);
+    color: var(--ui-ink);
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 6px 12px;
+    text-transform: inherit;
+
+    &:disabled {
+        color: var(--ui-muted);
+        cursor: default;
+        opacity: 0.5;
+    }
+
+    &:hover:not(:disabled) {
+        background-color: var(--ui-line);
+    }
 }
 
 // the open project's file and what it draws, side by side, filling the height the tab strip leaves

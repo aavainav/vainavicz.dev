@@ -1,9 +1,11 @@
 import { act, createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { waitFor } from "@common/testing";
+import { StorageService } from "@app/workbench";
+import { unmountAll, waitFor } from "@common/testing";
 
 import { IProject } from "../src/models/project";
+import { DraftService } from "../src/services";
 import { drawWorkspace } from "./draw-workspace";
 
 /** atom.forms, with a two-line file and a preview of one paragraph. */
@@ -15,9 +17,31 @@ const project: IProject = {
     title: "atom.forms"
 };
 
+/** atom.forms, its file one the visitor can edit. */
+const editable: IProject = { ...project, file: { ...project.file, editable: true } };
+
 /** Draws the project route at `path`, with atom.forms registered. */
 async function drawProject(path: string): Promise<HTMLElement> {
     return (await drawWorkspace(path, [project])).container;
+}
+
+/** The box the visitor edits the file in. */
+function toInput(container: HTMLElement): HTMLTextAreaElement {
+    return container.querySelector<HTMLTextAreaElement>("#workspace-code__input")!;
+}
+
+/** Each of the file's lines, as its number and its text. */
+function toLines(container: HTMLElement): (string | null | undefined)[][] {
+    return [...container.querySelectorAll("#workspace-code .code__line")].map(line => [line.querySelector(".code__number")?.textContent, line.querySelector(".code__text")?.textContent]);
+}
+
+/** Types over the file in the box, as the visitor would: through the box's own setter, since React tracks the value it last set, then the input the browser raises. */
+function type(container: HTMLElement, source: string): void {
+    const input = toInput(container);
+    act(() => {
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(input, source);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
 }
 
 describe("Project", () => {
@@ -29,9 +53,43 @@ describe("Project", () => {
         const container = await drawProject("/project/forms");
 
         expect(container.querySelector("#workspace-tabs__forms .workspace__tab-link")?.textContent).toBe("forms/main.tsx");
-        const lines = [...container.querySelectorAll("#workspace-code .code__line")];
-        expect(lines.map(line => [line.querySelector(".code__number")?.textContent, line.querySelector(".code__text")?.textContent]))
-            .toEqual([["1", "import { setup } from \"@forms/core\";"], ["2", "await setup();"]]);
+        expect(toLines(container)).toEqual([["1", "import { setup } from \"@forms/core\";"], ["2", "await setup();"]]);
+    });
+
+    it("lets the visitor edit a file that can be edited, its colours, line numbers and status bar following", async () => {
+        const { container, statusService } = await drawWorkspace("/project/forms", [editable]);
+        expect(container.querySelector(".workspace__file-bar span")?.textContent).toBe("Editable");
+
+        type(container, "await setup();\nawait start();\nrender();");
+
+        expect(toLines(container)).toEqual([["1", "await setup();"], ["2", "await start();"], ["3", "render();"]]);
+        expect(container.querySelector("#workspace-code .code__token--keyword")?.textContent).toBe("await");
+        expect(statusService.entries).toEqual(["forms/main.tsx", "3 lines · TypeScript"]);
+        expect(container.querySelector(".workspace__file-bar span")?.textContent).toBe("Edited");
+    });
+
+    it("keeps an edit for the session, and Reset puts the file back as written", async () => {
+        type((await drawWorkspace("/project/forms", [editable])).container, "await setup();");
+        unmountAll();
+        const { container } = await drawWorkspace("/project/forms", [editable]);
+        expect(toInput(container).value).toBe("await setup();");
+
+        act(() => container.querySelector<HTMLButtonElement>("#workspace-reset")!.click());
+
+        expect(toInput(container).value).toBe(project.file.source);
+        expect(container.querySelector<HTMLButtonElement>("#workspace-reset")?.disabled).toBe(true);
+        expect(new DraftService(new StorageService()).get("forms")).toBeUndefined();
+    });
+
+    it("leaves a file that can't be edited read-only: no box, no bar, and no edit kept for it", async () => {
+        new DraftService(new StorageService()).set("forms", "await setup();");
+
+        const container = await drawProject("/project/forms");
+
+        expect(toInput(container)).toBeNull();
+        expect(container.querySelector(".workspace__file-bar")).toBeNull();
+        expect(container.querySelector("#workspace-code .code__lines")?.hasAttribute("aria-hidden")).toBe(false);
+        expect(toLines(container)).toHaveLength(2);
     });
 
     it("names its file and the file's length in the status bar", async () => {

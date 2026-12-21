@@ -10,7 +10,7 @@ export class AtomFormsProjectModule implements IModule {
 
     configure({ config }: IModuleConfigurator): void {
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
-            file: { name: "atom-forms/main.tsx", source },
+            file: { editable: true, name: "atom-forms/main.tsx", source },
             id: "atom-forms",
             kind: "lib",
             order: 1,

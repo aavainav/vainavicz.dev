@@ -1,6 +1,7 @@
 @use "../variables" as v;
 
-// code as the editor draws it: numbered lines, each token coloured by what it is
+// code as the editor draws it: numbered lines, each token coloured by what it is, and, when the visitor can edit it, a
+// box laid over the colours
 
 .code {
     font-family: v.$font-mono;
@@ -8,10 +9,38 @@
     line-height: 26px;
     overflow-x: auto;
     padding: 24px 0;
+    position: relative;
+}
+
+// the box the visitor edits in, over the lines beside their numbers: its own text is see-through, so the colours
+// under it show, and it is as wide as the lines' text and wraps as they do, so each character sits on its colour
+.code__input {
+    background-color: transparent;
+    border: 0;
+    bottom: 24px;
+    caret-color: var(--ui-ink);
+    color: transparent;
+    font: inherit;
+    left: 56px;
+    margin: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: 0;
+    position: absolute;
+    resize: none;
+    right: 24px;
+    top: 24px;
+    white-space: pre-wrap;
+
+    // the caret shows where the visitor is typing; the site's focus ring would frame the whole file
+    &:focus-visible {
+        outline: none;
+    }
 }
 
 .code__line {
     display: flex;
+    padding-right: 24px;
 }
 
 .code__number {
@@ -24,7 +53,9 @@
 }
 
 .code__text {
+    flex: 1 1 0;
     font: inherit;
+    min-width: 0;
     // a long line wraps rather than scrolls, as the file shares the width with its preview
     overflow-wrap: anywhere;
     white-space: pre-wrap;
