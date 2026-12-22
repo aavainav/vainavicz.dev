@@ -1,0 +1,14 @@
+# How Netlify builds and serves the site: every package built, then the web app bundled, from the repository's root
+[build]
+  command = "yarn build && yarn build-web"
+  publish = "packages/web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# the site's pages are drawn in the browser (react-router), so an address that isn't a file gets index.html;
+# files that exist, the previews included, are served as they are
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

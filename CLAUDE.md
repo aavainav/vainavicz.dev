@@ -14,6 +14,7 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules; `public/previews/`, the projects' preview pages. |
 | `scripts/previews.mjs` | What `yarn previews` runs: builds atom.forms' preview page and copies it into `packages/web/public/previews/`. |
+| `netlify.toml` | How Netlify builds the site: `yarn build && yarn build-web` from the root on Node 24, publishing `packages/web/dist`, with every address that isn't a file answered by `index.html`, as the pages are drawn in the browser. |
 
 ## Commands
 
