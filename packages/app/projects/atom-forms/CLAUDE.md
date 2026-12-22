@@ -34,12 +34,15 @@ site's theme, and runs the visitor's edit of `main.tsx` in it. The page's side o
   runs the first `{ type: "run", code }` the framing page sends from the page's own origin, and answers
   `{ type: "ran" }` or `{ type: "error", message }`. An edit can import only what `main.tsx` imports, and
   `react/jsx-runtime`; anything else fails, naming what it can import.
+- **Its audit records come to the site**, as a host's server would be handed them: the page sends each batch as
+  `{ type: "audit", records }`, to its own origin only, and `PreviewFrame` hands it to the workspace's
+  `IRecordService`, where the records bot hears it.
 
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's, the workspace's and the shared
 packages' source through the vitest aliases, as the workspace's do. `preview.test.ts` draws the preview over a real
-`ThemeService` and `CompileService`: atom.forms' page, framed as built in the site's theme, under its title. How the
+`ThemeService`, `CompileService` and `RecordService`: atom.forms' page, framed as built in the site's theme, under its title. How the
 frame follows the theme and runs edits is `PreviewFrame`'s, tested in the workspace. The test clears local storage
 and `data-theme` after itself.
 

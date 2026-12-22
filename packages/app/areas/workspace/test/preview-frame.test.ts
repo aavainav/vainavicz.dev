@@ -5,12 +5,14 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount, settle } from "@common/testing";
 
 import PreviewFrame from "../src/components/preview-frame";
-import { CompileService, ICompileService } from "../src/services";
+import { CompileService, ICompileService, IRecordService, RecordService } from "../src/services";
 
 /** Defines a drawn preview frame: the services it runs over, and a way to draw it with another edit. */
 interface IDrawnFrame {
     /** Compiles the edits; its `compile` is watched, and answers `compiled <the file>`. */
     readonly compileService: CompileService;
+    /** Hears the audit records the frames send. */
+    readonly recordService: RecordService;
     /** The site's theme, which the frames follow. */
     readonly themeService: ThemeService;
 
@@ -25,18 +27,20 @@ const written = "await setup();";
 function drawFrame(source = written, theme: Theme = "light"): IDrawnFrame {
     const compileService = new CompileService();
     vi.spyOn(compileService, "compile").mockImplementation(async file => `compiled ${file}`);
+    const recordService = new RecordService();
     const themeService = new ThemeService(new StorageService());
     themeService.setTheme(theme);
 
     const services = createServices(registration => {
         registration.registerInstance<ICompileService, CompileService>(ICompileService, compileService);
+        registration.registerInstance<IRecordService, RecordService>(IRecordService, recordService);
         registration.registerInstance<IThemeService, ThemeService>(IThemeService, themeService);
     });
     const draw = (file: string): ReactElement => createElement(ServicesContext.Provider, { value: services },
         createElement(PreviewFrame, { address: "/previews/forms/index.html", source: file, title: "forms preview", written }));
     const { render } = mount(draw(source));
 
-    return { compileService, edit: file => render(draw(file)), themeService };
+    return { compileService, edit: file => render(draw(file)), recordService, themeService };
 }
 
 /** The frames drawn: the one on show, then any loading behind it. */
@@ -215,5 +219,29 @@ describe("PreviewFrame", () => {
 
         expect(toAddresses()).toEqual(["/previews/forms/index.html?theme=light"]);
         expect(toStatus()).toBe("As written");
+    });
+
+    it("hands on the audit records each frame sends, the one loading behind the page on show too", async () => {
+        const { edit, recordService } = drawFrame();
+        const received = vi.fn<(records: ReadonlyArray<unknown>) => void>();
+        recordService.onReceived(received);
+
+        send({ records: [{ id: "record-1" }], type: "audit" }, toFrames()[0].contentWindow);
+        edit("await start();");
+        await pause();
+        send({ records: [{ id: "record-2" }], type: "audit" }, toPending().contentWindow);
+
+        expect(received.mock.calls).toEqual([[[{ id: "record-1" }]], [[{ id: "record-2" }]]]);
+    });
+
+    it("passes over audit records from another page, and an audit message whose records aren't a list", () => {
+        const { recordService } = drawFrame();
+        const received = vi.fn<(records: ReadonlyArray<unknown>) => void>();
+        recordService.onReceived(received);
+
+        send({ records: [{ id: "record-1" }], type: "audit" }, window);
+        send({ records: { id: "record-1" }, type: "audit" }, toFrames()[0].contentWindow);
+
+        expect(received).not.toHaveBeenCalled();
     });
 });

@@ -3,7 +3,7 @@ import * as zod from "zod";
 import { IThemeService, Theme } from "@app/workbench";
 import { useService } from "@common/react";
 
-import { ICompileService } from "../services";
+import { ICompileService, IRecordService } from "../services";
 
 /** Defines the preview frame's props. */
 export interface IPreviewFrameProps {
@@ -29,12 +29,14 @@ interface IFrame {
     readonly theme: Theme;
 }
 
-/** What the preview page tells the site: it is `ready` for the theme, `waiting` for code, the code `ran`, or an `error` stopped it. */
+/** What the preview page tells the site: it is `ready` for the theme, `waiting` for code, the code `ran`, an `error` stopped it, or a report's `audit` records, as its host would be handed them. */
 const frameMessageSchema = zod.discriminatedUnion("type", [
     zod.object({ type: zod.literal("ready") }),
     zod.object({ type: zod.literal("waiting") }),
     zod.object({ type: zod.literal("ran") }),
-    zod.object({ message: zod.string(), type: zod.literal("error") })
+    zod.object({ message: zod.string(), type: zod.literal("error") }),
+    // each record is checked by what reads it, which alone knows what it reads
+    zod.object({ records: zod.array(zod.unknown()), type: zod.literal("audit") })
 ]);
 
 /** How long typing pauses before an edit runs, in milliseconds: each run loads the page afresh, too much for every key. */
@@ -58,9 +60,10 @@ function toStatus(source: string, shown: IFrame, pending: IFrame | undefined, pr
     return shown.code === undefined ? "As written" : "Your edit";
 }
 
-/** A preview page built elsewhere, framed and kept in the site's theme, running the file as the visitor has it: the page as built while the file is as written, else, once typing pauses, their edit, run in a fresh frame of the page as a sandbox that takes the shown frame's place once it has run. */
+/** A preview page built elsewhere, framed and kept in the site's theme, running the file as the visitor has it: the page as built while the file is as written, else, once typing pauses, their edit, run in a fresh frame of the page as a sandbox that takes the shown frame's place once it has run. The audit records a frame sends go on to the record service. */
 export default function PreviewFrame({ address, source, title, written }: IPreviewFrameProps): React.JSX.Element {
     const compileService = useService<ICompileService>(ICompileService);
+    const recordService = useService<IRecordService>(IRecordService);
     const themeService = useService<IThemeService>(IThemeService);
     const keys = useRef(0);
     const elements = useRef(new Map<number, HTMLIFrameElement>());
@@ -125,6 +128,9 @@ export default function PreviewFrame({ address, source, title, written }: IPrevi
                 if (frame === pending) {
                     setPending(undefined);
                 }
+            } else if (message.data.type === "audit") {
+                // from either frame: a run loading behind the one on show has opened its report too
+                recordService.receive(message.data.records);
             }
         };
 
@@ -134,7 +140,7 @@ export default function PreviewFrame({ address, source, title, written }: IPrevi
             listener.remove();
             window.removeEventListener("message", onMessage);
         };
-    }, [pending, shown, themeService]);
+    }, [pending, recordService, shown, themeService]);
 
     return (
         <div className="workspace__sandbox">

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { IThemeService, StorageService, ThemeService } from "@app/workbench";
-import { CompileService, ICompileService } from "@areas/workspace";
+import { CompileService, ICompileService, IRecordService, RecordService } from "@areas/workspace";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
@@ -19,6 +19,7 @@ describe("Preview", () => {
         themeService.setTheme("dark");
         const services = createServices(registration => {
             registration.registerInstance<ICompileService, CompileService>(ICompileService, new CompileService());
+            registration.registerInstance<IRecordService, RecordService>(IRecordService, new RecordService());
             registration.registerInstance<IThemeService, ThemeService>(IThemeService, themeService);
         });
 

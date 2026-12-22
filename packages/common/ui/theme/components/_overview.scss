@@ -9,15 +9,6 @@
     padding: clamp(28px, 4.5vw, 56px);
 }
 
-// the drawing's projects: a dot in a faint ring
-.overview__body {
-    fill: var(--ui-ink);
-}
-
-.overview__body-ring {
-    stroke: var(--ui-line);
-}
-
 .overview__eyebrow {
     color: var(--ui-muted);
     font-family: v.$font-mono;
@@ -43,17 +34,33 @@
     font-size: 12px;
 }
 
+// the drawing's labels, each outlined in the background's colour so a line passing behind it stops short
 .overview__label {
     fill: var(--ui-muted);
     font-family: v.$font-mono;
     font-size: 9px;
     letter-spacing: 2px;
+    paint-order: stroke;
+    stroke: var(--ui-background);
+    stroke-linejoin: round;
+    stroke-width: 4px;
     text-transform: uppercase;
 }
 
-// a project's name beside its body
+// a project's name, down the column
 .overview__label--ink {
     fill: var(--ui-ink);
+}
+
+// its number, as the manifest gives it
+.overview__label-number {
+    fill: var(--ui-muted);
+}
+
+// the line from a moon to its name
+.overview__leader {
+    stroke: var(--ui-muted);
+    stroke-width: 0.75;
 }
 
 .overview__lede {
@@ -71,6 +78,14 @@
     padding: 0;
 }
 
+// a project, a moon on its ring; its outline, in the background's colour, parts the ring round it
+.overview__moon {
+    fill: var(--ui-ink);
+    paint-order: stroke;
+    stroke: var(--ui-background);
+    stroke-width: 3;
+}
+
 .overview__name {
     font-family: v.$font-display;
     font-size: 26px;
@@ -86,14 +101,14 @@
     font-size: 12px;
 }
 
-// the drawing's orbits, dashed
+// the workspace's orbit round the sun, dashed
 .overview__orbit {
     stroke: var(--ui-muted);
     stroke-dasharray: 2 6;
     stroke-opacity: 0.7;
 }
 
-// the workspace, a planet on the innermost orbit; its fill hides the orbit behind it
+// the workspace, a planet on the sun's orbit; its fill hides the orbit behind it
 .overview__planet {
     fill: var(--ui-background);
     stroke: var(--ui-ink);
@@ -124,7 +139,13 @@
     }
 }
 
-// the workbench, the sun every module orbits
+// a project's ring round the workspace, seen at a slant
+.overview__ring {
+    stroke: var(--ui-ink);
+    stroke-opacity: 0.5;
+}
+
+// the workbench, the sun the workspace orbits
 .overview__sun {
     fill: v.$accent;
     fill-opacity: 0.14;

@@ -2,7 +2,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 
 import { IProject } from "./models/project";
-import { CompileService, DraftService, HighlightService, ICompileService, IDraftService, IHighlightService, IProjectService, ITabService, ProjectService, TabService } from "./services";
+import { CompileService, DraftService, HighlightService, ICompileService, IDraftService, IHighlightService, IProjectService, IRecordService, ITabService, ProjectService, RecordService, TabService } from "./services";
 
 export const IWorkspaceConfiguration = createConfig<IWorkspaceConfiguration>();
 
@@ -28,6 +28,7 @@ export class WorkspaceModule implements IModule {
         registration.register<IDraftService, DraftService>(IDraftService, DraftService);
         registration.register<IHighlightService, HighlightService>(IHighlightService, HighlightService);
         registration.register<IProjectService, ProjectService>(IProjectService, ProjectService);
+        registration.register<IRecordService, RecordService>(IRecordService, RecordService);
         registration.register<ITabService, TabService>(ITabService, TabService);
     }
 

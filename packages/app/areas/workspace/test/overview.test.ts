@@ -44,13 +44,14 @@ describe("Overview", () => {
         ]);
     });
 
-    it("draws each project as a named body on an orbit of its own, in order", async () => {
+    it("draws each project as a moon on a ring of its own round the workspace, named and numbered in order", async () => {
         const { container } = await drawOverview();
 
         const names = [...container.querySelectorAll(".overview__drawing .overview__label--ink")].map(label => label.textContent);
-        expect(names).toEqual(["atom.forms", "atom.workbench"]);
-        const orbits = [...container.querySelectorAll(".overview__drawing .overview__orbit")].map(orbit => orbit.getAttribute("r"));
-        expect(orbits).toEqual(["190", "290", "530"]);
+        expect(names).toEqual(["01 atom.forms", "02 atom.workbench"]);
+        expect(container.querySelectorAll(".overview__drawing .overview__moon")).toHaveLength(2);
+        const rings = [...container.querySelectorAll(".overview__drawing .overview__ring")].map(ring => ring.getAttribute("rx"));
+        expect(rings).toEqual(["44", "140"]);
     });
 
     it("names overview.md in the status bar", async () => {

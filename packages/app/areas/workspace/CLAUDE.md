@@ -26,6 +26,7 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 | `PreviewFrame` / `IPreviewFrameProps` | A preview page built elsewhere, framed, that runs the visitor's edits: see *Preview frames* below. A project's preview draws it with the page's `address`, the `source` it was given, its file as `written`, and a `title`. |
 | `ICompileService` / `CompileService` | Compiles an edit for a preview page to run: `compile(source)`. Exported so a project's tests can register it under a `PreviewFrame`. |
 | `IProjectService` / `ProjectService` | Holds the projects: `getProject(id)`, `getProjects()`, `registerProject(project)`. Exported so vainavicz.dev's chart can link a project's module to its page. |
+| `IRecordService` / `RecordService` | What a preview page's audit records reach the site through, as a host's server is handed a report's history: `receive(records)` hands a batch on, and `onReceived` raises it, unchecked and as it came, a record sent twice raised twice. It keeps none. Exported so the records bot can listen, and a project's tests can register it under a `PreviewFrame`. |
 
 The other services and components are the workspace's own and are not exported.
 
@@ -42,11 +43,13 @@ The other services and components are the workspace's own and are not exported.
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
   its title, and its `kind` as written, each linking to its file. The headline and lede say the site is built as
   modules, the way its projects are.
-- **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 130 units, hidden from screen
-  readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
-  the innermost orbit, and each project a body on an orbit of its own, in `order`, named, high and low in turn. However
-  many projects there are, their orbits spread evenly from 290 to 530 units, so a project registered adds a body and
-  the drawing keeps its width.
+- **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 160 units drawn 240px tall, half again as
+  big as its units where the page is wide enough, hidden from screen readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
+  its dashed orbit, and each project a moon on a ring of its own round the workspace, in `order`, named and numbered
+  down a column to the right, a line from each moon to its name. However many projects there are, their rings spread
+  evenly from 44 to 140 units across (half that down, as they're seen at a slant), their moons from the first ring's
+  far side round to the last's near side, and their names down the column, so a project registered adds a ring and
+  the drawing keeps its size.
 - `ProjectService` holds the projects; `registerProject` rejects an id already taken. The route's `Project`
   component looks its id up there and draws the workbench's `NotFound` for an id no project has. Otherwise it draws
   an `Editor`, **keyed by the project's id**, so opening another project starts its editor afresh.
@@ -128,6 +131,11 @@ from the first key until an edit is on show, `Your edit`, or `Error`.
   after that; each change of theme is posted to every frame (`{ type: "theme", theme }`), and a frame's
   `{ type: "ready" }` is answered with the theme. Messages go only to the site's own origin, and only those from one
   of its frames' windows count, checked with `frameMessageSchema` (zod).
+- **A report's audit records go on to `IRecordService`**: a frame's `{ type: "audit", records }`, from the frame on
+  show or one loading behind it, since a run opens its report before it has drawn (atom.forms' `02-preview/CLAUDE.md`,
+  *The audit history*). The message is checked as a list; each record is checked by what reads it, which alone knows
+  what it reads. A visitor's edit runs in the frame and could send records of its own; they reach only that visitor's
+  page.
 
 ## Element ids
 
@@ -149,13 +157,16 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
 - `compile-service.test.ts`, with sucrase itself: imports as `require` calls, JSX through `react/jsx-runtime`, types
   dropped and a top-level await kept; code that doesn't parse rejected with its line and column.
-- `preview-frame.test.ts` draws a `PreviewFrame` over a real theme service and a compile service whose `compile` is
-  watched (it answers `compiled <the file>`), with fake timers for the pause alone: the page as built in the site's
-  theme; each theme change posted without loading the page again; `ready` answered, and messages from another window
-  or that aren't one passed over; an edit compiled once the pause passes, loaded hidden as a sandbox, sent its code
-  as it waits and shown once it has run; a newer edit taking the place of a run still loading; a compile error, and
-  an error before a run has drawn, each keeping the page on show; an error once an edit is on show leaving it there;
-  and the page as built back at once when the file is as written again.
+- `record-service.test.ts`: each batch raised as it came, a record handed twice raised twice.
+- `preview-frame.test.ts` draws a `PreviewFrame` over a real theme service, a real record service and a compile
+  service whose `compile` is watched (it answers `compiled <the file>`), with fake timers for the pause alone: the
+  page as built in the site's theme; each theme change posted without loading the page again; `ready` answered, and
+  messages from another window or that aren't one passed over; an edit compiled once the pause passes, loaded hidden
+  as a sandbox, sent its code as it waits and shown once it has run; a newer edit taking the place of a run still
+  loading; a compile error, and an error before a run has drawn, each keeping the page on show; an error once an edit
+  is on show leaving it there; the page as built back at once when the file is as written again; and the audit
+  records each frame sends handed on, the one loading behind too, with those from another window, or not a list,
+  passed over.
 - `draft-service.test.ts`: nothing for a file never edited, an edit once kept, removing one and keeping the others,
   the edits kept for the session, and a kept value that isn't edits by project passed over.
 - `code-input.test.ts` draws the box alone, its `onChange` watched: Tab putting four spaces in at the cursor, Enter
@@ -179,7 +190,7 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
   and drawn with the file as the visitor has it as they type, not-found for an unknown id, and its status entries cleared when the visitor moves on. It types as a browser does,
   through the textarea's own `value` setter and an `input` event, since React tracks the value it last set.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
-  projects registered in, the drawing's bodies named in that order and their orbits spread to the last, its status
+  projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, its status
   entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the
   overview, closing the open tab (to the one on its left, or overview.md for the last), and closing another tab
