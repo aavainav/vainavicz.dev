@@ -43,8 +43,9 @@ The other services and components are the workspace's own and are not exported.
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
   its title, and its `kind` as written, each linking to its file. The headline and lede say the site is built as
   modules, the way its projects are.
-- **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 160 units drawn 240px tall, half again as
-  big as its units where the page is wide enough, hidden from screen readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
+- **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 160 units drawn at most 960 by
+  240px, half again as big as its units, and as tall as its width allows on a narrower page, hidden from screen
+  readers, since the manifest says the same): the workbench a sun half off the left edge, the workspace a planet on
   its dashed orbit, and each project a moon on a ring of its own round the workspace, in `order`, named and numbered
   down a column to the right, a line from each moon to its name. However many projects there are, their rings spread
   evenly from 44 to 140 units across (half that down, as they're seen at a slant), their moons from the first ring's

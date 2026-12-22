@@ -9,6 +9,13 @@
     padding: clamp(28px, 4.5vw, 56px);
 }
 
+// the drawing: at most half again as big as its units, and on a narrower page as tall as its width allows, so a
+// phone shows no space above or below it
+.overview__drawing {
+    height: auto;
+    max-width: 960px;
+}
+
 .overview__eyebrow {
     color: var(--ui-muted);
     font-family: v.$font-mono;
