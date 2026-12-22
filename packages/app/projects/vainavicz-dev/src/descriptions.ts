@@ -10,11 +10,11 @@ export interface IModuleDescription {
 export const descriptions: Readonly<Record<string, IModuleDescription>> = {
     "project-atom-forms": {
         package: "@projects/atom-forms",
-        text: "atom.forms as a project: its main.tsx beside atom.forms' own preview page, which runs the file as you edit it."
+        text: "atom.forms, a form engine for law-enforcement paper forms such as citations and crash reports, drawn on screen to look like the paper: its preview page's main.tsx, beside the page, which runs the file as you edit it."
     },
     "project-atom-workbench": {
         package: "@projects/atom-workbench",
-        text: "atom.workbench as a project: its main.tsx, which starts its workbench with every area, as this site's main.tsx starts this one."
+        text: "atom.workbench, the back-office app this site's shell is modelled on, where an agency manages its users, ticket numbers and reports and fills in atom.forms' forms: its main.tsx, which starts its workbench with every area, as this site's main.tsx starts this one."
     },
     "project-shrub-core": {
         package: "@projects/shrub-core",
@@ -22,15 +22,15 @@ export const descriptions: Readonly<Record<string, IModuleDescription>> = {
     },
     "project-vainavicz-dev": {
         package: "@projects/vainavicz-dev",
-        text: "This site as a project: its own main.tsx, beside this chart of every module it loads."
+        text: "This site, a portfolio laid out as an IDE and put together from shrub modules: its own main.tsx, beside this chart of every module it loads, redrawn as you edit the file."
     },
     "react": {
         package: "@common/react",
-        text: "Makes the one React root the site renders into, and gives every component shrub's services through useService."
+        text: "The bridge between shrub and React: it renders the site's one React root, and gives every component shrub's services through useService."
     },
     "react-router": {
         package: "@common/react-router",
-        text: "Collects the routes every module adds, and builds the site's one router from them."
+        text: "The bridge between shrub and react-router: it collects the routes every module adds, and builds the site's one router from them."
     },
     "workbench": {
         package: "@app/workbench",

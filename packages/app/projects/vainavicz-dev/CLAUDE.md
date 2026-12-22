@@ -19,11 +19,11 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | --- | --- |
 | `src/index.ts` | Exports `VainaviczDevProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
 | `src/bootstrapper.ts` | The lazy module import. |
-| `src/module.ts` | `VainaviczDevProjectModule`, `name: "project-vainavicz-dev"`. Registers `CompositionService` in `configureServices`, and the project in `configure`. |
+| `src/module.ts` | `VainaviczDevProjectModule`, `name: "project-vainavicz-dev"`. Registers `CompositionService` in `configureServices`, and the project in `configure`, its file `editable`, so the visitor can edit it. |
 | `src/modules.ts` | `modules`: what `main.tsx` can import, by the name it imports each under: the site's own packages, as the site has them loaded, and its stylesheet (`stylesheet`, the import's name), an empty module here. Exactly `main.tsx`'s imports (`modules.test.ts`). |
 | `src/services/composition.ts` | `ICompositionService` / `CompositionService`: reads what a version of `main.tsx` puts together. See *The composition*. |
 | `src/source.ts` | The text of `vainavicz-dev/main.tsx`, as a template string: this site's own entry, `packages/web/src/main.tsx`, word for word. A change to that file is copied here by hand (`source.test.ts` fails until it is). |
-| `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `vainavicz-dev-preview` chunk: the file composed, then its chart and a caption. See *The chart*. |
+| `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `vainavicz-dev-preview` chunk: under a bar saying what it shows, the file read as the visitor edits it, then its chart and a caption. See *The chart*. |
 | `src/components/constellation.tsx` | `Constellation`: the chart of a composition, a star per module, each a button that chooses it. See *The chart*. |
 | `src/components/module-details.tsx` | `ModuleDetails`: what the chosen star's package does, under the caption. See *The details*. |
 | `src/descriptions.ts` | `descriptions`: the package each module `main.tsx` loads as written comes from, and what it does, written for a visitor, by the module's name. Exactly those modules (`descriptions.test.ts`). |
@@ -55,11 +55,27 @@ starting it would load (`modules`), in the order shrub loads them, each after th
 ## The chart
 
 The preview composes the file (`Reading main.tsx…` until it has), then draws `Constellation`, a star chart of the
-modules starting the workbench would load, in a `figure` with a caption, and the details under it (*The details*). A
-file that never starts the workbench says
-so in the workspace's hint; one that can't be composed shows why, in `workspace__problem`. Composing compiles the
-file even as written, so **sucrase downloads when vainavicz.dev's page opens**, not only on an edit. A composition
-that ends after a newer one began is dropped.
+modules starting the workbench would load, in a `figure` with a caption, and the details under it (*The details*).
+Composing compiles the file even as written, so **sucrase downloads when vainavicz.dev's page opens**, not only on an
+edit.
+
+**The file is editable, and the chart follows the edits.** The workspace's editor gives the file its bar (Editable or
+Edited, and Reset) and keeps the visitor's draft for the session; the preview draws the rest, in the workspace's own
+classes, so it matches atom.forms' preview:
+
+- **A bar** (`workspace__bar`) says what the preview shows: `As written`, `Updating…` from the first key until an
+  edit's chart is drawn, `Your edit`, or `Error`.
+- **An edit is read once typing pauses for 300ms**, not at every key, so a half-typed word doesn't flash an error;
+  shorter than a preview page's 600, as a reading takes no page load. Back as written, it is read at once. A reading
+  that ends after a newer one began is dropped.
+- **An edit that fails keeps the last good chart**, and what went wrong shows under the bar (`workspace__problem`, a
+  live region, in the `error` colour) until an edit reads again. A file that fails before any reading has worked
+  shows only that.
+- **An edit that never starts the workbench** is a reading, not an error: the workspace's hint says so in place of
+  the chart.
+- **The file runs in the visitor's own page**, as anything typed into the console would: an edit that never ends
+  (`while (true);`) holds up their tab, and since the draft is kept for the session, a reload runs it again; closing
+  the tab ends it. atom.forms' sandbox is the same, as its frame shares the page's thread.
 
 - **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
   column past the furthest of the modules it needs, so as written `react` and `react-router`, then the workbench,
@@ -124,10 +140,13 @@ the shared packages' source through the vitest aliases, as atom-forms' does.
 - `module-details.test.ts`, over a real `ProjectService` with atom.forms registered, in a `MemoryRouter`: the hint in a
   live region; the workspace's head, text and facts; `react`, needing nothing; a project, linked to its page; a module
   written in `main.tsx`; and the ×.
-- `preview.test.ts`, over a real `CompositionService` and `CompileService` and an empty `ProjectService`:
-  `Reading main.tsx…`, then the chart of `main.tsx` as written and its caption; one bootstrapper and no stylesheet; a
-  file that never starts the workbench; a file that throws; and a star chosen, let go, and closed. The first
-  composition loads sucrase, so its wait is 5 seconds rather than the usual one.
+- `preview.test.ts`, over a real `CompositionService` and `CompileService` and an empty `ProjectService`, drawn again
+  with each version of the file as the editor would: `Reading main.tsx…`, then the chart of `main.tsx` as written and
+  its caption; one bootstrapper and no stylesheet; a file that never starts the workbench; a file that throws; an edit
+  read once typing pauses, not at a key on the way, with the bar going `Updating…`, `Your edit` and back to `As
+  written`; a failing edit keeping the last good chart; a star kept chosen through an edit, and let go when an edit
+  takes its module out; and a star chosen, let go, and closed. The first reading loads sucrase, so the waits are 5
+  seconds rather than the usual one.
 - `main.ts`, shared by the tests: `asWritten`, what `main.tsx` loads as written, and `edit`, the file with changes
   made, each of which must find its text.
 - `modules.test.ts`: `modules` holds exactly what `main.tsx` imports.

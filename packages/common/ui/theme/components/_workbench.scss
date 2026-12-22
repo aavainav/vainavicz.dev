@@ -69,6 +69,23 @@ code {
     color: var(--ui-keyword);
 }
 
+// the header's end: the link to GitHub, then the theme's switch
+.workbench__tools {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+}
+
+// the link to Adam's GitHub, lettered as the theme's switch is; the keyword colour on hover, as every link
+.workbench__github {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
 .workbench__explorer {
     border-right: v.$line-width solid var(--ui-line);
     display: flex;

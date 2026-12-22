@@ -2,7 +2,7 @@
 
 The shell every area of the site plugs into, modelled on atom.workbench's: `WorkbenchModule` owns the routes and
 renders the app, and each area is a shrub module that registers itself through `IWorkbenchConfiguration`. The shell
-is a header (with the light/dark toggle), an explorer with a section for every area, an editor the current route
+is a header (with a link to Adam's GitHub and the light/dark toggle), an explorer with a section for every area, an editor the current route
 draws in, and a status bar along the bottom, over dark's sky.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
@@ -101,7 +101,7 @@ own.
 ## Element ids
 
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-sky`, `workbench-header`, `workbench-header__brand`,
-`workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
+`workbench-header__github`, `workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
 `workbench-editor`, `workbench-status`, `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
 classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
 
@@ -111,7 +111,7 @@ classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, 
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
 real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
-their links, not-found, and the status bar after the editor; `status-service.test.ts` covers starting empty and
+their links, not-found, the status bar after the editor, and the header's link to GitHub, opening in a new tab; `status-service.test.ts` covers starting empty and
 setting entries; `status-bar.test.ts` draws the bar over a real status service: the signal and copyright, entries set
 before it was drawn, and entries following the service; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,

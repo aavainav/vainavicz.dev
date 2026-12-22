@@ -15,7 +15,7 @@ export class VainaviczDevProjectModule implements IModule {
 
     configure({ config }: IModuleConfigurator): void {
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
-            file: { name: "vainavicz-dev/main.tsx", source },
+            file: { editable: true, name: "vainavicz-dev/main.tsx", source },
             id: "vainavicz-dev",
             kind: "site",
             order: 3,

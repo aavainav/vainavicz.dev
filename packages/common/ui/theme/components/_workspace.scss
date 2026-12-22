@@ -111,7 +111,8 @@
     }
 }
 
-// a preview page that runs the visitor's edits: its bar, what went wrong, and its frames, a column filling the preview
+// a preview that runs the visitor's edits: its bar, what went wrong, and what it draws (a preview page's frames, or
+// vainavicz.dev's chart), a column filling the preview
 .workspace__sandbox {
     display: flex;
     flex: 1 1 auto;

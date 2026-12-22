@@ -56,4 +56,12 @@ describe("Workbench", () => {
 
         expect(container.querySelector("#workbench-editor + #workbench-status")).not.toBeNull();
     });
+
+    it("links to Adam's GitHub in the header, in a new tab", async () => {
+        const container = await drawWorkbench("/");
+
+        const link = container.querySelector("#workbench-header__github");
+        expect(link?.getAttribute("href")).toBe("https://github.com/aavainav");
+        expect(link?.getAttribute("target")).toBe("_blank");
+    });
 });
