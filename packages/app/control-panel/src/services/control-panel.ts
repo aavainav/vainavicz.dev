@@ -14,6 +14,8 @@ export interface IControlPanelService {
     ifOn: <T>(name: string, load: T) => T | undefined;
     /** Keeps the modules given switched off, and every other one on, for the next page load; this page keeps what it loaded. */
     publish: (off: ReadonlyArray<string>) => void;
+    /** Loads the page again, so what was published loads. */
+    reload: () => void;
 }
 
 /** The names of the modules switched off, as a schema to check what storage hands back. */
@@ -60,5 +62,9 @@ export class ControlPanelService implements IControlPanelService {
         } catch {
             // storage switched off or full: the next page load has everything on
         }
+    }
+
+    reload(): void {
+        location.reload();
     }
 }

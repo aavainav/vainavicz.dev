@@ -1,6 +1,6 @@
 /**
  * The text of `atom-forms/main.tsx`: the startup of atom.forms' preview page, `packages/examples/02-preview/src/main.tsx`
- * at ac6090e-dirty. Written by `yarn previews`, so a change belongs in atom.forms.
+ * at c03b085. Written by `yarn previews`, so a change belongs in atom.forms.
  */
 export const source = `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -18,8 +18,16 @@ if (!container) {
     throw new Error("The preview renders into the element with the id 'root' that index.html defines.");
 }
 
-// the forms the report editor can open, loaded once
-const setup = await setupReportEditor({ forms: [DemoCitation, DemoCrash, DemoWarning] });
+// the forms the report editor can open, loaded once, and what the host adds: nothing here
+const setup = await setupReportEditor({
+    // reads a submitted crash report for the supervisor
+    assistant: null,
+    // drawing tools, such as for a crash diagram
+    editors: [],
+    forms: [DemoCitation, DemoCrash, DemoWarning],
+    // hears the officer, for dictation
+    recognizer: null
+});
 
 // day or night is for the page framing this one to choose, so the report editor's own switch is left off
 followParentTheme(setup.get<IThemeService>(IThemeService));

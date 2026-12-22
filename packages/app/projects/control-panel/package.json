@@ -16,8 +16,10 @@
         "test-watch": "vitest"
     },
     "dependencies": {
+        "@app/control-panel": "1.0.0",
         "@app/workbench": "1.0.0",
         "@areas/workspace": "1.0.0",
+        "@common/react": "1.0.0",
         "@shrub/core": "0.5.91"
     },
     "devDependencies": {

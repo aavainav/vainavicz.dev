@@ -1,0 +1,111 @@
+@use "../variables" as v;
+
+// the control panel's preview: under the bar that publishes them, a switch for each module the bootstrappers ask
+// about, and the modules always on
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+}
+
+// the bar's Reset and Publish, side by side
+.control-panel__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.control-panel__heading {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    margin: 8px 0 0;
+    text-transform: uppercase;
+}
+
+.control-panel__lede {
+    color: var(--ui-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 560px;
+}
+
+.control-panel__list {
+    border-top: v.$line-width solid var(--ui-line);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.control-panel__name {
+    font-family: v.$font-mono;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+// one of a switch's two options; the one set is filled with the accent
+.control-panel__option {
+    padding: 6px 10px;
+}
+
+.control-panel__option--on {
+    background-color: v.$accent;
+    color: var(--ui-on-accent);
+}
+
+// the bar's Publish, filled with the accent once there is a change to publish
+.control-panel__publish:enabled {
+    background-color: v.$accent;
+    border-color: v.$accent;
+    color: var(--ui-on-accent);
+}
+
+// a module: its name, whether this page loaded it (or why it is always on), and its switch
+.control-panel__row {
+    align-items: center;
+    border-bottom: v.$line-width solid var(--ui-line);
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    padding: 12px 4px;
+}
+
+.control-panel__state {
+    color: var(--ui-muted);
+    font-size: 13px;
+}
+
+// a module's switch, drawn as the theme toggle is; one always on is dimmed and can't be pressed
+.control-panel__switch {
+    background: transparent;
+    border: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    cursor: pointer;
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 0;
+    text-transform: uppercase;
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.5;
+    }
+}
+
+// a narrow screen puts what a module is under its name and switch
+@media (max-width: 560px) {
+    .control-panel__row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .control-panel__state {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

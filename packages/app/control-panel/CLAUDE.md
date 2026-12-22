@@ -14,7 +14,7 @@ key in local storage itself.
 | Export | What it is |
 | --- | --- |
 | `ControlPanelModule` | `name: "control-panel"`. Registers `ControlPanelService` with `tryRegister`, so an instance registered before it stays. |
-| `IControlPanelService` / `ControlPanelService` | The switches: `names`, the modules that can be switched, in the order their bootstrappers asked (main.tsx's); `off`, those switched off when the page loaded; `ifOn(name, load)`, which answers `load` while the module is on and `undefined` while it's off, so its bootstrapper leaves it out; and `publish(off)`, which keeps the switches for the next page load. |
+| `IControlPanelService` / `ControlPanelService` | The switches: `names`, the modules that can be switched, in the order their bootstrappers asked (main.tsx's); `off`, those switched off when the page loaded; `ifOn(name, load)`, which answers `load` while the module is on and `undefined` while it's off, so its bootstrapper leaves it out; `publish(off)`, which keeps the switches for the next page load; and `reload()`, which loads the page again, so what was published loads. |
 
 ## How it works
 
@@ -23,6 +23,9 @@ key in local storage itself.
   isn't a list of names, or isn't JSON, and storage the browser has switched off all read as nothing switched off.
 - **`publish` changes the next page load, not this one**: `off` stays what the page loaded with. Publishing nothing
   switched off removes the key, as the site as written needs none. Storage switched off or full is ignored.
+- **`reload` is `location.reload()`**, a method of the service rather than a call in the panel, so the panel's tests
+  can watch it rather than run it (`@projects/control-panel`). jsdom can't reload a page, so it is checked in the
+  browser, not here.
 - **The workbench loads it in two phases**, as atom.workbench loads its session (`@app/workbench`'s
   `WorkbenchBootstrapper.start`): `ModuleLoader.load([ControlPanelModule])` on its own, whose `services` answer the
   control panel; every bootstrapper is called with it; then the workbench and the areas load, with that instance
