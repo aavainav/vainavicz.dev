@@ -1,0 +1,208 @@
+@use "../variables" as v;
+
+// vainavicz.dev's preview: a star chart of the modules its main.tsx loads, each linked to the ones it needs, and a
+// caption under it
+
+.constellation {
+    padding: 24px 20px;
+}
+
+// a module's dot, in a faint ring: filled when main.tsx lists it, hollow when it loads only for another
+.constellation__body {
+    fill: var(--ui-ink);
+}
+
+.constellation__body--needed {
+    fill: var(--ui-background);
+    stroke: var(--ui-ink);
+}
+
+.constellation__body-ring {
+    stroke: var(--ui-line);
+}
+
+// what main.tsx lists, what loads, and whether it is styled
+.constellation__caption {
+    border-top: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    font-size: 13px;
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+// the chart, scaled to the width it has
+.constellation__chart {
+    display: block;
+    height: auto;
+    min-width: 480px;
+    width: 100%;
+}
+
+// the ring round the chosen star
+.constellation__chosen {
+    stroke: var(--ui-keyword);
+    stroke-width: 1.5;
+}
+
+// what the chosen star's package does, or how to choose one, under the caption
+.constellation__details {
+    border-top: v.$line-width solid var(--ui-line);
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.constellation__details-close {
+    background: none;
+    border: 0;
+    color: var(--ui-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    margin-left: auto;
+    padding: 0 4px;
+}
+
+// the module's name and its package, with the close at the end of the line
+.constellation__details-head {
+    align-items: baseline;
+    display: flex;
+    gap: 12px;
+}
+
+.constellation__details-name {
+    color: var(--ui-ink);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.constellation__details-package {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 12px;
+}
+
+.constellation__details-text {
+    color: var(--ui-ink);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 8px 0 10px;
+}
+
+.constellation__fact-term {
+    color: var(--ui-muted);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    line-height: 18px;
+    text-transform: uppercase;
+}
+
+// a long bootstrapper's name breaks rather than widening the preview
+.constellation__fact-value {
+    color: var(--ui-ink);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+// the facts in two columns: what each is about, and what it says
+.constellation__facts {
+    display: grid;
+    font-family: v.$font-mono;
+    font-size: 12px;
+    gap: 4px 16px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 0;
+}
+
+// the chart and its caption; a narrow screen keeps the chart legible, and scrolls it sideways
+.constellation__figure {
+    margin: 0;
+    overflow-x: auto;
+}
+
+.constellation__hint {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    margin: 0;
+}
+
+// a dashed line from a module to one it needs
+.constellation__link {
+    stroke: var(--ui-muted);
+    stroke-dasharray: 3 5;
+    stroke-opacity: 0.8;
+}
+
+// a line to or from the chosen star
+.constellation__link--lit {
+    stroke: var(--ui-keyword);
+    stroke-opacity: 1;
+}
+
+// the chart's registration marks, faint
+.constellation__mark {
+    stroke: var(--ui-muted);
+    stroke-opacity: 0.35;
+}
+
+.constellation__name {
+    fill: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 9px;
+    letter-spacing: 2px;
+    // an outline in the background's colour, under the letters, so a line passing behind a name stops short of it
+    paint-order: stroke;
+    stroke: var(--ui-background);
+    stroke-linejoin: round;
+    stroke-width: 4px;
+    text-transform: uppercase;
+}
+
+// a module main.tsx lists
+.constellation__name--listed {
+    fill: var(--ui-ink);
+}
+
+// a module that needs others and is needed; its fill hides the lines behind it
+.constellation__planet {
+    fill: var(--ui-background);
+    stroke: var(--ui-ink);
+}
+
+// dashed and empty when it loads only for the modules that need it
+.constellation__planet--needed {
+    stroke-dasharray: 3 3;
+}
+
+.constellation__planet-core {
+    fill: var(--ui-ink);
+}
+
+// a module's star: a button that shows its package's details
+.constellation__star {
+    cursor: pointer;
+
+    // SVG's own stylesheet rings an element on any focus, a click's too; only the keyboard's gets the site's ring
+    &:focus:not(:focus-visible) {
+        outline: none;
+    }
+}
+
+// the workbench, the bright star every module is drawn toward
+.constellation__sun {
+    fill: v.$accent;
+    fill-opacity: 0.14;
+    stroke: v.$accent;
+}
+
+.constellation__sun-core {
+    fill: var(--ui-ink);
+}
+
+// how far from a star a click still chooses it: filled, though unseen, so it catches the pointer
+.constellation__target {
+    fill: transparent;
+}

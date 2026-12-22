@@ -17,7 +17,8 @@ bootstrapper to that list, imported from its package: today `WorkspaceBootstrapp
 (`@projects/atom-workbench`), `ShrubCoreProjectBootstrapper` (`@projects/shrub-core`) and
 `VainaviczDevProjectBootstrapper` (`@projects/vainavicz-dev`). The order of the projects in the Manifest comes from
 each project's `order`, not from this list. `@projects/vainavicz-dev` shows `main.tsx` word for word, so a change here
-is copied to its `source.ts` too.
+is copied to its `source.ts` too, and an import added or taken out is added to or taken out of its `modules.ts` and
+`package.json`, which its chart runs the file against; its tests fail until both match.
 
 The workspace packages are imported from their built `dist/`, so run `yarn build` at the root before `yarn dev`.
 
@@ -39,4 +40,5 @@ published. The page's paths are relative (it is built with `base: "./"`), so it 
 (`atom-forms-module`, `atom-forms-preview`, `workspace-project`), since Vite would otherwise name it after the file
 alone and every area's are `module` and `index`. A chunk whose name would repeat its package is just the package
 (`workbench`), and one from a dependency is named after the dependency (`sucrase`, which the workspace loads the
-first time a visitor edits a file; `@scope/name` would be `scope-name`). Only the production build has chunks; `yarn dev` serves every file by its own path.
+first time a visitor edits a file or opens vainavicz.dev, whose chart compiles its file; `@scope/name` would be
+`scope-name`). Only the production build has chunks; `yarn dev` serves every file by its own path.

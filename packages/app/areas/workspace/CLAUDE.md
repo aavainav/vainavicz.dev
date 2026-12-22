@@ -25,6 +25,7 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 | `IProjectPreviewProps` | What that component is drawn with: `source`, the project's file as the visitor has it, as written or edited. A preview that runs no code takes none. |
 | `PreviewFrame` / `IPreviewFrameProps` | A preview page built elsewhere, framed, that runs the visitor's edits: see *Preview frames* below. A project's preview draws it with the page's `address`, the `source` it was given, its file as `written`, and a `title`. |
 | `ICompileService` / `CompileService` | Compiles an edit for a preview page to run: `compile(source)`. Exported so a project's tests can register it under a `PreviewFrame`. |
+| `IProjectService` / `ProjectService` | Holds the projects: `getProject(id)`, `getProjects()`, `registerProject(project)`. Exported so vainavicz.dev's chart can link a project's module to its page. |
 
 The other services and components are the workspace's own and are not exported.
 
@@ -112,7 +113,8 @@ from the first key until an edit is on show, `Your edit`, or `Error`.
   `CompileService` compiles it (sucrase: TypeScript and JSX to JavaScript whose imports are `require` calls and
   whose JSX calls `react/jsx-runtime`; types are dropped, not checked, and an import whose name goes unused is dropped
   as TypeScript drops it). **sucrase loads the first time something is compiled**, in a chunk of its own (`sucrase`),
-  so a visitor who never edits never downloads it.
+  so a visitor who never edits never downloads it, unless they open vainavicz.dev, whose chart compiles its file
+  even as written (its `CLAUDE.md`, *The chart*).
 - **The run loads behind the frame on show**: a new frame of the page at `?sandbox&theme=<the site's theme>`, laid out
   at full size but hidden (`workspace__frame--pending`). It is sent `{ type: "run", code }` when it says `waiting`,
   and **takes the shown frame's place when it says `ran`**, so the preview never blanks between runs. A newer edit

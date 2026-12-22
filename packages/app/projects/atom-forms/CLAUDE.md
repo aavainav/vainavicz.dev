@@ -61,5 +61,6 @@ every project's entry file can be `main.tsx` and still tell its tab apart from t
    how its app is set up to run) and preview. A preview built elsewhere is added to `scripts/previews.mjs`, which
    copies it to `public/previews/<name>/` and writes its `main.tsx` to the project's `source.ts`.
 4. Add the bootstrapper to the web app's `main.tsx` and the package to its `package.json`; until then the project
-   does not load.
+   does not load. Copy `main.tsx` to `@projects/vainavicz-dev`'s `source.ts`, and add the package to its `modules.ts`
+   and `package.json`, so its chart has the project too.
 5. Add a `CLAUDE.md`.
