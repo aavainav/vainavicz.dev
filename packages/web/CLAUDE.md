@@ -5,7 +5,8 @@ search results and link previews, and the `#root` element; and `src/main.tsx`, w
 site's stylesheet and starts the workbench. It holds no features of its own.
 
 Package dependencies: `@app/workbench`, `@areas/workspace`, `@common/ui`, `@projects/atom-forms`,
-`@projects/atom-workbench`, `@projects/shrub-core`, `@projects/vainavicz-dev`, `sass-embedded` (which Vite compiles
+`@projects/atom-workbench`, `@projects/control-panel`, `@projects/shrub-core`, `@projects/vainavicz-dev`,
+`sass-embedded` (which Vite compiles
 `@common/ui`'s SCSS with).
 
 ## How it works
@@ -14,7 +15,8 @@ Package dependencies: `@app/workbench`, `@areas/workspace`, `@common/ui`, `@proj
 `WorkbenchBootstrapper.start({ bootstrappers: [...] })`. An area or a project joins the site by adding its
 bootstrapper to that list, imported from its package: today `WorkspaceBootstrapper` (`@areas/workspace`),
 `AtomFormsProjectBootstrapper` (`@projects/atom-forms`), `AtomWorkbenchProjectBootstrapper`
-(`@projects/atom-workbench`), `ShrubCoreProjectBootstrapper` (`@projects/shrub-core`) and
+(`@projects/atom-workbench`), `ControlPanelProjectBootstrapper` (`@projects/control-panel`),
+`ShrubCoreProjectBootstrapper` (`@projects/shrub-core`) and
 `VainaviczDevProjectBootstrapper` (`@projects/vainavicz-dev`). The order of the projects in the Manifest comes from
 each project's `order`, not from this list. `@projects/vainavicz-dev` shows `main.tsx` word for word, so a change here
 is copied to its `source.ts` too, and an import added or taken out is added to or taken out of its `modules.ts` and

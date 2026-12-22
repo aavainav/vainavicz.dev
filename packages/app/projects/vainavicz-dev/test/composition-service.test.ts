@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { ControlPanelService } from "@app/control-panel";
 import { CompileService } from "@areas/workspace";
 
 import { CompositionService } from "../src/services/composition";
@@ -6,10 +7,31 @@ import { source } from "../src/source";
 import { asWritten, edit } from "./main";
 
 describe("CompositionService", () => {
-    const compositionService = new CompositionService(new CompileService());
+    // every module on, as nothing has been switched off yet
+    const compositionService = new CompositionService(new CompileService(), new ControlPanelService());
 
-    it("reads main.tsx as written: the workspace and the four projects listed, the workbench and what it needs loaded for them, dependencies first, and styled", async () => {
+    afterEach(() => localStorage.clear());
+
+    it("reads main.tsx as written: the workspace and the five projects listed, the workbench and what it needs loaded for them, dependencies first, and styled", async () => {
         expect(await compositionService.compose(source)).toEqual({ isStarted: true, isStyled: true, modules: asWritten });
+    });
+
+    it("leaves out a project the control panel has switched off, as the site does", async () => {
+        new ControlPanelService().publish(["project-atom-forms"]);
+        const switchedOff = new CompositionService(new CompileService(), new ControlPanelService());
+
+        const { modules } = await switchedOff.compose(source);
+        expect(modules).toEqual(asWritten.filter(module => module.name !== "project-atom-forms"));
+    });
+
+    it("has each project's bootstrapper ask the control panel by its module's own name", async () => {
+        const controlPanelService = new ControlPanelService();
+        await new CompositionService(new CompileService(), controlPanelService).compose(source);
+
+        // the projects main.tsx lists, in its order: every listed module but the workspace and the control panel's own
+        // project, which can't be switched off
+        const unswitchable = ["project-control-panel", "workspace"];
+        expect(controlPanelService.names).toEqual(asWritten.filter(module => module.isListed && !unswitchable.includes(module.name)).map(module => module.name));
     });
 
     it("leaves out a project whose bootstrapper is taken out", async () => {
@@ -57,7 +79,7 @@ describe("CompositionService", () => {
 
     it("refuses an import the site doesn't have, naming what main.tsx can import", async () => {
         const withLodash = edit(["import \"@common/ui/theme/_main.scss\";", "import \"@common/ui/theme/_main.scss\";\nimport \"lodash\";"]);
-        await expect(compositionService.compose(withLodash)).rejects.toThrow("main.tsx can import @app/workbench, @areas/workspace, @common/ui/theme/_main.scss, @projects/atom-forms, @projects/atom-workbench, @projects/shrub-core, @projects/vainavicz-dev; not lodash.");
+        await expect(compositionService.compose(withLodash)).rejects.toThrow("main.tsx can import @app/workbench, @areas/workspace, @common/ui/theme/_main.scss, @projects/atom-forms, @projects/atom-workbench, @projects/control-panel, @projects/shrub-core, @projects/vainavicz-dev; not lodash.");
     });
 
     it("rejects with what the file throws", async () => {

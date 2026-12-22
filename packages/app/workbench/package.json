@@ -16,6 +16,7 @@
         "test-watch": "vitest"
     },
     "dependencies": {
+        "@app/control-panel": "1.0.0",
         "@common/event-emitter": "1.0.0",
         "@common/react": "1.0.0",
         "@common/react-router": "1.0.0",

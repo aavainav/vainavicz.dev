@@ -8,6 +8,10 @@ export interface IModuleDescription {
 
 /** What the details say about each module main.tsx loads as written, by the module's name; a module written in main.tsx has none. Exactly the modules main.tsx loads (`descriptions.test.ts`). */
 export const descriptions: Readonly<Record<string, IModuleDescription>> = {
+    "control-panel": {
+        package: "@app/control-panel",
+        text: "The site's control panel: which of the modules main.tsx lists are switched on. The workbench loads it before anything else, and every bootstrapper asks it whether its module loads."
+    },
     "project-atom-forms": {
         package: "@projects/atom-forms",
         text: "atom.forms, a form engine for law-enforcement paper forms such as citations and crash reports, drawn on screen to look like the paper: its preview page's main.tsx, beside the page, which runs the file as you edit it."
@@ -15,6 +19,10 @@ export const descriptions: Readonly<Record<string, IModuleDescription>> = {
     "project-atom-workbench": {
         package: "@projects/atom-workbench",
         text: "atom.workbench, the back-office app this site's shell is modelled on, where an agency manages its users, ticket numbers and reports and fills in atom.forms' forms: its main.tsx, which starts its workbench with every area, as this site's main.tsx starts this one."
+    },
+    "project-control-panel": {
+        package: "@projects/control-panel",
+        text: "control-panel, a demo of switching the site's own modules on and off without deploying new code: the workbench's bootstrapper, which asks the control panel before anything loads, beside its switches."
     },
     "project-shrub-core": {
         package: "@projects/shrub-core",

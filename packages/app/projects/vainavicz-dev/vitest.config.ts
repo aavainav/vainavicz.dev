@@ -3,6 +3,7 @@ import { defineConfig } from "vitest/config";
 
 /** The workspace packages the project reaches, mapped to their source, so its tests need no build first. */
 const packageSources: Readonly<Record<string, string>> = {
+    "@app/control-panel": "../../control-panel/src/index.ts",
     "@app/workbench": "../../workbench/src/index.ts",
     "@areas/workspace": "../../areas/workspace/src/index.ts",
     "@common/event-emitter": "../../../common/event-emitter/src/index.ts",
@@ -11,6 +12,7 @@ const packageSources: Readonly<Record<string, string>> = {
     "@common/testing": "../../../common/testing/src/index.ts",
     "@projects/atom-forms": "../atom-forms/src/index.ts",
     "@projects/atom-workbench": "../atom-workbench/src/index.ts",
+    "@projects/control-panel": "../control-panel/src/index.ts",
     "@projects/shrub-core": "../shrub-core/src/index.ts"
 };
 

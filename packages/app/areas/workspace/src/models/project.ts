@@ -39,5 +39,5 @@ export interface IProjectPreviewProps {
     readonly source: string;
 }
 
-/** Defines what a project is: an app, a library, this site, or a dependency it is built on, written by someone else. */
-export type ProjectKind = "app" | "dep" | "lib" | "site";
+/** Defines what a project is: an app, a demo, a library, this site, or a dependency it is built on, written by someone else. */
+export type ProjectKind = "app" | "demo" | "dep" | "lib" | "site";

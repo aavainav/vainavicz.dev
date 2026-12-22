@@ -21,7 +21,7 @@ interface IDrawnStar {
 }
 
 /** The names of the projects main.tsx lists, as written. */
-const projects = ["project-atom-forms", "project-atom-workbench", "project-shrub-core", "project-vainavicz-dev"];
+const projects = ["project-atom-forms", "project-atom-workbench", "project-control-panel", "project-shrub-core", "project-vainavicz-dev"];
 
 /** Draws the chart of the modules given, as main.tsx would put them together, started and styled, with the star given chosen. */
 function draw(modules: IComposedModule[], chosen?: string, onChoose: (name: string | undefined) => void = () => undefined): HTMLElement {
@@ -80,19 +80,19 @@ describe("Constellation", () => {
         }));
 
         expect(lines).toEqual(expected);
-        expect(lines).toHaveLength(7);
+        expect(lines).toHaveLength(9);
     });
 
     it("names the last column's stars beside them, and the others under them", () => {
         const anchors = Object.fromEntries(readStars(draw(asWritten)).map(star => [star.name, star.anchor]));
-        expect(projects.map(name => anchors[name])).toEqual(["start", "start", "start", "start"]);
-        expect(["react", "react-router", "workbench", "workspace"].map(name => anchors[name])).toEqual(["middle", "middle", "middle", "middle"]);
+        expect(projects.map(name => anchors[name])).toEqual(["start", "start", "start", "start", "start"]);
+        expect(["control-panel", "react", "react-router", "workbench", "workspace"].map(name => anchors[name])).toEqual(["middle", "middle", "middle", "middle", "middle"]);
     });
 
     it("spreads a column evenly about the middle, however many stars it has", () => {
         const downOf = (modules: IComposedModule[]) => readStars(draw(modules)).filter(star => star.name.startsWith("project-")).map(star => star.y);
-        expect(downOf(asWritten)).toEqual([70, 170, 270, 370]);
-        expect(downOf(asWritten.filter(module => module.name !== "project-atom-forms"))).toEqual([80, 220, 360]);
+        expect(downOf(asWritten)).toEqual([70, 145, 220, 295, 370]);
+        expect(downOf(asWritten.filter(module => module.name !== "project-atom-forms"))).toEqual([70, 170, 270, 370]);
     });
 
     it("makes each star a button, named for a screen reader with whether main.tsx lists it, and hides what only the eye needs", () => {
@@ -101,7 +101,7 @@ describe("Constellation", () => {
 
         expect(container.querySelector("svg")?.getAttribute("aria-label")).toBe("What main.tsx loads");
         expect(stars.map(star => [star.getAttribute("role"), star.getAttribute("tabindex")])).toEqual(stars.map(() => ["button", "0"]));
-        expect(stars.map(star => star.getAttribute("aria-label"))).toEqual(["react, loaded for another module", "react-router, loaded for another module", "workbench, loaded for another module", "workspace", ...projects]);
+        expect(stars.map(star => star.getAttribute("aria-label"))).toEqual(["control-panel, loaded for another module", "react, loaded for another module", "react-router, loaded for another module", "workbench, loaded for another module", "workspace", ...projects]);
         expect(container.querySelectorAll("svg > g[aria-hidden='true']")).toHaveLength(3);
     });
 

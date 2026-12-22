@@ -1,3 +1,4 @@
+import { IControlPanelService } from "@app/control-panel";
 import { IModuleBootstrapper, IWorkbenchBootstrapperOptions, WorkbenchModule } from "@app/workbench";
 import { ICompileService } from "@areas/workspace";
 import { createService, IModule, ModuleConstructor, Singleton } from "@shrub/core";
@@ -30,7 +31,7 @@ export interface IComposition {
 
 /** Defines the service that reads what a version of main.tsx puts together, without starting any of it. */
 export interface ICompositionService {
-    /** Compiles the file and runs it with `WorkbenchBootstrapper.start` noting the bootstrappers it is given rather than starting them, then follows them as shrub would. Rejects with what went wrong: code that doesn't compile, imports what the site doesn't have or throws, or modules shrub would refuse. */
+    /** Compiles the file and runs it with `WorkbenchBootstrapper.start` noting the bootstrappers it is given rather than starting them, then follows them as shrub would, each asking the site's control panel. Rejects with what went wrong: code that doesn't compile, imports what the site doesn't have or throws, or modules shrub would refuse. */
     compose: (source: string) => Promise<IComposition>;
 }
 
@@ -47,7 +48,9 @@ function toExportName(value: unknown): string | undefined {
 
 @Singleton
 export class CompositionService implements ICompositionService {
-    constructor(@ICompileService private readonly compileService: ICompileService) {
+    constructor(
+        @ICompileService private readonly compileService: ICompileService,
+        @IControlPanelService private readonly controlPanelService: IControlPanelService) {
     }
 
     async compose(source: string): Promise<IComposition> {
@@ -145,10 +148,11 @@ export class CompositionService implements ICompositionService {
         const root = new Set([host]);
         await visit(WorkbenchModule, root);
 
-        // the modules main.tsx lists, by name, with the name each one's bootstrapper is exported under
+        // the modules main.tsx lists, by name, with the name each one's bootstrapper is exported under; each bootstrapper
+        // asks the site's control panel, so a module switched off is left out, as the site left it out
         const listed = new Map<string, string | undefined>();
         for (const bootstrapper of bootstrappers) {
-            const area = bootstrapper();
+            const area = bootstrapper(this.controlPanelService);
             if (area) {
                 listed.set(await visit(area, root), toExportName(bootstrapper));
             }

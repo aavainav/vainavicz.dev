@@ -1,7 +1,7 @@
 # `@projects/shrub-core`
 
 @shrub/core, as a project the workspace opens: one shrub module that registers it through
-`IWorkspaceConfiguration.registerProject`, with its manifest entry (`@shrub/core`, fourth in `order`, kind `"dep"`),
+`IWorkspaceConfiguration.registerProject`, with its manifest entry (`@shrub/core`, fifth and last in `order`, kind `"dep"`),
 the file `/project/shrub-core` shows (`shrub-core/main.ts`), and what it draws beside it.
 
 **@shrub/core is not this site's author's.** It is Jeremy Vainavicz's module loader and DI container
@@ -20,7 +20,7 @@ package's name in kebab case everywhere (`@shrub/core` is `shrub-core`).
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `ShrubCoreProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import. |
+| `src/bootstrapper.ts` | The lazy module import, while the control panel has the module on (`controlPanel.ifOn("project-shrub-core", ...)`). |
 | `src/module.ts` | `ShrubCoreProjectModule`, `name: "project-shrub-core"`. Registers the project in `configure`. |
 | `src/source.ts` | The text of `shrub-core/main.ts`, as a template string: how this site uses shrub, trimmed from the workspace's own module. A `WorkspaceModule` offers `IWorkspaceConfiguration` (`initialize`), registers `IProjectService` (`configureServices`) and lists the projects after `await next()` (`configure`); a `ShrubCoreProjectModule` depending on it registers itself; `ModuleLoader.load` starts them. A sample, not a file that runs: `./services` and `./workbench` stand in for the site's own. |
 | `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `shrub-core-preview` chunk: a flowchart of the sample's `ModuleLoader.load`, and the credit. |

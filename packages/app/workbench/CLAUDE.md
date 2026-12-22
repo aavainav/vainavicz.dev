@@ -5,7 +5,8 @@ renders the app, and each area is a shrub module that registers itself through `
 is a header (with a link to Adam's GitHub and the light/dark toggle), an explorer with a section for every area, an editor the current route
 draws in, and a status bar along the bottom, over dark's sky.
 
-Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
+Module dependencies: `ControlPanelModule`, `ReactModule`, `ReactRouterModule`. Package dependencies:
+`@app/control-panel`, `@common/event-emitter`,
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
 own.
 
@@ -13,8 +14,8 @@ own.
 
 | Export | What it is |
 | --- | --- |
-| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench and every area whose bootstrapper answers an import. The web app's `main.tsx` calls it. |
-| `IModuleBootstrapper` / `ModuleImportFunction` | What every area exports: `() => () => import("./module").then(module => module.XModule)`, or `undefined` from the outer call to leave the area out. |
+| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the control panel, then the workbench and every area whose bootstrapper answers an import. The web app's `main.tsx` calls it. |
+| `IModuleBootstrapper` / `ModuleImportFunction` | What every area exports: `() => () => import("./module").then(module => module.XModule)`, or `undefined` from the outer call to leave the area out. It is called with the control panel (`@app/control-panel`); one that can be switched off asks it: `controlPanel => controlPanel.ifOn("project-x", () => import(...))`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers the services below and the routes, then renders the app. |
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
@@ -28,6 +29,11 @@ own.
 
 ## How it works
 
+- **`start` loads in two phases, as atom.workbench's loads its session first**: `ControlPanelModule` on its own, whose
+  services answer the control panel; then every bootstrapper is called with it, and the workbench and the areas whose
+  bootstrappers answer an import load, with that same instance registered first. `WorkbenchModule` depends on
+  `ControlPanelModule`, whose `tryRegister` leaves the instance in place, so the site's services answer the control
+  panel the bootstrappers asked. See `@app/control-panel`'s `CLAUDE.md`.
 - **The bootstrapper puts every area's import in the `dependencies` of one host module**, beside `WorkbenchModule`,
   because shrub types a lazy import only as a dependency. The host is `workbench-host`: shrub tracks modules by name
   and rejects one that depends on a module sharing its name. At load, shrub tries `new` on each function first and calls

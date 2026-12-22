@@ -4,8 +4,9 @@ vainavicz.dev, this site, as a project the workspace opens: one shrub module tha
 `IWorkspaceConfiguration.registerProject`, with its manifest entry (`vainavicz.dev`, third in `order`), the file
 `/project/vainavicz-dev` shows (`vainavicz-dev/main.tsx`), and what it draws beside it.
 
-Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench`, `@areas/workspace`,
-`@projects/atom-forms`, `@projects/atom-workbench`, `@projects/shrub-core` (the packages `main.tsx` imports, which
+Module dependencies: `WorkspaceModule`. Package dependencies: `@app/control-panel` (the control panel the
+composition's bootstrappers ask), `@app/workbench`, `@areas/workspace`,
+`@projects/atom-forms`, `@projects/atom-workbench`, `@projects/control-panel`, `@projects/shrub-core` (the packages `main.tsx` imports, which
 the composition runs it against, and whose `IProjectService` the details find a project's page in), `@common/react`
 (for `useService`), `@shrub/core`, `react-router` (the details' link to a project); `@common/testing` for the
 tests. Its styles are `@common/ui`'s `_constellation.scss`.
@@ -18,7 +19,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `VainaviczDevProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import. |
+| `src/bootstrapper.ts` | The lazy module import, while the control panel has the module on (`controlPanel.ifOn("project-vainavicz-dev", ...)`). |
 | `src/module.ts` | `VainaviczDevProjectModule`, `name: "project-vainavicz-dev"`. Registers `CompositionService` in `configureServices`, and the project in `configure`, its file `editable`, so the visitor can edit it. |
 | `src/modules.ts` | `modules`: what `main.tsx` can import, by the name it imports each under: the site's own packages, as the site has them loaded, and its stylesheet (`stylesheet`, the import's name), an empty module here. Exactly `main.tsx`'s imports (`modules.test.ts`). |
 | `src/services/composition.ts` | `ICompositionService` / `CompositionService`: reads what a version of `main.tsx` puts together. See *The composition*. |
@@ -39,8 +40,10 @@ starting it would load (`modules`), in the order shrub loads them, each after th
   `require` that answers from `modules`, so the packages are the ones the site has loaded. Their one change:
   `WorkbenchBootstrapper.start` notes the bootstrappers it is given and starts nothing. An import `modules` doesn't
   have is refused, naming what `main.tsx` can import.
-- **It follows the bootstrappers as starting the workbench would**: the workbench first, then each bootstrapper
-  called, one answering `undefined` left out, and the module of each of the rest. shrub's own walk (`ModuleLoader`'s
+- **It follows the bootstrappers as starting the workbench would**: the workbench first (with the control panel it
+  needs), then each bootstrapper called with the site's control panel (`IControlPanelService`), one answering
+  `undefined` left out, and the module of each of the rest. So **a project the visitor has switched off is left out of
+  the chart**, as the site left it out, and the caption counts one bootstrapper fewer. shrub's own walk (`ModuleLoader`'s
   `expandAndSortModules`) is private, so `follow` does what it does: a function is constructed, or called and what it
   answers followed if it can't be (an import); a module is made once per class; each module comes after the modules it
   needs; and what shrub refuses (a cycle, an object that isn't a module, two instances of one module class) is refused
@@ -78,8 +81,8 @@ classes, so it matches atom.forms' preview:
   the tab ends it. atom.forms' sandbox is the same, as its frame shares the page's thread.
 
 - **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
-  column past the furthest of the modules it needs, so as written `react` and `react-router`, then the workbench,
-  then the workspace, then the four projects. Columns are at most 109 units apart, closer when that leaves the last
+  column past the furthest of the modules it needs, so as written `control-panel`, `react` and `react-router`, then the workbench,
+  then the workspace, then the five projects. Columns are at most 109 units apart, closer when that leaves the last
   column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300 at
   most, each nudged across in turn (0, 12, 6, -10) so the chart reads as stars, not a grid.
 - **Three kinds of star**: the workbench, which always loads, is the bright star (the accent, with a core); a module
@@ -94,7 +97,7 @@ classes, so it matches atom.forms' preview:
 - **Registration marks** every 80 units, left out wherever they would sit on a star or a last-column name, and a
   legend along the foot: listed, loaded for another module, needs.
 - **The caption** counts what `main.tsx` lists and what loads, in the singular for one, and says whether the site is
-  styled: `main.tsx lists 5 bootstrappers · 8 modules load · styled by @common/ui/theme/_main.scss`.
+  styled: `main.tsx lists 6 bootstrappers · 10 modules load · styled by @common/ui/theme/_main.scss`.
 - **Each star is a button** (`role="button"`, in the tab order) that chooses it: a click, or Enter or Space. Choosing
   the chosen star again lets it go. The chosen star is pressed (`aria-pressed`), ringed in the keyword colour, and its
   lines lit in it: to what it needs, and from what needs it. A circle round each star, filled but unseen, makes a
@@ -115,7 +118,7 @@ module's name, so it stays chosen as the file changes, for as long as its module
   main.tsx, not one of the site's packages.`
 - **The facts**: `Listed as`, the bootstrapper's export name, for a module `main.tsx` lists (`a bootstrapper written
   in main.tsx` for one it writes); `Needs`, always (`nothing` for none); `Needed by`, when anything is: the module's
-  name for one, else a count, in projects when each is one (`4 projects`); and `Opens`, a link to the page of the
+  name for one, else a count, in projects when each is one (`5 projects`); and `Opens`, a link to the page of the
   project a `project-<id>` module registers, when the workspace's `IProjectService` has it, so a module a visitor
   writes has none.
 
@@ -124,9 +127,12 @@ module's name, so it stays chosen as the file changes, for as long as its module
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's, the workspace's, the projects' and
 the shared packages' source through the vitest aliases, as atom-forms' does.
 
-- `composition-service.test.ts`, with the real `CompileService` (sucrase) and packages: `main.tsx` as written (the
-  workspace and the four projects listed, the workbench, `react` and `react-router` loaded for them, dependencies
-  first, styled); a project's bootstrapper taken out; `WorkspaceBootstrapper` taken out, the workspace still loading
+- `composition-service.test.ts`, with the real `CompileService` (sucrase), a real `ControlPanelService` and the
+  packages: `main.tsx` as written (the workspace and the five projects listed, the workbench, the control panel,
+  `react` and `react-router` loaded for them, dependencies first, styled); a project the control panel has switched
+  off left out; each project's bootstrapper asking the control panel by its module's own name, but the control panel's
+  own project's, which never asks; a project's
+  bootstrapper taken out; `WorkspaceBootstrapper` taken out, the workspace still loading
   for the projects but not listed; the stylesheet's import taken out; the workbench never started; a bootstrapper
   answering nothing; a module written in the file; a module that needs itself, refused as shrub refuses it; an import
   the site doesn't have; and a file that throws.
@@ -140,7 +146,8 @@ the shared packages' source through the vitest aliases, as atom-forms' does.
 - `module-details.test.ts`, over a real `ProjectService` with atom.forms registered, in a `MemoryRouter`: the hint in a
   live region; the workspace's head, text and facts; `react`, needing nothing; a project, linked to its page; a module
   written in `main.tsx`; and the ×.
-- `preview.test.ts`, over a real `CompositionService` and `CompileService` and an empty `ProjectService`, drawn again
+- `preview.test.ts`, over a real `CompositionService`, `CompileService` and `ControlPanelService` (every module on)
+  and an empty `ProjectService`, drawn again
   with each version of the file as the editor would: `Reading main.tsx…`, then the chart of `main.tsx` as written and
   its caption; one bootstrapper and no stylesheet; a file that never starts the workbench; a file that throws; an edit
   read once typing pauses, not at a key on the way, with the bar going `Updating…`, `Your edit` and back to `As

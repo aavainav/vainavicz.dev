@@ -15,7 +15,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `AtomWorkbenchProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import. |
+| `src/bootstrapper.ts` | The lazy module import, while the control panel has the module on (`controlPanel.ifOn("project-atom-workbench", ...)`). |
 | `src/module.ts` | `AtomWorkbenchProjectModule`, `name: "project-atom-workbench"`. Registers the project in `configure`. |
 | `src/source.ts` | The text of `atom-workbench/main.tsx`, as a template string: atom.workbench's own entry (`examples/01-app/src/main.tsx`), starting the workbench with every area's bootstrapper, its comment reworded. |
 | `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `atom-workbench-preview` chunk. A placeholder paragraph until the real demo is built. |

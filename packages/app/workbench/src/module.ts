@@ -1,6 +1,7 @@
 import { createElement, StrictMode } from "react";
 import { RouterProvider } from "react-router";
 
+import { ControlPanelModule } from "@app/control-panel";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
@@ -37,7 +38,7 @@ export interface IWorkbenchConfiguration {
 /** Defines the workbench module, which hosts and renders every area of the site. */
 export class WorkbenchModule implements IModule {
     readonly name = "workbench";
-    readonly dependencies = [ReactModule, ReactRouterModule];
+    readonly dependencies = [ControlPanelModule, ReactModule, ReactRouterModule];
 
     initialize({ config }: IModuleInitializer): void {
         config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({

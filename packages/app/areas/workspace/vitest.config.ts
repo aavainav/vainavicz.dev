@@ -3,6 +3,7 @@ import { defineConfig } from "vitest/config";
 
 /** The workspace packages the workspace reaches, mapped to their source, so its tests need no build first. */
 const packageSources: Readonly<Record<string, string>> = {
+    "@app/control-panel": "../../control-panel/src/index.ts",
     "@app/workbench": "../../workbench/src/index.ts",
     "@common/event-emitter": "../../../common/event-emitter/src/index.ts",
     "@common/react": "../../../common/react/src/index.ts",

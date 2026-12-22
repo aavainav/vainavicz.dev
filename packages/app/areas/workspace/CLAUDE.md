@@ -15,11 +15,11 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 
 | Export | What it is |
 | --- | --- |
-| `WorkspaceBootstrapper` | The lazy module import the web app's `main.tsx` lists. |
+| `WorkspaceBootstrapper` | The lazy module import the web app's `main.tsx` lists. It never asks the control panel (`@app/control-panel`), so the workspace can't be switched off: every project needs it. |
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
 | `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
 | `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
-| `ProjectKind` | What a project is: `"app" \| "dep" \| "lib" \| "site"`, `"dep"` being a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
+| `ProjectKind` | What a project is: `"app" \| "demo" \| "dep" \| "lib" \| "site"`, `"demo"` being a demo of something the site does (the control panel), and `"dep"` a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
 | `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`), `source`, and whether it is `editable`, set when the project's preview runs what the visitor writes. |
 | `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the preview draws, as `import("./components/preview")` gives it. |
 | `IProjectPreviewProps` | What that component is drawn with: `source`, the project's file as the visitor has it, as written or edited. A preview that runs no code takes none. |

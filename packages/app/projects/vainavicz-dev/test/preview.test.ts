@@ -1,5 +1,6 @@
 import { act, createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { ControlPanelService } from "@app/control-panel";
 import { CompileService, IProjectService, ProjectService } from "@areas/workspace";
 import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
@@ -23,9 +24,9 @@ interface IDrawnPreview {
 /** main.tsx with atom.forms' bootstrapper taken out. */
 const withoutAtomForms = edit(["        AtomFormsProjectBootstrapper,\n", ""]);
 
-/** Draws the preview of the file given, over a real composition service and the compile service it uses, and the workspace's projects, none registered. */
+/** Draws the preview of the file given, over a real composition service and the compile service and control panel it uses (every module on), and the workspace's projects, none registered. */
 function draw(file: string): IDrawnPreview {
-    const compositionService = new CompositionService(new CompileService());
+    const compositionService = new CompositionService(new CompileService(), new ControlPanelService());
     const services = createServices(registration => {
         registration.registerInstance<ICompositionService, CompositionService>(ICompositionService, compositionService);
         registration.registerInstance<IProjectService, ProjectService>(IProjectService, new ProjectService());
@@ -61,21 +62,22 @@ describe("Preview", () => {
         expect(container.querySelector(".workspace__hint")?.textContent).toBe("Reading main.tsx…");
 
         await waitForStatus(container, "As written");
-        expect(readStars(container)).toHaveLength(8);
-        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 5 bootstrappers · 8 modules load · styled by @common/ui/theme/_main.scss");
+        expect(readStars(container)).toHaveLength(10);
+        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 6 bootstrappers · 10 modules load · styled by @common/ui/theme/_main.scss");
     });
 
     it("counts one bootstrapper in the singular, and says when the site goes unstyled", async () => {
         const { container } = draw(edit(
             ["        AtomFormsProjectBootstrapper,\n", ""],
             ["        AtomWorkbenchProjectBootstrapper,\n", ""],
+            ["        ControlPanelProjectBootstrapper,\n", ""],
             ["        ShrubCoreProjectBootstrapper,\n", ""],
             ["        VainaviczDevProjectBootstrapper\n", ""],
             ["import \"@common/ui/theme/_main.scss\";\n", ""]
         ));
 
         await waitForStatus(container, "Your edit");
-        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 1 bootstrapper · 4 modules load · unstyled, as it doesn't import @common/ui/theme/_main.scss");
+        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 1 bootstrapper · 5 modules load · unstyled, as it doesn't import @common/ui/theme/_main.scss");
     });
 
     it("says when main.tsx never starts the workbench", async () => {
@@ -120,12 +122,12 @@ describe("Preview", () => {
         redraw(edit(["import \"@common/ui/theme/_main.scss\";", "import \"@common/ui/theme/_main.scss\";\nimport \"lodash\";"]));
         await waitForStatus(container, "Error");
         expect(container.querySelector("#vainavicz-dev-preview__problem")?.textContent).toMatch(/; not lodash\.$/);
-        expect(readStars(container)).toHaveLength(8);
+        expect(readStars(container)).toHaveLength(10);
 
         redraw(withoutAtomForms);
         await waitForStatus(container, "Your edit");
         expect(container.querySelector("#vainavicz-dev-preview__problem")?.textContent).toBe("");
-        expect(readStars(container)).toHaveLength(7);
+        expect(readStars(container)).toHaveLength(9);
     });
 
     it("keeps a star chosen through an edit while its module loads, and lets go of it once an edit takes the module out", async () => {
