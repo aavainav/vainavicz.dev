@@ -20,6 +20,7 @@ own.
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
+| `IServiceCatalogService` / `ServiceCatalogService`, `ICatalogEntry`, `Lifetime` | Lists the site's services as shrub registered them, for the bottom panel: `getEntries()`, each with its `key`, its `lifetime`, the keys of the services its constructor takes (`dependencies`), and whether shrub has made it yet (`isMade`). See *Service catalog*. |
 | `ISkyService` / `SkyService` | Draws deep space's sky on a canvas: `draw(canvas)`. |
 | `IStatusService` / `StatusService` | Holds what the status bar says about the open page: `entries`, `setEntries(entries)`, and `onChanged` raised with each new list. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
@@ -62,6 +63,25 @@ own.
   one's before the new one sets its own. A page that sets nothing (not-found) leaves only the signal.
 - The page is drawn before the bar, so its effect sets its entries before the bar's effect listens; **`StatusBar`
   reads the entries again once it listens**, so it never misses the first page's.
+
+## Service catalog
+
+- **@shrub/core has no public way to list what is registered**, so `ServiceCatalogService` reads what its
+  `ServiceMap` keeps protected: `services`, each key's registration (its `scope`, and the class it is made from,
+  `ctor`), and `instances`, what has been made; and `__dependencies`, which shrub's parameter decorators keep on each
+  class, the injectable each constructor parameter takes, by position.
+- **Reading the internals of a library that isn't the site's is a choice, made with care**: the site pins @shrub/core
+  at 0.5.91; everything read is checked with zod, and anything that doesn't pass answers `undefined` rather than wrong
+  entries; and `service-catalog-service.test.ts` runs against a real `ServiceMap`, so an update that changes what it
+  reads fails there first.
+- Entries come in the order registered: @shrub/core's own (`instantiation-service`, `service-collection`,
+  `options-service`), then the control panel's instance, then module by module, in the order shrub configures them.
+  Shrub doesn't record which module registered a service.
+- Shrub raises nothing when it makes a service, so `isMade` is as of the call: read the entries again to see what has
+  been made since.
+- **The catalog is `@Scoped`, not a singleton**: it takes the service collection, which shrub registers scoped, and
+  shrub lets only a scoped or transient service take a scoped one. The site makes no scopes, so there is one catalog,
+  kept as a singleton would be. A singleton can't take it in its constructor; a component gets it with `useService`.
 
 ## Storage
 
@@ -120,7 +140,11 @@ classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the shared packages' source through the vitest
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
-real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
+real router service; `service-catalog-service.test.ts` reads a real `ServiceMap` holding services of its own: every
+service listed in the order registered, @shrub/core's own first, with its lifetime; the services each constructor
+takes, in the order it takes them; which have been made, an instance at once and the rest as each is first asked for;
+and nothing answered for a collection it can't read (no maps, a lifetime shrub doesn't have, a dependency that isn't an
+injectable); `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
 their links, not-found, the status bar after the editor, and the header's link to GitHub, opening in a new tab; `status-service.test.ts` covers starting empty and
 setting entries; `status-bar.test.ts` draws the bar over a real status service and a real control panel asked about
 the four projects that can be switched: the signal and copyright, the modules loaded counted once one is switched off,
