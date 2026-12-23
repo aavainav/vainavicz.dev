@@ -1,0 +1,28 @@
+{
+    "name": "@projects/records-bot",
+    "description": "The records bot, as a project the workspace opens: a demo of a bot posting what happens to a report, from its audit records, to a pretend chat channel.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "test": "vitest run",
+        "test-types": "tsc -p test/tsconfig.json",
+        "test-watch": "vitest"
+    },
+    "dependencies": {
+        "@app/workbench": "1.0.0",
+        "@areas/workspace": "1.0.0",
+        "@common/event-emitter": "1.0.0",
+        "@shrub/core": "0.5.91",
+        "zod": "4.6.7"
+    },
+    "devDependencies": {
+        "@common/testing": "1.0.0"
+    }
+}
