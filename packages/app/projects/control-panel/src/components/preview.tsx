@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { IControlPanelService } from "@app/control-panel";
 import { useService } from "@common/react";
 
-import Switch from "./switch";
+import { Switch } from "./switch";
 
 /** Defines a module that is always on, and why. */
 interface IAlwaysOn {

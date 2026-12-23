@@ -2,7 +2,7 @@ import { act, createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { mount } from "@common/testing";
 
-import Constellation from "../src/components/constellation";
+import { Constellation } from "../src/components/constellation";
 import { IComposedModule } from "../src/services/composition";
 import { asWritten } from "./main";
 

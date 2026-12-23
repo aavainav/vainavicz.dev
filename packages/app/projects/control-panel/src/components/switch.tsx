@@ -17,11 +17,11 @@ function toOptionClass(isSet: boolean): string {
 }
 
 /** A module's switch, drawn as the theme toggle is: On and Off side by side, the one set filled. */
-export default function Switch({ isOn, name, onToggle }: ISwitchProps): React.JSX.Element {
+export const Switch = ({ isOn, name, onToggle }: ISwitchProps): React.JSX.Element => {
     return (
         <button id={`control-panel-preview__switch-${name}`} type="button" className="control-panel__switch" role="switch" aria-checked={isOn} aria-label={name} disabled={!onToggle} onClick={onToggle}>
             <span className={toOptionClass(isOn)}>On</span>
             <span className={toOptionClass(!isOn)}>Off</span>
         </button>
     );
-}
+};

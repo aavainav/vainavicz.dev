@@ -15,7 +15,7 @@ function toClock(at: number): string {
 }
 
 /** The panel's Events tab: each event logged, newest first, with when it was raised, the service that raised it, its name, and what it carried in words; or, before any, a line saying so. */
-export default function EventsLog({ entries }: IEventsLogProps): React.JSX.Element {
+export const EventsLog = ({ entries }: IEventsLogProps): React.JSX.Element => {
     if (entries.length === 0) {
         return <p id="workbench-panel__no-events" className="panel__hint">Nothing logged yet: each event a module registers shows here as its service raises it.</p>;
     }
@@ -42,4 +42,4 @@ export default function EventsLog({ entries }: IEventsLogProps): React.JSX.Eleme
             </tbody>
         </table>
     );
-}
+};

@@ -15,7 +15,7 @@ function toSignal(controlPanel: IControlPanelService): string {
 }
 
 /** The status bar along the bottom of the shell: the site's signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, then Events), and the copyright. */
-export default function StatusBar(): React.JSX.Element {
+export const StatusBar = (): React.JSX.Element => {
     const controlPanel = useService<IControlPanelService>(IControlPanelService);
     const panelService = useService<IPanelService>(IPanelService);
     const statusService = useService<IStatusService>(IStatusService);
@@ -53,4 +53,4 @@ export default function StatusBar(): React.JSX.Element {
             </span>
         </footer>
     );
-}
+};

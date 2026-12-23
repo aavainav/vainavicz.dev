@@ -1,34 +1,6 @@
 import React from "react";
 
-/** The chart's column of steps: its left edge, its width and its centre, in the drawing's units. */
-const column = { center: 224, left: 44, width: 360 };
-
-/** Defines a step of the load, as a box in the chart. */
-interface IStepProps {
-    /** What the sample does at the step, under its title. */
-    readonly note: string;
-    /** The step's number, when it is one of a module's three methods. */
-    readonly number?: number;
-    /** What the step does. */
-    readonly title: string;
-    /** Where the box's top edge sits. */
-    readonly y: number;
-}
-
-/** A step: a box, with an arrow down to what comes next. */
-function Step({ note, number, title, y }: IStepProps): React.JSX.Element {
-    return (
-        <>
-            <rect className="workflow__shape" x={column.left} y={y} width={column.width} height={60} />
-            <text className="workflow__title" x={column.center} y={y + 24}>
-                {number !== undefined && <tspan className="workflow__number">{number} </tspan>}
-                {title}
-            </text>
-            <text className="workflow__note" x={column.center} y={y + 45}>{note}</text>
-            <path className="workflow__link" d={`M${column.center} ${y + 60} V${y + 88}`} markerEnd="url(#shrub-core-arrow)" />
-        </>
-    );
-}
+import { WorkflowStep } from "./workflow-step";
 
 /** What @shrub/core draws beside its file: a flowchart of how ModuleLoader.load runs the sample's modules, and who wrote shrub. */
 export default function Preview(): React.JSX.Element {
@@ -47,10 +19,10 @@ export default function Preview(): React.JSX.Element {
                 <path className="workflow__link" d="M224 52 V80" markerEnd="url(#shrub-core-arrow)" />
 
                 {/* the first two steps run on every module, in order, before the third begins */}
-                <Step note="workbench, workspace, project-shrub-core" title="discover: dependencies first" y={80} />
-                <Step note="the workspace offers IWorkspaceConfiguration" number={1} title="initialize, every module" y={168} />
-                <Step note="the workspace registers IProjectService" number={2} title="configureServices, every module" y={256} />
-                <Step note="workbench, then workspace, then project-shrub-core" number={3} title="configure the next module" y={344} />
+                <WorkflowStep note="workbench, workspace, project-shrub-core" title="discover: dependencies first" y={80} />
+                <WorkflowStep note="the workspace offers IWorkspaceConfiguration" number={1} title="initialize, every module" y={168} />
+                <WorkflowStep note="the workspace registers IProjectService" number={2} title="configureServices, every module" y={256} />
+                <WorkflowStep note="workbench, then workspace, then project-shrub-core" number={3} title="configure the next module" y={344} />
 
                 {/* a module awaiting next() lets the modules after it configure first */}
                 <polygon className="workflow__shape workflow__shape--decision" points="224,432 344,482 224,532 104,482" />

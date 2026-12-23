@@ -16,7 +16,7 @@ function toTabClass(open: boolean): string {
 }
 
 /** The editor's tab strip: overview.md, then a tab for each project opened, each closing with its ×. */
-export default function Tabs({ projectId }: ITabsProps): React.JSX.Element {
+export const Tabs = ({ projectId }: ITabsProps): React.JSX.Element => {
     const tabService = useService<ITabService>(ITabService);
     const navigate = useNavigate();
     const [projects, setProjects] = useState(() => tabService.projects);
@@ -53,4 +53,4 @@ export default function Tabs({ projectId }: ITabsProps): React.JSX.Element {
             ))}
         </div>
     );
-}
+};

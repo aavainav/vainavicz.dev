@@ -7,10 +7,10 @@ export interface IChangeFirstProps {
 }
 
 /** Drawn just before the component under test, it makes a change as its effect runs: after that component's first draw and before its effects listen, as the open page's effects run before the dock's. Draws nothing. */
-export default function ChangeFirst({ change }: IChangeFirstProps): null {
+export const ChangeFirst = ({ change }: IChangeFirstProps): null => {
     useEffect(() => {
         change();
     }, [change]);
 
     return null;
-}
+};

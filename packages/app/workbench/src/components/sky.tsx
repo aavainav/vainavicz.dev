@@ -4,7 +4,7 @@ import { useService } from "@common/react";
 import { ISkyService, IThemeService } from "../services";
 
 /** Deep space's sky behind the shell: a canvas across the window, drawn again as the window resizes or the theme changes. */
-export default function Sky(): React.JSX.Element {
+export const Sky = (): React.JSX.Element => {
     const skyService = useService<ISkyService>(ISkyService);
     const themeService = useService<IThemeService>(IThemeService);
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -33,4 +33,4 @@ export default function Sky(): React.JSX.Element {
     }, [skyService, themeService]);
 
     return <canvas id="workbench-sky" ref={canvas} className="workbench__sky" aria-hidden="true" />;
-}
+};

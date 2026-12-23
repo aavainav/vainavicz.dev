@@ -88,7 +88,7 @@ function toNameClass(isCreated: boolean): string {
 }
 
 /** The panel's Services tab as a graph: a column per level, from the services that take nothing to those furthest from them, each service a dot (filled in the purple once created, hollow until then) and its name, and a dashed line from each to the end of the name of each it takes. Drawn at its own size; the panel scrolls round it. */
-export default function ServicesGraph({ entries }: IServicesGraphProps): React.JSX.Element {
+export const ServicesGraph = ({ entries }: IServicesGraphProps): React.JSX.Element => {
     const graphService = useService<IServiceGraphService>(IServiceGraphService);
     const columns = graphService.layOut(entries);
     const xs = toColumnXs(columns);
@@ -117,4 +117,4 @@ export default function ServicesGraph({ entries }: IServicesGraphProps): React.J
             ))}
         </svg>
     );
-}
+};

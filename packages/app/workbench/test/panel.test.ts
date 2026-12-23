@@ -5,9 +5,9 @@ import { EventEmitter } from "@common/event-emitter";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import Panel from "../src/components/panel";
+import { Panel } from "../src/components/panel";
 import { IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, EventService, PanelService, ServiceCatalogService, ServiceGraphService, StorageService } from "../src/services";
-import ChangeFirst from "./change-first";
+import { ChangeFirst } from "./change-first";
 
 /** An event service logging the event given, as a module registers one, its detail what the event carried. */
 function createEventService(changed: EventEmitter<string>): EventService {

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi, Mock } from "vitest";
 
 import { mount } from "@common/testing";
 
-import CodeInput from "../src/components/code-input";
+import { CodeInput } from "../src/components/code-input";
 
 /** Defines a drawn code box: the box, and the `onChange` it was given. */
 interface IDrawnInput {

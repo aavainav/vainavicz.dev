@@ -203,8 +203,11 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 
 ## React components
 
-- One component per file: `export default function Name({ ... }: INameProps): React.JSX.Element`, with its props
-  interface declared above it.
+- One component per file, with its props interface declared above it. A top-level component that is lazily loaded
+  (a route's page, a project's preview) is the file's default export, so the lazy load takes `module.default`:
+  `export default function Name({ ... }: INameProps): React.JSX.Element { ... }`. Every other component is a child: a
+  named export, imported by name (`import { Orbits } from "./orbits";`), written
+  `export const Name = ({ ... }: INameProps): React.JSX.Element => { ... };`.
 - In the body: services first (`useService`), then state, refs and derived values, then effects, then the JSX.
 - A component gets its services through `useService` and never constructs one.
 - A subscription is made in an effect and removed in its cleanup. Read the current value again right after

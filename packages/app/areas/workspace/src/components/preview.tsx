@@ -12,7 +12,7 @@ export interface IPreviewProps {
 }
 
 /** What the project draws: its component, loaded the first time it shows, drawn with the file as the visitor has it. */
-export default function Preview({ load, source }: IPreviewProps): React.JSX.Element {
+export const Preview = ({ load, source }: IPreviewProps): React.JSX.Element => {
     // made once per preview: a lazy component made on every render would load, and mount, over again
     const Drawn = useMemo(() => lazy(load), [load]);
 
@@ -21,4 +21,4 @@ export default function Preview({ load, source }: IPreviewProps): React.JSX.Elem
             <Drawn source={source} />
         </Suspense>
     );
-}
+};

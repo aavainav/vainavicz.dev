@@ -2,7 +2,7 @@ import React from "react";
 import { useService } from "@common/react";
 
 import { IHighlightService } from "../services";
-import CodeInput from "./code-input";
+import { CodeInput } from "./code-input";
 
 /** Defines the code view's props. */
 export interface ICodeProps {
@@ -16,7 +16,7 @@ export interface ICodeProps {
 }
 
 /** Code, coloured, one numbered line at a time; given `onChange`, the visitor can edit it, in a box laid over the colours. */
-export default function Code({ label, onChange, source }: ICodeProps): React.JSX.Element {
+export const Code = ({ label, onChange, source }: ICodeProps): React.JSX.Element => {
     const lines = useService<IHighlightService>(IHighlightService).highlight(source);
 
     return (
@@ -35,4 +35,4 @@ export default function Code({ label, onChange, source }: ICodeProps): React.JSX
             {onChange && <CodeInput label={label} onChange={onChange} source={source} />}
         </div>
     );
-}
+};

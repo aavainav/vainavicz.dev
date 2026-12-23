@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { mount } from "@common/testing";
 
-import EventsLog from "../src/components/events-log";
+import { EventsLog } from "../src/components/events-log";
 import { IEventEntry } from "../src/services";
 
 /** Two minutes and eleven seconds past two this afternoon, by the clock the test runs on, so the log shows `14:02:11` in any timezone. */

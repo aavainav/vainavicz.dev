@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
 
 import { IServiceCatalogService, ServicesView } from "../services";
-import ServicesGraph from "./services-graph";
-import ServicesTable from "./services-table";
+import { ServicesGraph } from "./services-graph";
+import { ServicesTable } from "./services-table";
 
 /** Defines the Services tab's props. */
 export interface IServicesTabProps {
@@ -15,7 +15,7 @@ export interface IServicesTabProps {
 const interval = 1000;
 
 /** The panel's Services tab: the services registered with shrub, as a table or a graph, read again each second while drawn, so a service created as the visitor goes about the site is marked created; or, if the catalog can't be read, a line saying so. */
-export default function ServicesTab({ view }: IServicesTabProps): React.JSX.Element {
+export const ServicesTab = ({ view }: IServicesTabProps): React.JSX.Element => {
     const catalog = useService<IServiceCatalogService>(IServiceCatalogService);
     const [entries, setEntries] = useState(() => catalog.getEntries());
 
@@ -33,4 +33,4 @@ export default function ServicesTab({ view }: IServicesTabProps): React.JSX.Elem
     ) : (
         <ServicesGraph entries={entries} />
     );
-}
+};

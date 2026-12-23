@@ -52,7 +52,7 @@ function toFacts(module: IComposedModule, modules: ReadonlyArray<IComposedModule
 }
 
 /** What the chosen star's package does, under the chart's caption: its name and package, a description, and the facts; until one is chosen, how to choose one. Both are the one section, which React keeps, so a screen reader hears each choice in its live region. */
-export default function ModuleDetails({ module, modules, onClose }: IModuleDetailsProps): React.JSX.Element {
+export const ModuleDetails = ({ module, modules, onClose }: IModuleDetailsProps): React.JSX.Element => {
     const projectService = useService<IProjectService>(IProjectService);
     if (!module) {
         return (
@@ -82,4 +82,4 @@ export default function ModuleDetails({ module, modules, onClose }: IModuleDetai
             </dl>
         </section>
     );
-}
+};

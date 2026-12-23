@@ -4,9 +4,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import ThemeToggle from "../src/components/theme-toggle";
+import { ThemeToggle } from "../src/components/theme-toggle";
 import { IThemeService, StorageService, ThemeService } from "../src/services";
-import ChangeFirst from "./change-first";
+import { ChangeFirst } from "./change-first";
 
 describe("ThemeToggle", () => {
     afterEach(() => {

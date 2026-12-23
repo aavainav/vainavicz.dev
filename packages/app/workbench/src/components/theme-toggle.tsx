@@ -9,7 +9,7 @@ function toOptionClass(on: boolean): string {
 }
 
 /** The header's switch between the light and dark themes, showing which one is on. */
-export default function ThemeToggle(): React.JSX.Element {
+export const ThemeToggle = (): React.JSX.Element => {
     const themeService = useService<IThemeService>(IThemeService);
     const [theme, setTheme] = useState<Theme>(themeService.theme);
 
@@ -28,4 +28,4 @@ export default function ThemeToggle(): React.JSX.Element {
             <span className={toOptionClass(theme === "dark")}>Dark</span>
         </button>
     );
-}
+};

@@ -4,7 +4,7 @@ import { NotFound } from "@app/workbench";
 import { useService } from "@common/react";
 
 import { IProjectService } from "../services";
-import Editor from "./editor";
+import { Editor } from "./editor";
 
 /** The route at `/project/:id`: the project open in the editor, or not found when no project has the id. */
 export default function Project(): React.JSX.Element {

@@ -4,8 +4,8 @@ import { IStatusService } from "@app/workbench";
 import { useService } from "@common/react";
 
 import { IProjectService } from "../services";
-import Orbits from "./orbits";
-import Tabs from "./tabs";
+import { Orbits } from "./orbits";
+import { Tabs } from "./tabs";
 
 /** The workspace's front page, `overview.md`: the orbits of the site's modules, who built the site, and the manifest of its projects. */
 export default function Overview(): React.JSX.Element {

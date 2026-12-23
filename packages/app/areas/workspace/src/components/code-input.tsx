@@ -31,7 +31,7 @@ function toIndent(input: HTMLTextAreaElement): string {
 }
 
 /** The box the visitor edits code in, laid over its colours with its own text see-through. Tab indents, Enter keeps the line's indent, and Escape then Tab leaves the box. */
-export default function CodeInput({ label, onChange, source }: ICodeInputProps): React.JSX.Element {
+export const CodeInput = ({ label, onChange, source }: ICodeInputProps): React.JSX.Element => {
     // a box where Tab indents needs another way out for a keyboard: Escape, then Tab
     const escaped = useRef(false);
 
@@ -52,4 +52,4 @@ export default function CodeInput({ label, onChange, source }: ICodeInputProps):
     };
 
     return <textarea id="workspace-code__input" className="code__input" aria-label={label} autoCapitalize="off" onChange={event => onChange(event.target.value)} onKeyDown={onKeyDown} spellCheck={false} value={source} />;
-}
+};

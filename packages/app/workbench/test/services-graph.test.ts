@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import ServicesGraph from "../src/components/services-graph";
+import { ServicesGraph } from "../src/components/services-graph";
 import { ICatalogEntry, IServiceGraphService, ServiceGraphService } from "../src/services";
 
 /** An entry for a singleton service, created unless said otherwise, taking the keys given. */

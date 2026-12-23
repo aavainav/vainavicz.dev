@@ -59,7 +59,7 @@ function toMoons(projects: IProject[]): IMoon[] {
 }
 
 /** The overview's drawing: the workbench a sun, the workspace a planet on its orbit, and each project a moon on a ring of its own round the workspace, named down a column. */
-export default function Orbits({ projects }: IOrbitsProps): React.JSX.Element {
+export const Orbits = ({ projects }: IOrbitsProps): React.JSX.Element => {
     const moons = toMoons(projects);
 
     return (
@@ -82,4 +82,4 @@ export default function Orbits({ projects }: IOrbitsProps): React.JSX.Element {
             <text className="overview__label" x="50" y="154">Workbench</text>
         </svg>
     );
-}
+};

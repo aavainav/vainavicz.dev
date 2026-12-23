@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import ServicesTab from "../src/components/services-tab";
+import { ServicesTab } from "../src/components/services-tab";
 import { IPanelService, IServiceCatalogService, IServiceGraphService, IStatusService, IStorageService, PanelService, ServiceCatalogService, ServiceGraphService, ServicesView, StatusService, StorageService } from "../src/services";
 
 /** A collection holding, after @shrub/core's own services, the catalog, the graph's layout, storage, the status bar's service and the panel's, which takes storage. */

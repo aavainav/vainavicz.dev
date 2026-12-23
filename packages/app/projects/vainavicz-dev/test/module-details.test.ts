@@ -5,7 +5,7 @@ import { IProjectService, ProjectService } from "@areas/workspace";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import ModuleDetails from "../src/components/module-details";
+import { ModuleDetails } from "../src/components/module-details";
 import { descriptions } from "../src/descriptions";
 import { IComposedModule } from "../src/services/composition";
 import { asWritten } from "./main";

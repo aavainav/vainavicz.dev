@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useService } from "@common/react";
 
 import { IEventService, IPanelService, IServiceCatalogService } from "../services";
-import EventsLog from "./events-log";
-import ServicesTab from "./services-tab";
+import { EventsLog } from "./events-log";
+import { ServicesTab } from "./services-tab";
 
 /** One of the switch's views: filled while it is the one on show, as the theme's switch shows its setting. */
 function toOptionClass(isOn: boolean): string {
@@ -16,7 +16,7 @@ function toTabClass(isOpen: boolean): string {
 }
 
 /** The panel along the bottom of the shell, over the status bar, which opens it: a strip of tabs, Services with how many services there are and Events with how many events are logged; at its end the open tab's tools (the Services tab's switch between its table and its graph, and the graph's legend) and × to close it; under it, what the open tab shows. Hidden while closed. */
-export default function Panel(): React.JSX.Element {
+export const Panel = (): React.JSX.Element => {
     const catalog = useService<IServiceCatalogService>(IServiceCatalogService);
     const eventService = useService<IEventService>(IEventService);
     const panelService = useService<IPanelService>(IPanelService);
@@ -72,4 +72,4 @@ export default function Panel(): React.JSX.Element {
             {tab === "events" && <div id="workbench-panel__events" className="panel__body" role="tabpanel" aria-labelledby="workbench-panel__tab-events"><EventsLog entries={entries} /></div>}
         </section>
     );
-}
+};

@@ -3,10 +3,10 @@ import { Link, NavLink, Outlet } from "react-router";
 import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
-import Panel from "./panel";
-import Sky from "./sky";
-import StatusBar from "./status-bar";
-import ThemeToggle from "./theme-toggle";
+import { Panel } from "./panel";
+import { Sky } from "./sky";
+import { StatusBar } from "./status-bar";
+import { ThemeToggle } from "./theme-toggle";
 
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";

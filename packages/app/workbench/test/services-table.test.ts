@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { mount } from "@common/testing";
 
-import ServicesTable from "../src/components/services-table";
+import { ServicesTable } from "../src/components/services-table";
 import { ICatalogEntry } from "../src/services";
 
 /** Three services as the catalog lists them: one created, one created that takes it, and one not created that takes two. */

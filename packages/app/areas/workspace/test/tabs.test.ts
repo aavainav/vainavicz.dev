@@ -6,10 +6,10 @@ import { StorageService } from "@app/workbench";
 import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
 
-import Tabs from "../src/components/tabs";
+import { Tabs } from "../src/components/tabs";
 import { IProject } from "../src/models/project";
 import { ITabService, ProjectService, TabService } from "../src/services";
-import ChangeFirst from "./change-first";
+import { ChangeFirst } from "./change-first";
 import { drawWorkspace } from "./draw-workspace";
 
 /** A project with an empty file, named after its id. */

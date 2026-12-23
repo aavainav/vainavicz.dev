@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi, MockInstance } from "vitest";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import Sky from "../src/components/sky";
+import { Sky } from "../src/components/sky";
 import { ISkyService, IThemeService, SkyService, StorageService, ThemeService } from "../src/services";
 
 /** Defines the sky drawn for a test: its drawing, watched rather than done, since jsdom has no canvas to draw on, and the theme it follows. */

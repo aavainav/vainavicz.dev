@@ -24,6 +24,7 @@ package's name in kebab case everywhere (`@shrub/core` is `shrub-core`).
 | `src/module.ts` | `ShrubCoreProjectModule`, `name: "project-shrub-core"`. Registers the project in `configure`. |
 | `src/source.ts` | The text of `shrub-core/main.ts`, as a template string: how this site uses shrub, trimmed from the workspace's own module. A `WorkspaceModule` offers `IWorkspaceConfiguration` (`initialize`), registers `IProjectService` (`configureServices`) and lists the projects after `await next()` (`configure`); a `ShrubCoreProjectModule` depending on it registers itself; `ModuleLoader.load` starts them. A sample, not a file that runs: `./services` and `./workbench` stand in for the site's own. |
 | `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `shrub-core-preview` chunk: a flowchart of the sample's `ModuleLoader.load`, and the credit. |
+| `src/components/workflow-step.tsx` | `WorkflowStep`: one of the chart's steps, a box with an arrow down, drawn with the marker the chart defines. |
 
 ## The chart
 
@@ -33,9 +34,9 @@ then `configureServices` on every module, then works through `configure` one mod
 iterator (`next()` runs the rest of that iterator):
 
 - **Terminals** (rounded): the call, `ModuleLoader.load([ShrubCoreProjectModule])`, and what it answers.
-- **Steps** (boxes, drawn by `Step`, each with an arrow down): `discover: dependencies first`, `1 initialize, every
-  module`, `2 configureServices, every module`, `3 configure the next module`, each with what the sample does there
-  under its title.
+- **Steps** (boxes, drawn by `WorkflowStep`, each with an arrow down): `discover: dependencies first`, `1 initialize,
+  every module`, `2 configureServices, every module`, `3 configure the next module`, each with what the sample does
+  there under its title.
 - **Decisions** (diamonds): `awaits next()?`, whose yes goes to a box saying the rest configure first (the workspace
   waiting while the project registers), and `modules left?`, whose yes loops back to step 3 and whose no ends the load.
 

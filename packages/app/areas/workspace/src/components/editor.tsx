@@ -4,9 +4,9 @@ import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
 import { IDraftService, ITabService } from "../services";
-import Code from "./code";
-import Preview from "./preview";
-import Tabs from "./tabs";
+import { Code } from "./code";
+import { Preview } from "./preview";
+import { Tabs } from "./tabs";
 
 /** Defines the editor's props. */
 export interface IEditorProps {
@@ -15,7 +15,7 @@ export interface IEditorProps {
 }
 
 /** A project open in the editor: under the tab strip, its file on the left (editable, if it says so) and what it draws on the right. */
-export default function Editor({ project }: IEditorProps): React.JSX.Element {
+export const Editor = ({ project }: IEditorProps): React.JSX.Element => {
     const draftService = useService<IDraftService>(IDraftService);
     const statusService = useService<IStatusService>(IStatusService);
     const tabService = useService<ITabService>(ITabService);
@@ -64,4 +64,4 @@ export default function Editor({ project }: IEditorProps): React.JSX.Element {
             </div>
         </section>
     );
-}
+};

@@ -25,7 +25,10 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | `src/services/composition.ts` | `ICompositionService` / `CompositionService`: reads what a version of `main.tsx` puts together. See *The composition*. |
 | `src/source.ts` | The text of `vainavicz-dev/main.tsx`, as a template string: this site's own entry, `packages/web/src/main.tsx`, word for word. A change to that file is copied here by hand (`source.test.ts` fails until it is). |
 | `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `vainavicz-dev-preview` chunk: under a bar saying what it shows, the file read as the visitor edits it, then its chart and a caption. See *The chart*. |
-| `src/components/constellation.tsx` | `Constellation`: the chart of a composition, a star per module, each a button that chooses it. See *The chart*. |
+| `src/components/constellation.tsx` | `Constellation`: the chart of a composition, a star per module, each a button that chooses it. Lays the stars out (`toStars`), and draws the marks, the lines, the stars and the legend. See *The chart*. |
+| `src/components/constellation-star.tsx` | `ConstellationStar`: a module's star, drawn by its kind, with its name; the button that chooses it. Also `IStar`, a star laid out, and `StarKind`. |
+| `src/components/constellation-body.tsx` | `ConstellationBody`: a module's dot in a faint ring, filled when `main.tsx` lists it. A body's star draws one, and so does the legend. |
+| `src/components/constellation-legend.tsx` | `ConstellationLegend`: what the marks mean, along the chart's foot, at the `y` the chart gives it. |
 | `src/components/module-details.tsx` | `ModuleDetails`: what the chosen star's package does, under the caption. See *The details*. |
 | `src/descriptions.ts` | `descriptions`: the package each module `main.tsx` loads as written comes from, and what it does, written for a visitor, by the module's name. Exactly those modules (`descriptions.test.ts`). |
 
@@ -97,7 +100,7 @@ classes, so it matches atom.forms' preview:
 - **Registration marks** every 80 units, left out wherever they would sit on a star or a last-column name, and a
   legend along the foot: listed, loaded for another module, needs.
 - **The caption** counts what `main.tsx` lists and what loads, in the singular for one, and says whether the site is
-  styled: `main.tsx lists 6 bootstrappers · 10 modules load · styled by @common/ui/theme/_main.scss`.
+  styled: `main.tsx lists 7 bootstrappers · 11 modules load · styled by @common/ui/theme/_main.scss`.
 - **Each star is a button** (`role="button"`, in the tab order) that chooses it: a click, or Enter or Space. Choosing
   the chosen star again lets it go. The chosen star is pressed (`aria-pressed`), ringed in the keyword colour, and its
   lines lit in it: to what it needs, and from what needs it. A circle round each star, filled but unseen, makes a
@@ -118,7 +121,7 @@ module's name, so it stays chosen as the file changes, for as long as its module
   main.tsx, not one of the site's packages.`
 - **The facts**: `Listed as`, the bootstrapper's export name, for a module `main.tsx` lists (`a bootstrapper written
   in main.tsx` for one it writes); `Needs`, always (`nothing` for none); `Needed by`, when anything is: the module's
-  name for one, else a count, in projects when each is one (`5 projects`); and `Opens`, a link to the page of the
+  name for one, else a count, in projects when each is one (`6 projects`); and `Opens`, a link to the page of the
   project a `project-<id>` module registers, when the workspace's `IProjectService` has it, so a module a visitor
   writes has none.
 

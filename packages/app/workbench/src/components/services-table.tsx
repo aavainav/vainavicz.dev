@@ -14,7 +14,7 @@ function toRowClass(isCreated: boolean): string {
 }
 
 /** The panel's Services tab as a table: each service registered with shrub, in the order registered (module by module), with how long it lives, the services its constructor takes, and whether it has been created; a created service's ● in the purple. */
-export default function ServicesTable({ entries }: IServicesTableProps): React.JSX.Element {
+export const ServicesTable = ({ entries }: IServicesTableProps): React.JSX.Element => {
     return (
         <table className="panel__table">
             <thead>
@@ -37,4 +37,4 @@ export default function ServicesTable({ entries }: IServicesTableProps): React.J
             </tbody>
         </table>
     );
-}
+};

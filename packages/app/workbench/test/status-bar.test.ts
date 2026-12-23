@@ -5,9 +5,9 @@ import { IControlPanelService, ControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
-import StatusBar from "../src/components/status-bar";
+import { StatusBar } from "../src/components/status-bar";
 import { IPanelService, IStatusService, PanelService, StatusService, StorageService } from "../src/services";
-import ChangeFirst from "./change-first";
+import { ChangeFirst } from "./change-first";
 
 /** The modules the site's bootstrappers ask about, in main.tsx's order. */
 const names = ["project-atom-forms", "project-atom-workbench", "project-shrub-core", "project-vainavicz-dev"];

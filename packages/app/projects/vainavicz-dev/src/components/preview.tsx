@@ -5,8 +5,8 @@ import { useService } from "@common/react";
 import { stylesheet } from "../modules";
 import { IComposition, ICompositionService } from "../services/composition";
 import { source as written } from "../source";
-import Constellation from "./constellation";
-import ModuleDetails from "./module-details";
+import { Constellation } from "./constellation";
+import { ModuleDetails } from "./module-details";
 
 /** Defines a reading of the file: what it puts together, and the file as it was read. */
 interface IReading {

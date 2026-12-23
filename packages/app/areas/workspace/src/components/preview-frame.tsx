@@ -61,7 +61,7 @@ function toStatus(source: string, shown: IFrame, pending: IFrame | undefined, pr
 }
 
 /** A preview page built elsewhere, framed and kept in the site's theme, running the file as the visitor has it: the page as built while the file is as written, else, once typing pauses, their edit, run in a fresh frame of the page as a sandbox that takes the shown frame's place once it has run. The audit records a frame sends go on to the record service. */
-export default function PreviewFrame({ address, source, title, written }: IPreviewFrameProps): React.JSX.Element {
+export const PreviewFrame = ({ address, source, title, written }: IPreviewFrameProps): React.JSX.Element => {
     const compileService = useService<ICompileService>(ICompileService);
     const recordService = useService<IRecordService>(IRecordService);
     const themeService = useService<IThemeService>(IThemeService);
@@ -171,4 +171,4 @@ export default function PreviewFrame({ address, source, title, written }: IPrevi
             </div>
         </div>
     );
-}
+};
