@@ -11,6 +11,7 @@ export const asWritten: IComposedModule[] = [
     { dependencies: ["workspace"], isListed: true, listedAs: "AtomFormsProjectBootstrapper", name: "project-atom-forms" },
     { dependencies: ["workspace"], isListed: true, listedAs: "AtomWorkbenchProjectBootstrapper", name: "project-atom-workbench" },
     { dependencies: ["workspace"], isListed: true, listedAs: "ControlPanelProjectBootstrapper", name: "project-control-panel" },
+    { dependencies: ["workspace"], isListed: true, listedAs: "RecordsBotProjectBootstrapper", name: "project-records-bot" },
     { dependencies: ["workspace"], isListed: true, listedAs: "ShrubCoreProjectBootstrapper", name: "project-shrub-core" },
     { dependencies: ["workspace"], isListed: true, listedAs: "VainaviczDevProjectBootstrapper", name: "project-vainavicz-dev" }
 ];

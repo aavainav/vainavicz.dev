@@ -3,6 +3,7 @@ import * as workspace from "@areas/workspace";
 import * as atomForms from "@projects/atom-forms";
 import * as atomWorkbench from "@projects/atom-workbench";
 import * as controlPanel from "@projects/control-panel";
+import * as recordsBot from "@projects/records-bot";
 import * as shrubCore from "@projects/shrub-core";
 
 import * as vainaviczDev from "./index";
@@ -18,6 +19,7 @@ export const modules: Readonly<Record<string, object>> = {
     "@projects/atom-forms": atomForms,
     "@projects/atom-workbench": atomWorkbench,
     "@projects/control-panel": controlPanel,
+    "@projects/records-bot": recordsBot,
     "@projects/shrub-core": shrubCore,
     "@projects/vainavicz-dev": vainaviczDev
 };

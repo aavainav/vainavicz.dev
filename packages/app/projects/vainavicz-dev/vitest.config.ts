@@ -13,6 +13,7 @@ const packageSources: Readonly<Record<string, string>> = {
     "@projects/atom-forms": "../atom-forms/src/index.ts",
     "@projects/atom-workbench": "../atom-workbench/src/index.ts",
     "@projects/control-panel": "../control-panel/src/index.ts",
+    "@projects/records-bot": "../records-bot/src/index.ts",
     "@projects/shrub-core": "../shrub-core/src/index.ts"
 };
 

@@ -1,10 +1,22 @@
 import React, { useEffect, useState } from "react";
+import { IControlPanelService } from "@app/control-panel";
 import { useService } from "@common/react";
 
 import { IStatusService } from "../services";
 
+/** What the signal says: every module loaded, or, once one is switched off, how many of those that can be switched this page loaded. */
+function toSignal(controlPanel: IControlPanelService): string {
+    const loaded = controlPanel.names.filter(name => !controlPanel.off.includes(name)).length;
+    if (loaded === controlPanel.names.length) {
+        return "All modules loaded";
+    }
+
+    return `${loaded} ${loaded === 1 ? "module" : "modules"} loaded`;
+}
+
 /** The status bar along the bottom of the shell: the site's signal, what the open page says about itself, and the copyright. */
 export default function StatusBar(): React.JSX.Element {
+    const controlPanel = useService<IControlPanelService>(IControlPanelService);
     const statusService = useService<IStatusService>(IStatusService);
     const [entries, setEntries] = useState(() => statusService.entries);
 
@@ -18,7 +30,7 @@ export default function StatusBar(): React.JSX.Element {
     return (
         <footer id="workbench-status" className="status-bar">
             <span className="status-bar__entries">
-                <span className="status-bar__signal"><span aria-hidden="true">●</span> All modules loaded</span>
+                <span className="status-bar__signal"><span aria-hidden="true">●</span> {toSignal(controlPanel)}</span>
                 {entries.map((entry, index) => <span key={index} className="status-bar__entry">{entry}</span>)}
             </span>
             <span className="status-bar__copyright">© {new Date().getFullYear()} Adam</span>

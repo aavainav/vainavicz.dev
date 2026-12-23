@@ -5,11 +5,11 @@ vainavicz.dev, this site, as a project the workspace opens: one shrub module tha
 `/project/vainavicz-dev` shows (`vainavicz-dev/main.tsx`), and what it draws beside it.
 
 Module dependencies: `WorkspaceModule`. Package dependencies: `@app/control-panel` (the control panel the
-composition's bootstrappers ask), `@app/workbench`, `@areas/workspace`,
-`@projects/atom-forms`, `@projects/atom-workbench`, `@projects/control-panel`, `@projects/shrub-core` (the packages `main.tsx` imports, which
-the composition runs it against, and whose `IProjectService` the details find a project's page in), `@common/react`
-(for `useService`), `@shrub/core`, `react-router` (the details' link to a project); `@common/testing` for the
-tests. Its styles are `@common/ui`'s `_constellation.scss`.
+composition's bootstrappers ask), `@app/workbench`, `@areas/workspace`, `@projects/atom-forms`,
+`@projects/atom-workbench`, `@projects/control-panel`, `@projects/records-bot`, `@projects/shrub-core` (the packages
+`main.tsx` imports, which the composition runs it against, and whose `IProjectService` the details find a project's
+page in), `@common/react` (for `useService`), `@shrub/core`, `react-router` (the details' link to a project);
+`@common/testing` for the tests. Its styles are `@common/ui`'s `_constellation.scss`.
 
 Built from [`@projects/atom-forms`](../atom-forms/CLAUDE.md), the template for a project, and named the same way: the
 project's own name everywhere (package, `id`, module, and the folder of the file it shows).
@@ -82,7 +82,7 @@ classes, so it matches atom.forms' preview:
 
 - **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
   column past the furthest of the modules it needs, so as written `control-panel`, `react` and `react-router`, then the workbench,
-  then the workspace, then the five projects. Columns are at most 109 units apart, closer when that leaves the last
+  then the workspace, then the six projects. Columns are at most 109 units apart, closer when that leaves the last
   column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300 at
   most, each nudged across in turn (0, 12, 6, -10) so the chart reads as stars, not a grid.
 - **Three kinds of star**: the workbench, which always loads, is the bright star (the accent, with a core); a module
@@ -128,7 +128,7 @@ module's name, so it stays chosen as the file changes, for as long as its module
 the shared packages' source through the vitest aliases, as atom-forms' does.
 
 - `composition-service.test.ts`, with the real `CompileService` (sucrase), a real `ControlPanelService` and the
-  packages: `main.tsx` as written (the workspace and the five projects listed, the workbench, the control panel,
+  packages: `main.tsx` as written (the workspace and the six projects listed, the workbench, the control panel,
   `react` and `react-router` loaded for them, dependencies first, styled); a project the control panel has switched
   off left out; each project's bootstrapper asking the control panel by its module's own name, but the control panel's
   own project's, which never asks; a project's
@@ -138,7 +138,7 @@ the shared packages' source through the vitest aliases, as atom-forms' does.
   the site doesn't have; and a file that throws.
 - `constellation.test.ts`, the chart of a composition given: a star per module, in its column; the kinds of star; the
   workspace dashed when not listed; a line per module needed, between the stars; names beside the last column's stars
-  and under the rest; a column spread about the middle, with four stars and with three; each star a button, named for
+  and under the rest; a column spread about the middle, with six stars and with five; each star a button, named for
   a screen reader, and what only the eye needs hidden; choosing a star by click, Enter and Space, and letting go of
   the chosen one; and the chosen star ringed and pressed, with its lines lit.
 - `descriptions.test.ts`: `descriptions` covers exactly the modules `main.tsx` loads as written, and names, for each

@@ -10,7 +10,7 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 | `packages/app/control-panel` | `@app/control-panel`: the site's control panel, which of the modules `main.tsx` lists are switched on, kept in the visitor's browser; the workbench loads it first, and every project's bootstrapper asks it. |
 | `packages/app/workbench` | `@app/workbench`: the shell every area plugs into, with the routes and the explorer. |
 | `packages/app/areas/*` | The site's areas, each a shrub module the workbench loads: `workspace`, the IDE the projects open in. |
-| `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`, `control-panel` (a demo of switching the site's own modules on and off), and `shrub-core`, the dependency the site is built on (Jeremy Vainavicz's, not this site's author's). |
+| `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`, `control-panel` (a demo of switching the site's own modules on and off), `records-bot` (a demo of a bot posting what happens to a report, from atom.forms' audit records, to a pretend chat channel), and `shrub-core`, the dependency the site is built on (Jeremy Vainavicz's, not this site's author's). |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules; `public/previews/`, the projects' preview pages. |

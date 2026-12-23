@@ -46,7 +46,7 @@ describe("ModuleDetails", () => {
         expect(container.querySelector(".constellation__details-name")?.textContent).toBe("workspace");
         expect(container.querySelector(".constellation__details-package")?.textContent).toBe("@areas/workspace");
         expect(container.querySelector(".constellation__details-text")?.textContent).toBe(descriptions["workspace"].text);
-        expect(readFacts(container)).toEqual([["Listed as", "WorkspaceBootstrapper"], ["Needs", "workbench"], ["Needed by", "5 projects"]]);
+        expect(readFacts(container)).toEqual([["Listed as", "WorkspaceBootstrapper"], ["Needs", "workbench"], ["Needed by", "6 projects"]]);
     });
 
     it("says react needs nothing and names the one module that needs it, with no bootstrapper, as main.tsx doesn't list it", () => {

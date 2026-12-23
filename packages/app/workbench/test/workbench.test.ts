@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { ControlPanelService, IControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, fake, mount, waitFor } from "@common/testing";
 
@@ -17,6 +18,7 @@ async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<
     const themeService = new ThemeService(new StorageService());
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
+        registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, new ControlPanelService());
         registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));
         registration.registerInstance<IStatusService, StatusService>(IStatusService, new StatusService());
         registration.registerInstance<IThemeService, ThemeService>(IThemeService, themeService);

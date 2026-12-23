@@ -1,19 +1,32 @@
 import { act, createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
+import { ControlPanelService, IControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import StatusBar from "../src/components/status-bar";
 import { IStatusService, StatusService } from "../src/services";
 
-/** Draws the status bar over the status service given. */
-function drawStatusBar(statusService: StatusService): HTMLElement {
+/** The modules the site's bootstrappers ask about, in main.tsx's order. */
+const names = ["project-atom-forms", "project-atom-workbench", "project-shrub-core", "project-vainavicz-dev"];
+
+/** Draws the status bar over the status service given, on a page that loaded with the modules given switched off, asked about every module that can be switched, as the bootstrappers ask. */
+function drawStatusBar(statusService: StatusService, ...off: string[]): HTMLElement {
+    localStorage.setItem("control-panel", JSON.stringify(off));
+    const controlPanel = new ControlPanelService();
+    names.forEach(name => controlPanel.ifOn(name, name));
     const services = createServices(registration => {
+        registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, controlPanel);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
     });
 
     return mount(createElement(ServicesContext.Provider, { value: services }, createElement(StatusBar))).container;
+}
+
+/** What the signal says. */
+function readSignal(container: HTMLElement): string | null | undefined {
+    return container.querySelector(".status-bar__signal")?.textContent;
 }
 
 /** The entries the bar shows, left to right. */
@@ -22,12 +35,23 @@ function toEntries(container: HTMLElement): (string | null)[] {
 }
 
 describe("StatusBar", () => {
+    afterEach(() => localStorage.clear());
+
     it("shows the site's signal and the copyright, and no entries until a page sets them", () => {
         const container = drawStatusBar(new StatusService());
 
-        expect(container.querySelector(".status-bar__signal")?.textContent).toBe("● All modules loaded");
+        expect(readSignal(container)).toBe("● All modules loaded");
         expect(container.querySelector(".status-bar__copyright")?.textContent).toBe(`© ${new Date().getFullYear()} Adam`);
         expect(toEntries(container)).toEqual([]);
+    });
+
+    it("says how many modules this page loaded, once one is switched off", () => {
+        expect(readSignal(drawStatusBar(new StatusService(), "project-atom-forms"))).toBe("● 3 modules loaded");
+        expect(readSignal(drawStatusBar(new StatusService(), "project-atom-forms", "project-atom-workbench", "project-shrub-core"))).toBe("● 1 module loaded");
+    });
+
+    it("passes over a name kept that no bootstrapper asks about", () => {
+        expect(readSignal(drawStatusBar(new StatusService(), "project-gone"))).toBe("● All modules loaded");
     });
 
     it("shows the entries a page set before it was drawn", () => {

@@ -12,7 +12,7 @@ describe("CompositionService", () => {
 
     afterEach(() => localStorage.clear());
 
-    it("reads main.tsx as written: the workspace and the five projects listed, the workbench and what it needs loaded for them, dependencies first, and styled", async () => {
+    it("reads main.tsx as written: the workspace and the six projects listed, the workbench and what it needs loaded for them, dependencies first, and styled", async () => {
         expect(await compositionService.compose(source)).toEqual({ isStarted: true, isStyled: true, modules: asWritten });
     });
 
@@ -79,7 +79,7 @@ describe("CompositionService", () => {
 
     it("refuses an import the site doesn't have, naming what main.tsx can import", async () => {
         const withLodash = edit(["import \"@common/ui/theme/_main.scss\";", "import \"@common/ui/theme/_main.scss\";\nimport \"lodash\";"]);
-        await expect(compositionService.compose(withLodash)).rejects.toThrow("main.tsx can import @app/workbench, @areas/workspace, @common/ui/theme/_main.scss, @projects/atom-forms, @projects/atom-workbench, @projects/control-panel, @projects/shrub-core, @projects/vainavicz-dev; not lodash.");
+        await expect(compositionService.compose(withLodash)).rejects.toThrow("main.tsx can import @app/workbench, @areas/workspace, @common/ui/theme/_main.scss, @projects/atom-forms, @projects/atom-workbench, @projects/control-panel, @projects/records-bot, @projects/shrub-core, @projects/vainavicz-dev; not lodash.");
     });
 
     it("rejects with what the file throws", async () => {

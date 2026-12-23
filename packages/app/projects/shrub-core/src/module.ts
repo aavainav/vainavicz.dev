@@ -13,7 +13,7 @@ export class ShrubCoreProjectModule implements IModule {
             file: { name: "shrub-core/main.ts", source },
             id: "shrub-core",
             kind: "dep",
-            order: 5,
+            order: 6,
             preview: () => import("./components/preview"),
             title: "@shrub/core"
         });

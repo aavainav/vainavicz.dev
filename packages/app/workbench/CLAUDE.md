@@ -51,8 +51,12 @@ own.
 ## Status bar
 
 - `StatusBar` runs along the bottom of the shell, under the explorer and the editor: deep space's signal
-  (`● All modules loaded`), then what the open page says about itself, and `© <year> Adam` at the far end. It sticks
-  to the bottom of the window as the page scrolls, so it has the page's background.
+  (`● All modules loaded`, or, once one is switched off, how many of those that can be switched the page loaded:
+  `● 4 modules loaded`), then what the open page says about itself, and `© <year> Adam` at the far end. It sticks to
+  the bottom of the window as the page scrolls, so it has the page's background.
+- **The signal counts from the control panel** (`@app/control-panel`): the modules of its `names` not among those this
+  page loaded `off`; a name kept that no bootstrapper asks about any more changes nothing. The switches only change as
+  the page loads, so it reads them once rather than following them.
 - **The page in the editor says what it is through `IStatusService`**, which any area can use: it sets its entries
   as it is drawn and clears them (`setEntries([])`) as it goes, in an effect, so moving between pages clears the old
   one's before the new one sets its own. A page that sets nothing (not-found) leaves only the signal.
@@ -118,12 +122,14 @@ aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-ser
 registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
 real router service; `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and
 their links, not-found, the status bar after the editor, and the header's link to GitHub, opening in a new tab; `status-service.test.ts` covers starting empty and
-setting entries; `status-bar.test.ts` draws the bar over a real status service: the signal and copyright, entries set
-before it was drawn, and entries following the service; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
+setting entries; `status-bar.test.ts` draws the bar over a real status service and a real control panel asked about
+the four projects that can be switched: the signal and copyright, the modules loaded counted once one is switched off,
+a name kept that no bootstrapper asks about passed over, entries set before it was drawn, and entries following the
+service; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
 a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real
 storage service; `theme-toggle.test.ts` clicks the switch; `sky-service.test.ts` checks the canvas is sized to its box
 at the pixel ratio, and left clear in light; `sky.test.ts` draws the sky over a real sky service whose `draw` is
 watched: drawn once mounted, again on a theme change and on a resize, and not after it is gone. jsdom has no canvas,
-so the sky's drawing itself is checked in a browser. The storage, theme and sky tests clear the storage they use
-(and `data-theme`) after each test.
+so the sky's drawing itself is checked in a browser. The status bar, storage, theme and sky tests clear the storage
+they use (and `data-theme`) after each test.

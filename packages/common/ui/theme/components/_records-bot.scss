@@ -1,0 +1,81 @@
+@use "../variables" as v;
+
+// the records bot's preview: the channel it posts to, under a bar with what it has heard, over atom.forms' page,
+// whose records it hears
+
+.records-bot {
+    border-bottom: v.$line-width solid var(--ui-line);
+}
+
+.records-bot__author {
+    color: var(--ui-ink);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+// the channel's bar: its name, then what the bot has heard, which a narrow screen puts under the name
+.records-bot__bar {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+// what the payload line is
+.records-bot__label {
+    color: var(--ui-muted);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    margin-right: 12px;
+    text-transform: uppercase;
+}
+
+.records-bot__lede {
+    color: var(--ui-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 560px;
+    padding: 16px 24px 8px;
+}
+
+// a message: who posted it and when, then what it says
+.records-bot__message {
+    align-items: baseline;
+    column-gap: 8px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 8px 0;
+}
+
+// the messages, oldest first: a long channel scrolls, kept at its newest
+.records-bot__messages {
+    list-style: none;
+    margin: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 0 24px;
+}
+
+// the latest message as a real bot would send it
+.records-bot__payload {
+    border-top: v.$line-width solid var(--ui-line);
+    font-family: v.$font-mono;
+    font-size: 12px;
+    margin: 0;
+    overflow-wrap: anywhere;
+    padding: 12px 24px;
+}
+
+.records-bot__text {
+    color: var(--ui-ink);
+    font-size: 14px;
+    grid-column: 1 / -1;
+    line-height: 1.5;
+    margin: 2px 0 0;
+}
+
+.records-bot__time {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 11px;
+}

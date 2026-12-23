@@ -62,8 +62,8 @@ describe("Preview", () => {
         expect(container.querySelector(".workspace__hint")?.textContent).toBe("Reading main.tsx…");
 
         await waitForStatus(container, "As written");
-        expect(readStars(container)).toHaveLength(10);
-        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 6 bootstrappers · 10 modules load · styled by @common/ui/theme/_main.scss");
+        expect(readStars(container)).toHaveLength(11);
+        expect(container.querySelector("figcaption")?.textContent).toBe("main.tsx lists 7 bootstrappers · 11 modules load · styled by @common/ui/theme/_main.scss");
     });
 
     it("counts one bootstrapper in the singular, and says when the site goes unstyled", async () => {
@@ -71,6 +71,7 @@ describe("Preview", () => {
             ["        AtomFormsProjectBootstrapper,\n", ""],
             ["        AtomWorkbenchProjectBootstrapper,\n", ""],
             ["        ControlPanelProjectBootstrapper,\n", ""],
+            ["        RecordsBotProjectBootstrapper,\n", ""],
             ["        ShrubCoreProjectBootstrapper,\n", ""],
             ["        VainaviczDevProjectBootstrapper\n", ""],
             ["import \"@common/ui/theme/_main.scss\";\n", ""]
@@ -122,12 +123,12 @@ describe("Preview", () => {
         redraw(edit(["import \"@common/ui/theme/_main.scss\";", "import \"@common/ui/theme/_main.scss\";\nimport \"lodash\";"]));
         await waitForStatus(container, "Error");
         expect(container.querySelector("#vainavicz-dev-preview__problem")?.textContent).toMatch(/; not lodash\.$/);
-        expect(readStars(container)).toHaveLength(10);
+        expect(readStars(container)).toHaveLength(11);
 
         redraw(withoutAtomForms);
         await waitForStatus(container, "Your edit");
         expect(container.querySelector("#vainavicz-dev-preview__problem")?.textContent).toBe("");
-        expect(readStars(container)).toHaveLength(9);
+        expect(readStars(container)).toHaveLength(10);
     });
 
     it("keeps a star chosen through an edit while its module loads, and lets go of it once an edit takes the module out", async () => {

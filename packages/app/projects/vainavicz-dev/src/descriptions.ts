@@ -24,6 +24,10 @@ export const descriptions: Readonly<Record<string, IModuleDescription>> = {
         package: "@projects/control-panel",
         text: "control-panel, a demo of switching the site's own modules on and off without deploying new code: the workbench's bootstrapper, which asks the control panel before anything loads, beside its switches."
     },
+    "project-records-bot": {
+        package: "@projects/records-bot",
+        text: "records-bot, a demo of a bot posting what happens to a report to a chat channel, from its audit records and never a field's value: the rules it posts by, beside the channel and atom.forms' page, whose records it hears."
+    },
     "project-shrub-core": {
         package: "@projects/shrub-core",
         text: "Jeremy Vainavicz's @shrub/core, the module loader and DI container this site is built on: a sample of how the site uses it, beside a flowchart of how it loads modules."

@@ -31,7 +31,8 @@ key in local storage itself.
   control panel; every bootstrapper is called with it; then the workbench and the areas load, with that instance
   registered first (`ModuleLoader.configureServices(...)`). `WorkbenchModule` depends on `ControlPanelModule`, whose
   `tryRegister` then registers nothing, so **the instance the bootstrappers asked is the one the site's services
-  answer**: it is the one that knows `names`, which the control panel's page lists.
+  answer**, as it is the one that knows `names`: the control panel's page lists them, and the workbench's status bar
+  counts those loaded.
 - **A bootstrapper becomes switchable by asking**:
   `controlPanel => controlPanel.ifOn("project-<name>", () => import("./module").then(...))`, with its module's own
   `name`. The projects' bootstrappers ask; the workspace's doesn't, so it can't be switched off, as every project
