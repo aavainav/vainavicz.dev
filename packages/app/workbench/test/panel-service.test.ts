@@ -35,6 +35,14 @@ describe("PanelService", () => {
         expect(panelService.tab).toBeUndefined();
     });
 
+    it("moves to a tab whose toggle is pressed while another is open, rather than closing", () => {
+        const panelService = new PanelService(new StorageService());
+        panelService.open("services");
+
+        panelService.toggle("events");
+        expect(panelService.tab).toBe("events");
+    });
+
     it("keeps the tab open for the session, and keeps nothing once it closes", () => {
         const storageService = new StorageService();
         const panelService = new PanelService(storageService);

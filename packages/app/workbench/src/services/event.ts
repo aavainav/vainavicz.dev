@@ -9,6 +9,8 @@ export interface IEventEntry {
     readonly at: number;
     /** What it carried, in words, as the module that registered it puts it: `dark`, `2 records`. */
     readonly detail: string;
+    /** Which event it is, counting from 1 for the first logged since the page loaded; it stays with the event as the oldest go. */
+    readonly id: number;
     /** The event's own name: `theme-changed`. */
     readonly name: string;
     /** The key of the service that raised it: `workbench-theme-service`. */
@@ -41,6 +43,7 @@ function toDetail<TArgs>(describe: (args: TArgs) => string, args: TArgs): string
 /** Logs the events the modules register, the last 200, oldest first. It listens from the site's start, so it is each event's first listener, and a listener that throws would stop the ones after it: so `describe` is guarded. */
 @Singleton
 export class EventService implements IEventService {
+    private count = 0;
     private current: ReadonlyArray<IEventEntry> = [];
     private readonly logged = new EventEmitter<IEventEntry>("event-logged");
 
@@ -48,10 +51,12 @@ export class EventService implements IEventService {
     get onLogged(): IEvent<IEventEntry> { return this.logged.event; }
 
     listen<TArgs>(service: string, event: IEvent<TArgs>, describe: (args: TArgs) => string): void {
-        event(args => this.log({ at: Date.now(), detail: toDetail<TArgs>(describe, args), name: event.name, service }));
+        event(args => this.log(event.name, service, toDetail<TArgs>(describe, args)));
     }
 
-    private log(entry: IEventEntry): void {
+    private log(name: string, service: string, detail: string): void {
+        this.count += 1;
+        const entry: IEventEntry = { at: Date.now(), detail, id: this.count, name, service };
         this.current = [...this.current, entry].slice(-kept);
         void this.logged.emit(entry);
     }

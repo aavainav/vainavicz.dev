@@ -39,6 +39,11 @@
     color: var(--ui-code-string);
 }
 
+// an event's name, in the colour the code view gives a name called
+.panel__cell--event {
+    color: var(--ui-code-function);
+}
+
 .panel__cell--muted {
     color: var(--ui-muted);
 }

@@ -8,7 +8,7 @@ import { createServices, fake, mount, waitFor } from "@common/testing";
 
 import NotFound from "../src/components/not-found";
 import Workbench from "../src/components/workbench";
-import { AreaService, IAreaService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
+import { AreaService, EventService, IAreaService, IEventService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
 
 /** Draws the workbench at `path` holding the areas given, with not-found as its catch-all, as the module registers it. */
 async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<HTMLElement> {
@@ -19,6 +19,7 @@ async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
         registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, new ControlPanelService());
+        registration.register<IEventService, EventService>(IEventService, EventService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService(new StorageService()));
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));

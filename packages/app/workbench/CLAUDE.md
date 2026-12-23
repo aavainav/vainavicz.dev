@@ -21,7 +21,7 @@ own.
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
 | `IEventService` / `EventService` / `IEventEntry` | Logs the events the modules register: `entries`, the last 200, oldest first; `onLogged`, raised with each as it is logged; and `listen(service, event, describe)`. See *Events*. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
-| `IPanelService` / `PanelService` / `PanelTab` / `ServicesView` | Holds which of the panel's tabs is open (`"services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change; and how the Services tab shows the services (`"graph" \| "table"`): `view`, `setView(view)`, and `onViewChanged`. See *Panel*. |
+| `IPanelService` / `PanelService` / `PanelTab` / `ServicesView` | Holds which of the panel's tabs is open (`"events" \| "services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change; and how the Services tab shows the services (`"graph" \| "table"`): `view`, `setView(view)`, and `onViewChanged`. See *Panel*. |
 | `IServiceCatalogService` / `ServiceCatalogService`, `ICatalogEntry`, `Lifetime` | Lists the site's services as shrub registered them, for the bottom panel: `getEntries()`, each with its `key`, its `lifetime`, the keys of the services its constructor takes (`dependencies`), and whether shrub has created it (`isCreated`). See *Service catalog*. |
 | `IServiceGraphService` / `ServiceGraphService` | Lays the catalog's entries out for the Services tab's graph: `layOut(entries)` answers them in columns, by level. See *Panel*. |
 | `ISkyService` / `SkyService` | Draws deep space's sky on a canvas: `draw(canvas)`. |
@@ -56,8 +56,8 @@ own.
 
 - `StatusBar` runs along the bottom of the shell, under the explorer and the editor: deep space's signal
   (`● All modules loaded`, or, once one is switched off, how many of those that can be switched the page loaded:
-  `● 4 modules loaded`), then what the open page says about itself, and at the far end the panel's toggle
-  (`▴ Services`, `▾ Services` while open) and `© <year> Adam`. It is the last of the dock (see *Panel*), which sticks
+  `● 4 modules loaded`), then what the open page says about itself, and at the far end the panel's toggles, one per
+  tab (`▴ Services` and `▴ Events`, each `▾` while its tab is open), and `© <year> Adam`. It is the last of the dock (see *Panel*), which sticks
   to the bottom of the window as the page scrolls, so it has the page's background.
 - **The signal counts from the control panel** (`@app/control-panel`): the modules of its `names` not among those this
   page loaded `off`; a name kept that no bootstrapper asks about any more changes nothing. The switches only change as
@@ -72,11 +72,12 @@ own.
 
 - **The shell's last row is a dock**, `workbench__dock`, holding `Panel` over `StatusBar`. The dock sticks to the
   bottom of the window, so an open panel stays in view as the page scrolls.
-- **The panel is closed until the visitor opens it**, from the status bar's toggle, which opens the Services tab or
-  closes the panel if that tab is open; its `aria-expanded` says which. `IPanelService` holds the tab open, and the
-  panel, the toggle and anything else follow its `onChanged`.
-- Open, it is a strip of tabs, for now only Services, with how many services there are; at the strip's far end the
-  open tab's tools and × to close it; under the strip, the open tab's body, scrolling within the panel, which is 320px
+- **The panel is closed until the visitor opens it**, from one of the status bar's toggles, one per tab: each opens its
+  tab, moves the panel to it from the other, or closes the panel if its tab is open; its `aria-expanded` says whether
+  its tab is open. `IPanelService` holds the tab open, and the panel, the toggles and anything else follow its
+  `onChanged`.
+- Open, it is a strip of tabs, Services with how many services there are and Events with how many events are logged;
+  at the strip's far end the open tab's tools (the Events tab has none) and × to close it; under the strip, the open tab's body, scrolling within the panel, which is 320px
   tall (45% of the window on a short one). Closed, it is `hidden`.
 - **The Services tab shows the service catalog** (see *Service catalog*) as a table or as a graph, picked by the
   switch among its tools (`Table`, `Graph`, the view on show filled with the accent and `aria-pressed`). `ServicesTab`
@@ -107,9 +108,17 @@ own.
   graph is drawn at its own size and the panel's body scrolls round it, across on a phone. Names are outlined in the
   background's colour, so a line that skipped a level would stop short of the names it passed. For a screen reader it
   is one image, named for what it shows; the table lists the same.
+- **The Events tab shows the event log** (see *Events*), newest first, so what the visitor just did is at the top:
+  each event's time by the visitor's clock (`14:02:11`, a `<time>` of the moment), the service's key, the event's
+  name, in the code view's colour for a name called, and what it carried in words; before any, a line saying so,
+  `workbench-panel__no-events`. Opening the tab is itself an event, so its first row is the visitor's own click.
+- **The panel holds the log's entries**, as its tab counts them: it follows `onLogged`, and reads them again once it
+  listens, so it never misses one logged in between. `EventsLog` only draws them, keyed by each entry's `id`, which
+  stays with it as newer ones arrive above it.
 - **The tab open, and the view, are kept for the session**, under the session keys `panel` and `panel-view`, so a
   reload (the control panel's Publish) leaves the panel as it was, and a new visit starts closed, on the table.
-  Closing removes `panel`; a kept value that isn't a tab, or a view, is passed over.
+  Closing removes `panel`; a kept value that isn't a tab, or a view, is passed over. The log isn't kept: a reload
+  starts it afresh.
 
 ## Service catalog
 
@@ -143,11 +152,14 @@ own.
   (`records-received`, `2 records`) and tabs (`tabs-changed`, the projects' ids, or `overview.md alone`); and the
   records bot's activity (`records-bot-changed`, `heard 2 · posted 1`).
 - **`EventService` keeps the last 200**, oldest first, each an `IEventEntry`: when it was raised (`at`), what it carried
-  in words (`detail`), the event's own name (`name`, as its `EventEmitter` was named) and the service's key
-  (`service`). They are kept in memory only, so a reload starts the log afresh. Nothing draws the log yet.
-- **A `describe` that throws is logged as `(not described)`**: the log listens from the site's start, so it is each
-  event's first listener, and `@common/event-emitter` skips every listener after one that throws synchronously. The
-  guard keeps the log from ever stopping what it logs.
+  in words (`detail`), which it is (`id`, counting from 1 since the page loaded), the event's own name (`name`, as its
+  `EventEmitter` was named) and the service's key (`service`). They are kept in memory only, so a reload starts the
+  log afresh. The panel's Events tab draws them (see *Panel*).
+- **The log is each registered event's first listener**, so it hears a cause before anything that listens to it
+  raises an effect. That holds only while a module registers an event before anything else of the site listens to it:
+  the workspace registers `onReceived` before `await next()`, ahead of the records bot (its `CLAUDE.md`).
+- **A `describe` that throws is logged as `(not described)`**: `@common/event-emitter` skips every listener after one
+  that throws synchronously, and the log is first. The guard keeps the log from ever stopping what it logs.
 
 ## Storage
 
@@ -199,9 +211,11 @@ own.
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-sky`, `workbench-header`, `workbench-header__brand`,
 `workbench-header__github`, `workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
 `workbench-editor`, `workbench-dock`, `workbench-panel`, `workbench-panel__tab-services`, `workbench-panel__services`,
+`workbench-panel__tab-events`, `workbench-panel__events`, `workbench-panel__no-events`,
 `workbench-panel__view-table`, `workbench-panel__view-graph`, `workbench-panel__close`, `workbench-panel__unread`,
 `workbench-panel__graph`, `workbench-panel__links` (its lines and their ends), `workbench-panel__service-<key>` (a
-service's dot and name), `workbench-status`, `workbench-status__services` (the panel's toggle),
+service's dot and name), `workbench-status`, `workbench-status__services` and `workbench-status__events` (the panel's
+toggles),
 `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
 classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
 
@@ -210,9 +224,11 @@ classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the shared packages' source through the vitest
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
 registration and duplicate names over a `fake` navigation service; `event-service.test.ts` logs events of its own:
-nothing until one is raised, each as it is raised (when, its detail, its name and its service's key), several
-services' oldest first, each raised as it is logged, the last 200 kept, and a `describe` that throws logged as not
-described without stopping the event's other listeners; `navigation-service.test.ts` registers routes on a
+nothing until one is raised, each as it is raised (when, its detail, its number, its name and its service's key),
+several services' oldest first, each raised as it is logged, the last 200 kept with their numbers, and a `describe`
+that throws logged as not described without stopping the event's other listeners; `events-log.test.ts` draws the
+log of entries given: its headings, its rows newest first with their times padded (built from local dates, so any
+timezone reads the same), each time's moment, and the line before any event; `navigation-service.test.ts` registers routes on a
 real router service; `service-catalog-service.test.ts` reads a real `ServiceMap` holding services of its own: every
 service listed in the order registered, @shrub/core's own first, with its lifetime; the services each constructor
 takes, in the order it takes them; which have been created, an instance at once and the rest as each is first asked for;
@@ -221,11 +237,13 @@ injectable); `service-graph-service.test.ts` lays out entries of its own: levels
 takes, and one past the furthest of two it takes), a column ordered so lines don't cross, those nothing takes last in
 the first column with equals in the order registered, a key not listed counted as nothing, a loop and a service
 taking itself laid out, and nothing for none; `panel-service.test.ts` covers starting closed, opening, closing and
-toggling, each change raised once, the tab kept for the session and removed on closing, a kept value that isn't a
+toggling (a tab's toggle while the other is open moving to it), each change raised once, the tab kept for the session and removed on closing, a kept value that isn't a
 tab passed over, and the view: the table until set, each change raised once, kept for the session, and a kept value
-that isn't a view passed over; `panel.test.ts` draws the panel over a real panel service, a real catalog and a real
-graph service: hidden while closed, the Services tab selected with its count once opened, the switch moving between
-the table and the graph with the legend (its ● marked for the purple) shown only with the graph, and × closing it;
+that isn't a view passed over; `panel.test.ts` draws the panel over a real panel service, a real event service, a real
+catalog and a real graph service: hidden while closed, the Services tab selected with its count once opened, the
+Events tab selected with its count and its rows newest first, the log followed as events are logged (counted while
+the Services tab is open), the switch moving between the table and the graph with the legend (its ● marked for the
+purple) shown only with the graph, and × closing it;
 `services-tab.test.ts` draws the tab over a real catalog of a few services, on fake timers: the table or the graph as
 asked, a service created since marked created a second later, and the line in place of either view when the catalog
 can't be read; `services-table.test.ts` draws the table of entries given: its headings and rows exactly, the row of a
@@ -239,7 +257,8 @@ and the header's link to GitHub, opening in a new tab; `status-service.test.ts` 
 setting entries; `status-bar.test.ts` draws the bar over a real status service, a real panel service and a real
 control panel asked about the four projects that can be switched: the signal and copyright, the modules loaded
 counted once one is switched off, a name kept that no bootstrapper asks about passed over, entries set before it was
-drawn, entries following the service, and the toggle opening and closing the panel's Services tab;
+drawn, entries following the service, the Services toggle opening and closing its tab, and the Events toggle
+opening its tab, the two moving the panel between them;
 `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that
 fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting theme (stored,
 a stored value that isn't a theme, else the system's), drawing, storing and `onChanged`, each test over one real

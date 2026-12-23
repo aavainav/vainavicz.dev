@@ -14,7 +14,7 @@ describe("EventService", () => {
         expect(eventService.entries).toEqual([]);
     });
 
-    it("logs an event as it is raised: when, what it carried in words, its name and its service's key", async () => {
+    it("logs an event as it is raised: when, what it carried in words, which it is, its name and its service's key", async () => {
         vi.useFakeTimers({ now: 2000 });
         const eventService = new EventService();
         const changed = new EventEmitter<number>("test-changed");
@@ -22,7 +22,7 @@ describe("EventService", () => {
 
         await changed.emit(3);
 
-        expect(eventService.entries).toEqual([{ at: 2000, detail: "3 things", name: "test-changed", service: "test-service" }]);
+        expect(eventService.entries).toEqual([{ at: 2000, detail: "3 things", id: 1, name: "test-changed", service: "test-service" }]);
     });
 
     it("logs the events of every service it listens to, oldest first", async () => {
@@ -56,7 +56,7 @@ describe("EventService", () => {
         expect(logged.mock.calls.map(([entry]) => entry.detail)).toEqual(["first", "second"]);
     });
 
-    it("keeps the last 200 events, the oldest going as one more is logged", async () => {
+    it("keeps the last 200 events, the oldest going as one more is logged, each keeping its number", async () => {
         const eventService = new EventService();
         const changed = new EventEmitter<number>("test-changed");
         eventService.listen<number>("test-service", changed.event, count => `${count}`);
@@ -66,8 +66,8 @@ describe("EventService", () => {
         }
 
         expect(eventService.entries).toHaveLength(200);
-        expect(eventService.entries[0].detail).toBe("2");
-        expect(eventService.entries[199].detail).toBe("201");
+        expect([eventService.entries[0].detail, eventService.entries[0].id]).toEqual(["2", 2]);
+        expect([eventService.entries[199].detail, eventService.entries[199].id]).toEqual(["201", 201]);
     });
 
     it("logs an event it can't put in words as not described, and stops none of the event's other listeners", async () => {

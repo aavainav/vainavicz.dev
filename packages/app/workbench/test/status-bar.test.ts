@@ -72,6 +72,25 @@ describe("StatusBar", () => {
         expect(toggle.getAttribute("aria-expanded")).toBe("false");
     });
 
+    it("opens the panel's Events tab from its own toggle, and moves between the tabs from theirs", () => {
+        const container = drawStatusBar(new StatusService());
+        const events = container.querySelector<HTMLButtonElement>("#workbench-status__events")!;
+        const services = container.querySelector<HTMLButtonElement>("#workbench-status__services")!;
+        const readExpanded = (): (string | null)[] => [services.getAttribute("aria-expanded"), events.getAttribute("aria-expanded")];
+        expect(events.textContent).toBe("▴ Events");
+
+        act(() => events.click());
+        expect(readExpanded()).toEqual(["false", "true"]);
+        expect(events.textContent).toBe("▾ Events");
+
+        act(() => services.click());
+        expect(readExpanded()).toEqual(["true", "false"]);
+        expect(events.textContent).toBe("▴ Events");
+
+        act(() => services.click());
+        expect(readExpanded()).toEqual(["false", "false"]);
+    });
+
     it("shows the entries a page set before it was drawn", () => {
         const statusService = new StatusService();
         statusService.setEntries(["overview.md", "Markdown"]);

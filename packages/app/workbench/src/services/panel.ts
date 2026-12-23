@@ -7,12 +7,12 @@ import { IStorageService } from "./storage";
 export const IPanelService = createService<IPanelService>("workbench-panel-service");
 
 /** The panel's tabs, as a schema to check what storage hands back. */
-const panelTabSchema = zod.enum(["services"]);
+const panelTabSchema = zod.enum(["events", "services"]);
 
 /** How the Services tab shows the services, as a schema to check what storage hands back. */
 const servicesViewSchema = zod.enum(["graph", "table"]);
 
-/** A tab of the panel along the bottom of the shell: for now, Services. */
+/** A tab of the panel along the bottom of the shell: Events or Services. */
 export type PanelTab = zod.infer<typeof panelTabSchema>;
 
 /** How the panel's Services tab shows the services: as a table or as a graph. */

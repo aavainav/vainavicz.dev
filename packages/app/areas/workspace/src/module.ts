@@ -33,10 +33,16 @@ export class WorkspaceModule implements IModule {
     }
 
     async configure({ config, next, services }: IModuleConfigurator): Promise<void> {
+        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
+
+        // registered before the projects configure, so the log hears each batch of records ahead of the records bot,
+        // which listens from the moment it is made, and a cause is logged before its effect
+        workbench.registerEvent<IRecordService, ReadonlyArray<unknown>>(IRecordService, recordService => recordService.onReceived, records => records.length === 1 ? "1 record" : `${records.length} records`);
+        workbench.registerEvent<ITabService, IProject[]>(ITabService, tabService => tabService.onChanged, projects => projects.length === 0 ? "overview.md alone" : projects.map(project => project.id).join(", "));
+
         // every project registers here, so the manifest can list them all
         await next();
 
-        const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
         workbench.registerArea({
             name: "workspace",
             menu: {
@@ -57,8 +63,5 @@ export class WorkspaceModule implements IModule {
                 title: "Manifest"
             }
         });
-
-        workbench.registerEvent<IRecordService, ReadonlyArray<unknown>>(IRecordService, recordService => recordService.onReceived, records => records.length === 1 ? "1 record" : `${records.length} records`);
-        workbench.registerEvent<ITabService, IProject[]>(ITabService, tabService => tabService.onChanged, projects => projects.length === 0 ? "overview.md alone" : projects.map(project => project.id).join(", "));
     }
 }

@@ -14,7 +14,7 @@ function toSignal(controlPanel: IControlPanelService): string {
     return `${loaded} ${loaded === 1 ? "module" : "modules"} loaded`;
 }
 
-/** The status bar along the bottom of the shell: the site's signal, what the open page says about itself, the toggle that opens the panel's Services tab, and the copyright. */
+/** The status bar along the bottom of the shell: the site's signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, then Events), and the copyright. */
 export default function StatusBar(): React.JSX.Element {
     const controlPanel = useService<IControlPanelService>(IControlPanelService);
     const panelService = useService<IPanelService>(IPanelService);
@@ -43,6 +43,9 @@ export default function StatusBar(): React.JSX.Element {
             <span className="status-bar__end">
                 <button id="workbench-status__services" type="button" className="status-bar__toggle" aria-controls="workbench-panel" aria-expanded={tab === "services"} onClick={() => panelService.toggle("services")}>
                     <span aria-hidden="true">{tab === "services" ? "▾" : "▴"}</span> Services
+                </button>
+                <button id="workbench-status__events" type="button" className="status-bar__toggle" aria-controls="workbench-panel" aria-expanded={tab === "events"} onClick={() => panelService.toggle("events")}>
+                    <span aria-hidden="true">{tab === "events" ? "▾" : "▴"}</span> Events
                 </button>
                 <span className="status-bar__copyright">© {new Date().getFullYear()} Adam</span>
             </span>

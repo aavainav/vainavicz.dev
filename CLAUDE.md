@@ -31,22 +31,5 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 
 ## Conventions
 
-Code follows atom.forms' style:
-
-- 4-space indents and double quotes.
-- Interfaces are `I`-prefixed, each member documented with `/** */` (never `//` on a member): `readonly` properties,
-  then a blank line and the methods as function properties (`setTheme: (theme: Theme) => void;`). Any member whose
-  type is a function is a method, loaders and callbacks included (`preview: () => Promise<IPreviewModule>;`,
-  `onSelect: (tab: PanelTab) => void;`).
-- An object type in a signature gets an interface of its own (`Promise<IPreviewModule>`), not an inline `{ ... }`.
-- Members are alphabetical within a group: properties, then public methods; private and protected last.
-- Behaviour lives in DI-registered services (`createService` plus `@Singleton`/`@Transient`), never in module-scope
-  state.
-- Objects are not mutated: a change builds a new one.
-- Broadcasts go through `@common/event-emitter`, not React context.
-- Values read from outside the code (storage, later the API) are checked with a zod schema.
-- Generic calls name their type argument: `useService<IFooService>(IFooService)`.
-- Components are `export default function X(): React.JSX.Element`.
-- Tests live in each package's `test/` folder and run on vitest with `@common/testing`.
-- Styles are SCSS in `@common/ui`, by BEM class; element ids are for tests.
-- New dependencies are kept to a minimum. Every package has a `CLAUDE.md`.
+Code follows atom.forms' style, written out in [CODING-STANDARDS.md](CODING-STANDARDS.md). Read it before writing
+code here.
