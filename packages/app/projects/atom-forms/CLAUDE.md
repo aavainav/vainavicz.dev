@@ -62,7 +62,8 @@ every project's entry file can be `main.tsx` and still tell its tab apart from t
 2. Rename the module class, its `name` (`project-<name>`), the name its bootstrapper asks the control panel about
    (`controlPanel.ifOn("project-<name>", ...)`, the module's `name` exactly) and the bootstrapper export in
    `src/index.ts`.
-3. Give the project its own `id`, `title`, `kind` (`"app"`, `"dep"`, `"lib"` or `"site"`), `order`, file
+3. Give the project its own `id`, `title`, `kind` (`"app"`, `"demo"`, `"dep"`, `"lib"` or `"site"`), `note` (what it
+   does, in a sentence, for the overview's manifest), `order`, file
    (`<name>/main.tsx`: how its app is set up to run) and preview. A preview built elsewhere is added to
    `scripts/previews.mjs`, which copies it to `public/previews/<name>/` and writes its `main.tsx` to the project's
    `source.ts`.

@@ -14,6 +14,8 @@ export interface IProject {
     readonly id: string;
     /** What the project is, as the overview's manifest names it. */
     readonly kind: ProjectKind;
+    /** What the project does, in a sentence, as the manifest says it under its title. */
+    readonly note: string;
     /** Where the project sits in the manifest; lower comes first. */
     readonly order?: number;
     /** The project's name, as the manifest lists it. */

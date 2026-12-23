@@ -13,6 +13,7 @@ export class AtomWorkbenchProjectModule implements IModule {
             file: { name: "atom-workbench/main.tsx", source },
             id: "atom-workbench",
             kind: "app",
+            note: "The back-office app this site's shell is modelled on, where an agency manages its users, ticket numbers and reports.",
             order: 2,
             preview: () => import("./components/preview"),
             title: "atom.workbench"

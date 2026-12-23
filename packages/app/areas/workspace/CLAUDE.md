@@ -18,7 +18,7 @@ styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`, `_code.scss`), n
 | `WorkspaceBootstrapper` | The lazy module import the web app's `main.tsx` lists. It never asks the control panel (`@app/control-panel`), so the workspace can't be switched off: every project needs it. |
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
 | `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
-| `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
+| `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `note` (what it does, in a sentence, under its title in the manifest), `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
 | `ProjectKind` | What a project is: `"app" \| "demo" \| "dep" \| "lib" \| "site"`, `"demo"` being a demo of something the site does (the control panel, the records bot), and `"dep"` a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
 | `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`), `source`, and whether it is `editable`, set when the project's preview runs what the visitor writes. |
 | `IPreviewModule` | What `preview()` answers: a module whose `default` is the component the preview draws, as `import("./components/preview")` gives it. |
@@ -48,7 +48,9 @@ The other services and components are the workspace's own and are not exported.
   `records-received` that caused it.
 - **`Overview` is the site's front page**: the tab strip, then the orbits, who built the site, a thin
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
-  its title, and its `kind` as written, each linking to its file. The headline and lede say the site is built as
+  its title with its `note` under it, and its `kind` as written, each linking to its file; then the stack, numbered the
+  same way, a row per tool with what the site does with it under its name. A phone leaves the notes out, and puts a
+  row's number, and a project's kind, on a line above its name, which would not fit beside them. The headline and lede say the site is built as
   modules, the way its projects are.
 - **`Orbits` is the overview's drawing**, drawn from the projects (an SVG, 640 by 160 units drawn at most 960 by
   240px, half again as big as its units, and as tall as its width allows on a narrower page, hidden from screen
@@ -148,10 +150,10 @@ from the first key until an edit is on show, `Your edit`, or `Error`.
 ## Element ids
 
 `workspace-tabs` (the tab strip), `workspace-tabs__overview` and `workspace-tabs__<project id>` (its tabs),
-`workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-project`, `workspace-code`
-and `workspace-preview` (the split's two halves), `workspace-code__input` (the box the visitor edits in),
-`workspace-reset` (the file bar's Reset), and a preview frame's `workspace-preview__status` (what its bar says it
-shows) and `workspace-preview__problem` (what went wrong). They are for tests; styling is by the BEM classes
+`workspace-overview`, `workspace-overview__manifest` (its list of projects), `workspace-overview__stack` (its list of
+tools), `workspace-project`, `workspace-code` and `workspace-preview` (the split's two halves), `workspace-code__input`
+(the box the visitor edits in), `workspace-reset` (the file bar's Reset), and a preview frame's
+`workspace-preview__status` (what its bar says it shows) and `workspace-preview__problem` (what went wrong). They are for tests; styling is by the BEM classes
 `@common/ui` defines (`workspace__tab--open`, `workspace__tab-close`, `workspace__split`, `workspace__bar`,
 `workspace__reset`, `workspace__preview`, `workspace__frame`, `workspace__frame--pending`, `workspace__problem`,
 `workspace__hint`, `overview__project`, `code__input`, `code__token--keyword`, ...).
@@ -202,8 +204,8 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
   cleared when the visitor moves on. It types as a browser does, through the textarea's own `value` setter and an
   `input` event, since React tracks the value it last set.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
-  projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, its
-  status entries, and a row opening its project's file.
+  projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, the
+  stack's rows, its status entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the overview,
   closing the open tab (to the one on its left, or overview.md for the last), and closing another tab leaving the editor
   where it is; and, drawn alone, a tab opened after its first draw but before it listened.

@@ -13,6 +13,7 @@ const project: IProject = {
     file: { name: "forms/main.tsx", source: "import { setup } from \"@forms/core\";\nawait setup();" },
     id: "forms",
     kind: "lib",
+    note: "A form engine.",
     preview: async () => ({ default: () => createElement("p", { id: "forms-preview" }, "drawn") }),
     title: "atom.forms"
 };

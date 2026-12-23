@@ -24,6 +24,7 @@ export class RecordsBotProjectModule implements IModule {
             file: { name: "records-bot/compose-message.ts", source },
             id: "records-bot",
             kind: "demo",
+            note: "A bot that posts what happens to a report to a chat channel, from its audit records.",
             order: 5,
             preview: () => import("./components/preview"),
             title: "records-bot"

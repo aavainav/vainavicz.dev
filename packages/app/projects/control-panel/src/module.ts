@@ -13,6 +13,7 @@ export class ControlPanelProjectModule implements IModule {
             file: { name: "control-panel/bootstrapper.ts", source },
             id: "control-panel",
             kind: "demo",
+            note: "Switches the site's own modules on and off, without deploying new code.",
             order: 4,
             preview: () => import("./components/preview"),
             title: "control-panel"

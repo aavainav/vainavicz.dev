@@ -21,7 +21,7 @@ function moduleOf(name: string): IComposedModule {
 /** Draws the details of the module given among the modules given, with atom.forms the workspace's one project. */
 function draw(module: IComposedModule | undefined, modules: IComposedModule[] = asWritten, onClose: () => void = () => undefined): HTMLElement {
     const projectService = new ProjectService();
-    projectService.registerProject({ file: { name: "atom-forms/main.tsx", source: "" }, id: "atom-forms", kind: "lib", order: 1, preview: async () => ({ default: () => null }), title: "atom.forms" });
+    projectService.registerProject({ file: { name: "atom-forms/main.tsx", source: "" }, id: "atom-forms", kind: "lib", note: "", order: 1, preview: async () => ({ default: () => null }), title: "atom.forms" });
     const services = createServices(registration => {
         registration.registerInstance<IProjectService, ProjectService>(IProjectService, projectService);
     });

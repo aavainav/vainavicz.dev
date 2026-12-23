@@ -14,7 +14,7 @@ import { drawWorkspace } from "./draw-workspace";
 
 /** A project with an empty file, named after its id. */
 function createProject(id: string): IProject {
-    return { file: { name: `${id}.project.ts`, source: "" }, id, kind: "lib", preview: async () => ({ default: () => null }), title: id };
+    return { file: { name: `${id}.project.ts`, source: "" }, id, kind: "lib", note: "", preview: async () => ({ default: () => null }), title: id };
 }
 
 /** Two projects, forms and workbench. */

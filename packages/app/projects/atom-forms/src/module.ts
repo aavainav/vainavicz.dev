@@ -13,6 +13,7 @@ export class AtomFormsProjectModule implements IModule {
             file: { editable: true, name: "atom-forms/main.tsx", source },
             id: "atom-forms",
             kind: "lib",
+            note: "A form engine for law-enforcement paper forms, such as citations and crash reports, drawn on screen to look like the paper.",
             order: 1,
             preview: () => import("./components/preview"),
             title: "atom.forms"

@@ -7,7 +7,26 @@ import { IProjectService } from "../services";
 import { Orbits } from "./orbits";
 import { Tabs } from "./tabs";
 
-/** The workspace's front page, `overview.md`: the orbits of the site's modules, who built the site, and the manifest of its projects. */
+/** A tool the site is written in, as the overview lists it. */
+interface IStackItem {
+    /** What it is called. */
+    readonly name: string;
+    /** What the site does with it. */
+    readonly note: string;
+}
+
+/** The stack, in the order the overview lists it. */
+const stack: IStackItem[] = [
+    { name: "TypeScript", note: "Every package, typed end to end: services behind interfaces, and data from outside checked with zod as it comes in." },
+    { name: "React", note: "Function components and hooks, each reaching its services through useService, and every page loaded lazily by the router." }
+];
+
+/** A row's number, as the manifest and the stack give it: its place in its list, in two digits (`01`). */
+function toNumber(index: number): string {
+    return String(index + 1).padStart(2, "0");
+}
+
+/** The workspace's front page, `overview.md`: the orbits of the site's modules, who built the site, the manifest of its projects, and the stack it is written in. */
 export default function Overview(): React.JSX.Element {
     const projects = useService<IProjectService>(IProjectService).getProjects();
     const statusService = useService<IStatusService>(IStatusService);
@@ -31,10 +50,21 @@ export default function Overview(): React.JSX.Element {
                     {projects.map((project, index) => (
                         <li key={project.id}>
                             <Link className="overview__project" to={`/project/${project.id}`}>
-                                <span className="overview__number">{String(index + 1).padStart(2, "0")}</span>
+                                <span className="overview__number">{toNumber(index)}</span>
                                 <span className="overview__name">{project.title}</span>
+                                <span className="overview__note">{project.note}</span>
                                 <span className="overview__kind">{project.kind} <span aria-hidden="true">→</span></span>
                             </Link>
+                        </li>
+                    ))}
+                </ol>
+                <h2 className="overview__heading">Stack</h2>
+                <ol id="workspace-overview__stack" className="overview__stack">
+                    {stack.map((item, index) => (
+                        <li key={item.name} className="overview__tool">
+                            <span className="overview__number">{toNumber(index)}</span>
+                            <span className="overview__name">{item.name}</span>
+                            <span className="overview__note">{item.note}</span>
                         </li>
                     ))}
                 </ol>

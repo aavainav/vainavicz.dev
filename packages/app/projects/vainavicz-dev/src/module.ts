@@ -18,6 +18,7 @@ export class VainaviczDevProjectModule implements IModule {
             file: { editable: true, name: "vainavicz-dev/main.tsx", source },
             id: "vainavicz-dev",
             kind: "site",
+            note: "This site: a portfolio laid out as an IDE, put together from shrub modules.",
             order: 3,
             preview: () => import("./components/preview"),
             title: "vainavicz.dev"

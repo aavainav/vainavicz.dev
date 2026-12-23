@@ -12,6 +12,7 @@ function createTabService(...ids: string[]): TabService {
         file: { name: `${id}.project.ts`, source: "" },
         id,
         kind: "lib",
+        note: "",
         preview: async () => ({ default: () => null }),
         title: id
     }));
