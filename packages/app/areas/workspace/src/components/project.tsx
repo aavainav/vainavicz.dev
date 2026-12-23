@@ -12,5 +12,9 @@ export default function Project(): React.JSX.Element {
     const project = useService<IProjectService>(IProjectService).getProject(id);
 
     // keyed, so opening another project starts its editor afresh
-    return project ? <Editor key={project.id} project={project} /> : <NotFound />;
+    return project ? (
+        <Editor key={project.id} project={project} />
+    ) : (
+        <NotFound />
+    );
 }

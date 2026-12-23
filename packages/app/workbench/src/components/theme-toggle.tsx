@@ -15,6 +15,8 @@ export default function ThemeToggle(): React.JSX.Element {
 
     useEffect(() => {
         const listener = themeService.onChanged(setTheme);
+        // the theme can change between the first draw and now: catch up with it
+        setTheme(themeService.theme);
         return () => listener.remove();
     }, [themeService]);
 

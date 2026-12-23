@@ -1,9 +1,15 @@
-import { act } from "react";
+import { act, createElement } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { waitFor } from "@common/testing";
+import { StorageService } from "@app/workbench";
+import { ServicesContext } from "@common/react";
+import { createServices, mount, waitFor } from "@common/testing";
 
+import Tabs from "../src/components/tabs";
 import { IProject } from "../src/models/project";
+import { ITabService, ProjectService, TabService } from "../src/services";
+import ChangeFirst from "./change-first";
 import { drawWorkspace } from "./draw-workspace";
 
 /** A project with an empty file, named after its id. */
@@ -81,5 +87,16 @@ describe("Tabs", () => {
 
         expect(router.state.location.pathname).toBe("/project/workbench");
         expect(toTabNames(container)).toEqual(["overview.md", "workbench.project.ts"]);
+    });
+
+    it("shows a tab opened after its first draw, before it listened", () => {
+        const projectService = new ProjectService();
+        projects.forEach(project => projectService.registerProject(project));
+        const tabService = new TabService(projectService, new StorageService());
+        const services = createServices(registration => registration.registerInstance<ITabService, TabService>(ITabService, tabService));
+
+        const { container } = mount(createElement(ServicesContext.Provider, { value: services }, createElement(MemoryRouter, null, createElement(ChangeFirst, { change: () => tabService.open("forms") }), createElement(Tabs))));
+
+        expect(toTabNames(container)).toEqual(["overview.md", "forms.project.ts"]);
     });
 });

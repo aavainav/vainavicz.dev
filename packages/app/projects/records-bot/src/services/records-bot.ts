@@ -64,11 +64,11 @@ export class RecordsBotService implements IRecordsBotService {
     private readonly storageKey = "records-bot";
 
     constructor(
-        @IRecordService recordService: IRecordService,
+        @IRecordService private readonly recordService: IRecordService,
         @IStorageService private readonly storageService: IStorageService) {
         this.current = this.storageService.get("session", this.storageKey, activitySchema) ?? quiet;
         this.heard = new Set(this.current.messages.map(message => message.recordId));
-        recordService.onReceived(records => this.hear(records));
+        this.recordService.onReceived(records => this.hear(records));
     }
 
     get activity(): IBotActivity { return this.current; }

@@ -22,9 +22,9 @@ export default function Sky(): React.JSX.Element {
             frame = requestAnimationFrame(draw);
         };
 
-        draw();
         const listener = themeService.onChanged(draw);
         window.addEventListener("resize", resized);
+        draw();
         return () => {
             cancelAnimationFrame(frame);
             listener.remove();

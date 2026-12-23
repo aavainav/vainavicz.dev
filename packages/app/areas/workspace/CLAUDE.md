@@ -66,11 +66,11 @@ The other services and components are the workspace's own and are not exported.
   always there, so it is not among them. The ids are kept in session storage (`IStorageService`, key `tabs`, checked
   with `tabsSchema`), so a reload keeps the tabs and a new visit starts with overview.md alone; an id that names no
   project now is passed over.
-- **`Tabs` is the strip both pages draw**: overview.md's tab, then a tab per project in `TabService`, the one in the
-  editor open (`projectId`, or overview.md's without one). A tab is a
-  `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens the one to its left**:
-  the project before it, or overview.md at `/`. `Editor` opens its project's tab as it is drawn, so a project opened
-  from the explorer or the overview gets one.
+- **`Tabs` is the strip both pages draw**: overview.md's tab, then a tab per project in `TabService`, following its
+  `onChanged` and reading the tabs again once it listens, the one in the editor open (`projectId`, or overview.md's
+  without one). A tab is a `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens
+  the one to its left**: the project before it, or overview.md at `/`. `Editor` opens its project's tab as it is drawn,
+  so a project opened from the explorer or the overview gets one.
 - **Each page tells the workbench's status bar what it is** (`IStatusService.setEntries`), and clears that as it
   goes: the overview `overview.md` and `Markdown`, a project its file's name and `<n> lines · TypeScript`.
 - **`Editor` draws a project as a split** under the tab strip: its file (`Code`) on the left, and its preview
@@ -192,6 +192,9 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
   and the project route (`/project/:id`) in a memory router over the real services, and answers the `container`,
   the `router` and the `statusService` the pages set their entries on. Each page test clears `sessionStorage` after
   itself, since the tabs and the edits are kept there.
+- `change-first.ts` is another helper, a copy of the workbench tests' own: `ChangeFirst`, drawn just before the
+  component under test, makes a change as its effect runs, after that component's first draw and before it listens.
+  `tabs.test.ts` draws it to check `Tabs` reads the tabs again once it listens.
 - `project.test.ts`: the open file's tab and numbered lines; an editable file typed over, its colours, numbers, status
   entries and bar following; an edit kept when the editor is drawn again, and Reset putting the file back; a file
   that isn't editable left with no box, no bar and no edit; its status entries, the preview drawn beside the file,
@@ -201,8 +204,8 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
   projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, its
   status entries, and a row opening its project's file.
-- `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the
-  overview, closing the open tab (to the one on its left, or overview.md for the last), and closing another tab
-  leaving the editor where it is.
+- `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the overview,
+  closing the open tab (to the one on its left, or overview.md for the last), and closing another tab leaving the editor
+  where it is; and, drawn alone, a tab opened after its first draw but before it listened.
 
 The `await next()` ordering needs the whole module loader, so it is checked in the browser rather than here.

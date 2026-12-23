@@ -23,6 +23,8 @@ export default function Tabs({ projectId }: ITabsProps): React.JSX.Element {
 
     useEffect(() => {
         const listener = tabService.onChanged(setProjects);
+        // a tab can open or close between the first draw and now: catch up with it
+        setProjects(tabService.projects);
         return () => listener.remove();
     }, [tabService]);
 

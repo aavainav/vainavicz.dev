@@ -35,6 +35,9 @@ export default function Panel(): React.JSX.Element {
     useEffect(() => {
         const tabListener = panelService.onChanged(setTab);
         const viewListener = panelService.onViewChanged(setView);
+        // the tab or the view can change between the first draw and now: catch up with them
+        setTab(panelService.tab);
+        setView(panelService.view);
         return () => {
             tabListener.remove();
             viewListener.remove();

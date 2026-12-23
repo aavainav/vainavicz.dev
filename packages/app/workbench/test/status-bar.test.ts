@@ -7,22 +7,24 @@ import { createServices, mount } from "@common/testing";
 
 import StatusBar from "../src/components/status-bar";
 import { IPanelService, IStatusService, PanelService, StatusService, StorageService } from "../src/services";
+import ChangeFirst from "./change-first";
 
 /** The modules the site's bootstrappers ask about, in main.tsx's order. */
 const names = ["project-atom-forms", "project-atom-workbench", "project-shrub-core", "project-vainavicz-dev"];
 
-/** Draws the status bar over the status service given, on a page that loaded with the modules given switched off, asked about every module that can be switched, as the bootstrappers ask. */
-function drawStatusBar(statusService: StatusService, ...off: string[]): HTMLElement {
+/** Draws the status bar over the status service given, on a page that loaded with the modules given switched off, asked about every module that can be switched, as the bootstrappers ask; after `ChangeFirst`, which makes the change given to the panel service. */
+function drawStatusBar(statusService: StatusService, off: string[] = [], change: (panelService: IPanelService) => void = () => undefined): HTMLElement {
     localStorage.setItem("control-panel", JSON.stringify(off));
     const controlPanel = new ControlPanelService();
     names.forEach(name => controlPanel.ifOn(name, name));
+    const panelService = new PanelService(new StorageService());
     const services = createServices(registration => {
         registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, controlPanel);
-        registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService(new StorageService()));
+        registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
     });
 
-    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(StatusBar))).container;
+    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(ChangeFirst, { change: () => change(panelService) }), createElement(StatusBar))).container;
 }
 
 /** What the signal says. */
@@ -50,12 +52,12 @@ describe("StatusBar", () => {
     });
 
     it("says how many modules this page loaded, once one is switched off", () => {
-        expect(readSignal(drawStatusBar(new StatusService(), "project-atom-forms"))).toBe("● 3 modules loaded");
-        expect(readSignal(drawStatusBar(new StatusService(), "project-atom-forms", "project-atom-workbench", "project-shrub-core"))).toBe("● 1 module loaded");
+        expect(readSignal(drawStatusBar(new StatusService(), ["project-atom-forms"]))).toBe("● 3 modules loaded");
+        expect(readSignal(drawStatusBar(new StatusService(), ["project-atom-forms", "project-atom-workbench", "project-shrub-core"]))).toBe("● 1 module loaded");
     });
 
     it("passes over a name kept that no bootstrapper asks about", () => {
-        expect(readSignal(drawStatusBar(new StatusService(), "project-gone"))).toBe("● All modules loaded");
+        expect(readSignal(drawStatusBar(new StatusService(), ["project-gone"]))).toBe("● All modules loaded");
     });
 
     it("opens and closes the panel's Services tab from its toggle", () => {
@@ -89,6 +91,12 @@ describe("StatusBar", () => {
 
         act(() => services.click());
         expect(readExpanded()).toEqual(["false", "false"]);
+    });
+
+    it("shows the panel's tab as opened after its first draw, before it listened", () => {
+        const container = drawStatusBar(new StatusService(), [], panelService => panelService.open("events"));
+
+        expect(container.querySelector("#workbench-status__events")?.getAttribute("aria-expanded")).toBe("true");
     });
 
     it("shows the entries a page set before it was drawn", () => {

@@ -31,6 +31,8 @@ export default function StatusBar(): React.JSX.Element {
 
     useEffect(() => {
         const listener = panelService.onChanged(setTab);
+        // the panel's tab can change between the first draw and now: catch up with it
+        setTab(panelService.tab);
         return () => listener.remove();
     }, [panelService]);
 

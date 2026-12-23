@@ -28,10 +28,9 @@ export default function ServicesTab({ view }: IServicesTabProps): React.JSX.Elem
         return <p id="workbench-panel__unread" className="panel__hint">The services can't be read: @shrub/core keeps them in a way this panel doesn't know.</p>;
     }
 
-    return (
-        <>
-            {view === "table" && <ServicesTable entries={entries} />}
-            {view === "graph" && <ServicesGraph entries={entries} />}
-        </>
+    return view === "table" ? (
+        <ServicesTable entries={entries} />
+    ) : (
+        <ServicesGraph entries={entries} />
     );
 }

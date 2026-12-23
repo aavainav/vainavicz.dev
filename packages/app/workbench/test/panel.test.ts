@@ -7,6 +7,7 @@ import { createServices, mount } from "@common/testing";
 
 import Panel from "../src/components/panel";
 import { IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, EventService, PanelService, ServiceCatalogService, ServiceGraphService, StorageService } from "../src/services";
+import ChangeFirst from "./change-first";
 
 /** An event service logging the event given, as a module registers one, its detail what the event carried. */
 function createEventService(changed: EventEmitter<string>): EventService {
@@ -15,8 +16,8 @@ function createEventService(changed: EventEmitter<string>): EventService {
     return eventService;
 }
 
-/** Draws the panel over the panel service and event service given, a real catalog and a real graph service; the catalog lists @shrub/core's three, the event service, the panel's, its own and the graph's. */
-function drawPanel(panelService: PanelService, eventService = new EventService()): HTMLElement {
+/** Draws the panel over the panel service and event service given, a real catalog and a real graph service, after `ChangeFirst`, which makes the change given; the catalog lists @shrub/core's three, the event service, the panel's, its own and the graph's. */
+function drawPanel(panelService: PanelService, eventService = new EventService(), change = (): void => undefined): HTMLElement {
     const services = createServices(registration => {
         registration.registerInstance<IEventService, EventService>(IEventService, eventService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
@@ -24,7 +25,7 @@ function drawPanel(panelService: PanelService, eventService = new EventService()
         registration.register<IServiceGraphService, ServiceGraphService>(IServiceGraphService, ServiceGraphService);
     });
 
-    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(Panel))).container;
+    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(ChangeFirst, { change }), createElement(Panel))).container;
 }
 
 /** The panel drawn in the container given. */
@@ -122,6 +123,18 @@ describe("Panel", () => {
         act(() => table?.click());
         expect(panelService.view).toBe("table");
         expect(container.querySelector("#workbench-panel__services table")).not.toBeNull();
+    });
+
+    it("shows the tab and view set after its first draw, before it listened", () => {
+        const panelService = new PanelService(new StorageService());
+
+        const container = drawPanel(panelService, new EventService(), () => {
+            panelService.open("services");
+            panelService.setView("graph");
+        });
+
+        expect(findPanel(container).hidden).toBe(false);
+        expect(container.querySelector("#workbench-panel__view-graph")?.getAttribute("aria-pressed")).toBe("true");
     });
 
     it("closes with its ×", () => {

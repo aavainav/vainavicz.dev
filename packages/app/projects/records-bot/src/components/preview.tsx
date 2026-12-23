@@ -29,9 +29,9 @@ export default function Preview(): React.JSX.Element {
     const last = activity.messages.at(-1);
 
     useEffect(() => {
+        const listener = bot.onChanged(setActivity);
         // what the bot heard between the first draw and listening
         setActivity(bot.activity);
-        const listener = bot.onChanged(setActivity);
         return () => listener.remove();
     }, [bot]);
 
