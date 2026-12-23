@@ -53,4 +53,32 @@ describe("PanelService", () => {
 
         expect(new PanelService(storageService).tab).toBeUndefined();
     });
+
+    it("shows the services as a table until the view is set, raising each change, and nothing when nothing changes", () => {
+        const panelService = new PanelService(new StorageService());
+        const changed = vi.fn();
+        panelService.onViewChanged(changed);
+        expect(panelService.view).toBe("table");
+
+        panelService.setView("graph");
+        panelService.setView("graph");
+        expect(panelService.view).toBe("graph");
+
+        panelService.setView("table");
+        expect(changed.mock.calls).toEqual([["graph"], ["table"]]);
+    });
+
+    it("keeps the view for the session", () => {
+        const storageService = new StorageService();
+
+        new PanelService(storageService).setView("graph");
+        expect(new PanelService(storageService).view).toBe("graph");
+    });
+
+    it("passes over a kept value that isn't a view", () => {
+        const storageService = new StorageService();
+        storageService.set("session", "panel-view", "chart");
+
+        expect(new PanelService(storageService).view).toBe("table");
+    });
 });

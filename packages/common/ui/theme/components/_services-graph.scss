@@ -1,0 +1,54 @@
+@use "../variables" as v;
+
+// the panel's Services tab as a graph (services-graph.tsx): a column of services per level, each a dot and its name,
+// and dashed lines from each to the names of those it takes; drawn at its own size, the panel scrolling round it.
+// the names are 11px, as the component's charWidth expects
+
+.services-graph {
+    display: block;
+    font-family: v.$font-mono;
+    font-size: 11px;
+}
+
+// a service's dot, once shrub has created it filled with the accent, as the switches fill their setting
+.services-graph__dot {
+    fill: v.$accent;
+}
+
+.services-graph__dot--uncreated {
+    fill: var(--ui-background);
+    stroke: var(--ui-ink);
+}
+
+// where a line ends, past the name of the service taken
+.services-graph__end {
+    fill: var(--ui-muted);
+}
+
+.services-graph__heading {
+    fill: var(--ui-muted);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+// a dashed line from a service to one it takes
+.services-graph__link {
+    fill: none;
+    stroke: var(--ui-muted);
+    stroke-dasharray: 3 3;
+}
+
+.services-graph__name {
+    fill: var(--ui-ink);
+    // an outline in the background's colour, under the letters, so a line passing behind a name stops short of it
+    paint-order: stroke;
+    stroke: var(--ui-background);
+    stroke-linejoin: round;
+    stroke-width: 4px;
+}
+
+// a service shrub hasn't created
+.services-graph__name--uncreated {
+    fill: var(--ui-muted);
+}

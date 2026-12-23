@@ -1,0 +1,58 @@
+import { EventEmitter, IEvent } from "@common/event-emitter";
+import { createService, Singleton } from "@shrub/core";
+
+export const IEventService = createService<IEventService>("workbench-event-service");
+
+/** Defines an event a service raised, as the event service logs it. */
+export interface IEventEntry {
+    /** When it was raised, in milliseconds since the epoch. */
+    readonly at: number;
+    /** What it carried, in words, as the module that registered it puts it: `dark`, `2 records`. */
+    readonly detail: string;
+    /** The event's own name: `theme-changed`. */
+    readonly name: string;
+    /** The key of the service that raised it: `workbench-theme-service`. */
+    readonly service: string;
+}
+
+/** Defines the service logging the events the modules register, each time their services raise them. */
+export interface IEventService {
+    /** The events logged, oldest first: the last 200. */
+    readonly entries: ReadonlyArray<IEventEntry>;
+    /** Raised with each event as it is logged. */
+    readonly onLogged: IEvent<IEventEntry>;
+
+    /** Logs the event each time it is raised, under the service's key, with what it carried put in words by `describe`. */
+    listen: <TArgs>(service: string, event: IEvent<TArgs>, describe: (args: TArgs) => string) => void;
+}
+
+/** How many events are kept: the oldest goes as one more is logged. */
+const kept = 200;
+
+/** What an event carried, in words, or that it couldn't be put in words: a log must never stop what it logs. */
+function toDetail<TArgs>(describe: (args: TArgs) => string, args: TArgs): string {
+    try {
+        return describe(args);
+    } catch {
+        return "(not described)";
+    }
+}
+
+/** Logs the events the modules register, the last 200, oldest first. It listens from the site's start, so it is each event's first listener, and a listener that throws would stop the ones after it: so `describe` is guarded. */
+@Singleton
+export class EventService implements IEventService {
+    private current: ReadonlyArray<IEventEntry> = [];
+    private readonly logged = new EventEmitter<IEventEntry>("event-logged");
+
+    get entries(): ReadonlyArray<IEventEntry> { return this.current; }
+    get onLogged(): IEvent<IEventEntry> { return this.logged.event; }
+
+    listen<TArgs>(service: string, event: IEvent<TArgs>, describe: (args: TArgs) => string): void {
+        event(args => this.log({ at: Date.now(), detail: toDetail<TArgs>(describe, args), name: event.name, service }));
+    }
+
+    private log(entry: IEventEntry): void {
+        this.current = [...this.current, entry].slice(-kept);
+        void this.logged.emit(entry);
+    }
+}

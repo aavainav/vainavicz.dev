@@ -57,5 +57,8 @@ export class WorkspaceModule implements IModule {
                 title: "Manifest"
             }
         });
+
+        workbench.registerEvent<IRecordService, ReadonlyArray<unknown>>(IRecordService, recordService => recordService.onReceived, records => records.length === 1 ? "1 record" : `${records.length} records`);
+        workbench.registerEvent<ITabService, IProject[]>(ITabService, tabService => tabService.onChanged, projects => projects.length === 0 ? "overview.md alone" : projects.map(project => project.id).join(", "));
     }
 }

@@ -6,15 +6,15 @@ export const IServiceCatalogService = createService<IServiceCatalogService>("wor
 /** How long an instance of a service lives, as shrub names it, as a schema to check what shrub keeps. */
 const lifetimeSchema = zod.enum(["instance", "scoped", "singleton", "transient"]);
 
-/** How long an instance of a service lives: `instance`, made before it was registered; `scoped`, one per scope; `singleton`, one for the site; `transient`, a new one each time it is asked for. */
+/** How long an instance of a service lives: `instance`, created before it was registered; `scoped`, one per scope; `singleton`, one for the site; `transient`, a new one each time it is asked for. */
 export type Lifetime = zod.infer<typeof lifetimeSchema>;
 
 /** Defines a service in the catalog: a registration in shrub's service collection. */
 export interface ICatalogEntry {
     /** The keys of the services its class's constructor takes, in the order it takes them; none for a service registered as an instance or with a factory. */
     readonly dependencies: ReadonlyArray<string>;
-    /** True once shrub has made it: an instance as it is registered, a scoped or singleton service the first time it is asked for; never a transient one, which is made anew each time and not kept. */
-    readonly isMade: boolean;
+    /** True once shrub has created it: an instance as it is registered, a scoped or singleton service the first time it is asked for; never a transient one, which is created anew each time and not kept. */
+    readonly isCreated: boolean;
     /** Its key: `workbench-theme-service`. */
     readonly key: string;
     /** How long an instance of it lives. */
@@ -27,7 +27,7 @@ export interface IServiceCatalogService {
     getEntries: () => ReadonlyArray<ICatalogEntry> | undefined;
 }
 
-/** The collection's own maps, which shrub keeps protected: the registrations, and the instances made, each by key. */
+/** The collection's own maps, which shrub keeps protected: the registrations, and the instances created, each by key. */
 const collectionSchema = zod.object({
     instances: zod.instanceof(Map),
     services: zod.instanceof(Map)
@@ -39,7 +39,7 @@ const injectableSchema = zod.custom<IInjectable<unknown>>(value => typeof value 
 /** What shrub keeps on a service's class: the injectable each parameter of its constructor takes, by position. */
 const dependenciesSchema = zod.record(zod.string(), injectableSchema);
 
-/** A registration, as far as the catalog reads it: its lifetime, and the class shrub makes it from, unless it was registered as an instance or with a factory. */
+/** A registration, as far as the catalog reads it: its lifetime, and the class shrub creates it from, unless it was registered as an instance or with a factory. */
 const registrationSchema = zod.object({
     ctor: zod.custom<object>(value => typeof value === "function").optional(),
     scope: lifetimeSchema
@@ -57,7 +57,7 @@ function toEntry(key: unknown, registration: unknown, instances: Map<unknown, un
     return {
         // the positions are integer keys, which an object lists in ascending order
         dependencies: Object.values(dependencies.data).map(injectable => injectable.key),
-        isMade: instances.has(key),
+        isCreated: instances.has(key),
         key,
         lifetime: parsed.data.scope
     };

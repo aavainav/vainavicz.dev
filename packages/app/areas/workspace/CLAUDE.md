@@ -39,6 +39,9 @@ The other services and components are the workspace's own and are not exported.
   section with a link per project, in `order` (unordered ones last), and the `project/:id` route. One module can own
   two areas because an area is a section of the explorer and its route. The workbench builds its router after that,
   so the routes are in place.
+- **After its areas, it registers two of its services' events with the workbench's log** (`registerEvent`, the
+  workbench's `CLAUDE.md`, *Events*): `IRecordService.onReceived`, as `1 record` or `<n> records`, and
+  `ITabService.onChanged`, as the ids of the projects in tabs, or `overview.md alone`.
 - **`Overview` is the site's front page**: the tab strip, then the orbits, who built the site, a thin
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
   its title, and its `kind` as written, each linking to its file. The headline and lede say the site is built as

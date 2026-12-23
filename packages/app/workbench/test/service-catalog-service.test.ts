@@ -13,7 +13,7 @@ const IReportService = createService<ReportService>("report-service");
 class ClockService {
 }
 
-/** A service the report takes, made from its class. */
+/** A service the report takes, created from its class. */
 @Singleton
 class LedgerService {
 }
@@ -75,12 +75,12 @@ describe("ServiceCatalogService", () => {
         });
     });
 
-    it("says which have been made: an instance as registered, the rest as each is first asked for", () => {
+    it("says which have been created: an instance as registered, the rest as each is first asked for", () => {
         const services = createCollection();
-        expect(readEntries(services, entry => entry.isMade)).toMatchObject({ "clock-service": true, "ledger-service": false, "report-service": false, "workbench-service-catalog-service": true });
+        expect(readEntries(services, entry => entry.isCreated)).toMatchObject({ "clock-service": true, "ledger-service": false, "report-service": false, "workbench-service-catalog-service": true });
 
         services.get<ReportService>(IReportService);
-        expect(readEntries(services, entry => entry.isMade)).toMatchObject({ "ledger-service": true, "report-service": true });
+        expect(readEntries(services, entry => entry.isCreated)).toMatchObject({ "ledger-service": true, "report-service": true });
     });
 
     it("answers nothing for what it can't read, as an update to @shrub/core might keep its services", () => {

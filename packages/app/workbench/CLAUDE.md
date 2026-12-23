@@ -17,11 +17,13 @@ own.
 | `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the control panel, then the workbench and every area whose bootstrapper answers an import. The web app's `main.tsx` calls it. |
 | `IModuleBootstrapper` / `ModuleImportFunction` | What every area exports: `() => () => import("./module").then(module => module.XModule)`, or `undefined` from the outer call to leave the area out. It is called with the control panel (`@app/control-panel`); one that can be switched off asks it: `controlPanel => controlPanel.ifOn("project-x", () => import(...))`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers the services below and the routes, then renders the app. |
-| `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerRoute`. |
+| `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerEvent` (see *Events*), `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
+| `IEventService` / `EventService` / `IEventEntry` | Logs the events the modules register: `entries`, the last 200, oldest first; `onLogged`, raised with each as it is logged; and `listen(service, event, describe)`. See *Events*. |
 | `INavigationRegistrationService` / `NavigationService` | Checks a route has an index or a path, and hands it to `IReactRouterService`. |
-| `IPanelService` / `PanelService` / `PanelTab` | Holds which of the panel's tabs is open (`"services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change. See *Panel*. |
-| `IServiceCatalogService` / `ServiceCatalogService`, `ICatalogEntry`, `Lifetime` | Lists the site's services as shrub registered them, for the bottom panel: `getEntries()`, each with its `key`, its `lifetime`, the keys of the services its constructor takes (`dependencies`), and whether shrub has made it yet (`isMade`). See *Service catalog*. |
+| `IPanelService` / `PanelService` / `PanelTab` / `ServicesView` | Holds which of the panel's tabs is open (`"services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change; and how the Services tab shows the services (`"graph" \| "table"`): `view`, `setView(view)`, and `onViewChanged`. See *Panel*. |
+| `IServiceCatalogService` / `ServiceCatalogService`, `ICatalogEntry`, `Lifetime` | Lists the site's services as shrub registered them, for the bottom panel: `getEntries()`, each with its `key`, its `lifetime`, the keys of the services its constructor takes (`dependencies`), and whether shrub has created it (`isCreated`). See *Service catalog*. |
+| `IServiceGraphService` / `ServiceGraphService` | Lays the catalog's entries out for the Services tab's graph: `layOut(entries)` answers them in columns, by level. See *Panel*. |
 | `ISkyService` / `SkyService` | Draws deep space's sky on a canvas: `draw(canvas)`. |
 | `IStatusService` / `StatusService` | Holds what the status bar says about the open page: `entries`, `setEntries(entries)`, and `onChanged` raised with each new list. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
@@ -41,8 +43,8 @@ own.
   and rejects one that depends on a module sharing its name. At load, shrub tries `new` on each function first and calls
   the ones that can't be constructed, so **an area's import must stay an arrow function**: a `function () {}` would
   be constructed instead of called. Each area's code downloads when the loader reaches it.
-- **`WorkbenchModule.configure`** registers the `workbench` route (`/`, the shell) and a `*` child of it (not found),
-  then `await next()`, where every area registers. Only after that does it build the router, since react-router needs
+- **`WorkbenchModule.configure`** registers its own services' events (see *Events*), the `workbench` route (`/`, the
+  shell) and a `*` child of it (not found), then `await next()`, where every area registers. Only after that does it build the router, since react-router needs
   every route at creation. It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's
   components can `useService`.
 - `registerArea` adds the area's route as a child of `workbench`, so the area draws inside the shell. An area's menu
@@ -73,23 +75,47 @@ own.
 - **The panel is closed until the visitor opens it**, from the status bar's toggle, which opens the Services tab or
   closes the panel if that tab is open; its `aria-expanded` says which. `IPanelService` holds the tab open, and the
   panel, the toggle and anything else follow its `onChanged`.
-- Open, it is a strip of tabs, for now only Services, with how many services there are, and × at the far end to close
-  it; under the strip, the open tab's body, scrolling within the panel, which is 320px tall (45% of the window on a
-  short one). Closed, it is `hidden`.
-- **The Services tab is a table of the service catalog** (see *Service catalog*): each service's key, its lifetime,
-  the services its constructor takes (`—` for none) and whether it has been made (`● made`, or `○ not yet`, the row
-  muted). It reads the catalog again each second while drawn, as shrub raises nothing when it makes a service, so a
-  service made as the visitor goes about the site (a project's, once it is opened) is marked made. If the catalog
-  can't be read it says so in one line, `workbench-panel__unread`, rather than drawing a table.
-- **The tab open is kept for the session**, under the session key `panel`, so a reload (the control panel's Publish)
-  leaves the panel as it was, and a new visit starts closed. Closing removes the key; a kept value that isn't a tab
-  is passed over.
+- Open, it is a strip of tabs, for now only Services, with how many services there are; at the strip's far end the
+  open tab's tools and × to close it; under the strip, the open tab's body, scrolling within the panel, which is 320px
+  tall (45% of the window on a short one). Closed, it is `hidden`.
+- **The Services tab shows the service catalog** (see *Service catalog*) as a table or as a graph, picked by the
+  switch among its tools (`Table`, `Graph`, the view on show filled with the accent and `aria-pressed`). `ServicesTab`
+  reads the catalog again each second while drawn, as shrub raises nothing when it creates a service, so a service
+  created as the visitor goes about the site (a project's, once it is opened) is marked created in either view. If the
+  catalog can't be read it says so in one line, `workbench-panel__unread`, in place of either.
+- **Created, not loaded**: on this site a module is loaded, and every service listed belongs to one that is; a service
+  is created, an instance of it, the first time something asks for it. So the panel says `created` or `not created`
+  (not "not yet": some, such as `options-service`, never are), and a service created is marked in the purple (the
+  accent, `$accent`, lavender in both themes, as the toggles fill their setting).
+- **The table** lists each service's key, its lifetime, the services its constructor takes (`—` for none) and whether
+  it has been created (`● created`, its ● in the purple, or `○ not created`, the row muted), in the order registered.
+- **The graph** puts each service in a column by level, as vainavicz.dev's chart does modules: level 0 the services
+  that take nothing, any other one level past the furthest of those it takes. Each service is a dot, filled in the
+  purple once created and hollow until then (its name muted), with its name beside it, in ink; a dashed line runs from
+  it to just past the name of each it takes, where a small mark ends it. While the graph is on show, a legend beside
+  the switch says what the dots mean (`● created · ○ not created`, its ● in the purple); the table says it in words,
+  and a narrow screen has no room, so neither shows it.
+- **The layout is `ServiceGraphService`'s**, kept apart from the drawing so its rules are tested on their own; it is
+  one of the services it lists. A key a service takes that isn't listed counts as nothing, and so does one that leads
+  back round a loop, so the layout always ends (shrub refuses to make a loop anyway). **Each column is ordered so fewer
+  lines cross**: every column after the first by the average row of those its services take, then the first by the
+  average row of those that take each (those nothing takes last), then the rest again; equals keep the order
+  registered.
+- `ServicesGraph` turns columns into places: each column's dots past the longest name of the one before, with 240px
+  between, and rows 24px apart. It works out a name's width from its length (JetBrains Mono at 11px is 6.6px a
+  character) rather than measuring it, so the font's size in `_services-graph.scss` and `charWidth` go together. The
+  graph is drawn at its own size and the panel's body scrolls round it, across on a phone. Names are outlined in the
+  background's colour, so a line that skipped a level would stop short of the names it passed. For a screen reader it
+  is one image, named for what it shows; the table lists the same.
+- **The tab open, and the view, are kept for the session**, under the session keys `panel` and `panel-view`, so a
+  reload (the control panel's Publish) leaves the panel as it was, and a new visit starts closed, on the table.
+  Closing removes `panel`; a kept value that isn't a tab, or a view, is passed over.
 
 ## Service catalog
 
 - **@shrub/core has no public way to list what is registered**, so `ServiceCatalogService` reads what its
-  `ServiceMap` keeps protected: `services`, each key's registration (its `scope`, and the class it is made from,
-  `ctor`), and `instances`, what has been made; and `__dependencies`, which shrub's parameter decorators keep on each
+  `ServiceMap` keeps protected: `services`, each key's registration (its `scope`, and the class it is created from,
+  `ctor`), and `instances`, what has been created; and `__dependencies`, which shrub's parameter decorators keep on each
   class, the injectable each constructor parameter takes, by position.
 - **Reading the internals of a library that isn't the site's is a choice, made with care**: the site pins @shrub/core
   at 0.5.91; everything read is checked with zod, and anything that doesn't pass answers `undefined` rather than wrong
@@ -98,11 +124,30 @@ own.
 - Entries come in the order registered: @shrub/core's own (`instantiation-service`, `service-collection`,
   `options-service`), then the control panel's instance, then module by module, in the order shrub configures them.
   Shrub doesn't record which module registered a service.
-- Shrub raises nothing when it makes a service, so `isMade` is as of the call: read the entries again to see what has
-  been made since.
+- Shrub raises nothing when it creates a service, so `isCreated` is as of the call: read the entries again to see what
+  has been created since.
 - **The catalog is `@Scoped`, not a singleton**: it takes the service collection, which shrub registers scoped, and
   shrub lets only a scoped or transient service take a scoped one. The site makes no scopes, so there is one catalog,
   kept as a singleton would be. A singleton can't take it in its constructor; a component gets it with `useService`.
+
+## Events
+
+- **Each module says which of its services' events are logged**, in its `configure`, through
+  `IWorkbenchConfiguration.registerEvent`: the service (`ITabService`), how to pick the event off it
+  (`tabService => tabService.onChanged`), and how to put what it carried in words (`describe`). The services don't
+  change, the workbench never learns of another module's services, and a module switched off registers nothing.
+- `registerEvent` makes the service, if nothing has yet, and hands its event to `IEventService.listen` under the
+  service's key. Every service registered so far is made at the site's start anyway.
+- **What is registered**: the workbench's panel (`panel-changed`, the tab or `closed`; `panel-view-changed`, the view),
+  status bar (`status-changed`, its entries, or `cleared`) and theme (`theme-changed`); the workspace's records
+  (`records-received`, `2 records`) and tabs (`tabs-changed`, the projects' ids, or `overview.md alone`); and the
+  records bot's activity (`records-bot-changed`, `heard 2 · posted 1`).
+- **`EventService` keeps the last 200**, oldest first, each an `IEventEntry`: when it was raised (`at`), what it carried
+  in words (`detail`), the event's own name (`name`, as its `EventEmitter` was named) and the service's key
+  (`service`). They are kept in memory only, so a reload starts the log afresh. Nothing draws the log yet.
+- **A `describe` that throws is logged as `(not described)`**: the log listens from the site's start, so it is each
+  event's first listener, and `@common/event-emitter` skips every listener after one that throws synchronously. The
+  guard keeps the log from ever stopping what it logs.
 
 ## Storage
 
@@ -154,7 +199,9 @@ own.
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-sky`, `workbench-header`, `workbench-header__brand`,
 `workbench-header__github`, `workbench-header__theme`, `workbench-explorer`, `workbench-explorer__<area name>` (an area's section),
 `workbench-editor`, `workbench-dock`, `workbench-panel`, `workbench-panel__tab-services`, `workbench-panel__services`,
-`workbench-panel__close`, `workbench-panel__unread`, `workbench-status`, `workbench-status__services` (the panel's toggle),
+`workbench-panel__view-table`, `workbench-panel__view-graph`, `workbench-panel__close`, `workbench-panel__unread`,
+`workbench-panel__graph`, `workbench-panel__links` (its lines and their ends), `workbench-panel__service-<key>` (a
+service's dot and name), `workbench-status`, `workbench-status__services` (the panel's toggle),
 `workbench-not-found`, `workbench-not-found__home`. They are for tests; styling is by the BEM
 classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, `theme-toggle__option--on`, ...).
 
@@ -162,17 +209,31 @@ classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`, 
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the shared packages' source through the vitest
 aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers ordering, route
-registration and duplicate names over a `fake` navigation service; `navigation-service.test.ts` registers routes on a
+registration and duplicate names over a `fake` navigation service; `event-service.test.ts` logs events of its own:
+nothing until one is raised, each as it is raised (when, its detail, its name and its service's key), several
+services' oldest first, each raised as it is logged, the last 200 kept, and a `describe` that throws logged as not
+described without stopping the event's other listeners; `navigation-service.test.ts` registers routes on a
 real router service; `service-catalog-service.test.ts` reads a real `ServiceMap` holding services of its own: every
 service listed in the order registered, @shrub/core's own first, with its lifetime; the services each constructor
-takes, in the order it takes them; which have been made, an instance at once and the rest as each is first asked for;
+takes, in the order it takes them; which have been created, an instance at once and the rest as each is first asked for;
 and nothing answered for a collection it can't read (no maps, a lifetime shrub doesn't have, a dependency that isn't an
-injectable); `panel-service.test.ts` covers starting closed, opening, closing and toggling, each change raised once,
-the tab kept for the session and removed on closing, and a kept value that isn't a tab passed over; `panel.test.ts`
-draws the panel over a real panel service and a real catalog: hidden while closed, the Services tab selected with
-its count once opened, and × closing it; `services-table.test.ts` draws the table over a real catalog of a few
-services, on fake timers: its rows exactly, a service made since marked made a second later, and the line in place
-of the table when the catalog can't be read; `workbench.test.ts` draws the shell in a memory router and checks the
+injectable); `service-graph-service.test.ts` lays out entries of its own: levels (a service registered before one it
+takes, and one past the furthest of two it takes), a column ordered so lines don't cross, those nothing takes last in
+the first column with equals in the order registered, a key not listed counted as nothing, a loop and a service
+taking itself laid out, and nothing for none; `panel-service.test.ts` covers starting closed, opening, closing and
+toggling, each change raised once, the tab kept for the session and removed on closing, a kept value that isn't a
+tab passed over, and the view: the table until set, each change raised once, kept for the session, and a kept value
+that isn't a view passed over; `panel.test.ts` draws the panel over a real panel service, a real catalog and a real
+graph service: hidden while closed, the Services tab selected with its count once opened, the switch moving between
+the table and the graph with the legend (its ● marked for the purple) shown only with the graph, and × closing it;
+`services-tab.test.ts` draws the tab over a real catalog of a few services, on fake timers: the table or the graph as
+asked, a service created since marked created a second later, and the line in place of either view when the catalog
+can't be read; `services-table.test.ts` draws the table of entries given: its headings and rows exactly, the row of a
+service not created muted, and the ● of each created one marked for the purple; `services-graph.test.ts` draws the
+graph of entries given over a real graph service, its places exactly: each service in its level's column under the
+level's heading, its name beside its dot, a line from each service to the end of each name it takes (none to a key
+not listed) with one end mark per service taken, a service not created hollow and muted, and one image to a screen
+reader; `workbench.test.ts` draws the shell in a memory router and checks the
 explorer's sections and their links, not-found, the dock after the editor (the panel, hidden, over the status bar),
 and the header's link to GitHub, opening in a new tab; `status-service.test.ts` covers starting empty and
 setting entries; `status-bar.test.ts` draws the bar over a real status service, a real panel service and a real

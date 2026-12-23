@@ -109,13 +109,55 @@
     padding: 16px 20px;
 }
 
-// a service shrub hasn't made yet
-.panel__row--unmade {
+// what the graph's dots mean, beside the switch
+.panel__legend {
+    white-space: nowrap;
+}
+
+// the ● of a service shrub has created, in the accent, as the graph's dots are
+.panel__mark {
+    color: v.$accent;
+}
+
+// one of the switch's views
+.panel__option {
+    background-color: transparent;
+    border: 0;
+    color: var(--ui-muted);
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 4px 9px;
+    text-transform: inherit;
+
+    &:hover {
+        color: var(--ui-ink);
+    }
+}
+
+// the view on show, filled with the accent, as the theme's switch shows its setting
+.panel__option--on {
+    background-color: v.$accent;
+    color: var(--ui-on-accent);
+
+    &:hover {
+        color: var(--ui-on-accent);
+    }
+}
+
+// a service shrub hasn't created
+.panel__row--uncreated {
     color: var(--ui-muted);
 }
 
 .panel__strip {
     background-color: var(--ui-tab);
+    display: flex;
+}
+
+// the switch between the Services tab's table and graph
+.panel__switch {
+    border: v.$line-width solid var(--ui-line);
     display: flex;
 }
 
@@ -163,4 +205,23 @@
 
 .panel__tabs {
     display: flex;
+}
+
+// the open tab's tools, at the end of the strip before ×
+.panel__tools {
+    align-items: center;
+    color: var(--ui-muted);
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 10px;
+    gap: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+// a narrow screen's strip has no room for the legend
+@media (max-width: 560px) {
+    .panel__legend {
+        display: none;
+    }
 }
