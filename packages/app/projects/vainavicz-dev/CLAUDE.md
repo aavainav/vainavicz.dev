@@ -43,11 +43,11 @@ starting it would load (`modules`), in the order shrub loads them, each after th
 - **It follows the bootstrappers as starting the workbench would**: the workbench first (with the control panel it
   needs), then each bootstrapper called with the site's control panel (`IControlPanelService`), one answering
   `undefined` left out, and the module of each of the rest. So **a project the visitor has switched off is left out of
-  the chart**, as the site left it out, and the caption counts one bootstrapper fewer. shrub's own walk (`ModuleLoader`'s
-  `expandAndSortModules`) is private, so `follow` does what it does: a function is constructed, or called and what it
-  answers followed if it can't be (an import); a module is made once per class; each module comes after the modules it
-  needs; and what shrub refuses (a cycle, an object that isn't a module, two instances of one module class) is refused
-  in shrub's words.
+  the chart**, as the site left it out, and the caption counts one bootstrapper fewer. shrub's own walk
+  (`ModuleLoader`'s `expandAndSortModules`) is private, so `follow` does what it does: a function is constructed, or
+  called and what it answers followed if it can't be (an import); a module is made once per class; each module comes
+  after the modules it needs; and what shrub refuses (a cycle, an object that isn't a module, two instances of one
+  module class) is refused in shrub's words.
 - **Each module carries what the chart needs** (`IComposedModule`): its `name`, the names of its `dependencies`,
   whether `main.tsx` lists it (`isListed`) rather than its loading because another module needs it, and the name its
   package exports its bootstrapper under (`listedAs`, `WorkspaceBootstrapper`), none for a bootstrapper written in the
@@ -81,10 +81,10 @@ classes, so it matches atom.forms' preview:
   the tab ends it. atom.forms' sandbox is the same, as its frame shares the page's thread.
 
 - **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
-  column past the furthest of the modules it needs, so as written `control-panel`, `react` and `react-router`, then the workbench,
-  then the workspace, then the six projects. Columns are at most 109 units apart, closer when that leaves the last
-  column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300 at
-  most, each nudged across in turn (0, 12, 6, -10) so the chart reads as stars, not a grid.
+  column past the furthest of the modules it needs, so as written `control-panel`, `react` and `react-router`, then the
+  workbench, then the workspace, then the six projects. Columns are at most 109 units apart, closer when that leaves the
+  last column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300
+  at most, each nudged across in turn (0, 12, 6, -10) so the chart reads as stars, not a grid.
 - **Three kinds of star**: the workbench, which always loads, is the bright star (the accent, with a core); a module
   that needs others and is needed is a planet (the workspace as written), with a core when it is listed, dashed and
   empty when it loads only for the modules that need it; every other module is a body, a dot in a faint ring, filled

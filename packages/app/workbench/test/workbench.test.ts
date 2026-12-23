@@ -2,13 +2,13 @@ import { createElement } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import { ControlPanelService, IControlPanelService } from "@app/control-panel";
+import { IControlPanelService, ControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, fake, mount, waitFor } from "@common/testing";
 
 import NotFound from "../src/components/not-found";
 import Workbench from "../src/components/workbench";
-import { AreaService, EventService, IAreaService, IEventService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
+import { IAreaService, IEventService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, AreaService, EventService, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
 
 /** Draws the workbench at `path` holding the areas given, with not-found as its catch-all, as the module registers it. */
 async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<HTMLElement> {

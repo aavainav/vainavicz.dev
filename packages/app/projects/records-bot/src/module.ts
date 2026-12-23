@@ -1,6 +1,6 @@
+import { IModule, IModuleConfigurator, IServiceRegistration } from "@shrub/core";
 import { IWorkbenchConfiguration } from "@app/workbench";
 import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
-import { IModule, IModuleConfigurator, IServiceRegistration } from "@shrub/core";
 
 import { IBotActivity, IRecordsBotService, RecordsBotService } from "./services/records-bot";
 import { source } from "./source";

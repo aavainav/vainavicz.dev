@@ -42,9 +42,9 @@ site's theme, and runs the visitor's edit of `main.tsx` in it. The page's side o
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's, the workspace's and the shared
 packages' source through the vitest aliases, as the workspace's do. `preview.test.ts` draws the preview over a real
-`ThemeService`, `CompileService` and `RecordService`: atom.forms' page, framed as built in the site's theme, under its title. How the
-frame follows the theme and runs edits is `PreviewFrame`'s, tested in the workspace. The test clears local storage
-and `data-theme` after itself.
+`ThemeService`, `CompileService` and `RecordService`: atom.forms' page, framed as built in the site's theme, under its
+title. How the frame follows the theme and runs edits is `PreviewFrame`'s, tested in the workspace. The test clears
+local storage and `data-theme` after itself.
 
 The page itself, and the messages between real windows, are checked in a browser: `yarn previews`, `yarn build`, then
 `/project/atom-forms`, editing the file.
@@ -62,9 +62,10 @@ every project's entry file can be `main.tsx` and still tell its tab apart from t
 2. Rename the module class, its `name` (`project-<name>`), the name its bootstrapper asks the control panel about
    (`controlPanel.ifOn("project-<name>", ...)`, the module's `name` exactly) and the bootstrapper export in
    `src/index.ts`.
-3. Give the project its own `id`, `title`, `kind` (`"app"`, `"dep"`, `"lib"` or `"site"`), `order`, file (`<name>/main.tsx`:
-   how its app is set up to run) and preview. A preview built elsewhere is added to `scripts/previews.mjs`, which
-   copies it to `public/previews/<name>/` and writes its `main.tsx` to the project's `source.ts`.
+3. Give the project its own `id`, `title`, `kind` (`"app"`, `"dep"`, `"lib"` or `"site"`), `order`, file
+   (`<name>/main.tsx`: how its app is set up to run) and preview. A preview built elsewhere is added to
+   `scripts/previews.mjs`, which copies it to `public/previews/<name>/` and writes its `main.tsx` to the project's
+   `source.ts`.
 4. Add the bootstrapper to the web app's `main.tsx` and the package to its `package.json`; until then the project
    does not load. Copy `main.tsx` to `@projects/vainavicz-dev`'s `source.ts`, and add the package to its `modules.ts`
    and `package.json`, so its chart has the project too.

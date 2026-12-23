@@ -16,6 +16,7 @@ export interface IStorageService {
     set: (location: StorageLocation, key: string, value: unknown) => void;
 }
 
+/** Keeps values in local or session storage as JSON, checking each read against its schema; storage that is switched off or full never throws. */
 @Singleton
 export class StorageService implements IStorageService {
     get<T>(location: StorageLocation, key: string, schema: zod.ZodType<T>): T | undefined {

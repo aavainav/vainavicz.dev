@@ -9,7 +9,7 @@ describe("EventService", () => {
 
     it("logs nothing until an event it listens to is raised", () => {
         const eventService = new EventService();
-        eventService.listen<string>("test-service", new EventEmitter<string>("test-changed").event, args => args);
+        eventService.listen<string>("test-service", new EventEmitter<string>("test-changed").event, value => value);
 
         expect(eventService.entries).toEqual([]);
     });
@@ -47,7 +47,7 @@ describe("EventService", () => {
         const eventService = new EventService();
         const changed = new EventEmitter<string>("test-changed");
         const logged = vi.fn();
-        eventService.listen<string>("test-service", changed.event, args => args);
+        eventService.listen<string>("test-service", changed.event, value => value);
         eventService.onLogged(logged);
 
         await changed.emit("first");

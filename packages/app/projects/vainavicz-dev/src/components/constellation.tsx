@@ -23,7 +23,7 @@ interface IBodyProps {
     readonly y: number;
 }
 
-/** A module's star: where it sits, and how it is drawn. */
+/** Defines a module's star: where it sits, and how it is drawn. */
 interface IStar {
     /** Whether it sits in the last column, so its name goes to its right, where there is room, rather than under it. */
     readonly isLast: boolean;
@@ -166,7 +166,7 @@ function Star({ isChosen, onChoose, star }: IStarProps): React.JSX.Element {
     const { isLast, kind, module, x, y } = star;
     const onKeyDown = (event: React.KeyboardEvent<SVGGElement>): void => {
         if (isChoosing(event.key)) {
-            // Space would otherwise scroll the page
+            // the space bar would otherwise scroll the page
             event.preventDefault();
             onChoose();
         }
@@ -206,10 +206,14 @@ export default function Constellation({ chosen, composition, onChoose }: IConste
                 )))}
             </g>
             <g id="vainavicz-dev-preview__links" aria-hidden="true">
-                {stars.flatMap(star => star.module.dependencies.map(name => {
-                    const needed = places.get(name)!;
+                {stars.flatMap(star => star.module.dependencies.flatMap(name => {
+                    const needed = places.get(name);
+                    if (needed === undefined) {
+                        return [];
+                    }
+
                     const isLit = star.module.name === chosen || name === chosen;
-                    return <path key={`${star.module.name} ${name}`} className={isLit ? "constellation__link constellation__link--lit" : "constellation__link"} d={`M${star.x} ${star.y} L${needed.x} ${needed.y}`} />;
+                    return [<path key={`${star.module.name} ${name}`} className={isLit ? "constellation__link constellation__link--lit" : "constellation__link"} d={`M${star.x} ${star.y} L${needed.x} ${needed.y}`} />];
                 }))}
             </g>
             {stars.map(star => (

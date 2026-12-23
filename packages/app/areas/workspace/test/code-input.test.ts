@@ -1,5 +1,5 @@
 import { act, createElement } from "react";
-import { afterEach, describe, expect, it, Mock, vi } from "vitest";
+import { afterEach, describe, expect, it, vi, Mock } from "vitest";
 
 import { mount } from "@common/testing";
 

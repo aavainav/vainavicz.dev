@@ -5,15 +5,19 @@ import { ISkyService, IThemeService } from "../services";
 
 /** Deep space's sky behind the shell: a canvas across the window, drawn again as the window resizes or the theme changes. */
 export default function Sky(): React.JSX.Element {
-    const canvas = useRef<HTMLCanvasElement>(null);
     const skyService = useService<ISkyService>(ISkyService);
     const themeService = useService<IThemeService>(IThemeService);
+    const canvas = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
-        const draw = () => canvas.current && skyService.draw(canvas.current);
+        const draw = (): void => {
+            if (canvas.current) {
+                skyService.draw(canvas.current);
+            }
+        };
         // a resize draws once a frame at most, however many events the browser sends
         let frame = 0;
-        const resized = () => {
+        const resized = (): void => {
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(draw);
         };

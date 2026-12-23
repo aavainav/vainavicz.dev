@@ -83,20 +83,22 @@ A type inferred from a zod schema follows its schema, since it can't come first 
 
 Imports come in this order, with a blank line before the relative ones:
 
-1. Third-party packages: `react` first, then `react-router`, and `vitest` in a test.
-2. Scoped packages, alphabetical by path: `@app/…`, `@areas/…`, `@common/…`, `@projects/…`, `@shrub/core`.
-3. `zod`, always as `import * as zod from "zod";`.
-4. Relative imports, alphabetical by path (`../` sorts before `./`).
+1. Third-party packages, alphabetical by name, ignoring a scope's `@`: `react`, `react-router`, `@shrub/core`,
+   `vitest` in a test, `zod`. `@shrub/core` is one, as it is someone else's package. `zod` is always
+   `import * as zod from "zod";`.
+2. Our packages, alphabetical by path: `@app/…`, `@areas/…`, `@common/…`, `@projects/…`.
+3. Relative imports, alphabetical by path (`../` sorts before `./`).
 
-Inside the braces, lowercase names (functions, values) come first, then capitalized ones (interfaces, classes,
-components, types), each group alphabetical. A list too long for one line puts one name on each line.
+Inside the braces, lowercase names (functions, values) come first, then interfaces (`I` and a capital), then the
+other capitalized names (classes, components, types), each group alphabetical: `{ lazy, useMemo, Suspense }`,
+`{ IEvent, EventEmitter }`. A list too long for one line puts one name on each line.
 
 ```ts
 import React, { useEffect, useState } from "react";
-import { IStatusService } from "@app/workbench";
-import { useService } from "@common/react";
 import { createService, IModule, IServiceRegistration, Singleton } from "@shrub/core";
 import * as zod from "zod";
+import { IStatusService } from "@app/workbench";
+import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
 import { IDraftService, ITabService } from "../services";

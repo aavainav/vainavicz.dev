@@ -11,9 +11,9 @@ One shrub module that registers the bot (`RecordsBotService`) and the project th
 the file `/project/records-bot` shows (`records-bot/compose-message.ts`), and what it draws beside it.
 
 Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench` (`IModuleBootstrapper`,
-`IStorageService`, `IWorkbenchConfiguration`), `@areas/workspace` (`IRecordService`, which the records reach the site through, and
-`PreviewFrame`), `@common/event-emitter`, `@common/react` (for `useService`), `@shrub/core`, `zod`; `@common/testing`
-for the tests. Its styles are `@common/ui`'s `_records-bot.scss`.
+`IStorageService`, `IWorkbenchConfiguration`), `@areas/workspace` (`IRecordService`, which the records reach the site
+through, and `PreviewFrame`), `@common/event-emitter`, `@common/react` (for `useService`), `@shrub/core`, `zod`;
+`@common/testing` for the tests. Its styles are `@common/ui`'s `_records-bot.scss`.
 
 Built from [`@projects/atom-forms`](../atom-forms/CLAUDE.md), the template for a project, and named the same way: the
 project's own name everywhere (package, `id`, module, and the folder of the file it shows).

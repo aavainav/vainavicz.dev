@@ -1,9 +1,9 @@
 import { act, createElement } from "react";
+import { IServiceCollection } from "@shrub/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
-import { IServiceCollection } from "@shrub/core";
 
 import ServicesTab from "../src/components/services-tab";
 import { IPanelService, IServiceCatalogService, IServiceGraphService, IStatusService, IStorageService, PanelService, ServiceCatalogService, ServiceGraphService, ServicesView, StatusService, StorageService } from "../src/services";

@@ -1,7 +1,7 @@
+import { createService, IModule, ModuleConstructor, Singleton } from "@shrub/core";
 import { IControlPanelService } from "@app/control-panel";
 import { IModuleBootstrapper, IWorkbenchBootstrapperOptions, WorkbenchModule } from "@app/workbench";
 import { ICompileService } from "@areas/workspace";
-import { createService, IModule, ModuleConstructor, Singleton } from "@shrub/core";
 
 import { modules, stylesheet } from "../modules";
 
@@ -46,6 +46,7 @@ function toExportName(value: unknown): string | undefined {
     return Object.values(modules).flatMap(exports => Object.entries(exports)).find(([, each]) => each === value)?.[0];
 }
 
+/** Runs a version of main.tsx against the site's own packages, with a workbench that notes its bootstrappers and starts nothing, and follows them as shrub would. */
 @Singleton
 export class CompositionService implements ICompositionService {
     constructor(

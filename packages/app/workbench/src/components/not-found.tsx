@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation, Link } from "react-router";
 
 /** Drawn in the editor for a path no area answers. */
 export default function NotFound(): React.JSX.Element {

@@ -1,12 +1,13 @@
 /** The text of `control-panel/bootstrapper.ts`, the file the workspace shows for the control panel: the workbench's own `packages/app/workbench/src/bootstrapper.ts`. */
-export const source = `import { ControlPanelModule, IControlPanelService } from "@app/control-panel";
-import { ModuleInstanceOrConstructor, ModuleLoader } from "@shrub/core";
+export const source = `import { ModuleInstanceOrConstructor, ModuleLoader } from "@shrub/core";
+import { IControlPanelService, ControlPanelModule } from "@app/control-panel";
+
 import { WorkbenchModule } from "./module";
 
 /** Imports an area's module lazily, so each area loads as a chunk of its own. Keep it an arrow function: shrub constructs any function it can, and calls the rest. */
 export type ModuleImportFunction = () => Promise<ModuleInstanceOrConstructor>;
 
-/** What every area exports: answers the import for its module, or \`undefined\` to leave the area out. One the control panel can switch off asks it (\`controlPanel.ifOn\`). */
+/** Defines what every area exports: answers the import for its module, or \`undefined\` to leave the area out. One the control panel can switch off asks it (\`controlPanel.ifOn\`). */
 export interface IModuleBootstrapper {
     /** Answers the import for the area's module, or \`undefined\` to leave it out. */
     (controlPanel: IControlPanelService): ModuleImportFunction | undefined;
@@ -18,6 +19,7 @@ export interface IWorkbenchBootstrapperOptions {
     readonly bootstrappers: IModuleBootstrapper[];
 }
 
+/** Starts the site: the control panel first, then the workbench and every area it lets load. */
 export namespace WorkbenchBootstrapper {
     /** Loads the control panel, then the workbench and every area whose bootstrapper answers an import, as the control panel says. */
     export async function start(options: IWorkbenchBootstrapperOptions): Promise<void> {

@@ -5,7 +5,7 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount, settle } from "@common/testing";
 
 import PreviewFrame from "../src/components/preview-frame";
-import { CompileService, ICompileService, IRecordService, RecordService } from "../src/services";
+import { ICompileService, IRecordService, CompileService, RecordService } from "../src/services";
 
 /** Defines a drawn preview frame: the services it runs over, and a way to draw it with another edit. */
 interface IDrawnFrame {

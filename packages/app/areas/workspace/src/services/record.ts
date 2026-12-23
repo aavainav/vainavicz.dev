@@ -1,5 +1,5 @@
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 export const IRecordService = createService<IRecordService>("workspace-record-service");
 
@@ -12,6 +12,7 @@ export interface IRecordService {
     receive: (records: ReadonlyArray<unknown>) => void;
 }
 
+/** Keeps no records: hands each batch on through `onReceived` as it came. */
 @Singleton
 export class RecordService implements IRecordService {
     private readonly received = new EventEmitter<ReadonlyArray<unknown>>("records-received");

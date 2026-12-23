@@ -1,7 +1,7 @@
-import { IStorageService } from "@app/workbench";
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
 import * as zod from "zod";
+import { IStorageService } from "@app/workbench";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 import { IProject } from "../models/project";
 import { IProjectService } from "./project";
@@ -24,6 +24,7 @@ export interface ITabService {
 /** The ids of the projects in tabs, as a schema to check what storage hands back. */
 const tabsSchema = zod.array(zod.string());
 
+/** Holds the ids of the projects in tabs, in the order they opened, kept in session storage; an id that names no project now gets no tab. */
 @Singleton
 export class TabService implements ITabService {
     private readonly changed = new EventEmitter<IProject[]>("tabs-changed");

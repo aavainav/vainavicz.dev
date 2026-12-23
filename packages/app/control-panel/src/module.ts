@@ -1,6 +1,6 @@
 import { IModule, IServiceRegistration } from "@shrub/core";
 
-import { ControlPanelService, IControlPanelService } from "./services";
+import { IControlPanelService, ControlPanelService } from "./services";
 
 /** Defines the control panel's module: the switches every bootstrapper asks, loaded before anything else. */
 export class ControlPanelModule implements IModule {

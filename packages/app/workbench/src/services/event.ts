@@ -1,5 +1,5 @@
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 export const IEventService = createService<IEventService>("workbench-event-service");
 
@@ -25,16 +25,16 @@ export interface IEventService {
     readonly onLogged: IEvent<IEventEntry>;
 
     /** Logs the event each time it is raised, under the service's key, with what it carried put in words by `describe`. */
-    listen: <TArgs>(service: string, event: IEvent<TArgs>, describe: (args: TArgs) => string) => void;
+    listen: <TValue>(service: string, event: IEvent<TValue>, describe: (value: TValue) => string) => void;
 }
 
 /** How many events are kept: the oldest goes as one more is logged. */
 const kept = 200;
 
 /** What an event carried, in words, or that it couldn't be put in words: a log must never stop what it logs. */
-function toDetail<TArgs>(describe: (args: TArgs) => string, args: TArgs): string {
+function toDetail<TValue>(describe: (value: TValue) => string, value: TValue): string {
     try {
-        return describe(args);
+        return describe(value);
     } catch {
         return "(not described)";
     }
@@ -50,8 +50,8 @@ export class EventService implements IEventService {
     get entries(): ReadonlyArray<IEventEntry> { return this.current; }
     get onLogged(): IEvent<IEventEntry> { return this.logged.event; }
 
-    listen<TArgs>(service: string, event: IEvent<TArgs>, describe: (args: TArgs) => string): void {
-        event(args => this.log(event.name, service, toDetail<TArgs>(describe, args)));
+    listen<TValue>(service: string, event: IEvent<TValue>, describe: (value: TValue) => string): void {
+        event(value => this.log(event.name, service, toDetail<TValue>(describe, value)));
     }
 
     private log(name: string, service: string, detail: string): void {

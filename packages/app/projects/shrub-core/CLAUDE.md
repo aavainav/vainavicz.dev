@@ -1,8 +1,8 @@
 # `@projects/shrub-core`
 
 @shrub/core, as a project the workspace opens: one shrub module that registers it through
-`IWorkspaceConfiguration.registerProject`, with its manifest entry (`@shrub/core`, sixth and last in `order`, kind `"dep"`),
-the file `/project/shrub-core` shows (`shrub-core/main.ts`), and what it draws beside it.
+`IWorkspaceConfiguration.registerProject`, with its manifest entry (`@shrub/core`, sixth and last in `order`, kind
+`"dep"`), the file `/project/shrub-core` shows (`shrub-core/main.ts`), and what it draws beside it.
 
 **@shrub/core is not this site's author's.** It is Jeremy Vainavicz's module loader and DI container
 ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), a dependency the site is built on. Everything

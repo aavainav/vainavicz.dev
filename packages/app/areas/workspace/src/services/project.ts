@@ -14,6 +14,7 @@ export interface IProjectService {
     registerProject: (project: IProject) => void;
 }
 
+/** Holds the projects registered, by id, refusing an id already taken. */
 @Singleton
 export class ProjectService implements IProjectService {
     private readonly projects = new Map<string, IProject>();

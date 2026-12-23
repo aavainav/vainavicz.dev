@@ -1,6 +1,6 @@
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
 import * as zod from "zod";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 import { IStorageService } from "./storage";
 

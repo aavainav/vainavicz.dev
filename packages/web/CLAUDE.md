@@ -17,8 +17,8 @@ bootstrapper to that list, imported from its package: today `WorkspaceBootstrapp
 (`@projects/atom-workbench`), `ControlPanelProjectBootstrapper` (`@projects/control-panel`),
 `RecordsBotProjectBootstrapper` (`@projects/records-bot`), `ShrubCoreProjectBootstrapper` (`@projects/shrub-core`)
 and `VainaviczDevProjectBootstrapper` (`@projects/vainavicz-dev`). The order of the projects in the Manifest comes
-from each project's `order`, not from this list. `@projects/vainavicz-dev` shows `main.tsx` word for word, so a change here
-is copied to its `source.ts` too, and an import added or taken out is added to or taken out of its `modules.ts` and
+from each project's `order`, not from this list. `@projects/vainavicz-dev` shows `main.tsx` word for word, so a change
+here is copied to its `source.ts` too, and an import added or taken out is added to or taken out of its `modules.ts` and
 `package.json`, which its chart runs the file against; its tests fail until both match.
 
 The workspace packages are imported from their built `dist/`, so run `yarn build` at the root before `yarn dev`.

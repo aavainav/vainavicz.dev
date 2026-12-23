@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fakeMediaQueryList } from "@common/testing";
 import * as zod from "zod";
+import { fakeMediaQueryList } from "@common/testing";
 
 import { StorageService, ThemeService } from "../src/services";
 

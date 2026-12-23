@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleLoader } from "@shrub/core";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ControlPanelModule } from "../src/module";
-import { ControlPanelService, IControlPanelService } from "../src/services";
+import { IControlPanelService, ControlPanelService } from "../src/services";
 
 /** Keeps the modules given switched off, as an earlier page's publish would have. */
 function keepOff(...names: string[]): void {

@@ -8,8 +8,8 @@ split: on the left its file, highlighted -- how the project's app is set up to r
 project says so -- and on the right its **preview**, what it draws, running the file as the visitor has it.
 
 Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, `@common/event-emitter`,
-`@common/react`, `@shrub/core`, `react-router`, `sucrase` (which compiles an edit for its preview to run), `zod`. Its styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`,
-`_code.scss`), not its own.
+`@common/react`, `@shrub/core`, `react-router`, `sucrase` (which compiles an edit for its preview to run), `zod`. Its
+styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`, `_code.scss`), not its own.
 
 ## Exports
 
@@ -78,9 +78,9 @@ The other services and components are the workspace's own and are not exported.
   the file. A project's file is the entry of its app -- what a host writes to set it up and run it -- so the left shows
   how the right is made.
 - **A file the project marks `editable` takes the visitor's edits.** `Editor` holds the file as edited, which the
-  colours, the line numbers, the status bar's count and the preview all follow, and draws a bar above it (`workspace__bar`):
-  `Editable` or `Edited`, and Reset, which puts the file back as written (dimmed until there is an edit). A file not
-  marked takes no edit, even one kept for it.
+  colours, the line numbers, the status bar's count and the preview all follow, and draws a bar above it
+  (`workspace__bar`): `Editable` or `Edited`, and Reset, which puts the file back as written (dimmed until there is an
+  edit). A file not marked takes no edit, even one kept for it.
 - **`DraftService` keeps the edits for the session**, by project id, in session storage (key `drafts`, checked with
   `draftsSchema`), so moving to another tab or reloading keeps them. An edit that puts the file back as written is
   removed rather than kept.
@@ -94,9 +94,9 @@ The other services and components are the workspace's own and are not exported.
 - `Preview` makes a `React.lazy` of the project's `preview` once (`useMemo`), inside a `Suspense` that says it is
   loading, and draws it with the file as the visitor has it (`source`). A project's preview loads as its page opens,
   in a chunk of its own (`atom-forms-preview`).
-- `HighlightService` colours TypeScript and JSX the way an editor does, in one pass over the whole file (`tokenPattern`),
-  so a `/* */` comment or a template string can run over lines; it then splits the tokens at each line's end, and joins
-  pieces of a kind side by side (`={{`). The kinds (`TokenKind`):
+- `HighlightService` colours TypeScript and JSX the way an editor does, in one pass over the whole file
+  (`tokenPattern`), so a `/* */` comment or a template string can run over lines; it then splits the tokens at each
+  line's end, and joins pieces of a kind side by side (`={{`). The kinds (`TokenKind`):
   - `comment`: `//` to the line's end, after code too, or `/* */`;
   - `string`: in `"`, `'` or a template, whose `${}` stays part of it;
   - `keyword`: TypeScript's own words (`keywords`), never after a `.`, so `module.default` is a member;
@@ -195,11 +195,12 @@ through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators
 - `project.test.ts`: the open file's tab and numbered lines; an editable file typed over, its colours, numbers, status
   entries and bar following; an edit kept when the editor is drawn again, and Reset putting the file back; a file
   that isn't editable left with no box, no bar and no edit; its status entries, the preview drawn beside the file,
-  and drawn with the file as the visitor has it as they type, not-found for an unknown id, and its status entries cleared when the visitor moves on. It types as a browser does,
-  through the textarea's own `value` setter and an `input` event, since React tracks the value it last set.
+  and drawn with the file as the visitor has it as they type, not-found for an unknown id, and its status entries
+  cleared when the visitor moves on. It types as a browser does, through the textarea's own `value` setter and an
+  `input` event, since React tracks the value it last set.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
-  projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, its status
-  entries, and a row opening its project's file.
+  projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, its
+  status entries, and a row opening its project's file.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the
   overview, closing the open tab (to the one on its left, or overview.md for the last), and closing another tab
   leaving the editor where it is.

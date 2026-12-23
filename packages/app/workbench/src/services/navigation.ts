@@ -1,6 +1,6 @@
 import type { BaseRouteObject, LazyRouteFunction } from "react-router";
-import { IReactRouterService } from "@common/react-router";
 import { createService, Singleton } from "@shrub/core";
+import { IReactRouterService } from "@common/react-router";
 
 export const INavigationRegistrationService = createService<INavigationRegistrationService>("workbench-navigation-registration-service");
 
@@ -25,6 +25,7 @@ export interface IWorkbenchRoute {
     lazy: LazyRouteFunction<BaseRouteObject>;
 }
 
+/** Checks each route has an index or a path, and hands it to the router service. */
 @Singleton
 export class NavigationService implements INavigationRegistrationService {
     constructor(

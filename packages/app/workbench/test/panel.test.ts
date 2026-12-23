@@ -6,12 +6,12 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import Panel from "../src/components/panel";
-import { EventService, IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, PanelService, ServiceCatalogService, ServiceGraphService, StorageService } from "../src/services";
+import { IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, EventService, PanelService, ServiceCatalogService, ServiceGraphService, StorageService } from "../src/services";
 
 /** An event service logging the event given, as a module registers one, its detail what the event carried. */
 function createEventService(changed: EventEmitter<string>): EventService {
     const eventService = new EventService();
-    eventService.listen<string>("test-service", changed.event, args => args);
+    eventService.listen<string>("test-service", changed.event, value => value);
     return eventService;
 }
 

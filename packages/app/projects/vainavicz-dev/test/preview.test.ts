@@ -1,12 +1,12 @@
 import { act, createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { ControlPanelService } from "@app/control-panel";
-import { CompileService, IProjectService, ProjectService } from "@areas/workspace";
+import { IProjectService, CompileService, ProjectService } from "@areas/workspace";
 import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
 
 import Preview from "../src/components/preview";
-import { CompositionService, ICompositionService } from "../src/services/composition";
+import { ICompositionService, CompositionService } from "../src/services/composition";
 import { source } from "../src/source";
 import { edit } from "./main";
 

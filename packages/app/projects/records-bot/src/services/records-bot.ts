@@ -1,8 +1,8 @@
-import { IStorageService } from "@app/workbench";
-import { IRecordService } from "@areas/workspace";
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
 import * as zod from "zod";
+import { IStorageService } from "@app/workbench";
+import { IRecordService } from "@areas/workspace";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 import { composeMessage, IMessage } from "../compose-message";
 
@@ -53,6 +53,7 @@ function count(tally: ITally, outcome: Exclude<keyof ITally, "heard">): ITally {
     return { ...tally, heard: tally.heard + 1, [outcome]: tally[outcome] + 1 };
 }
 
+/** Holds what the bot has done, kept in session storage, and the ids of the records it has heard, in memory; it hears the records from the moment it is made. */
 @Singleton
 export class RecordsBotService implements IRecordsBotService {
     private readonly changed = new EventEmitter<IBotActivity>("records-bot-changed");

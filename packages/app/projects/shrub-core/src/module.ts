@@ -1,5 +1,5 @@
-import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
 import { IModule, IModuleConfigurator } from "@shrub/core";
+import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
 
 import { source } from "./source";
 

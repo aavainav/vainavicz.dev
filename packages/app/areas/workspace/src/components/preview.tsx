@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useMemo } from "react";
+import React, { lazy, useMemo, Suspense } from "react";
 
 import { IPreviewModule } from "../models/project";
 

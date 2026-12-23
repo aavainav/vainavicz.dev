@@ -10,7 +10,7 @@ export interface ISkyService {
     draw: (canvas: HTMLCanvasElement) => void;
 }
 
-/** The stars' colours, read from the theme's custom properties. */
+/** Defines the stars' colours, read from the theme's custom properties. */
 interface IPalette {
     /** Lavender stars: `--ui-star-accent`. */
     readonly accent: string;
@@ -20,7 +20,7 @@ interface IPalette {
     readonly star: string;
 }
 
-/** A canvas's size, in CSS pixels. */
+/** Defines a canvas's size, in CSS pixels. */
 interface ISize {
     /** How tall it is. */
     readonly height: number;
@@ -54,7 +54,7 @@ function toCount(size: ISize, density: number): number {
 /** The stars' colours, as the theme sets them on the canvas. */
 function toPalette(canvas: HTMLCanvasElement): IPalette {
     const style = getComputedStyle(canvas);
-    const read = (name: string) => style.getPropertyValue(`--ui-${name}`).trim();
+    const read = (name: string): string => style.getPropertyValue(`--ui-${name}`).trim();
     return { accent: read("star-accent"), dim: read("star-dim"), star: read("star") };
 }
 
@@ -70,9 +70,9 @@ function dot(context: CanvasRenderingContext2D, x: number, y: number, radius: nu
 /** The field, in three layers for depth: many far, faint stars, fewer nearer ones, and a few bright ones. */
 function drawField(context: CanvasRenderingContext2D, size: ISize, palette: IPalette): void {
     const colours = [palette.star, palette.star, palette.star, palette.accent, palette.dim];
-    const layer = (seed: number, density: number, radius: Range, alpha: Range) => {
+    const layer = (seed: number, density: number, radius: Range, alpha: Range): void => {
         const random = createRandom(seed);
-        for (let i = 0; i < toCount(size, density); i++) {
+        for (let index = 0; index < toCount(size, density); index++) {
             dot(context, random() * size.width, random() * size.height, between(random, radius), colours[Math.floor(random() * colours.length)], between(random, alpha));
         }
     };

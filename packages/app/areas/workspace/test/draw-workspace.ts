@@ -9,7 +9,7 @@ import { createServices, mount, waitFor } from "@common/testing";
 import Overview from "../src/components/overview";
 import Project from "../src/components/project";
 import { IProject } from "../src/models/project";
-import { DraftService, HighlightService, IDraftService, IHighlightService, IProjectService, ITabService, ProjectService, TabService } from "../src/services";
+import { IDraftService, IHighlightService, IProjectService, ITabService, DraftService, HighlightService, ProjectService, TabService } from "../src/services";
 
 /** Defines a drawn workspace: the element it drew in, the router it draws from, and the status service its pages tell what the status bar shows. */
 export interface IDrawnWorkspace {

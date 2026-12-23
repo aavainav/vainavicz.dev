@@ -1,5 +1,5 @@
-import { EventEmitter, IEvent } from "@common/event-emitter";
 import { createService, Singleton } from "@shrub/core";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 export const IStatusService = createService<IStatusService>("workbench-status-service");
 
@@ -14,6 +14,7 @@ export interface IStatusService {
     setEntries: (entries: string[]) => void;
 }
 
+/** Holds the status bar's entries as the open page last set them. */
 @Singleton
 export class StatusService implements IStatusService {
     private readonly changed = new EventEmitter<string[]>("status-changed");

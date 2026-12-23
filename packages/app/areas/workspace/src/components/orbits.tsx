@@ -8,7 +8,7 @@ export interface IOrbitsProps {
     readonly projects: IProject[];
 }
 
-/** A project's moon: its ring round the workspace, its place on it, and the row it is named on. */
+/** Defines a project's moon: its ring round the workspace, its place on it, and the row it is named on. */
 interface IMoon {
     /** The moon's number, its place in the manifest (`01`). */
     readonly number: string;

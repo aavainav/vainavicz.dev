@@ -1,6 +1,6 @@
 import { act, createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ControlPanelService, IControlPanelService } from "@app/control-panel";
+import { IControlPanelService, ControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 

@@ -1,8 +1,8 @@
-import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 
 import { IProject } from "./models/project";
-import { CompileService, DraftService, HighlightService, ICompileService, IDraftService, IHighlightService, IProjectService, IRecordService, ITabService, ProjectService, RecordService, TabService } from "./services";
+import { ICompileService, IDraftService, IHighlightService, IProjectService, IRecordService, ITabService, CompileService, DraftService, HighlightService, ProjectService, RecordService, TabService } from "./services";
 
 export const IWorkspaceConfiguration = createConfig<IWorkspaceConfiguration>();
 

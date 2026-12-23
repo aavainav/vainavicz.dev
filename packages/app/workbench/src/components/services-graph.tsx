@@ -9,7 +9,7 @@ export interface IServicesGraphProps {
     readonly entries: ReadonlyArray<ICatalogEntry>;
 }
 
-/** A line from a service to one it takes. */
+/** Defines a line from a service to one it takes. */
 interface ILink {
     /** The service that takes the other. */
     readonly from: INode;
@@ -17,7 +17,7 @@ interface ILink {
     readonly to: INode;
 }
 
-/** A service as drawn: its dot, with its name beside it. */
+/** Defines a service as drawn: its dot, with its name beside it. */
 interface INode {
     /** The service. */
     readonly entry: ICatalogEntry;
@@ -94,7 +94,10 @@ export default function ServicesGraph({ entries }: IServicesGraphProps): React.J
     const xs = toColumnXs(columns);
     const nodes: INode[] = columns.flatMap((column, at) => column.map((entry, row) => ({ entry, x: xs[at], y: top + row * rowGap })));
     const places = new Map(nodes.map(node => [node.entry.key, node]));
-    const links: ILink[] = nodes.flatMap(node => node.entry.dependencies.filter(key => places.has(key)).map(key => ({ from: node, to: places.get(key)! })));
+    const links: ILink[] = nodes.flatMap(node => node.entry.dependencies.flatMap(key => {
+        const to = places.get(key);
+        return to === undefined ? [] : [{ from: node, to }];
+    }));
     const taken = nodes.filter(node => links.some(link => link.to === node));
     const width = (xs[xs.length - 1] ?? left) + nameGap + Math.ceil(toWidest(columns[columns.length - 1] ?? [])) + left;
     const height = top + Math.max(1, ...columns.map(column => column.length)) * rowGap;

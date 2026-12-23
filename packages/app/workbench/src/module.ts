@@ -1,11 +1,10 @@
 import { createElement, StrictMode } from "react";
 import { RouterProvider } from "react-router";
-
+import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IService, IServiceRegistration } from "@shrub/core";
 import { ControlPanelModule } from "@app/control-panel";
 import { IEvent } from "@common/event-emitter";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
-import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IService, IServiceRegistration } from "@shrub/core";
 
 import {
     IAreaService,
@@ -44,7 +43,7 @@ export interface IWorkbenchConfiguration {
     /** Registers a child route of the top level route whose id is `name`; the workbench route's id is `workbench`. */
     registerChildRoute: (name: string, route: IWorkbenchRoute) => void;
     /** Logs a service's event each time it is raised (`IEventService`): `toEvent` picks the event off the service, and `describe` puts what it carried in words. Makes the service, if nothing has yet. */
-    registerEvent: <TService, TArgs>(service: IService<TService>, toEvent: (instance: TService) => IEvent<TArgs>, describe: (args: TArgs) => string) => void;
+    registerEvent: <TService, TValue>(service: IService<TService>, toEvent: (instance: TService) => IEvent<TValue>, describe: (value: TValue) => string) => void;
     /** Registers a top level route, drawn outside the workbench. */
     registerRoute: (route: IWorkbenchRoute) => void;
 }
@@ -58,8 +57,8 @@ export class WorkbenchModule implements IModule {
         config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
             registerArea: area => services.get<IAreaService>(IAreaService).registerArea(area),
             registerChildRoute: (name, route) => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerChildRoute(name, route),
-            registerEvent: <TService, TArgs>(service: IService<TService>, toEvent: (instance: TService) => IEvent<TArgs>, describe: (args: TArgs) => string) =>
-                services.get<IEventService>(IEventService).listen<TArgs>(service.key, toEvent(services.get<TService>(service)), describe),
+            registerEvent: <TService, TValue>(service: IService<TService>, toEvent: (instance: TService) => IEvent<TValue>, describe: (value: TValue) => string) =>
+                services.get<IEventService>(IEventService).listen<TValue>(service.key, toEvent(services.get<TService>(service)), describe),
             registerRoute: route => services.get<INavigationRegistrationService>(INavigationRegistrationService).registerRoute(route)
         }));
     }

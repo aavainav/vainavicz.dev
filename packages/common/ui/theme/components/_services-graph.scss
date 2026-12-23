@@ -1,7 +1,7 @@
 @use "../variables" as v;
 
 // the panel's Services tab as a graph (services-graph.tsx): a column of services per level, each a dot and its name,
-// and dashed lines from each to the names of those it takes; drawn at its own size, the panel scrolling round it.
+// and dashed lines from each to the names of those it takes; drawn at its own size, the panel scrolling round it;
 // the names are 11px, as the component's charWidth expects
 
 .services-graph {

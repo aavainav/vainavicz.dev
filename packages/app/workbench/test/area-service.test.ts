@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fake } from "@common/testing";
 
-import { AreaService, IWorkbenchArea, NavigationService } from "../src/services";
+import { IWorkbenchArea, AreaService, NavigationService } from "../src/services";
 
 /** An area at its own path, ordered when given an order. */
 function createArea(name: string, order?: number): IWorkbenchArea {

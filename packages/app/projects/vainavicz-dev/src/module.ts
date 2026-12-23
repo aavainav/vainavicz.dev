@@ -1,7 +1,7 @@
-import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
 import { IModule, IModuleConfigurator, IServiceRegistration } from "@shrub/core";
+import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
 
-import { CompositionService, ICompositionService } from "./services/composition";
+import { ICompositionService, CompositionService } from "./services/composition";
 import { source } from "./source";
 
 /** Defines vainavicz.dev, this site, as a project the workspace opens. */

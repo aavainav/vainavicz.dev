@@ -8,6 +8,7 @@ export interface ICompileService {
     compile: (source: string) => Promise<string>;
 }
 
+/** Compiles an edit with sucrase, loaded the first time something is compiled, so a visitor who never edits never downloads it. */
 @Singleton
 export class CompileService implements ICompileService {
     async compile(source: string): Promise<string> {

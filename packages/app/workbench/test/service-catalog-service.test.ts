@@ -1,7 +1,7 @@
+import { createService, IServiceCollection, ServiceMap, Singleton } from "@shrub/core";
 import { describe, expect, it } from "vitest";
 
 import { createServices, fake } from "@common/testing";
-import { createService, IServiceCollection, ServiceMap, Singleton } from "@shrub/core";
 
 import { ICatalogEntry, IServiceCatalogService, ServiceCatalogService } from "../src/services";
 

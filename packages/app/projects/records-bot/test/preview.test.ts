@@ -1,10 +1,10 @@
 import { act, createElement } from "react";
+import { IServiceCollection } from "@shrub/core";
 import { afterEach, describe, expect, it } from "vitest";
 import { IThemeService, StorageService, ThemeService } from "@app/workbench";
-import { CompileService, ICompileService, IRecordService, RecordService } from "@areas/workspace";
+import { ICompileService, IRecordService, CompileService, RecordService } from "@areas/workspace";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
-import { IServiceCollection } from "@shrub/core";
 
 import Preview from "../src/components/preview";
 import { IRecordsBotService, RecordsBotService } from "../src/services/records-bot";

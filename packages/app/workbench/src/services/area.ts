@@ -1,4 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
+
 import { INavigationRegistrationService, IWorkbenchRoute } from "./navigation";
 
 export const IAreaService = createService<IAreaService>("workbench-area-service");
@@ -13,10 +14,10 @@ export interface IAreaService {
 
 /** Defines an area of the site: a section the workbench lists in its explorer and draws in its editor. */
 export interface IWorkbenchArea {
-    /** A unique name for the area. */
-    readonly name: string;
     /** The area's entry in the explorer. */
     readonly menu: IWorkbenchMenu;
+    /** A unique name for the area. */
+    readonly name: string;
 }
 
 /** Defines an area's section of the explorer, and the route it draws in the editor. */
@@ -39,6 +40,7 @@ export interface IWorkbenchMenuItem {
     readonly title: string;
 }
 
+/** Holds the areas by name, refusing a name already taken, and registers each one's route as a child of the workbench route. */
 @Singleton
 export class AreaService implements IAreaService {
     private readonly areas = new Map<string, IWorkbenchArea>();

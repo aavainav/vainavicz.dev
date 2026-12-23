@@ -36,8 +36,8 @@ export default function Preview(): React.JSX.Element {
     const [off, setOff] = useState<ReadonlyArray<string>>(loaded);
     const changes = controlPanel.names.filter(name => loaded.includes(name) !== off.includes(name)).length;
 
-    const toggle = (name: string) => setOff(controlPanel.names.filter(each => each === name ? !off.includes(each) : off.includes(each)));
-    const publish = () => {
+    const toggle = (name: string): void => setOff(controlPanel.names.filter(each => each === name ? !off.includes(each) : off.includes(each)));
+    const publish = (): void => {
         controlPanel.publish(off);
         controlPanel.reload();
     };

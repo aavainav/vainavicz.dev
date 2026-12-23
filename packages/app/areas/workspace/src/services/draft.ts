@@ -1,6 +1,6 @@
-import { IStorageService } from "@app/workbench";
 import { createService, Singleton } from "@shrub/core";
 import * as zod from "zod";
+import { IStorageService } from "@app/workbench";
 
 export const IDraftService = createService<IDraftService>("workspace-draft-service");
 
@@ -17,12 +17,14 @@ export interface IDraftService {
 /** The edits, by project id, as a schema to check what storage hands back. */
 const draftsSchema = zod.record(zod.string(), zod.string());
 
+/** Holds the visitor's edits by project id, kept in session storage, so moving between tabs or reloading keeps them. */
 @Singleton
 export class DraftService implements IDraftService {
     private drafts: ReadonlyMap<string, string>;
     private readonly storageKey = "drafts";
 
-    constructor(@IStorageService private readonly storageService: IStorageService) {
+    constructor(
+        @IStorageService private readonly storageService: IStorageService) {
         this.drafts = new Map(Object.entries(this.storageService.get("session", this.storageKey, draftsSchema) ?? {}));
     }
 
