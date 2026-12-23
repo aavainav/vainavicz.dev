@@ -1,0 +1,166 @@
+@use "../variables" as v;
+
+// the panel along the bottom of the shell, over the status bar, which opens it: a strip of tabs drawn as the editor's,
+// × at its end, and what the open tab shows, scrolling within the panel's height. it sits in the dock with the status
+// bar (_workbench.scss), so the two stay in sight together
+
+.panel {
+    background-color: var(--ui-background);
+    border-top: v.$line-width solid var(--ui-line);
+    display: flex;
+    flex-direction: column;
+    height: min(320px, 45vh);
+
+    // closed; display: flex would otherwise win over the attribute
+    &[hidden] {
+        display: none;
+    }
+}
+
+// what the open tab shows, filling the panel under the strip and scrolling within it
+.panel__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+// a cell of the Services table
+.panel__cell {
+    line-height: 22px;
+    padding: 0 16px 0 0;
+    white-space: nowrap;
+
+    &:first-child {
+        padding-left: 20px;
+    }
+}
+
+.panel__cell--dependencies {
+    color: var(--ui-code-string);
+}
+
+.panel__cell--muted {
+    color: var(--ui-muted);
+}
+
+// × at the end of the strip, as on a project's tab
+.panel__close {
+    background-color: transparent;
+    border: 0;
+    color: var(--ui-muted);
+    cursor: pointer;
+    font-family: v.$font-mono;
+    font-size: 14px;
+    margin: 0 10px;
+    min-height: 24px;
+    min-width: 24px;
+    padding: 0;
+
+    &:hover {
+        background-color: var(--ui-line);
+        color: var(--ui-ink);
+    }
+}
+
+// how many a tab lists, boxed; filled with the accent on the open tab
+.panel__count {
+    border: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    padding: 1px 5px;
+}
+
+// the rest of the strip, beside the tabs, holding ×
+.panel__end {
+    align-items: center;
+    align-self: stretch;
+    border-bottom: v.$line-width solid var(--ui-line);
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+// a column's name, kept in sight as the table scrolls
+.panel__heading {
+    background-color: var(--ui-background);
+    color: var(--ui-muted);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 30px;
+    padding: 0 16px 0 0;
+    position: sticky;
+    text-align: left;
+    text-transform: uppercase;
+    top: 0;
+
+    &:first-child {
+        padding-left: 20px;
+    }
+}
+
+// a message where the open tab has nothing to show
+.panel__hint {
+    color: var(--ui-muted);
+    font-family: v.$font-mono;
+    font-size: 13px;
+    margin: 0;
+    padding: 16px 20px;
+}
+
+// a service shrub hasn't made yet
+.panel__row--unmade {
+    color: var(--ui-muted);
+}
+
+.panel__strip {
+    background-color: var(--ui-tab);
+    display: flex;
+}
+
+.panel__tab {
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-bottom: v.$line-width solid var(--ui-line);
+    border-right: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    cursor: pointer;
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    gap: 8px;
+    letter-spacing: 0.14em;
+    min-height: 36px;
+    padding: 0 16px;
+    text-transform: uppercase;
+
+    &:hover {
+        color: var(--ui-ink);
+    }
+}
+
+// the open tab: no line under it, so it runs into what it shows
+.panel__tab--open {
+    background-color: var(--ui-background);
+    border-bottom-color: transparent;
+    color: var(--ui-ink);
+}
+
+.panel__tab--open .panel__count {
+    background-color: v.$accent;
+    border-color: v.$accent;
+    color: var(--ui-on-accent);
+}
+
+.panel__table {
+    border-collapse: collapse;
+    font-family: v.$font-mono;
+    font-size: 12px;
+    min-width: 100%;
+}
+
+.panel__tabs {
+    display: flex;
+}

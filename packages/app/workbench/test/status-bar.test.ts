@@ -6,7 +6,7 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import StatusBar from "../src/components/status-bar";
-import { IStatusService, StatusService } from "../src/services";
+import { IPanelService, IStatusService, PanelService, StatusService, StorageService } from "../src/services";
 
 /** The modules the site's bootstrappers ask about, in main.tsx's order. */
 const names = ["project-atom-forms", "project-atom-workbench", "project-shrub-core", "project-vainavicz-dev"];
@@ -18,6 +18,7 @@ function drawStatusBar(statusService: StatusService, ...off: string[]): HTMLElem
     names.forEach(name => controlPanel.ifOn(name, name));
     const services = createServices(registration => {
         registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, controlPanel);
+        registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService(new StorageService()));
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
     });
 
@@ -35,7 +36,10 @@ function toEntries(container: HTMLElement): (string | null)[] {
 }
 
 describe("StatusBar", () => {
-    afterEach(() => localStorage.clear());
+    afterEach(() => {
+        localStorage.clear();
+        sessionStorage.clear();
+    });
 
     it("shows the site's signal and the copyright, and no entries until a page sets them", () => {
         const container = drawStatusBar(new StatusService());
@@ -52,6 +56,20 @@ describe("StatusBar", () => {
 
     it("passes over a name kept that no bootstrapper asks about", () => {
         expect(readSignal(drawStatusBar(new StatusService(), "project-gone"))).toBe("● All modules loaded");
+    });
+
+    it("opens and closes the panel's Services tab from its toggle", () => {
+        const container = drawStatusBar(new StatusService());
+        const toggle = container.querySelector<HTMLButtonElement>("#workbench-status__services")!;
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
+        expect(toggle.textContent).toBe("▴ Services");
+
+        act(() => toggle.click());
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+        expect(toggle.textContent).toBe("▾ Services");
+
+        act(() => toggle.click());
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
     });
 
     it("shows the entries a page set before it was drawn", () => {

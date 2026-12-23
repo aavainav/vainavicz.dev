@@ -8,7 +8,7 @@ import { createServices, fake, mount, waitFor } from "@common/testing";
 
 import NotFound from "../src/components/not-found";
 import Workbench from "../src/components/workbench";
-import { AreaService, IAreaService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
+import { AreaService, IAreaService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
 
 /** Draws the workbench at `path` holding the areas given, with not-found as its catch-all, as the module registers it. */
 async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<HTMLElement> {
@@ -19,6 +19,8 @@ async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
         registration.registerInstance<IControlPanelService, ControlPanelService>(IControlPanelService, new ControlPanelService());
+        registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService(new StorageService()));
+        registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));
         registration.registerInstance<IStatusService, StatusService>(IStatusService, new StatusService());
         registration.registerInstance<IThemeService, ThemeService>(IThemeService, themeService);
@@ -53,10 +55,11 @@ describe("Workbench", () => {
         expect(container.querySelector("#workbench-editor #workbench-not-found")?.textContent).toContain("/nowhere");
     });
 
-    it("draws the status bar in the shell, after the editor", async () => {
+    it("draws the panel and the status bar in a dock after the editor, the panel hidden until opened", async () => {
         const container = await drawWorkbench("/");
 
-        expect(container.querySelector("#workbench-editor + #workbench-status")).not.toBeNull();
+        expect(container.querySelector("#workbench-editor + #workbench-dock > #workbench-panel + #workbench-status")).not.toBeNull();
+        expect(container.querySelector<HTMLElement>("#workbench-panel")?.hidden).toBe(true);
     });
 
     it("links to Adam's GitHub in the header, in a new tab", async () => {

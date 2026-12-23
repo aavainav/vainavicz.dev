@@ -1,7 +1,8 @@
 @use "../variables" as v;
 
 // the page, and the shell every area draws in: the header across the top, the explorer down the left, the editor
-// beside it and the status bar (_status-bar.scss) along the bottom. square edges and one-pixel lines, in light and dark
+// beside it and the dock along the bottom, the panel (_panel.scss) over the status bar (_status-bar.scss). square edges
+// and one-pixel lines, in light and dark
 
 body {
     background-color: var(--ui-background);
@@ -146,6 +147,14 @@ code {
     display: flex;
     flex-direction: column;
     min-width: 0;
+}
+
+// the panel (_panel.scss) over the status bar (_status-bar.scss), kept in sight at the bottom of the window together
+// as the page scrolls
+.workbench__dock {
+    bottom: 0;
+    grid-column: 1 / -1;
+    position: sticky;
 }
 
 // a narrow screen stacks the explorer above the editor

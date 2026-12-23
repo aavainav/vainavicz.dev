@@ -1,22 +1,27 @@
 @use "../variables" as v;
 
-// the status bar along the bottom of the shell, kept in sight at the bottom of the window as the page scrolls
+// the status bar along the bottom of the shell, under the panel; the dock they share (_workbench.scss) keeps both in
+// sight at the bottom of the window as the page scrolls
 
 .status-bar {
     background-color: var(--ui-background);
     border-top: v.$line-width solid var(--ui-line);
-    bottom: 0;
     color: var(--ui-muted);
     display: flex;
     flex-wrap: wrap;
     font-family: v.$font-mono;
     font-size: 11px;
     gap: 16px;
-    grid-column: 1 / -1;
     justify-content: space-between;
     letter-spacing: 0.06em;
     padding: 8px 20px;
-    position: sticky;
+}
+
+// the end of the bar: the panel's toggles, then the copyright
+.status-bar__end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .status-bar__entries {
@@ -28,4 +33,21 @@
 // deep space's signal; the entries keep their case, since they are file names
 .status-bar__signal {
     text-transform: uppercase;
+}
+
+// a toggle for one of the panel's tabs, lettered as the signal is; ink while its tab is open
+.status-bar__toggle {
+    background-color: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    text-transform: uppercase;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        color: var(--ui-ink);
+    }
 }

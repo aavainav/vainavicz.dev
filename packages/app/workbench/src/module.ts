@@ -9,6 +9,7 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 import {
     IAreaService,
     INavigationRegistrationService,
+    IPanelService,
     IServiceCatalogService,
     ISkyService,
     IStatusService,
@@ -18,6 +19,7 @@ import {
     IWorkbenchRoute,
     AreaService,
     NavigationService,
+    PanelService,
     ServiceCatalogService,
     SkyService,
     StatusService,
@@ -53,6 +55,7 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAreaService, AreaService>(IAreaService, AreaService);
         registration.register<INavigationRegistrationService, NavigationService>(INavigationRegistrationService, NavigationService);
+        registration.register<IPanelService, PanelService>(IPanelService, PanelService);
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.register<ISkyService, SkyService>(ISkyService, SkyService);
         registration.register<IStatusService, StatusService>(IStatusService, StatusService);
