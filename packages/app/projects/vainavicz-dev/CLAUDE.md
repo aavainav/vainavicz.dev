@@ -7,7 +7,8 @@ vainavicz.dev, this site, as a project the workspace opens: one shrub module tha
 Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench`, `@areas/workspace`,
 `@projects/atom-forms`, `@projects/atom-workbench`, `@projects/records-bot`, `@projects/shrub-core` (the packages
 `main.tsx` imports, which the composition runs it against, and whose `IProjectService` the details find a project's
-page in), `@common/react` (for `useService`), `@shrub/core`, `react-router` (the details' link to a project);
+page in), `@common/module-loader` (`ModuleSorter`, which the composition puts the modules in order with),
+`@common/react` (for `useService`), `@shrub/core`, `react-router` (the details' link to a project);
 `@common/testing` for the tests. Its styles are `@common/ui`'s `_constellation.scss`.
 
 Built from [`@projects/atom-forms`](../atom-forms/CLAUDE.md), the template for a project, and named the same way: the
@@ -18,7 +19,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `VainaviczDevProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import. |
+| `src/bootstrapper.ts` | The bootstrapper: its module's name, `project-vainavicz-dev`, and the lazy import of it. |
 | `src/module.ts` | `VainaviczDevProjectModule`, `name: "project-vainavicz-dev"`. Registers `CompositionService` in `configureServices`, and the project in `configure`, its file `editable`, so the visitor can edit it. |
 | `src/modules.ts` | `modules`: what `main.tsx` can import, by the name it imports each under: the site's own packages, as the site has them loaded, and its stylesheet (`stylesheet`, the import's name), an empty module here. Exactly `main.tsx`'s imports (`modules.test.ts`). |
 | `src/services/composition.ts` | `ICompositionService` / `CompositionService`: reads what a version of `main.tsx` puts together. See *The composition*. |
@@ -35,19 +36,19 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 
 `CompositionService.compose(source)` answers what a version of `main.tsx` puts together, without starting any of it:
 whether it starts the workbench (`isStarted`), whether it imports the stylesheet (`isStyled`), and every module
-starting it would load (`modules`), in the order shrub loads them, each after the modules it needs.
+starting it would load (`modules`), in the order the loader loads them, each after the modules it needs.
 
 - **It runs the file against the site's own packages.** The workspace's `CompileService` compiles it (imports become
   `require` calls), and it runs as the body of an async function, since `main.tsx` awaits at its top level, with a
   `require` that answers from `modules`, so the packages are the ones the site has loaded. Their one change:
   `WorkbenchBootstrapper.start` notes the bootstrappers it is given and starts nothing. An import `modules` doesn't
   have is refused, naming what `main.tsx` can import.
-- **It follows the bootstrappers as starting the workbench would**: the workbench first, then the module each
-  bootstrapper imports. shrub's own walk
-  (`ModuleLoader`'s `expandAndSortModules`) is private, so `follow` does what it does: a function is constructed, or
-  called and what it answers followed if it can't be (an import); a module is made once per class; each module comes
-  after the modules it needs; and what shrub refuses (a cycle, an object that isn't a module, two instances of one
-  module class) is refused in shrub's words.
+- **It follows the bootstrappers as starting the workbench would**, with the site's own loader's `ModuleSorter`
+  (`@common/module-loader`): the workbench first, then every bootstrapper's import, asked for at once, each module put
+  in the order `main.tsx` lists them, after the modules it needs. So the chart's order is the loader's. A module the
+  loader would fail at its import (a cycle, an object that isn't a module, two instances of one module class, or a
+  bootstrapper whose module has another name) is refused in the loader's words; the loader would fail only that
+  module and those that need it, but an edit that does it is shown as an error.
 - **Each module carries what the chart needs** (`IComposedModule`): its `name`, the names of its `dependencies`,
   whether `main.tsx` lists it (`isListed`) rather than its loading because another module needs it, and the name its
   package exports its bootstrapper under (`listedAs`, `WorkspaceBootstrapper`), none for a bootstrapper written in the
@@ -80,7 +81,7 @@ classes, so it matches atom.forms' preview:
   (`while (true);`) holds up their tab, and since the draft is kept for the session, a reload runs it again; closing
   the tab ends it. atom.forms' sandbox is the same, as its frame shares the page's thread.
 
-- **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
+- **Columns, in the order the loader loads them**: a module that needs nothing is in the first column, any other one
   column past the furthest of the modules it needs, so as written `devtools`, `react` and `react-router`, then the
   workbench, then the workspace, then the five projects. Columns are at most 109 units apart, closer when that leaves the
   last column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300
@@ -131,7 +132,8 @@ the shared packages' source through the vitest aliases, as atom-forms' does.
   (the workspace and the five projects listed, the workbench, `devtools`, `react` and `react-router` loaded for them,
   dependencies first, styled); a project's bootstrapper taken out; `WorkspaceBootstrapper` taken out, the workspace still loading
   for the projects but not listed; the stylesheet's import taken out; the workbench never started; a module written in
-  the file; a module that needs itself, refused as shrub refuses it; an import
+  the file; a module that needs itself, and a bootstrapper whose module has another name, each refused as the loader
+  refuses it; an import
   the site doesn't have; and a file that throws.
 - `constellation.test.ts`, the chart of a composition given: a star per module, in its column; the kinds of star; the
   workspace dashed when not listed; a line per module needed, between the stars; names beside the last column's stars

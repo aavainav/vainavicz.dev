@@ -43,3 +43,8 @@ alone and every area's are `module` and `index`. A chunk whose name would repeat
 (`workbench`), and one from a dependency is named after the dependency (`sucrase`, which the workspace loads the
 first time a visitor edits a file or opens vainavicz.dev, whose chart compiles its file; `@scope/name` would be
 `scope-name`). Only the production build has chunks; `yarn dev` serves every file by its own path.
+
+**To do: a shared chunk's name.** A chunk shared by several others has no file it starts at, so `nameChunk` leaves it
+Vite's own name, after one of the modules in it, which moves as the code does: the 131 kB chunk the page loads up
+front was `services` (with `lib` beside it) until the workbench drew its areas' routes itself, and is `not-found`
+since. Giving shared chunks a steady name (`shared`) in `nameChunk` would stop that.

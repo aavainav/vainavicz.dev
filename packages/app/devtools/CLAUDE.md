@@ -5,7 +5,8 @@ status bar, which opens it; and the log every module's events go to. `DevtoolsMo
 workbench's `WorkbenchModule`, so it loads first, and every module after it can register its events. The workbench
 keeps the row the dock sits in (`workbench-dock`, `workbench__dock`) and draws `Dock` in it.
 
-Module dependencies: none. Package dependencies: `@common/event-emitter`, `@common/react`, `@shrub/core`, `zod`;
+Module dependencies: none. Package dependencies: `@common/event-emitter`, `@common/module-loader`
+(`IModuleStatusService`, which the status bar's signal follows), `@common/react`, `@shrub/core`, `zod`;
 `@common/testing` for the tests. It imports nothing of the workbench's, which depends on it. Its styles are
 `@common/ui`'s (`_panel.scss`, `_services-graph.scss`, `_status-bar.scss`), not its own.
 
@@ -17,21 +18,26 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@comm
 | `IDevtoolsConfiguration` | What a module's `configure` resolves to have its events logged: `registerEvent(service, toEvent, describe)`. See *Events*. |
 | `Dock` | The panel over the status bar, for the workbench to draw in its last row. |
 | `IEventService` / `EventService` / `IEventEntry` | Logs the events the modules register: `entries`, the last 200, oldest first; `onLogged`, raised with each as it is logged; and `listen(service, event, describe)`. See *Events*. |
-| `IPanelService` / `PanelService` / `PanelTab` / `ServicesView` | Holds which of the panel's tabs is open (`"events" \| "services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change; and how the Services tab shows the services (`"graph" \| "table"`): `view`, `setView(view)`, and `onViewChanged`. See *Panel*. |
+| `IPanelService` / `PanelService` / `PanelTab` | Holds which of the panel's tabs is open (`"events" \| "services"`), or `undefined` while it is closed: `tab`, `open(tab)`, `close()`, `toggle(tab)`, and `onChanged` raised with each change. See *Panel*. |
 | `IServiceCatalogService` / `ServiceCatalogService`, `ICatalogEntry`, `Lifetime` | Lists the site's services as shrub registered them, for the panel: `getEntries()`, each with its `key`, its `lifetime`, the keys of the services its constructor takes (`dependencies`), and whether shrub has created it (`isCreated`). See *Service catalog*. |
 | `IServiceGraphService` / `ServiceGraphService` | Lays the catalog's entries out for the Services tab's graph: `layOut(entries)` answers them in columns, by level. See *Panel*. |
+| `IServicesViewService` / `ServicesViewService` / `ServicesView` | Holds how the Services tab shows the services (`"graph" \| "table"`): `view`, `setView(view)`, and `onChanged` raised with each change. See *Panel*. |
 | `IStatusService` / `StatusService` | Holds what the status bar says about the open page: `entries`, `setEntries(entries)`, and `onChanged` raised with each new list. |
 
 The components other than `Dock` are the devtools' own and are not exported.
 
 ## Status bar
 
-- `StatusBar` runs along the bottom of the site, under the explorer and the editor: deep space's signal
-  (`● All modules loaded`), then what the open page says about itself, and at the far end the panel's toggles, one per
+- `StatusBar` runs along the bottom of the site, under the explorer and the editor: deep space's signal, saying how
+  the site's modules loaded, then what the open page says about itself, and at the far end the panel's toggles, one per
   tab (`▴ Services` and `▴ Events`, each `▾` while its tab is open), and `© <year> Adam`. It is the last of the dock
   (see *Panel*), which sticks to the bottom of the window as the page scrolls, so it has the page's background.
-- **The signal always says every module loaded**: the site loads in one go, so if a module fails the site never
-  starts, and there is no bar to say so.
+- **The signal follows the modules' statuses** (`@common/module-loader`'s `IModuleStatusService`, which the loader
+  registers before any module): `✕ 1 module failed` or `✕ <n> modules failed`, in the `error` colour
+  (`status-bar__signal--failed`), once any has; else `◌ Loading modules` while any is loading; else `● All modules
+  loaded`. An area or a project that fails takes down only the modules that need it, and the site keeps going, so the
+  bar is there to say so. The mark is for the eye alone. The bar follows `onChanged`, which carries one module, by reading every
+  entry again, and reads them again once it listens, so it never misses a module that loaded or failed in between.
 - **The page in the editor says what it is through `IStatusService`**, which any area can use: it sets its entries
   as it is drawn and clears them (`setEntries([])`) as it goes, in an effect, so moving between pages clears the old
   one's before the new one sets its own. A page that sets nothing (not-found) leaves only the signal.
@@ -51,7 +57,10 @@ The components other than `Dock` are the devtools' own and are not exported.
   tab's body, scrolling within the panel, which is 320px tall (45% of the window on a short one). Closed, it is
   `hidden`.
 - **The Services tab shows the service catalog** (see *Service catalog*) as a table or as a graph, picked by the
-  switch among its tools (`Table`, `Graph`, the view on show filled with the accent and `aria-pressed`). `ServicesTab`
+  switch among its tools (`Table`, `Graph`, the view on show filled with the accent and `aria-pressed`).
+  **`IServicesViewService` holds the view, apart from the panel**: `ServicesTools` draws the switch and the legend at
+  the strip's end, and `ServicesTab` the view under it; each follows the service's `onChanged`, reading the view again
+  once it listens, and the panel only places them while the tab is open. A reload starts on the table. `ServicesTab`
   reads the catalog again each second while drawn, as shrub raises nothing when it creates a service, so a service
   created as the visitor goes about the site (a project's, once it is opened) is marked created in either view. If the
   catalog can't be read it says so in one line, `devtools-panel__unread`, in place of either.
@@ -99,7 +108,8 @@ The components other than `Dock` are the devtools' own and are not exported.
   entries; and `service-catalog-service.test.ts` runs against a real `ServiceMap`, so an update that changes what it
   reads fails there first.
 - Entries come in the order registered: @shrub/core's own (`instantiation-service`, `service-collection`,
-  `options-service`), then module by module, in the order shrub configures them, the devtools' first.
+  `options-service`), then `module-status-service`, an instance the loader registers before any module, then module by
+  module, in the order the loader configures them, the devtools' first.
   Shrub doesn't record which module registered a service.
 - Shrub raises nothing when it creates a service, so `isCreated` is as of the call: read the entries again to see what
   has been created since.
@@ -115,10 +125,10 @@ The components other than `Dock` are the devtools' own and are not exported.
   change, and the devtools never learn of another module's services.
 - `registerEvent` makes the service, if nothing has yet, and hands its event to `IEventService.listen` under the
   service's key. Every service registered so far is made at the site's start anyway.
-- **What is registered**: the devtools' own panel (`panel-changed`, the tab or `closed`; `panel-view-changed`, the
-  view) and status bar (`status-changed`, its entries, or `cleared`); the workbench's theme (`theme-changed`); the
-  workspace's records (`records-received`, `2 records`) and tabs (`tabs-changed`, the projects' ids, or `overview.md
-  alone`); and the records bot's activity (`records-bot-changed`, `heard 2 · posted 1`).
+- **What is registered**: the devtools' own panel (`panel-changed`, the tab or `closed`), Services view
+  (`services-view-changed`, the view) and status bar (`status-changed`, its entries, or `cleared`); the workbench's
+  areas (`areas-changed`, their names, as each registers) and theme (`theme-changed`); the workspace's records (`records-received`, `2 records`) and tabs (`tabs-changed`, the
+  projects' ids, or `overview.md alone`); and the records bot's activity (`records-bot-changed`, `heard 2 · posted 1`).
 - **`EventService` keeps the last 200**, oldest first, each an `IEventEntry`: when it was raised (`at`), what it carried
   in words (`detail`), which it is (`id`, counting from 1 since the page loaded), the event's own name (`name`, as its
   `EventEmitter` was named) and the service's key (`service`). They are kept in memory only, so a reload starts the
@@ -160,16 +170,22 @@ aliases; `oxc.decorator.legacy` lets the services' decorators compile. Some test
   one past the furthest of two it takes), a column ordered so lines don't cross, those nothing takes last in the first
   column with equals in the order registered, a key not listed counted as nothing, a loop and a service taking itself
   laid out, and nothing for none.
-- `panel-service.test.ts` covers starting closed, opening and closing, toggling (a tab's toggle while the other is
-  open moving to it), and the view, the table until set; each change raised, and nothing when nothing changes.
-- `panel.test.ts` draws the panel over a real panel service, a real event service, a real catalog and a real graph
-  service: hidden while closed, the Services tab selected with its count once opened, the Events tab selected with its
-  count and its rows newest first, the log followed as events are logged (counted while the Services tab is open), the
-  switch moving between the table and the graph with the legend (its ● marked for the purple) shown only with the
-  graph, × closing it, and a tab and view set after its first draw but before it listened.
-- `services-tab.test.ts` draws the tab over a real catalog of a few services, on fake timers: the table or the graph
-  as asked, a service created since marked created a second later, and the line in place of either view when the
-  catalog can't be read.
+- `panel-service.test.ts` covers starting closed, opening and closing, and toggling (a tab's toggle while the other is
+  open moving to it); each change raised, and nothing when nothing changes.
+- `services-view-service.test.ts` covers the table until the view is set; each change raised, and nothing when nothing
+  changes.
+- `panel.test.ts` draws the panel over a real panel service, a real event service, a real catalog, a real graph
+  service and a real view service: hidden while closed, the Services tab selected with its count once opened, the
+  Events tab selected with its count and its rows newest first, the log followed as events are logged (counted while
+  the Services tab is open), the tab's tools switching its body between the table and the graph, × closing it, and a
+  tab opened after its first draw but before it listened.
+- `services-tools.test.ts` draws the tools over a real view service: Table pressed and no legend until the view is
+  set; the switch setting the view, with the legend (its ● marked for the purple) shown only with the graph; and a view
+  set after its first draw but before it listened.
+- `services-tab.test.ts` draws the tab over a real catalog of a few services and a real view service, on fake timers:
+  the table, then the graph once the view is set to it, and a view set after its first draw but before it listened; a
+  service created since marked created a second later; and the line in place of either view when the catalog can't be
+  read.
 - `services-table.test.ts` draws the table of entries given: its headings and rows exactly, the row of a service not
   created muted, and the ● of each created one marked for the purple.
 - `services-graph.test.ts` draws the graph of entries given over a real graph service, its places exactly: each
@@ -177,13 +193,15 @@ aliases; `oxc.decorator.legacy` lets the services' decorators compile. Some test
   end of each name it takes (none to a key not listed) with one end mark per service taken, a service not created
   hollow and muted, and one image to a screen reader.
 - `status-service.test.ts` covers starting empty and setting entries.
-- `status-bar.test.ts` draws the bar over a real status service and a real panel service: the signal and copyright,
-  entries set before it was drawn, entries following the service, the Services toggle opening and closing its tab,
-  and the Events toggle opening its tab, the two moving the panel between them, and a tab opened after its first draw
-  but before it listened.
+- `status-bar.test.ts` draws the bar over a real status service, a real module status service and a real panel
+  service: the signal and copyright; the signal for every module loaded, and for modules loading; the signal following
+  the statuses, counting the modules that failed in the error colour; a module failed after its first draw but before
+  it listened; entries set before it was drawn, entries following the service, the Services toggle opening and
+  closing its tab, and the Events toggle opening its tab, the two moving the panel between them, and a tab opened after
+  its first draw but before it listened.
 - `change-first.ts` is the tests' helper, not a test, a copy of the workbench tests' own: `ChangeFirst`, drawn just
   before the component under test, makes a change as its effect runs, after that component's first draw and before
-  it listens, as the open page's effects run before the dock's; the panel and status bar tests draw it to check each
-  reads its value again once it listens.
+  it listens, as the open page's effects run before the dock's; the panel, status bar, Services tab and Services tools
+  tests draw it to check each reads its value again once it listens.
 
 That the dock sits after the editor, in the workbench's row, is checked in the workbench's `workbench.test.ts`.

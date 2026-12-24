@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 /** The workspace packages the devtools reach, mapped to their source, so their tests need no build first. */
 const packageSources: Readonly<Record<string, string>> = {
     "@common/event-emitter": "../../common/event-emitter/src/index.ts",
+    "@common/module-loader": "../../common/module-loader/src/index.ts",
     "@common/react": "../../common/react/src/index.ts",
     "@common/testing": "../../common/testing/src/index.ts"
 };

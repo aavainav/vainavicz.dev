@@ -50,7 +50,7 @@ export class WorkspaceModule implements IModule {
             menu: {
                 items: [{ href: "/", title: "overview.md" }],
                 order: 1,
-                route: { index: true, lazy: () => import("./components/overview").then(module => ({ Component: module.default })) },
+                route: { index: true, load: () => import("./components/overview") },
                 title: "Workspace"
             }
         });
@@ -61,7 +61,7 @@ export class WorkspaceModule implements IModule {
             menu: {
                 items: projects.map(project => ({ href: `/project/${project.id}`, title: project.title })),
                 order: 2,
-                route: { path: "project/:id", lazy: () => import("./components/project").then(module => ({ Component: module.default })) },
+                route: { path: "project/:id", load: () => import("./components/project") },
                 title: "Manifest"
             }
         });

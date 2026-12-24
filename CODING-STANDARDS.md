@@ -124,7 +124,6 @@ import { Code } from "./code";
 - Members are alphabetical within each group.
 - An object type in a signature gets a named interface of its own: `Promise<IPreviewModule>`, not
   `Promise<{ default: ComponentType }>`.
-- An interface that is only a call signature keeps `(): T;` (`IModuleBootstrapper`).
 
 ```ts
 /** Defines the service holding the site's theme. */
@@ -194,14 +193,18 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - **A module reaches another only through the configuration it offers**: `IWorkbenchConfiguration.registerArea`,
   `IWorkspaceConfiguration.registerProject`. Each module registers its own services' events with
   `IDevtoolsConfiguration.registerEvent` in its `configure`.
-- **A bootstrapper stays an arrow function.** Shrub tries `new` on each import first, so a `function () {}` would be
-  constructed rather than called:
+- **A bootstrapper names the module it imports**, as the module names itself, so the loader can show it loading, or
+  failed, before it arrives; the loader fails a module whose name isn't the bootstrapper's:
 
   ```ts
-  export const bootstrapper: IModuleBootstrapper = () => import("./module").then(module => module.RecordsBotProjectModule);
+  export const bootstrapper: IModuleBootstrapper = {
+      name: "project-records-bot",
+      load: () => import("./module").then(module => module.RecordsBotProjectModule)
+  };
   ```
 
-- **Every route is lazy**: `lazy: () => import("./components/x").then(module => ({ Component: module.default }))`.
+- **Every area's page is lazy**: its route's `load: () => import("./components/x")`, the page the module's default
+  export.
 - **New dependencies are kept to a minimum.** A package pins exact versions (`"zod": "4.6.7"`) and lists workspace
   packages at `1.0.0`.
 

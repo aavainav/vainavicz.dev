@@ -1,0 +1,199 @@
+import { createConfig, createOptions, IModule, IModuleConfigurator, IServiceCollection, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader } from "@shrub/core";
+import { describe, expect, it, vi } from "vitest";
+
+import { IModuleBootstrapper, IModuleEntry, IModuleStatusService, ModuleLoader } from "../src";
+
+/** Defines a small site of modules, each writing the hooks it runs to the same list: a core, a shell that needs it and configures the modules after it inside its next, an area that needs the shell, and a project that needs the area. */
+interface ISite {
+    /** The area's class. */
+    readonly area: ModuleConstructor;
+    /** The project's class. */
+    readonly project: ModuleConstructor;
+    /** The shell's class: the main bundle. */
+    readonly shell: ModuleConstructor;
+}
+
+/** Makes a module class named `name` that needs `dependencies`, writing each hook it runs to `calls`; `configure`, if given, runs inside its own configure. */
+function createModule(calls: string[], name: string, dependencies: ModuleConstructor[] = [], configure?: (configurator: IModuleConfigurator) => Promise<void>): ModuleConstructor {
+    return class implements IModule {
+        readonly name = name;
+        readonly dependencies = dependencies;
+
+        initialize(): void {
+            calls.push(`${name} initialize`);
+        }
+
+        configureServices(): void {
+            calls.push(`${name} configureServices`);
+        }
+
+        async configure(configurator: IModuleConfigurator): Promise<void> {
+            calls.push(`${name} configure`);
+            await configure?.(configurator);
+        }
+    };
+}
+
+/** Makes the small site, its modules writing their hooks to `calls`. */
+function createSite(calls: string[]): ISite {
+    const core = createModule(calls, "core");
+    const shell = createModule(calls, "shell", [core], async ({ next }) => {
+        await next();
+        calls.push("shell configured after next");
+    });
+    const area = createModule(calls, "area", [shell]);
+    return { area, project: createModule(calls, "project", [area]), shell };
+}
+
+/** A bootstrapper whose import answers the module given at once. */
+function toBootstrapper(name: string, module: ModuleInstanceOrConstructor): IModuleBootstrapper {
+    return { name, load: async () => module };
+}
+
+/** The statuses the load recorded, without their times or the stacks of their errors, which differ from run to run. */
+function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt">[] {
+    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
+}
+
+describe("ModuleLoader", () => {
+    it("runs every module's hooks in the order shrub's ModuleLoader does, a module's next configuring the modules after it", async () => {
+        const shrubCalls: string[] = [];
+        const shrubSite = createSite(shrubCalls);
+        await ShrubModuleLoader.load([{ name: "host", dependencies: [shrubSite.shell, async () => shrubSite.project, async () => shrubSite.area] }]);
+
+        const calls: string[] = [];
+        const site = createSite(calls);
+        await new ModuleLoader().load({ bootstrappers: [toBootstrapper("project", site.project), toBootstrapper("area", site.area)], modules: [site.shell] });
+
+        expect(calls).toEqual(shrubCalls);
+        expect(calls).toEqual([
+            "core initialize", "shell initialize", "area initialize", "project initialize",
+            "core configureServices", "shell configureServices", "area configureServices", "project configureServices",
+            "core configure", "shell configure", "area configure", "project configure", "shell configured after next"
+        ]);
+    });
+
+    it("asks for every bootstrapper's import at once, and loads the modules in the order they are listed, whatever order they land in", async () => {
+        const calls: string[] = [];
+        const site = createSite(calls);
+        const other = createModule(calls, "other", [site.shell]);
+        const areaLanding = Promise.withResolvers<ModuleInstanceOrConstructor>();
+        const otherLanding = Promise.withResolvers<ModuleInstanceOrConstructor>();
+        const asked: string[] = [];
+
+        const loading = new ModuleLoader().load({
+            bootstrappers: [
+                { name: "area", load: () => { asked.push("area"); return areaLanding.promise; } },
+                { name: "other", load: () => { asked.push("other"); return otherLanding.promise; } }
+            ],
+            modules: [site.shell]
+        });
+        expect(asked).toEqual(["area", "other"]);
+
+        otherLanding.resolve(other);
+        areaLanding.resolve(site.area);
+        await loading;
+        expect(calls.filter(call => call.endsWith(" configure"))).toEqual(["core configure", "shell configure", "area configure", "other configure"]);
+    });
+
+    it("answers a configuration one module registers to the modules after it, with the services", async () => {
+        const IServicesConfiguration = createConfig<IServiceCollection>();
+        const answered: IServiceCollection[] = [];
+        const registering: IModule = { name: "registering", initialize: ({ config }) => config(IServicesConfiguration).register(({ services }) => services) };
+        const asking: IModule = { name: "asking", dependencies: [registering], configure: ({ config }) => { answered.push(config.get<IServiceCollection>(IServicesConfiguration)); } };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("asking", asking)], modules: [registering] });
+
+        expect(answered).toEqual([services]);
+    });
+
+    it("records each module: loading until it lands, then what it needs and when it arrived, then loaded; the main bundle's with no time", async () => {
+        const site = createSite([]);
+        const landing = Promise.withResolvers<ModuleInstanceOrConstructor>();
+        const loader = new ModuleLoader();
+
+        const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
+        expect(loader.statuses.entries).toEqual([{ name: "core", needs: [], status: "loading" }, { name: "shell", needs: ["core"], status: "loading" }, { name: "area", status: "loading" }]);
+
+        landing.resolve(site.area);
+        const services = await loading;
+        expect(readStatuses(services)).toEqual([{ name: "core", needs: [], status: "loaded" }, { name: "shell", needs: ["core"], status: "loaded" }, { name: "area", needs: ["shell"], status: "loaded" }]);
+        expect(loader.statuses.entries.map(entry => typeof entry.arrivedAt)).toEqual(["undefined", "undefined", "number"]);
+    });
+
+    it("fails a module whose import fails, and every module that needs it, writing each to the console, and loads the rest", async () => {
+        const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const calls: string[] = [];
+        const site = createSite(calls);
+        const other = createModule(calls, "other", [site.shell]);
+        const offline = new Error("offline");
+
+        const services = await new ModuleLoader().load({
+            bootstrappers: [{ name: "area", load: () => Promise.reject(offline) }, toBootstrapper("project", site.project), toBootstrapper("other", other)],
+            modules: [site.shell]
+        });
+
+        expect(readStatuses(services)).toEqual([
+            { name: "core", needs: [], status: "loaded" },
+            { name: "shell", needs: ["core"], status: "loaded" },
+            { error: { message: "offline", step: "import" }, name: "area", needs: ["shell"], status: "failed" },
+            { error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", needs: ["area"], status: "failed" },
+            { name: "other", needs: ["shell"], status: "loaded" }
+        ]);
+        expect(calls.filter(call => call.startsWith("area") || call.startsWith("project"))).toEqual([]);
+        expect(calls).toContain("other configure");
+        expect(errors.mock.calls.map(([message]) => message)).toEqual(["area failed in import.", "project failed in initialize."]);
+        expect(errors.mock.calls[0][1]).toBe(offline);
+    });
+
+    it.each(["initialize", "configureServices", "configure"] as const)("fails a module that throws in %s, and every module that needs it, and loads the rest", async step => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const calls: string[] = [];
+        const site = createSite(calls);
+        const broken = (): never => {
+            throw new Error(`broken in ${step}`);
+        };
+        const area: IModule = {
+            name: "area",
+            dependencies: [site.shell],
+            configure: step === "configure" ? broken : undefined,
+            configureServices: step === "configureServices" ? broken : undefined,
+            initialize: step === "initialize" ? broken : undefined
+        };
+        const project: IModule = { name: "project", dependencies: [area] };
+        const other = createModule(calls, "other", [site.shell]);
+
+        const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("area", area), toBootstrapper("project", project), toBootstrapper("other", other)], modules: [site.shell] });
+
+        expect(readStatuses(services).filter(entry => entry.status === "failed")).toEqual([
+            { error: { message: `broken in ${step}`, step }, name: "area", needs: ["shell"], status: "failed" },
+            { error: { message: "It needs area, which failed.", step }, name: "project", needs: ["area"], status: "failed" }
+        ]);
+        expect(calls).toContain("other configure");
+        expect(calls.at(-1)).toBe("shell configured after next");
+    });
+
+    it("fails a module whose bootstrapper names it otherwise, one that needs itself, and one that binds settings", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const site = createSite([]);
+        const looped: IModule = { name: "loop", get dependencies() { return [this]; } };
+        const configured: IModule = { name: "configured", initialize: ({ settings }) => settings.bindToOptions(createOptions("configured-options")) };
+
+        const services = await new ModuleLoader().load({
+            bootstrappers: [toBootstrapper("tools", site.area), toBootstrapper("loop", looped), toBootstrapper("configured", configured)],
+            modules: [site.shell]
+        });
+
+        expect(readStatuses(services).slice(2)).toEqual([
+            { error: { message: "The bootstrapper of tools imports a module named area.", step: "import" }, name: "tools", status: "failed" },
+            { error: { message: "Circular dependency has been detected with module loop", step: "import" }, name: "loop", status: "failed" },
+            { error: { message: "The site's modules have no settings to bind.", step: "initialize" }, name: "configured", needs: [], status: "failed" }
+        ]);
+    });
+
+    it("rejects when a module of the main bundle can't be put in order, as shrub does, since the site can't start without it", async () => {
+        const looped: IModule = { name: "loop", get dependencies() { return [this]; } };
+
+        await expect(new ModuleLoader().load({ bootstrappers: [], modules: [looped] })).rejects.toThrow("Circular dependency has been detected with module loop");
+    });
+});

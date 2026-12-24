@@ -30,9 +30,14 @@
     gap: 20px;
 }
 
-// deep space's signal; the entries keep their case, since they are file names
+// deep space's signal, saying how the site's modules loaded; the entries keep their case, since they are file names
 .status-bar__signal {
     text-transform: uppercase;
+}
+
+// the signal once a module has failed, in the colour of what went wrong
+.status-bar__signal--failed {
+    color: var(--ui-error);
 }
 
 // a toggle for one of the panel's tabs, lettered as the signal is; ink while its tab is open

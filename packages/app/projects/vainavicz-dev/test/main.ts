@@ -1,7 +1,7 @@
 import { IComposedModule } from "../src/services/composition";
 import { source } from "../src/source";
 
-/** What main.tsx loads as written, in shrub's order. */
+/** What main.tsx loads as written, in the loader's order. */
 export const asWritten: IComposedModule[] = [
     { dependencies: [], isListed: false, name: "devtools" },
     { dependencies: [], isListed: false, name: "react" },

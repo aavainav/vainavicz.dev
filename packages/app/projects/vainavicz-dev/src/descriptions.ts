@@ -38,7 +38,7 @@ export const descriptions: Readonly<Record<string, IModuleDescription>> = {
     },
     "react-router": {
         package: "@common/react-router",
-        text: "The bridge between shrub and react-router: it collects the routes every module adds, and builds the site's one router from them."
+        text: "The bridge between shrub and react-router: it builds the site's one router from the routes modules add. The workbench adds one route for every path, and draws each area's route inside it."
     },
     "workbench": {
         package: "@app/workbench",

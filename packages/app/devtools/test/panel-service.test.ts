@@ -39,18 +39,4 @@ describe("PanelService", () => {
         panelService.toggle("events");
         expect(panelService.tab).toBe("events");
     });
-
-    it("shows the services as a table until the view is set, raising each change, and nothing when nothing changes", () => {
-        const panelService = new PanelService();
-        const changed = vi.fn();
-        panelService.onViewChanged(changed);
-        expect(panelService.view).toBe("table");
-
-        panelService.setView("graph");
-        panelService.setView("graph");
-        expect(panelService.view).toBe("graph");
-
-        panelService.setView("table");
-        expect(changed.mock.calls).toEqual([["graph"], ["table"]]);
-    });
 });

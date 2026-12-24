@@ -7,6 +7,7 @@ const packageSources: Readonly<Record<string, string>> = {
     "@app/workbench": "../../workbench/src/index.ts",
     "@areas/workspace": "../../areas/workspace/src/index.ts",
     "@common/event-emitter": "../../../common/event-emitter/src/index.ts",
+    "@common/module-loader": "../../../common/module-loader/src/index.ts",
     "@common/react": "../../../common/react/src/index.ts",
     "@common/react-router": "../../../common/react-router/src/index.ts",
     "@common/testing": "../../../common/testing/src/index.ts",

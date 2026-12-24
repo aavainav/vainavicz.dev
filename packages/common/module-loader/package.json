@@ -1,0 +1,22 @@
+{
+    "name": "@common/module-loader",
+    "description": "Loads the site's shrub modules as shrub's ModuleLoader does, with every area's chunk downloading at once, each module kept apart, and each one's status recorded.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "test": "vitest run",
+        "test-types": "tsc -p test/tsconfig.json",
+        "test-watch": "vitest"
+    },
+    "dependencies": {
+        "@common/event-emitter": "1.0.0",
+        "@shrub/core": "0.5.91"
+    }
+}

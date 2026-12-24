@@ -1,18 +1,27 @@
-import React from "react";
-import { Link, NavLink, Outlet } from "react-router";
+import React, { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router";
 import { Dock } from "@app/devtools";
 import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
+import { AreaRoutes } from "./area-routes";
 import { Sky } from "./sky";
 import { ThemeToggle } from "./theme-toggle";
 
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";
 
-/** The workbench: a header, an explorer with a section for every area, the editor the current route draws in, and the row under them that holds the devtools' dock. */
+/** The workbench: a header, an explorer with a section for every area, the editor each area's route draws in, and the row under them that holds the devtools' dock. It follows the areas as they register. */
 export default function Workbench(): React.JSX.Element {
-    const areas = useService<IAreaService>(IAreaService).getAreas();
+    const areaService = useService<IAreaService>(IAreaService);
+    const [areas, setAreas] = useState(() => areaService.getAreas());
+
+    useEffect(() => {
+        const listener = areaService.onChanged(setAreas);
+        // an area can register between the first draw and now: catch up with it
+        setAreas(areaService.getAreas());
+        return () => listener.remove();
+    }, [areaService]);
 
     return (
         <div id="workbench" className="workbench">
@@ -35,7 +44,7 @@ export default function Workbench(): React.JSX.Element {
                 ))}
             </nav>
             <main id="workbench-editor" className="workbench__editor">
-                <Outlet />
+                <AreaRoutes areas={areas} />
             </main>
             <div id="workbench-dock" className="workbench__dock">
                 <Dock />

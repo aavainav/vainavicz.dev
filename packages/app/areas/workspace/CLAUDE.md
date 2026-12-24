@@ -8,15 +8,15 @@ split: on the left its file, highlighted -- how the project's app is set up to r
 project says so -- and on the right its **preview**, what it draws, running the file as the visitor has it.
 
 Module dependencies: `WorkbenchModule`. Package dependencies: `@app/devtools` (`IDevtoolsConfiguration`,
-`IStatusService`), `@app/workbench`, `@common/event-emitter`, `@common/react`, `@shrub/core`, `react-router`, `sucrase`
-(which compiles an edit for its preview to run), `zod`. Its styles are `@common/ui`'s (`_workspace.scss`,
+`IStatusService`), `@app/workbench`, `@common/event-emitter`, `@common/module-loader` (`IModuleBootstrapper`),
+`@common/react`, `@shrub/core`, `react-router`, `sucrase` (which compiles an edit for its preview to run), `zod`. Its styles are `@common/ui`'s (`_workspace.scss`,
 `_overview.scss`, `_code.scss`), not its own.
 
 ## Exports
 
 | Export | What it is |
 | --- | --- |
-| `WorkspaceBootstrapper` | The lazy module import the web app's `main.tsx` lists. |
+| `WorkspaceBootstrapper` | The bootstrapper the web app's `main.tsx` lists (`@common/module-loader`'s `IModuleBootstrapper`): its module's name, `workspace`, and the lazy import of it. |
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
 | `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
 | `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `note` (what it does, in a sentence, under its title in the manifest), `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
@@ -34,13 +34,14 @@ The other services and components are the workspace's own and are not exported.
 ## How it works
 
 - **`WorkspaceModule.configure` calls `await next()` before its areas**, with only its events registered ahead of it
-  (see below). shrub's `next` is one iterator over every
+  (see below). The loader's `next`, as shrub's, is one iterator over every
   loaded module, so every module after the workspace (every project, since they depend on it) configures, and so
   registers, before the call returns. Only then does the workspace register its two areas with the workbench:
   `workspace`, the Workspace section with `overview.md` and the index route (`/`), and `manifest`, the Manifest
   section with a link per project, in `order` (unordered ones last), and the `project/:id` route. One module can own
-  two areas because an area is a section of the explorer and its route. The workbench builds its router after that,
-  so the routes are in place.
+  two areas because an area is a section of the explorer and its route. It waits so the manifest links every project;
+  the workbench draws an area's route from the moment it registers (its `CLAUDE.md`). A route loads its page lazily,
+  `load: () => import("./components/overview")`.
 - **Before `await next()`, it registers two of its services' events with the devtools' log**
   (`IDevtoolsConfiguration.registerEvent`, the devtools' `CLAUDE.md`, *Events*): `IRecordService.onReceived`, as `1 record` or `<n> records`, and
   `ITabService.onChanged`, as the ids of the projects in tabs, or `overview.md alone`. **Before, not after**: the

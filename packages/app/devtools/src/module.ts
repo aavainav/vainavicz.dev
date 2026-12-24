@@ -6,6 +6,7 @@ import {
     IPanelService,
     IServiceCatalogService,
     IServiceGraphService,
+    IServicesViewService,
     IStatusService,
     EventService,
     PanelService,
@@ -13,6 +14,7 @@ import {
     ServiceCatalogService,
     ServiceGraphService,
     ServicesView,
+    ServicesViewService,
     StatusService
 } from "./services";
 
@@ -40,6 +42,7 @@ export class DevtoolsModule implements IModule {
         registration.register<IPanelService, PanelService>(IPanelService, PanelService);
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.register<IServiceGraphService, ServiceGraphService>(IServiceGraphService, ServiceGraphService);
+        registration.register<IServicesViewService, ServicesViewService>(IServicesViewService, ServicesViewService);
         registration.register<IStatusService, StatusService>(IStatusService, StatusService);
     }
 
@@ -47,7 +50,7 @@ export class DevtoolsModule implements IModule {
         // the devtools register their own services' events as every module does
         const devtools = config.get<IDevtoolsConfiguration>(IDevtoolsConfiguration);
         devtools.registerEvent<IPanelService, PanelTab | undefined>(IPanelService, panelService => panelService.onChanged, tab => tab ?? "closed");
-        devtools.registerEvent<IPanelService, ServicesView>(IPanelService, panelService => panelService.onViewChanged, view => view);
+        devtools.registerEvent<IServicesViewService, ServicesView>(IServicesViewService, servicesViewService => servicesViewService.onChanged, view => view);
         devtools.registerEvent<IStatusService, string[]>(IStatusService, statusService => statusService.onChanged, entries => entries.length === 0 ? "cleared" : entries.join(" · "));
     }
 }

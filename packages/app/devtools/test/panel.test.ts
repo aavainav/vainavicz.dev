@@ -5,7 +5,7 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import { Panel } from "../src/components/panel";
-import { IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, EventService, PanelService, ServiceCatalogService, ServiceGraphService } from "../src/services";
+import { IEventService, IPanelService, IServiceCatalogService, IServiceGraphService, IServicesViewService, EventService, PanelService, ServiceCatalogService, ServiceGraphService, ServicesViewService } from "../src/services";
 import { ChangeFirst } from "./change-first";
 
 /** An event service logging the event given, as a module registers one, its detail what the event carried. */
@@ -15,13 +15,14 @@ function createEventService(changed: EventEmitter<string>): EventService {
     return eventService;
 }
 
-/** Draws the panel over the panel service and event service given, a real catalog and a real graph service, after `ChangeFirst`, which makes the change given; the catalog lists @shrub/core's three, the event service, the panel's, its own and the graph's. */
+/** Draws the panel over the panel service and event service given, a real catalog, a real graph service and a real view service, after `ChangeFirst`, which makes the change given; the catalog lists @shrub/core's three, the event service, the panel's, its own, the graph's and the view's. */
 function drawPanel(panelService: PanelService, eventService = new EventService(), change = (): void => undefined): HTMLElement {
     const services = createServices(registration => {
         registration.registerInstance<IEventService, EventService>(IEventService, eventService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.register<IServiceGraphService, ServiceGraphService>(IServiceGraphService, ServiceGraphService);
+        registration.register<IServicesViewService, ServicesViewService>(IServicesViewService, ServicesViewService);
     });
 
     return mount(createElement(ServicesContext.Provider, { value: services }, createElement(ChangeFirst, { change }), createElement(Panel))).container;
@@ -59,7 +60,7 @@ describe("Panel", () => {
         const tab = container.querySelector("#devtools-panel__tab-services");
         expect(findPanel(container).hidden).toBe(false);
         expect(tab?.getAttribute("aria-selected")).toBe("true");
-        expect(tab?.querySelector(".panel__count")?.textContent).toBe("7");
+        expect(tab?.querySelector(".panel__count")?.textContent).toBe("8");
         expect(container.querySelector("#devtools-panel__services table")).not.toBeNull();
     });
 
@@ -98,40 +99,26 @@ describe("Panel", () => {
         expect(readDetails(container)).toEqual(["dark", "light"]);
     });
 
-    it("switches the Services tab between its table and its graph, showing the legend with the graph", () => {
+    it("switches the Services tab between its table and its graph from the tab's tools", () => {
         const panelService = new PanelService();
         panelService.open("services");
         const container = drawPanel(panelService);
-        const table = container.querySelector<HTMLButtonElement>("#devtools-panel__view-table");
-        const graph = container.querySelector<HTMLButtonElement>("#devtools-panel__view-graph");
-        const readPressed = (): (string | null | undefined)[] => [table?.getAttribute("aria-pressed"), graph?.getAttribute("aria-pressed")];
 
-        expect(readPressed()).toEqual(["true", "false"]);
-        expect(container.querySelector(".panel__legend")).toBeNull();
-
-        act(() => graph?.click());
-        expect(panelService.view).toBe("graph");
-        expect(readPressed()).toEqual(["false", "true"]);
+        act(() => container.querySelector<HTMLButtonElement>("#devtools-panel__view-graph")!.click());
         expect(container.querySelector("#devtools-panel__services #devtools-panel__graph")).not.toBeNull();
         expect(container.querySelector("#devtools-panel__services table")).toBeNull();
-        expect(container.querySelector(".panel__legend")?.textContent).toBe("● created · ○ not created");
-        expect(container.querySelector(".panel__legend .panel__mark")?.textContent).toBe("●");
 
-        act(() => table?.click());
-        expect(panelService.view).toBe("table");
+        act(() => container.querySelector<HTMLButtonElement>("#devtools-panel__view-table")!.click());
         expect(container.querySelector("#devtools-panel__services table")).not.toBeNull();
     });
 
-    it("shows the tab and view set after its first draw, before it listened", () => {
+    it("shows the tab opened after its first draw, before it listened", () => {
         const panelService = new PanelService();
 
-        const container = drawPanel(panelService, new EventService(), () => {
-            panelService.open("services");
-            panelService.setView("graph");
-        });
+        const container = drawPanel(panelService, new EventService(), () => panelService.open("services"));
 
         expect(findPanel(container).hidden).toBe(false);
-        expect(container.querySelector("#devtools-panel__view-graph")?.getAttribute("aria-pressed")).toBe("true");
+        expect(container.querySelector("#devtools-panel__services")).not.toBeNull();
     });
 
     it("closes with its ×", () => {

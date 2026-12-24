@@ -1,5 +1,6 @@
 import { act, createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { IModuleStatusService, ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
@@ -7,10 +8,11 @@ import { StatusBar } from "../src/components/status-bar";
 import { IPanelService, IStatusService, PanelService, StatusService } from "../src/services";
 import { ChangeFirst } from "./change-first";
 
-/** Draws the status bar over the status service given, after `ChangeFirst`, which makes the change given to the panel service. */
-function drawStatusBar(statusService: StatusService, change: (panelService: IPanelService) => void = () => undefined): HTMLElement {
+/** Draws the status bar over the status service and the module status service given, after `ChangeFirst`, which makes the change given to the panel service. */
+function drawStatusBar(statusService: StatusService, moduleStatusService = new ModuleStatusService(), change: (panelService: IPanelService) => void = () => undefined): HTMLElement {
     const panelService = new PanelService();
     const services = createServices(registration => {
+        registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, moduleStatusService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
     });
@@ -35,6 +37,46 @@ describe("StatusBar", () => {
         expect(readSignal(container)).toBe("● All modules loaded");
         expect(container.querySelector(".status-bar__copyright")?.textContent).toBe(`© ${new Date().getFullYear()} Adam`);
         expect(toEntries(container)).toEqual([]);
+    });
+
+    it("says every module loaded once each has", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setLoaded("devtools");
+        moduleStatusService.setLoaded("workspace");
+
+        expect(readSignal(drawStatusBar(new StatusService(), moduleStatusService))).toBe("● All modules loaded");
+    });
+
+    it("says the modules are loading while any is", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setLoaded("devtools");
+        moduleStatusService.setLoading("workspace");
+
+        expect(readSignal(drawStatusBar(new StatusService(), moduleStatusService))).toBe("◌ Loading modules");
+    });
+
+    it("follows the modules' statuses, counting those that failed in the error colour", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setLoading("workspace");
+        moduleStatusService.setLoading("project-tools");
+        const signal = drawStatusBar(new StatusService(), moduleStatusService).querySelector(".status-bar__signal")!;
+        expect(signal.textContent).toBe("◌ Loading modules");
+        expect(signal.classList.contains("status-bar__signal--failed")).toBe(false);
+
+        act(() => moduleStatusService.setFailed("workspace", "import", new Error("Failed to fetch")));
+        expect(signal.textContent).toBe("✕ 1 module failed");
+        expect(signal.classList.contains("status-bar__signal--failed")).toBe(true);
+
+        act(() => moduleStatusService.setFailed("project-tools", "import", new Error("It needs workspace, which failed.")));
+        expect(signal.textContent).toBe("✕ 2 modules failed");
+    });
+
+    it("shows a module failed after its first draw, before it listened", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setLoading("workspace");
+        const container = drawStatusBar(new StatusService(), moduleStatusService, () => moduleStatusService.setFailed("workspace", "import", new Error("Failed to fetch")));
+
+        expect(readSignal(container)).toBe("✕ 1 module failed");
     });
 
     it("opens and closes the panel's Services tab from its toggle", () => {
@@ -71,7 +113,7 @@ describe("StatusBar", () => {
     });
 
     it("shows the panel's tab as opened after its first draw, before it listened", () => {
-        const container = drawStatusBar(new StatusService(), panelService => panelService.open("events"));
+        const container = drawStatusBar(new StatusService(), new ModuleStatusService(), panelService => panelService.open("events"));
 
         expect(container.querySelector("#devtools-status__events")?.getAttribute("aria-expanded")).toBe("true");
     });

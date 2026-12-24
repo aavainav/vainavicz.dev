@@ -1,22 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
-import { fake } from "@common/testing";
 
-import { IWorkbenchArea, AreaService, NavigationService } from "../src/services";
+import { IWorkbenchArea, AreaService } from "../src/services";
 
 /** An area at its own path, ordered when given an order. */
 function createArea(name: string, order?: number): IWorkbenchArea {
-    return { name, menu: { items: [], order, route: { path: name, lazy: async () => ({}) }, title: name } };
-}
-
-/** The area service, over a navigation service that only records the routes it is handed. */
-function createAreaService(): { areaService: AreaService; navigationService: NavigationService } {
-    const navigationService = fake(NavigationService, { registerChildRoute: vi.fn() });
-    return { areaService: new AreaService(navigationService), navigationService };
+    return { name, menu: { items: [], order, route: { path: name, load: async () => ({ default: () => null }) }, title: name } };
 }
 
 describe("AreaService", () => {
     it("answers the areas in menu order, unordered ones last in the order they came", () => {
-        const { areaService } = createAreaService();
+        const areaService = new AreaService();
         areaService.registerArea(createArea("about"));
         areaService.registerArea(createArea("projects"));
         areaService.registerArea(createArea("overview", 1));
@@ -24,19 +17,28 @@ describe("AreaService", () => {
         expect(areaService.getAreas().map(area => area.name)).toEqual(["overview", "about", "projects"]);
     });
 
-    it("registers an area's route as a child of the workbench route", () => {
-        const { areaService, navigationService } = createAreaService();
-        const area = createArea("overview");
+    it("raises every area, in menu order, as each registers", () => {
+        const areaService = new AreaService();
+        const changed = vi.fn<(areas: IWorkbenchArea[]) => void>();
+        areaService.onChanged(changed);
 
-        areaService.registerArea(area);
+        areaService.registerArea(createArea("about"));
+        areaService.registerArea(createArea("overview", 1));
 
-        expect(navigationService.registerChildRoute).toHaveBeenCalledWith("workbench", area.menu.route);
+        expect(changed.mock.calls.map(([areas]) => areas.map(area => area.name))).toEqual([["about"], ["overview", "about"]]);
     });
 
     it("rejects a second area with a name already taken", () => {
-        const { areaService } = createAreaService();
+        const areaService = new AreaService();
         areaService.registerArea(createArea("overview"));
 
         expect(() => areaService.registerArea(createArea("overview"))).toThrow("An area named overview is already registered.");
+    });
+
+    it("rejects an area whose route has neither an index nor a path", () => {
+        const area = createArea("nowhere");
+        const routeless = { ...area, menu: { ...area.menu, route: { load: area.menu.route.load } } };
+
+        expect(() => new AreaService().registerArea(routeless)).toThrow("A route needs an index or a path.");
     });
 });

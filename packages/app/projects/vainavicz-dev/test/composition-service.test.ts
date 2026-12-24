@@ -40,14 +40,19 @@ describe("CompositionService", () => {
 }
 
 // an area`],
-            ["        VainaviczDevProjectBootstrapper\n", "        VainaviczDevProjectBootstrapper,\n        async () => ToolsProjectModule\n"]
+            ["        VainaviczDevProjectBootstrapper\n", "        VainaviczDevProjectBootstrapper,\n        { name: \"project-tools\", load: async () => ToolsProjectModule }\n"]
         ));
         expect(modules).toEqual([...asWritten, { dependencies: ["workspace"], isListed: true, name: "project-tools" }]);
     });
 
-    it("refuses a module that needs itself, as shrub does", async () => {
-        const looped = edit(["        VainaviczDevProjectBootstrapper\n", "        VainaviczDevProjectBootstrapper,\n        async () => ({ name: \"loop\", get dependencies() { return [this]; } })\n"]);
+    it("refuses a module that needs itself, as the loader does", async () => {
+        const looped = edit(["        VainaviczDevProjectBootstrapper\n", "        VainaviczDevProjectBootstrapper,\n        { name: \"loop\", load: async () => ({ name: \"loop\", get dependencies() { return [this]; } }) }\n"]);
         await expect(compositionService.compose(looped)).rejects.toThrow("Circular dependency has been detected with module loop");
+    });
+
+    it("refuses a bootstrapper that imports a module of another name, as the loader does", async () => {
+        const misnamed = edit(["        VainaviczDevProjectBootstrapper\n", "        VainaviczDevProjectBootstrapper,\n        { name: \"project-tools\", load: async () => ({ name: \"project-gadgets\" }) }\n"]);
+        await expect(compositionService.compose(misnamed)).rejects.toThrow("The bootstrapper of project-tools imports a module named project-gadgets.");
     });
 
     it("refuses an import the site doesn't have, naming what main.tsx can import", async () => {

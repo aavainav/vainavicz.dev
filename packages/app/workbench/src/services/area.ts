@@ -1,15 +1,24 @@
+import type { ComponentType } from "react";
 import { createService, Singleton } from "@shrub/core";
-
-import { INavigationRegistrationService, IWorkbenchRoute } from "./navigation";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 export const IAreaService = createService<IAreaService>("workbench-area-service");
 
 /** Defines the service holding the workbench's areas. */
 export interface IAreaService {
+    /** Raised with every area, in menu order, each time one registers. */
+    readonly onChanged: IEvent<IWorkbenchArea[]>;
+
     /** Gets every area in menu order; those with no order come last, in the order they registered. */
     getAreas: () => IWorkbenchArea[];
-    /** Registers an area, and its route as a child of the workbench route. */
+    /** Registers an area: its section of the explorer, and its route in the editor. */
     registerArea: (area: IWorkbenchArea) => void;
+}
+
+/** Defines what a route's `load` answers: a module whose default export is the page it draws, as `import("./components/x")` gives it. */
+export interface IRouteModule {
+    /** The page. */
+    readonly default: ComponentType;
 }
 
 /** Defines an area of the site: a section the workbench lists in its explorer and draws in its editor. */
@@ -40,14 +49,24 @@ export interface IWorkbenchMenuItem {
     readonly title: string;
 }
 
-/** Holds the areas by name, refusing a name already taken, and registers each one's route as a child of the workbench route. */
+/** Defines an area's route: where in the editor it draws, under the workbench's path, and the page it draws there. */
+export interface IWorkbenchRoute {
+    /** Whether it draws at the workbench's own path, `/`; a route needs this or a path. */
+    readonly index?: boolean;
+    /** Its path, under the workbench's (`project/:id`); a route needs this or index. */
+    readonly path?: string;
+
+    /** Loads its page, the first time the route is drawn. */
+    load: () => Promise<IRouteModule>;
+}
+
+/** Holds the areas by name, refusing a name already taken and a route with neither an index nor a path, and raises them all, in menu order, as each registers. The workbench draws an area from the moment it registers, so an area can register at any time. */
 @Singleton
 export class AreaService implements IAreaService {
-    private readonly areas = new Map<string, IWorkbenchArea>();
+    private areas: ReadonlyMap<string, IWorkbenchArea> = new Map();
+    private readonly changed = new EventEmitter<IWorkbenchArea[]>("areas-changed");
 
-    constructor(
-        @INavigationRegistrationService private readonly navigationRegistrationService: INavigationRegistrationService) {
-    }
+    get onChanged(): IEvent<IWorkbenchArea[]> { return this.changed.event; }
 
     getAreas(): IWorkbenchArea[] {
         const order = (area: IWorkbenchArea): number => area.menu.order ?? Number.MAX_SAFE_INTEGER;
@@ -59,7 +78,11 @@ export class AreaService implements IAreaService {
             throw new Error(`An area named ${area.name} is already registered.`);
         }
 
-        this.navigationRegistrationService.registerChildRoute("workbench", area.menu.route);
-        this.areas.set(area.name, area);
+        if (!area.menu.route.index && !area.menu.route.path) {
+            throw new Error("A route needs an index or a path.");
+        }
+
+        this.areas = new Map([...this.areas, [area.name, area]]);
+        void this.changed.emit(this.getAreas());
     }
 }

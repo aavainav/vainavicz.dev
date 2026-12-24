@@ -13,8 +13,8 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "@app/workbench": "1.0.0",
         "@areas/workspace": "1.0.0",
+        "@common/module-loader": "1.0.0",
         "@shrub/core": "0.5.91"
     }
 }

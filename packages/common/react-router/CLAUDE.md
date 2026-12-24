@@ -29,7 +29,9 @@ Module dependencies: none. Package dependencies: `@shrub/core`, `react-router` (
 - **Nothing here decides when to call `createRouter()`.** The caller should register its root, `await next()` so
   every other module can `addRoute`/`addChildRoute` first, and only then call it; whatever registers after is
   silently too late. Nothing is registered as an index route here either, since react-router's default-path
-  behaviour is a decision left to whichever module owns the root.
+  behaviour is a decision left to whichever module owns the root. On this site the workbench adds one route, the
+  shell at every path (`/*`), and builds the router at once, drawing the areas' routes inside the shell with
+  `useRoutes` (its `CLAUDE.md`), so nothing registers too late.
 
 ## Tests
 

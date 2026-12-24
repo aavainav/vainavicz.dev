@@ -1,14 +1,48 @@
 import React, { useEffect, useState } from "react";
+import { IModuleEntry, IModuleStatusService } from "@common/module-loader";
 import { useService } from "@common/react";
 
 import { IPanelService, IStatusService } from "../services";
 
-/** The status bar along the bottom of the shell: the site's signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, then Events), and the copyright. */
+/** Defines what the signal says about the site's modules. */
+interface ISignal {
+    /** Whether a module has failed, which shows the signal in the error colour. */
+    readonly isFailed: boolean;
+    /** The mark before its words, for the eye only. */
+    readonly mark: string;
+    /** What it says. */
+    readonly text: string;
+}
+
+/** The signal for the modules as the loader records them: how many failed, if any have; else that they are loading, while any is; else that every one loaded. */
+function toSignal(modules: ReadonlyArray<IModuleEntry>): ISignal {
+    const failed = modules.filter(module => module.status === "failed").length;
+    if (failed > 0) {
+        return { isFailed: true, mark: "✕", text: failed === 1 ? "1 module failed" : `${failed} modules failed` };
+    }
+
+    return modules.some(module => module.status === "loading")
+        ? { isFailed: false, mark: "◌", text: "Loading modules" }
+        : { isFailed: false, mark: "●", text: "All modules loaded" };
+}
+
+/** The status bar along the bottom of the shell: the modules' signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, then Events), and the copyright. */
 export const StatusBar = (): React.JSX.Element => {
+    const moduleStatusService = useService<IModuleStatusService>(IModuleStatusService);
     const panelService = useService<IPanelService>(IPanelService);
     const statusService = useService<IStatusService>(IStatusService);
     const [entries, setEntries] = useState(() => statusService.entries);
+    const [modules, setModules] = useState(() => moduleStatusService.entries);
     const [tab, setTab] = useState(() => panelService.tab);
+    const signal = toSignal(modules);
+
+    useEffect(() => {
+        // the event carries the one module that changed, so read them all again
+        const listener = moduleStatusService.onChanged(() => setModules(moduleStatusService.entries));
+        // a module can load or fail between the first draw and now: catch up with it
+        setModules(moduleStatusService.entries);
+        return () => listener.remove();
+    }, [moduleStatusService]);
 
     useEffect(() => {
         const listener = statusService.onChanged(setEntries);
@@ -27,8 +61,7 @@ export const StatusBar = (): React.JSX.Element => {
     return (
         <footer id="devtools-status" className="status-bar">
             <span className="status-bar__entries">
-                {/* every module has loaded whenever the bar is drawn, since one that fails stops the site starting */}
-                <span className="status-bar__signal"><span aria-hidden="true">●</span> All modules loaded</span>
+                <span className={signal.isFailed ? "status-bar__signal status-bar__signal--failed" : "status-bar__signal"}><span aria-hidden="true">{signal.mark}</span> {signal.text}</span>
                 {entries.map((entry, index) => <span key={index} className="status-bar__entry">{entry}</span>)}
             </span>
             <span className="status-bar__end">

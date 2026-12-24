@@ -9,8 +9,8 @@
 here presents it that way: the `"dep"` kind in the manifest, the sample's first lines, and the chart's caption. Keep it
 so in any change.
 
-Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench` (for `IModuleBootstrapper`),
-`@areas/workspace`, `@shrub/core`; `@common/testing` for the tests.
+Module dependencies: `WorkspaceModule`. Package dependencies: `@areas/workspace`, `@common/module-loader` (for
+`IModuleBootstrapper`), `@shrub/core`; `@common/testing` for the tests.
 
 Built from [`@projects/atom-forms`](../atom-forms/CLAUDE.md), the template for a project, and named the same way: the
 package's name in kebab case everywhere (`@shrub/core` is `shrub-core`).
@@ -20,7 +20,7 @@ package's name in kebab case everywhere (`@shrub/core` is `shrub-core`).
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `ShrubCoreProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import. |
+| `src/bootstrapper.ts` | The bootstrapper: its module's name, `project-shrub-core`, and the lazy import of it. |
 | `src/module.ts` | `ShrubCoreProjectModule`, `name: "project-shrub-core"`. Registers the project in `configure`. |
 | `src/source.ts` | The text of `shrub-core/main.ts`, as a template string: how this site uses shrub, trimmed from the workspace's own module. A `WorkspaceModule` offers `IWorkspaceConfiguration` (`initialize`), registers `IProjectService` (`configureServices`) and lists the projects after `await next()` (`configure`); a `ShrubCoreProjectModule` depending on it registers itself; `ModuleLoader.load` starts them. A sample, not a file that runs: `./services` and `./workbench` stand in for the site's own. |
 | `src/components/preview.tsx` | What it draws beside its file, loaded lazily in its own `shrub-core-preview` chunk: a flowchart of the sample's `ModuleLoader.load`, and the credit. |
