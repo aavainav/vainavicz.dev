@@ -25,17 +25,17 @@ export const StatusBar = (): React.JSX.Element => {
     }, [panelService]);
 
     return (
-        <footer id="workbench-status" className="status-bar">
+        <footer id="devtools-status" className="status-bar">
             <span className="status-bar__entries">
                 {/* every module has loaded whenever the bar is drawn, since one that fails stops the site starting */}
                 <span className="status-bar__signal"><span aria-hidden="true">●</span> All modules loaded</span>
                 {entries.map((entry, index) => <span key={index} className="status-bar__entry">{entry}</span>)}
             </span>
             <span className="status-bar__end">
-                <button id="workbench-status__services" type="button" className="status-bar__toggle" aria-controls="workbench-panel" aria-expanded={tab === "services"} onClick={() => panelService.toggle("services")}>
+                <button id="devtools-status__services" type="button" className="status-bar__toggle" aria-controls="devtools-panel" aria-expanded={tab === "services"} onClick={() => panelService.toggle("services")}>
                     <span aria-hidden="true">{tab === "services" ? "▾" : "▴"}</span> Services
                 </button>
-                <button id="workbench-status__events" type="button" className="status-bar__toggle" aria-controls="workbench-panel" aria-expanded={tab === "events"} onClick={() => panelService.toggle("events")}>
+                <button id="devtools-status__events" type="button" className="status-bar__toggle" aria-controls="devtools-panel" aria-expanded={tab === "events"} onClick={() => panelService.toggle("events")}>
                     <span aria-hidden="true">{tab === "events" ? "▾" : "▴"}</span> Events
                 </button>
                 <span className="status-bar__copyright">© {new Date().getFullYear()} Adam</span>

@@ -1,17 +1,16 @@
 import React from "react";
 import { Link, NavLink, Outlet } from "react-router";
+import { Dock } from "@app/devtools";
 import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
-import { Panel } from "./panel";
 import { Sky } from "./sky";
-import { StatusBar } from "./status-bar";
 import { ThemeToggle } from "./theme-toggle";
 
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";
 
-/** The workbench: a header, an explorer with a section for every area, the editor the current route draws in, and the dock under them: the panel over the status bar. */
+/** The workbench: a header, an explorer with a section for every area, the editor the current route draws in, and the row under them that holds the devtools' dock. */
 export default function Workbench(): React.JSX.Element {
     const areas = useService<IAreaService>(IAreaService).getAreas();
 
@@ -39,8 +38,7 @@ export default function Workbench(): React.JSX.Element {
                 <Outlet />
             </main>
             <div id="workbench-dock" className="workbench__dock">
-                <Panel />
-                <StatusBar />
+                <Dock />
             </div>
         </div>
     );

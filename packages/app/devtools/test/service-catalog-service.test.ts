@@ -55,7 +55,7 @@ describe("ServiceCatalogService", () => {
             ["instantiation-service", "scoped"],
             ["service-collection", "scoped"],
             ["options-service", "singleton"],
-            ["workbench-service-catalog-service", "scoped"],
+            ["devtools-service-catalog-service", "scoped"],
             ["clock-service", "instance"],
             ["ledger-service", "singleton"],
             ["report-service", "singleton"]
@@ -70,13 +70,13 @@ describe("ServiceCatalogService", () => {
             "options-service": [],
             "report-service": ["ledger-service", "clock-service"],
             "service-collection": [],
-            "workbench-service-catalog-service": ["service-collection"]
+            "devtools-service-catalog-service": ["service-collection"]
         });
     });
 
     it("says which have been created: an instance as registered, the rest as each is first asked for", () => {
         const services = createCollection();
-        expect(readEntries(services, entry => entry.isCreated)).toMatchObject({ "clock-service": true, "ledger-service": false, "report-service": false, "workbench-service-catalog-service": true });
+        expect(readEntries(services, entry => entry.isCreated)).toMatchObject({ "clock-service": true, "ledger-service": false, "report-service": false, "devtools-service-catalog-service": true });
 
         services.get<ReportService>(IReportService);
         expect(readEntries(services, entry => entry.isCreated)).toMatchObject({ "ledger-service": true, "report-service": true });

@@ -60,7 +60,7 @@ setTheme(theme: Theme): void {
 | An event | An `on…` getter over a private emitter, both named for what happened: `<thing>-<what happened>` | `onChanged` over `new EventEmitter<Theme>("theme-changed")`, `onReceived` over `"records-received"` |
 | Private members | `private`, with no `#` or `_` | `private readonly storageKey = "theme";` |
 | A project | The project's own name everywhere | `@projects/records-bot`, id `records-bot`, module `project-records-bot`, `RecordsBotProjectModule`, `RecordsBotProjectBootstrapper` |
-| Element ids | `<area>-<element>__<part>` | `workbench-status__services` |
+| Element ids | `<area>-<element>__<part>` | `devtools-status__services` |
 | CSS classes | BEM | `status-bar__toggle`, `theme-toggle__option--on` |
 
 Names are whole words: `panelService`, `listener`, `module => module.default`. Don't use abbreviations or single
@@ -100,7 +100,7 @@ other capitalized names (classes, components, types), each group alphabetical: `
 import React, { useEffect, useState } from "react";
 import { createService, IModule, IServiceRegistration, Singleton } from "@shrub/core";
 import * as zod from "zod";
-import { IStatusService } from "@app/workbench";
+import { IStatusService } from "@app/devtools";
 import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
@@ -192,8 +192,8 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   fails its schema gives `undefined` or a default, and never throws at the caller. Storage that is switched off or
   full doesn't throw either.
 - **A module reaches another only through the configuration it offers**: `IWorkbenchConfiguration.registerArea`,
-  `IWorkspaceConfiguration.registerProject`. Each module registers its own services' events with `registerEvent` in
-  its `configure`.
+  `IWorkspaceConfiguration.registerProject`. Each module registers its own services' events with
+  `IDevtoolsConfiguration.registerEvent` in its `configure`.
 - **A bootstrapper stays an arrow function.** Shrub tries `new` on each import first, so a `function () {}` would be
   constructed rather than called:
 

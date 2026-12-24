@@ -1,5 +1,5 @@
 import { IModule, IModuleConfigurator, IServiceRegistration } from "@shrub/core";
-import { IWorkbenchConfiguration } from "@app/workbench";
+import { IDevtoolsConfiguration } from "@app/devtools";
 import { IWorkspaceConfiguration, WorkspaceModule } from "@areas/workspace";
 
 import { IBotActivity, IRecordsBotService, RecordsBotService } from "./services/records-bot";
@@ -18,7 +18,7 @@ export class RecordsBotProjectModule implements IModule {
         // the bot listens from the moment it is made, so it is made now: it hears a report issued on atom.forms' page too, before its own page opens
         services.get<IRecordsBotService>(IRecordsBotService);
 
-        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerEvent<IRecordsBotService, IBotActivity>(IRecordsBotService, botService => botService.onChanged, activity => `heard ${activity.tally.heard} · posted ${activity.tally.posted}`);
+        config.get<IDevtoolsConfiguration>(IDevtoolsConfiguration).registerEvent<IRecordsBotService, IBotActivity>(IRecordsBotService, botService => botService.onChanged, activity => `heard ${activity.tally.heard} · posted ${activity.tally.posted}`);
 
         config.get<IWorkspaceConfiguration>(IWorkspaceConfiguration).registerProject({
             file: { name: "records-bot/compose-message.ts", source },

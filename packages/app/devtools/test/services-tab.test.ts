@@ -5,14 +5,13 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import { ServicesTab } from "../src/components/services-tab";
-import { IPanelService, IServiceCatalogService, IServiceGraphService, IStatusService, IStorageService, PanelService, ServiceCatalogService, ServiceGraphService, ServicesView, StatusService, StorageService } from "../src/services";
+import { IPanelService, IServiceCatalogService, IServiceGraphService, IStatusService, PanelService, ServiceCatalogService, ServiceGraphService, ServicesView, StatusService } from "../src/services";
 
-/** A collection holding, after @shrub/core's own services, the catalog, the graph's layout, storage, the status bar's service and the panel's, which takes storage. */
+/** A collection holding, after @shrub/core's own services, the catalog, the graph's layout, the status bar's service and the panel's. */
 function createCollection(): IServiceCollection {
     return createServices(registration => {
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.register<IServiceGraphService, ServiceGraphService>(IServiceGraphService, ServiceGraphService);
-        registration.register<IStorageService, StorageService>(IStorageService, StorageService);
         registration.register<IStatusService, StatusService>(IStatusService, StatusService);
         registration.register<IPanelService, PanelService>(IPanelService, PanelService);
     });
@@ -34,11 +33,11 @@ describe("ServicesTab", () => {
 
     it("shows the catalog's services as the view given: a table, or a graph", () => {
         const table = drawTab(createCollection(), "table");
-        expect(table.querySelectorAll("tbody tr")).toHaveLength(8);
-        expect(table.querySelector("#workbench-panel__graph")).toBeNull();
+        expect(table.querySelectorAll("tbody tr")).toHaveLength(7);
+        expect(table.querySelector("#devtools-panel__graph")).toBeNull();
 
         const graph = drawTab(createCollection(), "graph");
-        expect(graph.querySelectorAll("[id^='workbench-panel__service-']")).toHaveLength(8);
+        expect(graph.querySelectorAll("[id^='devtools-panel__service-']")).toHaveLength(7);
         expect(graph.querySelector("table")).toBeNull();
     });
 
@@ -47,18 +46,18 @@ describe("ServicesTab", () => {
         const container = drawTab(services, "table");
 
         services.get<IPanelService>(IPanelService);
-        expect(readCreated(container)).toMatchObject({ "workbench-panel-service": false, "workbench-storage-service": false });
+        expect(readCreated(container)).toMatchObject({ "devtools-panel-service": false });
 
         act(() => vi.advanceTimersByTime(1000));
-        expect(readCreated(container)).toMatchObject({ "workbench-panel-service": true, "workbench-status-service": false, "workbench-storage-service": true });
+        expect(readCreated(container)).toMatchObject({ "devtools-panel-service": true, "devtools-status-service": false });
     });
 
     it("says so when the services can't be read, drawing neither view", () => {
         const services = createServices(registration => registration.registerInstance<IServiceCatalogService, IServiceCatalogService>(IServiceCatalogService, { getEntries: () => undefined }));
         const container = drawTab(services, "table");
 
-        expect(container.querySelector("#workbench-panel__unread")?.textContent).toBe("The services can't be read: @shrub/core keeps them in a way this panel doesn't know.");
+        expect(container.querySelector("#devtools-panel__unread")?.textContent).toBe("The services can't be read: @shrub/core keeps them in a way this panel doesn't know.");
         expect(container.querySelector("table")).toBeNull();
-        expect(container.querySelector("#workbench-panel__graph")).toBeNull();
+        expect(container.querySelector("#devtools-panel__graph")).toBeNull();
     });
 });

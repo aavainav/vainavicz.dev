@@ -1,7 +1,7 @@
 import { createService, IInjectable, IServiceCollection, Scoped } from "@shrub/core";
 import * as zod from "zod";
 
-export const IServiceCatalogService = createService<IServiceCatalogService>("workbench-service-catalog-service");
+export const IServiceCatalogService = createService<IServiceCatalogService>("devtools-service-catalog-service");
 
 /** How long an instance of a service lives, as shrub names it, as a schema to check what shrub keeps. */
 const lifetimeSchema = zod.enum(["instance", "scoped", "singleton", "transient"]);

@@ -7,9 +7,10 @@ per project. It opens a project at `/project/:id`, under a tab strip (overview.m
 split: on the left its file, highlighted -- how the project's app is set up to run, which the visitor can edit where the
 project says so -- and on the right its **preview**, what it draws, running the file as the visitor has it.
 
-Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, `@common/event-emitter`,
-`@common/react`, `@shrub/core`, `react-router`, `sucrase` (which compiles an edit for its preview to run), `zod`. Its
-styles are `@common/ui`'s (`_workspace.scss`, `_overview.scss`, `_code.scss`), not its own.
+Module dependencies: `WorkbenchModule`. Package dependencies: `@app/devtools` (`IDevtoolsConfiguration`,
+`IStatusService`), `@app/workbench`, `@common/event-emitter`, `@common/react`, `@shrub/core`, `react-router`, `sucrase`
+(which compiles an edit for its preview to run), `zod`. Its styles are `@common/ui`'s (`_workspace.scss`,
+`_overview.scss`, `_code.scss`), not its own.
 
 ## Exports
 
@@ -40,8 +41,8 @@ The other services and components are the workspace's own and are not exported.
   section with a link per project, in `order` (unordered ones last), and the `project/:id` route. One module can own
   two areas because an area is a section of the explorer and its route. The workbench builds its router after that,
   so the routes are in place.
-- **Before `await next()`, it registers two of its services' events with the workbench's log** (`registerEvent`, the
-  workbench's `CLAUDE.md`, *Events*): `IRecordService.onReceived`, as `1 record` or `<n> records`, and
+- **Before `await next()`, it registers two of its services' events with the devtools' log**
+  (`IDevtoolsConfiguration.registerEvent`, the devtools' `CLAUDE.md`, *Events*): `IRecordService.onReceived`, as `1 record` or `<n> records`, and
   `ITabService.onChanged`, as the ids of the projects in tabs, or `overview.md alone`. **Before, not after**: the
   records bot listens to `onReceived` from the moment it is made, in its `configure`, inside the workspace's `next()`;
   registered after, the log would hear each batch behind the bot and log the bot's `records-bot-changed` ahead of the
@@ -73,7 +74,7 @@ The other services and components are the workspace's own and are not exported.
   without one). A tab is a `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens
   the one to its left**: the project before it, or overview.md at `/`. `Editor` opens its project's tab as it is drawn,
   so a project opened from the explorer or the overview gets one.
-- **Each page tells the workbench's status bar what it is** (`IStatusService.setEntries`), and clears that as it
+- **Each page tells the devtools' status bar what it is** (`IStatusService.setEntries`), and clears that as it
   goes: the overview `overview.md` and `Markdown`, a project its file's name and `<n> lines · TypeScript`.
 - **`Editor` draws a project as a split** under the tab strip: its file (`Code`) on the left, and its preview
   (`Preview`, in `#workspace-preview`) on the right, each half the width; a screen under 900px puts the preview under
@@ -161,8 +162,8 @@ The explorer's sections are the workbench's: `workbench-explorer__workspace` and
 
 ## Tests
 
-`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's and the shared packages' source
-through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
+`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the devtools', the workbench's and the shared packages'
+source through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
 
 - `project-service.test.ts`: manifest order, finding by id, duplicate ids.
 - `compile-service.test.ts`, with sucrase itself: imports as `require` calls, JSX through `react/jsx-runtime`, types

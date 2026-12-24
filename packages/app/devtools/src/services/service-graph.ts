@@ -2,7 +2,7 @@ import { createService, Singleton } from "@shrub/core";
 
 import { ICatalogEntry } from "./service-catalog";
 
-export const IServiceGraphService = createService<IServiceGraphService>("workbench-service-graph-service");
+export const IServiceGraphService = createService<IServiceGraphService>("devtools-service-graph-service");
 
 /** Defines the service laying the site's services out as a graph, for the panel's Services tab. */
 export interface IServiceGraphService {

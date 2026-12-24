@@ -8,6 +8,10 @@ export interface IModuleDescription {
 
 /** What the details say about each module main.tsx loads as written, by the module's name; a module written in main.tsx has none. Exactly the modules main.tsx loads (`descriptions.test.ts`). */
 export const descriptions: Readonly<Record<string, IModuleDescription>> = {
+    "devtools": {
+        package: "@app/devtools",
+        text: "The dock along the bottom of the site: the status bar, and the panel it opens, which lists the site's services and logs their events as they happen. The workbench needs it, so it loads first."
+    },
     "project-atom-forms": {
         package: "@projects/atom-forms",
         text: "atom.forms, a form engine for law-enforcement paper forms such as citations and crash reports, drawn on screen to look like the paper: its preview page's main.tsx, beside the page, which runs the file as you edit it."
@@ -38,7 +42,7 @@ export const descriptions: Readonly<Record<string, IModuleDescription>> = {
     },
     "workbench": {
         package: "@app/workbench",
-        text: "The shell every area plugs into: the header with its light and dark switch, the explorer, the editor each page draws in, and the status bar along the bottom."
+        text: "The shell every area plugs into: the header with its light and dark switch, the explorer, and the editor each page draws in, with the devtools' dock along the bottom."
     },
     "workspace": {
         package: "@areas/workspace",

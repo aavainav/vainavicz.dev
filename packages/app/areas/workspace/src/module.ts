@@ -1,4 +1,5 @@
 import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
+import { IDevtoolsConfiguration } from "@app/devtools";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 
 import { IProject } from "./models/project";
@@ -33,12 +34,13 @@ export class WorkspaceModule implements IModule {
     }
 
     async configure({ config, next, services }: IModuleConfigurator): Promise<void> {
+        const devtools = config.get<IDevtoolsConfiguration>(IDevtoolsConfiguration);
         const workbench = config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration);
 
         // registered before the projects configure, so the log hears each batch of records ahead of the records bot,
         // which listens from the moment it is made, and a cause is logged before its effect
-        workbench.registerEvent<IRecordService, ReadonlyArray<unknown>>(IRecordService, recordService => recordService.onReceived, records => records.length === 1 ? "1 record" : `${records.length} records`);
-        workbench.registerEvent<ITabService, IProject[]>(ITabService, tabService => tabService.onChanged, projects => projects.length === 0 ? "overview.md alone" : projects.map(project => project.id).join(", "));
+        devtools.registerEvent<IRecordService, ReadonlyArray<unknown>>(IRecordService, recordService => recordService.onReceived, records => records.length === 1 ? "1 record" : `${records.length} records`);
+        devtools.registerEvent<ITabService, IProject[]>(ITabService, tabService => tabService.onChanged, projects => projects.length === 0 ? "overview.md alone" : projects.map(project => project.id).join(", "));
 
         // every project registers here, so the manifest can list them all
         await next();

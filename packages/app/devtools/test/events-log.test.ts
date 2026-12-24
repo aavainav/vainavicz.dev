@@ -45,6 +45,6 @@ describe("EventsLog", () => {
         const container = drawLog([]);
 
         expect(container.querySelector("table")).toBeNull();
-        expect(container.querySelector("#workbench-panel__no-events")?.textContent).toBe("Nothing logged yet: each event a module registers shows here as its service raises it.");
+        expect(container.querySelector("#devtools-panel__no-events")?.textContent).toBe("Nothing logged yet: each event a module registers shows here as its service raises it.");
     });
 });

@@ -1,15 +1,15 @@
 import { act, createElement } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
 import { StatusBar } from "../src/components/status-bar";
-import { IPanelService, IStatusService, PanelService, StatusService, StorageService } from "../src/services";
+import { IPanelService, IStatusService, PanelService, StatusService } from "../src/services";
 import { ChangeFirst } from "./change-first";
 
 /** Draws the status bar over the status service given, after `ChangeFirst`, which makes the change given to the panel service. */
 function drawStatusBar(statusService: StatusService, change: (panelService: IPanelService) => void = () => undefined): HTMLElement {
-    const panelService = new PanelService(new StorageService());
+    const panelService = new PanelService();
     const services = createServices(registration => {
         registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
@@ -25,12 +25,10 @@ function readSignal(container: HTMLElement): string | null | undefined {
 
 /** The entries the bar shows, left to right. */
 function toEntries(container: HTMLElement): (string | null)[] {
-    return [...container.querySelectorAll("#workbench-status .status-bar__entry")].map(entry => entry.textContent);
+    return [...container.querySelectorAll("#devtools-status .status-bar__entry")].map(entry => entry.textContent);
 }
 
 describe("StatusBar", () => {
-    afterEach(() => sessionStorage.clear());
-
     it("shows the site's signal and the copyright, and no entries until a page sets them", () => {
         const container = drawStatusBar(new StatusService());
 
@@ -41,7 +39,7 @@ describe("StatusBar", () => {
 
     it("opens and closes the panel's Services tab from its toggle", () => {
         const container = drawStatusBar(new StatusService());
-        const toggle = container.querySelector<HTMLButtonElement>("#workbench-status__services")!;
+        const toggle = container.querySelector<HTMLButtonElement>("#devtools-status__services")!;
         expect(toggle.getAttribute("aria-expanded")).toBe("false");
         expect(toggle.textContent).toBe("▴ Services");
 
@@ -55,8 +53,8 @@ describe("StatusBar", () => {
 
     it("opens the panel's Events tab from its own toggle, and moves between the tabs from theirs", () => {
         const container = drawStatusBar(new StatusService());
-        const events = container.querySelector<HTMLButtonElement>("#workbench-status__events")!;
-        const services = container.querySelector<HTMLButtonElement>("#workbench-status__services")!;
+        const events = container.querySelector<HTMLButtonElement>("#devtools-status__events")!;
+        const services = container.querySelector<HTMLButtonElement>("#devtools-status__services")!;
         const readExpanded = (): (string | null)[] => [services.getAttribute("aria-expanded"), events.getAttribute("aria-expanded")];
         expect(events.textContent).toBe("▴ Events");
 
@@ -75,7 +73,7 @@ describe("StatusBar", () => {
     it("shows the panel's tab as opened after its first draw, before it listened", () => {
         const container = drawStatusBar(new StatusService(), panelService => panelService.open("events"));
 
-        expect(container.querySelector("#workbench-status__events")?.getAttribute("aria-expanded")).toBe("true");
+        expect(container.querySelector("#devtools-status__events")?.getAttribute("aria-expanded")).toBe("true");
     });
 
     it("shows the entries a page set before it was drawn", () => {

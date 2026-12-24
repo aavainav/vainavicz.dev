@@ -1,24 +1,15 @@
 import { createService, Singleton } from "@shrub/core";
-import * as zod from "zod";
 import { IEvent, EventEmitter } from "@common/event-emitter";
 
-import { IStorageService } from "./storage";
+export const IPanelService = createService<IPanelService>("devtools-panel-service");
 
-export const IPanelService = createService<IPanelService>("workbench-panel-service");
-
-/** The panel's tabs, as a schema to check what storage hands back. */
-const panelTabSchema = zod.enum(["events", "services"]);
-
-/** How the Services tab shows the services, as a schema to check what storage hands back. */
-const servicesViewSchema = zod.enum(["graph", "table"]);
-
-/** A tab of the panel along the bottom of the shell: Events or Services. */
-export type PanelTab = zod.infer<typeof panelTabSchema>;
+/** A tab of the panel along the bottom of the site: Events or Services. */
+export type PanelTab = "events" | "services";
 
 /** How the panel's Services tab shows the services: as a table or as a graph. */
-export type ServicesView = zod.infer<typeof servicesViewSchema>;
+export type ServicesView = "graph" | "table";
 
-/** Defines the service holding which tab of the panel along the bottom of the shell is open, if any, and how its Services tab shows the services. */
+/** Defines the service holding which tab of the panel along the bottom of the site is open, if any, and how its Services tab shows the services. */
 export interface IPanelService {
     /** Raised with the tab open, or `undefined` once the panel closes, each time that changes. */
     readonly onChanged: IEvent<PanelTab | undefined>;
@@ -39,21 +30,13 @@ export interface IPanelService {
     toggle: (tab: PanelTab) => void;
 }
 
-/** Holds which tab of the panel is open, closed until the visitor opens it, and how the Services tab shows the services, a table until they pick the graph; both kept for the session, so a reload leaves the panel as it was. */
+/** Holds which tab of the panel is open, closed until the visitor opens it, and how the Services tab shows the services, a table until they pick the graph. Neither is kept: a reload starts closed, on the table. */
 @Singleton
 export class PanelService implements IPanelService {
     private readonly changed = new EventEmitter<PanelTab | undefined>("panel-changed");
     private current: PanelTab | undefined;
-    private currentView: ServicesView;
-    private readonly tabKey = "panel";
+    private currentView: ServicesView = "table";
     private readonly viewChanged = new EventEmitter<ServicesView>("panel-view-changed");
-    private readonly viewKey = "panel-view";
-
-    constructor(
-        @IStorageService private readonly storageService: IStorageService) {
-        this.current = this.storageService.get("session", this.tabKey, panelTabSchema);
-        this.currentView = this.storageService.get("session", this.viewKey, servicesViewSchema) ?? "table";
-    }
 
     get onChanged(): IEvent<PanelTab | undefined> { return this.changed.event; }
     get onViewChanged(): IEvent<ServicesView> { return this.viewChanged.event; }
@@ -74,22 +57,11 @@ export class PanelService implements IPanelService {
         }
 
         this.currentView = view;
-        this.storageService.set("session", this.viewKey, view);
         void this.viewChanged.emit(view);
     }
 
     toggle(tab: PanelTab): void {
         this.setTab(this.current === tab ? undefined : tab);
-    }
-
-    private keepTab(tab: PanelTab | undefined): void {
-        // a closed panel is the site as it starts, so nothing is kept
-        if (tab === undefined) {
-            this.storageService.remove("session", this.tabKey);
-            return;
-        }
-
-        this.storageService.set("session", this.tabKey, tab);
     }
 
     private setTab(tab: PanelTab | undefined): void {
@@ -98,7 +70,6 @@ export class PanelService implements IPanelService {
         }
 
         this.current = tab;
-        this.keepTab(tab);
         void this.changed.emit(tab);
     }
 }

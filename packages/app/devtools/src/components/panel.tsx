@@ -45,13 +45,13 @@ export const Panel = (): React.JSX.Element => {
     }, [panelService]);
 
     return (
-        <section id="workbench-panel" className="panel" aria-label="Panel" hidden={tab === undefined}>
+        <section id="devtools-panel" className="panel" aria-label="Panel" hidden={tab === undefined}>
             <div className="panel__strip">
                 <div className="panel__tabs" role="tablist">
-                    <button id="workbench-panel__tab-services" type="button" role="tab" className={toTabClass(tab === "services")} aria-controls="workbench-panel__services" aria-selected={tab === "services"} onClick={() => panelService.open("services")}>
+                    <button id="devtools-panel__tab-services" type="button" role="tab" className={toTabClass(tab === "services")} aria-controls="devtools-panel__services" aria-selected={tab === "services"} onClick={() => panelService.open("services")}>
                         Services{count !== undefined && <span className="panel__count">{count}</span>}
                     </button>
-                    <button id="workbench-panel__tab-events" type="button" role="tab" className={toTabClass(tab === "events")} aria-controls="workbench-panel__events" aria-selected={tab === "events"} onClick={() => panelService.open("events")}>
+                    <button id="devtools-panel__tab-events" type="button" role="tab" className={toTabClass(tab === "events")} aria-controls="devtools-panel__events" aria-selected={tab === "events"} onClick={() => panelService.open("events")}>
                         Events<span className="panel__count">{entries.length}</span>
                     </button>
                 </div>
@@ -60,16 +60,16 @@ export const Panel = (): React.JSX.Element => {
                         <div className="panel__tools">
                             {view === "graph" && <span className="panel__legend" aria-hidden="true"><span className="panel__mark">●</span> created · ○ not created</span>}
                             <div className="panel__switch" role="group" aria-label="Show the services as">
-                                <button id="workbench-panel__view-table" type="button" className={toOptionClass(view === "table")} aria-pressed={view === "table"} onClick={() => panelService.setView("table")}>Table</button>
-                                <button id="workbench-panel__view-graph" type="button" className={toOptionClass(view === "graph")} aria-pressed={view === "graph"} onClick={() => panelService.setView("graph")}>Graph</button>
+                                <button id="devtools-panel__view-table" type="button" className={toOptionClass(view === "table")} aria-pressed={view === "table"} onClick={() => panelService.setView("table")}>Table</button>
+                                <button id="devtools-panel__view-graph" type="button" className={toOptionClass(view === "graph")} aria-pressed={view === "graph"} onClick={() => panelService.setView("graph")}>Graph</button>
                             </div>
                         </div>
                     )}
-                    <button id="workbench-panel__close" type="button" className="panel__close" aria-label="Close the panel" onClick={() => panelService.close()}>×</button>
+                    <button id="devtools-panel__close" type="button" className="panel__close" aria-label="Close the panel" onClick={() => panelService.close()}>×</button>
                 </div>
             </div>
-            {tab === "services" && <div id="workbench-panel__services" className="panel__body" role="tabpanel" aria-labelledby="workbench-panel__tab-services"><ServicesTab view={view} /></div>}
-            {tab === "events" && <div id="workbench-panel__events" className="panel__body" role="tabpanel" aria-labelledby="workbench-panel__tab-events"><EventsLog entries={entries} /></div>}
+            {tab === "services" && <div id="devtools-panel__services" className="panel__body" role="tabpanel" aria-labelledby="devtools-panel__tab-services"><ServicesTab view={view} /></div>}
+            {tab === "events" && <div id="devtools-panel__events" className="panel__body" role="tabpanel" aria-labelledby="devtools-panel__tab-events"><EventsLog entries={entries} /></div>}
         </section>
     );
 };

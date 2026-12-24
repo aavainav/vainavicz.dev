@@ -1,7 +1,7 @@
 import { createService, Singleton } from "@shrub/core";
 import { IEvent, EventEmitter } from "@common/event-emitter";
 
-export const IStatusService = createService<IStatusService>("workbench-status-service");
+export const IStatusService = createService<IStatusService>("devtools-status-service");
 
 /** Defines the service holding what the status bar says about the page open in the editor. */
 export interface IStatusService {

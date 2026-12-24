@@ -2,7 +2,8 @@ import { createElement } from "react";
 import type { DataRouter } from "react-router";
 import { createMemoryRouter, RouterProvider } from "react-router";
 
-import { IStatusService, StatusService, StorageService } from "@app/workbench";
+import { IStatusService, StatusService } from "@app/devtools";
+import { StorageService } from "@app/workbench";
 import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
 

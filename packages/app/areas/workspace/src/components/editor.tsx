@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { IStatusService } from "@app/workbench";
+import { IStatusService } from "@app/devtools";
 import { useService } from "@common/react";
 
 import { IProject } from "../models/project";

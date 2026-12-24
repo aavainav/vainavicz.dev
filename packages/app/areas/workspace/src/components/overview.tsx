@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router";
-import { IStatusService } from "@app/workbench";
+import { IStatusService } from "@app/devtools";
 import { useService } from "@common/react";
 
 import { IProjectService } from "../services";

@@ -25,7 +25,7 @@ export const ServicesTab = ({ view }: IServicesTabProps): React.JSX.Element => {
     }, [catalog]);
 
     if (entries === undefined) {
-        return <p id="workbench-panel__unread" className="panel__hint">The services can't be read: @shrub/core keeps them in a way this panel doesn't know.</p>;
+        return <p id="devtools-panel__unread" className="panel__hint">The services can't be read: @shrub/core keeps them in a way this panel doesn't know.</p>;
     }
 
     return view === "table" ? (

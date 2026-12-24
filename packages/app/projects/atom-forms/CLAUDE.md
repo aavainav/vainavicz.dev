@@ -40,8 +40,9 @@ site's theme, and runs the visitor's edit of `main.tsx` in it. The page's side o
 
 ## Tests
 
-`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's, the workspace's and the shared
-packages' source through the vitest aliases, as the workspace's do. `preview.test.ts` draws the preview over a real
+`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the devtools', the workbench's, the workspace's and the
+shared packages' source through the vitest aliases, as the workspace's do; the devtools' only because the workbench's
+source imports them. `preview.test.ts` draws the preview over a real
 `ThemeService`, `CompileService` and `RecordService`: atom.forms' page, framed as built in the site's theme, under its
 title. How the frame follows the theme and runs edits is `PreviewFrame`'s, tested in the workspace. The test clears
 local storage and `data-theme` after itself.

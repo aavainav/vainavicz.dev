@@ -103,14 +103,14 @@ export const ServicesGraph = ({ entries }: IServicesGraphProps): React.JSX.Eleme
     const height = top + Math.max(1, ...columns.map(column => column.length)) * rowGap;
 
     return (
-        <svg id="workbench-panel__graph" className="services-graph" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="The services in columns, by what they depend on">
+        <svg id="devtools-panel__graph" className="services-graph" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="The services in columns, by what they depend on">
             {xs.map((x, level) => <text key={level} className="services-graph__heading" x={x - 4} y={headingY}>{toHeading(level)}</text>)}
-            <g id="workbench-panel__links">
+            <g id="devtools-panel__links">
                 {links.map(link => <path key={`${link.from.entry.key} ${link.to.entry.key}`} className="services-graph__link" d={toPath(link)} />)}
                 {taken.map(node => <circle key={node.entry.key} className="services-graph__end" cx={toEnd(node)} cy={node.y} r={2} />)}
             </g>
             {nodes.map(node => (
-                <g key={node.entry.key} id={`workbench-panel__service-${node.entry.key}`}>
+                <g key={node.entry.key} id={`devtools-panel__service-${node.entry.key}`}>
                     <circle className={toDotClass(node.entry.isCreated)} cx={node.x} cy={node.y} r={4} />
                     <text className={toNameClass(node.entry.isCreated)} x={node.x + nameGap} y={node.y + 4}>{node.entry.key}</text>
                 </g>

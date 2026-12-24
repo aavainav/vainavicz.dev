@@ -49,7 +49,7 @@ describe("Constellation", () => {
         const across = (name: string) => stars.find(star => star.name === name)!.x;
 
         expect(stars.map(star => star.name)).toEqual(asWritten.map(module => module.name));
-        expect(Math.max(across("react"), across("react-router"))).toBeLessThan(across("workbench"));
+        expect(Math.max(across("devtools"), across("react"), across("react-router"))).toBeLessThan(across("workbench"));
         expect(across("workbench")).toBeLessThan(across("workspace"));
         expect(across("workspace")).toBeLessThan(Math.min(...projects.map(across)));
     });
@@ -80,13 +80,13 @@ describe("Constellation", () => {
         }));
 
         expect(lines).toEqual(expected);
-        expect(lines).toHaveLength(8);
+        expect(lines).toHaveLength(9);
     });
 
     it("names the last column's stars beside them, and the others under them", () => {
         const anchors = Object.fromEntries(readStars(draw(asWritten)).map(star => [star.name, star.anchor]));
         expect(projects.map(name => anchors[name])).toEqual(["start", "start", "start", "start", "start"]);
-        expect(["react", "react-router", "workbench", "workspace"].map(name => anchors[name])).toEqual(["middle", "middle", "middle", "middle"]);
+        expect(["devtools", "react", "react-router", "workbench", "workspace"].map(name => anchors[name])).toEqual(["middle", "middle", "middle", "middle", "middle"]);
     });
 
     it("spreads a column evenly about the middle, however many stars it has", () => {
@@ -101,7 +101,7 @@ describe("Constellation", () => {
 
         expect(container.querySelector("svg")?.getAttribute("aria-label")).toBe("What main.tsx loads");
         expect(stars.map(star => [star.getAttribute("role"), star.getAttribute("tabindex")])).toEqual(stars.map(() => ["button", "0"]));
-        expect(stars.map(star => star.getAttribute("aria-label"))).toEqual(["react, loaded for another module", "react-router, loaded for another module", "workbench, loaded for another module", "workspace", ...projects]);
+        expect(stars.map(star => star.getAttribute("aria-label"))).toEqual(["devtools, loaded for another module", "react, loaded for another module", "react-router, loaded for another module", "workbench, loaded for another module", "workspace", ...projects]);
         expect(container.querySelectorAll("svg > g[aria-hidden='true']")).toHaveLength(3);
     });
 

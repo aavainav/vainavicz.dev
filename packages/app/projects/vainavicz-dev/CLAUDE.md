@@ -81,8 +81,8 @@ classes, so it matches atom.forms' preview:
   the tab ends it. atom.forms' sandbox is the same, as its frame shares the page's thread.
 
 - **Columns, in the order shrub loads them**: a module that needs nothing is in the first column, any other one
-  column past the furthest of the modules it needs, so as written `react` and `react-router`, then the workbench, then
-  the workspace, then the five projects. Columns are at most 109 units apart, closer when that leaves the
+  column past the furthest of the modules it needs, so as written `devtools`, `react` and `react-router`, then the
+  workbench, then the workspace, then the five projects. Columns are at most 109 units apart, closer when that leaves the
   last column's names no room. A column's stars spread evenly about the chart's middle, at most 140 apart and over 300
   at most, each nudged across in turn (0, 12, 6, -10) so the chart reads as stars, not a grid.
 - **Three kinds of star**: the workbench, which always loads, is the bright star (the accent, with a core); a module
@@ -97,7 +97,7 @@ classes, so it matches atom.forms' preview:
 - **Registration marks** every 80 units, left out wherever they would sit on a star or a last-column name, and a
   legend along the foot: listed, loaded for another module, needs.
 - **The caption** counts what `main.tsx` lists and what loads, in the singular for one, and says whether the site is
-  styled: `main.tsx lists 6 bootstrappers · 9 modules load · styled by @common/ui/theme/_main.scss`.
+  styled: `main.tsx lists 6 bootstrappers · 10 modules load · styled by @common/ui/theme/_main.scss`.
 - **Each star is a button** (`role="button"`, in the tab order) that chooses it: a click, or Enter or Space. Choosing
   the chosen star again lets it go. The chosen star is pressed (`aria-pressed`), ringed in the keyword colour, and its
   lines lit in it: to what it needs, and from what needs it. A circle round each star, filled but unseen, makes a
@@ -128,8 +128,8 @@ module's name, so it stays chosen as the file changes, for as long as its module
 the shared packages' source through the vitest aliases, as atom-forms' does.
 
 - `composition-service.test.ts`, with the real `CompileService` (sucrase) and the packages: `main.tsx` as written
-  (the workspace and the five projects listed, the workbench, `react` and `react-router` loaded for them, dependencies
-  first, styled); a project's bootstrapper taken out; `WorkspaceBootstrapper` taken out, the workspace still loading
+  (the workspace and the five projects listed, the workbench, `devtools`, `react` and `react-router` loaded for them,
+  dependencies first, styled); a project's bootstrapper taken out; `WorkspaceBootstrapper` taken out, the workspace still loading
   for the projects but not listed; the stylesheet's import taken out; the workbench never started; a module written in
   the file; a module that needs itself, refused as shrub refuses it; an import
   the site doesn't have; and a file that throws.

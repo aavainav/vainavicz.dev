@@ -19,15 +19,15 @@ function drawGraph(entries: ICatalogEntry[]): HTMLElement {
 
 /** Where each service's dot is, by key: across, then down. */
 function readDots(container: HTMLElement): Record<string, number[]> {
-    return Object.fromEntries([...container.querySelectorAll("[id^='workbench-panel__service-']")].map(service => {
+    return Object.fromEntries([...container.querySelectorAll("[id^='devtools-panel__service-']")].map(service => {
         const dot = service.querySelector("circle");
-        return [service.id.replace("workbench-panel__service-", ""), [Number(dot?.getAttribute("cx")), Number(dot?.getAttribute("cy"))]];
+        return [service.id.replace("devtools-panel__service-", ""), [Number(dot?.getAttribute("cx")), Number(dot?.getAttribute("cy"))]];
     }));
 }
 
 /** Whether the service's dot and name are drawn as not created. */
 function readUncreated(container: HTMLElement, key: string): boolean[] {
-    const service = container.querySelector(`#workbench-panel__service-${key}`);
+    const service = container.querySelector(`#devtools-panel__service-${key}`);
     return [
         service?.querySelector("circle")?.classList.contains("services-graph__dot--uncreated") ?? false,
         service?.querySelector("text")?.classList.contains("services-graph__name--uncreated") ?? false
@@ -40,18 +40,18 @@ describe("ServicesGraph", () => {
 
         expect([...container.querySelectorAll(".services-graph__heading")].map(heading => heading.textContent)).toEqual(["Level 0 · depends on nothing", "Level 1", "Level 2"]);
         expect(readDots(container)).toEqual({ sky: [623, 52], status: [40, 76], storage: [40, 52], theme: [338, 52] });
-        expect(container.querySelector("#workbench-panel__service-theme text")?.getAttribute("x")).toBe("350");
+        expect(container.querySelector("#devtools-panel__service-theme text")?.getAttribute("x")).toBe("350");
     });
 
     it("draws a line from each service to the end of the name of each it takes, with an end mark per service taken", () => {
         const container = drawGraph([createEntry("storage"), createEntry("theme", ["storage"]), createEntry("panel", ["storage"]), createEntry("sky", ["theme", "missing"])]);
 
-        expect([...container.querySelectorAll("#workbench-panel__links path")].map(path => path.getAttribute("d"))).toEqual([
+        expect([...container.querySelectorAll("#devtools-panel__links path")].map(path => path.getAttribute("d"))).toEqual([
             "M338 52 C222 52 222 52 106 52",
             "M338 76 C222 76 222 52 106 52",
             "M623 52 C507 52 507 52 391 52"
         ]);
-        expect([...container.querySelectorAll("#workbench-panel__links circle")].map(end => [end.getAttribute("cx"), end.getAttribute("cy")])).toEqual([["106", "52"], ["391", "52"]]);
+        expect([...container.querySelectorAll("#devtools-panel__links circle")].map(end => [end.getAttribute("cx"), end.getAttribute("cy")])).toEqual([["106", "52"], ["391", "52"]]);
     });
 
     it("draws a service not created hollow, its name muted", () => {
@@ -62,7 +62,7 @@ describe("ServicesGraph", () => {
     });
 
     it("is an image to a screen reader, named for what it shows", () => {
-        const graph = drawGraph([createEntry("storage")]).querySelector("#workbench-panel__graph");
+        const graph = drawGraph([createEntry("storage")]).querySelector("#devtools-panel__graph");
 
         expect(graph?.getAttribute("role")).toBe("img");
         expect(graph?.getAttribute("aria-label")).toBe("The services in columns, by what they depend on");

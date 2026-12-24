@@ -1,12 +1,13 @@
 import { createElement } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
+import { IEventService, IPanelService, IServiceCatalogService, IStatusService, EventService, PanelService, ServiceCatalogService, StatusService } from "@app/devtools";
 import { ServicesContext } from "@common/react";
 import { createServices, fake, mount, waitFor } from "@common/testing";
 
 import NotFound from "../src/components/not-found";
 import Workbench from "../src/components/workbench";
-import { IAreaService, IEventService, IPanelService, IServiceCatalogService, ISkyService, IStatusService, IThemeService, IWorkbenchArea, AreaService, EventService, NavigationService, PanelService, ServiceCatalogService, SkyService, StatusService, StorageService, ThemeService } from "../src/services";
+import { IAreaService, ISkyService, IThemeService, IWorkbenchArea, AreaService, NavigationService, SkyService, StorageService, ThemeService } from "../src/services";
 
 /** Draws the workbench at `path` holding the areas given, with not-found as its catch-all, as the module registers it. */
 async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<HTMLElement> {
@@ -17,7 +18,7 @@ async function drawWorkbench(path: string, ...areas: IWorkbenchArea[]): Promise<
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
         registration.register<IEventService, EventService>(IEventService, EventService);
-        registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService(new StorageService()));
+        registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService());
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));
         registration.registerInstance<IStatusService, StatusService>(IStatusService, new StatusService());
@@ -53,11 +54,11 @@ describe("Workbench", () => {
         expect(container.querySelector("#workbench-editor #workbench-not-found")?.textContent).toContain("/nowhere");
     });
 
-    it("draws the panel and the status bar in a dock after the editor, the panel hidden until opened", async () => {
+    it("draws the devtools' panel and status bar in the dock after the editor, the panel hidden until opened", async () => {
         const container = await drawWorkbench("/");
 
-        expect(container.querySelector("#workbench-editor + #workbench-dock > #workbench-panel + #workbench-status")).not.toBeNull();
-        expect(container.querySelector<HTMLElement>("#workbench-panel")?.hidden).toBe(true);
+        expect(container.querySelector("#workbench-editor + #workbench-dock > #devtools-panel + #devtools-status")).not.toBeNull();
+        expect(container.querySelector<HTMLElement>("#devtools-panel")?.hidden).toBe(true);
     });
 
     it("links to Adam's GitHub in the header, in a new tab", async () => {

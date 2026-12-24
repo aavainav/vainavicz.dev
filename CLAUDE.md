@@ -7,6 +7,7 @@ shell that each area of the site plugs into as an `@shrub/core` module, wired to
 
 | Path | What it is |
 | --- | --- |
+| `packages/app/devtools` | `@app/devtools`: the dock along the bottom, its status bar and the panel it opens (the services, and the log every module's events go to). The workbench depends on it. |
 | `packages/app/workbench` | `@app/workbench`: the shell every area plugs into, with the routes and the explorer. |
 | `packages/app/areas/*` | The site's areas, each a shrub module the workbench loads: `workspace`, the IDE the projects open in. |
 | `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`, `records-bot` (a demo of a bot posting what happens to a report, from atom.forms' audit records, to a pretend chat channel), and `shrub-core`, the dependency the site is built on (Jeremy Vainavicz's, not this site's author's). |

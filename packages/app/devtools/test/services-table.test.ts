@@ -8,7 +8,7 @@ import { ICatalogEntry } from "../src/services";
 /** Three services as the catalog lists them: one created, one created that takes it, and one not created that takes two. */
 const entries: ICatalogEntry[] = [
     { dependencies: [], isCreated: true, key: "service-collection", lifetime: "scoped" },
-    { dependencies: ["service-collection"], isCreated: true, key: "workbench-service-catalog-service", lifetime: "scoped" },
+    { dependencies: ["service-collection"], isCreated: true, key: "devtools-service-catalog-service", lifetime: "scoped" },
     { dependencies: ["workbench-storage-service", "workspace-project-service"], isCreated: false, key: "workspace-tab-service", lifetime: "singleton" }
 ];
 
@@ -29,7 +29,7 @@ describe("ServicesTable", () => {
         expect([...container.querySelectorAll("thead th")].map(heading => heading.textContent)).toEqual(["Service", "Lifetime", "Depends on", "Created"]);
         expect(readRows(container)).toEqual([
             ["service-collection", "scoped", "—", "● created"],
-            ["workbench-service-catalog-service", "scoped", "service-collection", "● created"],
+            ["devtools-service-catalog-service", "scoped", "service-collection", "● created"],
             ["workspace-tab-service", "singleton", "workbench-storage-service, workspace-project-service", "○ not created"]
         ]);
     });

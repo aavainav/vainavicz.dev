@@ -10,8 +10,8 @@ One shrub module that registers the bot (`RecordsBotService`) and the project th
 `IWorkspaceConfiguration.registerProject`, with its manifest entry (`records-bot`, fourth in `order`, kind `"demo"`),
 the file `/project/records-bot` shows (`records-bot/compose-message.ts`), and what it draws beside it.
 
-Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench` (`IModuleBootstrapper`,
-`IStorageService`, `IWorkbenchConfiguration`), `@areas/workspace` (`IRecordService`, which the records reach the site
+Module dependencies: `WorkspaceModule`. Package dependencies: `@app/devtools` (`IDevtoolsConfiguration`),
+`@app/workbench` (`IModuleBootstrapper`, `IStorageService`), `@areas/workspace` (`IRecordService`, which the records reach the site
 through, and `PreviewFrame`), `@common/event-emitter`, `@common/react` (for `useService`), `@shrub/core`, `zod`;
 `@common/testing` for the tests. Its styles are `@common/ui`'s `_records-bot.scss`.
 
@@ -24,7 +24,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | --- | --- |
 | `src/index.ts` | Exports `RecordsBotProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
 | `src/bootstrapper.ts` | The lazy module import. |
-| `src/module.ts` | `RecordsBotProjectModule`, `name: "project-records-bot"`. Registers `RecordsBotService` in `configureServices`; in `configure`, makes the bot, so it listens from the site's start (see *The bot*), registers its `onChanged` with the workbench's event log (`registerEvent`, as `heard 2 · posted 1`), and registers the project. |
+| `src/module.ts` | `RecordsBotProjectModule`, `name: "project-records-bot"`. Registers `RecordsBotService` in `configureServices`; in `configure`, makes the bot, so it listens from the site's start (see *The bot*), registers its `onChanged` with the devtools' event log (`IDevtoolsConfiguration.registerEvent`, as `heard 2 · posted 1`), and registers the project. |
 | `src/compose-message.ts` | The bot's rules, and the file the project shows: `composeMessage(record)`, what it posts for a record, `IMessage`, and `channel` (`#reports`). See *What it posts*. |
 | `src/source.ts` | The text of `records-bot/compose-message.ts`, as a template string: `src/compose-message.ts`, word for word, its backticks and `${` escaped. A change to that file is copied here by hand (`source.test.ts` fails until it is). |
 | `src/services/records-bot.ts` | `IRecordsBotService` / `RecordsBotService`: the bot, which hears the records, posts once per record, and keeps what it has done for the session. See *The bot*. |
@@ -91,8 +91,8 @@ a batch heard in between. Element ids, for the tests: `records-bot-preview`, `re
 
 ## Tests
 
-`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the workbench's, the workspace's and the shared
-packages' source through the vitest aliases, as the other projects' do.
+`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the devtools', the workbench's, the workspace's and the
+shared packages' source through the vitest aliases, as the other projects' do.
 
 - `records.ts` is the tests' helper, not a test: `createTransition(changes)`, a record as atom.forms' preview sends one
   when Sergeant Rivera issues Demo Citation DC-2026-0001, every key of it (`from`, `to`, `role` and the rest the bot

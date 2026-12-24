@@ -1,7 +1,7 @@
 import { createService, Singleton } from "@shrub/core";
 import { IEvent, EventEmitter } from "@common/event-emitter";
 
-export const IEventService = createService<IEventService>("workbench-event-service");
+export const IEventService = createService<IEventService>("devtools-event-service");
 
 /** Defines an event a service raised, as the event service logs it. */
 export interface IEventEntry {
