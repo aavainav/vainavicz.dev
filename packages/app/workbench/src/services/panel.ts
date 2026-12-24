@@ -39,7 +39,7 @@ export interface IPanelService {
     toggle: (tab: PanelTab) => void;
 }
 
-/** Holds which tab of the panel is open, closed until the visitor opens it, and how the Services tab shows the services, a table until they pick the graph; both kept for the session, so a reload (the control panel's Publish) leaves the panel as it was. */
+/** Holds which tab of the panel is open, closed until the visitor opens it, and how the Services tab shows the services, a table until they pick the graph; both kept for the session, so a reload leaves the panel as it was. */
 @Singleton
 export class PanelService implements IPanelService {
     private readonly changed = new EventEmitter<PanelTab | undefined>("panel-changed");

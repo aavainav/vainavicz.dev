@@ -3,7 +3,6 @@ export const source = `import { WorkbenchBootstrapper } from "@app/workbench";
 import { WorkspaceBootstrapper } from "@areas/workspace";
 import { AtomFormsProjectBootstrapper } from "@projects/atom-forms";
 import { AtomWorkbenchProjectBootstrapper } from "@projects/atom-workbench";
-import { ControlPanelProjectBootstrapper } from "@projects/control-panel";
 import { RecordsBotProjectBootstrapper } from "@projects/records-bot";
 import { ShrubCoreProjectBootstrapper } from "@projects/shrub-core";
 import { VainaviczDevProjectBootstrapper } from "@projects/vainavicz-dev";
@@ -16,7 +15,6 @@ await WorkbenchBootstrapper.start({
         WorkspaceBootstrapper,
         AtomFormsProjectBootstrapper,
         AtomWorkbenchProjectBootstrapper,
-        ControlPanelProjectBootstrapper,
         RecordsBotProjectBootstrapper,
         ShrubCoreProjectBootstrapper,
         VainaviczDevProjectBootstrapper

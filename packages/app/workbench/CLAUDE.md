@@ -6,8 +6,7 @@ is a header (with a link to Adam's GitHub and the light/dark toggle), an explore
 editor the current route draws in, and a dock along the bottom, over dark's sky: a panel, closed until opened, over the
 status bar.
 
-Module dependencies: `ControlPanelModule`, `ReactModule`, `ReactRouterModule`. Package dependencies:
-`@app/control-panel`, `@common/event-emitter`,
+Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`, `zod`. Its styles are `@common/ui`'s, not its
 own.
 
@@ -15,8 +14,8 @@ own.
 
 | Export | What it is |
 | --- | --- |
-| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the control panel, then the workbench and every area whose bootstrapper answers an import. The web app's `main.tsx` calls it. |
-| `IModuleBootstrapper` / `ModuleImportFunction` | What every area exports: `() => () => import("./module").then(module => module.XModule)`, or `undefined` from the outer call to leave the area out. It is called with the control panel (`@app/control-panel`); one that can be switched off asks it: `controlPanel => controlPanel.ifOn("project-x", () => import(...))`. |
+| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench and every area whose bootstrapper it is given, in one load. The web app's `main.tsx` calls it. |
+| `IModuleBootstrapper` | What every area exports: the lazy import of its module, `() => import("./module").then(module => module.XModule)`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers the services below and the routes, then renders the app. |
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, `registerChildRoute`, `registerEvent` (see *Events*), `registerRoute`. |
 | `IAreaService` / `AreaService` | Holds the areas; `getAreas()` answers them in menu order, unordered ones last. |
@@ -34,12 +33,7 @@ own.
 
 ## How it works
 
-- **`start` loads in two phases, as atom.workbench's loads its session first**: `ControlPanelModule` on its own, whose
-  services answer the control panel; then every bootstrapper is called with it, and the workbench and the areas whose
-  bootstrappers answer an import load, with that same instance registered first. `WorkbenchModule` depends on
-  `ControlPanelModule`, whose `tryRegister` leaves the instance in place, so the site's services answer the control
-  panel the bootstrappers asked. See `@app/control-panel`'s `CLAUDE.md`.
-- **The bootstrapper puts every area's import in the `dependencies` of one host module**, beside `WorkbenchModule`,
+- **`start` puts every area's import in the `dependencies` of one host module**, beside `WorkbenchModule`,
   because shrub types a lazy import only as a dependency. The host is `workbench-host`: shrub tracks modules by name
   and rejects one that depends on a module sharing its name. At load, shrub tries `new` on each function first and calls
   the ones that can't be constructed, so **an area's import must stay an arrow function**: a `function () {}` would
@@ -56,13 +50,11 @@ own.
 ## Status bar
 
 - `StatusBar` runs along the bottom of the shell, under the explorer and the editor: deep space's signal
-  (`● All modules loaded`, or, once one is switched off, how many of those that can be switched the page loaded:
-  `● 4 modules loaded`), then what the open page says about itself, and at the far end the panel's toggles, one per
+  (`● All modules loaded`), then what the open page says about itself, and at the far end the panel's toggles, one per
   tab (`▴ Services` and `▴ Events`, each `▾` while its tab is open), and `© <year> Adam`. It is the last of the dock
   (see *Panel*), which sticks to the bottom of the window as the page scrolls, so it has the page's background.
-- **The signal counts from the control panel** (`@app/control-panel`): the modules of its `names` not among those this
-  page loaded `off`; a name kept that no bootstrapper asks about any more changes nothing. The switches only change as
-  the page loads, so it reads them once rather than following them.
+- **The signal always says every module loaded**: the site loads in one go, so if a module fails the site never
+  starts, and there is no bar to say so.
 - **The page in the editor says what it is through `IStatusService`**, which any area can use: it sets its entries
   as it is drawn and clears them (`setEntries([])`) as it goes, in an effect, so moving between pages clears the old
   one's before the new one sets its own. A page that sets nothing (not-found) leaves only the signal.
@@ -118,7 +110,7 @@ own.
   listens, so it never misses one logged in between. `EventsLog` only draws them, keyed by each entry's `id`, which
   stays with it as newer ones arrive above it.
 - **The tab open, and the view, are kept for the session**, under the session keys `panel` and `panel-view`, so a
-  reload (the control panel's Publish) leaves the panel as it was, and a new visit starts closed, on the table.
+  reload leaves the panel as it was, and a new visit starts closed, on the table.
   Closing removes `panel`; a kept value that isn't a tab, or a view, is passed over. The log isn't kept: a reload
   starts it afresh.
 
@@ -133,7 +125,7 @@ own.
   entries; and `service-catalog-service.test.ts` runs against a real `ServiceMap`, so an update that changes what it
   reads fails there first.
 - Entries come in the order registered: @shrub/core's own (`instantiation-service`, `service-collection`,
-  `options-service`), then the control panel's instance, then module by module, in the order shrub configures them.
+  `options-service`), then module by module, in the order shrub configures them.
   Shrub doesn't record which module registered a service.
 - Shrub raises nothing when it creates a service, so `isCreated` is as of the call: read the entries again to see what
   has been created since.
@@ -146,7 +138,7 @@ own.
 - **Each module says which of its services' events are logged**, in its `configure`, through
   `IWorkbenchConfiguration.registerEvent`: the service (`ITabService`), how to pick the event off it
   (`tabService => tabService.onChanged`), and how to put what it carried in words (`describe`). The services don't
-  change, the workbench never learns of another module's services, and a module switched off registers nothing.
+  change, and the workbench never learns of another module's services.
 - `registerEvent` makes the service, if nothing has yet, and hands its event to `IEventService.listen` under the
   service's key. Every service registered so far is made at the site's start anyway.
 - **What is registered**: the workbench's panel (`panel-changed`, the tab or `closed`; `panel-view-changed`, the view),
@@ -257,9 +249,7 @@ listed) with one end mark per service taken, a service not created hollow and mu
 `workbench.test.ts` draws the shell in a memory router and checks the explorer's sections and their links, not-found,
 the dock after the editor (the panel, hidden, over the status bar), and the header's link to GitHub, opening in a new
 tab; `status-service.test.ts` covers starting empty and setting entries; `status-bar.test.ts` draws the bar over a real
-status service, a real panel service and a real control panel asked about the four projects that can be switched: the
-signal and copyright, the modules loaded counted once one is switched off, a name kept that no bootstrapper asks about
-passed over, entries set before it was drawn, entries following the service, the Services toggle opening and closing its
+status service and a real panel service: the signal and copyright, entries set before it was drawn, entries following the service, the Services toggle opening and closing its
 tab, and the Events toggle opening its tab, the two moving the panel between them, and a tab opened after its first draw
 but before it listened; `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing,
 values that fail their schema or aren't JSON, and storage switched off; `theme-service.test.ts` covers the starting

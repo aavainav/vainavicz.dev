@@ -7,7 +7,7 @@ Citation DC-2026-0001 issued by Sergeant Rivera`. Nothing leaves the visitor's b
 line to Slack or Teams from a server, where its webhook address is kept.
 
 One shrub module that registers the bot (`RecordsBotService`) and the project through
-`IWorkspaceConfiguration.registerProject`, with its manifest entry (`records-bot`, fifth in `order`, kind `"demo"`),
+`IWorkspaceConfiguration.registerProject`, with its manifest entry (`records-bot`, fourth in `order`, kind `"demo"`),
 the file `/project/records-bot` shows (`records-bot/compose-message.ts`), and what it draws beside it.
 
 Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench` (`IModuleBootstrapper`,
@@ -23,7 +23,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 | Path | Contents |
 | --- | --- |
 | `src/index.ts` | Exports `RecordsBotProjectBootstrapper` and nothing else, so the module loads in a chunk of its own. |
-| `src/bootstrapper.ts` | The lazy module import, while the control panel has the module on (`controlPanel.ifOn("project-records-bot", ...)`). |
+| `src/bootstrapper.ts` | The lazy module import. |
 | `src/module.ts` | `RecordsBotProjectModule`, `name: "project-records-bot"`. Registers `RecordsBotService` in `configureServices`; in `configure`, makes the bot, so it listens from the site's start (see *The bot*), registers its `onChanged` with the workbench's event log (`registerEvent`, as `heard 2 · posted 1`), and registers the project. |
 | `src/compose-message.ts` | The bot's rules, and the file the project shows: `composeMessage(record)`, what it posts for a record, `IMessage`, and `channel` (`#reports`). See *What it posts*. |
 | `src/source.ts` | The text of `records-bot/compose-message.ts`, as a template string: `src/compose-message.ts`, word for word, its backticks and `${` escaped. A change to that file is copied here by hand (`source.test.ts` fails until it is). |
@@ -110,7 +110,7 @@ packages' source through the vitest aliases, as the other projects' do.
   and what a real bot would send; and what the bot posted before the channel was drawn there at once, what it posts
   after following it.
 - `source.test.ts`: `source` is `compose-message.ts`, word for word, read from a path built from `import.meta.url`
-  with Node's types brought in (`/// <reference types="node" />`), as `@projects/control-panel`'s is.
+  with Node's types brought in (`/// <reference types="node" />`), as `@projects/vainavicz-dev`'s is.
 
 The tests clear session storage after themselves; the preview's clear local storage and `data-theme` too.
 

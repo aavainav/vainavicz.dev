@@ -1,5 +1,4 @@
 import { createService, IModule, ModuleConstructor, Singleton } from "@shrub/core";
-import { IControlPanelService } from "@app/control-panel";
 import { IModuleBootstrapper, IWorkbenchBootstrapperOptions, WorkbenchModule } from "@app/workbench";
 import { ICompileService } from "@areas/workspace";
 
@@ -31,7 +30,7 @@ export interface IComposition {
 
 /** Defines the service that reads what a version of main.tsx puts together, without starting any of it. */
 export interface ICompositionService {
-    /** Compiles the file and runs it with `WorkbenchBootstrapper.start` noting the bootstrappers it is given rather than starting them, then follows them as shrub would, each asking the site's control panel. Rejects with what went wrong: code that doesn't compile, imports what the site doesn't have or throws, or modules shrub would refuse. */
+    /** Compiles the file and runs it with `WorkbenchBootstrapper.start` noting the bootstrappers it is given rather than starting them, then follows them as shrub would. Rejects with what went wrong: code that doesn't compile, imports what the site doesn't have or throws, or modules shrub would refuse. */
     compose: (source: string) => Promise<IComposition>;
 }
 
@@ -50,8 +49,7 @@ function toExportName(value: unknown): string | undefined {
 @Singleton
 export class CompositionService implements ICompositionService {
     constructor(
-        @ICompileService private readonly compileService: ICompileService,
-        @IControlPanelService private readonly controlPanelService: IControlPanelService) {
+        @ICompileService private readonly compileService: ICompileService) {
     }
 
     async compose(source: string): Promise<IComposition> {
@@ -81,7 +79,7 @@ export class CompositionService implements ICompositionService {
         return { isStarted: started !== undefined, isStyled: imported.has(stylesheet), modules: started ? await this.follow(started) : [] };
     }
 
-    /** Follows what starting the workbench would load, as shrub's `ModuleLoader` does, since its own walk (`expandAndSortModules`) is private: the workbench, then the module of each bootstrapper that answers one, every module after the ones it needs. What shrub refuses is refused in its words. */
+    /** Follows what starting the workbench would load, as shrub's `ModuleLoader` does, since its own walk (`expandAndSortModules`) is private: the workbench, then the module each bootstrapper imports, every module after the ones it needs. What shrub refuses is refused in its words. */
     private async follow(bootstrappers: ReadonlyArray<IModuleBootstrapper>): Promise<IComposedModule[]> {
         // the modules made so far, by class, so a class reached again is the same module
         const instances = new Map<unknown, IModule>();
@@ -149,14 +147,10 @@ export class CompositionService implements ICompositionService {
         const root = new Set([host]);
         await visit(WorkbenchModule, root);
 
-        // the modules main.tsx lists, by name, with the name each one's bootstrapper is exported under; each bootstrapper
-        // asks the site's control panel, so a module switched off is left out, as the site left it out
+        // the modules main.tsx lists, by name, with the name each one's bootstrapper is exported under
         const listed = new Map<string, string | undefined>();
         for (const bootstrapper of bootstrappers) {
-            const area = bootstrapper(this.controlPanelService);
-            if (area) {
-                listed.set(await visit(area, root), toExportName(bootstrapper));
-            }
+            listed.set(await visit(bootstrapper, root), toExportName(bootstrapper));
         }
 
         return sorted.map(module => ({ ...module, isListed: listed.has(module.name), listedAs: listed.get(module.name) }));

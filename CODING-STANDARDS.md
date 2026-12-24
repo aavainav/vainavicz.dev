@@ -194,11 +194,11 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - **A module reaches another only through the configuration it offers**: `IWorkbenchConfiguration.registerArea`,
   `IWorkspaceConfiguration.registerProject`. Each module registers its own services' events with `registerEvent` in
   its `configure`.
-- **A bootstrapper's import stays an arrow function.** Shrub tries `new` on each import first, so a
-  `function () {}` would be constructed rather than called. A project that can be switched off asks the control panel:
+- **A bootstrapper stays an arrow function.** Shrub tries `new` on each import first, so a `function () {}` would be
+  constructed rather than called:
 
   ```ts
-  export const bootstrapper: IModuleBootstrapper = controlPanel => controlPanel.ifOn("project-records-bot", () => import("./module").then(module => module.RecordsBotProjectModule));
+  export const bootstrapper: IModuleBootstrapper = () => import("./module").then(module => module.RecordsBotProjectModule);
   ```
 
 - **Every route is lazy**: `lazy: () => import("./components/x").then(module => ({ Component: module.default }))`.

@@ -14,7 +14,7 @@ export class ShrubCoreProjectModule implements IModule {
             id: "shrub-core",
             kind: "dep",
             note: "Jeremy Vainavicz's module loader and DI container, which this site is built on.",
-            order: 6,
+            order: 5,
             preview: () => import("./components/preview"),
             title: "@shrub/core"
         });

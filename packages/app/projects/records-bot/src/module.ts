@@ -25,7 +25,7 @@ export class RecordsBotProjectModule implements IModule {
             id: "records-bot",
             kind: "demo",
             note: "A bot that posts what happens to a report to a chat channel, from its audit records.",
-            order: 5,
+            order: 4,
             preview: () => import("./components/preview"),
             title: "records-bot"
         });
