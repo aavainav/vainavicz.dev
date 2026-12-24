@@ -18,10 +18,20 @@ function createProject(id: string, title: string, kind: ProjectKind, order: numb
     };
 }
 
+/** atom.forms, first in the manifest. */
+const atomForms = createProject("atom-forms", "atom.forms", "lib", 1);
+
+/** atom.workbench, second in the manifest. */
+const atomWorkbench = createProject("atom-workbench", "atom.workbench", "app", 2);
+
 /** Draws the overview, with atom.workbench registered before atom.forms but ordered after it. */
 async function drawOverview(): Promise<IDrawnWorkspace> {
-    const projects = [createProject("atom-workbench", "atom.workbench", "app", 2), createProject("atom-forms", "atom.forms", "lib", 1)];
-    return drawWorkspace("/", projects);
+    return drawWorkspace("/", [atomWorkbench, atomForms]);
+}
+
+/** The manifest's rows, as their numbers and names. */
+function readManifest(container: HTMLElement): (string | null | undefined)[][] {
+    return [...container.querySelectorAll("#workspace-overview__manifest .overview__project")].map(row => [row.querySelector(".overview__number")?.textContent, row.querySelector(".overview__name")?.textContent]);
 }
 
 describe("Overview", () => {
@@ -53,6 +63,22 @@ describe("Overview", () => {
         expect(container.querySelectorAll(".overview__drawing .overview__moon")).toHaveLength(2);
         const rings = [...container.querySelectorAll(".overview__drawing .overview__ring")].map(ring => ring.getAttribute("rx"));
         expect(rings).toEqual(["44", "140"]);
+    });
+
+    it("lists a project that registers after the overview was drawn, in the manifest and the drawing, in order", async () => {
+        const { container, projectService } = await drawWorkspace("/", [atomWorkbench]);
+        expect(readManifest(container)).toEqual([["01", "atom.workbench"]]);
+
+        act(() => projectService.registerProject(atomForms));
+
+        expect(readManifest(container)).toEqual([["01", "atom.forms"], ["02", "atom.workbench"]]);
+        expect(container.querySelectorAll(".overview__drawing .overview__moon")).toHaveLength(2);
+    });
+
+    it("lists a project registered after its first draw, before it listened", async () => {
+        const { container } = await drawWorkspace("/", [atomWorkbench], projectService => projectService.registerProject(atomForms));
+
+        expect(readManifest(container)).toEqual([["01", "atom.forms"], ["02", "atom.workbench"]]);
     });
 
     it("lists the stack the site is written in, numbered, each with what it does with it", async () => {

@@ -4,17 +4,15 @@ import { StorageService } from "@app/workbench";
 import { IProject } from "../src/models/project";
 import { ProjectService, TabService } from "../src/services";
 
-/** A tab service over projects with the ids given, each with an empty file. */
+/** A project with the id given, and an empty file. */
+function createProject(id: string): IProject {
+    return { file: { name: `${id}.project.ts`, source: "" }, id, kind: "lib", note: "", preview: async () => ({ default: () => null }), title: id };
+}
+
+/** A tab service over projects with the ids given. */
 function createTabService(...ids: string[]): TabService {
     const projectService = new ProjectService();
-    ids.forEach(id => projectService.registerProject({
-        file: { name: `${id}.project.ts`, source: "" },
-        id,
-        kind: "lib",
-        note: "",
-        preview: async () => ({ default: () => null }),
-        title: id
-    }));
+    ids.forEach(id => projectService.registerProject(createProject(id)));
 
     return new TabService(projectService, new StorageService());
 }
@@ -64,6 +62,21 @@ describe("TabService", () => {
         createTabService("forms", "workbench").open("workbench");
 
         expect(toIds(createTabService("forms", "workbench").projects)).toEqual(["workbench"]);
+    });
+
+    it("gives a kept tab back when its project registers after the tabs were read, raising the tabs, and raises nothing for a project in no tab", () => {
+        new StorageService().set("session", "tabs", ["forms"]);
+        const projectService = new ProjectService();
+        const tabService = new TabService(projectService, new StorageService());
+        const changed = vi.fn<(projects: IProject[]) => void>();
+        tabService.onChanged(changed);
+        expect(tabService.projects).toEqual([]);
+
+        projectService.registerProject(createProject("workbench"));
+        projectService.registerProject(createProject("forms"));
+
+        expect(changed.mock.calls.map(([projects]) => toIds(projects))).toEqual([["forms"]]);
+        expect(toIds(tabService.projects)).toEqual(["forms"]);
     });
 
     it("passes over a kept id no project has now, and a kept value that isn't a list of ids", () => {

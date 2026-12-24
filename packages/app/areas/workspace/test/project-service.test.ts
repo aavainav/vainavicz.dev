@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { IProject } from "../src/models/project";
 import { ProjectService } from "../src/services";
@@ -24,6 +24,17 @@ describe("ProjectService", () => {
 
         expect(projectService.getProject("forms")?.id).toBe("forms");
         expect(projectService.getProject("nowhere")).toBeUndefined();
+    });
+
+    it("raises each project as it registers", () => {
+        const projectService = new ProjectService();
+        const registered = vi.fn<(project: IProject) => void>();
+        projectService.onRegistered(registered);
+
+        projectService.registerProject(createProject("site"));
+        projectService.registerProject(createProject("forms", 1));
+
+        expect(registered.mock.calls.map(([project]) => project.id)).toEqual(["site", "forms"]);
     });
 
     it("rejects a second project with an id already taken", () => {

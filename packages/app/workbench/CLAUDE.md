@@ -18,8 +18,8 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
 | `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench and every area whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`), in one load, with `@common/module-loader`'s `ModuleLoader`. The web app's `main.tsx` calls it. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers the services below and its one route, then renders the app. |
-| `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`. An area registers its events with the devtools' `IDevtoolsConfiguration` instead. |
-| `IAreaService` / `AreaService` | Holds the areas: `getAreas()` answers them in menu order, unordered ones last; `registerArea(area)` refuses a name already taken, or a route with neither an index nor a path; and `onChanged` is raised with every area, in menu order, as each registers. |
+| `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, and `setMenuItems(name, items)`, which replaces an area's links as what it lists changes (the workspace's manifest, as projects register). An area registers its events with the devtools' `IDevtoolsConfiguration` instead. |
+| `IAreaService` / `AreaService` | Holds the areas: `getAreas()` answers them in menu order, unordered ones last; `registerArea(area)` refuses a name already taken, or a route with neither an index nor a path; `setMenuItems(name, items)` replaces an area's links, keeping its place and its route, and refuses a name not registered; and `onChanged` is raised with every area, in menu order, as each registers or its links change. |
 | `ISkyService` / `SkyService` | Draws deep space's sky on a canvas: `draw(canvas)`. |
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
@@ -41,7 +41,9 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
   RouterProvider`, so a route's components can `useService`; `ReactModule` draws it once every module has configured.
 - **The shell follows the areas** (`IAreaService.onChanged`), reading them again once it listens. An area's menu is
   its section of the explorer: the `title` is the section's heading and the `items` its links (`href`, `title`), so
-  one area can list many (the workspace lists every project). Sections sit in menu `order`.
+  one area can list many (the workspace lists every project). An area can change its links as it goes
+  (`setMenuItems`, the workspace's manifest as each project registers); its route stays the same object, so its page
+  stays loaded and mounted. Sections sit in menu `order`.
 - **`AreaRoutes` draws the areas' routes in the editor**, with react-router's `useRoutes`, as descendant routes of the
   shell's: each area's route, and `NotFound` (`*`) for a path none answers. They are worked out at each draw, so an
   area registered late is routed from then on, where a data router takes every route as it is made (and
@@ -119,9 +121,10 @@ styling is by the BEM classes `@common/ui` defines (`workbench__header`, `workbe
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the devtools' and the shared packages' source through
 the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile. `area-service.test.ts` covers
-ordering, `onChanged` raised with every area as each registers, duplicate names, and a route with neither an index nor
-a path; `workbench.test.ts` draws the shell at every path (`/*`) in a memory router, as the module routes it, over the
-devtools' real services and the loader's status service, and checks the explorer's sections and their links, each
+ordering, `onChanged` raised with every area as each registers, duplicate names, a route with neither an index nor a
+path, an area's links replaced, keeping its place and its route, every area raised, and links refused for an area not
+registered; `workbench.test.ts` draws the shell at every path (`/*`) in a memory router, as the module routes it, over
+the devtools' real services and the loader's status service, and checks the explorer's sections and their links, each
 area's page drawn in the editor at its route (`/` and `project/:id`), not-found, an area registered after the shell
 was drawn listed and routed from then on, one registered after its first draw but before it listened, the devtools'
 dock in its row after the editor (their panel, hidden, over their status bar), and the header's link to GitHub,

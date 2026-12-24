@@ -24,7 +24,7 @@ export interface ITabService {
 /** The ids of the projects in tabs, as a schema to check what storage hands back. */
 const tabsSchema = zod.array(zod.string());
 
-/** Holds the ids of the projects in tabs, in the order they opened, kept in session storage; an id that names no project now gets no tab. */
+/** Holds the ids of the projects in tabs, in the order they opened, kept in session storage; an id that names no project gets no tab, until its project registers. */
 @Singleton
 export class TabService implements ITabService {
     private readonly changed = new EventEmitter<IProject[]>("tabs-changed");
@@ -35,11 +35,17 @@ export class TabService implements ITabService {
         @IProjectService private readonly projectService: IProjectService,
         @IStorageService private readonly storageService: IStorageService) {
         this.ids = this.storageService.get("session", this.storageKey, tabsSchema) ?? [];
+        // a project kept in a tab can register after the tabs were read: its tab comes back as it does
+        this.projectService.onRegistered(project => {
+            if (this.ids.includes(project.id)) {
+                void this.changed.emit(this.projects);
+            }
+        });
     }
 
     get onChanged(): IEvent<IProject[]> { return this.changed.event; }
 
-    // an id kept from an earlier version of the site may name no project now, so it gets no tab
+    // an id may name a project not registered yet, or one the site no longer has: neither gets a tab
     get projects(): IProject[] {
         return this.ids.map(id => this.projectService.getProject(id)).filter(project => project !== undefined);
     }

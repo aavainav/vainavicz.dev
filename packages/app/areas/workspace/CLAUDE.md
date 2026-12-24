@@ -18,7 +18,7 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/devtools` (`
 | --- | --- |
 | `WorkspaceBootstrapper` | The bootstrapper the web app's `main.tsx` lists (`@common/module-loader`'s `IModuleBootstrapper`): its module's name, `workspace`, and the lazy import of it. |
 | `WorkspaceModule` | `name: "workspace"`. What every project module depends on. |
-| `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`. |
+| `IWorkspaceConfiguration` | What a project's `configure` resolves: `registerProject(project)`, which a project can call at any time; the workspace lists it from then on. |
 | `IProject` | A project: its `id` (its address, `/project/<id>`), `title` (its manifest entry), `kind`, `note` (what it does, in a sentence, under its title in the manifest), `order`, the `file` the editor shows, and `preview()`, which loads what it draws beside it. |
 | `ProjectKind` | What a project is: `"app" \| "demo" \| "dep" \| "lib" \| "site"`, `"demo"` being a demo of something the site does (the records bot), and `"dep"` a dependency the site is built on, written by someone else (`@shrub/core`). The overview's manifest shows it as it is, beside the project's name. |
 | `IProjectFile` | The file the editor shows: its `name` (the tab's label, `<project>/main.tsx`), `source`, and whether it is `editable`, set when the project's preview runs what the visitor writes. |
@@ -26,28 +26,31 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/devtools` (`
 | `IProjectPreviewProps` | What that component is drawn with: `source`, the project's file as the visitor has it, as written or edited. A preview that runs no code takes none. |
 | `PreviewFrame` / `IPreviewFrameProps` | A preview page built elsewhere, framed, that runs the visitor's edits: see *Preview frames* below. A project's preview draws it with the page's `address`, the `source` it was given, its file as `written`, and a `title`. |
 | `ICompileService` / `CompileService` | Compiles an edit for a preview page to run: `compile(source)`. Exported so a project's tests can register it under a `PreviewFrame`. |
-| `IProjectService` / `ProjectService` | Holds the projects: `getProject(id)`, `getProjects()`, `registerProject(project)`. Exported so vainavicz.dev's chart can link a project's module to its page. |
+| `IProjectService` / `ProjectService` | Holds the projects: `getProject(id)`, `getProjects()`, `registerProject(project)`, and `onRegistered`, raised with each project as it registers. Exported so vainavicz.dev's chart can link a project's module to its page. |
 | `IRecordService` / `RecordService` | What a preview page's audit records reach the site through, as a host's server is handed a report's history: `receive(records)` hands a batch on, and `onReceived` raises it, unchecked and as it came, a record sent twice raised twice. It keeps none. Exported so the records bot can listen, and a project's tests can register it under a `PreviewFrame`. |
 
 The other services and components are the workspace's own and are not exported.
 
 ## How it works
 
-- **`WorkspaceModule.configure` calls `await next()` before its areas**, with only its events registered ahead of it
-  (see below). The loader's `next`, as shrub's, is one iterator over every
-  loaded module, so every module after the workspace (every project, since they depend on it) configures, and so
-  registers, before the call returns. Only then does the workspace register its two areas with the workbench:
+- **`WorkspaceModule.configure` registers its two areas with the workbench at once**, without waiting for `next()`:
   `workspace`, the Workspace section with `overview.md` and the index route (`/`), and `manifest`, the Manifest
   section with a link per project, in `order` (unordered ones last), and the `project/:id` route. One module can own
-  two areas because an area is a section of the explorer and its route. It waits so the manifest links every project;
-  the workbench draws an area's route from the moment it registers (its `CLAUDE.md`). A route loads its page lazily,
-  `load: () => import("./components/overview")`.
-- **Before `await next()`, it registers two of its services' events with the devtools' log**
-  (`IDevtoolsConfiguration.registerEvent`, the devtools' `CLAUDE.md`, *Events*): `IRecordService.onReceived`, as `1 record` or `<n> records`, and
-  `ITabService.onChanged`, as the ids of the projects in tabs, or `overview.md alone`. **Before, not after**: the
-  records bot listens to `onReceived` from the moment it is made, in its `configure`, inside the workspace's `next()`;
-  registered after, the log would hear each batch behind the bot and log the bot's `records-bot-changed` ahead of the
-  `records-received` that caused it.
+  two areas because an area is a section of the explorer and its route. The workbench draws an area's route from the
+  moment it registers (its `CLAUDE.md`). A route loads its page lazily, `load: () => import("./components/overview")`.
+- **The manifest follows the projects.** It starts with those registered so far (none: every project depends on the
+  workspace, so configures after it), and as each registers (`IProjectService.onRegistered`) the workspace hands the
+  workbench the links again, in `order` (`IWorkbenchConfiguration.setMenuItems`). The area's route stays as it was,
+  so a project's page already open stays mounted. So a project can register at any time, and is listed from then on.
+- **Ahead of its areas, it registers three of its services' events with the devtools' log**
+  (`IDevtoolsConfiguration.registerEvent`, the devtools' `CLAUDE.md`, *Events*): `IProjectService.onRegistered`, as
+  the project's id; `IRecordService.onReceived`, as `1 record` or `<n> records`; and `ITabService.onChanged`, as the
+  ids of the projects in tabs, or `overview.md alone`. **First, and in that order**, as the log has to be each event's
+  first listener to hear a cause before its effect: the records bot listens to `onReceived` from the moment it is
+  made, in its `configure`, after the workspace's; and the tab service listens to `onRegistered` from the moment it is
+  made, which registering its own event does, so the projects' event goes before it. Registered otherwise, the log
+  would put the bot's `records-bot-changed` ahead of the `records-received` that caused it, or a `tabs-changed` ahead
+  of the `project-registered` that brought its tab back.
 - **`Overview` is the site's front page**: the tab strip, then the orbits, who built the site, a thin
   uppercase headline and the manifest again, a row per project in `order`: its number (its place in the list, `01`),
   its title with its `note` under it, and its `kind` as written, each linking to its file; then the stack, numbered the
@@ -62,14 +65,18 @@ The other services and components are the workspace's own and are not exported.
   evenly from 44 to 140 units across (half that down, as they're seen at a slant), their moons from the first ring's
   far side round to the last's near side, and their names down the column, so a project registered adds a ring and
   the drawing keeps its size.
-- `ProjectService` holds the projects; `registerProject` rejects an id already taken. The route's `Project`
-  component looks its id up there and draws the workbench's `NotFound` for an id no project has. Otherwise it draws
-  an `Editor`, **keyed by the project's id**, so opening another project starts its editor afresh.
+- `ProjectService` holds the projects; `registerProject` rejects an id already taken, and raises `onRegistered` with
+  the project. **The pages follow the projects**: `Overview` and the route's `Project` component keep them in state,
+  follow `onRegistered` and read them again once they listen, so a project registered after a page is drawn shows up
+  there. `Project` looks its id up among them and draws the workbench's `NotFound` for an id no project has, until
+  one registers with it. Otherwise it draws an `Editor`, **keyed by the project's id**, so opening another project
+  starts its editor afresh.
 - **`TabService` holds the editor's tabs**: the projects opened, in the order they opened (`open` leaves a project
   already in a tab where it is; `close` takes one out), raising `onChanged` with each change. overview.md's tab is
   always there, so it is not among them. The ids are kept in session storage (`IStorageService`, key `tabs`, checked
-  with `tabsSchema`), so a reload keeps the tabs and a new visit starts with overview.md alone; an id that names no
-  project now is passed over.
+  with `tabsSchema`), so a reload keeps the tabs and a new visit starts with overview.md alone. An id that names no
+  project is passed over **until its project registers**: the service follows `onRegistered`, and raises `onChanged`
+  as a project a kept id names registers, so its tab comes back; an id the site no longer has stays passed over.
 - **`Tabs` is the strip both pages draw**: overview.md's tab, then a tab per project in `TabService`, following its
   `onChanged` and reading the tabs again once it listens, the one in the editor open (`projectId`, or overview.md's
   without one). A tab is a `NavLink` to its page, and a project's has a × that closes it. **Closing the open tab opens
@@ -166,7 +173,11 @@ The explorer's sections are the workbench's: `workbench-explorer__workspace` and
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the devtools', the workbench's and the shared packages'
 source through the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile.
 
-- `project-service.test.ts`: manifest order, finding by id, duplicate ids.
+- `module.test.ts` configures `WorkspaceModule` as the loader does, over real services, with the devtools' and the
+  workbench's configurations faked to record what they are handed: its events registered projects first, then
+  records, then tabs; its two areas registered at once, the manifest with no projects yet; and the manifest's links
+  handed to the workbench again as each project registers, in `order`.
+- `project-service.test.ts`: manifest order, finding by id, duplicate ids, and each project raised as it registers.
 - `compile-service.test.ts`, with sucrase itself: imports as `require` calls, JSX through `react/jsx-runtime`, types
   dropped and a top-level await kept; code that doesn't parse rejected with its line and column.
 - `record-service.test.ts`: each batch raised as it came, a record handed twice raised twice.
@@ -191,25 +202,30 @@ source through the vitest aliases; `oxc.decorator.legacy` lets the services' dec
   class's declaration with its doc comment; and a line kept for every line, an empty one empty.
 - `tab-service.test.ts`: tabs in the order they opened, a project opened again keeping its place, closing, the
   changes raised, and the tabs kept for the session (an id no project has now, or a kept value that isn't a list of
-  ids, passed over).
-- `draw-workspace.ts` is the page tests' helper, not a test: `drawWorkspace(path, projects)` draws the overview (`/`)
-  and the project route (`/project/:id`) in a memory router over the real services, and answers the `container`,
-  the `router` and the `statusService` the pages set their entries on. Each page test clears `sessionStorage` after
-  itself, since the tabs and the edits are kept there.
+  ids, passed over); and a kept tab given back when its project registers after the tabs were read, raising the tabs,
+  with nothing raised for a project in no tab.
+- `draw-workspace.ts` is the page tests' helper, not a test: `drawWorkspace(path, projects, change)` draws the
+  overview (`/`) and the project route (`/project/:id`) in a memory router over the real services, and answers the
+  `container`, the `projectService` (for a project that registers after the draw), the `router` and the
+  `statusService` the pages set their entries on. `change`, if given, is made with the project service by a
+  `ChangeFirst` drawn just before each page. Each page test clears `sessionStorage` after itself, since the tabs and
+  the edits are kept there.
 - `change-first.ts` is another helper, a copy of the workbench tests' own: `ChangeFirst`, drawn just before the
   component under test, makes a change as its effect runs, after that component's first draw and before it listens.
-  `tabs.test.ts` draws it to check `Tabs` reads the tabs again once it listens.
+  `tabs.test.ts` draws it to check `Tabs` reads the tabs again once it listens, and `overview.test.ts`, through
+  `drawWorkspace`'s `change`, to check the overview reads the projects again.
 - `project.test.ts`: the open file's tab and numbered lines; an editable file typed over, its colours, numbers, status
   entries and bar following; an edit kept when the editor is drawn again, and Reset putting the file back; a file
   that isn't editable left with no box, no bar and no edit; its status entries, the preview drawn beside the file,
-  and drawn with the file as the visitor has it as they type, not-found for an unknown id, and its status entries
-  cleared when the visitor moves on. It types as a browser does, through the textarea's own `value` setter and an
-  `input` event, since React tracks the value it last set.
+  and drawn with the file as the visitor has it as they type, not-found for an unknown id, a project that registers
+  after its page was drawn opened in place of not-found, and its status entries cleared when the visitor moves on. It
+  types as a browser does, through the textarea's own `value` setter and an `input` event, since React tracks the
+  value it last set.
 - `overview.test.ts`: the manifest's rows (number, title, kind and link) in `order` rather than the order the
   projects registered in, the drawing's moons named and numbered in that order and their rings spread to the last, the
-  stack's rows, its status entries, and a row opening its project's file.
+  stack's rows, its status entries, a row opening its project's file, a project that registers after the overview was
+  drawn listed in the manifest and the drawing, in order, and one registered after its first draw but before it
+  listened.
 - `tabs.test.ts`: a tab per project opened after overview.md's with the editor's open, the tabs kept on the overview,
   closing the open tab (to the one on its left, or overview.md for the last), and closing another tab leaving the editor
   where it is; and, drawn alone, a tab opened after its first draw but before it listened.
-
-The `await next()` ordering needs the whole module loader, so it is checked in the browser rather than here.

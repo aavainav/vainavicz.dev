@@ -122,6 +122,16 @@ describe("Project", () => {
         expect(container.querySelector("#workbench-not-found")?.textContent).toContain("/project/nowhere");
     });
 
+    it("opens a project that registers after its page was drawn, in place of not-found", async () => {
+        const { container, projectService } = await drawWorkspace("/project/forms", []);
+        expect(container.querySelector("#workbench-not-found")).not.toBeNull();
+
+        act(() => projectService.registerProject(project));
+
+        expect(container.querySelector("#workbench-not-found")).toBeNull();
+        expect(container.querySelector("#workspace-tabs__forms .workspace__tab-link")?.textContent).toBe("forms/main.tsx");
+    });
+
     it("takes its entries out of the status bar when the visitor moves on", async () => {
         const { router, statusService } = await drawWorkspace("/project/forms", [project]);
 

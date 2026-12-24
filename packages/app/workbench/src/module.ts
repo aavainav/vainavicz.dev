@@ -11,6 +11,7 @@ import {
     IStorageService,
     IThemeService,
     IWorkbenchArea,
+    IWorkbenchMenuItem,
     AreaService,
     SkyService,
     StorageService,
@@ -24,6 +25,8 @@ export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 export interface IWorkbenchConfiguration {
     /** Registers an area: its section of the explorer, and its route, drawn in the editor. An area can register at any time; the workbench draws it from then on. */
     registerArea: (area: IWorkbenchArea) => void;
+    /** Replaces the links in an area's section of the explorer, as what it lists changes (the workspace's manifest, as projects register). */
+    setMenuItems: (name: string, items: IWorkbenchMenuItem[]) => void;
 }
 
 /** Defines the workbench module, which hosts and renders every area of the site, with the devtools' dock along the bottom. */
@@ -33,7 +36,8 @@ export class WorkbenchModule implements IModule {
 
     initialize({ config }: IModuleInitializer): void {
         config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
-            registerArea: area => services.get<IAreaService>(IAreaService).registerArea(area)
+            registerArea: area => services.get<IAreaService>(IAreaService).registerArea(area),
+            setMenuItems: (name, items) => services.get<IAreaService>(IAreaService).setMenuItems(name, items)
         }));
     }
 

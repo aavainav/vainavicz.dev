@@ -28,6 +28,26 @@ describe("AreaService", () => {
         expect(changed.mock.calls.map(([areas]) => areas.map(area => area.name))).toEqual([["about"], ["overview", "about"]]);
     });
 
+    it("replaces an area's links, keeping its place and its route, and raises every area", () => {
+        const areaService = new AreaService();
+        const manifest = createArea("manifest", 2);
+        areaService.registerArea(manifest);
+        areaService.registerArea(createArea("workspace", 1));
+        const changed = vi.fn<(areas: IWorkbenchArea[]) => void>();
+        areaService.onChanged(changed);
+
+        areaService.setMenuItems("manifest", [{ href: "/project/forms", title: "atom.forms" }]);
+
+        const [, replaced] = areaService.getAreas();
+        expect(replaced.menu.items).toEqual([{ href: "/project/forms", title: "atom.forms" }]);
+        expect(replaced.menu.route).toBe(manifest.menu.route);
+        expect(changed.mock.calls.map(([areas]) => areas.map(area => [area.name, area.menu.items.length]))).toEqual([[["workspace", 0], ["manifest", 1]]]);
+    });
+
+    it("refuses links for an area not registered", () => {
+        expect(() => new AreaService().setMenuItems("manifest", [])).toThrow("No area named manifest is registered.");
+    });
+
     it("rejects a second area with a name already taken", () => {
         const areaService = new AreaService();
         areaService.registerArea(createArea("overview"));

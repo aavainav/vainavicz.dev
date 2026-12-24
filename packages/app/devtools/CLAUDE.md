@@ -127,15 +127,19 @@ The components other than `Dock` are the devtools' own and are not exported.
   service's key. Every service registered so far is made at the site's start anyway.
 - **What is registered**: the devtools' own panel (`panel-changed`, the tab or `closed`), Services view
   (`services-view-changed`, the view) and status bar (`status-changed`, its entries, or `cleared`); the workbench's
-  areas (`areas-changed`, their names, as each registers) and theme (`theme-changed`); the workspace's records (`records-received`, `2 records`) and tabs (`tabs-changed`, the
-  projects' ids, or `overview.md alone`); and the records bot's activity (`records-bot-changed`, `heard 2 · posted 1`).
+  areas (`areas-changed`, their names, as each registers or its links change) and theme (`theme-changed`); the
+  workspace's projects (`project-registered`, the project's id, as each registers), records (`records-received`,
+  `2 records`) and tabs (`tabs-changed`, the projects' ids, or `overview.md alone`); and the records bot's activity
+  (`records-bot-changed`, `heard 2 · posted 1`).
 - **`EventService` keeps the last 200**, oldest first, each an `IEventEntry`: when it was raised (`at`), what it carried
   in words (`detail`), which it is (`id`, counting from 1 since the page loaded), the event's own name (`name`, as its
   `EventEmitter` was named) and the service's key (`service`). They are kept in memory only, so a reload starts the
   log afresh. The panel's Events tab draws them (see *Panel*).
 - **The log is each registered event's first listener**, so it hears a cause before anything that listens to it
   raises an effect. That holds only while a module registers an event before anything else of the site listens to it:
-  the workspace registers `onReceived` before `await next()`, ahead of the records bot (its `CLAUDE.md`).
+  the workspace registers its events first in its `configure`: `onReceived` ahead of the records bot, which configures
+  after it, and its projects' `onRegistered` ahead of its tab service, which listens from the moment it is made (its
+  `CLAUDE.md`).
 - **A `describe` that throws is logged as `(not described)`**: `@common/event-emitter` skips every listener after one
   that throws synchronously, and the log is first. The guard keeps the log from ever stopping what it logs.
 

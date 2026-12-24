@@ -35,7 +35,7 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 5. **Then shrub's hooks**: `initialize` on every module, `configureServices` on every module into the one
    `ServiceMap`, which is then frozen, and `configure` as one chain with `next`: a module's `next()` configures every
    module after it, and the chain goes on past a module that never calls it. A module is `loaded` once its `configure`
-   resolves, so the workbench, which awaits `next()`, loads after the areas.
+   resolves, so `ReactModule`, which awaits `next()` to draw once the rest have configured, loads after them.
 
 What each hook is handed is shrub's shape, made here: `initialize` gets `config(type).register(callback)`, which keeps
 the configuration, and `configure` gets `config.get(type)`, which calls it with the configurator (or throws `Config

@@ -1,4 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
+import { IEvent, EventEmitter } from "@common/event-emitter";
 
 import { IProject } from "../models/project";
 
@@ -6,6 +7,9 @@ export const IProjectService = createService<IProjectService>("workspace-project
 
 /** Defines the service holding the workspace's projects. */
 export interface IProjectService {
+    /** Raised with each project as it registers. */
+    readonly onRegistered: IEvent<IProject>;
+
     /** Gets the project with the id given, or `undefined` when there is none. */
     getProject: (id: string) => IProject | undefined;
     /** Gets every project in manifest order; those with no order come last, in the order they registered. */
@@ -14,10 +18,13 @@ export interface IProjectService {
     registerProject: (project: IProject) => void;
 }
 
-/** Holds the projects registered, by id, refusing an id already taken. */
+/** Holds the projects registered, by id, refusing an id already taken, and raises each as it registers, since a project can register at any time. */
 @Singleton
 export class ProjectService implements IProjectService {
-    private readonly projects = new Map<string, IProject>();
+    private projects: ReadonlyMap<string, IProject> = new Map();
+    private readonly registered = new EventEmitter<IProject>("project-registered");
+
+    get onRegistered(): IEvent<IProject> { return this.registered.event; }
 
     getProject(id: string): IProject | undefined {
         return this.projects.get(id);
@@ -33,6 +40,7 @@ export class ProjectService implements IProjectService {
             throw new Error(`A project with the id ${project.id} is already registered.`);
         }
 
-        this.projects.set(project.id, project);
+        this.projects = new Map([...this.projects, [project.id, project]]);
+        void this.registered.emit(project);
     }
 }

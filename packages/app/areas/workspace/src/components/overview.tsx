@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { IStatusService } from "@app/devtools";
 import { useService } from "@common/react";
@@ -26,10 +26,18 @@ function toNumber(index: number): string {
     return String(index + 1).padStart(2, "0");
 }
 
-/** The workspace's front page, `overview.md`: the orbits of the site's modules, who built the site, the manifest of its projects, and the stack it is written in. */
+/** The workspace's front page, `overview.md`: the orbits of the site's modules, who built the site, the manifest of its projects, and the stack it is written in. It follows the projects as they register. */
 export default function Overview(): React.JSX.Element {
-    const projects = useService<IProjectService>(IProjectService).getProjects();
+    const projectService = useService<IProjectService>(IProjectService);
     const statusService = useService<IStatusService>(IStatusService);
+    const [projects, setProjects] = useState(() => projectService.getProjects());
+
+    useEffect(() => {
+        const listener = projectService.onRegistered(() => setProjects(projectService.getProjects()));
+        // a project can register between the first draw and now: catch up with it
+        setProjects(projectService.getProjects());
+        return () => listener.remove();
+    }, [projectService]);
 
     // the status bar names the open file while it shows
     useEffect(() => {

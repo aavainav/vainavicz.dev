@@ -6,13 +6,15 @@ export const IAreaService = createService<IAreaService>("workbench-area-service"
 
 /** Defines the service holding the workbench's areas. */
 export interface IAreaService {
-    /** Raised with every area, in menu order, each time one registers. */
+    /** Raised with every area, in menu order, each time one registers or its links change. */
     readonly onChanged: IEvent<IWorkbenchArea[]>;
 
     /** Gets every area in menu order; those with no order come last, in the order they registered. */
     getAreas: () => IWorkbenchArea[];
     /** Registers an area: its section of the explorer, and its route in the editor. */
     registerArea: (area: IWorkbenchArea) => void;
+    /** Replaces the links in an area's section of the explorer, keeping its place and its route. */
+    setMenuItems: (name: string, items: IWorkbenchMenuItem[]) => void;
 }
 
 /** Defines what a route's `load` answers: a module whose default export is the page it draws, as `import("./components/x")` gives it. */
@@ -60,7 +62,7 @@ export interface IWorkbenchRoute {
     load: () => Promise<IRouteModule>;
 }
 
-/** Holds the areas by name, refusing a name already taken and a route with neither an index nor a path, and raises them all, in menu order, as each registers. The workbench draws an area from the moment it registers, so an area can register at any time. */
+/** Holds the areas by name, refusing a name already taken and a route with neither an index nor a path, and raises them all, in menu order, as each registers or its links change. The workbench draws an area from the moment it registers, so an area can register at any time. */
 @Singleton
 export class AreaService implements IAreaService {
     private areas: ReadonlyMap<string, IWorkbenchArea> = new Map();
@@ -83,6 +85,17 @@ export class AreaService implements IAreaService {
         }
 
         this.areas = new Map([...this.areas, [area.name, area]]);
+        void this.changed.emit(this.getAreas());
+    }
+
+    setMenuItems(name: string, items: IWorkbenchMenuItem[]): void {
+        const area = this.areas.get(name);
+        if (area === undefined) {
+            throw new Error(`No area named ${name} is registered.`);
+        }
+
+        // the route stays the same object, so the area's page stays loaded and mounted
+        this.areas = new Map([...this.areas, [name, { ...area, menu: { ...area.menu, items } }]]);
         void this.changed.emit(this.getAreas());
     }
 }
