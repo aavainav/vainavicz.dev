@@ -10,7 +10,7 @@ here presents it that way: the `"dep"` kind in the manifest, the sample's first 
 so in any change.
 
 Module dependencies: `WorkspaceModule`. Package dependencies: `@app/workbench` (for `IModuleBootstrapper`),
-`@areas/workspace`, `@shrub/core`.
+`@areas/workspace`, `@shrub/core`; `@common/testing` for the tests.
 
 Built from [`@projects/atom-forms`](../atom-forms/CLAUDE.md), the template for a project, and named the same way: the
 package's name in kebab case everywhere (`@shrub/core` is `shrub-core`).
@@ -44,7 +44,14 @@ The drawing is 640 by 760 units and scales to the preview's width; below 480px i
 scrolls sideways. The arrowhead is an SVG marker, so it needs an id, `shrub-core-arrow`. Under the drawing, the caption
 credits shrub's author.
 
-**The chart is static, and agrees with the sample by hand.** Its numbers match the sample's `// 1.`, `// 2.`, `// 3.`
-comments, and its module names match the sample's classes. A change to one is a change to the other.
+**The chart is static, and must agree with the sample.** Its numbers match the sample's `// 1.`, `// 2.`, `// 3.`
+comments, and its module names match the sample's classes. A change to one is a change to the other, and
+`preview.test.ts` fails until both match.
 
-No tests: the package is a registration, a text and a static chart, like `@projects/atom-workbench`.
+## Tests
+
+`yarn test` runs under `jsdom` on `pool: "vmThreads"`, against `@common/testing`'s source through the vitest alias.
+`preview.test.ts` draws the chart and checks it against the sample: its numbered steps against the sample's `// 1.`
+to `// 3.` comments, each over the method it names; its first box against the sample's `ModuleLoader.load` call; and
+the modules its notes name, the workbench and then the sample's own, in the order they load. It also checks the
+credit: Jeremy Vainavicz named, with a link to shrub's repository, as the sample's first line names him.

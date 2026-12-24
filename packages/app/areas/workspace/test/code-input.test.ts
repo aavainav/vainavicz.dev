@@ -1,6 +1,5 @@
 import { act, createElement } from "react";
 import { afterEach, describe, expect, it, vi, Mock } from "vitest";
-
 import { mount } from "@common/testing";
 
 import { CodeInput } from "../src/components/code-input";

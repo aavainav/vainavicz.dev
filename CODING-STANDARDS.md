@@ -57,7 +57,7 @@ setTheme(theme: Theme): void {
 | Unions and aliases | A `type` in PascalCase; never an `enum` | `Theme`, `PanelTab`, `StorageLocation` |
 | A service's token | The interface's own name, keyed `<module>-<name>-service` | `createService<IThemeService>("workbench-theme-service")` |
 | A module's configuration | `I<Module>Configuration` | `IWorkbenchConfiguration`, `IWorkspaceConfiguration` |
-| An event | An `on…` getter over a private emitter named `<thing>-changed` | `onChanged`, over `new EventEmitter<Theme>("theme-changed")` |
+| An event | An `on…` getter over a private emitter, both named for what happened: `<thing>-<what happened>` | `onChanged` over `new EventEmitter<Theme>("theme-changed")`, `onReceived` over `"records-received"` |
 | Private members | `private`, with no `#` or `_` | `private readonly storageKey = "theme";` |
 | A project | The project's own name everywhere | `@projects/records-bot`, id `records-bot`, module `project-records-bot`, `RecordsBotProjectModule`, `RecordsBotProjectBootstrapper` |
 | Element ids | `<area>-<element>__<part>` | `workbench-status__services` |
@@ -81,13 +81,16 @@ A type inferred from a zod schema follows its schema, since it can't come first 
 
 ### Imports
 
-Imports come in this order, with a blank line before the relative ones:
+Imports come in this order. A blank line comes before the relative imports and before a stylesheet, and nowhere
+else: not between third-party packages and ours, in a test as anywhere.
 
-1. Third-party packages, alphabetical by name, ignoring a scope's `@`: `react`, `react-router`, `@shrub/core`,
-   `vitest` in a test, `zod`. `@shrub/core` is one, as it is someone else's package. `zod` is always
-   `import * as zod from "zod";`.
+1. Third-party packages, alphabetical by name, ignoring a scope's `@`: `node:fs` in a test, `react`, `react-router`,
+   `@shrub/core`, `vitest` in a test, `zod`. `@shrub/core` is one, as it is someone else's package, and so are
+   Node's own modules (`node:fs`, `node:url`). `zod` is always `import * as zod from "zod";`.
 2. Our packages, alphabetical by path: `@app/…`, `@areas/…`, `@common/…`, `@projects/…`.
 3. Relative imports, alphabetical by path (`../` sorts before `./`).
+4. A stylesheet, imported for what it does rather than for a name: `import "@common/ui/theme/_main.scss";`, last in
+   the web app's `main.tsx`.
 
 Inside the braces, lowercase names (functions, values) come first, then interfaces (`I` and a capital), then the
 other capitalized names (classes, components, types), each group alphabetical: `{ lazy, useMemo, Suspense }`,
@@ -102,7 +105,7 @@ import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
 import { IDraftService, ITabService } from "../services";
-import Code from "./code";
+import { Code } from "./code";
 ```
 
 - Another package is imported by its name (`@app/workbench`), never by a path into its folder.
@@ -159,8 +162,9 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
       @IStorageService private readonly storageService: IStorageService) {
   ```
 
-- A class's doc comment says what it holds and how. Its members carry no doc comments of their own, because the
-  interface it implements documents them.
+- A class's doc comment says what it holds and how. Its public members carry no doc comments of their own, because
+  the interface it implements documents them. A private method, which no interface documents, may have a `/** */`
+  saying what it is for.
 - Every function and method declares its return type: `: void`, `: Promise<void>`, `: React.JSX.Element`.
 - A promise that isn't awaited is marked with `void`: `void this.changed.emit(theme);`.
 - `src/` has no `any` and no non-null `!`. Check or narrow the value instead.
@@ -226,8 +230,8 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - Every `<button>` has a `type`. Use ARIA where a control's state or purpose isn't in its text: `aria-expanded`,
   `aria-controls`, `aria-label`, `aria-hidden` on a decorative glyph, `role="log"` on a live list.
 - Ids are for tests and BEM classes are for styling. There are no inline styles.
-- A two-way conditional is a ternary, each branch in parentheses. JSX comments are `{/* … */}`, lowercase like any
-  other inline comment.
+- A two-way conditional is a ternary. A branch that is JSX goes in parentheses; a branch that is a value stays bare:
+  `{open ? "▾" : "▴"}`. JSX comments are `{/* … */}`, lowercase like any other inline comment.
 
 ## Styles
 
@@ -246,6 +250,7 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 
 - **`/** */` on every exported declaration and every interface member**, never `//`. A doc comment is a sentence:
   capital letter, full stop. An interface's comment opens with "Defines …", and a class's says what it holds and how.
+  A service or configuration token takes none: the interface of the same name carries it.
 - **`//` inside a body**: lowercase, no closing full stop, on the line above what it explains. It says why, or what
   a block is for, never what the next line plainly does.
 
@@ -254,7 +259,9 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   services.get<IThemeService>(IThemeService);
   ```
 
-- Prose uses British spelling (colour, behaviour). Identifiers keep the platform's spelling (`color`, `$colors`).
+- Prose uses British spelling (colour, behaviour). Identifiers keep the platform's spelling (`color`, `$colors`), and
+  a word in prose that names something in the code keeps the code's spelling: the service catalog, as
+  `ServiceCatalogService` spells it.
 - **Every package has a `CLAUDE.md`, updated in the same change as its code.** It covers:
   - what the package is
   - its module and package dependencies
@@ -297,5 +304,8 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   - its `CLAUDE.md`, `tsconfig.json`, `test/tsconfig.json` and `vitest.config.ts`
   - the scripts `build`, `clean`, `test`, `test-types` and `test-watch`
   - its bootstrapper added to `packages/web/src/main.tsx`
+
+  A project whose preview is still a placeholder may leave out the test files and scripts until its real preview
+  brings its first tests; its `CLAUDE.md` says so.
 - New styles are a partial `@use`d from `_main.scss`.
 - After atom.forms changes, run `yarn previews` and commit the files it writes.

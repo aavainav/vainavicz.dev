@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { EventEmitter } from "@common/event-emitter";
 
 import { EventService } from "../src/services";

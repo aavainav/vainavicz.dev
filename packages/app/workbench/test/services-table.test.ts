@@ -1,6 +1,5 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
 import { mount } from "@common/testing";
 
 import { ServicesTable } from "../src/components/services-table";

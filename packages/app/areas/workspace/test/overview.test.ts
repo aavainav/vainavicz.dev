@@ -1,6 +1,5 @@
 import { act } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-
 import { waitFor } from "@common/testing";
 
 import { IProject, ProjectKind } from "../src/models/project";

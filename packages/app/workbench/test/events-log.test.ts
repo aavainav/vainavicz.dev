@@ -1,6 +1,5 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
 import { mount } from "@common/testing";
 
 import { EventsLog } from "../src/components/events-log";

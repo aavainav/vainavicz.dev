@@ -1,7 +1,6 @@
 import { createElement } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-
 import { IControlPanelService, ControlPanelService } from "@app/control-panel";
 import { ServicesContext } from "@common/react";
 import { createServices, fake, mount, waitFor } from "@common/testing";
