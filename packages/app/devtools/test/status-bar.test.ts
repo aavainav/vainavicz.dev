@@ -112,6 +112,17 @@ describe("StatusBar", () => {
         expect(readExpanded()).toEqual(["false", "false"]);
     });
 
+    it("opens the panel's Modules tab from its own toggle", () => {
+        const container = drawStatusBar(new StatusService());
+        const modules = container.querySelector<HTMLButtonElement>("#devtools-status__modules")!;
+        expect(modules.textContent).toBe("▴ Modules");
+
+        act(() => modules.click());
+        expect(modules.getAttribute("aria-expanded")).toBe("true");
+        expect(modules.textContent).toBe("▾ Modules");
+        expect(container.querySelector("#devtools-status__events")?.getAttribute("aria-expanded")).toBe("false");
+    });
+
     it("shows the panel's tab as opened after its first draw, before it listened", () => {
         const container = drawStatusBar(new StatusService(), new ModuleStatusService(), panelService => panelService.open("events"));
 

@@ -3,8 +3,8 @@ import { IEvent, EventEmitter } from "@common/event-emitter";
 
 export const IPanelService = createService<IPanelService>("devtools-panel-service");
 
-/** A tab of the panel along the bottom of the site: Events or Services. */
-export type PanelTab = "events" | "services";
+/** A tab of the panel along the bottom of the site: Events, Modules or Services. */
+export type PanelTab = "events" | "modules" | "services";
 
 /** Defines the service holding which tab of the panel along the bottom of the site is open, if any. */
 export interface IPanelService {

@@ -24,7 +24,7 @@
     overflow: auto;
 }
 
-// a cell of the Services table
+// a cell of the panel's tables
 .panel__cell {
     line-height: 22px;
     padding: 0 16px 0 0;
@@ -44,8 +44,20 @@
     color: var(--ui-code-function);
 }
 
+// a module loaded, in the ok colour
+.panel__cell--loaded {
+    color: var(--ui-ok);
+}
+
 .panel__cell--muted {
     color: var(--ui-muted);
+}
+
+// the cell under a failed module, holding what was thrown and its stack, wrapping as a sentence does
+.panel__cell--problem {
+    line-height: 18px;
+    padding-bottom: 8px;
+    white-space: normal;
 }
 
 // × at the end of the strip, as on a project's tab
@@ -150,9 +162,45 @@
     }
 }
 
+// what a failed module threw
+.panel__problem {
+    color: var(--ui-error);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+// a module that failed: its name and status in the error colour
+.panel__row--failed {
+    color: var(--ui-error);
+}
+
+// a module still loading
+.panel__row--loading {
+    color: var(--ui-muted);
+}
+
 // a service shrub hasn't created
 .panel__row--uncreated {
     color: var(--ui-muted);
+}
+
+// where a failed module's error was thrown, behind its summary
+.panel__stack {
+    color: var(--ui-muted);
+    margin-top: 4px;
+}
+
+.panel__stack-text {
+    font: inherit;
+    margin: 4px 0 0;
+    white-space: pre-wrap;
+}
+
+.panel__stack-toggle {
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .panel__strip {

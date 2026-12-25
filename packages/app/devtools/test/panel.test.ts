@@ -1,6 +1,7 @@
 import { act, createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { EventEmitter } from "@common/event-emitter";
+import { IModuleStatusService, ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
@@ -15,10 +16,11 @@ function createEventService(changed: EventEmitter<string>): EventService {
     return eventService;
 }
 
-/** Draws the panel over the panel service and event service given, a real catalog, a real graph service and a real view service, after `ChangeFirst`, which makes the change given; the catalog lists @shrub/core's three, the event service, the panel's, its own, the graph's and the view's. */
-function drawPanel(panelService: PanelService, eventService = new EventService(), change = (): void => undefined): HTMLElement {
+/** Draws the panel over the panel service, event service and module status service given, a real catalog, a real graph service and a real view service, after `ChangeFirst`, which makes the change given; the catalog lists @shrub/core's three, the event service, the module status service, the panel's, its own, the graph's and the view's. */
+function drawPanel(panelService: PanelService, eventService = new EventService(), change = (): void => undefined, moduleStatusService = new ModuleStatusService()): HTMLElement {
     const services = createServices(registration => {
         registration.registerInstance<IEventService, EventService>(IEventService, eventService);
+        registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, moduleStatusService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, panelService);
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.register<IServiceGraphService, ServiceGraphService>(IServiceGraphService, ServiceGraphService);
@@ -36,6 +38,11 @@ function findPanel(container: HTMLElement): HTMLElement {
 /** What the Events tab's rows say the events carried, top to bottom. */
 function readDetails(container: HTMLElement): (string | null | undefined)[] {
     return [...container.querySelectorAll("#devtools-panel__events tbody tr")].map(row => row.lastElementChild?.textContent);
+}
+
+/** What the Modules tab's rows say of each module's status, top to bottom. */
+function readStatuses(container: HTMLElement): (string | null | undefined)[] {
+    return [...container.querySelectorAll("#devtools-panel__modules tbody tr")].map(row => row.children[1]?.textContent);
 }
 
 /** How many events the Events tab counts. */
@@ -60,7 +67,7 @@ describe("Panel", () => {
         const tab = container.querySelector("#devtools-panel__tab-services");
         expect(findPanel(container).hidden).toBe(false);
         expect(tab?.getAttribute("aria-selected")).toBe("true");
-        expect(tab?.querySelector(".panel__count")?.textContent).toBe("8");
+        expect(tab?.querySelector(".panel__count")?.textContent).toBe("9");
         expect(container.querySelector("#devtools-panel__services table")).not.toBeNull();
     });
 
@@ -97,6 +104,23 @@ describe("Panel", () => {
             void changed.emit("dark");
         });
         expect(readDetails(container)).toEqual(["dark", "light"]);
+    });
+
+    it("shows the Modules tab open, with how many modules there are, following their statuses", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setArrived("workbench", []);
+        moduleStatusService.setLoaded("workbench");
+        moduleStatusService.setLoading("workspace");
+        const panelService = new PanelService();
+        const container = drawPanel(panelService, new EventService(), undefined, moduleStatusService);
+
+        act(() => panelService.open("modules"));
+        expect(container.querySelector("#devtools-panel__tab-modules")?.getAttribute("aria-selected")).toBe("true");
+        expect(container.querySelector("#devtools-panel__tab-modules .panel__count")?.textContent).toBe("2");
+        expect(readStatuses(container)).toEqual(["● loaded", "◌ loading"]);
+
+        act(() => moduleStatusService.setLoaded("workspace"));
+        expect(readStatuses(container)).toEqual(["● loaded", "● loaded"]);
     });
 
     it("switches the Services tab between its table and its graph from the tab's tools", () => {

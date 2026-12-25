@@ -26,7 +26,7 @@ function toSignal(modules: ReadonlyArray<IModuleEntry>): ISignal {
         : { isFailed: false, mark: "●", text: "All modules loaded" };
 }
 
-/** The status bar along the bottom of the shell: the modules' signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, then Events), and the copyright. */
+/** The status bar along the bottom of the shell: the modules' signal, what the open page says about itself, a toggle for each of the panel's tabs (Services, Events, then Modules), and the copyright. */
 export const StatusBar = (): React.JSX.Element => {
     const moduleStatusService = useService<IModuleStatusService>(IModuleStatusService);
     const panelService = useService<IPanelService>(IPanelService);
@@ -70,6 +70,9 @@ export const StatusBar = (): React.JSX.Element => {
                 </button>
                 <button id="devtools-status__events" type="button" className="status-bar__toggle" aria-controls="devtools-panel" aria-expanded={tab === "events"} onClick={() => panelService.toggle("events")}>
                     <span aria-hidden="true">{tab === "events" ? "▾" : "▴"}</span> Events
+                </button>
+                <button id="devtools-status__modules" type="button" className="status-bar__toggle" aria-controls="devtools-panel" aria-expanded={tab === "modules"} onClick={() => panelService.toggle("modules")}>
+                    <span aria-hidden="true">{tab === "modules" ? "▾" : "▴"}</span> Modules
                 </button>
                 <span className="status-bar__copyright">© {new Date().getFullYear()} Adam</span>
             </span>
