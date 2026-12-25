@@ -15,7 +15,7 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
 
 | Export | What it is |
 | --- | --- |
-| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench and every area whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`), in one load, with `@common/module-loader`'s `ModuleLoader`. The web app's `main.tsx` calls it. |
+| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every area whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`) as its chunk lands, with `@common/module-loader`'s `ModuleLoader`. The web app's `main.tsx` calls it. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers the services below and its one route, then renders the app. |
 | `IWorkbenchConfiguration` | What an area's `configure` resolves: `registerArea`, and `setMenuItems(name, items)`, which replaces an area's links as what it lists changes (the workspace's manifest, as projects register). An area registers its events with the devtools' `IDevtoolsConfiguration` instead. |
@@ -24,21 +24,23 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
 | `IStorageService` / `StorageService` / `StorageLocation` | Keeps values in local or session storage, as JSON: `get(location, key, schema)`, `remove(location, key)`, `set(location, key, value)`. |
 | `IThemeService` / `ThemeService` / `Theme` | Holds the theme (`"dark" \| "light"`): `theme`, `setTheme`, `toggleTheme`, and `onChanged` raised with each new one. |
 | `IWorkbenchArea`, `IWorkbenchMenu`, `IWorkbenchMenuItem`, `IWorkbenchRoute`, `IRouteModule` | The shapes an area registers. A route is an `index` (the workbench's own path, `/`) or a `path` under it (`project/:id`), and `load`, which imports its page: `load: () => import("./components/overview")`, the page the module's default export (`IRouteModule`). |
-| `NotFound` | The editor's page for a path nothing answers, for an area that finds nothing at a path it does answer (`/project/<unknown id>`). |
+| `NotFound` | The editor's page for a path nothing answers, for an area that finds nothing at a path it does answer (`/project/<unknown id>`); while modules are still loading, the skeleton, as the module that answers may yet arrive. |
 
 ## How it works
 
 - **`start` hands `@common/module-loader`'s `ModuleLoader` the workbench and every area's bootstrapper**:
   `WorkbenchModule` is in the main bundle, and each area's chunk downloads at once with the others'. The loader runs
-  shrub's hooks as shrub's own loader does, keeps each module apart, so an area that fails takes only the modules that
-  need it down with it, and records each module's status for the devtools' status bar (its `CLAUDE.md`). `start`
-  resolves once every module has loaded or failed; the first draw still waits for that (see below).
+  shrub's hooks progressively, the main bundle's modules first and then each area's as its chunk lands, keeps each
+  module apart, so an area that fails takes only the modules that need it down with it, and records each module's
+  status for the devtools' status bar (its `CLAUDE.md`). **The shell draws before any area arrives**, as the main
+  bundle waits for no chunk; `start` resolves once every module has loaded or failed.
 - **`WorkbenchModule.configure`** registers its areas' and its theme's events with the devtools
   (`IDevtoolsConfiguration.registerEvent`, their `CLAUDE.md`, *Events*: `areas-changed`, the areas' names, and
   `theme-changed`), then its **one route**, `workbench`: the shell at every path (`/*`), loaded lazily. It builds the
   router straight away, before any area registers, since the areas' routes are drawn inside the shell rather than
   added to the router, and doesn't wait for `next()`. It renders `StrictMode > ServicesContext.Provider >
-  RouterProvider`, so a route's components can `useService`; `ReactModule` draws it once every module has configured.
+  RouterProvider`, so a route's components can `useService`; `ReactModule` draws it once the main bundle's modules
+  have configured.
 - **The shell follows the areas** (`IAreaService.onChanged`), reading them again once it listens. An area's menu is
   its section of the explorer: the `title` is the section's heading and the `items` its links (`href`, `title`), so
   one area can list many (the workspace lists every project). An area can change its links as it goes
@@ -50,8 +52,16 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
   `router.patchRoutes`, which could add one, is react-router's private API).
 - **`AreaLoader` loads an area's page** the first time its route is drawn: `useRoutes` ignores a route's `lazy`, which
   only a data router resolves, so it makes a `React.lazy` of the route's `load`, once per route (`useMemo`), so a
-  redraw when another area registers keeps the page mounted. Its `Suspense` shows nothing while the page loads.
+  redraw when another area registers keeps the page mounted. Its `Suspense` shows the skeleton while the page loads.
   Moving to another page, react-router's transition keeps the old one on show until the new one has loaded.
+- **The skeleton stands in for what is still loading**, on `useModulesLoading`, which follows `IModuleStatusService`
+  for any module still `loading`. `NotFound` draws `Skeleton` in place of itself while modules load, as the module
+  that answers its path may yet arrive, so a deep link (`/project/atom-forms`) shows the skeleton, not not-found,
+  until its area and its project are in; and the explorer draws `ExplorerSkeleton` until the first area registers.
+  `Skeleton` is a tab strip with one tab, then a headline and three paragraphs; `ExplorerSkeleton` is two sections, a
+  heading over one link and a heading over three. Both are bars in the `skeleton` colour that pulse, unless the
+  visitor asks for less motion (`@common/ui`'s `_skeleton.scss`). Screen readers hear `Loading` (`aria-busy`), and
+  none of the bars.
 
 ## Dock
 
@@ -112,8 +122,9 @@ Module dependencies: `DevtoolsModule`, `ReactModule`, `ReactRouterModule`. Packa
 
 `<area>-<element>__<part>`, as in atom.workbench: `workbench`, `workbench-sky`, `workbench-header`,
 `workbench-header__brand`, `workbench-header__github`, `workbench-header__theme`, `workbench-explorer`,
-`workbench-explorer__<area name>` (an area's section), `workbench-editor`, `workbench-dock` (the row the devtools'
-dock sits in; theirs are `devtools-…`), `workbench-not-found`, `workbench-not-found__home`. They are for tests;
+`workbench-explorer__<area name>` (an area's section), `workbench-explorer__skeleton`, `workbench-editor`,
+`workbench-dock` (the row the devtools' dock sits in; theirs are `devtools-…`), `workbench-not-found`,
+`workbench-not-found__home`, `workbench-skeleton`. They are for tests;
 styling is by the BEM classes `@common/ui` defines (`workbench__header`, `workbench__explorer-title`,
 `theme-toggle__option--on`, ...).
 
@@ -124,9 +135,12 @@ the vitest aliases; `oxc.decorator.legacy` lets the services' decorators compile
 ordering, `onChanged` raised with every area as each registers, duplicate names, a route with neither an index nor a
 path, an area's links replaced, keeping its place and its route, every area raised, and links refused for an area not
 registered; `workbench.test.ts` draws the shell at every path (`/*`) in a memory router, as the module routes it, over
-the devtools' real services and the loader's status service, and checks the explorer's sections and their links, each
-area's page drawn in the editor at its route (`/` and `project/:id`), not-found, an area registered after the shell
-was drawn listed and routed from then on, one registered after its first draw but before it listened, the devtools'
+the devtools' real services and a loader's status service with the modules given still loading, and checks the
+explorer's sections and their links, each area's page drawn in the editor at its route (`/` and `project/:id`),
+not-found, the skeleton in the editor and the explorer while a module is loading and no area answers, then not-found
+once none is, the explorer's skeleton gone once an area registers, the skeleton while an area's page loads, an area
+registered after the shell was drawn listed and routed from then on, one registered after its first draw but before
+it listened, the devtools'
 dock in its row after the editor (their panel, hidden, over their status bar), and the header's link to GitHub,
 opening in a new tab;
 `storage-service.test.ts` covers the JSON round trip, local and session kept apart, removing, values that fail their

@@ -1,4 +1,4 @@
-import { createConfig, createOptions, IModule, IModuleConfigurator, IServiceCollection, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader } from "@shrub/core";
+import { createConfig, createOptions, createService, IModule, IModuleConfigurator, IServiceCollection, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader, ServiceMap } from "@shrub/core";
 import { describe, expect, it, vi } from "vitest";
 
 import { IModuleBootstrapper, IModuleEntry, IModuleStatusService, ModuleLoader } from "../src";
@@ -56,14 +56,14 @@ function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrived
 }
 
 describe("ModuleLoader", () => {
-    it("runs every module's hooks in the order shrub's ModuleLoader does, a module's next configuring the modules after it", async () => {
+    it("runs the main bundle's hooks in the order shrub's ModuleLoader does, a module's next configuring the modules after it", async () => {
         const shrubCalls: string[] = [];
         const shrubSite = createSite(shrubCalls);
         await ShrubModuleLoader.load([{ name: "host", dependencies: [shrubSite.shell, async () => shrubSite.project, async () => shrubSite.area] }]);
 
         const calls: string[] = [];
         const site = createSite(calls);
-        await new ModuleLoader().load({ bootstrappers: [toBootstrapper("project", site.project), toBootstrapper("area", site.area)], modules: [site.shell] });
+        await new ModuleLoader().load({ bootstrappers: [], modules: [site.shell, site.project, site.area] });
 
         expect(calls).toEqual(shrubCalls);
         expect(calls).toEqual([
@@ -73,7 +73,21 @@ describe("ModuleLoader", () => {
         ]);
     });
 
-    it("asks for every bootstrapper's import at once, and loads the modules in the order they are listed, whatever order they land in", async () => {
+    it("loads the main bundle without waiting for any chunk, then a bootstrapper's module, every hook, once it lands", async () => {
+        const calls: string[] = [];
+        const site = createSite(calls);
+        const landing = Promise.withResolvers<ModuleInstanceOrConstructor>();
+
+        const loading = new ModuleLoader().load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
+        await vi.waitFor(() => expect(calls).toContain("shell configured after next"));
+        expect(calls).toEqual(["core initialize", "shell initialize", "core configureServices", "shell configureServices", "core configure", "shell configure", "shell configured after next"]);
+
+        landing.resolve(site.area);
+        await loading;
+        expect(calls.slice(7)).toEqual(["area initialize", "area configureServices", "area configure"]);
+    });
+
+    it("asks for every bootstrapper's import at once, and loads each module in the order they are listed, once those before it have landed", async () => {
         const calls: string[] = [];
         const site = createSite(calls);
         const other = createModule(calls, "other", [site.shell]);
@@ -91,6 +105,10 @@ describe("ModuleLoader", () => {
         expect(asked).toEqual(["area", "other"]);
 
         otherLanding.resolve(other);
+        await vi.waitFor(() => expect(calls).toContain("shell configured after next"));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(calls).not.toContain("other initialize");
+
         areaLanding.resolve(site.area);
         await loading;
         expect(calls.filter(call => call.endsWith(" configure"))).toEqual(["core configure", "shell configure", "area configure", "other configure"]);
@@ -105,6 +123,17 @@ describe("ModuleLoader", () => {
         const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("asking", asking)], modules: [registering] });
 
         expect(answered).toEqual([services]);
+    });
+
+    it("takes the services a bootstrapper's module registers after the main bundle has configured, and freezes the services once every module has loaded", async () => {
+        const ILateService = createService<object>("late-service");
+        const late: IModule = { name: "late", configureServices: registration => registration.registerInstance<object, object>(ILateService, { late: true }) };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("late", late)], modules: [createSite([]).shell] });
+
+        expect(services.get<object>(ILateService)).toEqual({ late: true });
+        // registerInstance doesn't check, so a factory's registration shows it
+        expect(() => (services as ServiceMap).registerSingleton<object, object>(ILateService, { create: () => ({}) })).toThrow("Service collection is frozen");
     });
 
     it("records each module: loading until it lands, then what it needs and when it arrived, then loaded; the main bundle's with no time", async () => {
@@ -167,10 +196,10 @@ describe("ModuleLoader", () => {
 
         expect(readStatuses(services).filter(entry => entry.status === "failed")).toEqual([
             { error: { message: `broken in ${step}`, step }, name: "area", needs: ["shell"], status: "failed" },
-            { error: { message: "It needs area, which failed.", step }, name: "project", needs: ["area"], status: "failed" }
+            // the project's chunk loads after the area's has failed, so it fails at its first step
+            { error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", needs: ["area"], status: "failed" }
         ]);
-        expect(calls).toContain("other configure");
-        expect(calls.at(-1)).toBe("shell configured after next");
+        expect(calls.at(-1)).toBe("other configure");
     });
 
     it("fails a module whose bootstrapper names it otherwise, one that needs itself, and one that binds settings", async () => {

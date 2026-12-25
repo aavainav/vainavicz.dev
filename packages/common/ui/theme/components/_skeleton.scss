@@ -1,0 +1,112 @@
+@use "../variables" as v;
+
+// what stands in for a page, and for the explorer's sections, while the modules that will draw them are still
+// loading: bars in the skeleton colour that pulse, unless the visitor asks for less motion
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+}
+
+// the explorer's: its two sections of bars, spaced as its sections are
+.skeleton--explorer {
+    gap: 20px;
+}
+
+.skeleton__bar {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+    background-color: var(--ui-skeleton);
+    display: block;
+    flex: none;
+    height: 10px;
+    width: 90%;
+}
+
+// a headline's line
+.skeleton__bar--title {
+    height: 30px;
+    width: 58%;
+}
+
+// a heading over a paragraph
+.skeleton__bar--heading {
+    height: 16px;
+    width: 66%;
+}
+
+// an explorer section's heading, where its text would sit
+.skeleton__bar--label {
+    height: 9px;
+    margin: 2px 10px 10px;
+    width: 80px;
+}
+
+// an explorer link, centred in a row as tall as a link's
+.skeleton__bar--link {
+    margin: 15px 10px;
+    width: 70%;
+}
+
+// the tab's label
+.skeleton__bar--tab {
+    width: 92px;
+}
+
+// the last line of a headline, a paragraph or a section, shorter than the rest; after the others, so it wins
+.skeleton__bar--end {
+    width: 45%;
+}
+
+.skeleton__group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+// the page under the tab strip, padded as the not-found page is
+.skeleton__page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: clamp(28px, 4.5vw, 56px);
+}
+
+.skeleton__section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+// one open tab, as tall as the workspace's
+.skeleton__tab {
+    align-items: center;
+    background-color: var(--ui-background);
+    border-right: v.$line-width solid var(--ui-line);
+    display: flex;
+    min-height: 44px;
+    padding: 0 18px;
+}
+
+.skeleton__tabs {
+    background-color: var(--ui-tab);
+    display: flex;
+
+    // the strip's line, beside the tab
+    &::after {
+        border-bottom: v.$line-width solid var(--ui-line);
+        content: "";
+        flex: 1 1 auto;
+    }
+}
+
+@keyframes skeleton-pulse {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton__bar {
+        animation: none;
+    }
+}

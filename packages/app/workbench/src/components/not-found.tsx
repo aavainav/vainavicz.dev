@@ -1,9 +1,17 @@
 import React from "react";
 import { useLocation, Link } from "react-router";
 
-/** Drawn in the editor for a path no area answers. */
+import { Skeleton } from "./skeleton";
+import { useModulesLoading } from "./use-modules-loading";
+
+/** Drawn in the editor for a path no area answers, and by an area for a path it answers but finds nothing at (`/project/<unknown id>`). While any module is still loading it draws the skeleton instead, as the module that answers the path may yet arrive. */
 export default function NotFound(): React.JSX.Element {
     const { pathname } = useLocation();
+    const loading = useModulesLoading();
+
+    if (loading) {
+        return <Skeleton />;
+    }
 
     return (
         <section id="workbench-not-found" className="not-found">

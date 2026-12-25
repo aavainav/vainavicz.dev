@@ -14,16 +14,16 @@ export interface IModuleBootstrapper {
 
 /** Defines what the loader loads. */
 export interface IModuleLoaderOptions {
-    /** The bootstrappers whose chunks download as the site starts, side by side. */
+    /** The bootstrappers whose chunks download as the site starts, side by side, each module loading as its turn comes. */
     readonly bootstrappers: ReadonlyArray<IModuleBootstrapper>;
-    /** The modules in the main bundle, there at once. */
+    /** The modules in the main bundle, there at once, which load first and draw the site. */
     readonly modules: ReadonlyArray<ModuleInstanceOrConstructor>;
 }
 
 /** A configuration's callback, as a module registers it. */
 type ConfigurationCallback = (configurator: IModuleConfigurator) => unknown;
 
-/** Loads the site's modules as shrub's `ModuleLoader` does, with two differences: every bootstrapper's chunk downloads at once, where shrub's walk awaits each in turn, and each module is kept apart. The modules are put in order (`ModuleSorter`): the main bundle's, then each bootstrapper's in the order main.tsx lists them, whatever order they land in. Then, as shrub does, every module's `initialize`, every `configureServices` into one `ServiceMap`, which is then frozen, and `configure` as one chain with `next`. A module that fails at any step is marked failed and written to the console, and every module that needs it fails with it; the rest load. Each step is recorded in `IModuleStatusService`, registered before any module, so every module can read it; `statuses` is the same service, there from the moment the loader is made, so a load can be followed as it goes. A loader loads once. */
+/** Loads the site's modules with shrub's hooks, progressively: the main bundle's first, waiting for no chunk, so the site draws as soon as they have configured; then each bootstrapper's module, in the order main.tsx lists them, as soon as its chunk and those listed before it have landed, so the site loads the same way each time. Every chunk downloads at once, where shrub's walk awaits each in turn. Each group of modules put in order (`ModuleSorter`) runs shrub's hooks as shrub's load does: every `initialize`, every `configureServices` into the one `ServiceMap`, then `configure` as one chain with `next`. The services stay open for every group's registrations, and are frozen once every module has loaded or failed. A module that fails at any step is marked failed and written to the console, and every module that needs it fails with it; the rest load. Each step is recorded in `IModuleStatusService`, registered before any module, so every module can read it; `statuses` is the same service, there from the moment the loader is made, so a load can be followed as it goes. A loader loads once. */
 export class ModuleLoader {
     /** When each bootstrapper's import resolved, by its name. */
     private arrivals: ReadonlyMap<string, number> = new Map();
@@ -53,47 +53,29 @@ export class ModuleLoader {
 
     get statuses(): IModuleStatusService { return this.statusService; }
 
-    /** Loads the main bundle's modules and every bootstrapper's, and answers the services once each module has loaded or failed. */
+    /** Loads the main bundle's modules, then each bootstrapper's as its turn comes, and answers the services once every module has loaded or failed; the site draws once the main bundle has configured, well before that. */
     async load({ bootstrappers, modules }: IModuleLoaderOptions): Promise<IServiceCollection> {
         this.services.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, this.statusService);
 
         // the main bundle's modules first, so they come first in the order, and in the statuses
-        modules.forEach(module => this.sort(module));
+        const main = modules.flatMap(module => this.sort(module));
 
         // every chunk at once, so they download side by side, where shrub's walk would await each in turn
-        const downloads = Promise.all(bootstrappers.map(async bootstrapper => ({ bootstrapper, module: await this.download(bootstrapper) })));
+        const downloads = bootstrappers.map(async bootstrapper => ({ bootstrapper, module: await this.download(bootstrapper) }));
 
-        // in the order main.tsx lists them, whatever order they land in, so the site loads the same way each time
-        for (const { bootstrapper, module } of await downloads) {
+        // the main bundle waits for no chunk, so the site draws as soon as it has configured
+        await this.loadModules(main);
+
+        // then each chunk's modules in the order main.tsx lists them, whatever order they land in
+        for (const download of downloads) {
+            const { bootstrapper, module } = await download;
             if (module !== undefined) {
-                this.sort(module, bootstrapper.name);
+                await this.loadModules(this.sort(module, bootstrapper.name));
             }
         }
 
-        const sorted = this.sorter.modules;
-        for (const entry of sorted) {
-            await this.run(entry, "initialize", () => entry.module.initialize?.(this.initializer));
-        }
-
-        for (const entry of sorted) {
-            await this.run(entry, "configureServices", () => entry.module.configureServices?.(this.services));
-        }
-
+        // every module has loaded or failed, so nothing registers from here on
         this.services.freeze();
-
-        // one chain, as shrub's: a module's next configures every module after it, and the chain goes on past one that never calls it
-        const iterator = sorted[Symbol.iterator]();
-        const next = async (): Promise<void> => {
-            for (const entry of iterator) {
-                await this.run(entry, "configure", async () => {
-                    await entry.module.configure?.(configurator);
-                    this.statusService.setLoaded(entry.module.name);
-                });
-            }
-        };
-        const configurator = this.toConfigurator(next);
-        await next();
-
         return this.services;
     }
 
@@ -117,6 +99,29 @@ export class ModuleLoader {
         this.statusService.setFailed(name, step, error);
     }
 
+    /** Runs shrub's hooks over modules just put in order, as shrub's load does: every initialize, every configureServices, then configure as one chain with next, a module's next configuring every one after it, and the chain going on past one that never calls it. */
+    private async loadModules(modules: ReadonlyArray<ISortedModule>): Promise<void> {
+        for (const entry of modules) {
+            await this.run(entry, "initialize", () => entry.module.initialize?.(this.initializer));
+        }
+
+        for (const entry of modules) {
+            await this.run(entry, "configureServices", () => entry.module.configureServices?.(this.services));
+        }
+
+        const iterator = modules[Symbol.iterator]();
+        const next = async (): Promise<void> => {
+            for (const entry of iterator) {
+                await this.run(entry, "configure", async () => {
+                    await entry.module.configure?.(configurator);
+                    this.statusService.setLoaded(entry.module.name);
+                });
+            }
+        };
+        const configurator = this.toConfigurator(next);
+        await next();
+    }
+
     /** Runs one of a module's steps, unless it has failed already; fails it instead if a module it needs has failed, or if the step throws. */
     private async run({ module, needs }: ISortedModule, step: ModuleStep, action: () => unknown): Promise<void> {
         if (this.failed.has(module.name)) {
@@ -136,8 +141,8 @@ export class ModuleLoader {
         }
     }
 
-    /** Puts a module in order, after any it needs not put yet, recording each module put as arrived. A bootstrapper's module (`name`) that can't be put fails; one of the main bundle's throws, as the site can't start without it. */
-    private sort(dependency: unknown, name?: string): void {
+    /** Puts a module in order, after any it needs not put yet, recording each module put as arrived, and answers the modules it put. A bootstrapper's module (`name`) that can't be put fails; one of the main bundle's throws, as the site can't start without it. */
+    private sort(dependency: unknown, name?: string): ReadonlyArray<ISortedModule> {
         const before = this.sorter.modules.length;
         try {
             this.sorter.add(dependency, name);
@@ -153,6 +158,8 @@ export class ModuleLoader {
                 this.statusService.setArrived(module.name, needs, this.arrivals.get(module.name));
             }
         }
+
+        return this.sorter.modules.slice(before);
     }
 
     /** What every module's configure is handed: the services, the configurations the modules registered, each answered with this configurator, and next. There are no settings, as the site has none. */

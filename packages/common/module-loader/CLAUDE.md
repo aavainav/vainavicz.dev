@@ -1,9 +1,10 @@
 # `@common/module-loader`
 
-The site's own module loader, in place of @shrub/core's `ModuleLoader.load`: it loads shrub modules as shrub's does,
-with the same hooks in the same order, but **every area's chunk downloads at once**, **each module is kept apart**, so
-one that fails takes only the modules that need it down with it, and **each module's status is recorded**, so the site
-can show what loaded. Not a shrub module: plain TypeScript built on shrub's types and its `ServiceMap`.
+The site's own module loader, in place of @shrub/core's `ModuleLoader.load`: it loads shrub modules with shrub's
+hooks, but **progressively**, the main bundle's modules first, drawing the site, then each area's as its chunk lands;
+**every area's chunk downloads at once**; **each module is kept apart**, so one that fails takes only the modules that
+need it down with it; and **each module's status is recorded**, so the site can show what loaded. Not a shrub
+module: plain TypeScript built on shrub's types and its `ServiceMap`.
 
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), a dependency
 the site is built on; this package uses its public exports only, and writes its own walk because shrub's is private.
@@ -14,7 +15,7 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 
 | Export | What it is |
 | --- | --- |
-| `ModuleLoader` | `new ModuleLoader().load({ bootstrappers, modules })`: loads the main bundle's `modules` and every bootstrapper's, and answers the services once each module has loaded or failed. `statuses` is its `IModuleStatusService`, there from the moment it is made. A loader loads once. The workbench's `WorkbenchBootstrapper.start` calls it. |
+| `ModuleLoader` | `new ModuleLoader().load({ bootstrappers, modules })`: loads the main bundle's `modules`, which draw the site, then every bootstrapper's as its turn comes, and answers the services once each module has loaded or failed. `statuses` is its `IModuleStatusService`, there from the moment it is made. A loader loads once. The workbench's `WorkbenchBootstrapper.start` calls it. |
 | `IModuleBootstrapper` | What an area or a project exports, and the web app's `main.tsx` lists: `{ name, load }`, the name of the module it imports and the lazy import of it (`load: () => import("./module").then(module => module.WorkspaceModule)`), so the module loads as a chunk of its own and can be shown loading, or failed, before it arrives. |
 | `IModuleLoaderOptions` | What `load` is given: `bootstrappers` and `modules`. |
 | `ModuleSorter` / `ISortedModule` | Puts modules in the order the loader loads them: `add(dependency, name?)` answers the module's name, and `modules` answers each module put with the names of the modules it `needs`. See *Order*. vainavicz.dev's chart puts its modules in order with it too. |
@@ -23,19 +24,27 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 
 ## How it works
 
-`load` runs as shrub's `ModuleLoader.load` does, in this order:
+`load` runs shrub's hooks as shrub's `ModuleLoader.load` does, but progressively, in this order:
 
 1. **It registers `IModuleStatusService`** in its `ServiceMap` before any module, so every module can read it.
 2. **It puts the main bundle's modules in order**, the workbench and what it needs, so they come first in the order
    and in the statuses.
 3. **It asks for every bootstrapper's import at once**, so the chunks download side by side, where shrub's walk would
    await each in turn. Each is `loading` until it lands, and its arrival time (`performance.now()`) is noted.
-4. **It puts each bootstrapper's module in order in the order `main.tsx` lists them**, whatever order they land in,
-   so the site loads the same way each time.
-5. **Then shrub's hooks**: `initialize` on every module, `configureServices` on every module into the one
-   `ServiceMap`, which is then frozen, and `configure` as one chain with `next`: a module's `next()` configures every
-   module after it, and the chain goes on past a module that never calls it. A module is `loaded` once its `configure`
-   resolves, so `ReactModule`, which awaits `next()` to draw once the rest have configured, loads after them.
+4. **It loads the main bundle's modules without waiting for any chunk**, running shrub's hooks over them (below), so
+   `ReactModule`, which awaits `next()` to draw once the rest of the main bundle has configured, draws the site
+   straight away.
+5. **Then each bootstrapper's module, in the order `main.tsx` lists them**, whatever order they land in, so the site
+   loads the same way each time: as soon as its chunk and those listed before it have landed, it is put in order,
+   with any module it brings that isn't in yet, and their hooks run.
+6. **Once every module has loaded or failed, the `ServiceMap` is frozen** and `load` resolves. Until then it takes
+   each group's registrations: shrub refuses a registration only once its map is frozen (and `registerInstance` not
+   even then).
+
+**Shrub's hooks run over each group of modules**, the main bundle's and then each chunk's, as shrub's run over its
+whole load: `initialize` on every module of the group, `configureServices` on each into the one `ServiceMap`, then
+`configure` as one chain with `next`: a module's `next()` configures every module of its group after it, and the
+chain goes on past a module that never calls it. A module is `loaded` once its `configure` resolves.
 
 What each hook is handed is shrub's shape, made here: `initialize` gets `config(type).register(callback)`, which keeps
 the configuration, and `configure` gets `config.get(type)`, which calls it with the configurator (or throws `Config
@@ -57,7 +66,8 @@ bootstrapper's alone. A bootstrapper's module must have the name the bootstrappe
 - **A module that fails at any step is marked `failed`** with the step and what was thrown, and written to the console
   (`<name> failed in <step>.`). Its later steps are skipped.
 - **Every module that needs a failed one fails with it**, at the step it reaches, with `It needs <name>, which
-  failed.` The rest load.
+  failed.`: `initialize` for a module in a later chunk, as its hooks start after the failed one's group has run. The
+  rest load.
 - An import that rejects, or a bootstrapper's module that can't be put in order, fails at `import`. A module put ahead
   of one refused is in the order all the same, and loads.
 - **A main-bundle module that can't be put in order rejects the load**: the site can't start without the workbench.
@@ -81,10 +91,12 @@ alias; `oxc.decorator.legacy` lets `@Singleton` compile.
 - `module-sorter.test.ts`: modules after the ones they need, each `add` answering its name; a class made once; a
   module given itself, and one whose name is put already left where it is; shrub's refusals in shrub's words; and a
   bootstrapper whose module has another name.
-- `module-loader.test.ts`: the same hooks in the same order as shrub's own `ModuleLoader`, run over the same modules
-  with their imports as dependencies; every import asked for at once, the modules loaded in the order listed whatever
-  order they land in; a configuration one module registers answered to a later one; the statuses, loading before an
+- `module-loader.test.ts`: the main bundle's hooks in the same order as shrub's own `ModuleLoader`, run over the same
+  modules with their imports as dependencies; the main bundle loaded without waiting for any chunk, then a
+  bootstrapper's module, every hook, once it lands; every import asked for at once, each module loaded in the order
+  listed, once those before it have landed; a configuration one module registers answered to a later one; the services
+  a bootstrapper's module registers taken, and frozen once every module has loaded; the statuses, loading before an
   import lands, then arrived and loaded, with no arrival time for the main bundle's; a failed import failing the
   modules that need it while the rest load; a throw in `initialize`, `configureServices` or `configure` failing its
-  module and those that need it at that step; a bootstrapper's misnamed module, a loop and settings each failing; and
-  a loop in the main bundle rejecting the load.
+  module at that step, and the module that needs it at its first; a bootstrapper's misnamed module, a loop and settings
+  each failing; and a loop in the main bundle rejecting the load.

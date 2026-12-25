@@ -208,8 +208,9 @@ source through the vitest aliases; `oxc.decorator.legacy` lets the services' dec
   overview (`/`) and the project route (`/project/:id`) in a memory router over the real services, and answers the
   `container`, the `projectService` (for a project that registers after the draw), the `router` and the
   `statusService` the pages set their entries on. `change`, if given, is made with the project service by a
-  `ChangeFirst` drawn just before each page. Each page test clears `sessionStorage` after itself, since the tabs and
-  the edits are kept there.
+  `ChangeFirst` drawn just before each page. A module status service with no module loading is registered, so the
+  workbench's `NotFound` draws itself rather than its skeleton. Each page test clears `sessionStorage` after itself,
+  since the tabs and the edits are kept there.
 - `change-first.ts` is another helper, a copy of the workbench tests' own: `ChangeFirst`, drawn just before the
   component under test, makes a change as its effect runs, after that component's first draw and before it listens.
   `tabs.test.ts` draws it to check `Tabs` reads the tabs again once it listens, and `overview.test.ts`, through

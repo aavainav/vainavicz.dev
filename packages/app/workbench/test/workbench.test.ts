@@ -7,7 +7,7 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
 
 import Workbench from "../src/components/workbench";
-import { IAreaService, ISkyService, IThemeService, IWorkbenchArea, AreaService, SkyService, StorageService, ThemeService } from "../src/services";
+import { IAreaService, IRouteModule, ISkyService, IThemeService, IWorkbenchArea, AreaService, SkyService, StorageService, ThemeService } from "../src/services";
 import { ChangeFirst } from "./change-first";
 
 /** The workspace's two areas, as it registers them: overview.md at `/`, and the manifest's projects at `project/:id`, each page saying what it shows. */
@@ -25,13 +25,20 @@ function createAreaService(areas: IWorkbenchArea[] = []): AreaService {
     return areaService;
 }
 
-/** Draws the workbench at `path` over the area service given, at every path as the module routes it, after `ChangeFirst`, which makes the change given. */
-async function drawWorkbench(path: string, areaService = createAreaService(), change = (): void => undefined): Promise<HTMLElement> {
+/** A module status service with the modules named still loading. */
+function createModuleStatusService(...loading: string[]): ModuleStatusService {
+    const moduleStatusService = new ModuleStatusService();
+    loading.forEach(name => moduleStatusService.setLoading(name));
+    return moduleStatusService;
+}
+
+/** Draws the workbench at `path` over the area service and the module status service given, at every path as the module routes it, after `ChangeFirst`, which makes the change given. */
+async function drawWorkbench(path: string, areaService = createAreaService(), change = (): void => undefined, moduleStatusService = createModuleStatusService()): Promise<HTMLElement> {
     const themeService = new ThemeService(new StorageService());
     const services = createServices(registration => {
         registration.registerInstance<IAreaService, AreaService>(IAreaService, areaService);
         registration.register<IEventService, EventService>(IEventService, EventService);
-        registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, new ModuleStatusService());
+        registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, moduleStatusService);
         registration.registerInstance<IPanelService, PanelService>(IPanelService, new PanelService());
         registration.register<IServiceCatalogService, ServiceCatalogService>(IServiceCatalogService, ServiceCatalogService);
         registration.registerInstance<ISkyService, SkyService>(ISkyService, new SkyService(themeService));
@@ -74,6 +81,40 @@ describe("Workbench", () => {
         const container = await drawWorkbench("/nowhere", createAreaService(createAreas()));
 
         expect(container.querySelector("#workbench-editor #workbench-not-found")?.textContent).toContain("/nowhere");
+    });
+
+    it("draws the skeleton in the editor and the explorer while a module is still loading and no area answers, and not-found once none is", async () => {
+        const moduleStatusService = createModuleStatusService("workspace");
+        const container = await drawWorkbench("/", createAreaService(), undefined, moduleStatusService);
+        expect(container.querySelector("#workbench-editor #workbench-skeleton")?.getAttribute("aria-busy")).toBe("true");
+        expect(container.querySelector("#workbench-explorer #workbench-explorer__skeleton")).not.toBeNull();
+
+        act(() => moduleStatusService.setFailed("workspace", "import", new Error("offline")));
+
+        expect(container.querySelector("#workbench-editor #workbench-not-found")).not.toBeNull();
+        expect(container.querySelector("#workbench-skeleton, #workbench-explorer__skeleton")).toBeNull();
+    });
+
+    it("leaves the skeleton out of the explorer once an area registers, while a module is still loading", async () => {
+        const areaService = createAreaService();
+        const container = await drawWorkbench("/project/forms", areaService, undefined, createModuleStatusService("project-forms"));
+
+        act(() => createAreas().forEach(area => areaService.registerArea(area)));
+        await waitFor(() => container.querySelector("#workbench-editor #test-page") !== null);
+
+        expect(container.querySelector("#workbench-explorer__skeleton")).toBeNull();
+        expect(readExplorer(container).length).toBe(2);
+    });
+
+    it("draws the skeleton while an area's page loads, and the page once it arrives", async () => {
+        const page = Promise.withResolvers<IRouteModule>();
+        const container = await drawWorkbench("/", createAreaService([{ name: "workspace", menu: { items: [], route: { index: true, load: () => page.promise }, title: "Workspace" } }]));
+        expect(container.querySelector("#workbench-editor #workbench-skeleton")).not.toBeNull();
+
+        await act(async () => page.resolve({ default: () => createElement("p", { id: "test-page" }, "Overview") }));
+
+        expect(container.querySelector("#workbench-editor #test-page")?.textContent).toBe("Overview");
+        expect(container.querySelector("#workbench-skeleton")).toBeNull();
     });
 
     it("lists an area registered after it was drawn, and draws its page at its path from then on", async () => {

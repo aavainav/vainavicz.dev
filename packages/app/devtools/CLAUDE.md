@@ -62,8 +62,9 @@ The components other than `Dock` are the devtools' own and are not exported.
   the strip's end, and `ServicesTab` the view under it; each follows the service's `onChanged`, reading the view again
   once it listens, and the panel only places them while the tab is open. A reload starts on the table. `ServicesTab`
   reads the catalog again each second while drawn, as shrub raises nothing when it creates a service, so a service
-  created as the visitor goes about the site (a project's, once it is opened) is marked created in either view. If the
-  catalog can't be read it says so in one line, `devtools-panel__unread`, in place of either.
+  created as the visitor goes about the site (a project's, once it is opened) is marked created in either view, and
+  one a module registers as its chunk lands is listed. If the catalog can't be read it says so in one line,
+  `devtools-panel__unread`, in place of either.
 - **Created, not loaded**: on this site a module is loaded, and every service listed belongs to one that is; a service
   is created, an instance of it, the first time something asks for it. So the panel says `created` or `not created`
   (not "not yet": some, such as `options-service`, never are), and a service created is marked in the purple (the
@@ -124,7 +125,8 @@ The components other than `Dock` are the devtools' own and are not exported.
   (`tabService => tabService.onChanged`), and how to put what it carried in words (`describe`). The services don't
   change, and the devtools never learn of another module's services.
 - `registerEvent` makes the service, if nothing has yet, and hands its event to `IEventService.listen` under the
-  service's key. Every service registered so far is made at the site's start anyway.
+  service's key. A module's services are made as it configures anyway: the main bundle's as the site starts, an
+  area's or a project's as its chunk lands.
 - **What is registered**: the devtools' own panel (`panel-changed`, the tab or `closed`), Services view
   (`services-view-changed`, the view) and status bar (`status-changed`, its entries, or `cleared`); the workbench's
   areas (`areas-changed`, their names, as each registers or its links change) and theme (`theme-changed`); the

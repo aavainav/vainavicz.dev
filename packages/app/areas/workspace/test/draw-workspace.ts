@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { IStatusService, StatusService } from "@app/devtools";
 import { StorageService } from "@app/workbench";
+import { IModuleStatusService, ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
 import { createServices, mount, waitFor } from "@common/testing";
 
@@ -41,6 +42,8 @@ export async function drawWorkspace(path: string, projects: IProject[], change: 
     const services = createServices(registration => {
         registration.registerInstance<IDraftService, DraftService>(IDraftService, new DraftService(new StorageService()));
         registration.registerInstance<IHighlightService, HighlightService>(IHighlightService, new HighlightService());
+        // no module loading, so the workbench's not-found draws as itself rather than its skeleton
+        registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, new ModuleStatusService());
         registration.registerInstance<IProjectService, ProjectService>(IProjectService, projectService);
         registration.registerInstance<IStatusService, StatusService>(IStatusService, statusService);
         registration.registerInstance<ITabService, TabService>(ITabService, new TabService(projectService, new StorageService()));

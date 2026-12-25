@@ -5,16 +5,19 @@ import { useService } from "@common/react";
 
 import { IAreaService } from "../services";
 import { AreaRoutes } from "./area-routes";
+import { ExplorerSkeleton } from "./explorer-skeleton";
 import { Sky } from "./sky";
 import { ThemeToggle } from "./theme-toggle";
+import { useModulesLoading } from "./use-modules-loading";
 
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";
 
-/** The workbench: a header, an explorer with a section for every area, the editor each area's route draws in, and the row under them that holds the devtools' dock. It follows the areas as they register. */
+/** The workbench: a header, an explorer with a section for every area, the editor each area's route draws in, and the row under them that holds the devtools' dock. It follows the areas as they register, and draws the explorer's skeleton until the first does, while modules are still loading. */
 export default function Workbench(): React.JSX.Element {
     const areaService = useService<IAreaService>(IAreaService);
     const [areas, setAreas] = useState(() => areaService.getAreas());
+    const loading = useModulesLoading();
 
     useEffect(() => {
         const listener = areaService.onChanged(setAreas);
@@ -34,6 +37,8 @@ export default function Workbench(): React.JSX.Element {
                 </div>
             </header>
             <nav id="workbench-explorer" className="workbench__explorer">
+                {/* until the first area registers, the explorer's skeleton stands in for the sections to come */}
+                {areas.length === 0 && loading && <ExplorerSkeleton />}
                 {areas.map(area => (
                     <section key={area.name} id={`workbench-explorer__${area.name}`} className="workbench__explorer-section">
                         <h2 className="workbench__explorer-title">{area.menu.title}</h2>
