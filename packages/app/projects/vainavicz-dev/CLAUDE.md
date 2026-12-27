@@ -36,7 +36,7 @@ project's own name everywhere (package, `id`, module, and the folder of the file
 
 `CompositionService.compose(source)` answers what a version of `main.tsx` puts together, without starting any of it:
 whether it starts the workbench (`isStarted`), whether it imports the stylesheet (`isStyled`), and every module
-starting it would load (`modules`), in the order the loader loads them, each after the modules it needs.
+starting it would load (`modules`), in the order `main.tsx` lists them, each after the modules it needs.
 
 - **It runs the file against the site's own packages.** The workspace's `CompileService` compiles it (imports become
   `require` calls), and it runs as the body of an async function, since `main.tsx` awaits at its top level, with a
@@ -45,7 +45,8 @@ starting it would load (`modules`), in the order the loader loads them, each aft
   have is refused, naming what `main.tsx` can import.
 - **It follows the bootstrappers as starting the workbench would**, with the site's own loader's `ModuleSorter`
   (`@common/module-loader`): the workbench first, then every bootstrapper's import, asked for at once, each module put
-  in the order `main.tsx` lists them, after the modules it needs. So the chart's order is the loader's. A module the
+  in the order `main.tsx` lists them, after the modules it needs. The site loads each as its chunk lands, so on a visit
+  one may load before another listed ahead of it; the chart doesn't change with that. A module the
   loader would fail at its import (a cycle, an object that isn't a module, two instances of one module class, or a
   bootstrapper whose module has another name) is refused in the loader's words; the loader would fail only that
   module and those that need it, but an edit that does it is shown as an error.

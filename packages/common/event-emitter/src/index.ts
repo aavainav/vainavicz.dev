@@ -1,5 +1,3 @@
-
-
 export type EventCallback<TArgs> = (args: TArgs) => Promise<void> | void | any;
 
 /** Subscribes a callback to an event and returns a listener that can be removed. */

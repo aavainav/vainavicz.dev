@@ -87,7 +87,7 @@ describe("ModuleLoader", () => {
         expect(calls.slice(7)).toEqual(["area initialize", "area configureServices", "area configure"]);
     });
 
-    it("asks for every bootstrapper's import at once, and loads each module in the order they are listed, once those before it have landed", async () => {
+    it("asks for every bootstrapper's import at once, and loads each module as it lands, waiting for none listed before it", async () => {
         const calls: string[] = [];
         const site = createSite(calls);
         const other = createModule(calls, "other", [site.shell]);
@@ -105,13 +105,32 @@ describe("ModuleLoader", () => {
         expect(asked).toEqual(["area", "other"]);
 
         otherLanding.resolve(other);
-        await vi.waitFor(() => expect(calls).toContain("shell configured after next"));
-        await new Promise(resolve => setTimeout(resolve, 0));
-        expect(calls).not.toContain("other initialize");
+        await vi.waitFor(() => expect(calls).toContain("other configure"));
+        expect(calls).not.toContain("area initialize");
 
         areaLanding.resolve(site.area);
         await loading;
-        expect(calls.filter(call => call.endsWith(" configure"))).toEqual(["core configure", "shell configure", "area configure", "other configure"]);
+        expect(calls.filter(call => call.endsWith(" configure"))).toEqual(["core configure", "shell configure", "other configure", "area configure"]);
+    });
+
+    it("holds up only the modules that need one still configuring, loading the rest", async () => {
+        const calls: string[] = [];
+        const configuring = Promise.withResolvers<void>();
+        const site = createSite(calls);
+        const area = createModule(calls, "area", [site.shell], async () => {
+            await configuring.promise;
+            calls.push("area configured");
+        });
+        const project = createModule(calls, "project", [area]);
+        const other = createModule(calls, "other", [site.shell]);
+
+        const loading = new ModuleLoader().load({ bootstrappers: [toBootstrapper("area", area), toBootstrapper("project", project), toBootstrapper("other", other)], modules: [site.shell] });
+        await vi.waitFor(() => expect(calls).toContain("other configure"));
+        expect(calls).not.toContain("project initialize");
+
+        configuring.resolve();
+        await loading;
+        expect(calls.slice(-4)).toEqual(["area configured", "project initialize", "project configureServices", "project configure"]);
     });
 
     it("answers a configuration one module registers to the modules after it, with the services", async () => {
@@ -173,6 +192,35 @@ describe("ModuleLoader", () => {
         expect(calls).toContain("other configure");
         expect(errors.mock.calls.map(([message]) => message)).toEqual(["area failed in import.", "project failed in initialize."]);
         expect(errors.mock.calls[0][1]).toBe(offline);
+    });
+
+    it("keeps a module that another's chunk brought, when its own import fails after", async () => {
+        const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const site = createSite([]);
+        const landing = Promise.withResolvers<ModuleInstanceOrConstructor>();
+        const loader = new ModuleLoader();
+
+        const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }, toBootstrapper("project", site.project)], modules: [site.shell] });
+        await vi.waitFor(() => expect(loader.statuses.entries.find(entry => entry.name === "project")?.status).toBe("loaded"));
+        landing.reject(new Error("offline"));
+
+        expect(readStatuses(await loading).slice(2)).toEqual([{ name: "area", needs: ["shell"], status: "loaded" }, { name: "project", needs: ["area"], status: "loaded" }]);
+        expect(errors).not.toHaveBeenCalled();
+    });
+
+    it("records when a module's own import resolved, though another's chunk brought it first", async () => {
+        const site = createSite([]);
+        const landing = Promise.withResolvers<ModuleInstanceOrConstructor>();
+        const loader = new ModuleLoader();
+
+        const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }, toBootstrapper("project", site.project)], modules: [site.shell] });
+        await vi.waitFor(() => expect(loader.statuses.entries.find(entry => entry.name === "project")?.status).toBe("loaded"));
+        const broughtAt = performance.now();
+        landing.resolve(site.area);
+
+        const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.find(entry => entry.name === "area");
+        expect(area).toEqual({ arrivedAt: expect.any(Number), name: "area", needs: ["shell"], status: "loaded" });
+        expect(area?.arrivedAt).toBeGreaterThanOrEqual(broughtAt);
     });
 
     it.each(["initialize", "configureServices", "configure"] as const)("fails a module that throws in %s, and every module that needs it, and loads the rest", async step => {

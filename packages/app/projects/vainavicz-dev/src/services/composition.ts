@@ -25,7 +25,7 @@ export interface IComposition {
     readonly isStarted: boolean;
     /** Whether it imports the site's stylesheet. */
     readonly isStyled: boolean;
-    /** Every module starting the workbench would load, in the order the loader loads them: each after the modules it needs. None when it never starts. */
+    /** Every module starting the workbench would load, in the order main.tsx lists them, each after the modules it needs. None when it never starts. */
     readonly modules: ReadonlyArray<IComposedModule>;
 }
 
