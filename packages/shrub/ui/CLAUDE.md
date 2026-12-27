@@ -9,9 +9,9 @@ TypeScript and no build; the web app's `main.tsx` imports `@shrub-app/ui/theme/_
 | Path | Contents |
 | --- | --- |
 | `theme/_main.scss` | The entry: `@use`s the themes, then each component's partial, alphabetically. |
-| `theme/_variables.scss` | What light and dark share: the two font stacks and `$line-width`. |
+| `theme/_variables.scss` | What light and dark share: the names of the `$categories`, the two font stacks and `$line-width`. |
 | `theme/_theme.scss` | What differs: the `$colors` map, each name a `(light, dark)` pair, emitted as `--ui-<name>` custom properties. |
-| `theme/components/_<component>.scss` | One partial per component: `_home.scss` (the front page: its title, and the list's rows, each by where its module is), `_module-mark.scss` (the ring that says where a module is) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the drawing's half beside the pages', stacked on a narrow screen, and the footer). |
+| `theme/components/_<component>.scss` | One partial per component: `_category.scss` (a category's colour, and its icon), `_home.scss` (the front page: its title, a row to a category, and its modules' rows, each by where its module is), `_module-mark.scss` (the ring that says where a module is), `_shrub.scss` (the canvas, and the modules' names over it) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the shrub's half beside the pages', stacked on a narrow screen, and the footer). |
 
 ## How it works
 
@@ -19,6 +19,10 @@ TypeScript and no build; the web app's `main.tsx` imports `@shrub-app/ui/theme/_
   `var(--ui-...)` and carries no theme's selector of its own.
 - **The fonts are loaded by the web app's `index.html`**, not an `@import` here: Instrument Serif for titles and Inter
   for the rest. An `@import` would keep the page blank until the font server answered.
+- **A category's colour is `--category`**, set by `category--<category>` on whatever is about that category; what is
+  inside reads it and needs no class per category of its own.
+- **The shrub is drawn in the colours its elements have here**: the canvas's `color` is the ink, and each
+  `.shrub__link`'s is its branch's.
 - **A module's ring takes its size, and the weight of its line, from whatever holds it** (`.home__mark`,
   `.workbench__mark`), as a line that suits a row is too thin in the footer. With reduced motion it stands still.
 

@@ -1,8 +1,8 @@
 # `@shrub-app/workbench`
 
-The shell of the shrub site, the showcase of modules for @shrub/core: a header, the half kept for the drawing, still
-empty, beside the front page's list of modules, and a footer that counts them as they load. `WorkbenchModule` owns the
-router and renders the app, and draws before any module has arrived.
+The shell of the shrub site, the showcase of modules for @shrub/core: a header, the shrub, which grows as the modules
+load, beside the front page's list of them, and a footer that counts them. `WorkbenchModule` owns the router and
+renders the app, and draws before any module has arrived.
 
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), as the footer
 says; the header links to it.
@@ -16,11 +16,13 @@ shell, but the `@common` packages under both.
 
 | Export | What it is |
 | --- | --- |
-| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every module whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`) as its chunk lands. The web app's `main.tsx` calls it. |
+| `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every module whose bootstrapper it is given as its chunk lands. The web app's `main.tsx` calls it. |
+| `ISiteModuleBootstrapper` | What `main.tsx` lists for a module: `@common/module-loader`'s `IModuleBootstrapper`, `{ name, load }`, with its `category`. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
-| `WorkbenchModule` | `name: "workbench"`. Registers `IModuleService` and its one route, the shell at every path (`/*`), then renders the app. |
+| `WorkbenchModule` | `name: "workbench"`. Registers `IModuleService`, `IShrubService` and its one route, the shell at every path (`/*`), then renders the app. |
 | `IModuleService` / `ModuleService` | Holds the site's modules: `getModules()` answers every one `main.tsx` lists, in its order, and `onChanged` is raised with all of them each time one arrives, loads or fails. |
-| `ISiteModule` | A module on the site: its `name`, and its `status` (`"failed" \| "loaded" \| "loading"`). |
+| `Category` / `ICategory` / `categories` | What kind of module one is (`"interface"`, `"routing"`, `"startup"`, `"events"`, `"dev-tools"`); and every category, with its name and description, in the order the front page lists them. |
+| `ISiteModule` | A module on the site: its `name`, its `category`, and its `status` (`"failed" \| "loaded" \| "loading"`). |
 
 ## How it works
 
@@ -29,19 +31,47 @@ shell, but the `@common` packages under both.
 front page says it in words for each, `Loading`, `Loaded` or `Didn't load`, beside a ring that draws itself while the
 module loads (`ModuleMark`), and the footer counts them.
 
+**The front page lists the modules by category**, in `categories`' order, leaving out a category with none. A module's
+category is on its bootstrapper, not in the module, as the page shows it before the module has arrived; the loader keeps
+it with the module's status. A new category needs its entry in `categories`, its icon in `category-icon.tsx`, and its
+colours in `@shrub-app/ui` (`_theme.scss`, and its name in `_variables.scss`).
+
+**The shrub has a branch for each module**, by category from left to right. `ShrubService` grows it: it draws each frame
+on the canvas `Shrub` gives it, tells the drawing as each module loads, and raises `onChanged` as each branch reaches
+its tip. A branch creeps on while its module loads but stops short of the tip, as an import says nothing of how far it
+has got; it grows to the tip whether the module loads or fails. Then the module's name shows over it, a link to the
+module's row until modules have pages of their own.
+
+- `src/shrub/` is the drawing itself, and knows nothing of modules, services or the page: `layout.ts` (where the
+  branches run, the same for the same number of modules), `route.ts` (one branch's line), `growth.ts` (how a branch
+  moves on with time), `random.ts` and `drawing.ts` (`ShrubDrawing`, which puts them on a canvas). It is the
+  TypeScript conversion of a loader made for this site, `shrub-links.js`, keeping its `branching` design alone; the
+  numbers in it are the design, so changing one changes the shrub's shape.
+- The names are real links laid over the canvas, so they work with a keyboard and a screen reader. The service places
+  each at its tip; a canvas can't read custom properties, so it takes its colours from the elements: the ink from the
+  canvas's own, and each branch's from its link's.
+- With reduced motion the branches still grow, as that says how far the site has got, but nothing twinkles, flashes or
+  swells.
+
 ## Element ids
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-drawing`,
-`workbench-main`, `workbench-home`, `workbench-home__<module>`, `workbench-footer`, `workbench-footer__count`. They are
-for tests; styling is by the BEM classes `@shrub-app/ui` defines.
+`workbench-shrub`, `workbench-shrub__<module>`, `workbench-main`, `workbench-home`, `workbench-home__<module>`,
+`workbench-category__<category>`, `workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the
+BEM classes `@shrub-app/ui` defines.
 
 ## Tests
 
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
 
 - `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does, each module arriving when the test says: every
-  one listed as loading before any has; each said to be loaded as it lands, one listed later before a slow one listed
-  first; and one that fails said so, while the rest load.
-- `module-service.test.ts`: the modules `main.tsx` lists, in order, with none of the shell's own; and all of them raised
-  as one loads.
+  one listed as loading before any has; the modules listed by category; each said to be loaded as it lands, one listed
+  later before a slow one listed first; and one that fails said so, while the rest load.
+- `module-service.test.ts`: the modules `main.tsx` lists, in order, each with its category, with none of the shell's
+  own; and all of them raised as one loads.
+- `shrub-service.test.ts`: a branch brought to its tip once its module loads, or fails, and no other; what is raised;
+  the elements laid over the tips, and their colours read again when the theme changes; and no frame once stopped.
+- `shrub.test.ts`: each name shown once its branch reaches its tip, one that didn't load said so, and the links.
+- `layout.test.ts` and `growth.test.ts`: the shrub's shape, for one module to twelve, and how a branch grows.
+- `fake-canvas.ts` is the canvas they draw on, as jsdom has none: its frames run when a test says.
 - `use-modules.test.ts`: a module that loads between the first draw and listening caught up with.

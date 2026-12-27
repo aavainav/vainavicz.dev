@@ -1,0 +1,59 @@
+// the shrub, drawn on a canvas that fills its half, and over it a link round each branch's tip, placed by the drawing.
+// the canvas is drawn in the colours the elements have here: its own is the ink, and each link's is its branch's
+
+.shrub {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.shrub__canvas {
+    color: var(--ui-ink);
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+// nothing to see or reach until its branch arrives
+.shrub__link {
+    border-radius: 50%;
+    color: var(--category);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+
+    &:focus-visible {
+        border-radius: 50%;
+    }
+}
+
+.shrub__link--arrived {
+    visibility: visible;
+}
+
+// over the ring, on a halo of the page's colour that keeps it clear of the lines
+.shrub__name {
+    bottom: 100%;
+    color: var(--ui-ink);
+    font-size: 13px;
+    font-weight: 500;
+    left: 50%;
+    line-height: 18px;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+    text-shadow: 0 0 3px var(--ui-background), 0 0 3px var(--ui-background), 0 0 6px var(--ui-background);
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.shrub__link--failed .shrub__name {
+    color: var(--ui-error);
+}
+
+.shrub__status {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+}

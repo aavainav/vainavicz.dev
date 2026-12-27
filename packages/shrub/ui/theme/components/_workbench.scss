@@ -89,12 +89,12 @@ a {
 .workbench__mark {
     color: var(--ui-ink);
     flex: none;
-    height: 16px;
+    height: 14px;
     stroke-width: 1.5;
-    width: 16px;
+    width: 14px;
 }
 
-// a narrow screen stacks the drawing, a square, above the pages, and the whole page scrolls
+// a narrow screen stacks the drawing above the pages, and the whole page scrolls
 @media (max-width: 760px) {
     .workbench {
         grid-template-columns: minmax(0, 1fr);
@@ -104,9 +104,9 @@ a {
     }
 
     .workbench__drawing {
-        aspect-ratio: 1;
         border-bottom: v.$line-width solid var(--ui-line);
         border-right: 0;
+        height: 320px;
     }
 
     .workbench__header,

@@ -6,6 +6,7 @@ import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
 import { Workbench } from "./components/workbench";
 import { IModuleService, ModuleService } from "./services/module";
+import { IShrubService, ShrubService } from "./services/shrub";
 
 /** Defines the workbench module: the shell, in the main bundle, so it draws before any module main.tsx lists has arrived. */
 export class WorkbenchModule implements IModule {
@@ -14,6 +15,7 @@ export class WorkbenchModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IModuleService, ModuleService>(IModuleService, ModuleService);
+        registration.register<IShrubService, ShrubService>(IShrubService, ShrubService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {

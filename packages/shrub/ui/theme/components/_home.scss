@@ -1,6 +1,6 @@
 @use "../variables" as v;
 
-// the front page: the site's title over the list of modules
+// the front page: the site's title over the modules, a row to a category: its name, and its modules beside it
 
 .home {
     padding: 34px 40px 12px;
@@ -18,20 +18,46 @@
     text-wrap: balance;
 }
 
+.home__category {
+    align-items: center;
+    border-top: v.$line-width solid var(--ui-line);
+    box-sizing: border-box;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) clamp(226px, 21.25vw, 340px);
+    // five of them fill the page, on a screen of any height
+    min-height: clamp(84px, 13.8vh, 150px);
+    padding: 8px 0;
+}
+
+.home__description {
+    color: var(--ui-muted);
+    font-size: 13.5px;
+    margin: 2px 0 0;
+}
+
 .home__list {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-// a module's row: the ring, its name, and where it is at the row's end
+.home__name {
+    color: var(--category);
+    font-family: v.$font-display;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0;
+}
+
+// a module's row: its category's icon in the ring, its name, and where it is at the row's end
 .home__module {
     align-items: center;
-    border-top: v.$line-width solid var(--ui-line);
     display: flex;
     font-size: 16px;
     gap: 14px;
-    min-height: 84px;
+    min-height: 50px;
 }
 
 .home__module--loading {
@@ -39,6 +65,7 @@
 }
 
 .home__mark {
+    color: var(--category);
     flex: none;
     height: 42px;
     stroke-width: 0.7;
@@ -60,7 +87,9 @@
         padding: 22px 16px;
     }
 
-    .home__module {
-        min-height: 66px;
+    .home__category {
+        gap: 8px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px 0;
     }
 }

@@ -15,6 +15,8 @@ export interface IModuleService {
 
 /** Defines a module on the site. */
 export interface ISiteModule {
+    /** Its category, as main.tsx lists it. */
+    readonly category?: string;
     /** Its name, as main.tsx lists it. */
     readonly name: string;
     /** Where it is: loading, loaded or failed. */
@@ -35,6 +37,6 @@ export class ModuleService implements IModuleService {
 
     getModules(): ISiteModule[] {
         const listed = this.moduleStatusService.entries.filter(entry => entry.isListed);
-        return listed.map(({ name, status }) => ({ name, status }));
+        return listed.map(({ category, name, status }) => ({ category, name, status }));
     }
 }

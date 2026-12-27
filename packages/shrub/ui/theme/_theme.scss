@@ -6,10 +6,15 @@
 // each name's colour, (light, dark)
 $colors: (
     "background": (#EFEEE9, #232427),
+    "dev-tools": (#96355A, #F59AB0),
     "error": (#B02A0C, #FF8466),
+    "events": (#7C5210, #F0BE6A),
     "ink": (#27282B, #E8E8E5),
+    "interface": (#2B4DA3, #8FB0FF),
     "line": (rgba(39, 40, 43, 0.2), rgba(232, 232, 229, 0.17)),
-    "muted": (#5A5B5F, #B1B2B0)
+    "muted": (#5A5B5F, #B1B2B0),
+    "routing": (#17605D, #6FD0C4),
+    "startup": (#5A41A5, #B9A0FF)
 );
 
 // every colour, from the pair's light (1) or dark (2) side

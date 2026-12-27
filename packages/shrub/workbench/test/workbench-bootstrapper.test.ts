@@ -1,15 +1,15 @@
 import { act } from "react";
 import { IModule } from "@shrub/core";
 import { describe, expect, it, vi } from "vitest";
-import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
-import { WorkbenchBootstrapper } from "../src";
+import { Category, ISiteModuleBootstrapper, WorkbenchBootstrapper } from "../src";
+import { fakeCanvas } from "./fake-canvas";
 
 /** Defines a module whose arrival a test decides. */
 interface ITestModule {
     /** What main.tsx would list. */
-    readonly bootstrapper: IModuleBootstrapper;
+    readonly bootstrapper: ISiteModuleBootstrapper;
 
     /** Fails its download. */
     fail: () => Promise<void>;
@@ -18,10 +18,10 @@ interface ITestModule {
 }
 
 /** A module named `name`, yet to arrive. */
-function createTestModule(name: string): ITestModule {
+function createTestModule(name: string, category: Category = "interface"): ITestModule {
     const { promise, reject, resolve } = Promise.withResolvers<IModule>();
     return {
-        bootstrapper: { name, load: () => promise },
+        bootstrapper: { category, name, load: () => promise },
         fail: () => act(async () => reject(new Error("offline"))),
         land: () => act(async () => resolve({ name }))
     };
@@ -29,6 +29,7 @@ function createTestModule(name: string): ITestModule {
 
 /** Starts the site as main.tsx does, listing the modules given, and waits for the shell alone. */
 async function startSite(...modules: ITestModule[]): Promise<void> {
+    fakeCanvas();
     document.body.innerHTML = `<div id="root"></div>`;
     void WorkbenchBootstrapper.start({ bootstrappers: modules.map(({ bootstrapper }) => bootstrapper) });
     await waitFor(() => document.querySelector("#workbench") !== null);
@@ -44,6 +45,17 @@ describe("WorkbenchBootstrapper", () => {
         await startSite(createTestModule("first"), createTestModule("second"));
 
         expect(readPage()).toEqual([["first Loading", "second Loading"], "0 of 2 modules loaded"]);
+    });
+
+    it("lists the modules by category, in the categories' order, leaving out one with none", async () => {
+        await startSite(createTestModule("bus", "events"), createTestModule("button"), createTestModule("router", "routing"), createTestModule("theme"));
+
+        const groups = [...document.querySelectorAll("#workbench-home section")].map(group => [group.querySelector("h2")!.textContent, [...group.querySelectorAll("li")].map(row => row.id)]);
+        expect(groups).toEqual([
+            ["Interface", ["workbench-home__button", "workbench-home__theme"]],
+            ["Routing", ["workbench-home__router"]],
+            ["Events", ["workbench-home__bus"]]
+        ]);
     });
 
     it("says each module is loaded as it lands, one listed later before a slow one listed first", async () => {

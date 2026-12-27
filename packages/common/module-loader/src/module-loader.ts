@@ -5,6 +5,8 @@ import { IModuleStatusService, ModuleStatusService, ModuleStep } from "./module-
 
 /** Defines what main.tsx lists for an area or a project: its module's name, and the lazy import of it, so it loads as a chunk of its own. */
 export interface IModuleBootstrapper {
+    /** What kind of module it is, for a site that groups its modules, so it can be grouped before it arrives. */
+    readonly category?: string;
     /** The name of the module it imports, as the module names itself (`workspace`), so it can be shown loading, or failed, before it arrives. */
     readonly name: string;
 
@@ -83,7 +85,7 @@ export class ModuleLoader {
 
     /** Imports a bootstrapper's module, marked loading until it lands; one whose import fails fails. */
     private async download(bootstrapper: IModuleBootstrapper): Promise<ModuleInstanceOrConstructor | undefined> {
-        this.statusService.setLoading(bootstrapper.name);
+        this.statusService.setLoading(bootstrapper.name, bootstrapper.category);
         try {
             const module = await bootstrapper.load();
             this.arrivals = new Map([...this.arrivals, [bootstrapper.name, performance.now()]]);

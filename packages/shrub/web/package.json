@@ -10,7 +10,6 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@common/module-loader": "1.0.0",
         "@shrub-app/ui": "1.0.0",
         "@shrub-app/workbench": "1.0.0",
         "sass-embedded": "1.100.0"

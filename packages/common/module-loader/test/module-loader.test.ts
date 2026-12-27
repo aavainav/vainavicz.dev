@@ -169,6 +169,13 @@ describe("ModuleLoader", () => {
         expect(loader.statuses.entries.map(entry => typeof entry.arrivedAt)).toEqual(["undefined", "undefined", "number"]);
     });
 
+    it("records the category a bootstrapper gives its module, before the module arrives", async () => {
+        const loader = new ModuleLoader();
+        void loader.load({ bootstrappers: [{ category: "events", name: "area", load: () => new Promise(() => undefined) }], modules: [] });
+
+        expect(loader.statuses.entries).toEqual([{ category: "events", isListed: true, name: "area", status: "loading" }]);
+    });
+
     it("fails a module whose import fails, and every module that needs it, writing each to the console, and loads the rest", async () => {
         const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
         const calls: string[] = [];

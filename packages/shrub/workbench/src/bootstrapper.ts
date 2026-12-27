@@ -1,11 +1,18 @@
 import { IModuleBootstrapper, ModuleLoader } from "@common/module-loader";
 
+import { Category } from "./models/category";
 import { WorkbenchModule } from "./module";
+
+/** Defines what main.tsx lists for a module on the site: the loader's bootstrapper, with the category the front page lists it in, before it has arrived. */
+export interface ISiteModuleBootstrapper extends IModuleBootstrapper {
+    /** The module's category. */
+    readonly category: Category;
+}
 
 /** Defines the options for starting the workbench. */
 export interface IWorkbenchBootstrapperOptions {
     /** The bootstrappers of the modules to load into the workbench. */
-    readonly bootstrappers: IModuleBootstrapper[];
+    readonly bootstrappers: ISiteModuleBootstrapper[];
 }
 
 /** Starts the site: the workbench and every module main.tsx lists. */

@@ -1,5 +1,8 @@
 // the theme's values that light and dark share; what differs between them lives in _theme.scss
 
+// the categories, each named for its colour in _theme.scss
+$categories:                                    "dev-tools", "events", "interface", "routing", "startup";
+
 // the two font stacks: body and display. the web app's index.html loads the fonts, as an @import here would keep the
 // page blank until the font server answered
 $font-body:                                     Inter, system-ui, sans-serif;

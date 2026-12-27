@@ -1,0 +1,19 @@
+@use "../variables" as v;
+
+// a category's colour, as --category, for whatever is inside to draw in; and its icon
+
+@each $category in v.$categories {
+    .category--#{$category} {
+        --category: var(--ui-#{$category});
+    }
+}
+
+.category-icon {
+    stroke: var(--category);
+    stroke-width: 2.2;
+}
+
+.category-icon__solid {
+    fill: var(--category);
+    stroke: none;
+}

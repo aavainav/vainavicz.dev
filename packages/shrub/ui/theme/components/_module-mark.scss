@@ -1,5 +1,5 @@
-// where a module is, drawn: a ring that draws itself round a dot while the module loads, closes once it's here, and is
-// broken up if it didn't load. whatever holds it gives its size and the weight of its line
+// where a module is, drawn: a ring that draws itself round its category's icon, or a dot, while the module loads, closes
+// once it's here, and is broken up if it didn't load. whatever holds it gives its size and the weight of its line
 
 .module-mark {
     display: block;
@@ -9,6 +9,10 @@
 
 .module-mark__dot {
     fill: currentColor;
+}
+
+.module-mark__icon {
+    transition: opacity 0.5s;
 }
 
 // a hundred long, whatever its size, so a dash is a percentage of it
@@ -29,6 +33,10 @@
         opacity: 0;
     }
 
+    .module-mark__icon {
+        opacity: 0.6;
+    }
+
     .module-mark__ring {
         stroke-dasharray: 3 3.25;
     }
@@ -39,7 +47,8 @@
 }
 
 .module-mark--loading {
-    .module-mark__dot {
+    .module-mark__dot,
+    .module-mark__icon {
         opacity: 0.5;
     }
 
@@ -85,5 +94,9 @@
 @media (prefers-reduced-motion: reduce) {
     .module-mark .module-mark__ring {
         animation: none;
+    }
+
+    .module-mark__icon {
+        transition: none;
     }
 }

@@ -3,21 +3,21 @@ import { ModuleStatusService } from "@common/module-loader";
 
 import { ModuleService } from "../src/services/module";
 
-/** The loader's record of a site whose main.tsx lists `first` and `second`, both still loading, on a shell that has loaded. */
+/** The loader's record of a site whose main.tsx lists `first`, for events, and `second`, for routing, both still loading, on a shell that has loaded. */
 function createStatuses(): ModuleStatusService {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setLoaded("workbench");
-    moduleStatusService.setLoading("first");
-    moduleStatusService.setLoading("second");
+    moduleStatusService.setLoading("first", "events");
+    moduleStatusService.setLoading("second", "routing");
     return moduleStatusService;
 }
 
 describe("ModuleService", () => {
-    it("holds every module main.tsx lists, in order, with where the loader records it, and none of the shell's own", () => {
+    it("holds every module main.tsx lists, in order, with its category and where the loader records it, and none of the shell's own", () => {
         const moduleStatusService = createStatuses();
         moduleStatusService.setFailed("second", "import", new Error("offline"));
 
-        expect(new ModuleService(moduleStatusService).getModules()).toEqual([{ name: "first", status: "loading" }, { name: "second", status: "failed" }]);
+        expect(new ModuleService(moduleStatusService).getModules()).toEqual([{ category: "events", name: "first", status: "loading" }, { category: "routing", name: "second", status: "failed" }]);
     });
 
     it("raises every module as one loads", () => {
@@ -27,6 +27,6 @@ describe("ModuleService", () => {
 
         moduleStatusService.setLoaded("second");
 
-        expect(changed.mock.calls).toEqual([[[{ name: "first", status: "loading" }, { name: "second", status: "loaded" }]]]);
+        expect(changed.mock.calls).toEqual([[[{ category: "events", name: "first", status: "loading" }, { category: "routing", name: "second", status: "loaded" }]]]);
     });
 });

@@ -23,6 +23,8 @@ export interface IModuleError {
 export interface IModuleEntry {
     /** When its bootstrapper's import resolved, in ms since the page started (`performance.now()`); none for a module of the main bundle, one that came in another's chunk, or one yet to arrive. */
     readonly arrivedAt?: number;
+    /** What kind of module it is, if its bootstrapper says. */
+    readonly category?: string;
     /** What went wrong, once it has failed. */
     readonly error?: IModuleError;
     /** Whether main.tsx lists it, by a bootstrapper; none for a module that came with the main bundle, or only in another's chunk. */
@@ -48,8 +50,8 @@ export interface IModuleStatusService {
     setFailed: (name: string, step: ModuleStep, error: unknown) => void;
     /** Records that a module loaded: it has configured. */
     setLoaded: (name: string) => void;
-    /** Records that the download of a module main.tsx lists has begun. */
-    setLoading: (name: string) => void;
+    /** Records that the download of a module main.tsx lists has begun, and its category, if it has one. */
+    setLoading: (name: string, category?: string) => void;
 }
 
 /** What went wrong, from what was thrown: an `Error`'s message and stack, else what it reads as. */
@@ -78,8 +80,8 @@ export class ModuleStatusService implements IModuleStatusService {
         this.update(name, entry => ({ ...entry, status: "loaded" }));
     }
 
-    setLoading(name: string): void {
-        this.update(name, entry => ({ ...entry, isListed: true, status: "loading" }));
+    setLoading(name: string, category?: string): void {
+        this.update(name, entry => ({ ...entry, category, isListed: true, status: "loading" }));
     }
 
     /** Replaces a module's entry with its change, or adds one, loading, for a module not heard of before; and raises it. */

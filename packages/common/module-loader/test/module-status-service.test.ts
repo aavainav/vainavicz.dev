@@ -14,6 +14,15 @@ describe("ModuleStatusService", () => {
         expect(changed.mock.calls).toEqual([[{ isListed: true, name: "workspace", status: "loading" }]]);
     });
 
+    it("keeps the category a module is listed with once it has loaded", () => {
+        const moduleStatusService = new ModuleStatusService();
+
+        moduleStatusService.setLoading("devtools", "dev-tools");
+        moduleStatusService.setLoaded("devtools");
+
+        expect(moduleStatusService.entries).toEqual([{ category: "dev-tools", isListed: true, name: "devtools", status: "loaded" }]);
+    });
+
     it("records a module's arrival, then that it loaded, each replacing its entry and raised", () => {
         const moduleStatusService = new ModuleStatusService();
         const changed = vi.fn();
