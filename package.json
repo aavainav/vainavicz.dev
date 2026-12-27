@@ -6,6 +6,7 @@
         "packages/app/areas/*",
         "packages/app/projects/*",
         "packages/common/*",
+        "packages/shrub/*",
         "packages/web"
     ],
     "resolutions": {
@@ -14,9 +15,11 @@
     "scripts": {
         "bootstrap": "yarn install",
         "build": "lerna run build --stream",
+        "build-shrub": "lerna run build-shrub --stream",
         "build-web": "lerna run build-web --stream",
         "clean": "lerna run clean --stream --parallel",
         "dev": "cd ./packages/web && yarn run dev",
+        "dev-shrub": "cd ./packages/shrub/web && yarn run dev",
         "preview": "cd ./packages/web && yarn run preview",
         "previews": "node scripts/previews.mjs",
         "test": "lerna run test --stream --concurrency 2",
