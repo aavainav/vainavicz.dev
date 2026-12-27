@@ -11,7 +11,7 @@ const packageSources: Readonly<Record<string, string>> = {
 };
 
 export default defineConfig({
-    // the loader's status service is decorated with a legacy decorator, which oxc takes only when told
+    // the services' @Singleton and constructor parameter decorators are legacy decorators, which oxc takes only when told
     oxc: {
         decorator: { legacy: true }
     },

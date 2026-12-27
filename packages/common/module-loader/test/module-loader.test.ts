@@ -50,9 +50,9 @@ function toBootstrapper(name: string, module: ModuleInstanceOrConstructor): IMod
     return { name, load: async () => module };
 }
 
-/** The statuses the load recorded, without their times or the stacks of their errors, which differ from run to run. */
-function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt">[] {
-    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
+/** The statuses the load recorded, without which are listed, their times or the stacks of their errors, which differ from run to run. */
+function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt" | "isListed">[] {
+    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, isListed, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
 }
 
 describe("ModuleLoader", () => {
@@ -161,7 +161,7 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
-        expect(loader.statuses.entries).toEqual([{ name: "core", needs: [], status: "loading" }, { name: "shell", needs: ["core"], status: "loading" }, { name: "area", status: "loading" }]);
+        expect(loader.statuses.entries).toEqual([{ name: "core", needs: [], status: "loading" }, { name: "shell", needs: ["core"], status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
 
         landing.resolve(site.area);
         const services = await loading;
@@ -219,7 +219,7 @@ describe("ModuleLoader", () => {
         landing.resolve(site.area);
 
         const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.find(entry => entry.name === "area");
-        expect(area).toEqual({ arrivedAt: expect.any(Number), name: "area", needs: ["shell"], status: "loaded" });
+        expect(area).toEqual({ arrivedAt: expect.any(Number), isListed: true, name: "area", needs: ["shell"], status: "loaded" });
         expect(area?.arrivedAt).toBeGreaterThanOrEqual(broughtAt);
     });
 

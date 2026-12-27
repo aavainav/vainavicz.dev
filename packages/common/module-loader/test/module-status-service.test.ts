@@ -3,15 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "../src";
 
 describe("ModuleStatusService", () => {
-    it("adds a module as loading the first time it is heard of, raising its entry", () => {
+    it("adds a module main.tsx lists as loading as its download begins, raising its entry", () => {
         const moduleStatusService = new ModuleStatusService();
         const changed = vi.fn();
         moduleStatusService.onChanged(changed);
 
         moduleStatusService.setLoading("workspace");
 
-        expect(moduleStatusService.entries).toEqual([{ name: "workspace", status: "loading" }]);
-        expect(changed.mock.calls).toEqual([[{ name: "workspace", status: "loading" }]]);
+        expect(moduleStatusService.entries).toEqual([{ isListed: true, name: "workspace", status: "loading" }]);
+        expect(changed.mock.calls).toEqual([[{ isListed: true, name: "workspace", status: "loading" }]]);
     });
 
     it("records a module's arrival, then that it loaded, each replacing its entry and raised", () => {
@@ -23,9 +23,9 @@ describe("ModuleStatusService", () => {
         moduleStatusService.setArrived("project-atom-forms", ["workspace"], 412);
         moduleStatusService.setLoaded("project-atom-forms");
 
-        const arrived = { arrivedAt: 412, name: "project-atom-forms", needs: ["workspace"], status: "loading" };
+        const arrived = { arrivedAt: 412, isListed: true, name: "project-atom-forms", needs: ["workspace"], status: "loading" };
         expect(moduleStatusService.entries).toEqual([{ ...arrived, status: "loaded" }]);
-        expect(changed.mock.calls).toEqual([[{ name: "project-atom-forms", status: "loading" }], [arrived], [{ ...arrived, status: "loaded" }]]);
+        expect(changed.mock.calls).toEqual([[{ isListed: true, name: "project-atom-forms", status: "loading" }], [arrived], [{ ...arrived, status: "loaded" }]]);
     });
 
     it("records a module's failure: the step, and the message and stack of what was thrown", () => {

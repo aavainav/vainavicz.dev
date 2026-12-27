@@ -7,28 +7,31 @@ body {
     background-color: var(--ui-background);
     color: var(--ui-ink);
     font-family: v.$font-body;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.5;
     margin: 0;
 }
 
 a {
     color: inherit;
+    text-decoration: none;
 
     &:hover {
-        color: var(--ui-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 }
 
 :focus-visible {
-    outline: 2px solid var(--ui-accent);
-    outline-offset: 2px;
+    border-radius: 4px;
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 3px;
 }
 
 .workbench {
     display: grid;
     grid-template-columns: 43.75% minmax(0, 1fr);
-    grid-template-rows: 56px minmax(0, 1fr) 32px;
+    grid-template-rows: 64px minmax(0, 1fr) 40px;
     height: 100vh;
 }
 
@@ -38,37 +41,20 @@ a {
     display: flex;
     grid-column: 1 / -1;
     justify-content: space-between;
-    padding: 0 28px;
+    padding: 0 32px;
 }
 
 .workbench__brand {
-    align-items: center;
-    display: flex;
     font-family: v.$font-display;
-    font-size: 25px;
-    gap: 9px;
+    font-size: 28px;
     line-height: 1;
-    text-decoration: none;
-}
-
-// the star beside the name, cut out of a tile in the name's colour
-.workbench__mark {
-    background-color: currentColor;
-    height: 22px;
-    stroke: var(--ui-background);
-    stroke-width: 1.6;
-    width: 22px;
 }
 
 .workbench__github {
-    font-family: v.$font-mono;
-    font-size: 11px;
-    text-decoration: none;
-    text-transform: uppercase;
+    font-size: 13px;
 }
 
 .workbench__drawing {
-    background-color: v.$drawing;
     border-right: v.$line-width solid var(--ui-line);
 }
 
@@ -82,18 +68,37 @@ a {
     border-top: v.$line-width solid var(--ui-line);
     color: var(--ui-muted);
     display: flex;
-    font-family: v.$font-mono;
-    font-size: 11px;
+    font-size: 12.5px;
+    gap: 4px 16px;
     grid-column: 1 / -1;
-    justify-content: flex-end;
-    padding: 0 28px;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.workbench__count {
+    align-items: center;
+    display: flex;
+    gap: 9px;
+}
+
+// the footer's count of the modules that didn't load
+.workbench__failed {
+    color: var(--ui-error);
+}
+
+.workbench__mark {
+    color: var(--ui-ink);
+    flex: none;
+    height: 16px;
+    stroke-width: 1.5;
+    width: 16px;
 }
 
 // a narrow screen stacks the drawing, a square, above the pages, and the whole page scrolls
 @media (max-width: 760px) {
     .workbench {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: 56px auto minmax(0, 1fr) auto;
+        grid-template-rows: 58px auto minmax(0, 1fr) auto;
         height: auto;
         min-height: 100vh;
     }
@@ -111,7 +116,8 @@ a {
     }
 
     .workbench__footer {
-        padding-bottom: 9px;
-        padding-top: 9px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
+        padding-top: 12px;
     }
 }

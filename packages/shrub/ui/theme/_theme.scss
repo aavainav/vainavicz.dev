@@ -5,11 +5,11 @@
 
 // each name's colour, (light, dark)
 $colors: (
-    "accent": (#2B4DA3, #9DB8F2),
-    "background": (#ECE6D8, #171A22),
-    "ink": (#172240, #EDE6D6),
-    "line": (rgba(23, 34, 64, 0.3), rgba(237, 230, 214, 0.26)),
-    "muted": (#4F576B, #B3B4B8)
+    "background": (#EFEEE9, #232427),
+    "error": (#B02A0C, #FF8466),
+    "ink": (#27282B, #E8E8E5),
+    "line": (rgba(39, 40, 43, 0.2), rgba(232, 232, 229, 0.17)),
+    "muted": (#5A5B5F, #B1B2B0)
 );
 
 // every colour, from the pair's light (1) or dark (2) side

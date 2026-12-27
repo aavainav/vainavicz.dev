@@ -1,0 +1,89 @@
+// where a module is, drawn: a ring that draws itself round a dot while the module loads, closes once it's here, and is
+// broken up if it didn't load. whatever holds it gives its size and the weight of its line
+
+.module-mark {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.module-mark__dot {
+    fill: currentColor;
+}
+
+// a hundred long, whatever its size, so a dash is a percentage of it
+.module-mark__ring {
+    stroke: currentColor;
+}
+
+// the whole ring, faint, under the one that draws itself
+.module-mark__track {
+    opacity: 0;
+    stroke: currentColor;
+}
+
+.module-mark--failed {
+    color: var(--ui-error);
+
+    .module-mark__dot {
+        opacity: 0;
+    }
+
+    .module-mark__ring {
+        stroke-dasharray: 3 3.25;
+    }
+}
+
+.module-mark--loaded .module-mark__ring {
+    animation: module-mark-close 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.module-mark--loading {
+    .module-mark__dot {
+        opacity: 0.5;
+    }
+
+    .module-mark__ring {
+        animation: module-mark-draw 1.9s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+        // where it rests when nothing may move: a third of the way round
+        stroke-dasharray: 32 68;
+    }
+
+    .module-mark__track {
+        opacity: 0.22;
+    }
+}
+
+@keyframes module-mark-close {
+    from {
+        stroke-dasharray: 0 100;
+    }
+
+    to {
+        stroke-dasharray: 100 0;
+    }
+}
+
+@keyframes module-mark-draw {
+    0% {
+        stroke-dasharray: 0 100;
+        stroke-dashoffset: 0;
+    }
+
+    50% {
+        stroke-dasharray: 62 38;
+        stroke-dashoffset: -14;
+    }
+
+    100% {
+        stroke-dasharray: 0 100;
+        stroke-dashoffset: -100;
+    }
+}
+
+// the ring stands still, for a visitor who asked for less motion
+@media (prefers-reduced-motion: reduce) {
+    .module-mark .module-mark__ring {
+        animation: none;
+    }
+}

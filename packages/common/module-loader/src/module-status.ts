@@ -25,6 +25,8 @@ export interface IModuleEntry {
     readonly arrivedAt?: number;
     /** What went wrong, once it has failed. */
     readonly error?: IModuleError;
+    /** Whether main.tsx lists it, by a bootstrapper; none for a module that came with the main bundle, or only in another's chunk. */
+    readonly isListed?: boolean;
     /** Its name: `workspace`. */
     readonly name: string;
     /** The names of the modules it needs, in the order it lists them; none until it is put in order, as its bootstrapper names only it. */
@@ -46,7 +48,7 @@ export interface IModuleStatusService {
     setFailed: (name: string, step: ModuleStep, error: unknown) => void;
     /** Records that a module loaded: it has configured. */
     setLoaded: (name: string) => void;
-    /** Records that a module's download has begun. */
+    /** Records that the download of a module main.tsx lists has begun. */
     setLoading: (name: string) => void;
 }
 
@@ -77,7 +79,7 @@ export class ModuleStatusService implements IModuleStatusService {
     }
 
     setLoading(name: string): void {
-        this.update(name, entry => ({ ...entry, status: "loading" }));
+        this.update(name, entry => ({ ...entry, isListed: true, status: "loading" }));
     }
 
     /** Replaces a module's entry with its change, or adds one, loading, for a module not heard of before; and raises it. */

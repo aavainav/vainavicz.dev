@@ -1,16 +1,19 @@
 # `shrub-web`
 
 The Vite app that serves the shrub site: `index.html`, with the page's title, its description, its fonts and the
-`#root` element; and `src/main.tsx`, which imports the site's stylesheet and starts the workbench. It holds no features
-of its own.
+`#root` element; `src/main.tsx`, which imports the site's stylesheet and starts the workbench; and `src/trials.ts`, the
+trial modules. It holds no features of its own.
 
-Package dependencies: `@shrub-app/ui`, `@shrub-app/workbench`, `sass-embedded` (which Vite compiles `@shrub-app/ui`'s
-SCSS with).
+Package dependencies: `@common/module-loader` (the trials are its `IModuleBootstrapper`s), `@shrub-app/ui`,
+`@shrub-app/workbench`, `sass-embedded` (which Vite compiles `@shrub-app/ui`'s SCSS with).
 
 ## How it works
 
 `main.tsx` calls `WorkbenchBootstrapper.start({ bootstrappers: [...] })`. A module joins the site by adding its
-bootstrapper to that list, which is empty for now.
+bootstrapper to that list.
+
+**Three trial modules stand in until the first real one**, to watch the site load with: `slow` arrives after six
+seconds, `quick` after one, and `broken` fails after three. They do nothing else, and `trials.ts` goes when they do.
 
 **The fonts' stylesheet is for print until it arrives**, then for every medium (`onload`), so the page draws without
 waiting for the font server. A stylesheet for the screen keeps the page blank until it answers.
