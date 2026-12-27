@@ -15,7 +15,7 @@ A second site is being built beside it, in `packages/shrub`: a showcase of modul
 | `packages/app/projects/*` | The projects, each a shrub module the workspace opens: `atom-forms`, `atom-workbench`, `vainavicz-dev`, `records-bot` (a demo of a bot posting what happens to a report, from atom.forms' audit records, to a pretend chat channel), and `shrub-core`, the dependency the site is built on (Jeremy Vainavicz's, not this site's author's). |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`; and the site's own `module-loader`, which loads the shrub modules in place of shrub's loader, every area's chunk downloading at once, and records each module's status. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS — fonts, the light and dark themes, each component's styles. |
-| `packages/shrub/*` | The shrub site: `workbench` (`@shrub-app/workbench`), the shell its modules load into; and `web` (`shrub-web`), its Vite app. Not deployed. |
+| `packages/shrub/*` | The shrub site: `workbench` (`@shrub-app/workbench`), the shell its modules load into; `ui` (`@shrub-app/ui`), its look in SCSS; and `web` (`shrub-web`), its Vite app. Not deployed. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules; `public/previews/`, the projects' preview pages. |
 | `scripts/previews.mjs` | What `yarn previews` runs: builds atom.forms' preview page and copies it into `packages/web/public/previews/`. |
 | `netlify.toml` | How Netlify builds the site: `yarn build && yarn build-web` from the root on Node 24, publishing `packages/web/dist`, with every address that isn't a file answered by `index.html`, as the pages are drawn in the browser. |

@@ -7,8 +7,9 @@ here is written.
 There is no formatter or linter, so these rules are kept by hand. When a rule here and the code disagree, the code is
 wrong; fix it in a change of its own.
 
-The shared packages copied from atom.forms (`@common/event-emitter`, `@common/react`, `@common/react-router`,
-`@common/testing`) are kept as copied. Don't restyle them to match this file.
+Three of the shared packages copied from atom.forms (`@common/react`, `@common/react-router`, `@common/testing`) are
+kept as copied. Don't restyle them to match this file. The fourth, `@common/event-emitter`, has been restyled to match
+it, except that its `src/` still uses `any` and the non-null `!`.
 
 ## Contents
 

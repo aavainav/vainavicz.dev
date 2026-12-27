@@ -1,70 +1,71 @@
+/** A callback invoked with an event's arguments each time the event fires. */
 export type EventCallback<TArgs> = (args: TArgs) => Promise<void> | void | any;
 
-/** Subscribes a callback to an event and returns a listener that can be removed. */
+/** Defines a function that subscribes a callback to an event and returns a listener that can be removed. */
 export interface IEventSubscription<TArgs> {
+    /** Subscribes the callback given. */
     (callback: EventCallback<TArgs>): IEventListener;
 }
 
+/** Defines an event that can be subscribed to, by calling it or through its members. */
 export interface IEvent<TArgs = void> extends IEventSubscription<TArgs>, IEventProperties<TArgs> {
 }
 
+/** Defines the hooks an event emitter calls as its listeners come and go. */
 export interface IEventEmitterOptions {
-    readonly onFirstListenerAdd?: () => void;
-    readonly onLastListenerRemove?: () => void;
+    /** Called when a listener is added and there were none before it. */
+    onFirstListenerAdd?: () => void;
+    /** Called when the only listener left is removed. */
+    onLastListenerRemove?: () => void;
 }
 
+/** Defines a subscription to an event. */
 export interface IEventListener {
-    remove(): void;
+    /** Ends the subscription. */
+    remove: () => void;
 }
 
+/** Defines an event's name, and the ways to subscribe to it or derive another event from it. */
 interface IEventProperties<TArgs> {
+    /** The event's name. */
     readonly name: string;
-    readonly on: IEventSubscription<TArgs>;
-    readonly once: IEventSubscription<TArgs>;
 
-    aggregate(event: IEvent<TArgs>): IEvent<TArgs>;
-    debounce(delay: number, reduce?: (acc: TArgs, cur: TArgs) => TArgs): IEvent<TArgs>;
-    filter(predicate: (args: TArgs) => boolean): IEvent<TArgs>;
-    forward(emitter: EventEmitter<TArgs>): IEventListener;
-    map<T>(map: (args: TArgs) => T): IEvent<T>;
-    split<T>(splitter: (args: TArgs) => Iterable<T>): IEvent<T>;
+    /** Returns an event that fires whenever this event or the one given fires. */
+    aggregate: (event: IEvent<TArgs>) => IEvent<TArgs>;
+    /** Returns an event that fires once this one has been quiet for the delay, with the last arguments or the reduced ones. */
+    debounce: (delay: number, reduce?: (accumulated: TArgs, current: TArgs) => TArgs) => IEvent<TArgs>;
+    /** Returns an event that only fires when the predicate passes. */
+    filter: (predicate: (args: TArgs) => boolean) => IEvent<TArgs>;
+    /** Emits this event's arguments through the emitter given each time it fires. */
+    forward: (emitter: EventEmitter<TArgs>) => IEventListener;
+    /** Returns an event that fires with the mapped arguments. */
+    map: <T>(map: (args: TArgs) => T) => IEvent<T>;
+    /** Subscribes a callback, the same as calling the event. */
+    on: IEventSubscription<TArgs>;
+    /** Subscribes a callback that is invoked at most once. */
+    once: IEventSubscription<TArgs>;
+    /** Returns an event that fires once for each item the splitter produces. */
+    split: <T>(splitter: (args: TArgs) => Iterable<T>) => IEvent<T>;
 }
 
-const eventProto: IEventProperties<any> = {
+const eventPrototype: IEventProperties<any> = {
     name: "",
 
-    get on(): IEventSubscription<any> {
-        return <any>this;
-    },
-
-    get once(): IEventSubscription<any> {
-        return callback => {
-            // Removed before the callback runs, since an async callback must still fire only once.
-            const listener = this.on(async (args: any) => {
-                listener.remove();
-                await invokeCallback(callback, args);
-            });
-
-            return listener;
-        };
-    },
-
     aggregate(event: IEvent<any>): IEvent<any> {
-        // New event that fires whenever either source event fires.
         return createEvent<any>(`${this.name}+${event.name}`, callback => {
-            const c1 = this.on(callback);
-            const c2 = event.on(callback);
+            const firstListener = this.on(callback);
+            const secondListener = event.on(callback);
 
             return {
                 remove(): void {
-                    c1.remove();
-                    c2.remove();
+                    firstListener.remove();
+                    secondListener.remove();
                 }
             };
         });
     },
 
-    debounce(delay: number, reduce?: (acc: any, cur: any) => any): IEvent<any> {
+    debounce(delay: number, reduce?: (accumulated: any, current: any) => any): IEvent<any> {
         let listener: IEventListener | undefined;
         let result: any;
         let handle: any;
@@ -84,7 +85,7 @@ const eventProto: IEventProperties<any> = {
                         result = undefined;
                         handle = undefined;
 
-                        emitter.emit(debounced!);
+                        void emitter.emit(debounced!);
                     }, delay);
                 });
             },
@@ -98,7 +99,6 @@ const eventProto: IEventProperties<any> = {
     },
 
     filter(predicate: (args: any) => boolean): IEvent<any> {
-        // New event that only fires when the predicate passes.
         return createEvent<any>(this.name, callback => {
             return this.on(async (args: any) => {
                 if (predicate(args)) {
@@ -118,8 +118,23 @@ const eventProto: IEventProperties<any> = {
         });
     },
 
+    get on(): IEventSubscription<any> {
+        return <any>this;
+    },
+
+    get once(): IEventSubscription<any> {
+        return callback => {
+            // removed before the callback runs, since an async callback must still fire only once
+            const listener = this.on(async (args: any) => {
+                listener.remove();
+                await invokeCallback(callback, args);
+            });
+
+            return listener;
+        };
+    },
+
     split<T>(splitter: (args: any) => Iterable<T>): IEvent<T> {
-        // New event that fires once per item produced by the splitter.
         return createEvent<T>(this.name, callback => {
             return this.on(async (args: any) => {
                 for (const result of splitter(args)) {
@@ -135,7 +150,7 @@ function createEvent<TArgs>(name: string, subscription: IEventSubscription<TArgs
         writable: true,
         value: name
     });
-    Object.setPrototypeOf(subscription, eventProto);
+    Object.setPrototypeOf(subscription, eventPrototype);
     return <IEvent<TArgs>>subscription;
 }
 
@@ -146,13 +161,13 @@ async function invokeCallback<TArgs>(callback: EventCallback<TArgs>, args: TArgs
     }
 }
 
-function isPromise(obj: any): obj is Promise<void> {
-    return obj && (<Promise<void>>obj).then !== undefined && (<Promise<void>>obj).catch !== undefined;
+function isPromise(value: any): value is Promise<void> {
+    return value && (<Promise<void>>value).then !== undefined && (<Promise<void>>value).catch !== undefined;
 }
 
+/** Holds the callbacks subscribed to an event, and invokes each of them when the event is emitted. */
 export class EventEmitter<TArgs = void> {
     private callbacks?: EventCallback<TArgs>[];
-
     readonly event: IEvent<TArgs>;
 
     constructor(name?: string, options?: IEventEmitterOptions) {
@@ -204,7 +219,7 @@ export class EventEmitter<TArgs = void> {
         });
 
         if (promises.length) {
-            const results = await Promise.all(promises.map(p => p.catch(e => e)));
+            const results = await Promise.all(promises.map(promise => promise.catch(error => error)));
             const errors = results.filter(result => result instanceof Error);
 
             if (errors.length) {
@@ -224,6 +239,9 @@ export class EventEmitter<TArgs = void> {
  * An event emitter that collects results from one or more wrapped events fired during a
  * `collectEvents` call, then re-emits a single aggregated result.
  *
+ * `wrap` takes the event, an optional initializer for the first captured result, and an optional
+ * callback that merges the event's arguments into the result each time it fires.
+ *
  * @example
  * const emitter = new AggregateEventEmitter<string>("emitter");
  * emitter.wrap(event, () => "", (args, result) => result + args);
@@ -234,39 +252,9 @@ export class EventEmitter<TArgs = void> {
  * // if 'event' fired at least once, the aggregate emitter now fires with 'result'
  */
 export class AggregateEventEmitter<TArgs> extends EventEmitter<TArgs> implements IEventListener {
+    private captured = 0;
     private readonly listeners: IEventListener[] = [];
     private result?: TArgs;
-    private captured = 0;
-
-    remove(): void {
-        this.listeners.forEach(listener => listener.remove());
-        this.listeners.length = 0;
-    }
-
-    /**
-     * Wraps an event so that `merge` is invoked every time it fires during `collectEvents`.
-     *
-     * @param event An event.
-     * @param initializeResult Optional initializer for the first captured result.
-     * @param merge Optional callback to merge/reduce the event data into the result.
-     */
-    wrap<T>(event: IEvent<T>, initializeResult?: () => TArgs, merge?: (args: T, result: TArgs) => TArgs): void {
-        this.listeners.push(event.on(e => {
-            if (!this.isCollecting()) {
-                return;
-            }
-
-            if (this.captured === 0 && initializeResult) {
-                this.result = initializeResult();
-            }
-
-            this.captured++;
-
-            if (merge) {
-                this.result = merge(e, this.result!);
-            }
-        }));
-    }
 
     async collectEvents(action: () => Promise<void> | void): Promise<void> {
         this.captured = 0;
@@ -278,6 +266,29 @@ export class AggregateEventEmitter<TArgs> extends EventEmitter<TArgs> implements
         }
 
         this.captured = -1;
+    }
+
+    remove(): void {
+        this.listeners.forEach(listener => listener.remove());
+        this.listeners.length = 0;
+    }
+
+    wrap<T>(event: IEvent<T>, initializeResult?: () => TArgs, merge?: (args: T, result: TArgs) => TArgs): void {
+        this.listeners.push(event.on(args => {
+            if (!this.isCollecting()) {
+                return;
+            }
+
+            if (this.captured === 0 && initializeResult) {
+                this.result = initializeResult();
+            }
+
+            this.captured++;
+
+            if (merge) {
+                this.result = merge(args, this.result!);
+            }
+        }));
     }
 
     private isCollecting(): boolean {

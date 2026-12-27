@@ -1,0 +1,13 @@
+// the theme's values that light and dark share; what differs between them lives in _theme.scss
+
+// the drawing's half, night in both themes
+$drawing:                                       #0D1119;
+
+// the three font stacks: body, display and mono. the web app's index.html loads the fonts, as an @import here would keep
+// the page blank until the font server answered
+$font-body:                                     Inter, system-ui, sans-serif;
+$font-display:                                  "Instrument Serif", Georgia, serif;
+$font-mono:                                     "JetBrains Mono", ui-monospace, monospace;
+
+// lines: square edges, one pixel
+$line-width:                                    1px;

@@ -20,7 +20,7 @@ Module dependencies: none. Package dependencies: none.
 
 ## How it works
 
-- An `IEvent` is a plain function (the subscribe callback) with `eventProto` set as its prototype via
+- An `IEvent` is a plain function (the subscribe callback) with `eventPrototype` set as its prototype via
   `Object.setPrototypeOf`, which is why it is both callable *and* has `.on`/`.once`/the operators — `event(cb)` and
   `event.on(cb)` are the same call.
 - **`.once` removes the listener before invoking the callback**, not after, specifically so an asynchronous callback

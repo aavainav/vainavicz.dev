@@ -1,0 +1,33 @@
+@use "sass:list";
+
+// everything that differs between light and dark lives here: the site's colours as custom properties, set once for
+// each theme. a component reads var(--ui-...) and carries no theme's selector of its own
+
+// each name's colour, (light, dark)
+$colors: (
+    "accent": (#2B4DA3, #9DB8F2),
+    "background": (#ECE6D8, #171A22),
+    "ink": (#172240, #EDE6D6),
+    "line": (rgba(23, 34, 64, 0.3), rgba(237, 230, 214, 0.26)),
+    "muted": (#4F576B, #B3B4B8)
+);
+
+// every colour, from the pair's light (1) or dark (2) side
+@mixin colors($index) {
+    @each $name, $pair in $colors {
+        --ui-#{$name}: #{list.nth($pair, $index)};
+    }
+}
+
+:root {
+    color-scheme: light;
+    @include colors(1);
+}
+
+// the page follows the system's theme
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        @include colors(2);
+    }
+}

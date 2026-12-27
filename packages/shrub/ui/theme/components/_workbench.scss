@@ -1,0 +1,117 @@
+@use "../variables" as v;
+
+// the page, and the shell every module's page draws in: the header across the top, the drawing's half beside the
+// pages' half, which scrolls on its own, and the footer
+
+body {
+    background-color: var(--ui-background);
+    color: var(--ui-ink);
+    font-family: v.$font-body;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+
+    &:hover {
+        color: var(--ui-accent);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+}
+
+.workbench {
+    display: grid;
+    grid-template-columns: 43.75% minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 32px;
+    height: 100vh;
+}
+
+.workbench__header {
+    align-items: center;
+    border-bottom: v.$line-width solid var(--ui-line);
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding: 0 28px;
+}
+
+.workbench__brand {
+    align-items: center;
+    display: flex;
+    font-family: v.$font-display;
+    font-size: 25px;
+    gap: 9px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+// the star beside the name, cut out of a tile in the name's colour
+.workbench__mark {
+    background-color: currentColor;
+    height: 22px;
+    stroke: var(--ui-background);
+    stroke-width: 1.6;
+    width: 22px;
+}
+
+.workbench__github {
+    font-family: v.$font-mono;
+    font-size: 11px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.workbench__drawing {
+    background-color: v.$drawing;
+    border-right: v.$line-width solid var(--ui-line);
+}
+
+.workbench__main {
+    min-width: 0;
+    overflow: auto;
+}
+
+.workbench__footer {
+    align-items: center;
+    border-top: v.$line-width solid var(--ui-line);
+    color: var(--ui-muted);
+    display: flex;
+    font-family: v.$font-mono;
+    font-size: 11px;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding: 0 28px;
+}
+
+// a narrow screen stacks the drawing, a square, above the pages, and the whole page scrolls
+@media (max-width: 760px) {
+    .workbench {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 56px auto minmax(0, 1fr) auto;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .workbench__drawing {
+        aspect-ratio: 1;
+        border-bottom: v.$line-width solid var(--ui-line);
+        border-right: 0;
+    }
+
+    .workbench__header,
+    .workbench__footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .workbench__footer {
+        padding-bottom: 9px;
+        padding-top: 9px;
+    }
+}
