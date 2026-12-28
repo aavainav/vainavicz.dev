@@ -1,8 +1,5 @@
-# How Netlify builds and serves the site: every package built, then the web app bundled, from the repository's root
-[build]
-  command = "yarn build && yarn build-web"
-  publish = "packages/web/dist"
-
+# How Netlify builds and serves the sites. Each site's build command and publish folder are set in its dashboard
+# (build settings), so one repository can serve both the portfolio and shrub; the Node version and redirects are shared.
 [build.environment]
   NODE_VERSION = "24"
 
