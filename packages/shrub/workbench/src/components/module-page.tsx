@@ -9,7 +9,7 @@ import { ModuleMark } from "./module-mark";
 import { NotFound } from "./not-found";
 import { useModules } from "./use-modules";
 
-/** A module's page, beside the shrub: its name, its category and where it is. */
+/** A module's page, beside the shrub: its name, its category and where it is, over what the module gives it to show, or the shape of that while the module loads. */
 export const ModulePage = (): React.JSX.Element => {
     const navigationService = useService<INavigationService>(INavigationService);
     const { name } = useParams();
@@ -40,6 +40,13 @@ export const ModulePage = (): React.JSX.Element => {
                 <h1 ref={title} id="workbench-module__name" className="module-page__name" tabIndex={-1}>{module.name}</h1>
             </div>
             <p id="workbench-module__status" className="module-page__status" role="status">{statusNames[module.status]}</p>
+            {module.status === "loading" && (
+                <div className="module-page__skeleton" aria-hidden="true">
+                    <span className="module-page__line" />
+                    <span className="module-page__line module-page__line--last" />
+                </div>
+            )}
+            {module.status === "loaded" && module.page && <p id="workbench-module__description" className="module-page__description">{module.page.description}</p>}
         </article>
     );
 };

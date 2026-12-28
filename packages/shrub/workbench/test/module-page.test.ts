@@ -39,7 +39,20 @@ describe("ModulePage", () => {
         expect(readPage()).toEqual(["slow", "Loaded"]);
     });
 
-    it("says its module didn't load", async () => {
+    it("shows a skeleton while its module loads, then what the module is for", async () => {
+        history.replaceState(null, "", "/module/slow");
+        const slow = createTestModule("slow");
+        await startSite(slow);
+        expect(document.querySelector(".module-page__skeleton")).not.toBeNull();
+        expect(document.querySelector("#workbench-module__description")).toBeNull();
+
+        await slow.land();
+
+        expect(document.querySelector(".module-page__skeleton")).toBeNull();
+        expect(document.querySelector("#workbench-module__description")!.textContent).toBe("What slow is for.");
+    });
+
+    it("says its module didn't load, with no skeleton left", async () => {
         vi.spyOn(console, "error").mockImplementation(() => undefined);
         history.replaceState(null, "", "/module/broken");
         const broken = createTestModule("broken");
@@ -48,6 +61,7 @@ describe("ModulePage", () => {
         await broken.fail();
 
         expect(readPage()).toEqual(["broken", "Didn't load"]);
+        expect(document.querySelector(".module-page__skeleton")).toBeNull();
     });
 
     it("keeps its module's details under the shrub, and marks its star as the page open, until it closes", async () => {

@@ -29,4 +29,16 @@ describe("ModuleService", () => {
 
         expect(changed.mock.calls).toEqual([[[{ category: "events", name: "first", status: "loading" }, { category: "routing", name: "second", status: "loaded" }]]]);
     });
+
+    it("holds the page a module registers with that module alone, and raises every module with it", () => {
+        const moduleService = new ModuleService(createStatuses());
+        const changed = vi.fn();
+        moduleService.onChanged(changed);
+
+        moduleService.registerPage("second", { description: "Finds the way." });
+
+        const modules = [{ category: "events", name: "first", status: "loading" }, { category: "routing", name: "second", page: { description: "Finds the way." }, status: "loading" }];
+        expect(moduleService.getModules()).toEqual(modules);
+        expect(changed.mock.calls).toEqual([[modules]]);
+    });
 });

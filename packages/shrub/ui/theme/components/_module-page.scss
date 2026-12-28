@@ -1,6 +1,7 @@
 @use "../variables" as v;
 
-// a module's page: the way back and its category, over its ring and its name
+// a module's page: the way back and its category, over its ring and its name, then what the module gives it to show, or
+// a skeleton of that while the module loads
 
 .module-page {
     box-sizing: border-box;
@@ -57,6 +58,40 @@
     margin: 0;
 }
 
+.module-page__description {
+    animation: module-page-show 0.4s ease-out;
+    font-family: v.$font-display;
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 22px 0 0;
+}
+
+// two lines of the description, each bar in the middle of its line, so the page doesn't move as the words come in
+.module-page__skeleton {
+    display: grid;
+    font-size: 25px;
+    margin-top: 22px;
+}
+
+.module-page__line {
+    align-items: center;
+    display: flex;
+    height: 1.25em;
+    width: 92%;
+
+    &::before {
+        background: var(--ui-fill);
+        border-radius: 6px;
+        content: "";
+        height: 11px;
+        width: 100%;
+    }
+}
+
+.module-page__line--last {
+    width: 78%;
+}
+
 @media (max-width: 760px) {
     .module-page {
         padding: 18px 16px 28px;
@@ -69,5 +104,18 @@
     .module-page__mark {
         height: 52px;
         width: 52px;
+    }
+}
+
+@keyframes module-page-show {
+    from {
+        opacity: 0;
+    }
+}
+
+// the description is there at once, for a visitor who asked for less motion
+@media (prefers-reduced-motion: reduce) {
+    .module-page__description {
+        animation: none;
     }
 }

@@ -1,6 +1,6 @@
-import { Category, ISiteModuleBootstrapper } from "@shrub-app/workbench";
+import { Category, ISiteModuleBootstrapper, IWorkbenchConfiguration, WorkbenchModule } from "@shrub-app/workbench";
 
-/** A module that does nothing but arrive after the time given, or fail then, as a slow chunk or a broken one would. */
+/** A module that does nothing but arrive after the time given, with a page that says so, or fail then, as a slow chunk or a broken one would. */
 function createTrial(name: string, category: Category, milliseconds: number, isBroken = false): ISiteModuleBootstrapper {
     return {
         category,
@@ -11,7 +11,13 @@ function createTrial(name: string, category: Category, milliseconds: number, isB
                 throw new Error("This trial module always fails.");
             }
 
-            return { name };
+            return {
+                name,
+                dependencies: [WorkbenchModule],
+                configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(name, {
+                    description: `A trial module: it stands in for a real one, and does nothing but arrive ${milliseconds / 1000}s after the site starts.`
+                })
+            };
         }
     };
 }

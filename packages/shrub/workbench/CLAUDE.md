@@ -21,9 +21,11 @@ shell, but the `@common` packages under both.
 | `ISiteModuleBootstrapper` | What `main.tsx` lists for a module: `@common/module-loader`'s `IModuleBootstrapper`, `{ name, load }`, with its `category`. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers `IModuleService`, `INavigationService`, `IShrubService` and the site's routes, then renders the app. |
-| `IModuleService` / `ModuleService` | Holds the site's modules: `getModules()` answers every one `main.tsx` lists, in its order, and `onChanged` is raised with all of them each time one arrives, loads or fails. |
+| `IWorkbenchConfiguration` | How a module plugs in: `registerPage(name, page)`, called in its `configure`, gives its page what it shows. |
+| `IModulePage` | What a module gives its page: its `description`. |
+| `IModuleService` / `ModuleService` | Holds the site's modules: `getModules()` answers every one `main.tsx` lists, in its order, and `onChanged` is raised with all of them each time one arrives, loads or fails, or registers its page. |
 | `Category` / `ICategory` / `categories` | What kind of module one is (`"interface"`, `"routing"`, `"startup"`, `"events"`, `"dev-tools"`); and every category, with its name and description, in the order the front page lists them. |
-| `ISiteModule` | A module on the site: its `name`, its `category`, and its `status` (`"failed" \| "loaded" \| "loading"`). |
+| `ISiteModule` | A module on the site: its `name`, its `category`, its `status` (`"failed" \| "loaded" \| "loading"`), and its `page`, once it has registered it. |
 
 ## How it works
 
@@ -39,6 +41,16 @@ address. `NavigationService` follows where the visitor is, from the router, so n
 the module the page is about, and whether a link opened it, with `onNavigated` raised as each page opens. What another
 service needs to know of the address goes there. A page opened by a link takes the focus to its title, as the link
 followed is gone with its page.
+
+**What a module's page shows comes with the module.** It depends on `WorkbenchModule` and registers its page in its
+`configure`, so main.tsx, and the main bundle, hold nothing but its name and category:
+
+```ts
+config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(this.name, { description: "…" });
+```
+
+Until it has loaded, the page shows its name, its category and where it is, over a skeleton with the shape of the
+description, so nothing moves as the words come in.
 
 **The front page lists the modules by category**, in `categories`' order, leaving out a category with none. A module's
 category is on its bootstrapper, not in the module, as the page shows it before the module has arrived; the loader keeps
@@ -74,9 +86,9 @@ branches, the one lit with `isLit`.
 `workbench-shrub`, `workbench-shrub__<module>`, `workbench-details`, `workbench-details__name`,
 `workbench-details__status`, `workbench-details__category`, `workbench-main`, `workbench-home`,
 `workbench-home__<module>`, `workbench-category__<category>`, `workbench-module`, `workbench-module__back`,
-`workbench-module__name`, `workbench-module__status`, `workbench-not-found`, `workbench-not-found__home`,
-`workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the BEM classes `@shrub-app/ui`
-defines.
+`workbench-module__name`, `workbench-module__status`, `workbench-module__description`, `workbench-not-found`,
+`workbench-not-found__home`, `workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the BEM
+classes `@shrub-app/ui` defines.
 
 ## Tests
 
@@ -87,9 +99,10 @@ defines.
   later before a slow one listed first; the details of the one whose row is pointed at; and one that fails said so,
   while the rest load.
 - `module-service.test.ts`: the modules `main.tsx` lists, in order, each with its category, with none of the shell's
-  own; and all of them raised as one loads.
+  own; all of them raised as one loads; and the page one registers.
 - `module-page.test.ts`: a module's page opened from its row, its star or its address, before the module has arrived,
-  and closed; its branch lit and its star marked while it is open; the focus; and an address with nothing at it.
+  and closed; its skeleton, then its description; its branch lit and its star marked while it is open; the focus; and
+  an address with nothing at it.
 - `navigation-service.test.ts`: where the site starts; each address raised as its page opens; the module on a module's
   page alone; and a page a link opened told from one gone back to.
 - `shrub-service.test.ts`: a branch brought to its tip once its module loads, or fails, and no other; what is raised;
