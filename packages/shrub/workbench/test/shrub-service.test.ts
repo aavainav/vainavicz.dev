@@ -53,8 +53,8 @@ describe("ShrubService", () => {
         const { shrubService } = growShrub();
 
         expect(shrubService.getBranches()).toEqual([
-            { category: "interface", hasArrived: false, name: "red", status: "loading" },
-            { category: "events", hasArrived: false, name: "blue", status: "loading" }
+            { category: "interface", hasArrived: false, isPointedAt: false, name: "red", status: "loading" },
+            { category: "events", hasArrived: false, isPointedAt: false, name: "blue", status: "loading" }
         ]);
     });
 
@@ -101,9 +101,25 @@ describe("ShrubService", () => {
         moduleStatusService.setLoaded("red");
         run(3);
 
-        const blue = { category: "events", hasArrived: false, name: "blue", status: "loading" };
-        const red = { category: "interface", name: "red", status: "loaded" };
+        const blue = { category: "events", hasArrived: false, isPointedAt: false, name: "blue", status: "loading" };
+        const red = { category: "interface", isPointedAt: false, name: "red", status: "loaded" };
         expect(changed.mock.calls).toEqual([[[{ ...red, hasArrived: false }, blue]], [[{ ...red, hasArrived: true }, blue]]]);
+    });
+
+    it("says which branch is pointed at, one at a time, raising every branch", () => {
+        fakeCanvas();
+        const { shrubService } = growShrub();
+        const changed = vi.fn();
+        shrubService.onChanged(changed);
+        const readPointedAt = (): string[] => shrubService.getBranches().filter(branch => branch.isPointedAt).map(branch => branch.name);
+
+        shrubService.pointAt("red");
+        shrubService.pointAt("blue");
+        expect(readPointedAt()).toEqual(["blue"]);
+
+        shrubService.pointAt(undefined);
+        expect(readPointedAt()).toEqual([]);
+        expect(changed).toHaveBeenCalledTimes(3);
     });
 
     it("lays each element over its branch's tip, from left to right", () => {

@@ -71,6 +71,6 @@ describe("Shrub", () => {
         act(() => link.focus());
         act(() => link.blur());
 
-        expect(pointAt.mock.calls).toEqual([[1], [undefined]]);
+        expect(pointAt.mock.calls).toEqual([["second"], [undefined]]);
     });
 });

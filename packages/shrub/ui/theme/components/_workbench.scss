@@ -54,8 +54,11 @@ a {
     font-size: 13px;
 }
 
+// the shrub, over the details of what is pointed at
 .workbench__drawing {
     border-right: v.$line-width solid var(--ui-line);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .workbench__main {
@@ -106,7 +109,7 @@ a {
     .workbench__drawing {
         border-bottom: v.$line-width solid var(--ui-line);
         border-right: 0;
-        height: 320px;
+        grid-template-rows: 320px auto;
     }
 
     .workbench__header,

@@ -1,8 +1,8 @@
 # `@shrub-app/workbench`
 
 The shell of the shrub site, the showcase of modules for @shrub/core: a header, the shrub, which grows as the modules
-load, beside the front page's list of them, and a footer that counts them. `WorkbenchModule` owns the router and
-renders the app, and draws before any module has arrived.
+load, over the details of the one pointed at, beside the front page's list of them, and a footer that counts them.
+`WorkbenchModule` owns the router and renders the app, and draws before any module has arrived.
 
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), as the footer
 says; the header links to it.
@@ -53,12 +53,18 @@ module's row until modules have pages of their own.
 - With reduced motion the branches still grow, as that says how far the site has got, but nothing twinkles, flashes or
   swells.
 
+**The panel under the shrub tells of the module pointed at** (`Details`): where it is, and its category; and of the
+site as a whole while none is. A module is pointed at by its star, with the pointer or the keyboard, or by its row in
+the list; either way `IShrubService.pointAt` lights its branch and dims the rest, and `onChanged` raises the branches,
+one with `isPointedAt`.
+
 ## Element ids
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-drawing`,
-`workbench-shrub`, `workbench-shrub__<module>`, `workbench-main`, `workbench-home`, `workbench-home__<module>`,
-`workbench-category__<category>`, `workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the
-BEM classes `@shrub-app/ui` defines.
+`workbench-shrub`, `workbench-shrub__<module>`, `workbench-details`, `workbench-details__name`,
+`workbench-details__status`, `workbench-details__category`, `workbench-main`, `workbench-home`,
+`workbench-home__<module>`, `workbench-category__<category>`, `workbench-footer`, `workbench-footer__count`. They
+are for tests; styling is by the BEM classes `@shrub-app/ui` defines.
 
 ## Tests
 
@@ -66,12 +72,14 @@ BEM classes `@shrub-app/ui` defines.
 
 - `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does, each module arriving when the test says: every
   one listed as loading before any has; the modules listed by category; each said to be loaded as it lands, one listed
-  later before a slow one listed first; and one that fails said so, while the rest load.
+  later before a slow one listed first; the details of the one whose row is pointed at; and one that fails said so,
+  while the rest load.
 - `module-service.test.ts`: the modules `main.tsx` lists, in order, each with its category, with none of the shell's
   own; and all of them raised as one loads.
 - `shrub-service.test.ts`: a branch brought to its tip once its module loads, or fails, and no other; what is raised;
   the elements laid over the tips, and their colours read again when the theme changes; and no frame once stopped.
 - `shrub.test.ts`: each name shown once its branch reaches its tip, one that didn't load said so, and the links.
+- `details.test.ts`: the panel telling of the site, then of the module pointed at, one that hasn't loaded too.
 - `layout.test.ts` and `growth.test.ts`: the shrub's shape, for one module to twelve, and how a branch grows.
 - `fake-canvas.ts` is the canvas they draw on, as jsdom has none: its frames run when a test says.
 - `use-modules.test.ts`: a module that loads between the first draw and listening caught up with.

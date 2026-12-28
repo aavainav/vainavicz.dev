@@ -40,6 +40,11 @@ function readPage(): unknown[] {
     return [[...document.querySelectorAll("#workbench-home li")].map(row => row.textContent), document.querySelector("#workbench-footer__count")?.textContent];
 }
 
+/** What the panel under the shrub says: the name, then each fact. */
+function readDetails(): (string | null)[] {
+    return [...document.querySelectorAll("#workbench-details p, #workbench-details dd")].map(element => element.textContent);
+}
+
 describe("WorkbenchBootstrapper", () => {
     it("draws the shell before any module has arrived, listing every one, in main.tsx's order, as loading", async () => {
         await startSite(createTestModule("first"), createTestModule("second"));
@@ -68,6 +73,21 @@ describe("WorkbenchBootstrapper", () => {
 
         await slow.land();
         expect(readPage()).toEqual([["slow Loaded", "quick Loaded"], "2 of 2 modules loaded"]);
+    });
+
+    it("tells the details of the module whose row is pointed at, and of the site otherwise", async () => {
+        const quick = createTestModule("quick", "events");
+        await startSite(createTestModule("slow"), quick);
+        await quick.land();
+        expect(readDetails()).toEqual(["Workbench", "1 of 2 loaded", "All"]);
+
+        // React hears of a pointer entering from the pointerover it bubbles
+        const row = document.querySelector("#workbench-home__quick")!;
+        act(() => void row.dispatchEvent(new MouseEvent("pointerover", { bubbles: true })));
+        expect(readDetails()).toEqual(["quick", "Loaded", "Events"]);
+
+        act(() => void row.dispatchEvent(new MouseEvent("pointerout", { bubbles: true })));
+        expect(readDetails()).toEqual(["Workbench", "1 of 2 loaded", "All"]);
     });
 
     it("says which module didn't load, while the rest load", async () => {

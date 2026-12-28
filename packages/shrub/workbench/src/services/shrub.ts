@@ -9,21 +9,23 @@ export const IShrubService = createService<IShrubService>("workbench-shrub-servi
 
 /** Defines the service growing the shrub, the site's drawing: a branch for each module. */
 export interface IShrubService {
-    /** Raised with every branch each time one reaches its tip, or its module arrives, loads or fails. */
+    /** Raised with every branch each time one reaches its tip or is pointed at, or its module arrives, loads or fails. */
     readonly onChanged: IEvent<IShrubBranch[]>;
 
     /** Grows the shrub on the canvas given, frame by frame, until the function it answers is called. `tips` are the elements laid over the branches' tips, one for each and in their order; a branch is drawn in its element's colour. */
     draw: (canvas: HTMLCanvasElement, tips: ReadonlyArray<HTMLElement>) => () => void;
     /** Gets every branch, from left to right: the site's modules, by category. */
     getBranches: () => IShrubBranch[];
-    /** Lights the branch at the index given and dims the rest, or lights none. */
-    pointAt: (index: number | undefined) => void;
+    /** Lights the branch of the module named and dims the rest, or lights none. */
+    pointAt: (name: string | undefined) => void;
 }
 
-/** Defines a branch of the shrub: a module, and whether its branch has reached its tip. */
+/** Defines a branch of the shrub: a module, and how its branch is. */
 export interface IShrubBranch extends ISiteModule {
     /** Whether the branch has reached its tip, a little after its module loads or fails. */
     readonly hasArrived: boolean;
+    /** Whether the visitor is pointing at it, by its star or its row. */
+    readonly isPointedAt: boolean;
 }
 
 /** The most time a frame draws, in seconds, so the shrub goes on from where it was after a pause, as in a hidden tab. */
@@ -34,6 +36,8 @@ const longestFrame = 0.05;
 export class ShrubService implements IShrubService {
     private readonly changed = new EventEmitter<IShrubBranch[]>("shrub-changed");
     private drawing?: ShrubDrawing;
+    /** The name of the module pointed at. */
+    private pointedAt?: string;
 
     constructor(
         @IModuleService private readonly moduleService: IModuleService) {
@@ -95,11 +99,15 @@ export class ShrubService implements IShrubService {
     getBranches(): IShrubBranch[] {
         const modules = this.moduleService.getModules();
         const sorted = categories.flatMap(category => modules.filter(module => module.category === category.id));
-        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.arrived[index] ?? false }));
+        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.arrived[index] ?? false, isPointedAt: module.name === this.pointedAt }));
     }
 
-    pointAt(index: number | undefined): void {
-        this.drawing?.pointAt(index);
+    pointAt(name: string | undefined): void {
+        this.pointedAt = name;
+        const branches = this.getBranches();
+        const index = branches.findIndex(branch => branch.isPointedAt);
+        this.drawing?.pointAt(index < 0 ? undefined : index);
+        void this.changed.emit(branches);
     }
 
     /** Tells the drawing where every module is; one that fails grows to its tip too, so there is a star to say so. */

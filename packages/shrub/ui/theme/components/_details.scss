@@ -1,0 +1,46 @@
+@use "../variables" as v;
+
+// the panel under the shrub: a module's name, or the site's, over a row of facts about it
+
+.details {
+    border-top: v.$line-width solid var(--ui-line);
+    padding: 18px 32px 20px;
+}
+
+// kept to one line, so the shrub above doesn't change size from one module to the next
+.details__name {
+    font-family: v.$font-display;
+    font-size: 27px;
+    line-height: 1.15;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.details__list {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px 0 0;
+}
+
+.details__term {
+    color: var(--ui-muted);
+    font-size: 12.5px;
+}
+
+.details__value {
+    margin: 2px 0 0;
+}
+
+// in the category's colour; the site as a whole has none
+.details__value--category {
+    color: var(--category, inherit);
+}
+
+@media (max-width: 760px) {
+    .details {
+        padding: 14px 16px;
+    }
+}
