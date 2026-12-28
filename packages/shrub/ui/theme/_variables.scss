@@ -3,10 +3,11 @@
 // the categories, each named for its colour in _theme.scss
 $categories:                                    "dev-tools", "events", "interface", "routing", "startup";
 
-// the two font stacks: body and display. the web app's index.html loads the fonts, as an @import here would keep the
+// the font stacks: body, display and mono, for code. the web app's index.html loads the fonts, as an @import here would keep the
 // page blank until the font server answered
 $font-body:                                     Inter, system-ui, sans-serif;
 $font-display:                                  "Instrument Serif", Georgia, serif;
+$font-mono:                                     "JetBrains Mono", ui-monospace, monospace;
 
 // lines: one pixel
 $line-width:                                    1px;

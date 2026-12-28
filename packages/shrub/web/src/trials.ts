@@ -1,5 +1,13 @@
 import { Category, ISiteModuleBootstrapper, IWorkbenchConfiguration, WorkbenchModule } from "@shrub-app/workbench";
 
+import { TrialDemo } from "./trial-demo";
+
+/** The code of a trial's page: what a module calls to have one. */
+function toSample(name: string): string {
+    return `config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)
+    .registerPage("${name}", { demo, description, sample });`;
+}
+
 /** A module that does nothing but arrive after the time given, with a page that says so, or fail then, as a slow chunk or a broken one would. */
 function createTrial(name: string, category: Category, milliseconds: number, isBroken = false): ISiteModuleBootstrapper {
     return {
@@ -15,7 +23,9 @@ function createTrial(name: string, category: Category, milliseconds: number, isB
                 name,
                 dependencies: [WorkbenchModule],
                 configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(name, {
-                    description: `A trial module: it stands in for a real one, and does nothing but arrive ${milliseconds / 1000}s after the site starts.`
+                    demo: TrialDemo,
+                    description: `A trial module: it stands in for a real one, and does nothing but arrive ${milliseconds / 1000}s after the site starts.`,
+                    sample: toSample(name)
                 })
             };
         }

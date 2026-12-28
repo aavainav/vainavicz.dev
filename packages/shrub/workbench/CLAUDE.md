@@ -22,7 +22,7 @@ shell, but the `@common` packages under both.
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers `IModuleService`, `INavigationService`, `IShrubService` and the site's routes, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerPage(name, page)`, called in its `configure`, gives its page what it shows. |
-| `IModulePage` | What a module gives its page: its `description`. |
+| `IModulePage` | What a module gives its page: its `description`, and, if it has them, a `sample` of the code an app uses it with and a `demo`, a component. |
 | `IModuleService` / `ModuleService` | Holds the site's modules: `getModules()` answers every one `main.tsx` lists, in its order, and `onChanged` is raised with all of them each time one arrives, loads or fails, or registers its page. |
 | `Category` / `ICategory` / `categories` | What kind of module one is (`"interface"`, `"routing"`, `"startup"`, `"events"`, `"dev-tools"`); and every category, with its name and description, in the order the front page lists them. |
 | `ISiteModule` | A module on the site: its `name`, its `category`, its `status` (`"failed" \| "loaded" \| "loading"`), and its `page`, once it has registered it. |
@@ -46,11 +46,14 @@ followed is gone with its page.
 `configure`, so main.tsx, and the main bundle, hold nothing but its name and category:
 
 ```ts
-config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(this.name, { description: "…" });
+config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)
+    .registerPage(this.name, { demo: Demo, description: "…", sample });
 ```
 
-Until it has loaded, the page shows its name, its category and where it is, over a skeleton with the shape of the
-description, so nothing moves as the words come in.
+Until it has loaded, the page shows its name, its category and where it is, over a skeleton with the shape of the rest
+(`ModuleSkeleton`), so nothing moves as the words come in. Then `ModuleContent` draws them: the description, the sample
+under *Use it*, as written, and the demo. The demo is a component, not an import of one, as it came in the module's own
+chunk; it is drawn inside the site's services, so it can use them, and starts afresh on each module's page.
 
 **The front page lists the modules by category**, in `categories`' order, leaving out a category with none. A module's
 category is on its bootstrapper, not in the module, as the page shows it before the module has arrived; the loader keeps
@@ -86,9 +89,9 @@ branches, the one lit with `isLit`.
 `workbench-shrub`, `workbench-shrub__<module>`, `workbench-details`, `workbench-details__name`,
 `workbench-details__status`, `workbench-details__category`, `workbench-main`, `workbench-home`,
 `workbench-home__<module>`, `workbench-category__<category>`, `workbench-module`, `workbench-module__back`,
-`workbench-module__name`, `workbench-module__status`, `workbench-module__description`, `workbench-not-found`,
-`workbench-not-found__home`, `workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the BEM
-classes `@shrub-app/ui` defines.
+`workbench-module__name`, `workbench-module__status`, `workbench-module__description`, `workbench-module__sample`,
+`workbench-module__demo`, `workbench-not-found`, `workbench-not-found__home`, `workbench-footer`,
+`workbench-footer__count`. They are for tests; styling is by the BEM classes `@shrub-app/ui` defines.
 
 ## Tests
 
@@ -101,8 +104,9 @@ classes `@shrub-app/ui` defines.
 - `module-service.test.ts`: the modules `main.tsx` lists, in order, each with its category, with none of the shell's
   own; all of them raised as one loads; and the page one registers.
 - `module-page.test.ts`: a module's page opened from its row, its star or its address, before the module has arrived,
-  and closed; its skeleton, then its description; its branch lit and its star marked while it is open; the focus; and
-  an address with nothing at it.
+  and closed; its skeleton, then its description; a demo started afresh on each page; its branch lit and its star
+  marked while it is open; the focus; and an address with nothing at it.
+- `module-content.test.ts`: a module's description, its code as written and its demo; and no part for what it lacks.
 - `navigation-service.test.ts`: where the site starts; each address raised as its page opens; the module on a module's
   page alone; and a page a link opened told from one gone back to.
 - `shrub-service.test.ts`: a branch brought to its tip once its module loads, or fails, and no other; what is raised;

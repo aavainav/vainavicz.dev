@@ -1,4 +1,4 @@
-import { act } from "react";
+import React, { act, createElement, useState } from "react";
 import { IModule } from "@shrub/core";
 import { waitFor } from "@common/testing";
 
@@ -16,6 +16,12 @@ export interface ITestModule {
     land: () => Promise<void>;
 }
 
+/** The demo every test module has: a button that says how often it was pressed. */
+const TestDemo = (): React.JSX.Element => {
+    const [presses, setPresses] = useState(0);
+    return createElement("button", { onClick: () => setPresses(presses + 1), type: "button" }, presses);
+};
+
 /** A module named `name`, yet to arrive, which registers its page as it loads. */
 export function createTestModule(name: string, category: Category = "interface"): ITestModule {
     const { promise, reject, resolve } = Promise.withResolvers<IModule>();
@@ -24,7 +30,7 @@ export function createTestModule(name: string, category: Category = "interface")
         fail: () => act(async () => reject(new Error("offline"))),
         land: () => act(async () => resolve({
             name,
-            configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(name, { description: `What ${name} is for.` })
+            configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerPage(name, { demo: TestDemo, description: `What ${name} is for.` })
         }))
     };
 }

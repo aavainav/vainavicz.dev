@@ -1,10 +1,13 @@
 // the shrub site's whole look, imported once by its web app's main.tsx: the themes, then each component's styles
 @use "./theme";
+@use "./components/button";
 @use "./components/category";
 @use "./components/details";
 @use "./components/home";
+@use "./components/module-content";
 @use "./components/module-mark";
 @use "./components/module-page";
+@use "./components/module-skeleton";
 @use "./components/not-found";
 @use "./components/shrub";
 @use "./components/workbench";

@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createTestModule, startSite } from "./start-site";
 
-/** Follows a link, as a visitor's click would. */
-function follow(selector: string): void {
+/** Clicks a link, or a button, as a visitor would. */
+function click(selector: string): void {
     act(() => document.querySelector<HTMLElement>(selector)!.click());
 }
 
@@ -19,11 +19,11 @@ describe("ModulePage", () => {
     it("opens from a module's row, and closes by the way back", async () => {
         await startSite(createTestModule("quick"), createTestModule("slow"));
 
-        follow("#workbench-home__slow");
+        click("#workbench-home__slow");
         expect(location.pathname).toBe("/module/slow");
         expect(readPage()).toEqual(["slow", "Loading"]);
 
-        follow("#workbench-module__back");
+        click("#workbench-module__back");
         expect(location.pathname).toBe("/");
         expect(readPage()).toEqual(["Modules for Shrub Core"]);
     });
@@ -43,13 +43,28 @@ describe("ModulePage", () => {
         history.replaceState(null, "", "/module/slow");
         const slow = createTestModule("slow");
         await startSite(slow);
-        expect(document.querySelector(".module-page__skeleton")).not.toBeNull();
+        expect(document.querySelector(".module-skeleton")).not.toBeNull();
         expect(document.querySelector("#workbench-module__description")).toBeNull();
 
         await slow.land();
 
-        expect(document.querySelector(".module-page__skeleton")).toBeNull();
+        expect(document.querySelector(".module-skeleton")).toBeNull();
         expect(document.querySelector("#workbench-module__description")!.textContent).toBe("What slow is for.");
+    });
+
+    it("starts a demo afresh on each module's page", async () => {
+        const quick = createTestModule("quick");
+        const slow = createTestModule("slow");
+        await startSite(quick, slow);
+        await quick.land();
+        await slow.land();
+
+        click("#workbench-shrub__quick");
+        click("#workbench-module__demo button");
+        expect(document.querySelector("#workbench-module__demo")!.textContent).toBe("1");
+
+        click("#workbench-shrub__slow");
+        expect(document.querySelector("#workbench-module__demo")!.textContent).toBe("0");
     });
 
     it("says its module didn't load, with no skeleton left", async () => {
@@ -61,18 +76,18 @@ describe("ModulePage", () => {
         await broken.fail();
 
         expect(readPage()).toEqual(["broken", "Didn't load"]);
-        expect(document.querySelector(".module-page__skeleton")).toBeNull();
+        expect(document.querySelector(".module-skeleton")).toBeNull();
     });
 
     it("keeps its module's details under the shrub, and marks its star as the page open, until it closes", async () => {
         await startSite(createTestModule("quick"), createTestModule("slow"));
         const readName = (): string | null => document.querySelector("#workbench-details__name")!.textContent;
 
-        follow("#workbench-shrub__quick");
+        click("#workbench-shrub__quick");
         expect(readName()).toBe("quick");
         expect([...document.querySelectorAll("#workbench-shrub [aria-current=page]")].map(link => link.id)).toEqual(["workbench-shrub__quick"]);
 
-        follow("#workbench-header__brand");
+        click("#workbench-header__brand");
         expect(readName()).toBe("Workbench");
         expect(document.querySelector("#workbench-shrub [aria-current=page]")).toBeNull();
     });
@@ -82,7 +97,7 @@ describe("ModulePage", () => {
         await startSite(createTestModule("quick"), createTestModule("slow"));
         expect(document.activeElement).toBe(document.body);
 
-        follow("#workbench-shrub__slow");
+        click("#workbench-shrub__slow");
 
         expect(document.activeElement).toBe(document.querySelector("#workbench-module__name"));
         expect(document.activeElement!.textContent).toBe("slow");
@@ -93,7 +108,7 @@ describe("ModulePage", () => {
         await startSite(createTestModule("quick"));
         expect(document.querySelector("#workbench-not-found")!.textContent).toContain("There is no page at /module/missing.");
 
-        follow("#workbench-not-found__home");
+        click("#workbench-not-found__home");
         expect(readPage()).toEqual(["Modules for Shrub Core"]);
 
         history.replaceState(null, "", "/elsewhere/entirely");

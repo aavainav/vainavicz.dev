@@ -5,7 +5,9 @@ import { useService } from "@common/react";
 import { categories } from "../models/category";
 import { statusNames } from "../models/status";
 import { INavigationService } from "../services/navigation";
+import { ModuleContent } from "./module-content";
 import { ModuleMark } from "./module-mark";
+import { ModuleSkeleton } from "./module-skeleton";
 import { NotFound } from "./not-found";
 import { useModules } from "./use-modules";
 
@@ -40,13 +42,9 @@ export const ModulePage = (): React.JSX.Element => {
                 <h1 ref={title} id="workbench-module__name" className="module-page__name" tabIndex={-1}>{module.name}</h1>
             </div>
             <p id="workbench-module__status" className="module-page__status" role="status">{statusNames[module.status]}</p>
-            {module.status === "loading" && (
-                <div className="module-page__skeleton" aria-hidden="true">
-                    <span className="module-page__line" />
-                    <span className="module-page__line module-page__line--last" />
-                </div>
-            )}
-            {module.status === "loaded" && module.page && <p id="workbench-module__description" className="module-page__description">{module.page.description}</p>}
+            {module.status === "loading" && <ModuleSkeleton />}
+            {/* keyed by the module, so a demo starts afresh on each module's page */}
+            {module.status === "loaded" && module.page && <ModuleContent key={module.name} page={module.page} />}
         </article>
     );
 };

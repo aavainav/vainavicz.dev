@@ -1,0 +1,44 @@
+// the shape of _module-content.scss's parts, each the size of the one it stands for, so the page doesn't move as they come in
+
+.module-skeleton {
+    display: grid;
+    margin-top: 22px;
+}
+
+// a bar in the middle of its line
+.module-skeleton__line,
+.module-skeleton__title {
+    align-items: center;
+    display: flex;
+
+    &::before {
+        background: var(--ui-fill);
+        border-radius: 6px;
+        content: "";
+        height: 11px;
+        width: 100%;
+    }
+}
+
+.module-skeleton__line {
+    font-size: 25px;
+    height: 1.25em;
+    width: 92%;
+}
+
+.module-skeleton__line--last {
+    width: 78%;
+}
+
+.module-skeleton__title {
+    font-size: 21px;
+    height: 1.25em;
+    margin: 26px 0 10px;
+    width: 52px;
+}
+
+.module-skeleton__block {
+    background: var(--ui-fill);
+    border-radius: 8px;
+    height: 116px;
+}

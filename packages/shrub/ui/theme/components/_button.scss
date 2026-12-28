@@ -1,0 +1,16 @@
+// a button: a pill in the page's ink
+
+.button {
+    background: var(--ui-ink);
+    border: 0;
+    border-radius: 99px;
+    color: var(--ui-background);
+    cursor: pointer;
+    font: inherit;
+    padding: 10px 22px;
+
+    // a pill keeps its shape under the focus ring
+    &:focus-visible {
+        border-radius: 99px;
+    }
+}
