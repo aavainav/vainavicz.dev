@@ -1,0 +1,33 @@
+@use "../variables" as v;
+
+// what the pages' half shows at an address with nothing at it
+
+.not-found {
+    padding: 34px 40px;
+}
+
+.not-found__title {
+    font-family: v.$font-display;
+    font-size: clamp(44px, 4.85vw, 84px);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+    margin: 0 0 18px;
+}
+
+.not-found__text {
+    color: var(--ui-muted);
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+.not-found__home {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .not-found {
+        padding: 22px 16px;
+    }
+}

@@ -6,7 +6,9 @@ import { createServices, mount } from "@common/testing";
 
 import { Details } from "../src/components/details";
 import { ModuleService } from "../src/services/module";
+import { NavigationService } from "../src/services/navigation";
 import { IShrubService, ShrubService } from "../src/services/shrub";
+import { createRouter } from "./create-router";
 
 /** Defines the panel drawn for a test. */
 interface IDrawnDetails {
@@ -25,7 +27,7 @@ function drawDetails(): IDrawnDetails {
     moduleStatusService.setLoading("bus", "events");
     moduleStatusService.setLoaded("button");
     moduleStatusService.setFailed("router", "import", new Error("offline"));
-    const shrubService = new ShrubService(new ModuleService(moduleStatusService));
+    const shrubService = new ShrubService(new ModuleService(moduleStatusService), new NavigationService(createRouter()));
 
     const services = createServices(registration => registration.registerInstance<IShrubService, ShrubService>(IShrubService, shrubService));
     const { container } = mount(createElement(ServicesContext.Provider, { value: services }, createElement(Details)));

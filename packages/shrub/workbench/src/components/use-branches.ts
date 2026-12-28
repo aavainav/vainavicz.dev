@@ -3,7 +3,7 @@ import { useService } from "@common/react";
 
 import { IShrubBranch, IShrubService } from "../services/shrub";
 
-/** Every branch of the shrub, followed as its module loads, as it reaches its tip and as it is pointed at. */
+/** Every branch of the shrub, followed as its module loads, as it reaches its tip and as it is lit. */
 export function useBranches(): IShrubBranch[] {
     const shrubService = useService<IShrubService>(IShrubService);
     const [branches, setBranches] = useState(() => shrubService.getBranches());

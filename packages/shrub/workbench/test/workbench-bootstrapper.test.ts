@@ -1,39 +1,7 @@
 import { act } from "react";
-import { IModule } from "@shrub/core";
 import { describe, expect, it, vi } from "vitest";
-import { waitFor } from "@common/testing";
 
-import { Category, ISiteModuleBootstrapper, WorkbenchBootstrapper } from "../src";
-import { fakeCanvas } from "./fake-canvas";
-
-/** Defines a module whose arrival a test decides. */
-interface ITestModule {
-    /** What main.tsx would list. */
-    readonly bootstrapper: ISiteModuleBootstrapper;
-
-    /** Fails its download. */
-    fail: () => Promise<void>;
-    /** Lands it: its chunk arrives. */
-    land: () => Promise<void>;
-}
-
-/** A module named `name`, yet to arrive. */
-function createTestModule(name: string, category: Category = "interface"): ITestModule {
-    const { promise, reject, resolve } = Promise.withResolvers<IModule>();
-    return {
-        bootstrapper: { category, name, load: () => promise },
-        fail: () => act(async () => reject(new Error("offline"))),
-        land: () => act(async () => resolve({ name }))
-    };
-}
-
-/** Starts the site as main.tsx does, listing the modules given, and waits for the shell alone. */
-async function startSite(...modules: ITestModule[]): Promise<void> {
-    fakeCanvas();
-    document.body.innerHTML = `<div id="root"></div>`;
-    void WorkbenchBootstrapper.start({ bootstrappers: modules.map(({ bootstrapper }) => bootstrapper) });
-    await waitFor(() => document.querySelector("#workbench") !== null);
-}
+import { createTestModule, startSite } from "./start-site";
 
 /** What the page says of its modules: each one in the list, then the footer's count. */
 function readPage(): unknown[] {
@@ -55,7 +23,7 @@ describe("WorkbenchBootstrapper", () => {
     it("lists the modules by category, in the categories' order, leaving out one with none", async () => {
         await startSite(createTestModule("bus", "events"), createTestModule("button"), createTestModule("router", "routing"), createTestModule("theme"));
 
-        const groups = [...document.querySelectorAll("#workbench-home section")].map(group => [group.querySelector("h2")!.textContent, [...group.querySelectorAll("li")].map(row => row.id)]);
+        const groups = [...document.querySelectorAll("#workbench-home section")].map(group => [group.querySelector("h2")!.textContent, [...group.querySelectorAll("li a")].map(row => row.id)]);
         expect(groups).toEqual([
             ["Interface", ["workbench-home__button", "workbench-home__theme"]],
             ["Routing", ["workbench-home__router"]],

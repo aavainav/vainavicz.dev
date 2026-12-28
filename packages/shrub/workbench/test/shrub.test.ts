@@ -1,4 +1,5 @@
 import { act, createElement } from "react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
@@ -6,7 +7,9 @@ import { createServices, mount } from "@common/testing";
 
 import { Shrub } from "../src/components/shrub";
 import { ModuleService } from "../src/services/module";
+import { NavigationService } from "../src/services/navigation";
 import { IShrubService, ShrubService } from "../src/services/shrub";
+import { createRouter } from "./create-router";
 import { fakeCanvas } from "./fake-canvas";
 
 /** Defines the shrub drawn for a test. */
@@ -22,9 +25,9 @@ function drawShrub(): IDrawnShrub {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setLoading("first", "interface");
     moduleStatusService.setLoading("second", "routing");
-    const shrubService = new ShrubService(new ModuleService(moduleStatusService));
+    const shrubService = new ShrubService(new ModuleService(moduleStatusService), new NavigationService(createRouter()));
     const services = createServices(registration => registration.registerInstance<IShrubService, ShrubService>(IShrubService, shrubService));
-    mount(createElement(ServicesContext.Provider, { value: services }, createElement(Shrub)));
+    mount(createElement(ServicesContext.Provider, { value: services }, createElement(MemoryRouter, undefined, createElement(Shrub))));
     return { moduleStatusService, shrubService };
 }
 
@@ -55,11 +58,11 @@ describe("Shrub", () => {
         expect(readNames()).toEqual(["first didn't load"]);
     });
 
-    it("links each name to its module's row", () => {
+    it("links each name to its module's page", () => {
         fakeCanvas();
         drawShrub();
 
-        expect([...document.querySelectorAll("#workbench-shrub a")].map(link => link.getAttribute("href"))).toEqual(["#workbench-home__first", "#workbench-home__second"]);
+        expect([...document.querySelectorAll("#workbench-shrub a")].map(link => link.getAttribute("href"))).toEqual(["/module/first", "/module/second"]);
     });
 
     it("lights a branch while the keyboard is on its name", () => {

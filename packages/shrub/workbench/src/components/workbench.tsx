@@ -1,15 +1,14 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, Outlet } from "react-router";
 
 import { Details } from "./details";
-import { Home } from "./home";
 import { ModuleCount } from "./module-count";
 import { Shrub } from "./shrub";
 
 /** Where the header's link goes: shrub's repository, its author's. */
 const github = "https://github.com/jjvainav/shrub";
 
-/** The shell: a header, the shrub, which grows as the modules load, and its details beside the front page, and a footer that counts the modules as they load. Nothing in it waits for a module. */
+/** The shell: a header, the shrub, which grows as the modules load, and its details beside the page the address opens, and a footer that counts the modules as they load. Nothing in it waits for a module. */
 export const Workbench = (): React.JSX.Element => (
     <div id="workbench" className="workbench">
         <header id="workbench-header" className="workbench__header">
@@ -21,7 +20,7 @@ export const Workbench = (): React.JSX.Element => (
             <Details />
         </div>
         <main id="workbench-main" className="workbench__main">
-            <Home />
+            <Outlet />
         </main>
         <footer id="workbench-footer" className="workbench__footer">
             <ModuleCount />

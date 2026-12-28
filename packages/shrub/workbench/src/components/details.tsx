@@ -37,11 +37,11 @@ function toSiteDetails(branches: ReadonlyArray<IShrubBranch>): IDetails {
     };
 }
 
-/** The panel under the shrub: the details of the module pointed at, by its star or its row, or of the site as a whole while none is. */
+/** The panel under the shrub: the details of the module whose branch is lit, or of the site as a whole while none is. */
 export const Details = (): React.JSX.Element => {
     const branches = useBranches();
-    const pointedAt = branches.find(branch => branch.isPointedAt);
-    const { category, categoryName, name, status } = pointedAt ? toModuleDetails(pointedAt) : toSiteDetails(branches);
+    const lit = branches.find(branch => branch.isLit);
+    const { category, categoryName, name, status } = lit ? toModuleDetails(lit) : toSiteDetails(branches);
 
     return (
         <section id="workbench-details" className={`details${category ? ` category--${category}` : ""}`} aria-label="Details">

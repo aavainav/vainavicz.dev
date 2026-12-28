@@ -1,15 +1,20 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
+import { IReactRouterService } from "@common/react-router";
 import { fakeMediaQueryList } from "@common/testing";
 
 import { ModuleService } from "../src/services/module";
+import { NavigationService } from "../src/services/navigation";
 import { ShrubService } from "../src/services/shrub";
+import { createRouter } from "./create-router";
 import { fakeCanvas } from "./fake-canvas";
 
 /** Defines a shrub grown for a test. */
 interface IGrownShrub {
     /** Where each module is, for a test to change. */
     readonly moduleStatusService: ModuleStatusService;
+    /** The router, for a test to open a page with. */
+    readonly routerService: IReactRouterService;
     /** The service growing it. */
     readonly shrubService: ShrubService;
     /** The elements over its tips, `red` then `blue`, each in the colour it is named for. */
@@ -24,7 +29,8 @@ function growShrub(): IGrownShrub {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setLoading("blue", "events");
     moduleStatusService.setLoading("red", "interface");
-    const shrubService = new ShrubService(new ModuleService(moduleStatusService));
+    const routerService = createRouter();
+    const shrubService = new ShrubService(new ModuleService(moduleStatusService), new NavigationService(routerService));
 
     const tips = ["red", "blue"].map(color => {
         const tip = document.createElement("a");
@@ -32,12 +38,17 @@ function growShrub(): IGrownShrub {
         return tip;
     });
     document.body.replaceChildren(...tips);
-    return { moduleStatusService, shrubService, stop: shrubService.draw(document.createElement("canvas"), tips), tips };
+    return { moduleStatusService, routerService, shrubService, stop: shrubService.draw(document.createElement("canvas"), tips), tips };
 }
 
 /** The branches that have reached their tips, by name. */
 function readArrived(shrubService: ShrubService): string[] {
     return shrubService.getBranches().filter(branch => branch.hasArrived).map(branch => branch.name);
+}
+
+/** The branches lit, by name: one at most. */
+function readLit(shrubService: ShrubService): string[] {
+    return shrubService.getBranches().filter(branch => branch.isLit).map(branch => branch.name);
 }
 
 /** The colour the browser answers for one a style names. */
@@ -48,13 +59,15 @@ function toComputed(color: string): string {
 }
 
 describe("ShrubService", () => {
+    afterEach(() => history.replaceState(null, "", "/"));
+
     it("has a branch for each module, in the categories' order", () => {
         fakeCanvas();
         const { shrubService } = growShrub();
 
         expect(shrubService.getBranches()).toEqual([
-            { category: "interface", hasArrived: false, isPointedAt: false, name: "red", status: "loading" },
-            { category: "events", hasArrived: false, isPointedAt: false, name: "blue", status: "loading" }
+            { category: "interface", hasArrived: false, isLit: false, name: "red", status: "loading" },
+            { category: "events", hasArrived: false, isLit: false, name: "blue", status: "loading" }
         ]);
     });
 
@@ -101,25 +114,49 @@ describe("ShrubService", () => {
         moduleStatusService.setLoaded("red");
         run(3);
 
-        const blue = { category: "events", hasArrived: false, isPointedAt: false, name: "blue", status: "loading" };
-        const red = { category: "interface", isPointedAt: false, name: "red", status: "loaded" };
+        const blue = { category: "events", hasArrived: false, isLit: false, name: "blue", status: "loading" };
+        const red = { category: "interface", isLit: false, name: "red", status: "loaded" };
         expect(changed.mock.calls).toEqual([[[{ ...red, hasArrived: false }, blue]], [[{ ...red, hasArrived: true }, blue]]]);
     });
 
-    it("says which branch is pointed at, one at a time, raising every branch", () => {
+    it("lights the branch pointed at, one at a time, raising every branch", () => {
         fakeCanvas();
         const { shrubService } = growShrub();
         const changed = vi.fn();
         shrubService.onChanged(changed);
-        const readPointedAt = (): string[] => shrubService.getBranches().filter(branch => branch.isPointedAt).map(branch => branch.name);
 
         shrubService.pointAt("red");
         shrubService.pointAt("blue");
-        expect(readPointedAt()).toEqual(["blue"]);
+        expect(readLit(shrubService)).toEqual(["blue"]);
 
         shrubService.pointAt(undefined);
-        expect(readPointedAt()).toEqual([]);
+        expect(readLit(shrubService)).toEqual([]);
         expect(changed).toHaveBeenCalledTimes(3);
+    });
+
+    it("keeps the branch of the page open lit, but while another is pointed at", async () => {
+        fakeCanvas();
+        const { routerService, shrubService } = growShrub();
+
+        await routerService.router.navigate("/module/red");
+        expect(readLit(shrubService)).toEqual(["red"]);
+
+        shrubService.pointAt("blue");
+        expect(readLit(shrubService)).toEqual(["blue"]);
+
+        shrubService.pointAt(undefined);
+        expect(readLit(shrubService)).toEqual(["red"]);
+    });
+
+    it("forgets what was pointed at to open a page, as its row is gone before the pointer leaves it", async () => {
+        fakeCanvas();
+        const { routerService, shrubService } = growShrub();
+
+        shrubService.pointAt("red");
+        await routerService.router.navigate("/module/red");
+        await routerService.router.navigate("/");
+
+        expect(readLit(shrubService)).toEqual([]);
     });
 
     it("lays each element over its branch's tip, from left to right", () => {
