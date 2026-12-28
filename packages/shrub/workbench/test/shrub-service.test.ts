@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
 import { IReactRouterService } from "@common/react-router";
-import { fakeMediaQueryList } from "@common/testing";
 
 import { ModuleService } from "../src/services/module";
 import { NavigationService } from "../src/services/navigation";
@@ -41,7 +40,7 @@ function growShrub(): IGrownShrub {
     return { moduleStatusService, routerService, shrubService, stop: shrubService.draw(document.createElement("canvas"), tips), tips };
 }
 
-/** The branches that have reached their tips, by name. */
+/** The branches whose names show at their tips, by name. */
 function readArrived(shrubService: ShrubService): string[] {
     return shrubService.getBranches().filter(branch => branch.hasArrived).map(branch => branch.name);
 }
@@ -71,7 +70,7 @@ describe("ShrubService", () => {
         ]);
     });
 
-    it("brings a branch to its tip once its module loads, and no other", () => {
+    it("shows a branch's name as its module loads, before another frame, and no other", () => {
         const { run } = fakeCanvas();
         const { moduleStatusService, shrubService } = growShrub();
 
@@ -79,33 +78,33 @@ describe("ShrubService", () => {
         expect(readArrived(shrubService)).toEqual([]);
 
         moduleStatusService.setLoaded("blue");
-        run(3);
         expect(readArrived(shrubService)).toEqual(["blue"]);
     });
 
-    it("brings the branch of a module that failed to its tip, to say so there", () => {
-        const { run } = fakeCanvas();
+    it("shows the name of a module that failed, to say so there", () => {
+        fakeCanvas();
         const { moduleStatusService, shrubService } = growShrub();
 
         moduleStatusService.setFailed("red", "import", new Error("offline"));
-        run(3);
 
         expect(readArrived(shrubService)).toEqual(["red"]);
     });
 
-    it("grows a branch whose module loaded before the shrub was drawn", () => {
-        const { run } = fakeCanvas();
+    it("shows a branch's name as the shrub is drawn, if its module loaded before, and raises it", () => {
+        fakeCanvas();
         const { moduleStatusService, shrubService, stop, tips } = growShrub();
         stop();
         moduleStatusService.setLoaded("red");
+        const changed = vi.fn();
+        shrubService.onChanged(changed);
 
         shrubService.draw(document.createElement("canvas"), tips);
-        run(3);
 
         expect(readArrived(shrubService)).toEqual(["red"]);
+        expect(changed).toHaveBeenCalledTimes(1);
     });
 
-    it("raises every branch as a module loads, and again as its branch reaches its tip", () => {
+    it("raises every branch once as a module loads, its name showing", () => {
         const { run } = fakeCanvas();
         const { moduleStatusService, shrubService } = growShrub();
         const changed = vi.fn();
@@ -116,7 +115,7 @@ describe("ShrubService", () => {
 
         const blue = { category: "events", hasArrived: false, isLit: false, name: "blue", status: "loading" };
         const red = { category: "interface", isLit: false, name: "red", status: "loaded" };
-        expect(changed.mock.calls).toEqual([[[{ ...red, hasArrived: false }, blue]], [[{ ...red, hasArrived: true }, blue]]]);
+        expect(changed.mock.calls).toEqual([[[{ ...red, hasArrived: true }, blue]]]);
     });
 
     it("lights the branch pointed at, one at a time, raising every branch", () => {
@@ -169,22 +168,16 @@ describe("ShrubService", () => {
         expect(blue).toBeLessThan(480);
     });
 
-    it("draws each branch in its element's colour, read again when the system's theme changes", () => {
-        const listeners: Array<() => void> = [];
-        vi.stubGlobal("matchMedia", (query: string) => ({ ...fakeMediaQueryList(query, false), addEventListener: (_: string, listener: () => void) => listeners.push(listener) }));
+    it("draws each branch in its element's colour", () => {
         const { run, strokes } = fakeCanvas();
-        const { moduleStatusService, tips } = growShrub();
+        const { moduleStatusService } = growShrub();
+
         moduleStatusService.setLoaded("red");
+        moduleStatusService.setLoaded("blue");
         run(3);
+
         expect(strokes).toContain(toComputed("red"));
-
-        tips[0].style.color = "green";
-        listeners.forEach(listener => listener());
-        strokes.clear();
-        run(1);
-
-        expect(strokes).toContain(toComputed("green"));
-        expect(strokes).not.toContain(toComputed("red"));
+        expect(strokes).toContain(toComputed("blue"));
     });
 
     it("draws no more once it is stopped", () => {

@@ -8,9 +8,8 @@
 }
 
 .module-content__description {
-    font-family: v.$font-display;
-    font-size: 25px;
-    line-height: 1.25;
+    font-size: 17px;
+    line-height: 1.5;
     margin: 0;
 }
 
@@ -46,6 +45,12 @@
     // a wide demo scrolls in its frame, not the page
     overflow: auto;
     padding: 26px;
+}
+
+// in the demo's frame, in place of one that threw
+.module-content__failed {
+    color: var(--ui-error);
+    margin: 0;
 }
 
 @keyframes module-content-show {

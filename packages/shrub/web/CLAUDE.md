@@ -14,8 +14,8 @@ bootstrapper to that list, with its category (`ISiteModuleBootstrapper`).
 
 **Six trial modules stand in until the first real one**, to watch the site load with, at least one to a category: five
 arrive, from half a second (`early`) to six seconds (`slow`), and `broken` fails after three. Each that arrives
-registers a page that says so, with a sample and a demo. They do nothing else, and `trials.ts` and `trial-demo.tsx` go
-when they do.
+registers a page that says so, with a sample and a demo, which has a button to break it.
+They do nothing else, and `trials.ts` and `trial-demo.tsx` go when they do.
 
 **The fonts' stylesheet is for print until it arrives**, then for every medium (`onload`), so the page draws without
 waiting for the font server. A stylesheet for the screen keeps the page blank until it answers.

@@ -1,39 +1,25 @@
-@use "sass:list";
+// the site's colours, as custom properties: a component reads var(--ui-...) for every colour it draws in. the site is
+// dark, whatever the system's theme
 
-// everything that differs between light and dark lives here: the site's colours as custom properties, set once for
-// each theme. a component reads var(--ui-...) and carries no theme's selector of its own
-
-// each name's colour, (light, dark)
 $colors: (
-    "background": (#EFEEE9, #232427),
-    "dev-tools": (#96355A, #F59AB0),
-    "error": (#B02A0C, #FF8466),
-    "events": (#7C5210, #F0BE6A),
-    "fill": (#E3E2DB, #2E3034),
-    "ink": (#27282B, #E8E8E5),
-    "interface": (#2B4DA3, #8FB0FF),
-    "line": (rgba(39, 40, 43, 0.2), rgba(232, 232, 229, 0.17)),
-    "muted": (#5A5B5F, #B1B2B0),
-    "routing": (#17605D, #6FD0C4),
-    "startup": (#5A41A5, #B9A0FF)
+    "background": #232427,
+    "dev-tools": #F59AB0,
+    "error": #FF8466,
+    "events": #F0BE6A,
+    "fill": #2E3034,
+    "ink": #E8E8E5,
+    "interface": #8FB0FF,
+    "line": rgba(232, 232, 229, 0.17),
+    "muted": #B1B2B0,
+    "routing": #6FD0C4,
+    "startup": #B9A0FF
 );
 
-// every colour, from the pair's light (1) or dark (2) side
-@mixin colors($index) {
-    @each $name, $pair in $colors {
-        --ui-#{$name}: #{list.nth($pair, $index)};
-    }
-}
-
 :root {
-    color-scheme: light;
-    @include colors(1);
-}
+    // the browser's own parts, as its scrollbars, are dark too
+    color-scheme: dark;
 
-// the page follows the system's theme
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-        @include colors(2);
+    @each $name, $color in $colors {
+        --ui-#{$name}: #{$color};
     }
 }

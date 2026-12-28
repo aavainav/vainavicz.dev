@@ -1,6 +1,6 @@
 {
     "name": "@shrub-app/ui",
-    "description": "The shrub site's look, in SCSS: its fonts, the light and dark themes, and the styles of every component.",
+    "description": "The shrub site's look, in SCSS: its fonts, its colours, and the styles of every component.",
     "version": "1.0.0",
     "private": true
 }

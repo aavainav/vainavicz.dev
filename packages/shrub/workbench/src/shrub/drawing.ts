@@ -86,7 +86,7 @@ function createSky(width: number, height: number): ISkyStar[] {
     });
 }
 
-/** Draws the shrub on a canvas: a line for each module, which grows from star to star while the module loads, and reaches its tip, where a ring closes round it, once the module is here. It draws a frame when it is told how much time has passed, and keeps no time of its own. */
+/** Draws the shrub on a canvas: a line for each module, which grows from star to star while the module loads, and sweeps in to its tip, where a star appears and a ring closes round it, once the module is here. It draws a frame when it is told how much time has passed, and keeps no time of its own. */
 export class ShrubDrawing {
     private branches: ReadonlyArray<IBranchGrowth>;
     private colors: IShrubColors = { branches: [], ink: "" };
@@ -113,8 +113,8 @@ export class ShrubDrawing {
         this.shared = this.layout.branches.map((_, index) => Math.max(0, ...forks.filter(pass => pass.branch === index).map(pass => pass.fraction)));
     }
 
-    /** Which branches have reached their tips, from left to right. */
-    get arrived(): ReadonlyArray<boolean> { return this.branches.map(branch => branch.age !== undefined); }
+    /** Which branches' modules are here, or have failed, from left to right: each is at its tip, or sweeping in to it. */
+    get finished(): ReadonlyArray<boolean> { return this.branches.map(branch => branch.goal === 1); }
 
     /** Draws a frame, some seconds after the last. A still one has nothing that moves but the lines themselves. */
     draw(seconds: number, isStill: boolean): void {

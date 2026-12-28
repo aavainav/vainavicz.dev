@@ -51,9 +51,12 @@ config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)
 ```
 
 Until it has loaded, the page shows its name, its category and where it is, over a skeleton with the shape of the rest
-(`ModuleSkeleton`), so nothing moves as the words come in. Then `ModuleContent` draws them: the description, the sample
-under *Use it*, as written, and the demo. The demo is a component, not an import of one, as it came in the module's own
-chunk; it is drawn inside the site's services, so it can use them, and starts afresh on each module's page.
+(`ModuleSkeleton`), so nothing moves as the words come in. Then `ModuleContent` draws them: the description, the
+sample under *Use it*, as written, and the demo. The demo is a component, not an import of one, as it came in the
+module's own chunk; it is drawn inside the site's services, so it can use them, and starts afresh on each module's
+page. One that throws as it draws is replaced, in its frame alone, by words that say so (`ErrorBoundary`); without
+that React Router would put its own error screen in place of the whole site. An error thrown in a demo's event
+handler, or in a promise, stops nothing being drawn, so it only reaches the console.
 
 **The front page lists the modules by category**, in `categories`' order, leaving out a category with none. A module's
 category is on its bootstrapper, not in the module, as the page shows it before the module has arrived; the loader keeps
@@ -61,16 +64,18 @@ it with the module's status. A new category needs its entry in `categories`, its
 colours in `@shrub-app/ui` (`_theme.scss`, and its name in `_variables.scss`).
 
 **The shrub has a branch for each module**, by category from left to right. `ShrubService` grows it: it draws each frame
-on the canvas `Shrub` gives it, tells the drawing as each module loads, and raises `onChanged` as each branch reaches
-its tip. A branch creeps on while its module loads but stops short of the tip, as an import says nothing of how far it
-has got; it grows to the tip whether the module loads or fails. Then the module's name shows over it, a link to the
-module's page.
+on the canvas `Shrub` gives it, and tells the drawing as each module loads. An import says nothing of how far it has
+got, so a branch creeps on while its module loads, most of the way within a few seconds, and stops short of the tip:
+the line says loading, and the star at its tip says done. As the module loads, or fails, its name shows over the tip, a
+link to its page, with the word in the list, and the line sweeps the rest of the way in (`sweepTime`, 0.15 s at the
+most), where the star appears.
 
 - `src/shrub/` is the drawing itself, and knows nothing of modules, services or the page: `layout.ts` (where the
   branches run, the same for the same number of modules), `route.ts` (one branch's line), `growth.ts` (how a branch
   moves on with time), `random.ts` and `drawing.ts` (`ShrubDrawing`, which puts them on a canvas). It is the
   TypeScript conversion of a loader made for this site, `shrub-links.js`, keeping its `branching` design alone; the
-  numbers in it are the design, so changing one changes the shrub's shape.
+  numbers in it are the design, so changing one changes the shrub's shape. How a branch ends is the site's own: the
+  loader's grew on to its tip after the module had finished, by up to a second.
 - The names are real links laid over the canvas, so they work with a keyboard and a screen reader. The service places
   each at its tip; a canvas can't read custom properties, so it takes its colours from the elements: the ink from the
   canvas's own, and each branch's from its link's.
@@ -106,12 +111,13 @@ branches, the one lit with `isLit`.
 - `module-page.test.ts`: a module's page opened from its row, its star or its address, before the module has arrived,
   and closed; its skeleton, then its description; a demo started afresh on each page; its branch lit and its star
   marked while it is open; the focus; and an address with nothing at it.
-- `module-content.test.ts`: a module's description, its code as written and its demo; and no part for what it lacks.
+- `module-content.test.ts`: a module's description, its code as written and its demo; a demo that throws, said so in
+  its place alone; and no part for what the module lacks.
 - `navigation-service.test.ts`: where the site starts; each address raised as its page opens; the module on a module's
   page alone; and a page a link opened told from one gone back to.
-- `shrub-service.test.ts`: a branch brought to its tip once its module loads, or fails, and no other; what is raised;
-  the elements laid over the tips, and their colours read again when the theme changes; and no frame once stopped.
-- `shrub.test.ts`: each name shown once its branch reaches its tip, one that didn't load said so, and the links.
+- `shrub-service.test.ts`: a branch's name shown as its module loads, or fails, and no other; what is raised;
+  the elements laid over the tips, and the branches drawn in their colours; and no frame once stopped.
+- `shrub.test.ts`: each name shown as its module loads, one that didn't load said so, and the links.
 - `details.test.ts`: the panel telling of the site, then of the module pointed at, one that hasn't loaded too.
 - `layout.test.ts` and `growth.test.ts`: the shrub's shape, for one module to twelve, and how a branch grows.
 - `start-site.ts` starts the site for a test as `main.tsx` does, each module arriving when the test says.

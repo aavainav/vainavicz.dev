@@ -31,29 +31,28 @@ function drawShrub(): IDrawnShrub {
     return { moduleStatusService, shrubService };
 }
 
-/** The names showing: those of the branches that have reached their tips. */
+/** The names showing: those of the modules that are here, or have failed. */
 function readNames(): (string | null)[] {
     return [...document.querySelectorAll(".shrub__link--arrived")].map(link => link.textContent);
 }
 
 describe("Shrub", () => {
-    it("shows a module's name once its branch reaches its tip, and not as soon as it loads", () => {
+    it("shows a module's name as soon as it loads, and not before", () => {
         const { run } = fakeCanvas();
         const { moduleStatusService } = drawShrub();
 
-        act(() => moduleStatusService.setLoaded("second"));
+        run(30);
         expect(readNames()).toEqual([]);
 
-        run(3);
+        act(() => moduleStatusService.setLoaded("second"));
         expect(readNames()).toEqual(["second"]);
     });
 
     it("says which module didn't load", () => {
-        const { run } = fakeCanvas();
+        fakeCanvas();
         const { moduleStatusService } = drawShrub();
 
         act(() => moduleStatusService.setFailed("first", "import", new Error("offline")));
-        run(3);
 
         expect(readNames()).toEqual(["first didn't load"]);
     });

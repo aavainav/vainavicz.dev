@@ -18,15 +18,22 @@ describe("toNext", () => {
 
         expect(soon.grown).toBeGreaterThan(0);
         expect(late.grown).toBeGreaterThan(soon.grown);
-        expect(late.grown).toBeLessThanOrEqual(0.85);
+        expect(late.grown).toBeLessThanOrEqual(0.92);
         expect(late.age).toBeUndefined();
     });
 
-    it("grows to the tip soon after the module has finished, and counts from when it got there", () => {
-        const arrived = toLater(toFinished(toLater(toLoading(seedling), 1)), 3);
+    it("sweeps in to its tip as the module finishes, however little it had grown, and has its star only then", () => {
+        const sweeping = toLater(toFinished(seedling), 0.06);
+        expect(sweeping.grown).toBeLessThan(1);
+        expect(sweeping.age).toBeUndefined();
 
+        const arrived = toLater(sweeping, 0.1);
         expect(arrived.grown).toBe(1);
-        expect(arrived.age).toBeGreaterThan(0);
+        expect(arrived.age).toBeDefined();
+    });
+
+    it("is most of the way to its tip within a few seconds of loading", () => {
+        expect(toLater(toLoading(seedling), 3).grown).toBeGreaterThan(0.75);
     });
 
     it("stays at the tip if its module is said to be loading again", () => {

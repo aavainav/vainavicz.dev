@@ -10,7 +10,7 @@ export const IShrubService = createService<IShrubService>("workbench-shrub-servi
 
 /** Defines the service growing the shrub, the site's drawing: a branch for each module. */
 export interface IShrubService {
-    /** Raised with every branch each time one reaches its tip or is lit, or its module arrives, loads or fails. */
+    /** Raised with every branch each time one is lit, or its module arrives, loads or fails, and as the shrub is first drawn. */
     readonly onChanged: IEvent<IShrubBranch[]>;
 
     /** Grows the shrub on the canvas given, frame by frame, until the function it answers is called. `tips` are the elements laid over the branches' tips, one for each and in their order; a branch is drawn in its element's colour. */
@@ -23,7 +23,7 @@ export interface IShrubService {
 
 /** Defines a branch of the shrub: a module, and how its branch is. */
 export interface IShrubBranch extends ISiteModule {
-    /** Whether the branch has reached its tip, a little after its module loads or fails. */
+    /** Whether its name shows at its tip: from the moment its module loads or fails, once the shrub is drawn. */
     readonly hasArrived: boolean;
     /** Whether it is the one lit: its module is pointed at, by its star or its row; or, while none is, has its page open. */
     readonly isLit: boolean;
@@ -59,22 +59,16 @@ export class ShrubService implements IShrubService {
             return () => undefined;
         }
 
-        const dark = matchMedia("(prefers-color-scheme: dark)");
         const still = matchMedia("(prefers-reduced-motion: reduce)");
         const drawing = new ShrubDrawing(context, tips.length);
         // a canvas can't read the theme's custom properties, so it takes the colours the page gave the elements
-        const paint = (): void => drawing.setColors({ branches: tips.map(tip => getComputedStyle(tip).color), ink: getComputedStyle(canvas).color });
+        drawing.setColors({ branches: tips.map(tip => getComputedStyle(tip).color), ink: getComputedStyle(canvas).color });
 
         let last = performance.now();
         let frame = 0;
         const drawFrame = (now: number): void => {
-            const before = drawing.arrived;
             drawing.draw(Math.max(0, Math.min(longestFrame, (now - last) / 1000)), still.matches);
             last = now;
-            if (drawing.arrived.some((hasArrived, index) => hasArrived !== before[index])) {
-                void this.changed.emit(this.getBranches());
-            }
-
             frame = requestAnimationFrame(drawFrame);
         };
 
@@ -90,13 +84,12 @@ export class ShrubService implements IShrubService {
         this.drawing = drawing;
         this.grow();
         this.light();
-        paint();
-        dark.addEventListener("change", paint);
         observer.observe(canvas);
         frame = requestAnimationFrame(drawFrame);
+        // the name of a module that finished before the shrub was drawn shows from now
+        void this.changed.emit(this.getBranches());
         return () => {
             cancelAnimationFrame(frame);
-            dark.removeEventListener("change", paint);
             observer.disconnect();
         };
     }
@@ -105,7 +98,7 @@ export class ShrubService implements IShrubService {
         const modules = this.moduleService.getModules();
         const lit = this.pointedAt ?? this.navigationService.module;
         const sorted = categories.flatMap(category => modules.filter(module => module.category === category.id));
-        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.arrived[index] ?? false, isLit: module.name === lit }));
+        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.finished[index] ?? false, isLit: module.name === lit }));
     }
 
     pointAt(name: string | undefined): void {
@@ -114,7 +107,7 @@ export class ShrubService implements IShrubService {
         void this.changed.emit(this.getBranches());
     }
 
-    /** Tells the drawing where every module is; one that fails grows to its tip too, so there is a star to say so. */
+    /** Tells the drawing where every module is; one that fails goes to its tip too, so there is a star to say so. */
     private grow(): void {
         this.getBranches().forEach(({ status }, index) => status === "loading" ? this.drawing?.start(index) : this.drawing?.finish(index));
     }
