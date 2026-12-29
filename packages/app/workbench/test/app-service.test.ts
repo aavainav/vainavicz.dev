@@ -9,14 +9,14 @@ describe("AppService", () => {
         appService.registerApp({ id: "first", title: "First" });
         appService.registerApp({ id: "second", title: "Second" });
 
-        expect(appService.getApps()).toEqual([{ id: "first", title: "First" }, { id: "second", title: "Second" }]);
+        expect(appService.apps.value).toEqual([{ id: "first", title: "First" }, { id: "second", title: "Second" }]);
     });
 
     it("raises every app as one registers", () => {
         const appService = new AppService();
         appService.registerApp({ id: "first", title: "First" });
         const changed = vi.fn();
-        appService.onChanged(changed);
+        appService.apps.onChanged(changed);
 
         appService.registerApp({ id: "second", title: "Second" });
 

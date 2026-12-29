@@ -42,12 +42,12 @@ function growShrub(): IGrownShrub {
 
 /** The branches whose names show at their tips, by name. */
 function readArrived(shrubService: ShrubService): string[] {
-    return shrubService.getBranches().filter(branch => branch.hasArrived).map(branch => branch.name);
+    return shrubService.branches.value.filter(branch => branch.hasArrived).map(branch => branch.name);
 }
 
 /** The branches lit, by name: one at most. */
 function readLit(shrubService: ShrubService): string[] {
-    return shrubService.getBranches().filter(branch => branch.isLit).map(branch => branch.name);
+    return shrubService.branches.value.filter(branch => branch.isLit).map(branch => branch.name);
 }
 
 /** The colour the browser answers for one a style names. */
@@ -64,7 +64,7 @@ describe("ShrubService", () => {
         fakeCanvas();
         const { shrubService } = growShrub();
 
-        expect(shrubService.getBranches()).toEqual([
+        expect(shrubService.branches.value).toEqual([
             { category: "interface", hasArrived: false, isLit: false, name: "red", status: "loading" },
             { category: "events", hasArrived: false, isLit: false, name: "blue", status: "loading" }
         ]);
@@ -96,7 +96,7 @@ describe("ShrubService", () => {
         stop();
         moduleStatusService.setLoaded("red");
         const changed = vi.fn();
-        shrubService.onChanged(changed);
+        shrubService.branches.onChanged(changed);
 
         shrubService.draw(document.createElement("canvas"), tips);
 
@@ -108,7 +108,7 @@ describe("ShrubService", () => {
         const { run } = fakeCanvas();
         const { moduleStatusService, shrubService } = growShrub();
         const changed = vi.fn();
-        shrubService.onChanged(changed);
+        shrubService.branches.onChanged(changed);
 
         moduleStatusService.setLoaded("red");
         run(3);
@@ -122,7 +122,7 @@ describe("ShrubService", () => {
         fakeCanvas();
         const { shrubService } = growShrub();
         const changed = vi.fn();
-        shrubService.onChanged(changed);
+        shrubService.branches.onChanged(changed);
 
         shrubService.pointAt("red");
         shrubService.pointAt("blue");

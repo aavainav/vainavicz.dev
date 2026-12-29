@@ -16,6 +16,7 @@
         "test-watch": "vitest"
     },
     "dependencies": {
+        "@common/event-emitter": "1.0.0",
         "@shrub/core": "0.5.91"
     },
     "devDependencies": {

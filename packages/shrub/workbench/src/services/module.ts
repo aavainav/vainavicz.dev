@@ -1,5 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
-import { IEvent, EventEmitter } from "@common/event-emitter";
+import { IObservableValue, ObservableValue } from "@common/event-emitter";
 import { IModuleStatusService, ModuleStatus } from "@common/module-loader";
 
 import { IModulePage } from "../models/module-page";
@@ -8,11 +8,9 @@ export const IModuleService = createService<IModuleService>("workbench-module-se
 
 /** Defines the service holding the site's modules. */
 export interface IModuleService {
-    /** Raised with every module each time one arrives, loads or fails, or registers its page. */
-    readonly onChanged: IEvent<ISiteModule[]>;
+    /** Every module main.tsx lists, in its order, whether it has arrived or not; changes each time one arrives, loads or fails, or registers its page. */
+    readonly modules: IObservableValue<ReadonlyArray<ISiteModule>>;
 
-    /** Gets every module main.tsx lists, in its order, whether it has arrived or not. */
-    getModules: () => ISiteModule[];
     /** Registers what the page of the module named shows, in place of any it had. */
     registerPage: (name: string, page: IModulePage) => void;
 }
@@ -29,27 +27,29 @@ export interface ISiteModule {
     readonly status: ModuleStatus;
 }
 
-/** Holds the site's modules, read from the loader's record of the ones main.tsx lists, each with the page it registers, and raises them all as any one changes. */
+/** Holds the site's modules, read from the loader's record of the ones main.tsx lists, each with the page it registers. */
 @Singleton
 export class ModuleService implements IModuleService {
-    private readonly changed = new EventEmitter<ISiteModule[]>("modules-changed");
+    private readonly listed: ObservableValue<ReadonlyArray<ISiteModule>>;
     /** What each module's page shows, by the module's name. */
     private pages: ReadonlyMap<string, IModulePage> = new Map();
 
     constructor(
         @IModuleStatusService private readonly moduleStatusService: IModuleStatusService) {
-        this.moduleStatusService.onChanged(() => this.changed.emit(this.getModules()));
+        this.listed = new ObservableValue("modules-changed", this.readModules());
+        this.moduleStatusService.onChanged(() => this.listed.set(this.readModules()));
     }
 
-    get onChanged(): IEvent<ISiteModule[]> { return this.changed.event; }
-
-    getModules(): ISiteModule[] {
-        const listed = this.moduleStatusService.entries.filter(entry => entry.isListed);
-        return listed.map(({ category, name, status }) => ({ category, name, page: this.pages.get(name), status }));
-    }
+    get modules(): IObservableValue<ReadonlyArray<ISiteModule>> { return this.listed; }
 
     registerPage(name: string, page: IModulePage): void {
         this.pages = new Map([...this.pages, [name, page]]);
-        void this.changed.emit(this.getModules());
+        this.listed.set(this.readModules());
+    }
+
+    /** Every module main.tsx lists, from the loader's record, with the page it has registered. */
+    private readModules(): ReadonlyArray<ISiteModule> {
+        const listed = this.moduleStatusService.entries.filter(entry => entry.isListed);
+        return listed.map(({ category, name, status }) => ({ category, name, page: this.pages.get(name), status }));
     }
 }

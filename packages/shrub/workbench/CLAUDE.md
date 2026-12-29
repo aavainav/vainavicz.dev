@@ -23,7 +23,7 @@ shell, but the `@common` packages under both.
 | `WorkbenchModule` | `name: "workbench"`. Registers `IModuleService`, `INavigationService`, `IShrubService` and the site's routes, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerPage(name, page)`, called in its `configure`, gives its page what it shows. |
 | `IModulePage` | What a module gives its page: its `description`, and, if it has them, a `sample` of the code an app uses it with and a `demo`, a component. |
-| `IModuleService` / `ModuleService` | Holds the site's modules: `getModules()` answers every one `main.tsx` lists, in its order, and `onChanged` is raised with all of them each time one arrives, loads or fails, or registers its page. |
+| `IModuleService` / `ModuleService` | Holds the site's modules: `modules`, an `IObservableValue`, is every one `main.tsx` lists, in its order, and changes each time one arrives, loads or fails, or registers its page. |
 | `Category` / `ICategory` / `categories` | What kind of module one is (`"interface"`, `"routing"`, `"startup"`, `"events"`, `"dev-tools"`); and every category, with its name and description, in the order the front page lists them. |
 | `ISiteModule` | A module on the site: its `name`, its `category`, its `status` (`"failed" \| "loaded" \| "loading"`), and its `page`, once it has registered it. |
 
@@ -91,8 +91,8 @@ most), where the star appears.
 **The panel under the shrub tells of the module pointed at** (`Details`): where it is, and its category; and of the
 site as a whole while none is. A module is pointed at by its star, with the pointer or the keyboard, or by its row in
 the list; either way `IShrubService.pointAt` lights its branch and dims the rest. While a module's page is open its
-branch stays lit (`ShrubService` follows `INavigationService`), but while another is pointed at. `onChanged` raises the
-branches, the one lit with `isLit`.
+branch stays lit (`ShrubService` follows `INavigationService`), but while another is pointed at.
+`IShrubService.branches`, an `IObservableValue`, has the one lit marked `isLit`.
 
 ## Element ids
 
@@ -130,4 +130,3 @@ classes `@shrub-app/ui` defines.
 - `start-site.ts` starts the site for a test as `main.tsx` does, each module arriving when the test says.
 - `create-router.ts` is a real router with the site's addresses, for a test of a service alone.
 - `fake-canvas.ts` is the canvas they draw on, as jsdom has none: its frames run when a test says.
-- `use-modules.test.ts`: a module that loads between the first draw and listening caught up with.

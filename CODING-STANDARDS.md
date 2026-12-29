@@ -183,8 +183,11 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - **No state at module scope.** Anything that holds or gathers values over time belongs in a service. A constant or a
   pure helper function is fine as a bare declaration.
 - **Objects are not mutated.** A change builds a new one: `this.listed = [...this.listed, name];`.
-- **Broadcasts go through `@common/event-emitter`**, never React context. Keep a private `EventEmitter` and expose it
-  through an `on…` getter.
+- **What a service tells the rest of the site goes through `@common/event-emitter`**, never React context:
+  - a value that changes, which a component shows, is a private `ObservableValue`, exposed through a getter as an
+    `IObservableValue`. It changes only when `set` to another value, so a list is typed
+    `IObservableValue<ReadonlyArray<…>>`: the compiler then refuses a `push` or a `sort` on the one it holds.
+  - something that happens, with no value to show, is a private `EventEmitter`, exposed through an `on…` getter.
 - **A generic lookup names its type arguments**, even where TypeScript would infer them, so the type shows at the
   call: `useService<IFooService>(IFooService)`, `services.get<IFooService>(IFooService)`,
   `config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)`.
@@ -215,17 +218,14 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   `export const Name = ({ ... }: INameProps): React.JSX.Element => { ... };`.
 - In the body: services first (`useService`), then state, refs and derived values, then effects, then the JSX.
 - A component gets its services through `useService` and never constructs one.
-- A subscription is made in an effect and removed in its cleanup. Read the current value again right after
-  subscribing, so nothing raised in between is missed:
+- A component follows a service's value with `useObservableValue`, never an effect and state of its own:
 
   ```tsx
-  useEffect(() => {
-      const listener = statusService.onChanged(setEntries);
-      setEntries(statusService.entries);
-      return () => listener.remove();
-  }, [statusService]);
+  const statusService = useService<IStatusService>(IStatusService);
+  const entries = useObservableValue(statusService.entries);
   ```
 
+- A subscription to an event is made in an effect and removed in its cleanup.
 - A helper that turns data into what is shown is a plain function above the component, named `to…`:
   `toTally(tally)`, `toTime(at)`.
 - Every `<button>` has a `type`. Use ARIA where a control's state or purpose isn't in its text: `aria-expanded`,

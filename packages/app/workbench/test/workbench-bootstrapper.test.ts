@@ -23,6 +23,12 @@ describe("WorkbenchBootstrapper", () => {
         expect([...document.querySelector("#workbench")!.children].map(element => element.id)).toEqual(["workbench-header", "workbench-main", "workbench-footer"]);
     });
 
+    it("draws the headline as the page's title", async () => {
+        await startSite("/");
+
+        expect([...document.querySelectorAll("h1")].map(element => element.textContent)).toEqual(["I build apps from small modular code"]);
+    });
+
     it("draws the shell at any address", async () => {
         await startSite("/some/page");
 

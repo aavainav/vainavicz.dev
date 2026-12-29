@@ -1,22 +1,23 @@
 import React, { useEffect, useRef } from "react";
 import { useParams, Link } from "react-router";
-import { useService } from "@common/react";
+import { useObservableValue, useService } from "@common/react";
 
 import { categories } from "../models/category";
 import { statusNames } from "../models/status";
+import { IModuleService } from "../services/module";
 import { INavigationService } from "../services/navigation";
 import { ModuleContent } from "./module-content";
 import { ModuleFailure } from "./module-failure";
 import { ModuleMark } from "./module-mark";
 import { ModuleSkeleton } from "./module-skeleton";
 import { NotFound } from "./not-found";
-import { useModules } from "./use-modules";
 
 /** A module's page, beside the shrub: its name, its category and where it is, over what the module gives it to show, the shape of that while the module loads, or a way to try again if it didn't. */
 export const ModulePage = (): React.JSX.Element => {
+    const moduleService = useService<IModuleService>(IModuleService);
     const navigationService = useService<INavigationService>(INavigationService);
     const { name } = useParams();
-    const module = useModules().find(each => each.name === name);
+    const module = useObservableValue(moduleService.modules).find(each => each.name === name);
     const category = categories.find(each => each.id === module?.category);
     const title = useRef<HTMLHeadingElement>(null);
 

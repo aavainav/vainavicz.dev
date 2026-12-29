@@ -1,17 +1,23 @@
 import React from "react";
 import { Link } from "react-router";
 
+import { AppList } from "./app-list";
+import { Headline } from "./headline";
+
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";
 
-/** The shell: a header, the main area the site's pages will draw in, and a footer. Nothing in it waits for a module. */
+/** The shell: a header, the main area, with the list of apps and the headline, and a footer. Nothing in it waits for a module: an app joins the list as it registers. */
 export const Workbench = (): React.JSX.Element => (
     <div id="workbench" className="workbench">
         <header id="workbench-header" className="workbench__header">
             <Link id="workbench-header__brand" className="workbench__brand" to="/">vainavicz.dev</Link>
             <a id="workbench-header__github" className="workbench__github" href={github} rel="noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
         </header>
-        <main id="workbench-main" className="workbench__main" />
+        <main id="workbench-main" className="workbench__main">
+            <AppList />
+            <Headline />
+        </main>
         <footer id="workbench-footer" className="workbench__footer">
             <span>@shrub/core by Jeremy Vainavicz</span>
             <span>© {new Date().getFullYear()} Adam</span>

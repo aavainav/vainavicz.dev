@@ -2,9 +2,10 @@
 
 The shrub module that bootstraps a React app: `ReactModule` renders one component tree into `#root`, and
 `ServicesContext`/`useServices`/`useService` are the bridge between shrub's DI container (`IServiceCollection`) and
-the React tree — every `useService(IThing)` call in the site goes through this. One file.
+the React tree — every `useService(IThing)` call in the site goes through this. It is one file,
+`src/index.ts`, but for `useObservableValue` (`src/use-observable-value.ts`).
 
-Module dependencies: none. Package dependencies: `@shrub/core`.
+Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shrub/core`.
 
 ## Exports
 
@@ -16,6 +17,7 @@ Module dependencies: none. Package dependencies: `@shrub/core`.
 | `ServicesContext` | `createContext<IServiceCollection \| undefined>(undefined)`. Nothing in this package renders its `.Provider` — see below. |
 | `useServices()` | Reads the `IServiceCollection` off `ServicesContext`, throwing if there is no provider above. |
 | `useService<T>(service)` | `useServices().get<T>(service)` — the one hook almost everything actually uses. |
+| `useObservableValue(observable)` | Answers the value an `IObservableValue` (`@common/event-emitter`) holds, and renders again each time it changes. How a component follows what a service holds: `useObservableValue(appService.apps)`. |
 
 ## How it works
 
@@ -41,5 +43,6 @@ component's test mounts it inside `<ServicesContext.Provider value={services}>`.
 
 `yarn test` runs under `jsdom` (it creates a real `react-dom` root), on `pool: "vmThreads"`. `react-module.test.ts`
 drives `ReactModule` directly, through a hand-built initializer, `@common/testing`'s `fakeConfigurator` and a real
-`ServiceMap`, and `use-service.test.ts` calls the hooks through its `renderHook`. The config runs `@common/testing`'s
-setup file, which tells React it is under test and takes down what a test mounted, so neither file does either itself.
+`ServiceMap`, and `use-service.test.ts` and `use-observable-value.test.ts` call the hooks through its `renderHook`. The
+config runs `@common/testing`'s setup file, which tells React it is under test and takes down what a test mounted, so no
+file does either itself.

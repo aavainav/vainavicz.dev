@@ -1,15 +1,14 @@
 import React, { useEffect, useRef } from "react";
 import { NavLink } from "react-router";
-import { useService } from "@common/react";
+import { useObservableValue, useService } from "@common/react";
 
 import { toModulePath } from "../models/module-path";
 import { IShrubService } from "../services/shrub";
-import { useBranches } from "./use-branches";
 
 /** The site's drawing: a shrub of stars, with a branch for each module that grows as the module loads. As the module loads the branch sweeps in to its tip, a star, and the module's name shows over it, a link to the module's page. */
 export const Shrub = (): React.JSX.Element => {
     const shrubService = useService<IShrubService>(IShrubService);
-    const branches = useBranches();
+    const branches = useObservableValue(shrubService.branches);
     const canvas = useRef<HTMLCanvasElement>(null);
     const links = useRef<HTMLElement>(null);
 

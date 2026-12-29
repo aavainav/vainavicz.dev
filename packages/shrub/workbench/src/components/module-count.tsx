@@ -1,12 +1,12 @@
 import React from "react";
 import { ModuleStatus } from "@common/module-loader";
+import { useObservableValue, useService } from "@common/react";
 
-import { ISiteModule } from "../services/module";
+import { IModuleService, ISiteModule } from "../services/module";
 import { ModuleMark } from "./module-mark";
-import { useModules } from "./use-modules";
 
 /** Where the site as a whole is: loading while any module is, then failed if any did. */
-function toStatus(modules: ISiteModule[]): ModuleStatus {
+function toStatus(modules: ReadonlyArray<ISiteModule>): ModuleStatus {
     if (modules.some(module => module.status === "loading")) {
         return "loading";
     }
@@ -16,7 +16,8 @@ function toStatus(modules: ISiteModule[]): ModuleStatus {
 
 /** The footer's count of the modules as they load, and of any that didn't. */
 export const ModuleCount = (): React.JSX.Element => {
-    const modules = useModules();
+    const moduleService = useService<IModuleService>(IModuleService);
+    const modules = useObservableValue(moduleService.modules);
     const failed = modules.filter(module => module.status === "failed").length;
     const loaded = modules.filter(module => module.status === "loaded").length;
 

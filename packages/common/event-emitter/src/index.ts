@@ -48,6 +48,14 @@ interface IEventProperties<TArgs> {
     split: <T>(splitter: (args: TArgs) => Iterable<T>) => IEvent<T>;
 }
 
+/** Defines a value that can be read at any time, and followed as it changes. */
+export interface IObservableValue<T> {
+    /** Raised with the new value each time it changes. */
+    readonly onChanged: IEvent<T>;
+    /** The value held now. */
+    readonly value: T;
+}
+
 const eventPrototype: IEventProperties<any> = {
     name: "",
 
@@ -293,5 +301,28 @@ export class AggregateEventEmitter<TArgs> extends EventEmitter<TArgs> implements
 
     private isCollecting(): boolean {
         return this.captured !== -1;
+    }
+}
+
+/** Holds a value, and raises it each time another takes its place. Whoever makes one keeps it to itself, as only it may set the value, and hands it out as an `IObservableValue`. */
+export class ObservableValue<T> implements IObservableValue<T> {
+    private readonly changed: EventEmitter<T>;
+    private current: T;
+
+    constructor(name: string, value: T) {
+        this.changed = new EventEmitter<T>(name);
+        this.current = value;
+    }
+
+    get onChanged(): IEvent<T> { return this.changed.event; }
+    get value(): T { return this.current; }
+
+    set(value: T): void {
+        if (Object.is(value, this.current)) {
+            return;
+        }
+
+        this.current = value;
+        void this.changed.emit(value);
     }
 }

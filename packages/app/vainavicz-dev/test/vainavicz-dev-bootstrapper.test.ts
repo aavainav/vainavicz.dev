@@ -11,6 +11,6 @@ describe("VainaviczDevBootstrapper", () => {
 
         const services = await act(() => new ModuleLoader().load({ bootstrappers: [VainaviczDevBootstrapper], modules: [WorkbenchModule] }));
 
-        expect(services.get<IAppService>(IAppService).getApps()).toEqual([{ id: "vainavicz-dev", title: "vainavicz.dev" }]);
+        expect(services.get<IAppService>(IAppService).apps.value).toEqual([{ id: "vainavicz-dev", title: "vainavicz.dev" }]);
     });
 });

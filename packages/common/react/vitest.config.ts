@@ -3,8 +3,11 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     resolve: {
-        // the shared test support runs from its source, so it needs no build first
-        alias: { "@common/testing": fileURLToPath(new URL("../testing/src/index.ts", import.meta.url)) }
+        // the packages the tests reach run from their source, so they need no build first
+        alias: {
+            "@common/event-emitter": fileURLToPath(new URL("../event-emitter/src/index.ts", import.meta.url)),
+            "@common/testing": fileURLToPath(new URL("../testing/src/index.ts", import.meta.url))
+        }
     },
     test: {
         name: "@common/react",

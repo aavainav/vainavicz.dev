@@ -17,6 +17,8 @@ Module dependencies: none. Package dependencies: none.
 | `IEventEmitterOptions` | `onFirstListenerAdd` / `onLastListenerRemove`, passed to `new EventEmitter(...)` — hooks for lazily wiring up (and tearing down) a source only while someone is actually listening. `.debounce` is built on this. |
 | `EventCallback<TArgs>` | `(args: TArgs) => void \| Promise<void> \| any` — the callback shape. |
 | `AggregateEventEmitter<TArgs>` | An `EventEmitter` that wraps one or more other events and re-emits once per `collectEvents(action)`, carrying whatever `action` caused them to fire, merged into a single result. |
+| `ObservableValue<T>` | `new ObservableValue(name, value)`: a value and the event raised as it changes, in one. `.value` reads it, `.set(value)` replaces it, and `.onChanged` is raised with the new one. |
+| `IObservableValue<T>` | The read-only side of it, `value` and `onChanged`, which a service exposes in place of a getter and an event of its own. |
 
 ## How it works
 
@@ -44,6 +46,9 @@ Module dependencies: none. Package dependencies: none.
 
 ## Gotchas
 
+- **An `ObservableValue` changes only through `set`, and only for another value** (`Object.is`). Pushing onto the array
+  it holds, or setting that same array again, raises nothing: set a new one. Hold a list as a
+  `ReadonlyArray`, so the compiler refuses to change it in place.
 - **`AggregateEventEmitter.wrap`'s `initializeResult` is only called for whichever wrapped source fires *first* in
   a given `collectEvents`**, because `captured` (the flag that decides whether to seed the result) is one counter
   shared by every source wrapped on the same aggregate, not one per source. Wrapping two sources with different
@@ -54,7 +59,8 @@ Module dependencies: none. Package dependencies: none.
 
 ## Tests
 
-`yarn test` runs under `node` (nothing here touches the DOM), on `pool: "vmThreads"`. Three files:
+`yarn test` runs under `node` (nothing here touches the DOM), on `pool: "vmThreads"`. Four files:
 `event-emitter.test.ts` covers subscribing, removal, first/last-listener hooks, and emission ordering/error
 behaviour; `event-operators.test.ts` covers `once`, `aggregate`, `debounce`, `filter`, `map`, `split`, `forward`;
-`aggregate-event-emitter.test.ts` covers `AggregateEventEmitter`.
+`aggregate-event-emitter.test.ts` covers `AggregateEventEmitter`; `observable-value.test.ts` covers
+`ObservableValue`.

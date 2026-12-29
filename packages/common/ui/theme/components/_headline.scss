@@ -1,0 +1,44 @@
+@use "../variables" as v;
+
+// the front page's title, over the bottom left of the main area
+
+.headline {
+    bottom: 20px;
+    left: 32px;
+    position: absolute;
+}
+
+.headline__title {
+    font-family: v.$font-display;
+    font-size: 68px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+    margin: 0;
+}
+
+// the title's second line
+.headline__emphasis {
+    display: block;
+}
+
+.headline__text {
+    color: var(--ui-muted);
+    margin: 18px 0 0;
+}
+
+@media (max-width: 760px) {
+    .headline {
+        bottom: 14px;
+        left: 18px;
+        right: 18px;
+    }
+
+    .headline__title {
+        font-size: clamp(38px, 11.8vw, 46px);
+    }
+
+    .headline__text {
+        margin-top: 12px;
+    }
+}

@@ -1,5 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
-import { IEvent, EventEmitter } from "@common/event-emitter";
+import { IObservableValue, ObservableValue } from "@common/event-emitter";
 
 import { categories } from "../models/category";
 import { ShrubDrawing } from "../shrub/drawing";
@@ -10,13 +10,11 @@ export const IShrubService = createService<IShrubService>("workbench-shrub-servi
 
 /** Defines the service growing the shrub, the site's drawing: a branch for each module. */
 export interface IShrubService {
-    /** Raised with every branch each time one is lit, or its module arrives, loads or fails, and as the shrub is first drawn. */
-    readonly onChanged: IEvent<IShrubBranch[]>;
+    /** Every branch, from left to right: the site's modules, by category; changes each time one is lit, or its module arrives, loads or fails, and as the shrub is first drawn. */
+    readonly branches: IObservableValue<ReadonlyArray<IShrubBranch>>;
 
     /** Grows the shrub on the canvas given, frame by frame, until the function it answers is called. `tips` are the elements laid over the branches' tips, one for each and in their order; a branch is drawn in its element's colour. */
     draw: (canvas: HTMLCanvasElement, tips: ReadonlyArray<HTMLElement>) => () => void;
-    /** Gets every branch, from left to right: the site's modules, by category. */
-    getBranches: () => IShrubBranch[];
     /** Lights the branch of the module named and dims the rest, whatever page is open; with none, lights the open page's again. */
     pointAt: (name: string | undefined) => void;
 }
@@ -32,26 +30,27 @@ export interface IShrubBranch extends ISiteModule {
 /** The most time a frame draws, in seconds, so the shrub goes on from where it was after a pause, as in a hidden tab. */
 const longestFrame = 0.05;
 
-/** Grows the shrub as the modules load, on the one canvas it is given, keeps the branch of the module whose page is open lit, and raises every branch as any one changes. */
+/** Grows the shrub as the modules load, on the one canvas it is given, and keeps the branch of the module whose page is open lit. */
 @Singleton
 export class ShrubService implements IShrubService {
-    private readonly changed = new EventEmitter<IShrubBranch[]>("shrub-changed");
     private drawing?: ShrubDrawing;
+    private readonly grown: ObservableValue<ReadonlyArray<IShrubBranch>>;
     /** The name of the module pointed at. */
     private pointedAt?: string;
 
     constructor(
         @IModuleService private readonly moduleService: IModuleService,
         @INavigationService private readonly navigationService: INavigationService) {
-        this.moduleService.onChanged(() => {
+        this.grown = new ObservableValue("shrub-changed", this.readBranches());
+        this.moduleService.modules.onChanged(() => {
             this.grow();
-            void this.changed.emit(this.getBranches());
+            this.grown.set(this.readBranches());
         });
         // a row followed is gone from the page before the pointer leaves it, so a page opening leaves nothing pointed at
         this.navigationService.onNavigated(() => this.pointAt(undefined));
     }
 
-    get onChanged(): IEvent<IShrubBranch[]> { return this.changed.event; }
+    get branches(): IObservableValue<ReadonlyArray<IShrubBranch>> { return this.grown; }
 
     draw(canvas: HTMLCanvasElement, tips: ReadonlyArray<HTMLElement>): () => void {
         const context = canvas.getContext("2d");
@@ -87,34 +86,35 @@ export class ShrubService implements IShrubService {
         observer.observe(canvas);
         frame = requestAnimationFrame(drawFrame);
         // the name of a module that finished before the shrub was drawn shows from now
-        void this.changed.emit(this.getBranches());
+        this.grown.set(this.readBranches());
         return () => {
             cancelAnimationFrame(frame);
             observer.disconnect();
         };
     }
 
-    getBranches(): IShrubBranch[] {
-        const modules = this.moduleService.getModules();
-        const lit = this.pointedAt ?? this.navigationService.module;
-        const sorted = categories.flatMap(category => modules.filter(module => module.category === category.id));
-        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.finished[index] ?? false, isLit: module.name === lit }));
-    }
-
     pointAt(name: string | undefined): void {
         this.pointedAt = name;
         this.light();
-        void this.changed.emit(this.getBranches());
+        this.grown.set(this.readBranches());
     }
 
     /** Tells the drawing where every module is; one that fails goes to its tip too, so there is a star to say so. */
     private grow(): void {
-        this.getBranches().forEach(({ status }, index) => status === "loading" ? this.drawing?.start(index) : this.drawing?.finish(index));
+        this.readBranches().forEach(({ status }, index) => status === "loading" ? this.drawing?.start(index) : this.drawing?.finish(index));
     }
 
     /** Tells the drawing which branch is lit. */
     private light(): void {
-        const index = this.getBranches().findIndex(branch => branch.isLit);
+        const index = this.readBranches().findIndex(branch => branch.isLit);
         this.drawing?.pointAt(index < 0 ? undefined : index);
+    }
+
+    /** Every branch, as its module, the page open and the drawing are now. */
+    private readBranches(): ReadonlyArray<IShrubBranch> {
+        const modules = this.moduleService.modules.value;
+        const lit = this.pointedAt ?? this.navigationService.module;
+        const sorted = categories.flatMap(category => modules.filter(module => module.category === category.id));
+        return sorted.map((module, index) => ({ ...module, hasArrived: this.drawing?.finished[index] ?? false, isLit: module.name === lit }));
     }
 }

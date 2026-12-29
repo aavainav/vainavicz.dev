@@ -62,8 +62,12 @@ a {
     line-height: 1;
 }
 
+// what lies over the main area, the list of apps and the headline, is placed from its corners, so it takes a height of
+// its own to hold them apart in a short window
 .workbench__main {
     flex: 1;
+    min-height: 580px;
+    position: relative;
 }
 
 .workbench__footer {

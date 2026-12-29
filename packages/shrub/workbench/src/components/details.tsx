@@ -1,9 +1,9 @@
 import React from "react";
+import { useObservableValue, useService } from "@common/react";
 
 import { categories } from "../models/category";
 import { statusNames } from "../models/status";
-import { IShrubBranch } from "../services/shrub";
-import { useBranches } from "./use-branches";
+import { IShrubBranch, IShrubService } from "../services/shrub";
 
 /** Defines what the panel says of a module, or of the site as a whole. */
 interface IDetails {
@@ -39,7 +39,8 @@ function toSiteDetails(branches: ReadonlyArray<IShrubBranch>): IDetails {
 
 /** The panel under the shrub: the details of the module whose branch is lit, or of the site as a whole while none is. */
 export const Details = (): React.JSX.Element => {
-    const branches = useBranches();
+    const shrubService = useService<IShrubService>(IShrubService);
+    const branches = useObservableValue(shrubService.branches);
     const lit = branches.find(branch => branch.isLit);
     const { category, categoryName, name, status } = lit ? toModuleDetails(lit) : toSiteDetails(branches);
 
