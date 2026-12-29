@@ -55,7 +55,7 @@ function toBootstrapper(name: string, module: ModuleInstanceOrConstructor): IMod
 
 /** The statuses the load recorded, without which are listed, their lifecycle methods, their times or the stacks of their errors, which differ from run to run. */
 function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt" | "isListed" | "lifecycleMethods">[] {
-    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, isListed, lifecycleMethods, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
+    return services.get<IModuleStatusService>(IModuleStatusService).entries.value.map(({ arrivedAt, error, isListed, lifecycleMethods, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
 }
 
 describe("ModuleLoader", () => {
@@ -164,19 +164,19 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
-        expect(loader.statuses.entries).toEqual([{ dependencies: [], lifecycleMethods: everyMethod, name: "core", status: "loading" }, { dependencies: ["core"], lifecycleMethods: everyMethod, name: "shell", status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
+        expect(loader.statuses.entries.value).toEqual([{ dependencies: [], lifecycleMethods: everyMethod, name: "core", status: "loading" }, { dependencies: ["core"], lifecycleMethods: everyMethod, name: "shell", status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
 
         landing.resolve(site.area);
         const services = await loading;
         expect(readStatuses(services)).toEqual([{ dependencies: [], name: "core", status: "loaded" }, { dependencies: ["core"], name: "shell", status: "loaded" }, { dependencies: ["shell"], name: "area", status: "loaded" }]);
-        expect(loader.statuses.entries.map(entry => typeof entry.arrivedAt)).toEqual(["undefined", "undefined", "number"]);
+        expect(loader.statuses.entries.value.map(entry => typeof entry.arrivedAt)).toEqual(["undefined", "undefined", "number"]);
     });
 
     it("records the category a bootstrapper gives its module, before the module arrives", async () => {
         const loader = new ModuleLoader();
         void loader.load({ bootstrappers: [{ category: "events", name: "area", load: () => new Promise(() => undefined) }], modules: [] });
 
-        expect(loader.statuses.entries).toEqual([{ category: "events", isListed: true, name: "area", status: "loading" }]);
+        expect(loader.statuses.entries.value).toEqual([{ category: "events", isListed: true, name: "area", status: "loading" }]);
     });
 
     it("records which lifecycle methods each module defines, in the order they run, and nothing for one whose import fails", async () => {
@@ -190,7 +190,7 @@ describe("ModuleLoader", () => {
             modules: [createModule([], "all")]
         });
 
-        expect(loader.statuses.entries.map(({ lifecycleMethods, name }) => ({ lifecycleMethods, name }))).toEqual([
+        expect(loader.statuses.entries.value.map(({ lifecycleMethods, name }) => ({ lifecycleMethods, name }))).toEqual([
             { lifecycleMethods: everyMethod, name: "all" },
             { lifecycleMethods: ["initialize", "configure"], name: "some" },
             { lifecycleMethods: [], name: "none" },
@@ -230,7 +230,7 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }, toBootstrapper("project", site.project)], modules: [site.shell] });
-        await vi.waitFor(() => expect(loader.statuses.entries.find(entry => entry.name === "project")?.status).toBe("loaded"));
+        await vi.waitFor(() => expect(loader.statuses.entries.value.find(entry => entry.name === "project")?.status).toBe("loaded"));
         landing.reject(new Error("offline"));
 
         expect(readStatuses(await loading).slice(2)).toEqual([{ dependencies: ["shell"], name: "area", status: "loaded" }, { dependencies: ["area"], name: "project", status: "loaded" }]);
@@ -243,11 +243,11 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }, toBootstrapper("project", site.project)], modules: [site.shell] });
-        await vi.waitFor(() => expect(loader.statuses.entries.find(entry => entry.name === "project")?.status).toBe("loaded"));
+        await vi.waitFor(() => expect(loader.statuses.entries.value.find(entry => entry.name === "project")?.status).toBe("loaded"));
         const broughtAt = performance.now();
         landing.resolve(site.area);
 
-        const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.find(entry => entry.name === "area");
+        const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.value.find(entry => entry.name === "area");
         expect(area).toEqual({ arrivedAt: expect.any(Number), dependencies: ["shell"], isListed: true, lifecycleMethods: everyMethod, name: "area", status: "loaded" });
         expect(area?.arrivedAt).toBeGreaterThanOrEqual(broughtAt);
     });

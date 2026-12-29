@@ -37,7 +37,7 @@ export class ModuleService implements IModuleService {
     constructor(
         @IModuleStatusService private readonly moduleStatusService: IModuleStatusService) {
         this.listed = new ObservableValue("modules-changed", this.readModules());
-        this.moduleStatusService.onChanged(() => this.listed.set(this.readModules()));
+        this.moduleStatusService.entries.onChanged(() => this.listed.set(this.readModules()));
     }
 
     get modules(): IObservableValue<ReadonlyArray<ISiteModule>> { return this.listed; }
@@ -49,7 +49,7 @@ export class ModuleService implements IModuleService {
 
     /** Every module main.tsx lists, from the loader's record, with the page it has registered. */
     private readModules(): ReadonlyArray<ISiteModule> {
-        const listed = this.moduleStatusService.entries.filter(entry => entry.isListed);
+        const listed = this.moduleStatusService.entries.value.filter(entry => entry.isListed);
         return listed.map(({ category, name, status }) => ({ category, name, page: this.pages.get(name), status }));
     }
 }

@@ -19,7 +19,7 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 | `IModuleBootstrapper` | What an area or a project exports, and the web app's `main.tsx` lists: `{ name, load }`, the name of the module it imports and the lazy import of it (`load: () => import("./module").then(module => module.WorkspaceModule)`), so the module loads as a chunk of its own and can be shown loading, or failed, before it arrives; and a `category`, for a site that groups its modules. |
 | `IModuleLoaderOptions` | What `load` is given: `bootstrappers` and `modules`. |
 | `ModuleSorter` / `ISortedModule` | Puts modules in the order the loader loads them: `add(dependency, name?)` answers the module's name, and `modules` answers each module put with the names of its `dependencies`. See *Order*. |
-| `IModuleStatusService` / `ModuleStatusService` | Where each module is: `entries`, one per module in the order each was first heard of, and `onChanged`, raised with a module's entry each time it changes; the loader calls `setLoading`, `setArrived`, `setLoaded` and `setFailed`. See *Statuses*. |
+| `IModuleStatusService` / `ModuleStatusService` | Where each module is: `entries`, an `IObservableValue`, is one per module in the order each was first heard of, and changes as any of them does; the loader calls `setLoading`, `setArrived`, `setLoaded` and `setFailed`. See *Statuses*. |
 | `IModuleEntry`, `IModuleError`, `ModuleLifecycleMethod`, `ModuleStatus`, `ModuleStep` | A module as recorded: its `name`, `status` (`"failed" \| "loaded" \| "loading"`), whether `main.tsx` lists it (`isListed`), its `category` if its bootstrapper gives one, the names of its `dependencies`, which `lifecycleMethods` it defines, when it arrived (`arrivedAt`), and what went wrong (`error`: its `message`, `stack` and the `step`, `"configure" \| "configureServices" \| "import" \| "initialize"`). |
 
 ## How it works
@@ -75,9 +75,10 @@ bootstrapper's alone. A bootstrapper's module must have the name the bootstrappe
 
 ## Statuses
 
-`ModuleStatusService` keeps an entry per module, replaced at each change, and raises it. A module first heard of is
-added as `loading`: a bootstrapper's when its download begins, by the name the bootstrapper gives it, marked
-`isListed`, with its `category`; any other when it is put in order. Every download begins before the main bundle's modules run, so a site can
+`ModuleStatusService` keeps an entry per module in an `ObservableValue`: each change sets a new list, with that module's
+entry replaced, so a component can follow `entries` with `useObservableValue`. A module first heard of is added as
+`loading`: a bootstrapper's when its download begins, by the name the bootstrapper gives it, marked `isListed`, with its
+`category`; any other when it is put in order. Every download begins before the main bundle's modules run, so a site can
 list its modules from its first draw, as the shrub site does. `setArrived` adds `dependencies` and `arrivedAt` (none for a
 module of the main bundle, or one that came in another's chunk; a bootstrapper's module that another's chunk brought
 first is given its time once its own import resolves), and `lifecycleMethods`: which of `initialize`,
@@ -91,9 +92,9 @@ only: a reload loads the site afresh.
 `yarn test` runs under `node`, on `pool: "vmThreads"`, against `@common/event-emitter`'s source through the vitest
 alias; `oxc.decorator.legacy` lets `@Singleton` compile.
 
-- `module-status-service.test.ts`: a listed module added as loading and raised, its category kept; arrived, then loaded, each
-  replacing its entry and raised; a failure with its message, stack and step; something thrown that isn't an `Error`
-  read as words; and the entries in the order each was first heard of.
+- `module-status-service.test.ts`: a listed module added as loading, its category kept; arrived, then loaded, each
+  replacing its entry; the entries raised at each change; a failure with its message, stack and step; something thrown
+  that isn't an `Error` read as words; and the entries in the order each was first heard of.
 - `module-sorter.test.ts`: modules after the ones they need, each `add` answering its name; a class made once; a
   module given itself, and one whose name is put already left where it is; shrub's refusals in shrub's words; and a
   bootstrapper whose module has another name.

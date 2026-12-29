@@ -1,5 +1,5 @@
 import { createService, Singleton } from "@shrub/core";
-import { IEvent, EventEmitter } from "@common/event-emitter";
+import { IObservableValue, ObservableValue } from "@common/event-emitter";
 
 export const IModuleStatusService = createService<IModuleStatusService>("module-status-service");
 
@@ -44,10 +44,8 @@ export interface IModuleEntry {
 
 /** Defines the service holding where each of the site's modules is, as the loader loads them. */
 export interface IModuleStatusService {
-    /** Every module, in the order each was first heard of. */
-    readonly entries: ReadonlyArray<IModuleEntry>;
-    /** Raised with a module's entry each time it changes. */
-    readonly onChanged: IEvent<IModuleEntry>;
+    /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, loads or fails. */
+    readonly entries: IObservableValue<ReadonlyArray<IModuleEntry>>;
 
     /** Records that a module arrived and was put in order: the modules it needs, when its import resolved, unless it came with the page, and which lifecycle methods it defines. */
     setArrived: (name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>) => void;
@@ -67,11 +65,9 @@ function toError(step: ModuleStep, error: unknown): IModuleError {
 /** Holds where each module is, an entry per module, replaced at each change; a module first heard of is added as loading. Kept in memory only: a reload loads the site afresh. */
 @Singleton
 export class ModuleStatusService implements IModuleStatusService {
-    private readonly changed = new EventEmitter<IModuleEntry>("module-status-changed");
-    private current: ReadonlyArray<IModuleEntry> = [];
+    private readonly current = new ObservableValue<ReadonlyArray<IModuleEntry>>("module-entries-changed", []);
 
-    get entries(): ReadonlyArray<IModuleEntry> { return this.current; }
-    get onChanged(): IEvent<IModuleEntry> { return this.changed.event; }
+    get entries(): IObservableValue<ReadonlyArray<IModuleEntry>> { return this.current; }
 
     setArrived(name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>): void {
         this.update(name, entry => ({ ...entry, arrivedAt, dependencies, lifecycleMethods }));
@@ -89,11 +85,11 @@ export class ModuleStatusService implements IModuleStatusService {
         this.update(name, entry => ({ ...entry, category, isListed: true, status: "loading" }));
     }
 
-    /** Replaces a module's entry with its change, or adds one, loading, for a module not heard of before; and raises it. */
+    /** Sets the entries anew, a module's replaced with its change, or one added, loading, for a module not heard of before. */
     private update(name: string, change: (entry: IModuleEntry) => IModuleEntry): void {
-        const known = this.current.find(entry => entry.name === name);
+        const entries = this.current.value;
+        const known = entries.find(entry => entry.name === name);
         const changed = change(known ?? { name, status: "loading" });
-        this.current = known ? this.current.map(entry => entry === known ? changed : entry) : [...this.current, changed];
-        void this.changed.emit(changed);
+        this.current.set(known ? entries.map(entry => entry === known ? changed : entry) : [...entries, changed]);
     }
 }
