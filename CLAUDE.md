@@ -12,7 +12,7 @@ A second site is being built beside it, in `packages/shrub`: a showcase of modul
 | `packages/app/vainavicz-dev` | `@app/vainavicz-dev`: vainavicz.dev, this site, as one of the apps it shows. |
 | `packages/app/workbench` | `@app/workbench`: the shell the site's modules load into. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`; and the site's own `module-loader`, which loads the shrub modules in place of shrub's loader, every module's chunk downloading at once, and records each module's status. |
-| `packages/common/devtools` | `@common/devtools`: devtools for any app that loads its modules with `module-loader`: its modules as a map and a list, and a page for each. Being built; it exports nothing yet. |
+| `packages/common/devtools` | `@common/devtools`: devtools for any app that loads its modules with `module-loader`: its modules as a map and a list, and a page for each. Being built; it exports `DevtoolsModule`, which adds the page at `/devtools`. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS: its colours, its font stacks, each component's styles. |
 | `packages/shrub/*` | The shrub site: `workbench` (`@shrub-app/workbench`), the shell its modules load into; `event-emitter` (`@shrub-app/event-emitter`), its module for `@common/event-emitter`; `ui` (`@shrub-app/ui`), its look in SCSS; and `web` (`shrub-web`), its Vite app. Deployed to shrub.vainavicz.dev from its own Netlify site. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |

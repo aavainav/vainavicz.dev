@@ -1,9 +1,19 @@
 // the site's colours, as custom properties: a component reads var(--ui-...) for every colour it draws in. the site is
-// dark, whatever the system's theme
+// dark, whatever the system's theme. module-0 to module-9 are the modules' own, one for each tone an app's module can have
 
 $colors: (
     "background": #232428,
     "ink": #ECECEA,
+    "module-0": #8FB0FF,
+    "module-1": #6FD0C4,
+    "module-2": #B9A0FF,
+    "module-3": #F0BE6A,
+    "module-4": #F59AB0,
+    "module-5": #9FD08A,
+    "module-6": #7FC4EE,
+    "module-7": #E0A0E0,
+    "module-8": #D8CF7C,
+    "module-9": #F0A987,
     "muted": #B1B2B0
 );
 

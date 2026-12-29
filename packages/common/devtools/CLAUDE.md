@@ -1,16 +1,26 @@
 # `@common/devtools`
 
 Devtools for an app built from `@shrub/core` modules: its modules as a map and a list, and a page for each. **It is
-being built**, with nothing exported yet; each part is described here as it is added.
+being built**; each part is described here as it is added.
 
-It is not a shrub module: it has no bootstrapper and registers no services. An app that uses it must load its modules
-with `@common/module-loader`, whose record of them it shows.
+It is a shrub module, `DevtoolsModule`, its one export. An app that uses it must load its modules with
+`@common/module-loader`, whose record of them it shows.
 
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), a dependency
 this package is built on.
 
-Module dependencies: none. Package dependencies: `@common/event-emitter`, `@common/module-loader`, `@common/react`,
-`@shrub/core`, `react-router`.
+Module dependencies: `ReactRouterModule`. Package dependencies: `@common/event-emitter`, `@common/module-loader`,
+`@common/react`, `@common/react-router`, `@shrub/core`, `react-router`.
+
+## The page
+
+`DevtoolsModule` (`src/module.ts`), named `devtools`, registers `IModuleService` and adds one route,
+`/devtools/:name?`, beside the app's own. **An app lists it before its workbench** in the loader's `modules`: the
+workbench creates the router as it configures, and a route added after that is ignored.
+
+The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` doesn't export it. It draws the header,
+the map's pane, the page's pane and the footer's counts, and says so when no module has the name in the address. The
+two panes are otherwise empty until the map and the pages are added.
 
 ## The modules
 
@@ -68,13 +78,20 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 ## Conventions
 
 - **It never depends on an app**: not `@app/*`, `@shrub-app/*` or a `WorkbenchModule`, so any app can use it.
-- Element ids start with `devtools-`. There are none yet.
+
+## Element ids
+
+`devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-side`, `devtools-missing`,
+`devtools-missing__home`, `devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They
+are for tests; styling is by the BEM classes.
 
 ## Tests
 
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias;
 `oxc.decorator.legacy` lets `@Singleton` compile.
 
+- `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; a name no module has, and the way
+  back; the address of a module still loading; and the header's link.
 - `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
@@ -82,6 +99,8 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.
+- `module.test.ts`, in an app that lists the devtools before its workbench: the page opened at its addresses, every
+  other address left to the workbench, and the devtools among the app's modules.
 - `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
 - `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the

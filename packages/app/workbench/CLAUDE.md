@@ -4,8 +4,9 @@ The shell of the site, which its modules load into: a header, with a link to Ada
 list of apps and the headline, and a footer. `WorkbenchModule` owns the router and renders the app, and draws before any
 module has arrived.
 
-Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
-`@common/module-loader` (which loads the site), `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`.
+Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
+`@common/event-emitter`, `@common/module-loader` (which loads the site, and records what each app needs),
+`@common/react`, `@common/react-router`, `@shrub/core`, `react-router`.
 Its styles are `@common/ui`'s, not its own.
 
 ## Exports
@@ -16,18 +17,29 @@ Its styles are `@common/ui`'s, not its own.
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, adds the site's one route, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
-| `IApp` | An app on the site: its `id`, the name of its module, and its `title`, as the site shows it. |
-| `IAppService` / `AppService` | Holds the site's apps: `apps`, an `IObservableValue`, is every one registered so far, in the order they registered, and changes as one is added. |
+| `IApp` | An app, as its module registers it: its `id`, the name of its module, and its `title`, as the site shows it. |
+| `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
+| `IAppService` / `AppService` | Holds the site's apps: `apps`, an `IObservableValue`, is every one registered so far, in the order they registered, and changes as one is added; `chosen`, another, is the id of the app chosen, and `choose(id)` chooses one. |
 
 ## How it works
 
 - **The shell is in the main bundle and waits for no module**, so it draws as soon as the main bundle has configured;
   `start` resolves once every module has loaded or failed.
-- **One route, `workbench`, answers every address** (`/*`) with the shell, the list of apps and the headline. The site
-  has no other page yet, nor a not-found page.
+- **One route, `workbench`, answers every other address** (`/*`) with the shell, the list of apps and the headline. The
+  site has no other page yet, nor a not-found page.
+- **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
+  `WorkbenchModule`, as a route added after the router is created is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
   `configure`, so the site has an app once its module has loaded, and none whose module failed. `AppList` shows their
   names, following `IAppService` through `useObservableValue`; they aren't links, as an app has no page yet.
+- **An app's modules are read, never listed.** `AppService` asks `IModuleStatusService.getModuleDependencies` for every
+  module the app needs, all the way down, the nearest first. The loader records them before the app's `configure` runs,
+  so they are there as it registers.
+- **A module has one tone in every app**, from `0` to `9`: its place in the loader's record, leaving out the registered
+  apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out again
+  as one registers. An app that another app needs takes a place after every other module.
+- **The first app to register is chosen**, until `choose` is called with another's id; an id no app has is passed over.
+  Nothing shows the choice yet.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -41,6 +53,8 @@ the BEM classes `@common/ui` defines.
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
 `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the shell
 at any address; and the shell drawn before a listed module has arrived, which is then configured once it lands.
+`devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
-held in order, and all of them raised as one registers. `app-list.test.ts`: the names of the apps, in order, and one
-added as it registers.
+held in order, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone
+of a module two apps share, and of an app another needs; and the first app chosen, then another. `app-list.test.ts`: the
+names of the apps, in order, and one added as it registers.

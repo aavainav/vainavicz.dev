@@ -15,6 +15,6 @@ describe("WorkbenchModule", () => {
 
         const services = await act(() => new ModuleLoader().load({ bootstrappers: [], modules: [WorkbenchModule, module] }));
 
-        expect(services.get<IAppService>(IAppService).apps.value).toEqual([{ id: "first", title: "First" }]);
+        expect(services.get<IAppService>(IAppService).apps.value).toEqual([{ id: "first", modules: [], title: "First" }]);
     });
 });

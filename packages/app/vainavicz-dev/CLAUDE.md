@@ -19,4 +19,5 @@ under its own name, `vainavicz-dev`. It has no page and draws nothing yet, so it
 ## Tests
 
 `yarn test` runs under `jsdom`, against the workspace packages' source through the vitest alias.
-`vainavicz-dev-bootstrapper.test.ts` loads the module into the real workbench, which then holds the app.
+`vainavicz-dev-bootstrapper.test.ts` loads the module into the real workbench, which then holds the app, with
+the modules it needs: `workbench`, `react` and `react-router`.

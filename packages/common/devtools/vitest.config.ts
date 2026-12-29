@@ -6,6 +6,7 @@ const packageSources: Readonly<Record<string, string>> = {
     "@common/event-emitter": "../event-emitter/src/index.ts",
     "@common/module-loader": "../module-loader/src/index.ts",
     "@common/react": "../react/src/index.ts",
+    "@common/react-router": "../react-router/src/index.ts",
     "@common/testing": "../testing/src/index.ts"
 };
 

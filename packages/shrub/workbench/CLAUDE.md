@@ -8,10 +8,10 @@ footer that counts them.
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), as the footer
 says; the header links to it.
 
-Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/event-emitter`,
-`@common/module-loader` (which loads the site), `@common/react`, `@common/react-router`, `@shrub/core`,
-`react-router`. Its styles are `@shrub-app/ui`'s, not its own. It shares nothing with `@app/workbench`, vainavicz.dev's
-shell, but the `@common` packages under both.
+Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
+`@common/event-emitter`, `@common/module-loader` (which loads the site), `@common/react`, `@common/react-router`,
+`@shrub/core`, `react-router`. Its styles are `@shrub-app/ui`'s, not its own. It shares nothing with `@app/workbench`,
+vainavicz.dev's shell, but the `@common` packages under both.
 
 ## Exports
 
@@ -41,6 +41,9 @@ address. `NavigationService` follows where the visitor is, from the router, so n
 the module the page is about, and whether a link opened it, with `onNavigated` raised as each page opens; and it loads
 the site again (`reload`). What another service needs to know of the address goes there. A page opened by a link takes
 the focus to its title, as the link followed is gone with its page.
+
+**The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
+`WorkbenchModule`, as a route added after the router is created is ignored.
 
 **What a module's page shows comes with the module.** It depends on `WorkbenchModule` and registers its page in its
 `configure`, so main.tsx, and the main bundle, hold nothing but its name and category:
@@ -126,6 +129,8 @@ classes `@shrub-app/ui` defines.
   the elements laid over the tips, and the branches drawn in their colours; and no frame once stopped.
 - `shrub.test.ts`: each name shown as its module loads, one that didn't load said so, and the links.
 - `details.test.ts`: the panel telling of the site, then of the module pointed at, one that hasn't loaded too.
+- `devtools.test.ts`: the devtools open at their own address, in place of the shell, counting the modules as they load;
+  and they aren't listed among the site's own.
 - `layout.test.ts` and `growth.test.ts`: the shrub's shape, for one module to twelve, and how a branch grows.
 - `start-site.ts` starts the site for a test as `main.tsx` does, each module arriving when the test says.
 - `create-router.ts` is a real router with the site's addresses, for a test of a service alone.

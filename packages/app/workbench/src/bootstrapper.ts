@@ -1,3 +1,4 @@
+import { DevtoolsModule } from "@common/devtools";
 import { IModuleBootstrapper, ModuleLoader } from "@common/module-loader";
 
 import { WorkbenchModule } from "./module";
@@ -12,6 +13,7 @@ export interface IWorkbenchBootstrapperOptions {
 export namespace WorkbenchBootstrapper {
     /** Loads the workbench, which draws the site at once, then each module as its chunk lands, every chunk downloading at once. */
     export async function start(options: IWorkbenchBootstrapperOptions): Promise<void> {
-        await new ModuleLoader().load({ bootstrappers: options.bootstrappers, modules: [WorkbenchModule] });
+        // the devtools before the workbench, which creates the router as it configures: a route added after that is ignored
+        await new ModuleLoader().load({ bootstrappers: options.bootstrappers, modules: [DevtoolsModule, WorkbenchModule] });
     }
 }

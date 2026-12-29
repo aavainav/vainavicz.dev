@@ -1,5 +1,6 @@
 import { act, createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
 import { createServices, mount } from "@common/testing";
 
@@ -15,7 +16,7 @@ function mountList(appService: AppService): () => (string | null)[] {
 
 describe("AppList", () => {
     it("shows the name of every app registered, in order", () => {
-        const appService = new AppService();
+        const appService = new AppService(new ModuleStatusService());
         appService.registerApp({ id: "first", title: "First" });
         appService.registerApp({ id: "second", title: "Second" });
 
@@ -23,7 +24,7 @@ describe("AppList", () => {
     });
 
     it("adds an app that registers once the list is drawn", async () => {
-        const appService = new AppService();
+        const appService = new AppService(new ModuleStatusService());
         const getNames = mountList(appService);
         expect(getNames()).toEqual([]);
 
