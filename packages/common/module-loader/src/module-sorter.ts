@@ -2,10 +2,10 @@ import { IModule, ModuleConstructor } from "@shrub/core";
 
 /** Defines a module put in order: the module, and the names of the modules it needs. */
 export interface ISortedModule {
+    /** The names of the modules it needs, in the order it lists them. */
+    readonly dependencies: ReadonlyArray<string>;
     /** The module. */
     readonly module: IModule;
-    /** The names of the modules it needs, in the order it lists them. */
-    readonly needs: ReadonlyArray<string>;
 }
 
 /** Puts modules in the order the loader loads them, as shrub's walk does: each after the modules it needs; a class made once, so a class reached again is the same module; and a module whose name is put already left where it is. What shrub refuses (a loop, an object that isn't a module, two instances of one class) it refuses in shrub's words. A dependency is a module or its class: an import is a bootstrapper's alone. */
@@ -72,8 +72,8 @@ export class ModuleSorter {
             throw new Error(`Circular dependency has been detected with module ${module.name}`);
         }
 
-        const needs = (module.dependencies ?? []).map(dependency => this.visit(this.toModule(dependency), new Set([...ancestors, module.name])));
-        this.sorted = [...this.sorted, { module, needs }];
+        const dependencies = (module.dependencies ?? []).map(dependency => this.visit(this.toModule(dependency), new Set([...ancestors, module.name])));
+        this.sorted = [...this.sorted, { dependencies, module }];
         return module.name;
     }
 }

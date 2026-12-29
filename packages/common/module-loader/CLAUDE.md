@@ -18,9 +18,9 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 | `ModuleLoader` | `new ModuleLoader().load({ bootstrappers, modules })`: loads the main bundle's `modules`, which draw the site, then every bootstrapper's as its chunk lands, and answers the services once each module has loaded or failed. `statuses` is its `IModuleStatusService`, there from the moment it is made. A loader loads once. The workbench's `WorkbenchBootstrapper.start` calls it. |
 | `IModuleBootstrapper` | What an area or a project exports, and the web app's `main.tsx` lists: `{ name, load }`, the name of the module it imports and the lazy import of it (`load: () => import("./module").then(module => module.WorkspaceModule)`), so the module loads as a chunk of its own and can be shown loading, or failed, before it arrives; and a `category`, for a site that groups its modules. |
 | `IModuleLoaderOptions` | What `load` is given: `bootstrappers` and `modules`. |
-| `ModuleSorter` / `ISortedModule` | Puts modules in the order the loader loads them: `add(dependency, name?)` answers the module's name, and `modules` answers each module put with the names of the modules it `needs`. See *Order*. |
+| `ModuleSorter` / `ISortedModule` | Puts modules in the order the loader loads them: `add(dependency, name?)` answers the module's name, and `modules` answers each module put with the names of its `dependencies`. See *Order*. |
 | `IModuleStatusService` / `ModuleStatusService` | Where each module is: `entries`, one per module in the order each was first heard of, and `onChanged`, raised with a module's entry each time it changes; the loader calls `setLoading`, `setArrived`, `setLoaded` and `setFailed`. See *Statuses*. |
-| `IModuleEntry`, `IModuleError`, `ModuleLifecycleMethod`, `ModuleStatus`, `ModuleStep` | A module as recorded: its `name`, `status` (`"failed" \| "loaded" \| "loading"`), whether `main.tsx` lists it (`isListed`), its `category` if its bootstrapper gives one, the names of the modules it `needs`, which `lifecycleMethods` it defines, when it arrived (`arrivedAt`), and what went wrong (`error`: its `message`, `stack` and the `step`, `"configure" \| "configureServices" \| "import" \| "initialize"`). |
+| `IModuleEntry`, `IModuleError`, `ModuleLifecycleMethod`, `ModuleStatus`, `ModuleStep` | A module as recorded: its `name`, `status` (`"failed" \| "loaded" \| "loading"`), whether `main.tsx` lists it (`isListed`), its `category` if its bootstrapper gives one, the names of its `dependencies`, which `lifecycleMethods` it defines, when it arrived (`arrivedAt`), and what went wrong (`error`: its `message`, `stack` and the `step`, `"configure" \| "configureServices" \| "import" \| "initialize"`). |
 
 ## How it works
 
@@ -78,7 +78,7 @@ bootstrapper's alone. A bootstrapper's module must have the name the bootstrappe
 `ModuleStatusService` keeps an entry per module, replaced at each change, and raises it. A module first heard of is
 added as `loading`: a bootstrapper's when its download begins, by the name the bootstrapper gives it, marked
 `isListed`, with its `category`; any other when it is put in order. Every download begins before the main bundle's modules run, so a site can
-list its modules from its first draw, as the shrub site does. `setArrived` adds `needs` and `arrivedAt` (none for a
+list its modules from its first draw, as the shrub site does. `setArrived` adds `dependencies` and `arrivedAt` (none for a
 module of the main bundle, or one that came in another's chunk; a bootstrapper's module that another's chunk brought
 first is given its time once its own import resolves), and `lifecycleMethods`: which of `initialize`,
 `configureServices` and `configure` the module defines, in that order. An empty list means it defines none of them;

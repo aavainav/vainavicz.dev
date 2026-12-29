@@ -27,7 +27,7 @@ class OtherCoreModule implements IModule {
 
 /** What the sorter has put, as names and the names of what each needs. */
 function toOrder(sorter: ModuleSorter): [string, ReadonlyArray<string>][] {
-    return sorter.modules.map(({ module, needs }) => [module.name, needs]);
+    return sorter.modules.map(({ dependencies, module }) => [module.name, dependencies]);
 }
 
 describe("ModuleSorter", () => {

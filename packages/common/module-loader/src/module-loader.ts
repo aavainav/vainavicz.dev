@@ -117,7 +117,7 @@ export class ModuleLoader {
 
     /** Loads the modules a chunk brought, once those they need from the chunks before it have loaded or failed; the main bundle's have by then. */
     private async loadChunk(modules: ReadonlyArray<ISortedModule>): Promise<void> {
-        const needed = modules.flatMap(({ needs }) => needs.map(need => this.loads.get(need)));
+        const needed = modules.flatMap(({ dependencies }) => dependencies.map(dependency => this.loads.get(dependency)));
         const load = Promise.all(needed).then(() => this.loadModules(modules));
         this.loads = new Map([...this.loads, ...modules.map(({ module }) => [module.name, load] as const)]);
         await load;
@@ -147,14 +147,14 @@ export class ModuleLoader {
     }
 
     /** Runs one of a module's steps, unless it has failed already; fails it instead if a module it needs has failed, or if the step throws. */
-    private async run({ module, needs }: ISortedModule, step: ModuleStep, action: () => unknown): Promise<void> {
+    private async run({ dependencies, module }: ISortedModule, step: ModuleStep, action: () => unknown): Promise<void> {
         if (this.failed.has(module.name)) {
             return;
         }
 
-        const failedNeed = needs.find(need => this.failed.has(need));
-        if (failedNeed !== undefined) {
-            this.fail(module.name, step, new Error(`It needs ${failedNeed}, which failed.`));
+        const failedDependency = dependencies.find(dependency => this.failed.has(dependency));
+        if (failedDependency !== undefined) {
+            this.fail(module.name, step, new Error(`It needs ${failedDependency}, which failed.`));
             return;
         }
 
@@ -178,8 +178,8 @@ export class ModuleLoader {
             this.fail(name, "import", error);
         } finally {
             // a module put ahead of one refused is in the order all the same, and loads
-            for (const { module, needs } of this.sorter.modules.filter((entry, index) => index >= before || entry.module.name === name)) {
-                this.statusService.setArrived(module.name, needs, this.arrivals.get(module.name), toLifecycleMethods(module));
+            for (const { dependencies, module } of this.sorter.modules.filter((entry, index) => index >= before || entry.module.name === name)) {
+                this.statusService.setArrived(module.name, dependencies, this.arrivals.get(module.name), toLifecycleMethods(module));
             }
         }
 

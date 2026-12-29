@@ -32,7 +32,7 @@ describe("ModuleStatusService", () => {
         moduleStatusService.setArrived("project-atom-forms", ["workspace"], 412, ["configure"]);
         moduleStatusService.setLoaded("project-atom-forms");
 
-        const arrived = { arrivedAt: 412, isListed: true, lifecycleMethods: ["configure"], name: "project-atom-forms", needs: ["workspace"], status: "loading" };
+        const arrived = { arrivedAt: 412, dependencies: ["workspace"], isListed: true, lifecycleMethods: ["configure"], name: "project-atom-forms", status: "loading" };
         expect(moduleStatusService.entries).toEqual([{ ...arrived, status: "loaded" }]);
         expect(changed.mock.calls).toEqual([[{ isListed: true, name: "project-atom-forms", status: "loading" }], [arrived], [{ ...arrived, status: "loaded" }]]);
     });

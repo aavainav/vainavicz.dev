@@ -28,6 +28,8 @@ export interface IModuleEntry {
     readonly arrivedAt?: number;
     /** What kind of module it is, if its bootstrapper says. */
     readonly category?: string;
+    /** The names of the modules it needs, in the order it lists them; none until it is put in order, as its bootstrapper names only it. */
+    readonly dependencies?: ReadonlyArray<string>;
     /** What went wrong, once it has failed. */
     readonly error?: IModuleError;
     /** Whether main.tsx lists it, by a bootstrapper; none for a module that came with the main bundle, or only in another's chunk. */
@@ -36,8 +38,6 @@ export interface IModuleEntry {
     readonly lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>;
     /** Its name: `workspace`. */
     readonly name: string;
-    /** The names of the modules it needs, in the order it lists them; none until it is put in order, as its bootstrapper names only it. */
-    readonly needs?: ReadonlyArray<string>;
     /** Where it is. */
     readonly status: ModuleStatus;
 }
@@ -50,7 +50,7 @@ export interface IModuleStatusService {
     readonly onChanged: IEvent<IModuleEntry>;
 
     /** Records that a module arrived and was put in order: the modules it needs, when its import resolved, unless it came with the page, and which lifecycle methods it defines. */
-    setArrived: (name: string, needs: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>) => void;
+    setArrived: (name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>) => void;
     /** Records that a module failed: the step, and what was thrown. */
     setFailed: (name: string, step: ModuleStep, error: unknown) => void;
     /** Records that a module loaded: it has configured. */
@@ -73,8 +73,8 @@ export class ModuleStatusService implements IModuleStatusService {
     get entries(): ReadonlyArray<IModuleEntry> { return this.current; }
     get onChanged(): IEvent<IModuleEntry> { return this.changed.event; }
 
-    setArrived(name: string, needs: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>): void {
-        this.update(name, entry => ({ ...entry, arrivedAt, lifecycleMethods, needs }));
+    setArrived(name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>): void {
+        this.update(name, entry => ({ ...entry, arrivedAt, dependencies, lifecycleMethods }));
     }
 
     setFailed(name: string, step: ModuleStep, error: unknown): void {

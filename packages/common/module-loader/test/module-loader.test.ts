@@ -164,11 +164,11 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
-        expect(loader.statuses.entries).toEqual([{ lifecycleMethods: everyMethod, name: "core", needs: [], status: "loading" }, { lifecycleMethods: everyMethod, name: "shell", needs: ["core"], status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
+        expect(loader.statuses.entries).toEqual([{ dependencies: [], lifecycleMethods: everyMethod, name: "core", status: "loading" }, { dependencies: ["core"], lifecycleMethods: everyMethod, name: "shell", status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
 
         landing.resolve(site.area);
         const services = await loading;
-        expect(readStatuses(services)).toEqual([{ name: "core", needs: [], status: "loaded" }, { name: "shell", needs: ["core"], status: "loaded" }, { name: "area", needs: ["shell"], status: "loaded" }]);
+        expect(readStatuses(services)).toEqual([{ dependencies: [], name: "core", status: "loaded" }, { dependencies: ["core"], name: "shell", status: "loaded" }, { dependencies: ["shell"], name: "area", status: "loaded" }]);
         expect(loader.statuses.entries.map(entry => typeof entry.arrivedAt)).toEqual(["undefined", "undefined", "number"]);
     });
 
@@ -211,11 +211,11 @@ describe("ModuleLoader", () => {
         });
 
         expect(readStatuses(services)).toEqual([
-            { name: "core", needs: [], status: "loaded" },
-            { name: "shell", needs: ["core"], status: "loaded" },
-            { error: { message: "offline", step: "import" }, name: "area", needs: ["shell"], status: "failed" },
-            { error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", needs: ["area"], status: "failed" },
-            { name: "other", needs: ["shell"], status: "loaded" }
+            { dependencies: [], name: "core", status: "loaded" },
+            { dependencies: ["core"], name: "shell", status: "loaded" },
+            { dependencies: ["shell"], error: { message: "offline", step: "import" }, name: "area", status: "failed" },
+            { dependencies: ["area"], error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", status: "failed" },
+            { dependencies: ["shell"], name: "other", status: "loaded" }
         ]);
         expect(calls.filter(call => call.startsWith("area") || call.startsWith("project"))).toEqual([]);
         expect(calls).toContain("other configure");
@@ -233,7 +233,7 @@ describe("ModuleLoader", () => {
         await vi.waitFor(() => expect(loader.statuses.entries.find(entry => entry.name === "project")?.status).toBe("loaded"));
         landing.reject(new Error("offline"));
 
-        expect(readStatuses(await loading).slice(2)).toEqual([{ name: "area", needs: ["shell"], status: "loaded" }, { name: "project", needs: ["area"], status: "loaded" }]);
+        expect(readStatuses(await loading).slice(2)).toEqual([{ dependencies: ["shell"], name: "area", status: "loaded" }, { dependencies: ["area"], name: "project", status: "loaded" }]);
         expect(errors).not.toHaveBeenCalled();
     });
 
@@ -248,7 +248,7 @@ describe("ModuleLoader", () => {
         landing.resolve(site.area);
 
         const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.find(entry => entry.name === "area");
-        expect(area).toEqual({ arrivedAt: expect.any(Number), isListed: true, lifecycleMethods: everyMethod, name: "area", needs: ["shell"], status: "loaded" });
+        expect(area).toEqual({ arrivedAt: expect.any(Number), dependencies: ["shell"], isListed: true, lifecycleMethods: everyMethod, name: "area", status: "loaded" });
         expect(area?.arrivedAt).toBeGreaterThanOrEqual(broughtAt);
     });
 
@@ -272,9 +272,9 @@ describe("ModuleLoader", () => {
         const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("area", area), toBootstrapper("project", project), toBootstrapper("other", other)], modules: [site.shell] });
 
         expect(readStatuses(services).filter(entry => entry.status === "failed")).toEqual([
-            { error: { message: `broken in ${step}`, step }, name: "area", needs: ["shell"], status: "failed" },
+            { dependencies: ["shell"], error: { message: `broken in ${step}`, step }, name: "area", status: "failed" },
             // the project's chunk loads after the area's has failed, so it fails at its first step
-            { error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", needs: ["area"], status: "failed" }
+            { dependencies: ["area"], error: { message: "It needs area, which failed.", step: "initialize" }, name: "project", status: "failed" }
         ]);
         expect(calls.at(-1)).toBe("other configure");
     });
@@ -293,7 +293,7 @@ describe("ModuleLoader", () => {
         expect(readStatuses(services).slice(2)).toEqual([
             { error: { message: "The bootstrapper of tools imports a module named area.", step: "import" }, name: "tools", status: "failed" },
             { error: { message: "Circular dependency has been detected with module loop", step: "import" }, name: "loop", status: "failed" },
-            { error: { message: "The site's modules have no settings to bind.", step: "initialize" }, name: "configured", needs: [], status: "failed" }
+            { dependencies: [], error: { message: "The site's modules have no settings to bind.", step: "initialize" }, name: "configured", status: "failed" }
         ]);
     });
 
