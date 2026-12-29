@@ -34,6 +34,24 @@ nothing of React, services, colours or a module's status.
 - `random.ts`: `toRandom(text)` gives a name the same number every time, so the map keeps its shape. Its constants are
   the design: changing one changes every map.
 
+## The theme
+
+`theme/` is the devtools' look, in SCSS, laid out as `@shrub-app/ui`'s is. An app imports
+`@common/devtools/theme/_main.scss` beside its own stylesheet, and needs `sass-embedded` to compile it.
+
+- `_main.scss`: the entry, which `@use`s the theme, then each component's partial, alphabetically.
+- `_theme.scss`: the colours, as `--devtools-<name>` on `.devtools`, the root element, never on `:root`. A module's
+  colour is `--devtools-tone`, set by `devtools--tone-0` to `-9`, `--tone-root`, `--tone-shell` or `--failed`, which
+  wins over the others.
+- `_variables.scss`: the font stacks and `$line-width`.
+- `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
+
+**This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
+lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
+
+The app loads the fonts: Instrument Serif for titles, Inter for whatever is read and JetBrains Mono for code. Each has a
+fallback. The app's `body` should have no margin, as the devtools fill the window.
+
 ## Conventions
 
 - **It never depends on an app**: not `@app/*`, `@shrub-app/*` or a `WorkbenchModule`, so any app can use it.
@@ -52,6 +70,8 @@ nothing of React, services, colours or a module's status.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
 - `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the
   roots below the shell; the fullest branch in the middle; and one still loading.
+- `theme.test.ts`: the compiled theme has no selector or custom property that isn't the devtools' own; ten tones; and a
+  failed module's colour wins over its tone.
 - `tree.test.ts`: apps of 1, 5, 12 and 32 modules; a module that needs several; the roots; one whose dependencies
   aren't known, or aren't listed; and loops.
 - `sample-modules.ts` holds the apps of 5, 12 and 32 modules the map's tests share.

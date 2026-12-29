@@ -1,0 +1,10 @@
+// the values that aren't colours; the colours live in _theme.scss
+
+// the font stacks: body, for whatever is read; display, for titles alone; and mono, for code. the app loads the fonts, or
+// doesn't, so each names what to fall back on
+$font-body:                                     Inter, system-ui, sans-serif;
+$font-display:                                  "Instrument Serif", Georgia, serif;
+$font-mono:                                     "JetBrains Mono", ui-monospace, monospace;
+
+// lines: one pixel
+$line-width:                                    1px;

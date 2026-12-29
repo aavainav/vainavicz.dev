@@ -1,0 +1,134 @@
+@use "../variables" as v;
+
+// the frame every page of the devtools draws in: the header across the top, the map beside the page, which scrolls on
+// its own, and the footer. it says for itself what an app's styles might change, so it looks the same in any app
+
+.devtools {
+    background-color: var(--devtools-background);
+    color: var(--devtools-ink);
+    display: flex;
+    flex-direction: column;
+    font-family: v.$font-body;
+    font-size: 14px;
+    height: 100vh;
+    line-height: 1.5;
+    min-height: 560px;
+}
+
+.devtools,
+.devtools * {
+    box-sizing: border-box;
+}
+
+.devtools :focus-visible {
+    outline: 2px solid var(--devtools-ink);
+    outline-offset: 4px;
+}
+
+.devtools__header {
+    align-items: center;
+    border-bottom: v.$line-width solid var(--devtools-line);
+    display: flex;
+    flex: none;
+    height: 62px;
+    padding: 0 27px 0 31px;
+}
+
+.devtools__brand {
+    align-items: baseline;
+    border-radius: 6px;
+    color: var(--devtools-ink);
+    display: flex;
+    gap: 10px;
+}
+
+// with :hover too, as an app may underline its links there
+.devtools__brand,
+.devtools__brand:hover {
+    text-decoration: none;
+}
+
+.devtools__name {
+    font-family: v.$font-display;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+}
+
+// the word after the name
+.devtools__kind {
+    color: var(--devtools-muted);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.devtools__main {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 78fr) minmax(0, 100fr);
+    min-height: 0;
+}
+
+.devtools__map {
+    border-right: v.$line-width solid var(--devtools-line);
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+// the page beside the map. what is in it fits itself to this pane's width, not the window's
+.devtools__side {
+    container-type: inline-size;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 0 34px 28px 40px;
+    scrollbar-color: var(--devtools-scrollbar) var(--devtools-background);
+}
+
+.devtools__footer {
+    align-items: center;
+    border-top: v.$line-width solid var(--devtools-line);
+    color: var(--devtools-muted);
+    display: flex;
+    flex: none;
+    font-size: 12.5px;
+    gap: 9px;
+    min-height: 38px;
+    padding: 4px 27px 4px 31px;
+}
+
+// the ring before the footer's counts, in the error's colour once a module fails (devtools--failed)
+.devtools__ring {
+    border: 1.3px dotted var(--devtools-tone, var(--devtools-muted));
+    border-radius: 50%;
+    flex: none;
+    height: 14px;
+    width: 14px;
+}
+
+// the footer's count of the modules that didn't load
+.devtools__failures {
+    color: var(--devtools-error);
+}
+
+// a narrow screen stacks the map above the page, and the whole of the devtools scrolls
+@media (max-width: 1000px) {
+    .devtools {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .devtools__main {
+        display: block;
+    }
+
+    .devtools__map {
+        border-right: 0;
+        height: 640px;
+    }
+
+    .devtools__side {
+        overflow-y: visible;
+    }
+}

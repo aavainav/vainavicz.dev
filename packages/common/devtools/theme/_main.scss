@@ -1,0 +1,4 @@
+// the devtools' whole look, imported once by the app that lists their module, beside its own: the theme, then each
+// component's styles
+@use "./theme";
+@use "./components/devtools";

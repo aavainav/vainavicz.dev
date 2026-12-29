@@ -1,0 +1,47 @@
+// the devtools' colours, as custom properties: a component reads var(--devtools-...) for every colour it draws in. they
+// are set on the devtools' own root and never on :root, so they reach nothing of the app's
+
+@use "sass:list";
+
+$colors: (
+    "background": #232427,
+    "error": #F6896C,
+    "error-fill": #2C282A,
+    "fill": #2A2B2F,
+    "ink": #E8E8E5,
+    "line": #444547,
+    "muted": #B1B2B0,
+    "scrollbar": #5C5D61
+);
+
+// the modules' colours, taken in turn by a module's place in the list
+$tones: #96AFFC, #7CCEC3, #BAA0FC, #EBBF71, #EF9DB1, #9FD08A, #7FC4EE, #E0A0E0, #D8CF7C, #F0A987;
+
+.devtools {
+    // the browser's own parts, as its scrollbars, are dark too
+    color-scheme: dark;
+
+    @each $name, $color in $colors {
+        --devtools-#{$name}: #{$color};
+    }
+}
+
+// a module's colour, on whatever is about that module; what is inside reads var(--devtools-tone)
+@each $tone in $tones {
+    .devtools--tone-#{list.index($tones, $tone) - 1} {
+        --devtools-tone: #{$tone};
+    }
+}
+
+.devtools--tone-root {
+    --devtools-tone: var(--devtools-muted);
+}
+
+.devtools--tone-shell {
+    --devtools-tone: var(--devtools-ink);
+}
+
+// last, as a module that failed keeps its tone's class and this one wins
+.devtools--failed {
+    --devtools-tone: var(--devtools-error);
+}
