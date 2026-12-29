@@ -3,6 +3,7 @@ import { IObservableValue, ObservableValue } from "@common/event-emitter";
 
 import { categories } from "../models/category";
 import { ShrubDrawing } from "../shrub/drawing";
+
 import { IModuleService, ISiteModule } from "./module";
 import { INavigationService } from "./navigation";
 

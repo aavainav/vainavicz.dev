@@ -4,6 +4,7 @@ import { ILine } from "../src/map/branches";
 import { createLayout, ILayout } from "../src/map/layout";
 import { IMapSize, IPoint } from "../src/map/stars";
 import { createTree, IMapModule } from "../src/map/tree";
+
 import { fewModules, manyModules, someModules } from "./sample-modules";
 
 const shell = "workbench";

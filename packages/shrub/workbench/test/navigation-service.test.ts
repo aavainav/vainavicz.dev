@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { waitFor } from "@common/testing";
 
 import { NavigationService } from "../src/services/navigation";
+
 import { createRouter } from "./create-router";
 
 describe("NavigationService", () => {

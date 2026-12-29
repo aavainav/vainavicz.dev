@@ -1,6 +1,7 @@
 import React from "react";
 
 import { IModulePage } from "../models/module-page";
+
 import { ErrorBoundary } from "./error-boundary";
 
 /** Defines the module content's props. */

@@ -3,6 +3,7 @@ import { IModule } from "@shrub/core";
 import { waitFor } from "@common/testing";
 
 import { Category, ISiteModuleBootstrapper, IWorkbenchConfiguration, WorkbenchBootstrapper } from "../src";
+
 import { fakeCanvas } from "./fake-canvas";
 
 /** Defines a module whose arrival a test decides. */

@@ -2,6 +2,7 @@ import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { NavigationService } from "../src/services/navigation";
+
 import { createTestModule, startSite } from "./start-site";
 
 /** Clicks a link, or a button, as a visitor would. */

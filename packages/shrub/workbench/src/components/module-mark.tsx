@@ -2,6 +2,7 @@ import React from "react";
 import { ModuleStatus } from "@common/module-loader";
 
 import { Category } from "../models/category";
+
 import { CategoryIcon } from "./category-icon";
 
 /** Defines the mark's props. */

@@ -6,6 +6,7 @@ import { categories } from "../models/category";
 import { statusNames } from "../models/status";
 import { IModuleService } from "../services/module";
 import { INavigationService } from "../services/navigation";
+
 import { ModuleContent } from "./module-content";
 import { ModuleFailure } from "./module-failure";
 import { ModuleMark } from "./module-mark";

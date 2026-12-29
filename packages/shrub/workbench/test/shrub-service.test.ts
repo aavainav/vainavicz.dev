@@ -5,6 +5,7 @@ import { IReactRouterService } from "@common/react-router";
 import { ModuleService } from "../src/services/module";
 import { NavigationService } from "../src/services/navigation";
 import { ShrubService } from "../src/services/shrub";
+
 import { createRouter } from "./create-router";
 import { fakeCanvas } from "./fake-canvas";
 

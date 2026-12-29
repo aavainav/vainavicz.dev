@@ -9,6 +9,7 @@ import { Shrub } from "../src/components/shrub";
 import { ModuleService } from "../src/services/module";
 import { NavigationService } from "../src/services/navigation";
 import { IShrubService, ShrubService } from "../src/services/shrub";
+
 import { createRouter } from "./create-router";
 import { fakeCanvas } from "./fake-canvas";
 

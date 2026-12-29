@@ -4,6 +4,7 @@ import { placeLabels, ILabel } from "../src/map/label";
 import { createLayout, ILayout } from "../src/map/layout";
 import { IMapSize } from "../src/map/stars";
 import { createTree, IMapModule } from "../src/map/tree";
+
 import { fewModules, manyModules, someModules } from "./sample-modules";
 
 const shell = "workbench";

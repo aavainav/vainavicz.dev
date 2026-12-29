@@ -8,6 +8,7 @@ import { Details } from "../src/components/details";
 import { ModuleService } from "../src/services/module";
 import { NavigationService } from "../src/services/navigation";
 import { IShrubService, ShrubService } from "../src/services/shrub";
+
 import { createRouter } from "./create-router";
 
 /** Defines the panel drawn for a test. */

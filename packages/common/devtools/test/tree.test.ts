@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createTree, IMapModule } from "../src/map/tree";
+
 import { fewModules, manyModules, someModules } from "./sample-modules";
 
 const shell = "workbench";

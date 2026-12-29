@@ -3,6 +3,7 @@ import { ModuleStatus } from "@common/module-loader";
 import { useObservableValue, useService } from "@common/react";
 
 import { IModuleService, ISiteModule } from "../services/module";
+
 import { ModuleMark } from "./module-mark";
 
 /** Where the site as a whole is: loading while any module is, then failed if any did. */

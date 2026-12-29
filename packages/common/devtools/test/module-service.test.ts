@@ -4,6 +4,7 @@ import { ModuleStatusService } from "@common/module-loader";
 import { IMapModule } from "../src/map/tree";
 import { IAppModule } from "../src/models/module";
 import { ModuleService } from "../src/services/module";
+
 import { fewModules, manyModules } from "./sample-modules";
 
 /** The loader's record of an app whose modules have all loaded. */

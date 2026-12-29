@@ -3,6 +3,7 @@ import { useObservableValue, useService } from "@common/react";
 
 import { categories } from "../models/category";
 import { IModuleService } from "../services/module";
+
 import { HomeCategory } from "./home-category";
 
 /** The front page: the site's title over every module main.tsx lists, by category, there from the first draw. A category with no module yet is left out. */

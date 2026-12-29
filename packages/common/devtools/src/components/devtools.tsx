@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router";
 import { useObservableValue, useService } from "@common/react";
 
 import { IModuleService } from "../services/module";
+
 import { ModuleMap } from "./module-map";
 
 /** The devtools' page: a header, the map of the app's modules beside the page the address opens, and a footer that counts the modules as they load. */

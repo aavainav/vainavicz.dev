@@ -3,6 +3,7 @@ import { useObservableValue, useService } from "@common/react";
 
 import { IAppModule } from "../models/app";
 import { IAppService } from "../services/app";
+
 import { ModuleDot } from "./module-dot";
 
 /** Names an app's modules, for whoever can't see its dots. */

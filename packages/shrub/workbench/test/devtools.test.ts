@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
+
 import { createTestModule, startSite } from "./start-site";
 
 afterEach(() => {

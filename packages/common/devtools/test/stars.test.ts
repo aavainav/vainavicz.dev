@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { placeStars, IMapSize, IStar } from "../src/map/stars";
 import { createTree, IMapModule } from "../src/map/tree";
+
 import { fewModules, manyModules, someModules } from "./sample-modules";
 
 const shell = "workbench";

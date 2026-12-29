@@ -7,6 +7,7 @@ import { mount } from "@common/testing";
 import { ModuleMap } from "../src/components/module-map";
 import { IMapModule } from "../src/map/tree";
 import { ModuleService } from "../src/services/module";
+
 import { fakeResizeObserver } from "./fake-resize-observer";
 import { fewModules, manyModules } from "./sample-modules";
 

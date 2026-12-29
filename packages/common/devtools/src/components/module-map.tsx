@@ -5,6 +5,7 @@ import { placeLabels, ILabel } from "../map/label";
 import { createLayout, ILayout } from "../map/layout";
 import { IMapSize, IPoint } from "../map/stars";
 import { statusWords, toToneClass, IAppModule } from "../models/module";
+
 import { ModuleName } from "./module-name";
 
 /** Defines the properties of the module map. */
