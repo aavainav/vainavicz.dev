@@ -11,7 +11,7 @@ TypeScript and no build; the web app's `main.tsx` imports `@shrub-app/ui/theme/_
 | `theme/_main.scss` | The entry: `@use`s the theme, then each component's partial, alphabetically. |
 | `theme/_variables.scss` | What isn't a colour: the names of the `$categories`, the font stacks and `$line-width`. |
 | `theme/_theme.scss` | The colours: the `$colors` map, emitted as `--ui-<name>` custom properties. |
-| `theme/components/_<component>.scss` | One partial per component: `_button.scss` (a button), `_category.scss` (a category's colour, and its icon), `_details.scss` (the panel under the shrub), `_home.scss` (the front page: its title, a row to a category, and its modules' rows, each by where its module is), `_module-content.scss` (what a module gives its page: its description, its code and its demo), `_module-mark.scss` (the ring that says where a module is), `_module-page.scss` (a module's page), `_module-skeleton.scss` (the shape of its content, while the module loads), `_not-found.scss` (an address with nothing at it), `_shrub.scss` (the canvas, and the modules' names over it) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the shrub's half, over its details, beside the pages', stacked on a narrow screen, and the footer). |
+| `theme/components/_<component>.scss` | One partial per component: `_button.scss` (a button), `_category.scss` (a category's colour, and its icon), `_details.scss` (the panel under the shrub), `_home.scss` (the front page: its title, a row to a category, and its modules' rows, each by where its module is), `_module-content.scss` (what a module gives its page: its description, its code and its demo), `_module-failure.scss` (what its page shows if it didn't load), `_module-mark.scss` (the ring that says where a module is), `_module-page.scss` (a module's page), `_module-skeleton.scss` (the shape of its content, while the module loads), `_not-found.scss` (an address with nothing at it), `_shrub.scss` (the canvas, and the modules' names over it) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the shrub's half, over its details, beside the pages', stacked on a narrow screen, and the footer). |
 
 ## How it works
 
@@ -28,5 +28,4 @@ TypeScript and no build; the web app's `main.tsx` imports `@shrub-app/ui/theme/_
 
 ## Conventions
 
-[CODING-STANDARDS.md](../../../CODING-STANDARDS.md)'s *Styles*, but that a colour in `_theme.scss` is one value, not a
-`(light, dark)` pair.
+[CODING-STANDARDS.md](../../../CODING-STANDARDS.md)'s *Styles*.

@@ -57,11 +57,11 @@ setTheme(theme: Theme): void {
 | A component's props | `I<Component>Props` | `IEditorProps`, `IConstellationProps` |
 | Unions and aliases | A `type` in PascalCase; never an `enum` | `Theme`, `PanelTab`, `StorageLocation` |
 | A service's token | The interface's own name, keyed `<module>-<name>-service` | `createService<IThemeService>("workbench-theme-service")` |
-| A module's configuration | `I<Module>Configuration` | `IWorkbenchConfiguration`, `IWorkspaceConfiguration` |
+| A module's configuration | `I<Module>Configuration` | `IReactConfiguration`, `IWorkbenchConfiguration` |
 | An event | An `on…` getter over a private emitter, both named for what happened: `<thing>-<what happened>` | `onChanged` over `new EventEmitter<Theme>("theme-changed")`, `onReceived` over `"records-received"` |
 | Private members | `private`, with no `#` or `_` | `private readonly storageKey = "theme";` |
-| A project | The project's own name everywhere | `@projects/records-bot`, id `records-bot`, module `project-records-bot`, `RecordsBotProjectModule`, `RecordsBotProjectBootstrapper` |
-| Element ids | `<area>-<element>__<part>` | `devtools-status__services` |
+| A module | The module's own name everywhere | `@app/workbench`, module `workbench`, `WorkbenchModule`, `WorkbenchBootstrapper` |
+| Element ids | `<module>-<element>__<part>` | `workbench-header__brand` |
 | CSS classes | BEM | `status-bar__toggle`, `theme-toggle__option--on` |
 
 Names are whole words: `panelService`, `listener`, `module => module.default`. Don't use abbreviations or single
@@ -88,7 +88,7 @@ else: not between third-party packages and ours, in a test as anywhere.
 1. Third-party packages, alphabetical by name, ignoring a scope's `@`: `node:fs` in a test, `react`, `react-router`,
    `@shrub/core`, `vitest` in a test, `zod`. `@shrub/core` is one, as it is someone else's package, and so are
    Node's own modules (`node:fs`, `node:url`). `zod` is always `import * as zod from "zod";`.
-2. Our packages, alphabetical by path: `@app/…`, `@areas/…`, `@common/…`, `@projects/…`.
+2. Our packages, alphabetical by path: `@app/…`, `@common/…`.
 3. Relative imports, alphabetical by path (`../` sorts before `./`).
 4. A stylesheet, imported for what it does rather than for a name: `import "@common/ui/theme/_main.scss";`, last in
    the web app's `main.tsx`.
@@ -101,7 +101,7 @@ other capitalized names (classes, components, types), each group alphabetical: `
 import React, { useEffect, useState } from "react";
 import { createService, IModule, IServiceRegistration, Singleton } from "@shrub/core";
 import * as zod from "zod";
-import { IStatusService } from "@app/devtools";
+import { IModuleStatusService } from "@common/module-loader";
 import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
@@ -111,8 +111,9 @@ import { Code } from "./code";
 
 - Another package is imported by its name (`@app/workbench`), never by a path into its folder.
 - A package's `index.ts` lists its `export * from` lines by path, then its named re-exports
-  (`export { bootstrapper as WorkspaceBootstrapper } from "./bootstrapper";`).
-- A project's `index.ts` exports its bootstrapper and nothing else, so its module loads in a chunk of its own.
+  (`export { bootstrapper as ExampleBootstrapper } from "./bootstrapper";`).
+- The `index.ts` of a module that `main.tsx` lists exports its bootstrapper and nothing else, so the module loads in a
+  chunk of its own.
 
 ## Interfaces and types
 
@@ -173,7 +174,7 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 
 - **Behaviour lives in services.** A service is an interface, a token from `createService`, and a class decorated
   `@Singleton`, registered in its module's `configureServices`. Use `@Scoped` only when the service takes a scoped
-  one, as `ServiceCatalogService` does.
+  one.
 
   ```ts
   registration.register<IThemeService, ThemeService>(IThemeService, ThemeService);
@@ -186,33 +187,29 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   through an `on…` getter.
 - **A generic lookup names its type arguments**, even where TypeScript would infer them, so the type shows at the
   call: `useService<IFooService>(IFooService)`, `services.get<IFooService>(IFooService)`,
-  `config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)`,
-  `registerEvent<IPanelService, PanelTab | undefined>(...)`.
+  `config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration)`.
 - **Anything read from outside the code is checked with zod**: storage, a URL, a message from a frame. A value that
   fails its schema gives `undefined` or a default, and never throws at the caller. Storage that is switched off or
   full doesn't throw either.
-- **A module reaches another only through the configuration it offers**: `IWorkbenchConfiguration.registerArea`,
-  `IWorkspaceConfiguration.registerProject`. Each module registers its own services' events with
-  `IDevtoolsConfiguration.registerEvent` in its `configure`.
+- **A module reaches another only through the configuration it offers**, as the
+  workbench draws the site through `IReactConfiguration.render`.
 - **A bootstrapper names the module it imports**, as the module names itself, so the loader can show it loading, or
   failed, before it arrives; the loader fails a module whose name isn't the bootstrapper's:
 
   ```ts
   export const bootstrapper: IModuleBootstrapper = {
-      name: "project-records-bot",
-      load: () => import("./module").then(module => module.RecordsBotProjectModule)
+      name: "example",
+      load: () => import("./module").then(module => module.ExampleModule)
   };
   ```
 
-- **Every area's page is lazy**: its route's `load: () => import("./components/x")`, the page the module's default
-  export.
 - **New dependencies are kept to a minimum.** A package pins exact versions (`"zod": "4.6.7"`) and lists workspace
   packages at `1.0.0`.
 
 ## React components
 
 - One component per file, with its props interface declared above it. A top-level component that is lazily loaded
-  (a route's page, a project's preview) is the file's default export, so the lazy load takes `module.default`:
+  (a route's page) is the file's default export, so the lazy load takes `module.default`:
   `export default function Name({ ... }: INameProps): React.JSX.Element { ... }`. Every other component is a child: a
   named export, imported by name (`import { Orbits } from "./orbits";`), written
   `export const Name = ({ ... }: INameProps): React.JSX.Element => { ... };`.
@@ -242,10 +239,9 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - All styles live in `@common/ui`. A component's styles are one partial, `theme/components/_<component>.scss`,
   `@use`d from `_main.scss` in alphabetical order.
 - Classes are BEM (`block__element--modifier`), and a modifier sits beside its block's class. Ids are never styled.
-- **Everything that differs between light and dark lives in `_theme.scss`**, as a `(light, dark)` pair in `$colors`,
-  read as `var(--ui-<name>)`. No partial has a `[data-theme]` selector of its own.
-- A value the same in both themes is a Sass variable in `_variables.scss`, read through
-  `@use "../variables" as v;` (`v.$accent`, `v.$font-mono`, `v.$line-width`).
+- **Every colour lives in `_theme.scss`**, in `$colors`, and is read as `var(--ui-<name>)`.
+- A value that isn't a colour is a Sass variable in `_variables.scss`, read through `@use "../variables" as v;`
+  (`v.$font-body`).
 - Properties are alphabetical within a rule.
 - When a selector doesn't make a rule's purpose clear, a lowercase `//` comment above it says what it is for.
 - Hex colours are in capitals: `#C7B8FF`.
@@ -264,8 +260,7 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
   ```
 
 - Prose uses British spelling (colour, behaviour). Identifiers keep the platform's spelling (`color`, `$colors`), and
-  a word in prose that names something in the code keeps the code's spelling: the service catalog, as
-  `ServiceCatalogService` spells it.
+  a word in prose that names something in the code keeps the code's spelling.
 - **Every package has a `CLAUDE.md`, updated in the same change as its code.** It covers:
   - what the package is
   - its module and package dependencies
@@ -283,7 +278,7 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - Tests use Vitest and live in the package's `test/` folder, never beside the source. `tsconfig.json` compiles
   `src/` into `dist/`, which other packages import, so a test placed in `src/` would ship.
 - One file per subject, named for it: `theme-service.test.ts` for `ThemeService`, `status-bar.test.ts` for
-  `StatusBar`. A helper shared by a package's tests sits beside them without `.test` (`draw-workspace.ts`).
+  `StatusBar`. A helper shared by a package's tests sits beside them without `.test` (`start-site.ts`).
 - Test files are `.ts`. A component is built with `createElement` and drawn with `@common/testing`'s `mount`, inside
   `ServicesContext.Provider`.
 - `describe` names what is tested: the class, component or function. Each `it` is a plain sentence saying what it does:
@@ -295,7 +290,7 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 - The Vitest config restores spies and stubbed globals (`restoreMocks`, `unstubGlobals`), so a test doesn't restore
   its own. Fake timers are switched back in `afterEach`. A test that depends on today's date pins the clock with
   `vi.setSystemTime`.
-- A test that writes to storage or sets `data-theme` clears it in `afterEach`.
+- A test that writes to storage clears it in `afterEach`.
 - A non-null `!` on a query known to match is fine in a test.
 - Vitest strips types without checking them, so run `yarn test-types` as well as `yarn test`.
 
@@ -303,13 +298,8 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 
 - `yarn build`, `yarn test` and `yarn test-types` pass.
 - The package's `CLAUDE.md` describes the change.
-- A new package starts from a template: `@projects/atom-forms` for a project, `@areas/workspace` for an area. It
-  needs:
+- A new package is laid out as the ones beside it are. It needs:
   - its `CLAUDE.md`, `tsconfig.json`, `test/tsconfig.json` and `vitest.config.ts`
   - the scripts `build`, `clean`, `test`, `test-types` and `test-watch`
-  - its bootstrapper added to `packages/web/src/main.tsx`
-
-  A project whose preview is still a placeholder may leave out the test files and scripts until its real preview
-  brings its first tests; its `CLAUDE.md` says so.
+  - its bootstrapper added to `packages/web/src/main.tsx`, if it is a module that loads on its own
 - New styles are a partial `@use`d from `_main.scss`.
-- After atom.forms changes, run `yarn previews` and commit the files it writes.

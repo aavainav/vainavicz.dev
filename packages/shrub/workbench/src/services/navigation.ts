@@ -14,6 +14,9 @@ export interface INavigationService {
     readonly onNavigated: IEvent<string>;
     /** The page's address on the site, as in `/module/<name>`. */
     readonly path: string;
+
+    /** Loads the whole site again, at the page open, as the browser's own reload does. */
+    reload: () => void;
 }
 
 /** Follows where the visitor is, read from the router, which has to be created first. */
@@ -45,4 +48,9 @@ export class NavigationService implements INavigationService {
     get onNavigated(): IEvent<string> { return this.navigated.event; }
 
     get path(): string { return this.routerService.router.state.location.pathname; }
+
+    reload(): void {
+        // a browser can remember that a chunk failed, and answer its next import() without asking for it again
+        location.reload();
+    }
 }

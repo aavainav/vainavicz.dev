@@ -38,9 +38,9 @@ module loads (`ModuleMark`), and the footer counts them.
 (`ModulePage`), and `NotFound` at any other, or for a module `main.tsx` doesn't list. A module adds no route of its
 own: one route serves them all, so a page opens at once, before its module has arrived. `toModulePath` makes the
 address. `NavigationService` follows where the visitor is, from the router, so nothing has to tell it: the address,
-the module the page is about, and whether a link opened it, with `onNavigated` raised as each page opens. What another
-service needs to know of the address goes there. A page opened by a link takes the focus to its title, as the link
-followed is gone with its page.
+the module the page is about, and whether a link opened it, with `onNavigated` raised as each page opens; and it loads
+the site again (`reload`). What another service needs to know of the address goes there. A page opened by a link takes
+the focus to its title, as the link followed is gone with its page.
 
 **What a module's page shows comes with the module.** It depends on `WorkbenchModule` and registers its page in its
 `configure`, so main.tsx, and the main bundle, hold nothing but its name and category:
@@ -57,6 +57,12 @@ module's own chunk; it is drawn inside the site's services, so it can use them, 
 page. One that throws as it draws is replaced, in its frame alone, by words that say so (`ErrorBoundary`); without
 that React Router would put its own error screen in place of the whole site. An error thrown in a demo's event
 handler, or in a promise, stops nothing being drawn, so it only reaches the console.
+
+**A module that didn't load has a page that says so**, with a *Try again* button (`ModuleFailure`), and the rest of the
+site carries on. The button loads the whole site again at the same address (`INavigationService.reload`), rather than
+the module alone. A browser can remember that a chunk failed: Chromium does when the server answers with an error, and
+its next `import()` fails without asking again. A new release can also have replaced the chunk with one of another
+name, which only a new `index.html` knows.
 
 **The front page lists the modules by category**, in `categories`' order, leaving out a category with none. A module's
 category is on its bootstrapper, not in the module, as the page shows it before the module has arrived; the loader keeps
@@ -95,8 +101,9 @@ branches, the one lit with `isLit`.
 `workbench-details__status`, `workbench-details__category`, `workbench-main`, `workbench-home`,
 `workbench-home__<module>`, `workbench-category__<category>`, `workbench-module`, `workbench-module__back`,
 `workbench-module__name`, `workbench-module__status`, `workbench-module__description`, `workbench-module__sample`,
-`workbench-module__demo`, `workbench-not-found`, `workbench-not-found__home`, `workbench-footer`,
-`workbench-footer__count`. They are for tests; styling is by the BEM classes `@shrub-app/ui` defines.
+`workbench-module__demo`, `workbench-module__failure`, `workbench-module__retry`, `workbench-not-found`,
+`workbench-not-found__home`, `workbench-footer`, `workbench-footer__count`. They are for tests; styling is by the BEM
+classes `@shrub-app/ui` defines.
 
 ## Tests
 
@@ -110,7 +117,7 @@ branches, the one lit with `isLit`.
   own; all of them raised as one loads; and the page one registers.
 - `module-page.test.ts`: a module's page opened from its row, its star or its address, before the module has arrived,
   and closed; its skeleton, then its description; a demo started afresh on each page; its branch lit and its star
-  marked while it is open; the focus; and an address with nothing at it.
+  marked while it is open; the focus; one that didn't load tried again; and an address with nothing at it.
 - `module-content.test.ts`: a module's description, its code as written and its demo; a demo that throws, said so in
   its place alone; and no part for what the module lacks.
 - `navigation-service.test.ts`: where the site starts; each address raised as its page opens; the module on a module's

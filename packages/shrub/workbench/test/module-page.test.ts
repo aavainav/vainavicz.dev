@@ -1,6 +1,7 @@
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { NavigationService } from "../src/services/navigation";
 import { createTestModule, startSite } from "./start-site";
 
 /** Clicks a link, or a button, as a visitor would. */
@@ -77,6 +78,25 @@ describe("ModulePage", () => {
 
         expect(readPage()).toEqual(["broken", "Didn't load"]);
         expect(document.querySelector(".module-skeleton")).toBeNull();
+    });
+
+    it("tries a module that didn't load again by loading the site again, and offers it for no other", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const reload = vi.spyOn(NavigationService.prototype, "reload").mockImplementation(() => undefined);
+        const broken = createTestModule("broken");
+        const quick = createTestModule("quick");
+        await startSite(broken, quick);
+        await broken.fail();
+        await quick.land();
+
+        click("#workbench-shrub__quick");
+        expect(document.querySelector("#workbench-module__retry")).toBeNull();
+
+        click("#workbench-shrub__broken");
+        expect(document.querySelector("#workbench-module__failure")!.textContent).toContain("This module didn't load.");
+        click("#workbench-module__retry");
+        expect(reload).toHaveBeenCalledOnce();
+        expect(location.pathname).toBe("/module/broken");
     });
 
     it("keeps its module's details under the shrub, and marks its star as the page open, until it closes", async () => {

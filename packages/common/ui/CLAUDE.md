@@ -23,5 +23,4 @@ web app's dependency).
 
 ## Conventions
 
-[CODING-STANDARDS.md](../../../CODING-STANDARDS.md)'s *Styles*, but that a colour in `_theme.scss` is one value, not a
-`(light, dark)` pair.
+[CODING-STANDARDS.md](../../../CODING-STANDARDS.md)'s *Styles*.

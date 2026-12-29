@@ -1,0 +1,16 @@
+// what a module's page shows in place of the rest when the module didn't load
+
+.module-failure {
+    margin-top: 22px;
+}
+
+.module-failure__title {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.module-failure__text {
+    color: var(--ui-muted);
+    margin: 4px 0 20px;
+}
