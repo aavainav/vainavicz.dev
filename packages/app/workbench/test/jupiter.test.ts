@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ILine, IPart } from "../src/drawings/drawing";
-import { createJupiterParts } from "../src/drawings/jupiter";
+import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 12, 20];
 /** Where the handoff's Jupiter has the names, for one to six modules: how far across, how far down, and the side. */
@@ -102,5 +102,26 @@ describe("createJupiterParts", () => {
             expect(hooked).toHaveLength(1);
             expect(points.filter(({ x, y }) => y < toHeightAt(top, x) || y > toHeightAt(bottom, x))).toEqual([]);
         }
+    });
+});
+
+describe("createJupiter", () => {
+    const { core, createParts, name, scenery } = createJupiter();
+
+    it("puts Shrub in the middle of the planet and the app's name below it", () => {
+        expect(core.disc).toMatchObject({ isFilled: true, radius: 46, x: 640, y: 286 });
+        expect(core.halo.filter(({ radius }) => radius <= core.disc.radius)).toEqual([]);
+        expect(name).toEqual({ x: 640, y: 600 });
+    });
+
+    it("has four moons, clear of the planet", () => {
+        const moons = scenery.circles.filter(({ isFilled }) => isFilled);
+
+        expect(moons.map(({ radius, x, y }) => [x, y, radius])).toEqual([[400, 122, 13], [916, 240, 10], [884, 462, 9], [352, 314, 7]]);
+        expect(moons.filter(({ radius, x, y }) => Math.hypot(x - 640, y - 286) < 200 + radius)).toEqual([]);
+    });
+
+    it("draws the parts for the number of modules it is given", () => {
+        expect(createParts(3)).toEqual(createJupiterParts(3));
     });
 });

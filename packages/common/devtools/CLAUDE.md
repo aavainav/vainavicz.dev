@@ -42,8 +42,11 @@ follow `modules`, and none reads the loader's entries itself.
 `ModuleMap` (`src/components/module-map.tsx`) draws the map as SVG, filling its pane: the branches, then a star for each
 module, a link to its page. A `ResizeObserver` gives it the pane's size, so it draws nothing until the first report, and
 again at each change. A star is dashed, with no core, until its module loads, and takes the error's colour if it fails;
-a branch that leads to nothing loaded is faint. The names aren't drawn yet, so a star's `aria-label` alone says its name
-and status.
+a branch that leads to nothing loaded is faint.
+
+`ModuleName` (`src/components/module-name.tsx`) draws a module's name, over the stars, with its status under it unless
+it has loaded. A name with no room isn't drawn. The names are `aria-hidden`: a star's `aria-label` says its name and
+status, whether or not its name is drawn.
 
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
 nothing of React, services, colours or a module's status.
@@ -78,6 +81,7 @@ nothing of React, services, colours or a module's status.
 - `_variables.scss`: the font stacks and `$line-width`.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
 - `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
+- `components/_module-name.scss`: a module's name on the map, and the status under it.
 
 **This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
 lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
@@ -106,9 +110,9 @@ id starts with `devtools-` too. They are for tests; styling is by the BEM classe
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
-- `module-map.test.ts`: a star for each module, linked to its page and in its colour; one that failed, and one still
-  loading; finer branches for many tips; room to press each star; and the map drawn again as its pane changes size, or
-  not at all in one with none.
+- `module-map.test.ts`: a star for each module, linked to its page and in its colour; its name, or none where there is
+  no room; one that failed, and one still loading, each with its status; finer branches for many tips; room to press
+  each star; and the map drawn again as its pane changes size, or not at all in one with none.
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.

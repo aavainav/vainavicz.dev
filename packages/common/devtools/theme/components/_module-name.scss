@@ -1,0 +1,24 @@
+@use "../variables" as v;
+
+// a module's name on the map, edged in the background's colour so it reads over a branch. a press goes through it, to a
+// star it may cover
+
+.devtools-module-name {
+    fill: var(--devtools-ink);
+    font-family: v.$font-body;
+    font-weight: 600;
+    paint-order: stroke;
+    pointer-events: none;
+    stroke: var(--devtools-background);
+    stroke-linejoin: round;
+    stroke-width: 4px;
+}
+
+.devtools-module-name--failed {
+    fill: var(--devtools-error);
+}
+
+.devtools-module-name__status {
+    font-size: 12px;
+    font-weight: 500;
+}

@@ -1,18 +1,19 @@
-import { ILine, IPart } from "./drawing";
+import { ICore, IDrawing, ILine, IPart } from "./drawing";
+import { createMoon } from "./moon";
+import { toRadians, toSteps } from "./numbers";
 import {
     outlineBands,
     placeLabels,
     shareBelts,
     toEvenEdges,
     toPlanetLines,
-    toRadians,
     toRing,
-    toSteps,
     IPlace,
     IPlanet,
     Bend,
     LineStyle
 } from "./planet";
+import { createSky } from "./sky";
 
 /** Defines a line of cloud. */
 interface ICloud {
@@ -59,6 +60,20 @@ const ripples = [
     { height: 0.02, waves: 10 },
     { height: 0.01, waves: 9 },
     { height: 0.015, waves: 10 }
+];
+
+const core: ICore = {
+    disc: { ...planet.center, isFilled: true, opacity: 1, radius: 46, width: 1.8 },
+    halo: [
+        { ...planet.center, isFilled: true, opacity: 1, radius: 53, width: 0 },
+        { ...planet.center, isFilled: false, opacity: 0.45, radius: 53, width: 1 }
+    ]
+};
+const moons = [
+    { craters: [{ radius: 0.26, x: -0.3, y: -0.2 }, { radius: 0.2, x: 0.3, y: 0.25 }, { radius: 0.14, x: 0.1, y: -0.5 }], radius: 13, x: 400, y: 122 },
+    { craters: [{ radius: 0.22, x: -0.35, y: -0.25 }, { radius: 0.26, x: 0.3, y: 0.15 }], radius: 10, x: 916, y: 240 },
+    { craters: [{ radius: 0.3, x: -0.2, y: 0 }], radius: 9, x: 884, y: 462 },
+    { craters: [], radius: 7, x: 352, y: 314 }
 ];
 
 /** The latitude part of the way down a band: `0` is its top edge and `1` its bottom one. */
@@ -185,4 +200,19 @@ export function createJupiterParts(count: number): ReadonlyArray<IPart> {
 
     const edges = toEvenEdges(planet, count);
     return createBands(edges, outlineBands(planet, edges, bendRoundStorm), [...createBandClouds(edges), ...createStorms()]);
+}
+
+/** Draws Jupiter: its bands are an app's modules, with Shrub in the middle, and its four largest moons and a sky of stars behind it. */
+export function createJupiter(): IDrawing {
+    const layers = [createSky({ ...planet.center, height: 226, share: 0.02, width: 232 }), ...moons.map(createMoon)];
+    return {
+        core,
+        createParts: createJupiterParts,
+        name: { x: 640, y: 600 },
+        scenery: {
+            circles: layers.flatMap(({ circles }) => circles),
+            lines: layers.flatMap(({ lines }) => lines),
+            stars: layers.flatMap(({ stars }) => stars)
+        }
+    };
 }

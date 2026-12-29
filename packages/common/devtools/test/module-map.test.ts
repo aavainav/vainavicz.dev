@@ -35,6 +35,11 @@ function findStar(name: string): Element | null {
     return document.querySelector(`#devtools-map__${name}`);
 }
 
+/** What each name shown on the map says, its status included. */
+function readNames(): ReadonlyArray<string | null> {
+    return [...document.querySelectorAll(".devtools-module-name")].map(name => name.textContent);
+}
+
 describe("ModuleMap", () => {
     it("draws a star for every module, a link to its page", () => {
         fakeResizeObserver(wide);
@@ -44,6 +49,13 @@ describe("ModuleMap", () => {
 
         expect(stars.map(star => star.getAttribute("href"))).toEqual(fewModules.map(({ name }) => `/devtools/${name}`));
         expect(findStar("project")?.getAttribute("aria-label")).toBe("project, loaded");
+    });
+
+    it("names every module, with no status under one that has loaded", () => {
+        fakeResizeObserver(wide);
+        drawMap(fewModules);
+
+        expect(readNames()).toEqual(fewModules.map(({ name }) => name));
     });
 
     it("colours each star by its module, and dashes the way to a root alone", () => {
@@ -57,7 +69,7 @@ describe("ModuleMap", () => {
         expect(document.querySelector(".devtools-module-map__line--dashed")?.classList).toContain("devtools--tone-root");
     });
 
-    it("marks a module that failed: no core, and a faint branch", () => {
+    it("marks a module that failed: no core, a faint branch, and its status under its name", () => {
         fakeResizeObserver(wide);
         drawMap(fewModules, { failed: "project" });
 
@@ -65,14 +77,16 @@ describe("ModuleMap", () => {
         expect(findStar("project")?.getAttribute("aria-label")).toBe("project, didn't load");
         expect(findStar("project")?.querySelector(".devtools-module-map__core")).toBeNull();
         expect(document.querySelectorAll(".devtools-module-map__line--faint")).toHaveLength(1);
+        expect(document.querySelector(".devtools-module-name--failed")?.textContent).toBe("projectdidn't load");
     });
 
-    it("marks one still loading, in its own colour", () => {
+    it("marks one still loading, in its own colour, with its status under its name", () => {
         fakeResizeObserver(wide);
         drawMap(fewModules, { loading: "project" });
 
         expect(findStar("project")?.classList).toContain("devtools-module-map__star--loading");
         expect(findStar("project")?.classList).not.toContain("devtools--failed");
+        expect(readNames()).toContain("projectloading…");
     });
 
     it("draws finer branches on a map with many tips", () => {
@@ -90,6 +104,14 @@ describe("ModuleMap", () => {
 
         expect(targets).toHaveLength(manyModules.length);
         expect(targets.filter(target => Number(target.getAttribute("r")) < 22)).toEqual([]);
+    });
+
+    it("leaves out a name with no room", () => {
+        fakeResizeObserver(phone);
+        drawMap(manyModules);
+
+        expect(readNames()).toContain("workbench");
+        expect(readNames().length).toBeLessThan(manyModules.length);
     });
 
     it("is drawn again when its pane changes size", () => {

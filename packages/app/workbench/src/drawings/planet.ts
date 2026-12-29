@@ -1,4 +1,5 @@
 import { ILabel, ILine, IPart, IPoint } from "./drawing";
+import { toRadians, toSteps } from "./numbers";
 
 /** Defines a planet, seen from a little above its equator. */
 export interface IPlanet {
@@ -53,16 +54,6 @@ const rimStyle: LineStyle = { opacity: 1, width: 2 };
 const rimTolerance = 1e-6;
 /** The room between the rim and a name. */
 const labelGap = 20;
-
-/** The numbers from one to another, both included, a step apart. */
-export function toSteps(from: number, to: number, step: number): ReadonlyArray<number> {
-    return Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, index) => from + index * step);
-}
-
-/** Turns degrees into radians. */
-export function toRadians(degrees: number): number {
-    return degrees * Math.PI / 180;
-}
 
 /** Where a place on a planet is in the drawing. */
 function placePoint({ center, radius, tilt }: IPlanet, { latitude, longitude }: IPlace): IPlacedPoint {

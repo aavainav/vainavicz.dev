@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { ILine, IPoint } from "../src/drawings/drawing";
-import { outlineBands, toEvenEdges, toPlanetLines, toRadians, IPlanet } from "../src/drawings/planet";
+import { toRadians } from "../src/drawings/numbers";
+import { outlineBands, toEvenEdges, toPlanetLines, IPlanet } from "../src/drawings/planet";
 
 const planet: IPlanet = { center: { x: 640, y: 286 }, radius: 200, tilt: toRadians(9) };
 /** The edges of the six belts in the handoff's Jupiter, whose points these tests expect. */
