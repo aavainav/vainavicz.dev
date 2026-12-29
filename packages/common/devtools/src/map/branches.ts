@@ -28,6 +28,8 @@ export interface ILine {
 export interface IBranches {
     /** The dots along them. */
     readonly dots: ReadonlyArray<IDot>;
+    /** Whether there are so many tips that they are drawn finer. */
+    readonly isCrowded: boolean;
     /** The stretches they are made of; those that serve a module run in order from the shell to its star. */
     readonly lines: ReadonlyArray<ILine>;
 }
@@ -90,7 +92,7 @@ function toBends({ colorOf, from, isRoot, key, serves, to }: IStretch, center: I
 export function growBranches(modules: ReadonlyArray<IPlacedModule>, shell: string, stars: ReadonlyMap<string, IStar>, size: IMapSize): IBranches {
     const center = stars.get(shell);
     if (!center) {
-        return { dots: [], lines: [] };
+        return { dots: [], isCrowded: false, lines: [] };
     }
 
     // the stars that hang from a module's, from left to right
@@ -129,9 +131,11 @@ export function growBranches(modules: ReadonlyArray<IPlacedModule>, shell: strin
     ];
 
     const tips = modules.filter(({ isRoot, name }) => !isRoot && toChildren(name).length === 0);
-    const bent = stretches.map(stretch => ({ ...stretch, bends: toBends(stretch, center, size, tips.length > 16) }));
+    const isCrowded = tips.length > 16;
+    const bent = stretches.map(stretch => ({ ...stretch, bends: toBends(stretch, center, size, isCrowded) }));
     return {
         dots: bent.flatMap(({ bends, colorOf, isFork, serves, to }) => isFork ? [...bends, { colorOf, radius: 4, serves, x: to.x, y: to.y }] : bends),
+        isCrowded,
         lines: bent.map(({ bends, colorOf, from, isRoot, serves, to }) => ({
             colorOf,
             isDashed: isRoot,

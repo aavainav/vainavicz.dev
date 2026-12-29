@@ -1,0 +1,63 @@
+// the map, which fills its pane. what is about a module has its tone's class, so it is drawn in var(--devtools-tone)
+
+.devtools-module-map {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.devtools-module-map__line {
+    fill: none;
+    opacity: 0.88;
+    stroke: var(--devtools-tone);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5px;
+}
+
+// finer on a map with many tips
+.devtools-module-map--crowded .devtools-module-map__line {
+    stroke-width: 1.8px;
+}
+
+// the way to a root: round dots, as a dash this short is all cap
+.devtools-module-map__line--dashed {
+    stroke-dasharray: 1 7;
+}
+
+// a stretch that leads to nothing loaded
+.devtools-module-map__line--faint {
+    opacity: 0.45;
+}
+
+.devtools-module-map__core,
+.devtools-module-map__dot {
+    fill: var(--devtools-tone);
+}
+
+// filled, so the branches stop at its edge
+.devtools-module-map__ring {
+    fill: var(--devtools-background);
+    stroke: var(--devtools-tone);
+}
+
+.devtools-module-map__star--failed .devtools-module-map__ring,
+.devtools-module-map__star--loading .devtools-module-map__ring {
+    stroke-dasharray: 5 4.2;
+}
+
+// what is pressed: wider than the star, and seen only when the star has the focus
+.devtools-module-map__target {
+    fill: transparent;
+}
+
+// a circle in place of the usual outline, whose corners would cut into the star's name
+.devtools-module-map__star:focus-visible {
+    outline: none;
+}
+
+.devtools-module-map__star:focus-visible .devtools-module-map__target {
+    stroke: var(--devtools-ink);
+    stroke-width: 2px;
+}

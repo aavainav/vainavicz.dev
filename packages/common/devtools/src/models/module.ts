@@ -24,3 +24,11 @@ export interface IAppModule {
     /** What colours it. */
     readonly tone: ModuleTone;
 }
+
+/** What a module's status is called on the page. */
+export const statusWords: Readonly<Record<ModuleStatus, string>> = { failed: "Didn't load", loaded: "Loaded", loading: "Loading…" };
+
+/** The theme's classes for a module's colour, which is the error's once it has failed. */
+export function toToneClass({ status, tone }: IAppModule): string {
+    return `devtools--tone-${tone}${status === "failed" ? " devtools--failed" : ""}`;
+}

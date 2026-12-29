@@ -9,6 +9,13 @@ import { unmountAll } from "./mounted";
 // jsdom has no matchMedia, so every query goes unmatched, as on a desktop; a test playing a phone stubs one that matches
 if (typeof window !== "undefined") {
     window.matchMedia = query => fakeMediaQueryList(query, false);
+
+    // nor a ResizeObserver, as it lays nothing out; a test about something's size stubs one that reports it
+    window.ResizeObserver ??= class {
+        disconnect(): void {}
+        observe(): void {}
+        unobserve(): void {}
+    };
 }
 
 afterEach(() => unmountAll());

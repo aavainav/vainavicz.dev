@@ -42,6 +42,12 @@ Its styles are `@common/ui`'s, not its own.
   apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out again
   as one registers. An app that another app needs takes a place after every other module.
 - **The first app to register is chosen**, until `choose` is called with another's id; an id no app has is passed over.
+- **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
+  colours. `drawing.ts` has the shapes they share: a part for each module, with its lines and where its name goes.
+  `planet.ts` is for any planet: it cuts one into bands, draws lines on the side of it that faces us, places the names,
+  and shares six belts out among one to six modules. `jupiter.ts` is Jupiter: `createJupiterParts(count)`. Up to six
+  modules it is the handoff's drawing; past six, each has a band as high as the others, and the storm and the ovals stay
+  where they are, in the band their middle is in. Nothing shows them yet.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -60,4 +66,8 @@ at any address; and the shell drawn before a listed module has arrived, which is
 held in order, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone
 of a module two apps share, and of an app another needs; and the first app chosen, then another. `app-list.test.ts`: the
 names of the apps, in order; their modules' dots, in their colours, and the label that names them; an app with none; the
-first app chosen, then the one clicked; and one added as it registers.
+first app chosen, then the one clicked; and one added as it registers. `planet.test.ts`: the bands' edges and rim where
+the handoff's Jupiter has them; bands of even height, from one to twenty; and lines cut where they go behind the planet.
+`jupiter.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names, and the number of
+lines, of the handoff's Jupiter up to six modules; room between the names up to forty; the storm in one part; and the
+hooks of cloud inside one band.

@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router";
 import { useObservableValue, useService } from "@common/react";
 
 import { IModuleService } from "../services/module";
+import { ModuleMap } from "./module-map";
 
 /** The devtools' page: a header, the map of the app's modules beside the page the address opens, and a footer that counts the modules as they load. */
 export default function Devtools(): React.JSX.Element {
@@ -22,7 +23,9 @@ export default function Devtools(): React.JSX.Element {
                 </Link>
             </header>
             <div className="devtools__main">
-                <div id="devtools-map" className="devtools__map" />
+                <nav id="devtools-map" className="devtools__map" aria-label="Module map">
+                    <ModuleMap modules={modules} />
+                </nav>
                 <main id="devtools-side" className="devtools__side">
                     {isMissing && (
                         <p id="devtools-missing" className="devtools__missing">

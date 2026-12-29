@@ -19,8 +19,8 @@ Module dependencies: `ReactRouterModule`. Package dependencies: `@common/event-e
 workbench creates the router as it configures, and a route added after that is ignored.
 
 The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` doesn't export it. It draws the header,
-the map's pane, the page's pane and the footer's counts, and says so when no module has the name in the address. The
-two panes are otherwise empty until the map and the pages are added.
+the map, the page's pane and the footer's counts, and says so when no module has the name in the address. The page's
+pane is otherwise empty until the pages are added.
 
 ## The modules
 
@@ -32,10 +32,18 @@ follow `modules`, and none reads the loader's entries itself.
 - `host` and `isRoot` come from `createTree`, called once per change; the shell has no `host`.
 - `dependents` are the modules that need one themselves, not through another.
 - `tone` is the module's place among those that are neither the shell nor a root, `0` to `9` and round again; or
-  `"shell"` or `"root"`. It names a class of the theme's, `devtools--tone-<tone>`.
+  `"shell"` or `"root"`. It names a class of the theme's, `devtools--tone-<tone>`; `toToneClass` gives a module's
+  classes, `devtools--failed` among them once it has failed.
+- `statusWords` is what each status is called on the page.
 - The shell is `workbench`, a constant until an app needs another name.
 
 ## The map
+
+`ModuleMap` (`src/components/module-map.tsx`) draws the map as SVG, filling its pane: the branches, then a star for each
+module, a link to its page. A `ResizeObserver` gives it the pane's size, so it draws nothing until the first report, and
+again at each change. A star is dashed, with no core, until its module loads, and takes the error's colour if it fails;
+a branch that leads to nothing loaded is faint. The names aren't drawn yet, so a star's `aria-label` alone says its name
+and status.
 
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
 nothing of React, services, colours or a module's status.
@@ -50,7 +58,8 @@ nothing of React, services, colours or a module's status.
   design.
 - `branches.ts`: `growBranches` draws the way from the shell to each star as lines, bending at small dots. More than
   three from one star share stems, which fork. A line or a dot names the module whose colour it takes (`colorOf`) and
-  the modules whose way it is on (`serves`), so one module's way can be lit.
+  the modules whose way it is on (`serves`), so one module's way can be lit. `isCrowded` says there are more than 16
+  tips, whose branches are drawn finer.
 - `label.ts`: `placeLabels(layout, size, noted)` puts each module's name above, below or beside its star, wherever it
   covers the least, and marks one with no room `isHidden`. `noted` names the modules with their status under their name,
   which takes a second line.
@@ -68,6 +77,7 @@ nothing of React, services, colours or a module's status.
   wins over the others.
 - `_variables.scss`: the font stacks and `$line-width`.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
+- `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
 
 **This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
 lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
@@ -81,9 +91,9 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 
 ## Element ids
 
-`devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-side`, `devtools-missing`,
-`devtools-missing__home`, `devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They
-are for tests; styling is by the BEM classes.
+`devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
+`devtools-side`, `devtools-missing`, `devtools-missing__home`, `devtools-footer`, `devtools-footer__count`. Every other
+id starts with `devtools-` too. They are for tests; styling is by the BEM classes.
 
 ## Tests
 
@@ -96,6 +106,9 @@ are for tests; styling is by the BEM classes.
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
+- `module-map.test.ts`: a star for each module, linked to its page and in its colour; one that failed, and one still
+  loading; finer branches for many tips; room to press each star; and the map drawn again as its pane changes size, or
+  not at all in one with none.
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.
@@ -109,4 +122,5 @@ are for tests; styling is by the BEM classes.
   failed module's colour wins over its tone.
 - `tree.test.ts`: apps of 1, 5, 12 and 32 modules; a module that needs several; the roots; one whose dependencies
   aren't known, or aren't listed; and loops.
-- `sample-modules.ts` holds the apps of 5, 12 and 32 modules the map's tests share.
+- `sample-modules.ts` holds the apps of 5, 12 and 32 modules the map's tests share, and `fake-resize-observer.ts` gives
+  the map's pane a size, as jsdom lays nothing out.
