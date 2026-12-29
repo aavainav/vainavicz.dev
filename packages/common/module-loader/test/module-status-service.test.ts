@@ -2,6 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { ModuleStatusService } from "../src";
 
+/** The record of modules that have arrived, from the names of what each needs. */
+function createStatuses(modules: Readonly<Record<string, ReadonlyArray<string>>>): ModuleStatusService {
+    const moduleStatusService = new ModuleStatusService();
+    Object.entries(modules).forEach(([name, dependencies]) => moduleStatusService.setArrived(name, dependencies));
+    return moduleStatusService;
+}
+
 describe("ModuleStatusService", () => {
     it("adds a module main.tsx lists as loading as its download begins, and raises the entries", () => {
         const moduleStatusService = new ModuleStatusService();
@@ -62,5 +69,38 @@ describe("ModuleStatusService", () => {
         moduleStatusService.setLoaded("workspace");
 
         expect(moduleStatusService.entries.value.map(entry => entry.name)).toEqual(["workspace", "devtools"]);
+    });
+
+    it("follows what a module needs all the way down, and leaves out the module itself", () => {
+        const moduleStatusService = createStatuses({ core: [], shell: ["core"], area: ["shell"], app: ["area"], other: ["core"] });
+
+        expect(moduleStatusService.getModuleDependencies("app")).toEqual(["area", "shell", "core"]);
+    });
+
+    it("answers the nearest modules a module needs first, in the order each lists them", () => {
+        const moduleStatusService = createStatuses({ react: [], router: [], store: [], shell: ["react", "router"], app: ["shell", "store"] });
+
+        expect(moduleStatusService.getModuleDependencies("app")).toEqual(["shell", "store", "react", "router"]);
+    });
+
+    it("answers a module needed two ways once, where it is nearest", () => {
+        const moduleStatusService = createStatuses({ core: [], shell: ["core"], area: ["shell"], app: ["area", "core"] });
+
+        expect(moduleStatusService.getModuleDependencies("app")).toEqual(["area", "core", "shell"]);
+    });
+
+    it("answers each module once when modules need each other", () => {
+        const moduleStatusService = createStatuses({ first: ["second"], second: ["first"], app: ["first"] });
+
+        expect(moduleStatusService.getModuleDependencies("app")).toEqual(["first", "second"]);
+        expect(moduleStatusService.getModuleDependencies("first")).toEqual(["second"]);
+    });
+
+    it("answers no needed modules for one it hasn't heard of, or whose dependencies aren't known yet", () => {
+        const moduleStatusService = new ModuleStatusService();
+        moduleStatusService.setLoading("app");
+
+        expect(moduleStatusService.getModuleDependencies("missing")).toEqual([]);
+        expect(moduleStatusService.getModuleDependencies("app")).toEqual([]);
     });
 });

@@ -12,6 +12,19 @@ this package is built on.
 Module dependencies: none. Package dependencies: `@common/event-emitter`, `@common/module-loader`, `@common/react`,
 `@shrub/core`, `react-router`.
 
+## The modules
+
+`IModuleService` (`src/services/module.ts`) holds the app's modules as the devtools show them: `modules`, an
+`IObservableValue` of `IAppModule` (`src/models/module.ts`), worked out from the loader's `IModuleStatusService` and
+again each time its `entries` change. The loader keeps every entry, so the service can be made at any time. Components
+follow `modules`, and none reads the loader's entries itself.
+
+- `host` and `isRoot` come from `createTree`, called once per change; the shell has no `host`.
+- `dependents` are the modules that need one themselves, not through another.
+- `tone` is the module's place among those that are neither the shell nor a root, `0` to `9` and round again; or
+  `"shell"` or `"root"`. It names a class of the theme's, `devtools--tone-<tone>`.
+- The shell is `workbench`, a constant until an app needs another name.
+
 ## The map
 
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
@@ -60,12 +73,15 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 ## Tests
 
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias;
-`oxc.decorator.legacy` lets the loader's `@Singleton` compile.
+`oxc.decorator.legacy` lets `@Singleton` compile.
 
 - `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
+- `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
+  made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
+  the dependents; and the tones, in turn.
 - `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
 - `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the

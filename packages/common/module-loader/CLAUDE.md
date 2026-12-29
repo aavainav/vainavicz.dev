@@ -19,7 +19,7 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@shru
 | `IModuleBootstrapper` | What an area or a project exports, and the web app's `main.tsx` lists: `{ name, load }`, the name of the module it imports and the lazy import of it (`load: () => import("./module").then(module => module.WorkspaceModule)`), so the module loads as a chunk of its own and can be shown loading, or failed, before it arrives; and a `category`, for a site that groups its modules. |
 | `IModuleLoaderOptions` | What `load` is given: `bootstrappers` and `modules`. |
 | `ModuleSorter` / `ISortedModule` | Puts modules in the order the loader loads them: `add(dependency, name?)` answers the module's name, and `modules` answers each module put with the names of its `dependencies`. See *Order*. |
-| `IModuleStatusService` / `ModuleStatusService` | Where each module is: `entries`, an `IObservableValue`, is one per module in the order each was first heard of, and changes as any of them does; the loader calls `setLoading`, `setArrived`, `setLoaded` and `setFailed`. See *Statuses*. |
+| `IModuleStatusService` / `ModuleStatusService` | Where each module is: `entries`, an `IObservableValue`, is one per module in the order each was first heard of, and changes as any of them does; the loader calls `setLoading`, `setArrived`, `setLoaded` and `setFailed`. `getModuleDependencies(name)` answers every module the one named needs, and what those need in turn, the nearest first; none for one it hasn't heard of, or whose `dependencies` aren't known yet. See *Statuses*. |
 | `IModuleEntry`, `IModuleError`, `ModuleLifecycleMethod`, `ModuleStatus`, `ModuleStep` | A module as recorded: its `name`, `status` (`"failed" \| "loaded" \| "loading"`), whether `main.tsx` lists it (`isListed`), its `category` if its bootstrapper gives one, the names of its `dependencies`, which `lifecycleMethods` it defines, when it arrived (`arrivedAt`), and what went wrong (`error`: its `message`, `stack` and the `step`, `"configure" \| "configureServices" \| "import" \| "initialize"`). |
 
 ## How it works
@@ -94,7 +94,9 @@ alias; `oxc.decorator.legacy` lets `@Singleton` compile.
 
 - `module-status-service.test.ts`: a listed module added as loading, its category kept; arrived, then loaded, each
   replacing its entry; the entries raised at each change; a failure with its message, stack and step; something thrown
-  that isn't an `Error` read as words; and the entries in the order each was first heard of.
+  that isn't an `Error` read as words; the entries in the order each was first heard of; and what a module needs,
+  followed all the way down without the module itself: the nearest first, one needed two ways answered once, modules
+  that need each other, and one not heard of, or whose dependencies aren't known yet.
 - `module-sorter.test.ts`: modules after the ones they need, each `add` answering its name; a class made once; a
   module given itself, and one whose name is put already left where it is; shrub's refusals in shrub's words; and a
   bootstrapper whose module has another name.

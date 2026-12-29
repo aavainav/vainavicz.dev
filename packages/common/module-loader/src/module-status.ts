@@ -47,6 +47,8 @@ export interface IModuleStatusService {
     /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, loads or fails. */
     readonly entries: IObservableValue<ReadonlyArray<IModuleEntry>>;
 
+    /** Every module the one named needs, and what those need in turn, by name: the nearest first, each one once. */
+    getModuleDependencies: (name: string) => ReadonlyArray<string>;
     /** Records that a module arrived and was put in order: the modules it needs, when its import resolved, unless it came with the page, and which lifecycle methods it defines. */
     setArrived: (name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>) => void;
     /** Records that a module failed: the step, and what was thrown. */
@@ -68,6 +70,21 @@ export class ModuleStatusService implements IModuleStatusService {
     private readonly current = new ObservableValue<ReadonlyArray<IModuleEntry>>("module-entries-changed", []);
 
     get entries(): IObservableValue<ReadonlyArray<IModuleEntry>> { return this.current; }
+
+    getModuleDependencies(name: string): ReadonlyArray<string> {
+        const dependencies = new Map(this.current.value.map(entry => [entry.name, entry.dependencies]));
+        const found = new Set([name]);
+
+        // the loop goes on to each name added on the way, so it works outwards from the module named, and a loop of modules ends
+        for (const module of found) {
+            for (const needed of dependencies.get(module) ?? []) {
+                found.add(needed);
+            }
+        }
+
+        // the first is the module named, which isn't one it needs
+        return [...found].slice(1);
+    }
 
     setArrived(name: string, dependencies: ReadonlyArray<string>, arrivedAt?: number, lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>): void {
         this.update(name, entry => ({ ...entry, arrivedAt, dependencies, lifecycleMethods }));
