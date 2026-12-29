@@ -1,0 +1,46 @@
+@use "../variables" as v;
+
+// the event emitter's demo: a button, over a row for each way of listening
+
+.event-demo__listeners {
+    border-collapse: collapse;
+    margin-top: 22px;
+    width: 100%;
+}
+
+.event-demo__heading,
+.event-demo__hears,
+.event-demo__name,
+.event-demo__times {
+    border-bottom: v.$line-width solid var(--ui-line);
+    padding: 9px 12px 9px 0;
+    text-align: left;
+}
+
+.event-demo__heading {
+    color: var(--ui-muted);
+    font-size: 12.5px;
+    font-weight: 400;
+}
+
+.event-demo__name {
+    font-family: v.$font-mono;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.event-demo__hears {
+    color: var(--ui-muted);
+}
+
+.event-demo__heading--times,
+.event-demo__times {
+    padding-right: 0;
+    text-align: right;
+}
+
+// the count, in the category's colour, its digits all one width so it stays put as it goes up
+.event-demo__times {
+    color: var(--category);
+    font-variant-numeric: tabular-nums;
+}

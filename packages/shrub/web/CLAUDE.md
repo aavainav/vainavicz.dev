@@ -4,18 +4,18 @@ The Vite app that serves the shrub site: `index.html`, with the page's title, it
 `#root` element; `src/main.tsx`, which imports the site's stylesheet and starts the workbench; and `src/trials.ts`, the
 trial modules, with their demo, `src/trial-demo.tsx`. It holds no features of its own.
 
-Package dependencies: `@shrub-app/ui`, `@shrub-app/workbench`, `sass-embedded` (which Vite compiles `@shrub-app/ui`'s
-SCSS with).
+Package dependencies: `@shrub-app/event-emitter`, `@shrub-app/ui`, `@shrub-app/workbench`, `sass-embedded` (which Vite
+compiles `@shrub-app/ui`'s SCSS with).
 
 ## How it works
 
 `main.tsx` calls `WorkbenchBootstrapper.start({ bootstrappers: [...] })`. A module joins the site by adding its
 bootstrapper to that list, with its category (`ISiteModuleBootstrapper`).
 
-**Six trial modules stand in until the first real one**, to watch the site load with, at least one to a category: five
-arrive, from half a second (`early`) to six seconds (`slow`), and `broken` fails after three. Each that arrives
-registers a page that says so, with a sample and a demo, which has a button to break it.
-They do nothing else, and `trials.ts` and `trial-demo.tsx` go when they do.
+**`event-emitter` is the first real module, and five trials stand in for the rest**, to watch the site load with, at
+least one to each category with no module of its own: four arrive, from one second (`quick`) to six (`slow`), and
+`broken` fails after three. Each that arrives registers a page that says so, with a sample and a demo, which has a
+button to break it. They do nothing else, and `trials.ts` and `trial-demo.tsx` go once every category has a module.
 
 **The fonts' stylesheet is for print until it arrives**, then for every medium (`onload`), so the page draws without
 waiting for the font server. A stylesheet for the screen keeps the page blank until it answers.

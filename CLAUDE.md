@@ -13,7 +13,7 @@ A second site is being built beside it, in `packages/shrub`: a showcase of modul
 | `packages/app/workbench` | `@app/workbench`: the shell the site's modules load into. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`; and the site's own `module-loader`, which loads the shrub modules in place of shrub's loader, every module's chunk downloading at once, and records each module's status. |
 | `packages/common/ui` | `@common/ui`: the site's look in SCSS: its colours, its font stacks, each component's styles. |
-| `packages/shrub/*` | The shrub site: `workbench` (`@shrub-app/workbench`), the shell its modules load into; `ui` (`@shrub-app/ui`), its look in SCSS; and `web` (`shrub-web`), its Vite app. Deployed to shrub.vainavicz.dev from its own Netlify site. |
+| `packages/shrub/*` | The shrub site: `workbench` (`@shrub-app/workbench`), the shell its modules load into; `event-emitter` (`@shrub-app/event-emitter`), its module for `@common/event-emitter`; `ui` (`@shrub-app/ui`), its look in SCSS; and `web` (`shrub-web`), its Vite app. Deployed to shrub.vainavicz.dev from its own Netlify site. |
 | `packages/web` | The Vite app: `index.html` and the `main.tsx` that loads the shrub modules. |
 | `netlify.toml` | Shared Netlify settings: Node 24, and every address that isn't a file answered by `index.html`, as the pages are drawn in the browser. Each site's build command and publish folder live in its Netlify dashboard: the portfolio runs `yarn build && yarn build-web` and publishes `packages/web/dist`; shrub runs `yarn build && yarn build-shrub` and publishes `packages/shrub/web/dist`. |
 

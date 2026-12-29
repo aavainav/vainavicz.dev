@@ -32,12 +32,11 @@ function createTrial(name: string, category: Category, milliseconds: number, isB
     };
 }
 
-/** The trial modules, one or more to a category, to watch the site load with until it has a module of its own; this file goes once it does. */
+/** The trial modules, to watch the site load with, one or more to each category with no module of its own yet; this file goes once every category has one. */
 export const trials = [
     createTrial("quick", "interface", 1000),
     createTrial("steady", "interface", 2000),
     createTrial("broken", "routing", 3000, true),
     createTrial("slow", "startup", 6000),
-    createTrial("early", "events", 500),
     createTrial("late", "dev-tools", 4500)
 ];
