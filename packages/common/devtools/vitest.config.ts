@@ -1,0 +1,34 @@
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
+
+/** The workspace packages the devtools reach, mapped to their source, so their tests need no build first. */
+const packageSources: Readonly<Record<string, string>> = {
+    "@common/event-emitter": "../event-emitter/src/index.ts",
+    "@common/module-loader": "../module-loader/src/index.ts",
+    "@common/react": "../react/src/index.ts",
+    "@common/testing": "../testing/src/index.ts"
+};
+
+export default defineConfig({
+    // the loader's status service has a @Singleton, a legacy decorator, which oxc takes only when told
+    oxc: {
+        decorator: { legacy: true }
+    },
+    resolve: {
+        alias: Object.fromEntries(Object.entries(packageSources).map(([name, source]) => [name, fileURLToPath(new URL(source, import.meta.url))]))
+    },
+    test: {
+        name: "@common/devtools",
+        environment: "jsdom",
+        // pinned, since the default glob would also scan `dist`
+        include: ["test/**/*.test.ts"],
+        // one environment per worker rather than per file; each file keeps a context of its own
+        pool: "vmThreads",
+        // a spy one test puts in place is taken out before the next
+        restoreMocks: true,
+        // tells React it is under test, and takes down whatever a test mounted once it ends
+        setupFiles: [fileURLToPath(new URL("../testing/src/setup.ts", import.meta.url))],
+        // as is a global one test stubs
+        unstubGlobals: true
+    }
+});

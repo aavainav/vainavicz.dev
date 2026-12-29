@@ -1,7 +1,7 @@
 import { createConfig, createOptions, createService, IModule, IModuleConfigurator, IServiceCollection, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader, ServiceMap } from "@shrub/core";
 import { describe, expect, it, vi } from "vitest";
 
-import { IModuleBootstrapper, IModuleEntry, IModuleStatusService, ModuleLoader } from "../src";
+import { IModuleBootstrapper, IModuleEntry, IModuleStatusService, ModuleLifecycleMethod, ModuleLoader } from "../src";
 
 /** Defines a small site of modules, each writing the hooks it runs to the same list: a core, a shell that needs it and configures the modules after it inside its next, an area that needs the shell, and a project that needs the area. */
 interface ISite {
@@ -12,6 +12,9 @@ interface ISite {
     /** The shell's class: the main bundle. */
     readonly shell: ModuleConstructor;
 }
+
+/** The lifecycle methods each module createModule makes defines: all the loader calls, in order. */
+const everyMethod: ReadonlyArray<ModuleLifecycleMethod> = ["initialize", "configureServices", "configure"];
 
 /** Makes a module class named `name` that needs `dependencies`, writing each hook it runs to `calls`; `configure`, if given, runs inside its own configure. */
 function createModule(calls: string[], name: string, dependencies: ModuleConstructor[] = [], configure?: (configurator: IModuleConfigurator) => Promise<void>): ModuleConstructor {
@@ -50,9 +53,9 @@ function toBootstrapper(name: string, module: ModuleInstanceOrConstructor): IMod
     return { name, load: async () => module };
 }
 
-/** The statuses the load recorded, without which are listed, their times or the stacks of their errors, which differ from run to run. */
-function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt" | "isListed">[] {
-    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, isListed, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
+/** The statuses the load recorded, without which are listed, their lifecycle methods, their times or the stacks of their errors, which differ from run to run. */
+function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt" | "isListed" | "lifecycleMethods">[] {
+    return services.get<IModuleStatusService>(IModuleStatusService).entries.map(({ arrivedAt, error, isListed, lifecycleMethods, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
 }
 
 describe("ModuleLoader", () => {
@@ -161,7 +164,7 @@ describe("ModuleLoader", () => {
         const loader = new ModuleLoader();
 
         const loading = loader.load({ bootstrappers: [{ name: "area", load: () => landing.promise }], modules: [site.shell] });
-        expect(loader.statuses.entries).toEqual([{ name: "core", needs: [], status: "loading" }, { name: "shell", needs: ["core"], status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
+        expect(loader.statuses.entries).toEqual([{ lifecycleMethods: everyMethod, name: "core", needs: [], status: "loading" }, { lifecycleMethods: everyMethod, name: "shell", needs: ["core"], status: "loading" }, { isListed: true, name: "area", status: "loading" }]);
 
         landing.resolve(site.area);
         const services = await loading;
@@ -174,6 +177,25 @@ describe("ModuleLoader", () => {
         void loader.load({ bootstrappers: [{ category: "events", name: "area", load: () => new Promise(() => undefined) }], modules: [] });
 
         expect(loader.statuses.entries).toEqual([{ category: "events", isListed: true, name: "area", status: "loading" }]);
+    });
+
+    it("records which lifecycle methods each module defines, in the order they run, and nothing for one whose import fails", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const some: IModule = { name: "some", configure: () => undefined, configureServices: undefined, initialize: () => undefined };
+        const none: IModule = { name: "none" };
+        const loader = new ModuleLoader();
+
+        await loader.load({
+            bootstrappers: [toBootstrapper("some", some), toBootstrapper("none", none), { name: "area", load: () => Promise.reject(new Error("offline")) }],
+            modules: [createModule([], "all")]
+        });
+
+        expect(loader.statuses.entries.map(({ lifecycleMethods, name }) => ({ lifecycleMethods, name }))).toEqual([
+            { lifecycleMethods: everyMethod, name: "all" },
+            { lifecycleMethods: ["initialize", "configure"], name: "some" },
+            { lifecycleMethods: [], name: "none" },
+            { lifecycleMethods: undefined, name: "area" }
+        ]);
     });
 
     it("fails a module whose import fails, and every module that needs it, writing each to the console, and loads the rest", async () => {
@@ -226,7 +248,7 @@ describe("ModuleLoader", () => {
         landing.resolve(site.area);
 
         const area = (await loading).get<IModuleStatusService>(IModuleStatusService).entries.find(entry => entry.name === "area");
-        expect(area).toEqual({ arrivedAt: expect.any(Number), isListed: true, name: "area", needs: ["shell"], status: "loaded" });
+        expect(area).toEqual({ arrivedAt: expect.any(Number), isListed: true, lifecycleMethods: everyMethod, name: "area", needs: ["shell"], status: "loaded" });
         expect(area?.arrivedAt).toBeGreaterThanOrEqual(broughtAt);
     });
 

@@ -1,7 +1,7 @@
-import { IModuleConfigurationType, IModuleConfigurator, IModuleInitializer, IOptions, IServiceCollection, ModuleInstanceOrConstructor, ServiceMap } from "@shrub/core";
+import { IModule, IModuleConfigurationType, IModuleConfigurator, IModuleInitializer, IOptions, IServiceCollection, ModuleInstanceOrConstructor, ServiceMap } from "@shrub/core";
 
 import { ISortedModule, ModuleSorter } from "./module-sorter";
-import { IModuleStatusService, ModuleStatusService, ModuleStep } from "./module-status";
+import { IModuleStatusService, ModuleLifecycleMethod, ModuleStatusService, ModuleStep } from "./module-status";
 
 /** Defines what main.tsx lists for an area or a project: its module's name, and the lazy import of it, so it loads as a chunk of its own. */
 export interface IModuleBootstrapper {
@@ -24,6 +24,14 @@ export interface IModuleLoaderOptions {
 
 /** A configuration's callback, as a module registers it. */
 type ConfigurationCallback = (configurator: IModuleConfigurator) => unknown;
+
+/** The lifecycle methods the loader calls, in the order it calls them. */
+const lifecycleMethods: ReadonlyArray<ModuleLifecycleMethod> = ["initialize", "configureServices", "configure"];
+
+/** Which of those a module defines, in the same order. */
+function toLifecycleMethods(module: IModule): ReadonlyArray<ModuleLifecycleMethod> {
+    return lifecycleMethods.filter(method => module[method] !== undefined);
+}
 
 /** Loads the site's modules with shrub's hooks, progressively: the main bundle's first, waiting for no chunk, so the site draws as soon as they have configured; then each bootstrapper's module as its chunk lands, whatever order they land in, so one that is slow holds up only the modules that need it. Every chunk downloads at once, where shrub's walk awaits each in turn. Each group of modules put in order (`ModuleSorter`) runs shrub's hooks as shrub's load does: every `initialize`, every `configureServices` into the one `ServiceMap`, then `configure` as one chain with `next`. The services stay open for every group's registrations, and are frozen once every module has loaded or failed. A module that fails at any step is marked failed and written to the console, and every module that needs it fails with it; the rest load. Each step is recorded in `IModuleStatusService`, registered before any module, so every module can read it; `statuses` is the same service, there from the moment the loader is made, so a load can be followed as it goes. A loader loads once. */
 export class ModuleLoader {
@@ -171,7 +179,7 @@ export class ModuleLoader {
         } finally {
             // a module put ahead of one refused is in the order all the same, and loads
             for (const { module, needs } of this.sorter.modules.filter((entry, index) => index >= before || entry.module.name === name)) {
-                this.statusService.setArrived(module.name, needs, this.arrivals.get(module.name));
+                this.statusService.setArrived(module.name, needs, this.arrivals.get(module.name), toLifecycleMethods(module));
             }
         }
 
