@@ -30,8 +30,11 @@ Its styles are `@common/ui`'s, not its own.
 - **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
   `WorkbenchModule`, as a route added after the router is created is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
-  `configure`, so the site has an app once its module has loaded, and none whose module failed. `AppList` shows their
-  names, following `IAppService` through `useObservableValue`; they aren't links, as an app has no page yet.
+  `configure`, so the site has an app once its module has loaded, and none whose module failed.
+- **`AppList` shows each app as a button that chooses it**, following `IAppService` through `useObservableValue`: its
+  name, over a `ModuleDot` for every module it needs. The chosen app has `aria-pressed`, and is in italics at full
+  strength; the others are upright and dimmed. An app's dots are one image to a screen reader, whose label names the
+  modules.
 - **An app's modules are read, never listed.** `AppService` asks `IModuleStatusService.getModuleDependencies` for every
   module the app needs, all the way down, the nearest first. The loader records them before the app's `configure` runs,
   so they are there as it registers.
@@ -39,7 +42,6 @@ Its styles are `@common/ui`'s, not its own.
   apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out again
   as one registers. An app that another app needs takes a place after every other module.
 - **The first app to register is chosen**, until `choose` is called with another's id; an id no app has is passed over.
-  Nothing shows the choice yet.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -57,4 +59,5 @@ at any address; and the shell drawn before a listed module has arrived, which is
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held in order, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone
 of a module two apps share, and of an app another needs; and the first app chosen, then another. `app-list.test.ts`: the
-names of the apps, in order, and one added as it registers.
+names of the apps, in order; their modules' dots, in their colours, and the label that names them; an app with none; the
+first app chosen, then the one clicked; and one added as it registers.

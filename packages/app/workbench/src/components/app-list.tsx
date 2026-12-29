@@ -1,16 +1,35 @@
 import React from "react";
 import { useObservableValue, useService } from "@common/react";
 
+import { IAppModule } from "../models/app";
 import { IAppService } from "../services/app";
+import { ModuleDot } from "./module-dot";
 
-/** The site's apps, by name, each added as it registers. */
+/** Names an app's modules, for whoever can't see its dots. */
+function toModuleNames(modules: ReadonlyArray<IAppModule>): string {
+    return `Modules: ${modules.map(({ name }) => name).join(", ")}`;
+}
+
+/** The site's apps, each added as it registers: a button that chooses it, with its name over a dot for every module it needs. */
 export const AppList = (): React.JSX.Element => {
     const appService = useService<IAppService>(IAppService);
     const apps = useObservableValue(appService.apps);
+    const chosen = useObservableValue(appService.chosen);
 
     return (
         <ul id="workbench-apps" className="app-list" aria-label="Apps">
-            {apps.map(({ id, title }) => <li key={id} id={`workbench-apps__${id}`} className="app-list__app">{title}</li>)}
+            {apps.map(({ id, modules, title }) => (
+                <li key={id}>
+                    <button id={`workbench-apps__${id}`} type="button" className={id === chosen ? "app-list__app app-list__app--chosen" : "app-list__app"} aria-pressed={id === chosen} onClick={() => appService.choose(id)}>
+                        <span className="app-list__title">{title}</span>
+                        {modules.length > 0 && (
+                            <span className="app-list__modules" role="img" aria-label={toModuleNames(modules)}>
+                                {modules.map(({ name, tone }) => <ModuleDot key={name} tone={tone} />)}
+                            </span>
+                        )}
+                    </button>
+                </li>
+            ))}
         </ul>
     );
 };

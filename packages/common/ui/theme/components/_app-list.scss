@@ -1,6 +1,7 @@
 @use "../variables" as v;
 
-// the apps' names, over the right of the main area; on a narrower page, in a row across its top
+// the apps, each its name over its modules' dots, over the right of the main area; on a narrower page, in a row across
+// its top
 
 .app-list {
     display: flex;
@@ -16,11 +17,45 @@
 }
 
 .app-list__app {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+    font: inherit;
+    opacity: 0.55;
+    padding: 6px 0;
+    text-align: left;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
+
+// after the hover above, which it outdoes: the chosen app stays at full strength
+.app-list__app--chosen,
+.app-list__app--chosen:hover {
+    opacity: 1;
+}
+
+.app-list__title {
+    display: block;
     font-family: v.$font-display;
     font-size: 31px;
-    font-style: italic;
     line-height: 1.1;
-    padding: 6px 0;
+}
+
+.app-list__app--chosen .app-list__title {
+    font-style: italic;
+}
+
+// the dots go on to another line when an app needs more modules than fit on one
+.app-list__modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
 }
 
 @media (max-width: 1180px) {
@@ -41,8 +76,29 @@
         right: 18px;
     }
 
+    // as tall as a finger needs
     .app-list__app {
-        font-size: 21px;
+        min-height: 44px;
         padding: 9px 0;
+    }
+
+    .app-list__title {
+        font-size: 21px;
+    }
+
+    .app-list__modules {
+        gap: 4px;
+        margin-top: 3px;
+    }
+
+    .app-list__modules .module-dot {
+        height: 5px;
+        width: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-list__app {
+        transition: none;
     }
 }

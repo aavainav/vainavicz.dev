@@ -1,0 +1,14 @@
+// a module's dot, in the colour of its tone: one of the ten in _theme.scss
+
+.module-dot {
+    border-radius: 50%;
+    flex: none;
+    height: 7px;
+    width: 7px;
+}
+
+@for $tone from 0 through 9 {
+    .module-dot--#{$tone} {
+        background-color: var(--ui-module-#{$tone});
+    }
+}
