@@ -82,15 +82,16 @@ A type inferred from a zod schema follows its schema, since it can't come first 
 
 ### Imports
 
-Imports come in this order. A blank line comes before the relative imports and before a stylesheet, and nowhere
-else: not between third-party packages and ours, in a test as anywhere.
+Imports come in this order. A blank line comes before the relative imports, between those from `../` and those
+from `./`, and before a stylesheet, and nowhere else: not between third-party packages and ours, in a test as anywhere.
 
 1. Third-party packages, alphabetical by name, ignoring a scope's `@`: `node:fs` in a test, `react`, `react-router`,
    `@shrub/core`, `vitest` in a test, `zod`. `@shrub/core` is one, as it is someone else's package, and so are
    Node's own modules (`node:fs`, `node:url`). `zod` is always `import * as zod from "zod";`.
 2. Our packages, alphabetical by path: `@app/…`, `@common/…`.
-3. Relative imports, alphabetical by path (`../` sorts before `./`).
-4. A stylesheet, imported for what it does rather than for a name: `import "@common/ui/theme/_main.scss";`, last in
+3. Relative imports from `../`, alphabetical by path. In a component, these are the models, services and helpers.
+4. Relative imports from `./`, alphabetical by path. In a component, these are the other components.
+5. A stylesheet, imported for what it does rather than for a name: `import "@common/ui/theme/_main.scss";`, last in
    the web app's `main.tsx`.
 
 Inside the braces, lowercase names (functions, values) come first, then interfaces (`I` and a capital), then the
@@ -106,6 +107,7 @@ import { useService } from "@common/react";
 
 import { IProject } from "../models/project";
 import { IDraftService, ITabService } from "../services";
+
 import { Code } from "./code";
 ```
 

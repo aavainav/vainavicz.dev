@@ -11,7 +11,7 @@ web app's dependency).
 | `theme/_main.scss` | The entry: `@use`s the theme, then each component's partial, alphabetically. |
 | `theme/_variables.scss` | What isn't a colour: the font stacks. |
 | `theme/_theme.scss` | The colours: the `$colors` map, emitted as `--ui-<name>` custom properties. `--ui-module-0` to `--ui-module-9` are the modules', one for each `tone` `@app/workbench` gives a module. |
-| `theme/components/_<component>.scss` | One partial per component: `_app-list.scss` (the apps' names, over their modules' dots), `_headline.scss` (the front page's title), `_module-dot.scss` (a module's dot, in the colour of its tone) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the main area and the footer). |
+| `theme/components/_<component>.scss` | One partial per component: `_app-list.scss` (the apps' names, over their modules' dots), `_drawing.scss` (the drawing of the chosen app, behind the rest of the main area), `_headline.scss` (the front page's title), `_module-dot.scss` (a module's dot, in the colour of its tone) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the main area and the footer). |
 
 ## How it works
 

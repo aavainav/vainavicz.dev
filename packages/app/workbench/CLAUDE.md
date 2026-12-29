@@ -1,8 +1,8 @@
 # `@app/workbench`
 
 The shell of the site, which its modules load into: a header, with a link to Adam's GitHub, the main area, with the
-list of apps and the headline, and a footer. `WorkbenchModule` owns the router and renders the app, and draws before any
-module has arrived.
+list of apps and the headline over a drawing of the app chosen, and a footer. `WorkbenchModule` owns the router and
+renders the app, and draws before any module has arrived.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
 `@common/event-emitter`, `@common/module-loader` (which loads the site, and records what each app needs),
@@ -50,14 +50,18 @@ Its styles are `@common/ui`'s, not its own.
   planet: it cuts one into bands, draws lines on the side of it that faces us, places the names, and shares six belts
   out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's
   drawing; past six, each has a band as high as the others, and the storm and the ovals stay where they are, in the band
-  their middle is in. Nothing shows them yet.
+  their middle is in.
+- **`Drawing` shows the chosen app's drawing**, behind the list and the headline: the scenery, a part for each module in
+  its colour, Shrub, then the names. It makes the drawing once, and only the parts again for another app. With no modules
+  it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label names the
+  app and its modules.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
-`workbench-apps`, `workbench-apps__<app>`, `workbench-headline`, `workbench-footer`. They are for tests; styling is by
-the BEM classes `@common/ui` defines.
+`workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
+`workbench-headline`, `workbench-footer`. They are for tests; styling is by the BEM classes `@common/ui` defines.
 
 ## Tests
 
@@ -75,4 +79,6 @@ the handoff's Jupiter has them; bands of even height, from one to twenty; and li
 lines, of the handoff's Jupiter up to six modules; room between the names up to forty; the storm in one part; the
 hooks of cloud inside one band; and Shrub, the app's name and the moons in their places. `moon.test.ts`: a moon's disc,
 craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and
-those drawn alike in one group.
+those drawn alike in one group. `drawing.test.ts`: a part for each module, in its colour and with all its lines, and a
+name for each, growing away from the drawing; Shrub, the app's name, and the label that says what is drawn; an app that
+needs no modules; no app, then the first to register; and another app chosen, which keeps the scenery.

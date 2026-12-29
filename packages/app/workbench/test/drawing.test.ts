@@ -1,0 +1,91 @@
+import { act, createElement } from "react";
+import { describe, expect, it } from "vitest";
+import { ModuleStatusService } from "@common/module-loader";
+import { ServicesContext } from "@common/react";
+import { createServices, mount } from "@common/testing";
+
+import { IAppService, AppService } from "../src";
+import { Drawing } from "../src/components/drawing";
+import { createJupiterParts } from "../src/drawings/jupiter";
+
+/** Makes the service over a loader's record of an app for each count given, which needs that many modules: `module-0`, `module-1` and on. */
+function createAppService(...counts: number[]): AppService {
+    const moduleStatusService = new ModuleStatusService();
+    const names = Array.from({ length: Math.max(0, ...counts) }, (_, index) => `module-${index}`);
+    names.forEach(name => moduleStatusService.setArrived(name, []));
+    counts.forEach(count => moduleStatusService.setArrived(`app-${count}`, names.slice(0, count)));
+
+    const appService = new AppService(moduleStatusService);
+    counts.forEach(count => appService.registerApp({ id: `app-${count}`, title: `App ${count}` }));
+    return appService;
+}
+
+/** Draws the drawing on the service given, and answers what it is drawn in. */
+function mountDrawing(appService: AppService): HTMLElement {
+    const services = createServices(registration => registration.registerInstance(IAppService, appService));
+    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(Drawing))).container;
+}
+
+/** The text of every element a selector finds. */
+function toTexts(container: HTMLElement, selector: string): (string | null)[] {
+    return [...container.querySelectorAll(selector)].map(element => element.textContent);
+}
+
+describe("Drawing", () => {
+    it("draws a part in its colour, with all its lines, for every module the app needs", () => {
+        for (const count of [3, 9, 12]) {
+            const parts = [...mountDrawing(createAppService(count)).querySelectorAll(".drawing__part")];
+
+            // the colours repeat after ten
+            expect(parts.map(part => part.getAttribute("class"))).toEqual(Array.from({ length: count }, (_, index) => `drawing__part drawing__part--${index % 10}`));
+            expect(parts.map(part => part.querySelectorAll("path").length)).toEqual(createJupiterParts(count).map(({ lines }) => lines.length));
+        }
+    });
+
+    it("names every module, growing away from the drawing", () => {
+        for (const count of [3, 9]) {
+            const names = [...mountDrawing(createAppService(count)).querySelectorAll(".drawing__name")];
+
+            expect(names.map(name => name.textContent)).toEqual(Array.from({ length: count }, (_, index) => `+ module-${index}`));
+            expect(names.map(name => name.getAttribute("text-anchor"))).toEqual(createJupiterParts(count).map(({ label }) => label.side < 0 ? "end" : "start"));
+        }
+    });
+
+    it("shows Shrub and the app's name, and says what is drawn", () => {
+        const container = mountDrawing(createAppService(2));
+
+        expect(toTexts(container, "#workbench-drawing__core text")).toEqual(["Shrub", "The core"]);
+        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["App 2", "Built on Shrub"]);
+        expect(container.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("App 2, built on Shrub with module-0, module-1");
+    });
+
+    it("shows only Shrub and the app's name for an app that needs no modules", () => {
+        const container = mountDrawing(createAppService(0));
+
+        expect(toTexts(container, "text")).toEqual(["Shrub", "The core", "App 0", "Built on Shrub"]);
+        expect(container.querySelector(".drawing__part")).toBeNull();
+        expect(container.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("App 0, built on Shrub");
+    });
+
+    it("shows only Shrub before any app has registered, then the first one", async () => {
+        const appService = createAppService();
+        const container = mountDrawing(appService);
+        expect(toTexts(container, "text")).toEqual(["Shrub", "The core"]);
+
+        await act(async () => appService.registerApp({ id: "late", title: "Late" }));
+
+        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["Late", "Built on Shrub"]);
+    });
+
+    it("draws the parts of another app when it is chosen, and keeps the scenery", () => {
+        const appService = createAppService(3, 9);
+        const container = mountDrawing(appService);
+        const scenery = container.querySelector(".drawing__scenery");
+        expect(container.querySelectorAll(".drawing__part")).toHaveLength(3);
+
+        act(() => appService.choose("app-9"));
+
+        expect(container.querySelectorAll(".drawing__part")).toHaveLength(9);
+        expect(container.querySelector(".drawing__scenery")).toBe(scenery);
+    });
+});

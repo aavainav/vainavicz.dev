@@ -1,0 +1,66 @@
+// the drawing of the chosen app, behind the list of apps and the headline. it is as large as fits in the main area, and
+// its sky runs past both sides, up to the edges of the page
+
+.drawing {
+    container-type: size;
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+.drawing__canvas {
+    // one pixel of the page, in the drawing's own units, so the words are the same size however large the drawing is.
+    // the drawing is 1280 units wide, and 1.72 times as wide as it is high; tan(atan2()) divides one length by another
+    --drawing-pixel: tan(atan2(1280px, min(100cqw, 172cqh)));
+
+    display: block;
+    fill: none;
+    height: 100%;
+    overflow: visible;
+    stroke: var(--ui-ink);
+    stroke-linejoin: round;
+    width: 100%;
+}
+
+// a star is a line of no length, so its round ends are all there is of it
+.drawing__scenery {
+    stroke-linecap: round;
+}
+
+// hides what is behind it
+.drawing__circle--filled {
+    fill: var(--ui-background);
+}
+
+@for $tone from 0 through 9 {
+    .drawing__part--#{$tone},
+    .drawing__stars--#{$tone} {
+        stroke: var(--ui-module-#{$tone});
+    }
+}
+
+// the words have an edge in the background's colour, drawn behind them, which clears the lines and stars around them
+.drawing__name,
+.drawing__text,
+.drawing__title {
+    dominant-baseline: central;
+    fill: var(--ui-ink);
+    font-size: calc(13px * var(--drawing-pixel));
+    paint-order: stroke;
+    stroke: var(--ui-background);
+    stroke-width: 0.5em;
+}
+
+.drawing__text,
+.drawing__title {
+    text-anchor: middle;
+}
+
+.drawing__text {
+    fill: var(--ui-muted);
+}
+
+.drawing__title {
+    font-size: calc(16px * var(--drawing-pixel));
+    font-weight: 500;
+}
