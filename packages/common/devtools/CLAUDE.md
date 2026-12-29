@@ -17,9 +17,20 @@ Module dependencies: none. Package dependencies: `@common/event-emitter`, `@comm
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
 nothing of React, services, colours or a module's status.
 
+- `layout.ts`: `createLayout(modules, shell, size)` gives the whole map but the names: its `stars`, `lines` and `dots`.
 - `tree.ts`: `createTree(modules, shell)` finds what each module hangs from: of the modules it needs, the one furthest
   from the shell. What the shell needs, and what those need, are its roots (`isRoot`), and hang below it. A module
   whose dependencies aren't known yet hangs from the shell, so it can move once it arrives.
+- `stars.ts`: `placeStars(modules, shell, size)` places a star for each module `createTree` placed, and the shell's: what
+  plugs into the shell fans out above it, each module's fullest branch in the middle, and its roots below. A star keeps
+  its `angle` and `distance` from the shell beside its `x` and `y`, for the branches to follow. Its numbers are the
+  design.
+- `branches.ts`: `growBranches` draws the way from the shell to each star as lines, bending at small dots. More than
+  three from one star share stems, which fork. A line or a dot names the module whose colour it takes (`colorOf`) and
+  the modules whose way it is on (`serves`), so one module's way can be lit.
+- `label.ts`: `placeLabels(layout, size, noted)` puts each module's name above, below or beside its star, wherever it
+  covers the least, and marks one with no room `isHidden`. `noted` names the modules with their status under their name,
+  which takes a second line.
 - `random.ts`: `toRandom(text)` gives a name the same number every time, so the map keeps its shape. Its constants are
   the design: changing one changes every map.
 
@@ -33,8 +44,14 @@ nothing of React, services, colours or a module's status.
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias;
 `oxc.decorator.legacy` lets the loader's `@Singleton` compile.
 
+- `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
+  edge; and the room for a status.
+- `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
+  shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
 - `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
+- `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the
+  roots below the shell; the fullest branch in the middle; and one still loading.
 - `tree.test.ts`: apps of 1, 5, 12 and 32 modules; a module that needs several; the roots; one whose dependencies
   aren't known, or aren't listed; and loops.
 - `sample-modules.ts` holds the apps of 5, 12 and 32 modules the map's tests share.
