@@ -1,15 +1,35 @@
 import { createElement, StrictMode } from "react";
 import { RouterProvider } from "react-router";
-import { IModule, IModuleConfigurator } from "@shrub/core";
+import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServiceRegistration } from "@shrub/core";
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
 import { Workbench } from "./components/workbench";
+import { IApp } from "./models/app";
+import { IAppService, AppService } from "./services/app";
+
+export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
+
+/** Defines how other modules plug into the workbench. */
+export interface IWorkbenchConfiguration {
+    /** Adds an app to the site. */
+    registerApp: (app: IApp) => void;
+}
 
 /** Defines the workbench module: the shell, in the main bundle, so it draws before any module main.tsx lists has arrived. */
 export class WorkbenchModule implements IModule {
     readonly name = "workbench";
     readonly dependencies = [ReactModule, ReactRouterModule];
+
+    initialize({ config }: IModuleInitializer): void {
+        config(IWorkbenchConfiguration).register(({ services }: IModuleConfigurator) => ({
+            registerApp: app => services.get<IAppService>(IAppService).registerApp(app)
+        }));
+    }
+
+    configureServices(registration: IServiceRegistration): void {
+        registration.register<IAppService, AppService>(IAppService, AppService);
+    }
 
     configure({ config, services }: IModuleConfigurator): void {
         // the shell answers every address, so the router needs nothing from the modules and is built before any arrives
