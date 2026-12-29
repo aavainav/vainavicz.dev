@@ -1,1 +1,0 @@
-var e=class{read(e,t,n){e[t]=n.getValue()}write(e,t,n,r,i){let a=n[r];if(a===void 0)return e;let o=e.get(t).setValue(a);return i?.[r]&&(o=o.setDisabled(`host`,!0)),e.set(t,o)}},t=class extends e{};export{t as n,e as t};

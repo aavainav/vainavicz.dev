@@ -3,8 +3,6 @@
     "private": true,
     "workspaces": [
         "packages/app/*",
-        "packages/app/areas/*",
-        "packages/app/projects/*",
         "packages/common/*",
         "packages/shrub/*",
         "packages/web"
@@ -21,7 +19,6 @@
         "dev": "cd ./packages/web && yarn run dev",
         "dev-shrub": "cd ./packages/shrub/web && yarn run dev",
         "preview": "cd ./packages/web && yarn run preview",
-        "previews": "node scripts/previews.mjs",
         "test": "lerna run test --stream --concurrency 2",
         "test-types": "lerna run test-types --stream"
     },

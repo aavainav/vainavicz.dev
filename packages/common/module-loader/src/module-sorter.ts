@@ -8,7 +8,7 @@ export interface ISortedModule {
     readonly needs: ReadonlyArray<string>;
 }
 
-/** Puts modules in the order the loader loads them, as shrub's walk does: each after the modules it needs; a class made once, so a class reached again is the same module; and a module whose name is put already left where it is. What shrub refuses (a loop, an object that isn't a module, two instances of one class) it refuses in shrub's words. A dependency is a module or its class: an import is a bootstrapper's alone. vainavicz.dev's chart puts its modules in order with it too, so the chart shows what the loader does. */
+/** Puts modules in the order the loader loads them, as shrub's walk does: each after the modules it needs; a class made once, so a class reached again is the same module; and a module whose name is put already left where it is. What shrub refuses (a loop, an object that isn't a module, two instances of one class) it refuses in shrub's words. A dependency is a module or its class: an import is a bootstrapper's alone. */
 export class ModuleSorter {
     /** Every module made or given, by class. */
     private instances: ReadonlyMap<unknown, IModule> = new Map();

@@ -1,1 +1,0 @@
-import{t as e}from"./parent-theme-Cvd2M43G.js";export{e as followParentTheme};
