@@ -1,4 +1,4 @@
-import { createConfig, createOptions, createService, IModule, IModuleConfigurator, IServiceCollection, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader, ServiceMap } from "@shrub/core";
+import { createConfig, createOptions, createService, IModule, IModuleConfigurator, IServiceCollection, IServiceRegistration, ModuleConstructor, ModuleInstanceOrConstructor, ModuleLoader as ShrubModuleLoader, ServiceMap } from "@shrub/core";
 import { describe, expect, it, vi } from "vitest";
 
 import { IModuleBootstrapper, IModuleEntry, IModuleStatusService, ModuleLifecycleMethod, ModuleLoader } from "../src";
@@ -56,6 +56,11 @@ function toBootstrapper(name: string, module: ModuleInstanceOrConstructor): IMod
 /** The statuses the load recorded, without which are listed, their lifecycle methods, their times or the stacks of their errors, which differ from run to run. */
 function readStatuses(services: IServiceCollection): Omit<IModuleEntry, "arrivedAt" | "isListed" | "lifecycleMethods">[] {
     return services.get<IModuleStatusService>(IModuleStatusService).entries.value.map(({ arrivedAt, error, isListed, lifecycleMethods, ...entry }) => error ? { ...entry, error: { message: error.message, step: error.step } } : entry);
+}
+
+/** The services the load recorded for each module, by its name. */
+function readServices(services: IServiceCollection): Record<string, ReadonlyArray<string> | undefined> {
+    return Object.fromEntries(services.get<IModuleStatusService>(IModuleStatusService).entries.value.map(entry => [entry.name, entry.services]));
 }
 
 describe("ModuleLoader", () => {
@@ -235,6 +240,90 @@ describe("ModuleLoader", () => {
 
         expect(readStatuses(await loading).slice(2)).toEqual([{ dependencies: ["shell"], name: "area", status: "loaded" }, { dependencies: ["area"], name: "project", status: "loaded" }]);
         expect(errors).not.toHaveBeenCalled();
+    });
+
+    it("records the services each module registers as it does, side by side, and none for one that registers none", async () => {
+        const first = Promise.withResolvers<void>();
+        const second = Promise.withResolvers<void>();
+        // each registers one, waits, and registers another, so the two overlap
+        const area: IModule = {
+            name: "area",
+            configureServices: async registration => {
+                registration.registerInstance<object, object>(createService<object>("area-first-service"), {});
+                first.resolve();
+                await second.promise;
+                registration.registerInstance<object, object>(createService<object>("area-second-service"), {});
+            }
+        };
+        const project: IModule = {
+            name: "project",
+            configureServices: async registration => {
+                await first.promise;
+                registration.registerInstance<object, object>(createService<object>("project-service"), {});
+                second.resolve();
+            }
+        };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("area", area), toBootstrapper("project", project)], modules: [createSite([]).shell] });
+
+        expect(readServices(services)).toEqual({ area: ["area-first-service", "area-second-service"], core: undefined, project: ["project-service"], shell: undefined });
+    });
+
+    it("leaves a service with the module that replaced it, though the first is still registering", async () => {
+        const IShared = createService<object>("shared-service");
+        const registered = Promise.withResolvers<void>();
+        const replaced = Promise.withResolvers<void>();
+        const area: IModule = {
+            name: "area",
+            configureServices: async registration => {
+                registration.registerInstance<object, object>(IShared, { of: "area" });
+                registered.resolve();
+                await replaced.promise;
+            }
+        };
+        const project: IModule = {
+            name: "project",
+            configureServices: async registration => {
+                await registered.promise;
+                registration.registerInstance<object, object>(IShared, { of: "project" });
+                replaced.resolve();
+            }
+        };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [toBootstrapper("area", area), toBootstrapper("project", project)], modules: [] });
+
+        expect(services.get<object>(IShared)).toEqual({ of: "project" });
+        expect(readServices(services)).toEqual({ area: undefined, project: ["shared-service"] });
+    });
+
+    it("records a service a module registers later, from its configure", async () => {
+        const registrations: IServiceRegistration[] = [];
+        const late: IModule = {
+            name: "late",
+            configure: () => registrations.forEach(registration => registration.registerInstance<object, object>(createService<object>("late-service"), {})),
+            configureServices: registration => {
+                registrations.push(registration);
+            }
+        };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [], modules: [late] });
+
+        expect(readServices(services)).toEqual({ late: ["late-service"] });
+    });
+
+    it("keeps the services a module registered before it threw, and still fails it", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const area: IModule = {
+            name: "area",
+            configureServices: registration => {
+                registration.registerInstance<object, object>(createService<object>("area-service"), {});
+                throw new Error("broken");
+            }
+        };
+
+        const services = await new ModuleLoader().load({ bootstrappers: [], modules: [area] });
+
+        expect(readStatuses(services)).toEqual([{ dependencies: [], error: { message: "broken", step: "configureServices" }, name: "area", services: ["area-service"], status: "failed" }]);
     });
 
     it("records when a module's own import resolved, though another's chunk brought it first", async () => {

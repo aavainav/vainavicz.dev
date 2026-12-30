@@ -38,6 +38,8 @@ export interface IModuleEntry {
     readonly lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>;
     /** Its name: `workspace`. */
     readonly name: string;
+    /** The keys of the services it registered, in the order it did; none if it has registered none, or other modules have replaced them all. */
+    readonly services?: ReadonlyArray<string>;
     /** Where it is. */
     readonly status: ModuleStatus;
 }
@@ -57,6 +59,8 @@ export interface IModuleStatusService {
     setLoaded: (name: string) => void;
     /** Records that the download of a module main.tsx lists has begun, and its category, if it has one. */
     setLoading: (name: string, category?: string) => void;
+    /** Records that a module registered the service with the key given, taking it from the module that registered it before, if another did. */
+    setRegistered: (name: string, key: string) => void;
 }
 
 /** What went wrong, from what was thrown: an `Error`'s message and stack, else what it reads as. */
@@ -100,6 +104,23 @@ export class ModuleStatusService implements IModuleStatusService {
 
     setLoading(name: string, category?: string): void {
         this.update(name, entry => ({ ...entry, category, isListed: true, status: "loading" }));
+    }
+
+    setRegistered(name: string, key: string): void {
+        const owner = this.current.value.find(entry => entry.services?.includes(key));
+        if (owner?.name === name) {
+            return;
+        }
+
+        // both in one change, so a service is never seen with two modules, or with none
+        this.current.set(this.current.value.map(entry => {
+            if (entry === owner) {
+                const services = entry.services?.filter(service => service !== key);
+                return { ...entry, services: services?.length ? services : undefined };
+            }
+
+            return entry.name === name ? { ...entry, services: [...entry.services ?? [], key] } : entry;
+        }));
     }
 
     /** Sets the entries anew, a module's replaced with its change, or one added, loading, for a module not heard of before. */

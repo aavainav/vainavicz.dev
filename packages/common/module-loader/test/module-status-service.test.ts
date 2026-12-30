@@ -61,6 +61,34 @@ describe("ModuleStatusService", () => {
         expect(moduleStatusService.entries.value).toEqual([{ error: { message: "offline", step: "import" }, name: "workspace", status: "failed" }]);
     });
 
+    it("records the services a module registers, in order, each once", () => {
+        const moduleStatusService = createStatuses({ workspace: [], devtools: [] });
+        const changed = vi.fn();
+        moduleStatusService.entries.onChanged(changed);
+
+        moduleStatusService.setRegistered("workspace", "tab-service");
+        moduleStatusService.setRegistered("workspace", "draft-service");
+        moduleStatusService.setRegistered("workspace", "tab-service");
+
+        expect(moduleStatusService.entries.value.map(entry => entry.services)).toEqual([["tab-service", "draft-service"], undefined]);
+        expect(changed).toHaveBeenCalledTimes(2);
+    });
+
+    it("moves a service to the module that replaces it, in one change", () => {
+        const moduleStatusService = createStatuses({ workspace: [], devtools: [] });
+        moduleStatusService.setRegistered("workspace", "tab-service");
+        moduleStatusService.setRegistered("workspace", "draft-service");
+        const changed = vi.fn();
+        moduleStatusService.entries.onChanged(changed);
+
+        moduleStatusService.setRegistered("devtools", "tab-service");
+        expect(moduleStatusService.entries.value.map(entry => entry.services)).toEqual([["draft-service"], ["tab-service"]]);
+        expect(changed).toHaveBeenCalledOnce();
+
+        moduleStatusService.setRegistered("devtools", "draft-service");
+        expect(moduleStatusService.entries.value.map(entry => entry.services)).toEqual([undefined, ["tab-service", "draft-service"]]);
+    });
+
     it("keeps the modules in the order each was first heard of", () => {
         const moduleStatusService = new ModuleStatusService();
 
