@@ -4,8 +4,8 @@ export const IDrawingService = createService<IDrawingService>("workbench-drawing
 
 /** Defines the service building the drawing up, frame by frame: Shrub first, then the app's modules, one at a time. */
 export interface IDrawingService {
-    /** Draws the parts in, the first one first, each with its name, until they are finished or the function it answers is called. They wait for Shrub. `names` has a name for each part, in the same order. */
-    drawParts: (parts: ReadonlyArray<SVGElement>, names: ReadonlyArray<SVGElement>) => () => void;
+    /** Draws the parts in, the first one first, each with its mark, until they are finished or the function it answers is called. They wait for Shrub. `marks` has what fades in with each part, its name and any circles, in the same order. */
+    drawParts: (parts: ReadonlyArray<SVGElement>, marks: ReadonlyArray<SVGElement>) => () => void;
     /** Fades Shrub in, then what is around it, until they are finished or the function it answers is called. */
     drawShrub: (shrub: ReadonlyArray<SVGElement>, surroundings: ReadonlyArray<SVGElement>) => () => void;
 }
@@ -14,8 +14,8 @@ export interface IDrawingService {
 const longestFrame = 0.1;
 /** How long a part's lines take to draw themselves in, in seconds. */
 const partDuration = 0.9;
-/** How long a part's name takes to fade in, in seconds. */
-const nameDuration = 0.4;
+/** How long a part's mark takes to fade in, in seconds. */
+const markDuration = 0.4;
 /** The most time between one part starting and the next, in seconds. */
 const longestStagger = 0.36;
 /** The most time between the first part starting and the last, in seconds: as long as six take, however many there are. */
@@ -78,7 +78,7 @@ export class DrawingService implements IDrawingService {
     /** How much of Shrub's drawing has been drawn, in seconds, which the parts wait for. */
     private shrubSeconds = 0;
 
-    drawParts(parts: ReadonlyArray<SVGElement>, names: ReadonlyArray<SVGElement>): () => void {
+    drawParts(parts: ReadonlyArray<SVGElement>, marks: ReadonlyArray<SVGElement>): () => void {
         if (parts.length === 0) {
             return () => undefined;
         }
@@ -88,7 +88,7 @@ export class DrawingService implements IDrawingService {
 
         return animate(start + stagger * (parts.length - 1) + partDuration, seconds => {
             parts.forEach((part, index) => drawLines(part, toSmooth(toProgress(seconds, start + stagger * index, partDuration))));
-            names.forEach((name, index) => fade(name, toProgress(seconds, start + stagger * index, nameDuration)));
+            marks.forEach((mark, index) => fade(mark, toProgress(seconds, start + stagger * index, markDuration)));
         });
     }
 

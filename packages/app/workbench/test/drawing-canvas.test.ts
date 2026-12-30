@@ -5,8 +5,10 @@ import { ServicesContext } from "@common/react";
 import { createServices, mount, IMounted } from "@common/testing";
 
 import { IAppService, AppService } from "../src";
-import { Drawing } from "../src/components/drawing";
-import { createJupiterParts } from "../src/drawings/jupiter";
+import { DrawingCanvas } from "../src/components/drawing-canvas";
+import { createAtom, createAtomParts } from "../src/drawings/atom";
+import { IDrawing } from "../src/drawings/drawing";
+import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
 import { IDrawingService, DrawingService } from "../src/services/drawing";
 
 /** Makes the service over a loader's record of an app for each count given, which needs that many modules: `module-0`, `module-1` and on. */
@@ -21,18 +23,18 @@ function createAppService(...counts: number[]): AppService {
     return appService;
 }
 
-/** Draws the drawing on the service given. */
-function mountOn(appService: AppService): IMounted {
+/** Draws a drawing on the service given: Jupiter, unless another is. */
+function mountOn(appService: AppService, drawing: IDrawing = createJupiter()): IMounted {
     const services = createServices(registration => {
         registration.registerInstance(IAppService, appService);
         registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
     });
-    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(Drawing)));
+    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(DrawingCanvas, { drawing })));
 }
 
-/** Draws the drawing on the service given, and answers what it is drawn in. */
-function mountDrawing(appService: AppService): HTMLElement {
-    return mountOn(appService).container;
+/** Draws a drawing on the service given, and answers what it is drawn in. */
+function mountDrawing(appService: AppService, drawing?: IDrawing): HTMLElement {
+    return mountOn(appService, drawing).container;
 }
 
 /** How many of a drawing's parts have started to draw themselves in. */
@@ -45,7 +47,7 @@ function toTexts(container: HTMLElement, selector: string): (string | null)[] {
     return [...container.querySelectorAll(selector)].map(element => element.textContent);
 }
 
-describe("Drawing", () => {
+describe("DrawingCanvas", () => {
     afterEach(() => vi.useRealTimers());
 
     it("draws a part in its colour, with all its lines, for every module the app needs", () => {
@@ -65,6 +67,22 @@ describe("Drawing", () => {
             expect(names.map(name => name.textContent)).toEqual(Array.from({ length: count }, (_, index) => `+ module-${index}`));
             expect(names.map(name => name.getAttribute("text-anchor"))).toEqual(createJupiterParts(count).map(({ label }) => label.side < 0 ? "end" : "start"));
         }
+    });
+
+    it("draws a part's circles in its colour, over the lines of every part", () => {
+        const container = mountDrawing(createAppService(3), createAtom());
+        const marks = [...container.querySelectorAll(".drawing__mark")];
+        const parts = [...container.querySelectorAll(".drawing__part")];
+
+        expect(marks.map(mark => mark.getAttribute("class"))).toEqual([0, 1, 2].map(tone => `drawing__mark drawing__mark--${tone}`));
+        expect(marks.map(mark => mark.querySelectorAll(".drawing__circles circle").length)).toEqual(createAtomParts(3).map(({ circles }) => circles?.length));
+        expect(parts[2].compareDocumentPosition(marks[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it("grows a name that leans only partway wholly to its side, and centres one that doesn't lean", () => {
+        const names = [...mountDrawing(createAppService(6), createAtom()).querySelectorAll(".drawing__name")];
+
+        expect(names.map(name => name.getAttribute("text-anchor"))).toEqual(["start", "end", "start", "middle", "end", "start"]);
     });
 
     it("shows Shrub and the app's name, and says what is drawn", () => {
@@ -96,8 +114,8 @@ describe("Drawing", () => {
     it("draws the sky first, then the scenery, then the parts and Shrub", () => {
         const layers = [...mountDrawing(createAppService(1)).querySelectorAll("svg > g[class]")];
 
-        expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__halo", "drawing__core", "drawing__app"]);
-        expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false, false, false]);
+        expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__halo", "drawing__core", "drawing__mark drawing__mark--0", "drawing__app"]);
+        expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false, false, false, false]);
     });
 
     it("draws the parts of another app when it is chosen, and keeps what is behind them", () => {
@@ -117,7 +135,8 @@ describe("Drawing", () => {
         vi.useFakeTimers();
         const container = mountDrawing(createAppService(3));
         const layers = [...container.querySelectorAll<SVGElement>("svg > g[class]:not(.drawing__part)")];
-        expect(layers.map(({ style }) => style.opacity)).toEqual(["", "0", "0", "0", "0"]);
+        // the sky; then the scenery, the halo, Shrub, a mark for each part and the app's name
+        expect(layers.map(({ style }) => style.opacity)).toEqual(["", "0", "0", "0", "0", "0", "0", "0"]);
         expect(countStarted(container)).toBe(0);
 
         vi.advanceTimersByTime(5000);

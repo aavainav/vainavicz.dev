@@ -15,7 +15,7 @@ Its styles are `@common/ui`'s, not its own.
 | --- | --- |
 | `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every module whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`) as its chunk lands. The web app's `main.tsx` calls it. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
-| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService` and `IDrawingService`, adds the site's one route, then renders the app. |
+| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, `IDrawingService` and `IDrawingPickerService`, registers the drawings with the picker, adds the site's one route, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
 | `IApp` | An app, as its module registers it: its `id`, the name of its module, and its `title`, as the site shows it. |
 | `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
@@ -56,19 +56,28 @@ Its styles are `@common/ui`'s, not its own.
   planet: it cuts one into bands, draws lines on the side of it that faces us, places the names, and shares six belts
   out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's
   drawing; past six, each has a band as high as the others, and the storm and the ovals stay where they are, in the band
-  their middle is in. `atom.ts` is the atom: `createAtom()`, which no page shows yet, as `Drawing` always makes Jupiter
-  and draws no part's circles. Each module has an orbit, with an electron at one end. Up to six modules it is the
-  handoff's drawing; past six, the orbits are turned evenly.
-- **`Drawing` shows the chosen app's drawing**, behind the list and the headline: the sky, the scenery, a part for each
-  module in its colour, Shrub, then the names. It makes the drawing once, and only the parts again for another app. With
-  no modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
-  names the app and its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as
-  it first shows, and only the parts do again for another app; one that registers without being chosen changes nothing.
-  Pointing at Shrub dims the parts, in `@common/ui`'s styles alone.
+  their middle is in. `atom.ts` is the atom: `createAtom()`. Each module has an orbit, with an electron at one end. Up
+  to six modules it is the handoff's drawing; past six, the orbits are turned evenly.
+- **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
+  arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
+  each part, its name and any circles, which are over the lines of every part. A name that leans only partway to a side
+  goes wholly to it. The drawing stays, and only the parts are made again for another app. With no modules it shows
+  Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label names the app and
+  its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as it first shows,
+  and only the parts do again for another app; one that registers without being chosen changes nothing. Pointing at
+  Shrub dims the parts and their circles, in `@common/ui`'s styles alone.
+- **`DrawingPickerService` holds the drawings, and picks and loads the one shown.** `WorkbenchModule` registers every
+  drawing with it as it configures, as an `IDrawingRegistration`: its theme, and the lazy import of its code, so each is
+  a chunk of its own. Then it has it pick, once: a theme at random, then a drawing from it. So a page keeps one drawing
+  until it is loaded again, and downloads only that one's code. It does so at any address, the devtools' too, so that it
+  starts as early as it can. Nothing is remembered, so the same drawing can come up twice running. If the code doesn't
+  arrive, the rest of the page works as it would, `StatusLine` says so in place of the apps, and the error is in the
+  console.
 - **`DrawingService` builds a drawing up**, by changing the styles of the elements it is given: `drawShrub` fades Shrub
-  in, then what is around it, and `drawParts` draws the modules in one at a time, once Shrub is nearly there. Each
-  answers a function that stops it. Past six modules they start closer together, so any number takes as long as six. A
-  finished element keeps no style, and no frame is asked for. With reduced motion it is finished at once.
+  in, then what is around it, and `drawParts` draws the modules in one at a time, each with its mark, once Shrub is
+  nearly there. Each answers a function that stops it. Past six modules they start closer together, so any number takes
+  as long as six. A finished element keeps no style, and no frame is asked for. With reduced motion it is finished at
+  once.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -82,7 +91,8 @@ classes `@common/ui` defines.
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
 `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
-shell at any address; and the shell drawn before a listed module has arrived, which is then configured once it lands.
+shell at any address; every drawing registered, under the id of what it loads; one drawing picked, and the shell drawn
+before it has arrived; and the shell drawn before a listed module has arrived, which is then configured once it lands.
 `devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held in order, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone
@@ -98,12 +108,14 @@ the handoff's atom up to six modules; each orbit's shape, its electron at the en
 beside its electron; orbits turned evenly past six; the electrons all the way round and clear of each other; everything
 inside the drawing, with room for every name up to twenty modules; and Shrub, its beads, the app's name, the faint
 orbits and the dial in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars
-each time, few of them in the clearing, none on the page's words, and those drawn alike in one group. `drawing.test.ts`:
-a part for each module, in its colour and with all its lines, and a name for each, growing away from the drawing; Shrub,
-the app's name, and the label that says what is drawn; an app that needs no modules; no app, then the first to register;
-what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up only its parts;
-the drawing building up from the sky alone; an app that registers without being chosen; and the drawing taken down as it
-builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six;
-another app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
-`module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
-first to register. `status-line.test.ts`: the status with no app, then one, then two.
+each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
+`drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
+it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
+a part's circles over them all, and a name for each, growing away from the drawing; Shrub, the app's name, and the label
+that says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what;
+and another app chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing building up from
+the sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
+`drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
+app's parts, started partway through; reduced motion; and no frame once it is finished or stopped. `module-key.test.ts`:
+the chosen app's modules by name, beside their dots; another app chosen; and no app, then the first to register.
+`status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't load.

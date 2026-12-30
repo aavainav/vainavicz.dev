@@ -61,27 +61,27 @@ describe("DrawingService", () => {
         expect([shrub, moons].map(toShown)).toEqual([1, 1]);
     });
 
-    it("draws the parts in one at a time, the first one first, each with its name, once Shrub is nearly there", () => {
+    it("draws the parts in one at a time, the first one first, each with its mark, once Shrub is nearly there", () => {
         const drawingService = new DrawingService();
         const [shrub, ...parts] = createElements(4);
-        const names = createElements(3);
+        const marks = createElements(3);
         drawingService.drawShrub([shrub], []);
-        drawingService.drawParts(parts, names);
+        drawingService.drawParts(parts, marks);
 
         vi.advanceTimersByTime(1100);
         expect(toShown(shrub)).toBeGreaterThan(0.5);
         expect(parts.map(({ style }) => style.visibility)).toEqual(["hidden", "hidden", "hidden"]);
-        expect(names.map(toShown)).toEqual([0, 0, 0]);
+        expect(marks.map(toShown)).toEqual([0, 0, 0]);
 
         vi.advanceTimersByTime(600);
         expect(parts.map(({ style }) => style.visibility)).toEqual(["", "", "hidden"]);
         expect(toDrawn(parts[0])).toBeGreaterThan(toDrawn(parts[1]));
-        expect(toShown(names[0])).toBeGreaterThan(toShown(names[1]));
-        expect(toShown(names[2])).toBe(0);
+        expect(toShown(marks[0])).toBeGreaterThan(toShown(marks[1]));
+        expect(toShown(marks[2])).toBe(0);
 
         finish();
         expect(parts.map(toDrawn)).toEqual([1, 1, 1]);
-        expect(names.map(toShown)).toEqual([1, 1, 1]);
+        expect(marks.map(toShown)).toEqual([1, 1, 1]);
     });
 
     it("draws twenty parts in no more time than six, and three in less", () => {
@@ -141,12 +141,12 @@ describe("DrawingService", () => {
     it("shows the finished drawing straight away with reduced motion", () => {
         vi.stubGlobal("matchMedia", (query: string) => fakeMediaQueryList(query, query === "(prefers-reduced-motion: reduce)"));
         const drawingService = new DrawingService();
-        const [shrub, moons, part, name] = createElements(4);
+        const [shrub, moons, part, mark] = createElements(4);
 
         drawingService.drawShrub([shrub], [moons]);
-        drawingService.drawParts([part], [name]);
+        drawingService.drawParts([part], [mark]);
 
-        expect([shrub, moons, name].map(toShown)).toEqual([1, 1, 1]);
+        expect([shrub, moons, mark].map(toShown)).toEqual([1, 1, 1]);
         expect(toDrawn(part)).toBe(1);
         expect(part.style.visibility).toBe("");
         expect(vi.getTimerCount()).toBe(0);

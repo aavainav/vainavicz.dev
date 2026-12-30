@@ -8,6 +8,7 @@ import { Workbench } from "./components/workbench";
 import { IApp } from "./models/app";
 import { IAppService, AppService } from "./services/app";
 import { IDrawingService, DrawingService } from "./services/drawing";
+import { IDrawingPickerService, DrawingPickerService } from "./services/drawing-picker";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 
@@ -31,9 +32,17 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAppService, AppService>(IAppService, AppService);
         registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
+        registration.register<IDrawingPickerService, DrawingPickerService>(IDrawingPickerService, DrawingPickerService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {
+        const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
+        drawingPickerService.registerDrawing({ id: "atom", name: "Atom", theme: "Science", load: () => import("./drawings/atom").then(({ createAtom }) => createAtom()) });
+        drawingPickerService.registerDrawing({ id: "jupiter", name: "Jupiter", theme: "Planets", load: () => import("./drawings/jupiter").then(({ createJupiter }) => createJupiter()) });
+
+        // the shell draws without waiting for the drawing, which shows once its chunk lands
+        void drawingPickerService.pick();
+
         // the shell answers every address, so the router needs nothing from the modules and is built before any arrives
         const routerService = services.get<IReactRouterService>(IReactRouterService);
         routerService.addRoute({ id: "workbench", path: "/*", Component: Workbench });

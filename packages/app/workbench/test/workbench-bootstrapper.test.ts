@@ -1,10 +1,14 @@
 import { act } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModule } from "@shrub/core";
 import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
+import { createAtom } from "../src/drawings/atom";
+import { IDrawing } from "../src/drawings/drawing";
+import { createJupiter } from "../src/drawings/jupiter";
+import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
 async function startSite(path: string, ...bootstrappers: IModuleBootstrapper[]): Promise<void> {
@@ -33,6 +37,32 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/some/page");
 
         expect(document.querySelector("#workbench-header__brand")?.getAttribute("href")).toBe("/");
+    });
+
+    it("registers each drawing once, under the id of what it loads", async () => {
+        const registered = vi.spyOn(DrawingPickerService.prototype, "registerDrawing");
+
+        await startSite("/");
+
+        const loaded = await Promise.all(registered.mock.calls.map(async ([{ id, load }]) => ({ id, name: (await load()).name })));
+        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "jupiter", name: createJupiter().name }]);
+    });
+
+    it("picks one drawing, and draws the shell before it has arrived", async () => {
+        const { promise, resolve } = Promise.withResolvers<IDrawing>();
+        const load = vi.fn(() => promise);
+        const registerDrawing = DrawingPickerService.prototype.registerDrawing;
+        vi.spyOn(DrawingPickerService.prototype, "registerDrawing").mockImplementation(function (this: DrawingPickerService, drawing) {
+            registerDrawing.call(this, { ...drawing, load });
+        });
+
+        await startSite("/");
+        expect(document.querySelector("#workbench-headline")).not.toBeNull();
+        expect(document.querySelector("#workbench-drawing svg")).toBeNull();
+
+        await act(async () => resolve(createJupiter()));
+        await waitFor(() => document.querySelector("#workbench-drawing svg") !== null);
+        expect(load).toHaveBeenCalledTimes(1);
     });
 
     it("draws the shell before a module main.tsx lists has arrived, then configures the module once it lands", async () => {
