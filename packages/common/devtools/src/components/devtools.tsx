@@ -37,14 +37,15 @@ export default function Devtools(): React.JSX.Element {
                     <MapSky />
                     <ModuleMap modules={modules} open={name} pointed={pointed} onPoint={setPointed} />
                 </nav>
-                <main id="devtools-side" className="devtools__side">
+                {/* a pane of its own for each address, so a page opens at its top, however far down the last one was */}
+                <main key={name} id="devtools-side" className="devtools__side">
                     {name !== undefined && !opened && (
                         <p id="devtools-missing" className="devtools__missing">
                             There is no module named {name}. <Link id="devtools-missing__home" className="devtools__home" to="/devtools">See all the modules</Link>
                         </p>
                     )}
                     {name === undefined && shell && <ModuleList modules={modules} pointed={pointed} shell={shell} onPoint={setPointed} />}
-                    {opened && <ModulePage module={opened} modules={modules} />}
+                    {opened && <ModulePage module={opened} modules={modules} onPoint={setPointed} />}
                 </main>
             </div>
             <footer id="devtools-footer" className="devtools__footer">

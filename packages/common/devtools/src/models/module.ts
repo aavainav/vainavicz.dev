@@ -28,6 +28,11 @@ export interface IAppModule {
 /** What a module's status is called on the page. */
 export const statusWords: Readonly<Record<ModuleStatus, string>> = { failed: "Didn't load", loaded: "Loaded", loading: "Loading…" };
 
+/** Whether a module needs one that failed, and so failed with it. */
+export function needsFailed(modules: ReadonlyArray<IAppModule>, { dependencies }: IAppModule): boolean {
+    return modules.some(({ name, status }) => status === "failed" && dependencies?.includes(name));
+}
+
 /** A time since the page started, in seconds. */
 export function toSeconds(time: number): string {
     return `${(time / 1000).toFixed(2)} s`;

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
 import { mount } from "@common/testing";
 
-import { ErrorPanel } from "../src/components/error-panel";
+import { ErrorPanel, IErrorPanelProps } from "../src/components/error-panel";
 import { ModuleService } from "../src/services/module";
 
 /** An app whose `reports` failed as it configured, throwing the error given. */
@@ -23,11 +23,11 @@ function addFailed(moduleStatusService: ModuleStatusService, name: string, neede
     moduleStatusService.setFailed(name, "initialize", new Error(`It needs ${needed}, which failed.`));
 }
 
-/** Draws the panel of `reports`. */
-function drawPanel(moduleStatusService: ModuleStatusService, onPoint: (name: string | undefined) => void = () => undefined): void {
+/** Draws the panel of `reports`, with any other properties given. */
+function drawPanel(moduleStatusService: ModuleStatusService, props: Partial<IErrorPanelProps> = {}): void {
     const modules = new ModuleService(moduleStatusService).modules.value;
     const module = modules.find(({ name }) => name === "reports")!;
-    mount(createElement(MemoryRouter, undefined, createElement(ErrorPanel, { error: module.error!, module, modules, onPoint })));
+    mount(createElement(MemoryRouter, undefined, createElement(ErrorPanel, { error: module.error!, module, modules, onPoint: () => undefined, ...props })));
 }
 
 /** What a part of the panel says. */
@@ -100,9 +100,16 @@ describe("ErrorPanel", () => {
         expect(read("effect")).toBe("charts needs it.");
     });
 
+    it("has no link on the module's own page", () => {
+        drawPanel(createApp(), { isOpen: true });
+
+        expect(read("title")).toBe("reports failed in configure");
+        expect(document.querySelector("a")).toBeNull();
+    });
+
     it("links to the module's page, and points at it with the pointer or the focus", () => {
         const onPoint = vi.fn();
-        drawPanel(createApp(), onPoint);
+        drawPanel(createApp(), { onPoint });
         const panel = document.querySelector("#devtools-error__module-reports")!;
         const link = panel.querySelector("a")!;
         expect(link.getAttribute("href")).toBe("/devtools/reports");

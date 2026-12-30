@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 
-import { statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
+import { needsFailed, statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
 
 import { ErrorPanel } from "./error-panel";
 
@@ -44,8 +44,7 @@ function toSummary(modules: ReadonlyArray<IAppModule>): string {
 
 /** The modules that failed of themselves, and not because one they need did. */
 function toCauses(modules: ReadonlyArray<IAppModule>): ReadonlyArray<IAppModule> {
-    const failed = modules.filter(({ status }) => status === "failed");
-    return failed.filter(({ dependencies }) => !failed.some(({ name }) => dependencies?.includes(name)));
+    return modules.filter(module => module.status === "failed" && !needsFailed(modules, module));
 }
 
 /** What plugs into a module, then what plugs into each of those, and so on; nothing for one that nothing plugs into. */

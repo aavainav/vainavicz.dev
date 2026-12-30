@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router";
 
-import { statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
+import { needsFailed, statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
+
+import { ErrorPanel } from "./error-panel";
 
 /** Defines the properties of a module's page. */
 export interface IModulePageProps {
@@ -9,15 +11,31 @@ export interface IModulePageProps {
     readonly module: IAppModule;
     /** Every module of the app's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
+
+    /** Called with a module's name as the pointer or the focus reaches a link to it, and with nothing as it leaves. */
+    onPoint: (name: string | undefined) => void;
+}
+
+/** Defines the modules on one side of the page's own: those it needs, or those that need it. */
+interface IModuleRelation {
+    /** What ends its element's id. */
+    readonly id: string;
+    /** The modules, in the order listed. */
+    readonly links: ReadonlyArray<IAppModule>;
+    /** What is said when there are none. */
+    readonly note: string;
+    /** What it is called. */
+    readonly title: string;
 }
 
 /** What became of a module that failed, and whether the rest of the app went on without it. */
-function toFailure(modules: ReadonlyArray<IAppModule>, { arrivedAt, dependencies, dependents, error }: IAppModule): string {
+function toFailure(modules: ReadonlyArray<IAppModule>, module: IAppModule): string {
+    const { arrivedAt, dependents, error } = module;
     const step = error ? ` in ${error.step}` : "";
     const failure = arrivedAt === undefined ? `It failed${step}.` : `It arrived ${toSeconds(arrivedAt)} after the page started, then failed${step}.`;
 
     // one that failed because a module it needs did isn't the only one that failed
-    const isAlone = dependents.length === 0 && !modules.some(({ name, status }) => status === "failed" && dependencies?.includes(name));
+    const isAlone = dependents.length === 0 && !needsFailed(modules, module);
     return isAlone ? `${failure} Everything else carried on.` : failure;
 }
 
@@ -40,8 +58,18 @@ function toSummary(modules: ReadonlyArray<IAppModule>, module: IAppModule): stri
     return arrivedAt === undefined ? "It has arrived, and is still loading." : `It arrived ${toSeconds(arrivedAt)} after the page started, and is still loading.`;
 }
 
-/** A module's page: its status, its name, and when it loaded or what became of it, with the way back to every module. */
-export const ModulePage = ({ module, modules }: IModulePageProps): React.JSX.Element => (
+/** What a module needs, and what needs it, only those that list one another and not those between. */
+function toRelations(modules: ReadonlyArray<IAppModule>, { dependencies, dependents, status }: IAppModule): ReadonlyArray<IModuleRelation> {
+    const toLinks = (names: ReadonlyArray<string>): ReadonlyArray<IAppModule> => names.flatMap(name => modules.find(module => module.name === name) ?? []);
+    const unknown = status === "failed" ? "Not known, as its import failed." : "Not known until it arrives.";
+    return [
+        { id: "needs", links: toLinks(dependencies ?? []), note: dependencies === undefined ? unknown : "No other module.", title: "Needs" },
+        { id: "needed-by", links: toLinks(dependents), note: "No other module.", title: "Needed by" }
+    ];
+}
+
+/** A module's page: its status, its name, when it loaded or what went wrong with it, and links to the modules it needs and those that need it, with the way back to every module. */
+export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): React.JSX.Element => (
     <div id="devtools-module" className={`devtools-module-page devtools-module-page--${module.status} ${toToneClass(module)}`}>
         <div className="devtools-module-page__top">
             <Link id="devtools-module__back" className="devtools-module-page__back" to="/devtools">
@@ -54,5 +82,33 @@ export const ModulePage = ({ module, modules }: IModulePageProps): React.JSX.Ele
             <h1 className="devtools-module-page__name">{module.name}</h1>
         </div>
         <p id="devtools-module__summary" className="devtools-module-page__summary">{toSummary(modules, module)}</p>
+        {module.error && <ErrorPanel error={module.error} isOpen module={module} modules={modules} onPoint={onPoint} />}
+        <div className="devtools-module-page__relations">
+            {toRelations(modules, module).map(({ id, links, note, title }) => (
+                <section key={id} id={`devtools-module__${id}`}>
+                    <h2 className="devtools-module-page__title">{title}</h2>
+                    {links.length > 0 ? (
+                        <ul className="devtools-module-page__links">
+                            {links.map(link => (
+                                <li key={link.name}>
+                                    <Link
+                                        className={`devtools-module-page__link ${toToneClass(link)}`}
+                                        to={`/devtools/${link.name}`}
+                                        onBlur={() => onPoint(undefined)}
+                                        onFocus={() => onPoint(link.name)}
+                                        onPointerEnter={() => onPoint(link.name)}
+                                        onPointerLeave={() => onPoint(undefined)}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="devtools-module-page__note">{note}</p>
+                    )}
+                </section>
+            ))}
+        </div>
     </div>
 );

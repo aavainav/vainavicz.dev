@@ -2,12 +2,14 @@ import React from "react";
 import { Link } from "react-router";
 import { IModuleError } from "@common/module-loader";
 
-import { IAppModule } from "../models/module";
+import { needsFailed, IAppModule } from "../models/module";
 
 /** Defines the properties of the error panel. */
 export interface IErrorPanelProps {
     /** What went wrong with the module. */
     readonly error: IModuleError;
+    /** Whether it is on the module's own page, and so has no link there. */
+    readonly isOpen?: boolean;
     /** The module that failed. */
     readonly module: IAppModule;
     /** Every module of the app's, the shell included. */
@@ -52,7 +54,7 @@ function toNeeding(modules: ReadonlyArray<IAppModule>, { dependents }: IAppModul
 function toEffect(modules: ReadonlyArray<IAppModule>, module: IAppModule): string {
     const needing = toNeeding(modules, module);
     if (needing.length === 0) {
-        return "No other module needs it, so everything else carried on.";
+        return needsFailed(modules, module) ? "No other module needs it." : "No other module needs it, so everything else carried on.";
     }
 
     // one that needs it may not have failed yet, or may have loaded before it did
@@ -65,8 +67,8 @@ function toEffect(modules: ReadonlyArray<IAppModule>, module: IAppModule): strin
     return failed.length === 1 ? `${names} needs it, so it failed too.` : `${names} need it, so they failed too.`;
 }
 
-/** What went wrong with a module: the step it failed in, what was thrown and where, and which modules failed with it, with a link to its page. */
-export const ErrorPanel = ({ error, module, modules, onPoint }: IErrorPanelProps): React.JSX.Element => {
+/** What went wrong with a module: the step it failed in, what was thrown and where, and which modules failed with it, with a link to its page, unless that is the page it is on. */
+export const ErrorPanel = ({ error, isOpen = false, module, modules, onPoint }: IErrorPanelProps): React.JSX.Element => {
     const { message, stack } = toErrorText(error);
 
     return (
@@ -83,7 +85,7 @@ export const ErrorPanel = ({ error, module, modules, onPoint }: IErrorPanelProps
             {stack && <pre className="devtools-error-panel__stack">{stack}</pre>}
             <div className="devtools-error-panel__foot">
                 <span className="devtools-error-panel__effect">{toEffect(modules, module)}</span>
-                <Link className="devtools-error-panel__open" aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>
+                {!isOpen && <Link className="devtools-error-panel__open" aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
             </div>
         </section>
     );

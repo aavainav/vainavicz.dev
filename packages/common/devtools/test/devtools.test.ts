@@ -85,6 +85,17 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-module__status")?.textContent).toBe("Loaded");
     });
 
+    it("opens a module from the page of one that needs it, at the top of its own", () => {
+        const moduleStatusService = openDevtools("/devtools/report");
+        act(() => moduleStatusService.setArrived("report", ["workbench"]));
+        document.querySelector("#devtools-side")!.scrollTop = 200;
+
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-module__needs a")!.click());
+
+        expect(document.querySelector("#devtools-module h1")?.textContent).toBe("workbench");
+        expect(document.querySelector("#devtools-side")?.scrollTop).toBe(0);
+    });
+
     it("lights a module's way while the pointer or the focus is on its star", () => {
         fakeResizeObserver({ height: 980, width: 840 });
         openDevtools("/devtools");

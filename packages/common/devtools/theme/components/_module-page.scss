@@ -1,7 +1,8 @@
 @use "../variables" as v;
 
-// a module's page: the way back and its status, then its star, name and summary. the page is about one module and has its
-// tone's class, so what is in it reads var(--devtools-tone)
+// a module's page: the way back and its status, then its star, name and summary, and links to the modules it needs and
+// those that need it. the page is about one module and has its tone's class, so what is in it reads var(--devtools-tone);
+// each link has the class of its own module's
 
 .devtools-module-page {
     max-width: 920px;
@@ -78,5 +79,62 @@
 .devtools-module-page__summary {
     font-size: 17px;
     line-height: 26px;
-    margin: 20px 0 0;
+    margin: 20px 0 28px;
+}
+
+.devtools-module-page__relations {
+    column-gap: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 30px;
+}
+
+.devtools-module-page__title {
+    font-family: v.$font-display;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.devtools-module-page__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+// as wide as its name, so the pointer lights a module only when it is on it
+.devtools-module-page__link {
+    align-items: center;
+    color: var(--devtools-ink);
+    display: flex;
+    gap: 10px;
+    min-height: 32px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    width: fit-content;
+}
+
+// said for :hover too, as an app may colour its links there
+.devtools-module-page__link:hover {
+    color: var(--devtools-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+// a dot in the module's colour
+.devtools-module-page__link::before {
+    background-color: var(--devtools-tone);
+    border-radius: 50%;
+    content: "";
+    flex: none;
+    height: 10px;
+    width: 10px;
+}
+
+.devtools-module-page__note {
+    color: var(--devtools-muted);
+    margin: 0;
+    padding-top: 6px;
 }
