@@ -5,10 +5,11 @@ import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
 import { Workbench } from "./components/workbench";
+import { drawings } from "./drawings/list";
 import { IApp } from "./models/app";
 import { IAppService, AppService } from "./services/app";
 import { IDrawingService, DrawingService } from "./services/drawing";
-import { IDrawingLoaderService, DrawingLoaderService } from "./services/drawing-loader";
+import { IDrawingPickerService, DrawingPickerService } from "./services/drawing-picker";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 
@@ -32,12 +33,14 @@ export class WorkbenchModule implements IModule {
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAppService, AppService>(IAppService, AppService);
         registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
-        registration.register<IDrawingLoaderService, DrawingLoaderService>(IDrawingLoaderService, DrawingLoaderService);
+        registration.register<IDrawingPickerService, DrawingPickerService>(IDrawingPickerService, DrawingPickerService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {
+        const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
+        drawings.forEach(drawing => drawingPickerService.registerDrawing(drawing));
         // the shell draws without waiting for the drawing, which shows once its chunk lands
-        void services.get<IDrawingLoaderService>(IDrawingLoaderService).load();
+        void drawingPickerService.pick();
 
         // the shell answers every address, so the router needs nothing from the modules and is built before any arrives
         const routerService = services.get<IReactRouterService>(IReactRouterService);

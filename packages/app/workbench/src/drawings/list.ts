@@ -13,19 +13,8 @@ export interface IListedDrawing {
     load: () => Promise<IDrawing>;
 }
 
-/** Every drawing the page can open with. */
+/** Every drawing the page can open with, each registered with the drawing picker as the workbench configures. */
 export const drawings: ReadonlyArray<IListedDrawing> = [
     { id: "atom", name: "Atom", theme: "Science", load: () => import("./atom").then(({ createAtom }) => createAtom()) },
     { id: "jupiter", name: "Jupiter", theme: "Planets", load: () => import("./jupiter").then(({ createJupiter }) => createJupiter()) }
 ];
-
-/** Chooses one of a list at random, each as likely as the others. */
-function chooseOne<T>(choices: ReadonlyArray<T>): T {
-    return choices[Math.floor(Math.random() * choices.length)];
-}
-
-/** Picks a drawing at random: a theme first, then a drawing from it, so a theme with one drawing comes up as often as a theme with eight. */
-export function pickDrawing(listed: ReadonlyArray<IListedDrawing>): IListedDrawing {
-    const chosen = chooseOne([...new Set(listed.map(({ theme }) => theme))]);
-    return chooseOne(listed.filter(({ theme }) => theme === chosen));
-}
