@@ -74,11 +74,15 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-missing")).toBeNull();
     });
 
-    it("opens a module's address while it is still loading", () => {
-        openDevtools("/devtools/report");
-
-        expect(document.querySelector("#devtools")).not.toBeNull();
+    it("shows a module's page at its address, and follows it as it loads", () => {
+        const moduleStatusService = openDevtools("/devtools/report");
+        expect(document.querySelector("#devtools-module h1")?.textContent).toBe("report");
+        expect(document.querySelector("#devtools-module__status")?.textContent).toBe("Loading…");
         expect(document.querySelector("#devtools-missing")).toBeNull();
+
+        act(() => moduleStatusService.setLoaded("report"));
+
+        expect(document.querySelector("#devtools-module__status")?.textContent).toBe("Loaded");
     });
 
     it("lights a module's way while the pointer or the focus is on its star", () => {

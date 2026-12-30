@@ -1,0 +1,82 @@
+@use "../variables" as v;
+
+// a module's page: the way back and its status, then its star, name and summary. the page is about one module and has its
+// tone's class, so what is in it reads var(--devtools-tone)
+
+.devtools-module-page {
+    max-width: 920px;
+    padding-top: 24px;
+}
+
+.devtools-module-page__top {
+    align-items: center;
+    display: flex;
+    font-size: 13px;
+    gap: 16px;
+    justify-content: space-between;
+    line-height: 32px;
+}
+
+.devtools-module-page__back {
+    color: var(--devtools-muted);
+    text-decoration: none;
+}
+
+// said for :hover too, as an app may colour its links there
+.devtools-module-page__back:hover {
+    color: var(--devtools-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.devtools-module-page__status {
+    color: var(--devtools-tone);
+}
+
+.devtools-module-page__heading {
+    align-items: center;
+    display: flex;
+    gap: 21px;
+    margin-top: 26px;
+}
+
+.devtools-module-page__star {
+    border: 2px dashed var(--devtools-tone);
+    border-radius: 50%;
+    display: grid;
+    flex: none;
+    height: 62px;
+    place-items: center;
+    width: 62px;
+}
+
+.devtools-module-page--loaded .devtools-module-page__star {
+    border-style: solid;
+}
+
+// the star's core, once its module has loaded
+.devtools-module-page--loaded .devtools-module-page__star::after {
+    background-color: var(--devtools-tone);
+    border-radius: 50%;
+    content: "";
+    height: 26px;
+    width: 26px;
+}
+
+// as large as the pane has room for, and raised, as its letters sit low on their line
+.devtools-module-page__name {
+    font-family: v.$font-display;
+    font-size: clamp(38px, 10cqi, 72px);
+    font-weight: 400;
+    letter-spacing: -0.014em;
+    line-height: 1;
+    margin: -6px 0 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.devtools-module-page__summary {
+    font-size: 17px;
+    line-height: 26px;
+    margin: 20px 0 0;
+}

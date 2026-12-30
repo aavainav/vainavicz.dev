@@ -28,6 +28,11 @@ export interface IAppModule {
 /** What a module's status is called on the page. */
 export const statusWords: Readonly<Record<ModuleStatus, string>> = { failed: "Didn't load", loaded: "Loaded", loading: "Loading…" };
 
+/** A time since the page started, in seconds. */
+export function toSeconds(time: number): string {
+    return `${(time / 1000).toFixed(2)} s`;
+}
+
 /** The theme's classes for a module's colour, which is the error's once it has failed. */
 export function toToneClass({ status, tone }: IAppModule): string {
     return `devtools--tone-${tone}${status === "failed" ? " devtools--failed" : ""}`;

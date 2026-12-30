@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { AppList } from "./app-list";
 import { Drawing } from "./drawing";
 import { Headline } from "./headline";
+import { StatusLine } from "./status-line";
 
 /** Where the header's link to Adam's GitHub goes. */
 const github = "https://github.com/aavainav";
@@ -21,8 +22,11 @@ export const Workbench = (): React.JSX.Element => (
             <Headline />
         </main>
         <footer id="workbench-footer" className="workbench__footer">
-            <span>@shrub/core by Jeremy Vainavicz</span>
-            <span>© {new Date().getFullYear()} Adam</span>
+            <StatusLine />
+            <div className="workbench__credits">
+                <span>@shrub/core by Jeremy Vainavicz</span>
+                <span>© {new Date().getFullYear()} Adam</span>
+            </div>
         </footer>
     </div>
 );

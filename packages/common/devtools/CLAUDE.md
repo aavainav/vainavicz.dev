@@ -25,11 +25,15 @@ At `/devtools` the pane holds the main page, `ModuleList` (`src/components/modul
 modules have loaded, and when the last of those arrived. Under them is every module but the shell, each row a link to
 its page with when it arrived, grouped by what they plug into (`host`), with the roots last. A row lights its module on
 the map, and is marked while its module is pointed at there. `Devtools` forgets the module pointed at when the address
-changes, as a row goes with its page. At a module's address the pane is empty until that page is added.
+changes, as a row goes with its page.
 
 Between the summary and the list is an `ErrorPanel` (`src/components/error-panel.tsx`) for each module that failed of
 itself: the step, the message, the stack, and the modules that failed because they need it, which have no panel of their
 own. Pointing at one lights its module on the map.
+
+At a module's address the pane holds `ModulePage` (`src/components/module-page.tsx`): the module's status, its name, and
+when it loaded or what became of it, with the way back. A loaded module with no time came with the page, or in the chunk
+of one that needs it; the loader doesn't say which.
 
 ## The modules
 
@@ -43,7 +47,7 @@ follow `modules`, and none reads the loader's entries itself.
 - `tone` is the module's place among those that are neither the shell nor a root, `0` to `9` and round again; or
   `"shell"` or `"root"`. It names a class of the theme's, `devtools--tone-<tone>`; `toToneClass` gives a module's
   classes, `devtools--failed` among them once it has failed.
-- `statusWords` is what each status is called on the page.
+- `statusWords` is what each status is called on the page, and `toSeconds` writes a time.
 - The shell is `workbench`, a constant until an app needs another name.
 
 ## The map
@@ -103,6 +107,7 @@ nothing of React, services, colours or a module's status.
   themselves to the pane's width.
 - `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
 - `components/_module-name.scss`: a module's name on the map, and the status under it.
+- `components/_module-page.scss`: a module's page: the way back and its status, then its star, name and summary.
 
 **This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
 lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
@@ -118,9 +123,9 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 
 `devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
 `devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-list__module-<module>` (a module's row),
-`devtools-error__module-<module>` (a module's error panel), `devtools-missing`, `devtools-missing__home`,
-`devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They are for tests; styling is
-by the BEM classes.
+`devtools-error__module-<module>` (a module's error panel), `devtools-module` (a module's page), `devtools-module__back`,
+`devtools-module__status`, `devtools-module__summary`, `devtools-missing`, `devtools-missing__home`, `devtools-footer`,
+`devtools-footer__count`. Every other id starts with `devtools-` too. They are for tests; styling is by the BEM classes.
 
 ## Tests
 
@@ -128,7 +133,7 @@ by the BEM classes.
 `oxc.decorator.legacy` lets `@Singleton` compile.
 
 - `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; the main page at its own address
-  alone; a name no module has, and the way back; the address of a module still loading; a module's way lit by the
+  alone; a name no module has, and the way back; a module's page, followed as it loads; a module's way lit by the
   pointer, by the focus, by its row in the list and by its page being open; the sky behind the map; and the header's
   link.
 - `error-panel.test.ts`: the step, message and stack, however the browser writes one, or with none; which modules failed
@@ -144,11 +149,13 @@ by the BEM classes.
   no room; one that failed, and one still loading, each with its status; finer branches for many tips; room to press
   each star; the way lit to the module pointed at, or to the open one, and a hidden name shown; and the map drawn again
   as its pane changes size, or not at all in one with none.
+- `module-page.test.ts`: the module's name, status and summary, and the way back; one loaded, still to arrive, arrived
+  but still loading, and failed, with and without a time; and two that failed together.
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.
-- `module.test.ts`, in an app that lists the devtools before its workbench: the page opened at its addresses, every
-  other address left to the workbench, and the devtools among the app's modules.
+- `module.test.ts`, in an app that lists the devtools before its workbench: the page opened at its addresses, the
+  browser's back button, every other address left to the workbench, and the devtools among the app's modules.
 - `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
 - `sky.test.ts`: how many specks there are of each kind, scattered over the whole sky, and the same every time.

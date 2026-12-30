@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 
-import { statusWords, toToneClass, IAppModule } from "../models/module";
+import { statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
 
 import { ErrorPanel } from "./error-panel";
 
@@ -28,11 +28,6 @@ interface IModuleGroup {
     readonly title: string;
     /** The theme's classes for its title's colour. */
     readonly toneClass: string;
-}
-
-/** A time since the page started, in seconds. */
-function toSeconds(time: number): string {
-    return `${(time / 1000).toFixed(2)} s`;
 }
 
 /** How many of the modules have loaded, when the last of those arrived, if any has a time, and how many are still to come. */

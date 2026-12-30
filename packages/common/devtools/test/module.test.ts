@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { act, createElement } from "react";
 import { RouterProvider } from "react-router";
 import { IModule, IModuleConfigurator, IServiceCollection } from "@shrub/core";
 import { afterEach, describe, expect, it } from "vitest";
@@ -43,6 +43,19 @@ describe("DevtoolsModule", () => {
 
         expect(document.querySelector("#devtools-footer__count")?.textContent).toBe("3 of 3 modules loaded");
         expect(document.querySelector("#devtools-missing")).toBeNull();
+    });
+
+    it("goes back from a module's page to the main page with the browser's back button", async () => {
+        await openApp("/devtools");
+        await waitFor(() => document.querySelector("#devtools-list") !== null);
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-list__module-devtools")!.click());
+        await waitFor(() => document.querySelector("#devtools-module") !== null);
+
+        window.history.back();
+
+        await waitFor(() => document.querySelector("#devtools-list") !== null);
+        expect(window.location.pathname).toBe("/devtools");
+        expect(document.querySelector("#devtools-module")).toBeNull();
     });
 
     it("leaves every other address to the workbench", async () => {

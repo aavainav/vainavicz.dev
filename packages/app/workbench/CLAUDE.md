@@ -37,6 +37,9 @@ Its styles are `@common/ui`'s, not its own.
   modules.
 - **`ModuleKey` names the chosen app's modules under the headline**, each beside its `ModuleDot`. Only a phone shows it,
   in `@common/ui`'s styles, as the drawing there has no room for the names.
+- **`StatusLine` says how far the site has loaded**, at the left of the footer: that the shell is ready, then how many
+  apps have registered. It has `role="status"`, so a screen reader reads it out as it changes. An app whose module
+  failed isn't counted, as it never registers.
 - **An app's modules are read, never listed.** `AppService` asks `IModuleStatusService.getModuleDependencies` for every
   module the app needs, all the way down, the nearest first. The loader records them before the app's `configure` runs,
   so they are there as it registers.
@@ -69,8 +72,8 @@ Its styles are `@common/ui`'s, not its own.
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
-`workbench-headline`, `workbench-key`, `workbench-footer`. They are for tests; styling is by the BEM classes
-`@common/ui` defines.
+`workbench-headline`, `workbench-key`, `workbench-footer`, `workbench-status`. They are for tests; styling is by the BEM
+classes `@common/ui` defines.
 
 ## Tests
 
@@ -96,4 +99,4 @@ sky alone; an app that registers without being chosen; and the drawing taken dow
 `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
 app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
 `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
-first to register.
+first to register. `status-line.test.ts`: the status with no app, then one, then two.

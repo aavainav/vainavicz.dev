@@ -83,6 +83,12 @@ a {
     padding: 0 32px;
 }
 
+.workbench__credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+}
+
 // taller, as the list of apps is now above the drawing and the headline below it
 @media (max-width: 1180px) {
     .workbench__main {
