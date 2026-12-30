@@ -48,8 +48,8 @@ Its styles are `@common/ui`'s, not its own.
   as one registers. An app that another app needs takes a place after every other module.
 - **The apps are in the order `main.tsx` lists them**, whichever registers first: `AppService` takes it from the
   loader's record. An app whose id isn't a module's name there goes after the others.
-- **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So an app that lands early is
-  chosen only until one listed before it registers. An id no app has is passed over.
+- **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So an app that lands early
+  is chosen only until one listed before it registers. An id no app has is passed over.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
   colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
   its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name
