@@ -1,10 +1,13 @@
 import { act } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModule } from "@shrub/core";
 import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
+import { IDrawing } from "../src/drawings/drawing";
+import { createJupiter } from "../src/drawings/jupiter";
+import { drawings } from "../src/drawings/list";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
 async function startSite(path: string, ...bootstrappers: IModuleBootstrapper[]): Promise<void> {
@@ -33,6 +36,19 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/some/page");
 
         expect(document.querySelector("#workbench-header__brand")?.getAttribute("href")).toBe("/");
+    });
+
+    it("picks one drawing, and draws the shell before it has arrived", async () => {
+        const { promise, resolve } = Promise.withResolvers<IDrawing>();
+        const loads = drawings.map(drawing => vi.spyOn(drawing, "load").mockReturnValue(promise));
+
+        await startSite("/");
+        expect(document.querySelector("#workbench-headline")).not.toBeNull();
+        expect(document.querySelector("#workbench-drawing svg")).toBeNull();
+
+        await act(async () => resolve(createJupiter()));
+        await waitFor(() => document.querySelector("#workbench-drawing svg") !== null);
+        expect(loads.flatMap(load => load.mock.calls)).toHaveLength(1);
     });
 
     it("draws the shell before a module main.tsx lists has arrived, then configures the module once it lands", async () => {
