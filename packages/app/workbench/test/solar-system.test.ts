@@ -13,11 +13,13 @@ interface IBox extends IPoint {
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 8, 12, 20];
 const manyCounts = Array.from({ length: 18 }, (_, index) => index + 7);
-/** Where the handoff's solar system has the names, for the numbers of modules whose orbits are the handoff's too. */
+/** Where the names are, up to six modules: as the handoff's solar system has them, but for one and five, whose orbits are moved clear of the belt. */
 const labels: ReadonlyMap<number, ReadonlyArray<ReadonlyArray<number>>> = new Map([
+    [1, [[807, 97.4]]],
     [2, [[611.5, 446.4], [832.5, 122.3]]],
     [3, [[615.8, 425.7], [736.4, 115.7], [808, 492.6]]],
     [4, [[618.7, 409], [734.5, 139.8], [812.9, 397.6], [463.8, 90.8]]],
+    [5, [[628.3, 405.1], [711.4, 149.1], [762.7, 414], [475.9, 130.7], [870.4, 190.3]]],
     [6, [[628.9, 400.1], [708.3, 154.6], [748.8, 420.4], [482.5, 136.7], [853.9, 331.5], [513.9, 531.8]]]
 ]);
 
@@ -65,7 +67,7 @@ describe("createSolarSystemParts", () => {
         }
     });
 
-    it("puts the names where the handoff's solar system has them", () => {
+    it("puts the names where they belong up to six modules", () => {
         labels.forEach((expected, count) => createSolarSystemParts(count).forEach(({ label }, index) => {
             const [x, y] = expected[index];
             expect(Math.abs(label.x - x)).toBeLessThan(0.06);
@@ -115,6 +117,32 @@ describe("createSolarSystemParts", () => {
         expect(twelve.filter((part, index) => findGap(part).radius >= findGap(six[index % 6]).radius)).toEqual([]);
     });
 
+    it("gives each kind of world its moons, on paths round it", () => {
+        const moons = createSolarSystemParts(6).map(part => {
+            const world = findGap(part);
+            const paths = part.shapes!.flatMap(shape => "radius" in shape && shape.width === 1 ? [shape.radius] : []);
+            return part.shapes!.flatMap(shape => "radius" in shape && shape.width === 1.4 && shape.isFilled ? [shape] : []).map(({ x, y }) => {
+                expect(paths.some(path => Math.abs(Math.hypot(x - world.x, y - world.y) - path) < 0.001)).toBe(true);
+                return Math.round((Math.atan2(y - world.y, x - world.x) * 180 / Math.PI + 360) % 360);
+            });
+        });
+
+        expect(moons).toEqual([[40], [200, 70], [150], [320, 110], [20, 150, 265], [70, 240]]);
+    });
+
+    it("draws the far half of a world's rings behind it, and the near half in front", () => {
+        const { shapes = [] } = createSolarSystemParts(3)[2];
+        const { y } = findGap(createSolarSystemParts(3)[2]);
+        const disc = shapes.findIndex(shape => "radius" in shape && shape.isFilled && shape.width === 2);
+        // the middle point of each half, which is above the middle of the world when it is far, and below it when it is near
+        const toHalves = (from: number, to?: number): ReadonlyArray<boolean> => shapes.slice(from, to)
+            .flatMap(shape => "points" in shape && [1.3, 1.9].includes(shape.width) ? [shape.points[Math.floor(shape.points.length / 2)].y < y] : []);
+
+        expect(disc).toBeGreaterThan(0);
+        expect(toHalves(0, disc)).toEqual([true, true]);
+        expect(toHalves(disc)).toEqual([false, false]);
+    });
+
     it("lights each world on the side that faces Shrub", () => {
         for (const part of counts.flatMap(createSolarSystemParts)) {
             const lights = (part.shapes ?? []).flatMap(shape => "points" in shape && shape.isSolid ? [shape] : []);
@@ -131,7 +159,7 @@ describe("createSolarSystemParts", () => {
     });
 
     it("keeps every world and name clear of the others, of Shrub and of the app's name, up to twenty-four modules", () => {
-        const words: ReadonlyArray<IBox> = [{ height: 42, width: 42, x: 640, y: 286 }, { height: 20, width: 60, x: 640, y: 590 }];
+        const words: ReadonlyArray<IBox> = [{ height: 42, width: 42, x: 640, y: 286 }, { height: 22, width: 90, x: 640, y: 590 }];
 
         for (const count of [...counts, ...manyCounts]) {
             const boxes = [...words, ...createSolarSystemParts(count).flatMap(toBoxes)];
