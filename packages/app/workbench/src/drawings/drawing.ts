@@ -30,8 +30,8 @@ export interface IPart {
     readonly label: ILabel;
     /** Its lines, in the order they are drawn. */
     readonly lines: ReadonlyArray<ILine>;
-    /** What is drawn over the lines of every part, in order; none for a drawing made only of lines. */
-    readonly shapes?: ReadonlyArray<ICircle | ILine>;
+    /** What is drawn over the lines of every part, in order; none for a drawing made only of lines. Stars take the part's colour. */
+    readonly shapes?: ReadonlyArray<ICircle | ILine | IStars>;
 }
 
 /** Defines a circle in a drawing. */

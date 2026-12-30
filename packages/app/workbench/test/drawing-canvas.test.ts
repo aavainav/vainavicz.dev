@@ -8,6 +8,7 @@ import { IAppService, AppService } from "../src";
 import { DrawingCanvas } from "../src/components/drawing-canvas";
 import { createAtom, createAtomParts } from "../src/drawings/atom";
 import { IDrawing } from "../src/drawings/drawing";
+import { createElectricGlobe, createElectricGlobeParts } from "../src/drawings/electric-globe";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
 import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
 import { IDrawingService, DrawingService } from "../src/services/drawing";
@@ -78,6 +79,16 @@ describe("DrawingCanvas", () => {
         expect(marks.map(mark => mark.getAttribute("class"))).toEqual([0, 1, 2].map(tone => `drawing__mark drawing__mark--${tone}`));
         expect(marks.map(mark => mark.querySelectorAll(".drawing__shapes circle").length)).toEqual(createAtomParts(3).map(({ shapes }) => shapes?.length));
         expect(parts[2].compareDocumentPosition(marks[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it("draws a part's stars in its colour, each group as one path of dots", () => {
+        const container = mountDrawing(createAppService(3), createElectricGlobe());
+        const groups = [...container.querySelectorAll(".drawing__shapes")].map(shapes => [...shapes.querySelectorAll(".drawing__stars")]);
+        const lights = createElectricGlobeParts(3).map(({ shapes = [] }) => shapes.flatMap(shape => "size" in shape ? [shape] : []));
+
+        expect(groups.flat().map(path => path.getAttribute("class"))).toEqual(lights.flat().map(() => "drawing__stars"));
+        expect(groups.map(paths => paths.map(path => Number(path.getAttribute("stroke-width"))))).toEqual(lights.map(list => list.map(({ size }) => size)));
+        expect(groups.map(paths => paths.map(path => path.getAttribute("d")?.split("M").length))).toEqual(lights.map(list => list.map(({ points }) => points.length + 1)));
     });
 
     it("draws a part's shapes in order, lines among the circles, and fills the solid ones", () => {

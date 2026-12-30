@@ -136,7 +136,7 @@ describe("createSolarSystemParts", () => {
         const disc = shapes.findIndex(shape => "radius" in shape && shape.isFilled && shape.width === 2);
         // the middle point of each half, which is above the middle of the world when it is far, and below it when it is near
         const toHalves = (from: number, to?: number): ReadonlyArray<boolean> => shapes.slice(from, to)
-            .flatMap(shape => "points" in shape && [1.3, 1.9].includes(shape.width) ? [shape.points[Math.floor(shape.points.length / 2)].y < y] : []);
+            .flatMap(shape => "points" in shape && "width" in shape && [1.3, 1.9].includes(shape.width) ? [shape.points[Math.floor(shape.points.length / 2)].y < y] : []);
 
         expect(disc).toBeGreaterThan(0);
         expect(toHalves(0, disc)).toEqual([true, true]);
@@ -145,7 +145,7 @@ describe("createSolarSystemParts", () => {
 
     it("lights each world on the side that faces Shrub", () => {
         for (const part of counts.flatMap(createSolarSystemParts)) {
-            const lights = (part.shapes ?? []).flatMap(shape => "points" in shape && shape.isSolid ? [shape] : []);
+            const lights = (part.shapes ?? []).flatMap(shape => "isSolid" in shape && shape.isSolid ? [shape] : []);
             expect(lights).toHaveLength(1);
 
             const { points } = lights[0];

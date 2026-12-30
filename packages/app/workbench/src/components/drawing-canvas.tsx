@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { ICircle, IDrawing, ILabel, ILine } from "../drawings/drawing";
+import { ICircle, IDrawing, ILabel, ILine, IStars } from "../drawings/drawing";
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
 import { IDrawingService } from "../services/drawing";
@@ -9,6 +9,7 @@ import { IDrawingService } from "../services/drawing";
 import { DrawingCircle } from "./drawing-circle";
 import { DrawingLine } from "./drawing-line";
 import { DrawingScenery } from "./drawing-scenery";
+import { DrawingStars } from "./drawing-stars";
 import { DrawingTitle } from "./drawing-title";
 
 /** Defines the props of the canvas a drawing is drawn on. */
@@ -26,9 +27,13 @@ function toAnchor({ side }: ILabel): "end" | "middle" | "start" {
     return side < 0 ? "end" : "start";
 }
 
-/** The element for a shape of a part: a line has points, and a circle doesn't. */
-function toElement(shape: ICircle | ILine, index: number): React.JSX.Element {
-    return "points" in shape ? <DrawingLine key={index} line={shape} /> : <DrawingCircle key={index} circle={shape} />;
+/** The element for a shape of a part: a circle has a radius, stars have a size, and a line has neither. */
+function toElement(shape: ICircle | ILine | IStars, index: number): React.JSX.Element {
+    if ("radius" in shape) {
+        return <DrawingCircle key={index} circle={shape} />;
+    }
+
+    return "size" in shape ? <DrawingStars key={index} stars={shape} /> : <DrawingLine key={index} line={shape} />;
 }
 
 /** Says what the drawing shows, for whoever can't see it. */
