@@ -57,3 +57,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+// nor has a phone's pane in half of it
+@container (max-width: 400px) {
+    .devtools-load-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
