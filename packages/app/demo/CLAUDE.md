@@ -18,7 +18,8 @@ dependencies: `@app/workbench`, `@common/module-loader`, `@shrub/core`.
 own name, `demo`, and the title "Demo app". It has no page and draws nothing, so it has no element ids.
 
 **The sample modules are in `src/modules/`**, one to a file: `notes`, `calendar`, and `reminders`, which needs
-`calendar`. Each is only a name and what it needs. With the workbench and the two modules that needs, the app has six.
+`calendar`. Each is only a name and what it needs. The workbench, and the two modules it needs, bring the app's modules
+to six.
 
 ## Tests
 
