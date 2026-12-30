@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { ILine, IPart } from "../src/drawings/drawing";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
+import { ILine, IPart } from "../src/models/drawing";
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 12, 20];
 /** Where the handoff's Jupiter has the names, for one to six modules: how far across, how far down, and the side. */

@@ -1,8 +1,8 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { ICircle, IDrawing, ILabel, ILine, IStars } from "../drawings/drawing";
 import { ISiteApp } from "../models/app";
+import { ICircle, IDrawing, ILabel, ILine, IStars } from "../models/drawing";
 import { IAppService } from "../services/app";
 import { IDrawingService } from "../services/drawing";
 

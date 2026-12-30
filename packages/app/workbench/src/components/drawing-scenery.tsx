@@ -1,6 +1,6 @@
 import React from "react";
 
-import { IScenery } from "../drawings/drawing";
+import { IScenery } from "../models/drawing";
 
 import { DrawingCircle } from "./drawing-circle";
 import { DrawingLine } from "./drawing-line";

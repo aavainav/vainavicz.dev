@@ -1,4 +1,5 @@
-import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "./drawing";
+import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "../models/drawing";
+
 import { toBell, toRadians, toRandom, toSteps } from "./numbers";
 import { toDot, toPointAround } from "./shapes";
 import { createSky } from "./sky";

@@ -1,7 +1,7 @@
 import React from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { IDrawing } from "../drawings/drawing";
+import { IDrawing } from "../models/drawing";
 import { IDrawingPickerService } from "../services/drawing-picker";
 
 import { DrawingCanvas } from "./drawing-canvas";

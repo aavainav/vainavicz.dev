@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { IPoint, IScenery } from "../src/drawings/drawing";
-import { createSky, IClearing } from "../src/drawings/sky";
+import { createSky } from "../src/drawings/sky";
+import { IPoint, IScenery } from "../src/models/drawing";
+import { IClearing } from "../src/models/sky";
 
 const clearing: IClearing = { height: 226, share: 0.02, width: 232, x: 640, y: 286 };
 const sky = createSky(clearing);

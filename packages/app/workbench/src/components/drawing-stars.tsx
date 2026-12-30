@@ -1,6 +1,6 @@
 import React from "react";
 
-import { IPoint, IStars } from "../drawings/drawing";
+import { IPoint, IStars } from "../models/drawing";
 
 /** Defines the props of a drawing's stars. */
 export interface IDrawingStarsProps {
