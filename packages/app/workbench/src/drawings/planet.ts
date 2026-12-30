@@ -56,7 +56,7 @@ const rimTolerance = 1e-6;
 const labelGap = 20;
 
 /** Where a place on a planet is in the drawing. */
-function placePoint({ center, radius, tilt }: IPlanet, { latitude, longitude }: IPlace): IPlacedPoint {
+export function placePoint({ center, radius, tilt }: IPlanet, { latitude, longitude }: IPlace): IPlacedPoint {
     const up = Math.sin(latitude);
     const across = Math.cos(latitude) * Math.sin(longitude);
     const towards = Math.cos(latitude) * Math.cos(longitude);
