@@ -33,9 +33,21 @@ A second site is being built beside it, in `packages/shrub`: a showcase of modul
 
 ## How changes are made
 
-- Work is split into small steps, each a handful of files that can be reviewed in one sitting.
-- Before any file is created, edited or deleted, the change is shown to a human, who approves it first.
-- After each step: build, test, say what changed, and stop for review before the next.
+Agents make a change and review it, then Adam gives the final approval. An agent never pushes to `main`.
+
+1. **Agree what the change is for.** Each change has one purpose, small enough to review in one sitting. If the request
+   leaves open something that would change the result, ask before starting. Otherwise go ahead: edits need no approval
+   of their own.
+2. **Make it on a branch.** Fix a bug at its cause, starting with a test that fails because of it. If the work turns out
+   to reach further than what was asked, say so before going on.
+3. **Check it.** Go through "Before a change is done" in [CODING-STANDARDS.md](CODING-STANDARDS.md).
+4. **Open a pull request.** Say what the change is for, how it was checked, and what you are least sure of.
+5. **Have an agent that didn't make the change review it.** It reads the whole change, tries what it can, and asks
+   whether the change does its job, follows the coding standards, and could be simpler. It puts its findings on the pull
+   request.
+6. **Settle the review.** Whoever made the change fixes each finding, or replies with why it is better left. A fix that
+   goes beyond the findings is reviewed again.
+7. **Wait for Adam.** Say that the pull request is ready, with anything still in doubt. Only Adam approves the merge.
 
 ## Conventions
 
