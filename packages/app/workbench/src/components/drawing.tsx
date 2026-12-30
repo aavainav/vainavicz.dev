@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { ILabel } from "../drawings/drawing";
+import { IDrawing, ILabel } from "../drawings/drawing";
 import { createJupiter } from "../drawings/jupiter";
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
+import { IDrawingService } from "../services/drawing";
 
 import { DrawingCircle } from "./drawing-circle";
 import { DrawingLine } from "./drawing-line";
@@ -30,20 +31,44 @@ function toDescription(app: ISiteApp | undefined): string {
     return names ? `${app.title}, built on Shrub with ${names}` : `${app.title}, built on Shrub`;
 }
 
-/** The drawing of the app chosen: Shrub at its core, and a part around it for every module the app needs, in the module's colour and with its name. */
+/** The drawing of the app chosen: Shrub at its core, and a part around it for every module the app needs, in the module's colour and with its name. It builds up as it first shows, and the parts do again for another app. */
 export const Drawing = (): React.JSX.Element => {
     const appService = useService<IAppService>(IAppService);
-    const apps = useObservableValue(appService.apps);
-    const chosen = useObservableValue(appService.chosen);
+    const drawingService = useService<IDrawingService>(IDrawingService);
+    const apps = useObservableValue<ReadonlyArray<ISiteApp>>(appService.apps);
+    const chosen = useObservableValue<string | undefined>(appService.chosen);
     // only the parts depend on the app, so the drawing itself is made once
-    const [{ core, createParts, name, scenery, sky }] = useState(createJupiter);
+    const [{ core, createParts, name, scenery, sky }] = useState<IDrawing>(createJupiter);
+    const canvas = useRef<SVGSVGElement>(null);
     const app = apps.find(({ id }) => id === chosen);
     const modules = app?.modules ?? [];
     const parts = useMemo(() => createParts(modules.length), [createParts, modules.length]);
 
+    // before the browser paints, so the finished drawing never flashes up first; Shrub goes first, as the parts wait for it
+    useLayoutEffect(() => {
+        if (!canvas.current) {
+            return;
+        }
+
+        const shrub = canvas.current.querySelectorAll<SVGElement>(".drawing__core, .drawing__app");
+        const surroundings = canvas.current.querySelectorAll<SVGElement>(".drawing__halo, .drawing__scenery");
+        return drawingService.drawShrub([...shrub], [...surroundings]);
+    }, [drawingService]);
+
+    // follows the app's id, as its modules are a new list each time any app registers
+    useLayoutEffect(() => {
+        if (!canvas.current) {
+            return;
+        }
+
+        const partElements = canvas.current.querySelectorAll<SVGElement>(".drawing__part");
+        const nameElements = canvas.current.querySelectorAll<SVGElement>(".drawing__name");
+        return drawingService.drawParts([...partElements], [...nameElements]);
+    }, [app?.id, drawingService]);
+
     return (
         <div id="workbench-drawing" className="drawing">
-            <svg className="drawing__canvas" viewBox="0 0 1280 744" role="img" aria-label={toDescription(app)}>
+            <svg ref={canvas} className="drawing__canvas" viewBox="0 0 1280 744" role="img" aria-label={toDescription(app)}>
                 <g className="drawing__sky"><DrawingScenery scenery={sky} /></g>
                 <g className="drawing__scenery"><DrawingScenery scenery={scenery} /></g>
                 {modules.map((module, index) => (
@@ -51,8 +76,8 @@ export const Drawing = (): React.JSX.Element => {
                         {parts[index].lines.map((line, place) => <DrawingLine key={place} line={line} />)}
                     </g>
                 ))}
+                <g className="drawing__halo">{core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}</g>
                 <g className="drawing__core">
-                    {core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}
                     <DrawingCircle circle={core.disc} />
                     <DrawingTitle id="workbench-drawing__core" at={core.disc} title="Shrub" text="The core" />
                 </g>
@@ -61,7 +86,9 @@ export const Drawing = (): React.JSX.Element => {
                     // a little way off its point, on the side it grows to
                     return <text key={module.name} className="drawing__name" x={label.x} y={label.y} dx={`${label.side * 0.8}em`} textAnchor={toAnchor(label)}>+ {module.name}</text>;
                 })}
-                {app && <DrawingTitle id="workbench-drawing__app" at={name} title={app.title} text="Built on Shrub" />}
+                <g className="drawing__app">
+                    {app && <DrawingTitle id="workbench-drawing__app" at={name} title={app.title} text="Built on Shrub" />}
+                </g>
             </svg>
         </div>
     );

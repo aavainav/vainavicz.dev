@@ -56,6 +56,15 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-footer .devtools--failed")).not.toBeNull();
     });
 
+    it("shows the main page at its own address, and not at a module's", () => {
+        openDevtools("/devtools/report");
+        expect(document.querySelector("#devtools-list")).toBeNull();
+
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+
+        expect(document.querySelector("#devtools-list h1")?.textContent).toBe("Modules for workbench");
+    });
+
     it("says so when no module has the name in the address, with the way back", () => {
         openDevtools("/devtools/nothing");
         expect(document.querySelector("#devtools-missing")?.textContent).toBe("There is no module named nothing. See all the modules");
@@ -95,6 +104,16 @@ describe("Devtools", () => {
         openDevtools("/devtools/report");
 
         expect(isMapLit()).toBe(true);
+    });
+
+    it("draws the sky behind the map, hidden from a screen reader", () => {
+        openDevtools("/devtools");
+
+        const [sky, map] = document.querySelectorAll("#devtools-map > svg");
+
+        expect(sky.classList).toContain("devtools-map-sky");
+        expect(sky.getAttribute("aria-hidden")).toBe("true");
+        expect(map.classList).toContain("devtools-module-map");
     });
 
     it("links its name to the main page", () => {

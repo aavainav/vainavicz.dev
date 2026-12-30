@@ -7,6 +7,7 @@ import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 import { Workbench } from "./components/workbench";
 import { IApp } from "./models/app";
 import { IAppService, AppService } from "./services/app";
+import { IDrawingService, DrawingService } from "./services/drawing";
 
 export const IWorkbenchConfiguration = createConfig<IWorkbenchConfiguration>();
 
@@ -29,6 +30,7 @@ export class WorkbenchModule implements IModule {
 
     configureServices(registration: IServiceRegistration): void {
         registration.register<IAppService, AppService>(IAppService, AppService);
+        registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
     }
 
     configure({ config, services }: IModuleConfigurator): void {

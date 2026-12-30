@@ -224,9 +224,11 @@ A shrub module is the one exception. It lists `name` and `dependencies`, then it
 
   ```tsx
   const statusService = useService<IStatusService>(IStatusService);
-  const entries = useObservableValue(statusService.entries);
+  const entries = useObservableValue<ReadonlyArray<IModuleEntry>>(statusService.entries);
   ```
 
+- `useObservableValue` and `useState` name their type argument, even where TypeScript would infer it, so the type shows
+  at the call: `useObservableValue<string | undefined>(appService.chosen)`, `useState<IDrawing>(createJupiter)`.
 - A subscription to an event is made in an effect and removed in its cleanup.
 - A helper that turns data into what is shown is a plain function above the component, named `to…`:
   `toTally(tally)`, `toTime(at)`.

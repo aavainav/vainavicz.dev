@@ -19,8 +19,10 @@ Module dependencies: `ReactRouterModule`. Package dependencies: `@common/event-e
 workbench creates the router as it configures, and a route added after that is ignored.
 
 The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` doesn't export it. It draws the header,
-the map, the page's pane and the footer's counts, and says so when no module has the name in the address. The page's
-pane is otherwise empty until the pages are added.
+the map, the page's pane and the footer's counts, and says so when no module has the name in the address.
+
+At `/devtools` the pane holds the main page, `ModuleList` (`src/components/module-list.tsx`): the shell's name, how many
+modules have loaded, and when the last of those arrived. At a module's address it is empty until that page is added.
 
 ## The modules
 
@@ -52,6 +54,9 @@ The way from the shell to one module is lit, and every other branch dimmed: the 
 The shell has no way to light. The star grows, and its name is drawn over the rest. `Devtools` holds the name of the
 module pointed at, or with the focus, so that other parts of the page can light the map too.
 
+`MapSky` (`src/components/map-sky.tsx`) draws the specks of light behind the map, for looks alone. They are the same for
+every app, and are scaled to fill the pane.
+
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
 nothing of React, services, colours or a module's status.
 
@@ -70,6 +75,7 @@ nothing of React, services, colours or a module's status.
 - `label.ts`: `placeLabels(layout, size, noted)` puts each module's name above, below or beside its star, wherever it
   covers the least, and marks one with no room `isHidden`. `noted` names the modules with their status under their name,
   which takes a second line.
+- `sky.ts`: `createSky()` scatters the specks behind the map, in four kinds from many faint ones to a few bright ones.
 - `random.ts`: `toRandom(text)` gives a name the same number every time, so the map keeps its shape. Its constants are
   the design: changing one changes every map.
 
@@ -84,6 +90,8 @@ nothing of React, services, colours or a module's status.
   wins over the others.
 - `_variables.scss`: the font stacks and `$line-width`.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
+- `components/_map-sky.scss`: the specks of light behind the map.
+- `components/_module-list.scss`: the main page's title and summary.
 - `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
 - `components/_module-name.scss`: a module's name on the map, and the status under it.
 
@@ -100,21 +108,24 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 ## Element ids
 
 `devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
-`devtools-side`, `devtools-missing`, `devtools-missing__home`, `devtools-footer`, `devtools-footer__count`. Every other
-id starts with `devtools-` too. They are for tests; styling is by the BEM classes.
+`devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-missing`, `devtools-missing__home`,
+`devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They are for tests; styling is by
+the BEM classes.
 
 ## Tests
 
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias;
 `oxc.decorator.legacy` lets `@Singleton` compile.
 
-- `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; a name no module has, and the way
-  back; the address of a module still loading; a module's way lit by the pointer, by the focus and by its page being
-  open; and the header's link.
+- `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; the main page at its own address
+  alone; a name no module has, and the way back; the address of a module still loading; a module's way lit by the
+  pointer, by the focus and by its page being open; the sky behind the map; and the header's link.
 - `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
+- `module-list.test.ts`: the shell's name; and the summary with all loaded, one still loading and one failed, with and
+  without a time.
 - `module-map.test.ts`: a star for each module, linked to its page and in its colour; its name, or none where there is
   no room; one that failed, and one still loading, each with its status; finer branches for many tips; room to press
   each star; the way lit to the module pointed at, or to the open one, and a hidden name shown; and the map drawn again
@@ -126,6 +137,7 @@ id starts with `devtools-` too. They are for tests; styling is by the BEM classe
   other address left to the workbench, and the devtools among the app's modules.
 - `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
+- `sky.test.ts`: how many specks there are of each kind, scattered over the whole sky, and the same every time.
 - `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the
   roots below the shell; the fullest branch in the middle; and one still loading.
 - `theme.test.ts`: the compiled theme has no selector or custom property that isn't the devtools' own; ten tones; and a

@@ -1,7 +1,7 @@
 import React from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { IAppModule } from "../models/app";
+import { IAppModule, ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
 
 import { ModuleDot } from "./module-dot";
@@ -14,8 +14,8 @@ function toModuleNames(modules: ReadonlyArray<IAppModule>): string {
 /** The site's apps, each added as it registers: a button that chooses it, with its name over a dot for every module it needs. */
 export const AppList = (): React.JSX.Element => {
     const appService = useService<IAppService>(IAppService);
-    const apps = useObservableValue(appService.apps);
-    const chosen = useObservableValue(appService.chosen);
+    const apps = useObservableValue<ReadonlyArray<ISiteApp>>(appService.apps);
+    const chosen = useObservableValue<string | undefined>(appService.chosen);
 
     return (
         <ul id="workbench-apps" className="app-list" aria-label="Apps">

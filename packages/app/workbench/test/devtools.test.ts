@@ -13,7 +13,8 @@ describe("the devtools", () => {
         window.history.replaceState(undefined, "", "/devtools");
         document.body.innerHTML = `<div id="root"></div>`;
         void WorkbenchBootstrapper.start({ bootstrappers: [{ name: "late", load: () => promise }] });
-        await waitFor(() => document.querySelector("#devtools") !== null);
+        // the page is a chunk of its own, slow to load the first time when other suites are running
+        await waitFor(() => document.querySelector("#devtools") !== null, "The devtools never opened.", 4000);
         expect(document.querySelector("#workbench")).toBeNull();
         expect(document.querySelector("#devtools-footer__count")?.textContent).toBe("4 of 5 modules loaded");
 

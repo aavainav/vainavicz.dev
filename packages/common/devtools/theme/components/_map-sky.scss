@@ -1,0 +1,11 @@
+// the specks of light behind the map, which fill its pane
+
+.devtools-map-sky {
+    fill: none;
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    stroke: var(--devtools-ink);
+    stroke-linecap: round;
+    width: 100%;
+}

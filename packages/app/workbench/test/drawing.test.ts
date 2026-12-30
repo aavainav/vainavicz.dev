@@ -1,12 +1,13 @@
 import { act, createElement } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
-import { createServices, mount } from "@common/testing";
+import { createServices, mount, IMounted } from "@common/testing";
 
 import { IAppService, AppService } from "../src";
 import { Drawing } from "../src/components/drawing";
 import { createJupiterParts } from "../src/drawings/jupiter";
+import { IDrawingService, DrawingService } from "../src/services/drawing";
 
 /** Makes the service over a loader's record of an app for each count given, which needs that many modules: `module-0`, `module-1` and on. */
 function createAppService(...counts: number[]): AppService {
@@ -20,10 +21,23 @@ function createAppService(...counts: number[]): AppService {
     return appService;
 }
 
+/** Draws the drawing on the service given. */
+function mountOn(appService: AppService): IMounted {
+    const services = createServices(registration => {
+        registration.registerInstance(IAppService, appService);
+        registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
+    });
+    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(Drawing)));
+}
+
 /** Draws the drawing on the service given, and answers what it is drawn in. */
 function mountDrawing(appService: AppService): HTMLElement {
-    const services = createServices(registration => registration.registerInstance(IAppService, appService));
-    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(Drawing))).container;
+    return mountOn(appService).container;
+}
+
+/** How many of a drawing's parts have started to draw themselves in. */
+function countStarted(container: HTMLElement): number {
+    return [...container.querySelectorAll<SVGElement>(".drawing__part")].filter(({ style }) => style.visibility !== "hidden").length;
 }
 
 /** The text of every element a selector finds. */
@@ -32,6 +46,8 @@ function toTexts(container: HTMLElement, selector: string): (string | null)[] {
 }
 
 describe("Drawing", () => {
+    afterEach(() => vi.useRealTimers());
+
     it("draws a part in its colour, with all its lines, for every module the app needs", () => {
         for (const count of [3, 9, 12]) {
             const parts = [...mountDrawing(createAppService(count)).querySelectorAll(".drawing__part")];
@@ -80,8 +96,8 @@ describe("Drawing", () => {
     it("draws the sky first, then the scenery, then the parts and Shrub", () => {
         const layers = [...mountDrawing(createAppService(1)).querySelectorAll("svg > g[class]")];
 
-        expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__core"]);
-        expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false]);
+        expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__halo", "drawing__core", "drawing__app"]);
+        expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false, false, false]);
     });
 
     it("draws the parts of another app when it is chosen, and keeps what is behind them", () => {
@@ -95,5 +111,54 @@ describe("Drawing", () => {
         expect(container.querySelectorAll(".drawing__part")).toHaveLength(9);
         expect(container.querySelector(".drawing__sky")).toBe(sky);
         expect(container.querySelector(".drawing__scenery")).toBe(scenery);
+    });
+
+    it("builds up from nothing but the sky, and is left with no styles of its own", () => {
+        vi.useFakeTimers();
+        const container = mountDrawing(createAppService(3));
+        const layers = [...container.querySelectorAll<SVGElement>("svg > g[class]:not(.drawing__part)")];
+        expect(layers.map(({ style }) => style.opacity)).toEqual(["", "0", "0", "0", "0"]);
+        expect(countStarted(container)).toBe(0);
+
+        vi.advanceTimersByTime(5000);
+
+        expect(countStarted(container)).toBe(3);
+        expect([...container.querySelectorAll("[style]")].filter(element => element.getAttribute("style"))).toEqual([]);
+    });
+
+    it("builds up only the parts of another app when it is chosen", () => {
+        vi.useFakeTimers();
+        const appService = createAppService(3, 9);
+        const container = mountDrawing(appService);
+        vi.advanceTimersByTime(5000);
+
+        act(() => appService.choose("app-9"));
+
+        expect(countStarted(container)).toBe(0);
+        expect([...container.querySelectorAll<SVGElement>(".drawing__scenery, .drawing__core, .drawing__app")].map(({ style }) => style.opacity)).toEqual(["", "", ""]);
+        vi.advanceTimersByTime(5000);
+        expect(countStarted(container)).toBe(9);
+    });
+
+    it("goes on as it was when an app that isn't chosen registers", () => {
+        vi.useFakeTimers();
+        const appService = createAppService(3);
+        const container = mountDrawing(appService);
+        vi.advanceTimersByTime(5000);
+
+        act(() => appService.registerApp({ id: "late", title: "Late" }));
+
+        expect(countStarted(container)).toBe(3);
+        expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("stops building up once it is taken down", () => {
+        vi.useFakeTimers();
+        const { unmount } = mountOn(createAppService(3));
+        const cancelled = vi.spyOn(globalThis, "cancelAnimationFrame");
+
+        unmount();
+
+        expect(cancelled).toHaveBeenCalledTimes(2);
     });
 });

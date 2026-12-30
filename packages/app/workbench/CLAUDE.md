@@ -15,7 +15,7 @@ Its styles are `@common/ui`'s, not its own.
 | --- | --- |
 | `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every module whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`) as its chunk lands. The web app's `main.tsx` calls it. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
-| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, adds the site's one route, then renders the app. |
+| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService` and `IDrawingService`, adds the site's one route, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
 | `IApp` | An app, as its module registers it: its `id`, the name of its module, and its `title`, as the site shows it. |
 | `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
@@ -54,7 +54,12 @@ Its styles are `@common/ui`'s, not its own.
 - **`Drawing` shows the chosen app's drawing**, behind the list and the headline: the sky, the scenery, a part for each
   module in its colour, Shrub, then the names. It makes the drawing once, and only the parts again for another app. With
   no modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
-  names the app and its modules.
+  names the app and its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as
+  it first shows, and only the parts do again for another app; one that registers without being chosen changes nothing.
+- **`DrawingService` builds a drawing up**, by changing the styles of the elements it is given: `drawShrub` fades Shrub
+  in, then what is around it, and `drawParts` draws the modules in one at a time, once Shrub is nearly there. Each
+  answers a function that stops it. Past six modules they start closer together, so any number takes as long as six. A
+  finished element keeps no style, and no frame is asked for. With reduced motion it is finished at once.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -82,4 +87,7 @@ hooks of cloud inside one band; Shrub, the app's name and the moons in their pla
 none on the page's words, and those drawn alike in one group. `drawing.test.ts`: a part for each module, in its colour
 and with all its lines, and a name for each, growing away from the drawing; Shrub, the app's name, and the label that
 says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what; and
-another app chosen, which keeps the sky and the scenery.
+another app chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing building up from the
+sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
+`drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
+app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.

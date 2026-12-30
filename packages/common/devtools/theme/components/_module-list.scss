@@ -1,0 +1,24 @@
+@use "../variables" as v;
+
+// the main page: its title and summary
+
+.devtools-module-list {
+    padding-top: 33px;
+}
+
+// as large as the pane has room for
+.devtools-module-list__title {
+    font-family: v.$font-display;
+    font-size: clamp(44px, 11cqi, 84px);
+    font-weight: 400;
+    letter-spacing: -0.016em;
+    line-height: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.devtools-module-list__summary {
+    font-size: 17px;
+    line-height: 26px;
+    margin: 20px 0 0;
+}
