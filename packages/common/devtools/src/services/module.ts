@@ -34,13 +34,14 @@ function toModules(entries: ReadonlyArray<IModuleEntry>): ReadonlyArray<IAppModu
     const tree = createTree(entries, shell);
     const placed = new Map(tree.map(module => [module.name, module]));
     const tones = toTones(tree);
-    return entries.map(({ arrivedAt, dependencies, error, name, status }) => ({
+    return entries.map(({ arrivedAt, dependencies, error, lifecycleMethods, name, status }) => ({
         arrivedAt,
         dependencies,
         dependents: entries.filter(entry => entry.dependencies?.includes(name)).map(entry => entry.name),
         error,
         host: placed.get(name)?.host,
         isRoot: placed.get(name)?.isRoot ?? false,
+        lifecycleMethods,
         name,
         status,
         // the tree leaves out the shell alone

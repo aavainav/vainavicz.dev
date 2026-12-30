@@ -1,0 +1,59 @@
+@use "../variables" as v;
+
+// the steps a module loads in, a box for each, side by side
+
+.devtools-load-steps {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.devtools-load-steps__step {
+    background-color: var(--devtools-fill);
+    border: v.$line-width solid var(--devtools-line);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.devtools-load-steps__step--failed {
+    border-color: var(--devtools-error);
+}
+
+.devtools-load-steps__step--unused {
+    background-color: transparent;
+}
+
+.devtools-load-steps__name,
+.devtools-load-steps__outcome {
+    display: block;
+    font-size: 13px;
+}
+
+.devtools-load-steps__name {
+    font-family: v.$font-mono;
+    overflow-wrap: anywhere;
+}
+
+.devtools-load-steps__outcome {
+    color: var(--devtools-muted);
+    margin-top: 4px;
+}
+
+.devtools-load-steps__step--unused .devtools-load-steps__name {
+    color: var(--devtools-muted);
+}
+
+.devtools-load-steps__step--failed .devtools-load-steps__name,
+.devtools-load-steps__step--failed .devtools-load-steps__outcome {
+    color: var(--devtools-error);
+}
+
+// a narrow pane has no room for `configureServices` in a quarter of it
+@container (max-width: 760px) {
+    .devtools-load-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

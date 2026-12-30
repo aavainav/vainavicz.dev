@@ -4,6 +4,9 @@
 
 // its margins meet those of what is above and below it, so the gap is the same with one panel, several or none
 .devtools-error-panel {
+    // what is in it is filled and edged to suit its background, not the page's
+    --devtools-fill: var(--devtools-error-box);
+    --devtools-line: var(--devtools-error-line);
     background-color: var(--devtools-error-fill);
     border: v.$line-width solid var(--devtools-error);
     border-radius: 10px;
@@ -38,6 +41,12 @@
     line-height: 1.7;
     margin: 8px 0 0;
     overflow-x: auto;
+}
+
+// as wide as they are on the module's own page, however wide the panel is
+.devtools-error-panel .devtools-load-steps {
+    margin-top: 16px;
+    max-width: 868px;
 }
 
 .devtools-error-panel__foot {

@@ -12,7 +12,7 @@ function createApp(error: unknown = new Error("offline")): ModuleStatusService {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setArrived("workbench", []);
     moduleStatusService.setLoaded("workbench");
-    moduleStatusService.setArrived("reports", ["workbench"]);
+    moduleStatusService.setArrived("reports", ["workbench"], undefined, ["configure"]);
     moduleStatusService.setFailed("reports", "configure", error);
     return moduleStatusService;
 }
@@ -100,11 +100,21 @@ describe("ErrorPanel", () => {
         expect(read("effect")).toBe("charts needs it.");
     });
 
-    it("has no link on the module's own page", () => {
+    it("shows the steps the module loaded in, between the stack and what its failure did", () => {
+        drawPanel(createApp());
+
+        const steps = document.querySelector(".devtools-load-steps")!;
+        expect([...steps.children].map(({ textContent }) => textContent)).toEqual(["import Ran", "initialize Not used", "configureServices Not used", "configure Failed"]);
+        expect(steps.previousElementSibling?.className).toBe("devtools-error-panel__stack");
+        expect(steps.nextElementSibling?.className).toBe("devtools-error-panel__foot");
+    });
+
+    it("has no link or load steps on the module's own page", () => {
         drawPanel(createApp(), { isOpen: true });
 
         expect(read("title")).toBe("reports failed in configure");
         expect(document.querySelector("a")).toBeNull();
+        expect(document.querySelector(".devtools-load-steps")).toBeNull();
     });
 
     it("links to the module's page, and points at it with the pointer or the focus", () => {

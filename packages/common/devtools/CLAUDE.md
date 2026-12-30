@@ -28,14 +28,19 @@ the map, and is marked while its module is pointed at there. `Devtools` forgets 
 changes, as a row goes with its page.
 
 Between the summary and the list is an `ErrorPanel` (`src/components/error-panel.tsx`) for each module that failed of
-itself: the step, the message, the stack, and the modules that failed because they need it, which have no panel of their
-own. Pointing at one lights its module on the map.
+itself: the step, the message, the stack, the module's `LoadSteps`, and the modules that failed because they need it,
+which have no panel of their own. Pointing at one lights its module on the map.
 
 At a module's address the pane holds `ModulePage` (`src/components/module-page.tsx`): the module's status, its name, and
 when it loaded or what became of it, with the way back. A loaded module with no time came with the page, or in the chunk
-of one that needs it; the loader doesn't say which. A failed one has its `ErrorPanel`, with no link (`isOpen`). Under
-those are links to the modules it needs and those that need it, only the ones that list one another. Pointing at a link
-lights its module on the map.
+of one that needs it; the loader doesn't say which. A failed one has its `ErrorPanel`, with no link or load steps
+(`isOpen`), as the page has the steps itself. Under those are links to the modules it needs and those that need it, only
+the ones that list one another. Pointing at a link lights its module on the map.
+
+Last on that page is `LoadSteps` (`src/components/load-steps.tsx`): a box for the import and for each of shrub's
+lifecycle methods, saying whether it ran, failed, wasn't reached, or isn't used, as the module doesn't define it. The
+loader records no step as it runs, so of one still loading it says only that its import ran, once it has arrived. A
+module that fails because one it needs did fails at the step it had come to, whether or not it defines that one.
 
 The pane is a new one for each address (its `key`), so a page opens at its top.
 
@@ -106,14 +111,16 @@ nothing of React, services, colours or a module's status.
   wins over the others.
 - `_variables.scss`: the font stacks and `$line-width`.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
-- `components/_error-panel.scss`: what went wrong with a module, edged in the error's colour.
+- `components/_error-panel.scss`: what went wrong with a module, edged in the error's colour. It sets `--devtools-fill`
+  and `--devtools-line` anew for whatever is in it, to suit its own background.
+- `components/_load-steps.scss`: the boxes of a module's load steps, two by two in a narrow pane.
 - `components/_map-sky.scss`: the specks of light behind the map.
 - `components/_module-list.scss`: the main page: its title and summary, and the groups and their rows, which fit
   themselves to the pane's width.
 - `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
 - `components/_module-name.scss`: a module's name on the map, and the status under it.
-- `components/_module-page.scss`: a module's page: the way back and its status, its star, name and summary, and its
-  links to other modules.
+- `components/_module-page.scss`: a module's page: the way back and its status, its star, name and summary, its
+  links to other modules, and the room around its load steps.
 
 **This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
 lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
@@ -130,9 +137,9 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 `devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
 `devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-list__module-<module>` (a module's row),
 `devtools-error__module-<module>` (a module's error panel), `devtools-module` (a module's page), `devtools-module__back`,
-`devtools-module__needed-by`, `devtools-module__needs`, `devtools-module__status`, `devtools-module__summary`,
-`devtools-missing`, `devtools-missing__home`, `devtools-footer`, `devtools-footer__count`. Every other id starts with
-`devtools-` too. They are for tests; styling is by the BEM classes.
+`devtools-module__needed-by`, `devtools-module__needs`, `devtools-module__status`, `devtools-module__steps`,
+`devtools-module__summary`, `devtools-missing`, `devtools-missing__home`, `devtools-footer`, `devtools-footer__count`.
+Every other id starts with `devtools-` too. They are for tests; styling is by the BEM classes.
 
 ## Tests
 
@@ -144,12 +151,14 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
   its top; a module's way lit by the pointer, by the focus, by its row in the list and by its page being open; the sky
   behind the map; and the header's link.
 - `error-panel.test.ts`: the step, message and stack, however the browser writes one, or with none; which modules failed
-  with it, those that need it through another included, and one that loaded all the same; and the link to its page, or
-  none on that page.
+  with it, those that need it through another included, and one that loaded all the same; and its load steps and
+  the link to its page, or neither on that page.
 - `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
+- `load-steps.test.ts`: what each box says of a module that failed at each of the four steps, one that loaded, one still
+  to arrive, and one that arrived but is still loading.
 - `module-list.test.ts`: the shell's name; the summary and a module's row with all loaded, one still loading and one
   failed, with and without a time; a panel for each failure's cause alone; the groups, the roots last; and the row of
   the module pointed at.
@@ -158,8 +167,8 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
   each star; the way lit to the module pointed at, or to the open one, and a hidden name shown; and the map drawn again
   as its pane changes size, or not at all in one with none.
 - `module-page.test.ts`: the module's name, status and summary, and the way back; one loaded, still to arrive, arrived
-  but still loading, and failed, with and without a time; two that failed together; the error panel; and the links to
-  what it needs and what needs it, or why there are none, each lighting its module.
+  but still loading, and failed, with and without a time; two that failed together; the error panel; the links to
+  what it needs and what needs it, or why there are none, each lighting its module; and its load steps.
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.

@@ -152,6 +152,17 @@ describe("ModulePage", () => {
         expect(needs).toEqual(["Not known until it arrives.", "Not known, as its import failed."]);
     });
 
+    it("shows the steps the module loaded in", () => {
+        const moduleStatusService = createApp();
+        moduleStatusService.setArrived("reports", ["workbench"], 312, ["configure"]);
+        moduleStatusService.setLoaded("reports");
+
+        drawPage(moduleStatusService);
+
+        const said = [...document.querySelectorAll("#devtools-module__steps li")].map(({ textContent }) => textContent);
+        expect(said).toEqual(["import Ran", "initialize Not used", "configureServices Not used", "configure Ran"]);
+    });
+
     it("points at a module with the pointer or the focus on its link", () => {
         const onPoint = vi.fn();
         const moduleStatusService = createApp();

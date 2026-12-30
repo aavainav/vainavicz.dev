@@ -28,7 +28,7 @@ describe("ModuleService", () => {
         const moduleStatusService = createStatuses([{ name: "react" }, { name: "workbench", dependencies: ["react"] }]);
         const error = new Error("offline");
         moduleStatusService.setLoading("workspace");
-        moduleStatusService.setArrived("workspace", ["workbench"], 180);
+        moduleStatusService.setArrived("workspace", ["workbench"], 180, ["configure"]);
         moduleStatusService.setFailed("workspace", "configure", error);
         moduleStatusService.setLoading("project");
 
@@ -42,6 +42,7 @@ describe("ModuleService", () => {
                 error: { message: "offline", stack: error.stack, step: "configure" },
                 host: "workbench",
                 isRoot: false,
+                lifecycleMethods: ["configure"],
                 name: "workspace",
                 status: "failed",
                 tone: 0

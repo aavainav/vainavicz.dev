@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { needsFailed, statusWords, toSeconds, toToneClass, IAppModule } from "../models/module";
 
 import { ErrorPanel } from "./error-panel";
+import { LoadSteps } from "./load-steps";
 
 /** Defines the properties of a module's page. */
 export interface IModulePageProps {
@@ -68,7 +69,7 @@ function toRelations(modules: ReadonlyArray<IAppModule>, { dependencies, depende
     ];
 }
 
-/** A module's page: its status, its name, when it loaded or what went wrong with it, and links to the modules it needs and those that need it, with the way back to every module. */
+/** A module's page: its status, its name, when it loaded or what went wrong with it, links to the modules it needs and those that need it, and the steps it loaded in, with the way back to every module. */
 export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): React.JSX.Element => (
     <div id="devtools-module" className={`devtools-module-page devtools-module-page--${module.status} ${toToneClass(module)}`}>
         <div className="devtools-module-page__top">
@@ -110,5 +111,9 @@ export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): Reac
                 </section>
             ))}
         </div>
+        <section id="devtools-module__steps" className="devtools-module-page__steps">
+            <h2 className="devtools-module-page__title">Load steps</h2>
+            <LoadSteps module={module} />
+        </section>
     </div>
 );

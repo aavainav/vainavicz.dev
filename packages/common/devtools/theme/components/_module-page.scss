@@ -98,6 +98,15 @@
     margin: 0 0 8px;
 }
 
+.devtools-module-page__steps {
+    margin-top: 32px;
+}
+
+// the boxes stand a little further from their title than a link does
+.devtools-module-page__steps .devtools-module-page__title {
+    margin-bottom: 12px;
+}
+
 .devtools-module-page__links {
     list-style: none;
     margin: 0;

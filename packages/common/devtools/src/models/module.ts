@@ -1,4 +1,4 @@
-import { IModuleError, ModuleStatus } from "@common/module-loader";
+import { IModuleError, ModuleLifecycleMethod, ModuleStatus } from "@common/module-loader";
 
 /** What colours a module: one of the ten tones, `0` to `9`, or being the shell, or one of its roots. */
 export type ModuleTone = number | "root" | "shell";
@@ -17,6 +17,8 @@ export interface IAppModule {
     readonly host?: string;
     /** Whether it is one of the shell's roots: something the shell needs, itself or through another. */
     readonly isRoot: boolean;
+    /** Which of shrub's lifecycle methods it defines, in the order they run; none while they aren't known. */
+    readonly lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>;
     /** Its name. */
     readonly name: string;
     /** Where it is: loading, loaded or failed. */

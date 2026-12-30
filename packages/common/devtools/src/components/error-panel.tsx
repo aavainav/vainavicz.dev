@@ -4,11 +4,13 @@ import { IModuleError } from "@common/module-loader";
 
 import { needsFailed, IAppModule } from "../models/module";
 
+import { LoadSteps } from "./load-steps";
+
 /** Defines the properties of the error panel. */
 export interface IErrorPanelProps {
     /** What went wrong with the module. */
     readonly error: IModuleError;
-    /** Whether it is on the module's own page, and so has no link there. */
+    /** Whether it is on the module's own page, and so has no link there, nor the load steps, which that page shows itself. */
     readonly isOpen?: boolean;
     /** The module that failed. */
     readonly module: IAppModule;
@@ -67,7 +69,7 @@ function toEffect(modules: ReadonlyArray<IAppModule>, module: IAppModule): strin
     return failed.length === 1 ? `${names} needs it, so it failed too.` : `${names} need it, so they failed too.`;
 }
 
-/** What went wrong with a module: the step it failed in, what was thrown and where, and which modules failed with it, with a link to its page, unless that is the page it is on. */
+/** What went wrong with a module: the step it failed in, what was thrown and where, and which modules failed with it, with its load steps and a link to its page, unless that is the page it is on. */
 export const ErrorPanel = ({ error, isOpen = false, module, modules, onPoint }: IErrorPanelProps): React.JSX.Element => {
     const { message, stack } = toErrorText(error);
 
@@ -83,6 +85,7 @@ export const ErrorPanel = ({ error, isOpen = false, module, modules, onPoint }: 
             <h2 className="devtools-error-panel__title">{module.name} failed in {error.step}</h2>
             <p className="devtools-error-panel__message">{message}</p>
             {stack && <pre className="devtools-error-panel__stack">{stack}</pre>}
+            {!isOpen && <LoadSteps module={module} />}
             <div className="devtools-error-panel__foot">
                 <span className="devtools-error-panel__effect">{toEffect(modules, module)}</span>
                 {!isOpen && <Link className="devtools-error-panel__open" aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
