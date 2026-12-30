@@ -50,6 +50,20 @@ Agents make a change and review it, then Adam gives the final approval. An agent
    goes beyond the findings is reviewed again.
 7. **Wait for Adam.** Say that the pull request is ready, with anything still in doubt. Only Adam approves the merge.
 
+### When you find a bug
+
+When you find a bug that isn't part of the change you're making, don't fix it there: open a GitHub issue for it, so that
+it isn't lost and the change keeps its one purpose. This goes for whoever makes a change and whoever reviews it. A bug
+in the change itself is fixed in its pull request, with no issue.
+
+- Look through the open issues first. If the bug is already there, add what you found to that issue.
+- Confirm the bug before you open the issue. If you can't, say in the issue what is still a guess.
+- Give the issue the `bug` label and a title that says what goes wrong. In it, say how to make the bug happen, what
+  happens, what should happen, and where in the code it comes from, if you know.
+- This repo is public. Leave out secrets and personal details, and tell Adam about a security hole directly instead of
+  opening an issue.
+- Link the issue when you say that your work is ready. Leave the fix until Adam asks for it.
+
 ## Conventions
 
 Code follows atom.forms' style, written out in [CODING-STANDARDS.md](CODING-STANDARDS.md). Read it before writing
