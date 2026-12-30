@@ -89,6 +89,9 @@ describe("DrawingCanvas", () => {
         expect(groups.flat().map(path => path.getAttribute("class"))).toEqual(lights.flat().map(() => "drawing__stars"));
         expect(groups.map(paths => paths.map(path => Number(path.getAttribute("stroke-width"))))).toEqual(lights.map(list => list.map(({ size }) => size)));
         expect(groups.map(paths => paths.map(path => path.getAttribute("d")?.split("M").length))).toEqual(lights.map(list => list.map(({ points }) => points.length + 1)));
+        expect(groups.map(paths => paths.map(path => Number(path.getAttribute("opacity"))))).toEqual(lights.map(list => list.map(({ opacity }) => opacity)));
+        // each star is a line of no length, which only its round ends show
+        expect(groups.flat().filter(path => !/^(M[\d.]+ [\d.]+h0)+$/.test(path.getAttribute("d") ?? ""))).toEqual([]);
     });
 
     it("draws a part's shapes in order, lines among the circles, and fills the solid ones", () => {

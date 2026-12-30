@@ -2,7 +2,7 @@ import { cities } from "./cities";
 import { coastlines } from "./coastlines";
 import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "./drawing";
 import { toRadians, toRandom, toSteps } from "./numbers";
-import { IPlace, IPlanet, LineStyle, placePoint, toPlanetLines } from "./planet";
+import { placePoint, toPlanetLines, IPlace, IPlanet, LineStyle } from "./planet";
 import { toDot, toPointAround } from "./shapes";
 import { createSky } from "./sky";
 
@@ -14,7 +14,7 @@ interface ILight extends IPoint {
     readonly size: number;
 }
 
-/** Defines a great city, with the power grid round it. */
+/** Defines a great city, and how the power line to it is held. */
 interface IHub extends IPoint {
     /** How far up the power line from Shrub is held in its middle; less than 0 is down. */
     readonly arch: number;
@@ -74,7 +74,9 @@ const shares: ReadonlyArray<ReadonlyArray<IShare>> = [
 const hubGaps = [34, 17, 8, 4];
 /** How near Shrub, and how far from it, a great city past the six can be. */
 const nearestHub = 85;
-const furthestHub = 217;
+const furthestHub = 200;
+/** How near the middle of a city the line to another's name can pass: just clear of the room round its dot. */
+const labelClearance = 13;
 /** How many cities all the power grids together join, at most. */
 const gridCount = 1260;
 /** How far apart the cities a grid joins are, at least, across and down together. */
@@ -217,20 +219,59 @@ function placeLabel(angle: number): ILabel {
     return { side, x: x + 8 * side, y };
 }
 
-/** The angles that the names are at. Up to six, each is straight out from its city; past that, they are evenly spaced down the side of the Earth their city is on, in the order the cities go round it. */
+/** Which side of the line from one point to another a third is on: more than 0, or less. */
+function toTurn(from: IPoint, to: IPoint, point: IPoint): number {
+    return (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
+}
+
+/** Whether the line from one city to its name crosses another's. */
+function isCrossing(first: ILine, second: ILine): boolean {
+    const [firstCity, firstName] = first.points;
+    const [secondCity, secondName] = second.points;
+    return toTurn(firstCity, firstName, secondCity) * toTurn(firstCity, firstName, secondName) < 0
+        && toTurn(secondCity, secondName, firstCity) * toTurn(secondCity, secondName, firstName) < 0;
+}
+
+/** Whether a line passes under a city. */
+function isUnder({ points: [from, to] }: ILine, city: IPoint): boolean {
+    const length = toDistance(from, to);
+    const along = ((city.x - from.x) * (to.x - from.x) + (city.y - from.y) * (to.y - from.y)) / length ** 2;
+    return along > 0 && along < 1 && Math.abs(toTurn(from, to, city)) / length < labelClearance;
+}
+
+/** How many times the lines from some cities to their names, at the angles given, cross each other or pass under any city. */
+function countTangles(beside: ReadonlyArray<IHub>, angles: ReadonlyArray<number>, hubs: ReadonlyArray<IHub>): number {
+    const leads = beside.map((city, index) => createLead(city, angles[index]));
+    return leads.reduce((total, lead, index) => total
+        + leads.slice(0, index).filter(other => isCrossing(lead, other)).length
+        + hubs.filter(hub => hub !== beside[index] && isUnder(lead, hub)).length, 0);
+}
+
+/** Puts the cities on one side of the Earth in the order of their names, from the top: by height, then with neighbours swapped wherever that leaves fewer lines in the way of each other. */
+function orderNames(beside: ReadonlyArray<IHub>, angles: ReadonlyArray<number>, hubs: ReadonlyArray<IHub>): ReadonlyArray<IHub> {
+    const swaps = beside.flatMap(() => toSteps(1, beside.length - 1, 1));
+    return swaps.reduce<ReadonlyArray<IHub>>((order, index) => {
+        const swapped = [...order.slice(0, index - 1), order[index], order[index - 1], ...order.slice(index + 1)];
+        return countTangles(swapped, angles, hubs) < countTangles(order, angles, hubs) ? swapped : order;
+    }, beside.toSorted((a, b) => a.y - b.y));
+}
+
+/** The angles that the names are at. Up to six, each is straight out from its city; past that, they are evenly spaced down the side of the Earth their city is on. */
 function toLabelAngles(hubs: ReadonlyArray<IHub>): ReadonlyArray<number> {
-    const angles = hubs.map(toAngle);
     if (hubs.length <= greatCities.length) {
-        return angles;
+        return hubs.map(toAngle);
     }
 
-    return angles.map(angle => {
-        const isLeft = Math.abs(angle) > 90;
-        const heights = angles.filter(other => Math.abs(other) > 90 === isLeft).map(other => Math.sin(toRadians(other)));
-        const place = heights.filter(height => height < Math.sin(toRadians(angle))).length;
-        const height = Math.asin(1.84 * (place + 0.5) / heights.length - 0.92) * 180 / Math.PI;
-        return isLeft ? 180 - height : height;
+    const placed = [true, false].flatMap(isLeft => {
+        const beside = hubs.filter(({ x }) => x < earth.center.x === isLeft);
+        const angles = beside.map((_, place) => {
+            const angle = Math.asin(1.84 * (place + 0.5) / beside.length - 0.92) * 180 / Math.PI;
+            return isLeft ? 180 - angle : angle;
+        });
+        return orderNames(beside, angles, hubs).map((hub, place) => ({ angle: angles[place], hub }));
     });
+    const angles = new Map(placed.map(({ angle, hub }) => [hub, angle]));
+    return hubs.map(hub => angles.get(hub) ?? toAngle(hub));
 }
 
 /** The lines of latitude and longitude, every 15 degrees. */
@@ -251,16 +292,7 @@ function closeAlongRim(points: ReadonlyArray<IPoint>): ReadonlyArray<IPoint> {
 
 /** Draws a piece of land: its area, faintly, then its coast. */
 function createLand(coastline: ReadonlyArray<number>): ReadonlyArray<ILine> {
-    const corners = toSteps(0, coastline.length - 2, 2).map(index => ({ latitude: coastline[index] / 100, longitude: coastline[index + 1] / 100 }));
-    // no more than 3 degrees apart, so that a long side bends with the Earth
-    const places = corners.flatMap((corner, index) => {
-        const next = corners[index + 1] ?? corner;
-        const count = Math.max(1, Math.ceil(Math.hypot(next.latitude - corner.latitude, next.longitude - corner.longitude) / 3));
-        return toSteps(0, count - 1, 1).map(step => toPlace(
-            corner.latitude + (next.latitude - corner.latitude) * step / count,
-            corner.longitude + (next.longitude - corner.longitude) * step / count));
-    });
-
+    const places = toSteps(0, coastline.length - 2, 2).map(index => toPlace(coastline[index] / 100, coastline[index + 1] / 100));
     // starts on the far side, if any of it is there, so that no piece of it on this side is cut in two
     const hidden = places.findIndex(place => !placePoint(earth, place).isFacing);
     const outline = hidden < 0 ? places : [...places.slice(hidden), ...places.slice(1, hidden + 1)];

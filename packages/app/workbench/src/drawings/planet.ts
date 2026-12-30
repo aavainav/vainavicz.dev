@@ -34,7 +34,7 @@ interface IShare {
 }
 
 /** Defines where a place on a planet is in the drawing. */
-export interface IPlacedPoint extends IPoint {
+interface IPlacedPoint extends IPoint {
     /** Whether it is on the side facing us. */
     readonly isFacing: boolean;
 }

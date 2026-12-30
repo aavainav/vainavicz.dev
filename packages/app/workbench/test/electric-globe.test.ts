@@ -88,14 +88,40 @@ describe("createElectricGlobeParts", () => {
             const hubs = parts.flatMap(findHubs);
             expect(hubs.slice(0, 6)).toEqual(six);
             expect(hubs.filter((hub, index) => hubs.slice(0, index).some(other => toDistance(hub, other) < 33))).toEqual([]);
-            expect(hubs.filter(hub => toReach(hub) < 85 || toReach(hub) > 222)).toEqual([]);
+            expect(hubs.filter(hub => toReach(hub) < 85 || toReach(hub) > 200)).toEqual([]);
         }
+    });
+
+    it("chooses the largest cities past the first six: Kinshasa, Istanbul, then Lima", () => {
+        const hubs = createElectricGlobeParts(9).flatMap(findHubs).slice(6);
+
+        expect(hubs.map(({ x, y }) => [Math.round(x), Math.round(y)])).toEqual([[818, 341], [794, 166], [503, 380]]);
+    });
+
+    it("draws a great city as a glow, a cross of light, and a dot with room round it", () => {
+        const [{ shapes = [] }] = createElectricGlobeParts(6);
+        const { x, y } = findHubs(createElectricGlobeParts(6)[0])[0];
+
+        expect(shapes.filter(shape => !("size" in shape))).toEqual([
+            ...[[26, 0.07], [17, 0.11], [10, 0.2]].map(([reach, opacity]) => ({ isFilled: false, opacity, radius: reach / 2, width: reach, x, y })),
+            { opacity: 1, points: [{ x: x - 19, y }, { x: x + 19, y }], width: 1.2 },
+            { opacity: 1, points: [{ x, y: y - 19 }, { x, y: y + 19 }], width: 1.2 },
+            { isFilled: true, opacity: 1, radius: 10.7, width: 0, x, y },
+            { isFilled: false, opacity: 1, radius: 2.6, width: 5.2, x, y }
+        ]);
+    });
+
+    it("lights a larger city more strongly", () => {
+        const lights = createElectricGlobeParts(1).flatMap(findLights);
+
+        expect([...new Set(lights.map(({ opacity, size }) => `${size} ${opacity}`))]).toEqual(["3.4 1", "2.5 0.95", "1.8 0.85", "1.3 0.65", "1 0.42"]);
     });
 
     it("still finds a great city for each of very many modules", () => {
         const hubs = createElectricGlobeParts(80).flatMap(findHubs);
 
-        expect(new Set(hubs.map(toKey)).size).toBe(80);
+        expect(hubs).toHaveLength(80);
+        expect(hubs.filter((hub, index) => hubs.slice(0, index).some(other => toDistance(hub, other) < 16))).toEqual([]);
     });
 
     it("lights every city once, in the part of the great city nearest to it", () => {
@@ -129,6 +155,60 @@ describe("createElectricGlobeParts", () => {
         }
     });
 
+    it("makes each grid of the shortest links there are, with a few more between neighbours, and leaves no group of cities out", () => {
+        for (const part of createElectricGlobeParts(6)) {
+            const grids = findLines(part, 0.9);
+            // every link once, however many times the line goes along it
+            const links = new Map(grids.flatMap(({ points }) => points.slice(1).map((point, index) => {
+                const ends = [points[index], point].toSorted((a, b) => a.x - b.x || a.y - b.y);
+                return [ends.map(toKey).join(" "), toDistance(ends[0], ends[1])] as const;
+            })));
+            const cities = new Map(grids.flatMap(({ points }) => points).map(point => [toKey(point), point]));
+            const nearest = [...cities.values()].map(city => Math.min(...[...cities.values()].filter(other => other !== city).map(other => toDistance(city, other))));
+            const lengths = [...links.values()];
+
+            expect(grids.every(({ opacity }) => opacity === 0.5)).toBe(true);
+            // a tree has a link fewer than it has cities, and each grid is one
+            expect(links.size).toBeGreaterThan(cities.size - grids.length);
+            expect(links.size).toBeLessThan(cities.size * 1.7);
+            // straight to the great city, the links would be many times as long as the way to the nearest neighbour
+            expect(lengths.reduce((sum, length) => sum + length, 0) / lengths.length).toBeLessThan(2 * nearest.reduce((sum, length) => sum + length, 0) / nearest.length);
+        }
+
+        // New York's has a second group, too far from the rest to be joined
+        expect(createElectricGlobeParts(6).map(part => findLines(part, 0.9).length)).toEqual([1, 2, 1, 1, 1, 1]);
+    });
+
+    it("holds the power lines up to the great cities above Shrub, and lets those below it hang", () => {
+        const middles = createElectricGlobeParts(6).map(part => {
+            const [hub] = findHubs(part);
+            // how far over the straight line it is, where it is furthest from it
+            const offsets = findLines(part, 1.9)[0].points.map(({ x, y }) => 286 + (hub.y - 286) * (x - 640) / (hub.x - 640) - y);
+            return offsets.reduce((furthest, offset) => Math.abs(offset) > Math.abs(furthest) ? offset : furthest);
+        });
+
+        expect(middles.map(Math.sign)).toEqual([1, 1, 1, 1, -1, -1]);
+        expect(Math.min(...middles.map(Math.abs))).toBeGreaterThan(3);
+    });
+
+    it("keeps the lines to the names clear of each other and of other great cities, up to fifteen modules", () => {
+        for (const count of [6, ...manyCounts.filter(many => many <= 15)]) {
+            const parts = createElectricGlobeParts(count);
+            const leads = parts.map(part => findLines(part, 1)[0].points);
+            const hubs = parts.flatMap(findHubs);
+            // points along each line, closer together than a city is wide
+            const steps = leads.map(([from, to]) => Array.from({ length: 101 }, (_, step) => ({ x: from.x + (to.x - from.x) * step / 100, y: from.y + (to.y - from.y) * step / 100 })));
+
+            steps.forEach((points, index) => {
+                expect(points.filter(point => hubs.some((hub, other) => other !== index && toDistance(point, hub) < 12.9))).toEqual([]);
+            });
+            // two lines that cross swap sides between one end and the other
+            const toTurn = ([from, to]: ReadonlyArray<IPoint>, point: IPoint): number => (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
+            const isApart = (first: ReadonlyArray<IPoint>, second: ReadonlyArray<IPoint>): boolean => toTurn(first, second[0]) * toTurn(first, second[1]) > 0;
+            expect(leads.flatMap((lead, index) => leads.slice(0, index).filter(other => !isApart(lead, other) && !isApart(other, lead)))).toEqual([]);
+        }
+    });
+
     it("runs a power line from Shrub to each great city, and a line from there towards its name", () => {
         for (const count of [6, 7, 12, 20]) {
             for (const part of createElectricGlobeParts(count)) {
@@ -147,7 +227,7 @@ describe("createElectricGlobeParts", () => {
         }
     });
 
-    it("spaces the names evenly down each side of the Earth past six modules, in the order of their cities, clear of the app's name", () => {
+    it("spaces the names evenly down each side of the Earth past six modules, clear of the app's name", () => {
         for (const count of manyCounts) {
             const parts = createElectricGlobeParts(count);
 
@@ -159,9 +239,6 @@ describe("createElectricGlobeParts", () => {
                 const gaps = sorted.slice(1).map(({ label }, index) => label.y - sorted[index].label.y);
                 expect(Math.min(...gaps)).toBeGreaterThan(20);
                 expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(0.001);
-
-                const heights = sorted.map(findHubs).map(([hub]) => (hub.y - 286) / toReach(hub));
-                expect(heights).toEqual(heights.toSorted((a, b) => a - b));
             }
 
             expect(parts.filter(({ label }) => label.side === 0 || label.y > 560 || label.y < 20)).toEqual([]);
@@ -189,6 +266,24 @@ describe("createElectricGlobe", () => {
         expect(scenery.circles.map(({ isFilled, radius }) => [isFilled, radius])).toEqual([[true, 222], [false, 227], [false, 232]]);
         expect(land).toHaveLength(coasts.length);
         expect(scenery.lines.flatMap(({ points }) => points).filter(point => toReach(point) > 222.001)).toEqual([]);
+    });
+
+    it("draws the lines of latitude and longitude on the side facing us", () => {
+        const lines = scenery.lines.filter(({ width }) => width === 0.8);
+
+        expect(lines).toHaveLength(34);
+    });
+
+    it("closes land that goes over the edge of the Earth along the edge", () => {
+        // Africa's outline goes along the edge, on the right, with no gap in it wider than one step
+        const edge = scenery.lines.filter(({ isSolid }) => isSolid).flatMap(({ points }) => points).filter(point => toReach(point) > 221.99 && point.x > 640);
+        const heights = edge.map(({ y }) => y).toSorted((a, b) => a - b);
+
+        expect(heights.filter(height => height > 100 && height < 400).length).toBeGreaterThan(8);
+        // a piece starts where its land comes over the edge, so it is never cut in two inland
+        const starts = scenery.lines.filter(({ isSolid, points }) => isSolid && points.some(point => toReach(point) > 221.99)).map(({ points }) => toReach(points[0]));
+        expect(starts.length).toBeGreaterThan(1);
+        expect(Math.min(...starts)).toBeGreaterThan(210);
     });
 
     it("has land where there is some, and none at sea", () => {
