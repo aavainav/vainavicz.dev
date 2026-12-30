@@ -113,7 +113,7 @@ nothing of React, services, colours or a module's status.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
 - `components/_error-panel.scss`: what went wrong with a module, edged in the error's colour. It sets `--devtools-fill`
   and `--devtools-line` anew for whatever is in it, to suit its own background.
-- `components/_load-steps.scss`: the boxes of a module's load steps, two by two in a narrow pane.
+- `components/_load-steps.scss`: the boxes of a module's load steps, two by two in a narrow pane and one by one on a phone.
 - `components/_map-sky.scss`: the specks of light behind the map.
 - `components/_module-list.scss`: the main page: its title and summary, and the groups and their rows, which fit
   themselves to the pane's width.
