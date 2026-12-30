@@ -18,7 +18,7 @@ export interface ILine {
 
 /** Defines where a part's name goes. */
 export interface ILabel extends IPoint {
-    /** Which way the name grows from its point, whatever its length: `-0.5` ends there, `0` is centred on it and `0.5` starts there. */
+    /** Which way the name grows from its point, whatever its length: `-0.5` ends there, `0` is centred on it and `0.5` starts there. One in between is drawn wholly to its side. */
     readonly side: number;
 }
 

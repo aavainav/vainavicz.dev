@@ -69,9 +69,10 @@ Its styles are `@common/ui`'s, not its own.
   and only the parts do again for another app; one that registers without being chosen changes nothing. Pointing at
   Shrub dims the parts and their circles, in `@common/ui`'s styles alone.
 - **`DrawingLoaderService` picks the drawing and loads it**, once, as `WorkbenchModule` configures, so a page keeps one
-  drawing until it is loaded again, and downloads only that one's code. Nothing is remembered, so the same drawing can
-  come up twice running. If the code doesn't arrive, the rest of the page works as it would, `StatusLine` says so in
-  place of the apps, and the error is in the console.
+  drawing until it is loaded again, and downloads only that one's code. It does so at any address, the devtools' too, so
+  that it starts as early as it can. Nothing is remembered, so the same drawing can come up twice running. If the code
+  doesn't arrive, the rest of the page works as it would, `StatusLine` says so in place of the apps, and the error is in
+  the console.
 - **`DrawingService` builds a drawing up**, by changing the styles of the elements it is given: `drawShrub` fades Shrub
   in, then what is around it, and `drawParts` draws the modules in one at a time, each with its mark, once Shrub is
   nearly there. Each answers a function that stops it. Past six modules they start closer together, so any number takes

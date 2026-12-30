@@ -47,9 +47,9 @@ function toGaps(parts: ReadonlyArray<IPart>): ReadonlyArray<number> {
     return angles.map((angle, index) => (angles[index + 1] ?? angles[0] + 360) - angle);
 }
 
-/** Whether two names of fifteen letters or so would touch. */
+/** Whether two names of fifteen letters or so would touch, each wholly to its side, as they are drawn. */
 function isTouching(first: ILabel, second: ILabel): boolean {
-    const [from, to] = [first, second].map(({ side, x }) => x + (side - 0.5) * 110);
+    const [from, to] = [first, second].map(({ side, x }) => x + (Math.sign(side) - 1) * 55);
     return Math.abs(from - to) < 110 && Math.abs(first.y - second.y) < 16;
 }
 

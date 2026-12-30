@@ -78,12 +78,10 @@ function createElectron(tilt: number, start: number): ReadonlyArray<ICircle> {
 }
 
 /** Where the name of the electron at an angle goes, in degrees: just outside its orbit, growing away from the atom. */
-function placeLabel(angle: number, count: number): ILabel {
+function placeLabel(angle: number): ILabel {
     const across = Math.cos(toRadians(angle));
     const isAboveOrBelow = Math.abs(across) <= 0.15;
-    // past six, names near the top and the bottom are close enough together to need the whole of their own side
-    const side = count > faintTilts.length ? Math.sign(across) * 0.5 : across * 0.46;
-    return { side: isAboveOrBelow ? 0 : side, x: center.x + 251 * across, y: center.y + 255 * Math.sin(toRadians(angle)) };
+    return { side: isAboveOrBelow ? 0 : across * 0.46, x: center.x + 251 * across, y: center.y + 255 * Math.sin(toRadians(angle)) };
 }
 
 /** The faint orbits, two rings and a dial of short marks, all behind the parts. */
@@ -124,7 +122,7 @@ export function createAtomParts(count: number): ReadonlyArray<IPart> {
         const start = index % 2 === 0 ? 0 : 180;
         return {
             circles: createElectron(tilt, start),
-            label: placeLabel(tilt + start, count),
+            label: placeLabel(tilt + start),
             lines: [
                 { opacity: 1, points: toOrbitPoints(orbit, tilt, start), width: 1.7 },
                 { opacity: 0.38, points: toOrbitPoints(innerOrbit, tilt, start), width: 0.9 }
