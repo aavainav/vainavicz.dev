@@ -42,17 +42,22 @@
     .drawing__mark--#{$tone},
     .drawing__part--#{$tone},
     .drawing__stars--#{$tone} {
+        color: var(--ui-module-#{$tone});
         stroke: var(--ui-module-#{$tone});
     }
 }
 
-.drawing__circles,
+.drawing__line--solid {
+    fill: currentcolor;
+}
+
+.drawing__shapes,
 .drawing__part {
     transition: opacity 0.35s;
 }
 
 // pointing at Shrub dims what is built on it; the names stay as they are, to be read
-.drawing__canvas:has(.drawing__core:hover) .drawing__circles,
+.drawing__canvas:has(.drawing__core:hover) .drawing__shapes,
 .drawing__canvas:has(.drawing__core:hover) .drawing__part {
     opacity: 0.25;
 }
@@ -113,7 +118,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .drawing__circles,
+    .drawing__shapes,
     .drawing__part {
         transition: none;
     }

@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { IDrawing, ILabel } from "../drawings/drawing";
+import { ICircle, IDrawing, ILabel, ILine } from "../drawings/drawing";
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
 import { IDrawingService } from "../services/drawing";
@@ -24,6 +24,11 @@ function toAnchor({ side }: ILabel): "end" | "middle" | "start" {
     }
 
     return side < 0 ? "end" : "start";
+}
+
+/** The element for a shape of a part: a line has points, and a circle doesn't. */
+function toElement(shape: ICircle | ILine, index: number): React.JSX.Element {
+    return "points" in shape ? <DrawingLine key={index} line={shape} /> : <DrawingCircle key={index} circle={shape} />;
 }
 
 /** Says what the drawing shows, for whoever can't see it. */
@@ -83,12 +88,12 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
                 <DrawingCircle circle={core.disc} />
                 <DrawingTitle id="workbench-drawing__core" at={core.disc} title="Shrub" text="The core" />
             </g>
-            {/* after every part, so that a part's circles are over the lines of them all */}
+            {/* after every part, so that a part's shapes are over the lines of them all */}
             {modules.map((module, index) => {
-                const { circles, label } = parts[index];
+                const { label, shapes } = parts[index];
                 return (
                     <g key={module.name} className={`drawing__mark drawing__mark--${module.tone}`}>
-                        {circles && <g className="drawing__circles">{circles.map((circle, place) => <DrawingCircle key={place} circle={circle} />)}</g>}
+                        {shapes && <g className="drawing__shapes">{shapes.map(toElement)}</g>}
                         {/* a little way off its point, on the side it grows to */}
                         <text className="drawing__name" x={label.x} y={label.y} dx={`${label.side * 0.8}em`} textAnchor={toAnchor(label)}>+ {module.name}</text>
                     </g>

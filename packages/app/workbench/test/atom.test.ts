@@ -22,9 +22,14 @@ const labels = [
     [[891, 284, 0.46], [422.6, 156.5, -0.4], [765.5, 504.8, 0.23], [640, 29, 0], [514.5, 504.8, -0.23], [857.4, 156.5, 0.4]]
 ];
 
+/** A part's shapes, which are all circles in an atom. */
+function toCircles({ shapes = [] }: IPart): ReadonlyArray<ICircle> {
+    return shapes.filter(shape => "radius" in shape);
+}
+
 /** The circle that clears the orbits around a part's electron. */
-function findElectron({ circles = [] }: IPart): ICircle {
-    return circles.find(({ isFilled }) => isFilled)!;
+function findElectron(part: IPart): ICircle {
+    return toCircles(part).find(({ isFilled }) => isFilled)!;
 }
 
 /** The angle of a point round the middle of the atom, in degrees from 0 up to 360. */
@@ -62,7 +67,7 @@ describe("createAtomParts", () => {
 
             expect(parts).toHaveLength(count);
             // the orbit and its fine second line; five dots of the trail, then the electron's gap, ring and middle
-            expect(parts.filter(({ circles, lines }) => lines.length !== 2 || circles?.length !== 8)).toEqual([]);
+            expect(parts.filter(part => part.lines.length !== 2 || toCircles(part).length !== 8)).toEqual([]);
         }
     });
 
@@ -113,7 +118,7 @@ describe("createAtomParts", () => {
     it("trails each electron with dots on its orbit, smaller and further behind it", () => {
         for (const part of counts.flatMap(createAtomParts)) {
             const electron = findElectron(part);
-            const dots = part.circles!.slice(0, 5);
+            const dots = toCircles(part).slice(0, 5);
             const reaches = dots.map(dot => toReach(dot, electron));
 
             expect(reaches.filter(({ along, aside }) => Math.abs((along / 228) ** 2 + (aside / 68) ** 2 - 1) > 0.001)).toEqual([]);
@@ -156,7 +161,7 @@ describe("createAtomParts", () => {
         for (const count of counts) {
             const parts = createAtomParts(count);
             const electrons = parts.map(findElectron);
-            const points = parts.flatMap(({ circles = [], label, lines }) => [...circles, label, ...lines.flatMap(line => line.points)]);
+            const points = parts.flatMap(part => [...toCircles(part), part.label, ...part.lines.flatMap(line => line.points)]);
 
             expect(electrons.filter((electron, index) => electrons.slice(0, index).some(({ x, y }) => Math.hypot(x - electron.x, y - electron.y) < 30))).toEqual([]);
             expect(points.filter(({ x, y }) => x < 380 || x > 900 || y < 16 || y > 560)).toEqual([]);

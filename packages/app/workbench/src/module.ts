@@ -39,6 +39,7 @@ export class WorkbenchModule implements IModule {
         const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
         drawingPickerService.registerDrawing({ id: "atom", name: "Atom", theme: "Science", load: () => import("./drawings/atom").then(({ createAtom }) => createAtom()) });
         drawingPickerService.registerDrawing({ id: "jupiter", name: "Jupiter", theme: "Planets", load: () => import("./drawings/jupiter").then(({ createJupiter }) => createJupiter()) });
+        drawingPickerService.registerDrawing({ id: "solar-system", name: "Solar system", theme: "Space", load: () => import("./drawings/solar-system").then(({ createSolarSystem }) => createSolarSystem()) });
 
         // the shell draws without waiting for the drawing, which shows once its chunk lands
         void drawingPickerService.pick();

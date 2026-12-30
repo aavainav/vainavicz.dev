@@ -8,6 +8,8 @@ export interface IPoint {
 
 /** Defines a line in a drawing. */
 export interface ILine {
+    /** Whether the area inside it is filled with its colour. */
+    readonly isSolid?: boolean;
     /** How strongly it is drawn, from `0` to `1`. */
     readonly opacity: number;
     /** The points it runs through, in order. */
@@ -24,12 +26,12 @@ export interface ILabel extends IPoint {
 
 /** Defines the part of a drawing that stands for one module. */
 export interface IPart {
-    /** Its circles, in the order they are drawn, over the lines of every part; none for a drawing made only of lines. */
-    readonly circles?: ReadonlyArray<ICircle>;
     /** Where its name goes. */
     readonly label: ILabel;
     /** Its lines, in the order they are drawn. */
     readonly lines: ReadonlyArray<ILine>;
+    /** What is drawn over the lines of every part, in order; none for a drawing made only of lines. */
+    readonly shapes?: ReadonlyArray<ICircle | ILine>;
 }
 
 /** Defines a circle in a drawing. */

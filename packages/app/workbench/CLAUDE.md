@@ -50,22 +50,27 @@ Its styles are `@common/ui`'s, not its own.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
   colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
   its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name
-  goes, and `createParts(count)`, which gives a part for each module, with its lines, any circles over them, and where
+  goes, and `createParts(count)`, which gives a part for each module, with its lines, any shapes over them, and where
   its name goes: only the parts depend on the app, so the rest is made once. `sky.ts` draws the stars behind every
   drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the sums they share. `planet.ts` is for any
   planet: it cuts one into bands, draws lines on the side of it that faces us, places the names, and shares six belts
   out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's
   drawing; past six, each has a band as high as the others, and the storm and the ovals stay where they are, in the band
   their middle is in. `atom.ts` is the atom: `createAtom()`. Each module has an orbit, with an electron at one end. Up
-  to six modules it is the handoff's drawing; past six, the orbits are turned evenly.
+  to six modules it is the handoff's drawing; past six, the orbits are turned evenly. `solar-system.ts` is a solar
+  system from straight above: `createSolarSystem()`. Shrub is the sun, and each module is a world with its moons, on an
+  orbit of its own; the six kinds of world are used in turn. Up to six modules it is the handoff's drawing, but that the
+  belt of rock is always in one place, as scenery, so the orbits for one and five are moved clear of it. Past six, half
+  the orbits are inside the belt and half outside, evenly spaced on each side, the worlds are smaller, and each goes
+  where it and its name have the most room. `shapes.ts` has the dots and points round a circle that drawings share.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
-  each part, its name and any circles, which are over the lines of every part. A name that leans only partway to a side
-  goes wholly to it. The drawing stays, and only the parts are made again for another app. With no modules it shows
-  Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label names the app and
-  its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as it first shows,
-  and only the parts do again for another app; one that registers without being chosen changes nothing. Pointing at
-  Shrub dims the parts and their circles, in `@common/ui`'s styles alone.
+  each part, its name and any shapes, circles and lines, which are over the lines of every part. A name that leans only
+  partway to a side goes wholly to it. The drawing stays, and only the parts are made again for another app. With no
+  modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
+  names the app and its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as
+  it first shows, and only the parts do again for another app; one that registers without being chosen changes nothing.
+  Pointing at Shrub dims the parts and their shapes, in `@common/ui`'s styles alone.
 - **`DrawingPickerService` holds the drawings, and picks and loads the one shown.** `WorkbenchModule` registers every
   drawing with it as it configures, as an `IDrawingRegistration`: its theme, and the lazy import of its code, so each is
   a chunk of its own. Then it has it pick, once: a theme at random, then a drawing from it. So a page keeps one drawing
@@ -107,15 +112,18 @@ hooks of cloud inside one band; Shrub, the app's name and the moons in their pla
 the handoff's atom up to six modules; each orbit's shape, its electron at the end of it and the trail behind; each name
 beside its electron; orbits turned evenly past six; the electrons all the way round and clear of each other; everything
 inside the drawing, with room for every name up to twenty modules; and Shrub, its beads, the app's name, the faint
-orbits and the dial in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars
-each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
-`drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
-it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
-a part's circles over them all, and a name for each, growing away from the drawing; Shrub, the app's name, and the label
-that says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what;
-and another app chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing building up from
-the sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
-`drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
-app's parts, started partway through; reduced motion; and no frame once it is finished or stopped. `module-key.test.ts`:
-the chosen app's modules by name, beside their dots; another app chosen; and no app, then the first to register.
-`status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't load.
+orbits and the dial in their places. `solar-system.test.ts`: an orbit and a world for each module, from none to twenty,
+and the same ones each time; the names of the handoff's solar system; the orbits, clear of the belt, and evenly spaced
+on each side of it past six; the kinds of world in turn, lit by Shrub; room for every world and name up to twenty-four
+modules; and Shrub, its rays, the belt and the app's name in their places. `moon.test.ts`: a moon's disc, craters and
+shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and those drawn
+alike in one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded;
+the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour
+and with all its lines, a part's shapes over them all, in order, and a name for each, growing away from the drawing;
+Shrub, the app's name, and the label that says what is drawn; an app that needs no modules; no app, then the first to
+register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up only its
+parts; the drawing building up from the sky alone; an app that registers without being chosen; and the drawing taken
+down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the
+time of six; another app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
+`module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
+first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't load.
