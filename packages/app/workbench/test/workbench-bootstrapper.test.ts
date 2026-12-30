@@ -8,6 +8,7 @@ import { WorkbenchBootstrapper } from "../src";
 import { createAtom } from "../src/drawings/atom";
 import { IDrawing } from "../src/drawings/drawing";
 import { createJupiter } from "../src/drawings/jupiter";
+import { createSolarSystem } from "../src/drawings/solar-system";
 import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
@@ -45,7 +46,7 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/");
 
         const loaded = await Promise.all(registered.mock.calls.map(async ([{ id, load }]) => ({ id, name: (await load()).name })));
-        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "jupiter", name: createJupiter().name }]);
+        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "jupiter", name: createJupiter().name }, { id: "solar-system", name: createSolarSystem().name }]);
     });
 
     it("picks one drawing, and draws the shell before it has arrived", async () => {

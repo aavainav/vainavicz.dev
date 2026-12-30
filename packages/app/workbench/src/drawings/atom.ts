@@ -1,5 +1,6 @@
 import { ICircle, ICore, IDrawing, ILabel, ILine, IPart, IPoint, IScenery } from "./drawing";
 import { toRadians, toSteps } from "./numbers";
+import { toDot, toPointAround } from "./shapes";
 import { createSky } from "./sky";
 
 /** Defines the size of an orbit, an oval round the nucleus. */
@@ -40,11 +41,6 @@ const trail: ReadonlyArray<ITrailDot> = [
     { behind: 39.5, opacity: 0.25, radius: 1.3 }
 ];
 
-/** The point at an angle, in degrees, on a circle round the nucleus. */
-function toPoint(radius: number, angle: number): IPoint {
-    return { x: center.x + radius * Math.cos(toRadians(angle)), y: center.y + radius * Math.sin(toRadians(angle)) };
-}
-
 /** The point some way round an orbit that is turned by `tilt`, both in degrees. `0` and `180` are its two ends. */
 function toOrbitPoint({ long, short }: IOrbitSize, tilt: number, angle: number): IPoint {
     const along = long * Math.cos(toRadians(angle));
@@ -59,11 +55,6 @@ function toOrbitPoint({ long, short }: IOrbitSize, tilt: number, angle: number):
 /** The points of a whole orbit, from the end its electron is at and back to it. */
 function toOrbitPoints(size: IOrbitSize, tilt: number, start: number): ReadonlyArray<IPoint> {
     return toSteps(start, start + 360, 2).map(angle => toOrbitPoint(size, tilt, angle));
-}
-
-/** A solid dot: a circle whose line is thick enough to reach its middle, so it takes the colour of the line. */
-function toDot({ x, y }: IPoint, radius: number, opacity: number): ICircle {
-    return { isFilled: false, opacity, radius: radius / 2, width: radius, x, y };
 }
 
 /** An electron, in a ring of its own, with its trail behind it. It clears the orbits around it. */
@@ -90,7 +81,7 @@ function createScenery(): IScenery {
     // between the ends of the faint orbits, which leaves room for the names up to six modules
     const marks: ReadonlyArray<ILine> = toSteps(0, 354, 6).filter(angle => angle % 30 > 8 && angle % 30 < 22).map(angle => ({
         opacity: 0.32,
-        points: [toPoint(246, angle), toPoint(251, angle)],
+        points: [toPointAround(center, 246, angle), toPointAround(center, 251, angle)],
         width: 1
     }));
 
@@ -110,7 +101,7 @@ function createCore(): ICore {
         disc: { ...center, isFilled: true, opacity: 1, radius: 44, width: 2 },
         halo: [
             { ...center, isFilled: true, opacity: 1, radius: 60, width: 0 },
-            ...toSteps(0, 17, 1).map(index => ({ ...toPoint(52, 20 * index), isFilled: true, opacity: 1, radius: index % 2 === 0 ? 5 : 6.6, width: 1.4 }))
+            ...toSteps(0, 17, 1).map(index => ({ ...toPointAround(center, 52, 20 * index), isFilled: true, opacity: 1, radius: index % 2 === 0 ? 5 : 6.6, width: 1.4 }))
         ]
     };
 }
@@ -121,12 +112,12 @@ export function createAtomParts(count: number): ReadonlyArray<IPart> {
     return tilts.map((tilt, index) => {
         const start = index % 2 === 0 ? 0 : 180;
         return {
-            circles: createElectron(tilt, start),
             label: placeLabel(tilt + start),
             lines: [
                 { opacity: 1, points: toOrbitPoints(orbit, tilt, start), width: 1.7 },
                 { opacity: 0.38, points: toOrbitPoints(innerOrbit, tilt, start), width: 0.9 }
-            ]
+            ],
+            shapes: createElectron(tilt, start)
         };
     });
 }

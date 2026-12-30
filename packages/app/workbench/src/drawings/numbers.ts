@@ -15,3 +15,8 @@ export function toRandom(seed: number, index: number): number {
     const third = Math.imul(second ^ (second >>> 13), 3266489909);
     return ((third ^ (third >>> 16)) >>> 0) / 4294967296;
 }
+
+/** Turns two random numbers from 0 to 1 into one that is mostly near 0, on a bell curve. */
+export function toBell(first: number, second: number): number {
+    return Math.sqrt(-2 * Math.log(1 - first)) * Math.cos(2 * Math.PI * second);
+}

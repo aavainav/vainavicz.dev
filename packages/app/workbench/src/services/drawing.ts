@@ -4,7 +4,7 @@ export const IDrawingService = createService<IDrawingService>("workbench-drawing
 
 /** Defines the service building the drawing up, frame by frame: Shrub first, then the app's modules, one at a time. */
 export interface IDrawingService {
-    /** Draws the parts in, the first one first, each with its mark, until they are finished or the function it answers is called. They wait for Shrub. `marks` has what fades in with each part, its name and any circles, in the same order. */
+    /** Draws the parts in, the first one first, each with its mark, until they are finished or the function it answers is called. They wait for Shrub. `marks` has what fades in with each part, its name and any shapes, in the same order. */
     drawParts: (parts: ReadonlyArray<SVGElement>, marks: ReadonlyArray<SVGElement>) => () => void;
     /** Fades Shrub in, then what is around it, until they are finished or the function it answers is called. */
     drawShrub: (shrub: ReadonlyArray<SVGElement>, surroundings: ReadonlyArray<SVGElement>) => () => void;

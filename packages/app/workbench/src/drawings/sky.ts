@@ -1,5 +1,5 @@
 import { ILine, IPoint, IScenery, IStars } from "./drawing";
-import { toRandom, toSteps } from "./numbers";
+import { toBell, toRandom, toSteps } from "./numbers";
 
 /** Defines an oval of sky that is kept clear for what is drawn there. */
 export interface IClearing extends IPoint {
@@ -111,11 +111,6 @@ function choose<T>(choices: ReadonlyArray<IChoice<T>>, random: number): T {
     const total = choices.reduce((sum, { weight }) => sum + weight, 0);
     const index = choices.findIndex((_, place) => choices.slice(0, place + 1).reduce((sum, { weight }) => sum + weight, 0) > random * total);
     return choices[index < 0 ? choices.length - 1 : index].value;
-}
-
-/** Turns two random numbers from 0 to 1 into one that is mostly near 0, on a bell curve. */
-function toBell(first: number, second: number): number {
-    return Math.sqrt(-2 * Math.log(1 - first)) * Math.cos(2 * Math.PI * second);
 }
 
 /** How far a point is from the middle of a clearing: `1` is its edge. */

@@ -14,4 +14,6 @@ function toPath(points: ReadonlyArray<IPoint>): string {
 }
 
 /** A line of a drawing, in the colour of whatever holds it. Its length counts as 1, whatever it is, so that a dash can draw it in. */
-export const DrawingLine = ({ line: { opacity, points, width } }: IDrawingLineProps): React.JSX.Element => <path d={toPath(points)} opacity={opacity} pathLength={1} strokeWidth={width} />;
+export const DrawingLine = ({ line: { isSolid, opacity, points, width } }: IDrawingLineProps): React.JSX.Element => (
+    <path className={isSolid ? "drawing__line drawing__line--solid" : "drawing__line"} d={toPath(points)} opacity={opacity} pathLength={1} strokeWidth={width} />
+);

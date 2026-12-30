@@ -9,6 +9,7 @@ import { DrawingCanvas } from "../src/components/drawing-canvas";
 import { createAtom, createAtomParts } from "../src/drawings/atom";
 import { IDrawing } from "../src/drawings/drawing";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
+import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
 import { IDrawingService, DrawingService } from "../src/services/drawing";
 
 /** Makes the service over a loader's record of an app for each count given, which needs that many modules: `module-0`, `module-1` and on. */
@@ -69,14 +70,23 @@ describe("DrawingCanvas", () => {
         }
     });
 
-    it("draws a part's circles in its colour, over the lines of every part", () => {
+    it("draws a part's shapes in its colour, over the lines of every part", () => {
         const container = mountDrawing(createAppService(3), createAtom());
         const marks = [...container.querySelectorAll(".drawing__mark")];
         const parts = [...container.querySelectorAll(".drawing__part")];
 
         expect(marks.map(mark => mark.getAttribute("class"))).toEqual([0, 1, 2].map(tone => `drawing__mark drawing__mark--${tone}`));
-        expect(marks.map(mark => mark.querySelectorAll(".drawing__circles circle").length)).toEqual(createAtomParts(3).map(({ circles }) => circles?.length));
+        expect(marks.map(mark => mark.querySelectorAll(".drawing__shapes circle").length)).toEqual(createAtomParts(3).map(({ shapes }) => shapes?.length));
         expect(parts[2].compareDocumentPosition(marks[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it("draws a part's shapes in order, lines among the circles, and fills the solid ones", () => {
+        const container = mountDrawing(createAppService(3), createSolarSystem());
+        const groups = [...container.querySelectorAll(".drawing__shapes")];
+        const shapes = createSolarSystemParts(3).map(part => part.shapes ?? []);
+
+        expect(groups.map(group => [...group.children].map(({ tagName }) => tagName))).toEqual(shapes.map(list => list.map(shape => "points" in shape ? "path" : "circle")));
+        expect(groups.map(group => group.querySelectorAll(".drawing__line--solid").length)).toEqual([1, 1, 1]);
     });
 
     it("grows a name that leans only partway wholly to its side, and centres one that doesn't lean", () => {
