@@ -9,17 +9,22 @@
 }
 
 .drawing__canvas {
+    // as large as fits: the drawing is 1.72 times as wide as it is high
+    --drawing-width: min(100cqw, 172cqh);
     // one pixel of the page, in the drawing's own units, so the words are the same size however large the drawing is.
-    // the drawing is 1280 units wide, and 1.72 times as wide as it is high; tan(atan2()) divides one length by another
-    --drawing-pixel: tan(atan2(1280px, min(100cqw, 172cqh)));
+    // the drawing is 1280 units wide; tan(atan2()) divides one length by another
+    --drawing-pixel: tan(atan2(1280px, var(--drawing-width)));
 
-    display: block;
+    aspect-ratio: 1280 / 744;
     fill: none;
-    height: 100%;
+    left: 50%;
     overflow: visible;
+    position: absolute;
     stroke: var(--ui-ink);
     stroke-linejoin: round;
-    width: 100%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--drawing-width);
 }
 
 // a star is a line of no length, so its round ends are all there is of it
@@ -38,6 +43,15 @@
     .drawing__stars--#{$tone} {
         stroke: var(--ui-module-#{$tone});
     }
+}
+
+.drawing__part {
+    transition: opacity 0.35s;
+}
+
+// pointing at Shrub dims what is built on it; the names stay as they are, to be read
+.drawing__canvas:has(.drawing__core:hover) .drawing__part {
+    opacity: 0.25;
 }
 
 // the words have an edge in the background's colour, drawn behind them, which clears the lines and stars around them
@@ -64,4 +78,39 @@
 .drawing__title {
     font-size: calc(16px * var(--drawing-pixel));
     font-weight: 500;
+}
+
+// wider than most of these pages, whose edges cut off only sky, and a little above the middle, to clear the headline
+@media (max-width: 1180px) {
+    .drawing__canvas {
+        --drawing-width: min(142cqw, 1040px);
+
+        top: 46%;
+    }
+}
+
+// the modules' names are in the key under the headline, and Shrub's has only its disc to fit in
+@media (max-width: 760px) {
+    .drawing__canvas {
+        --drawing-width: min(180cqw, 860px);
+
+        top: 43%;
+    }
+
+    .drawing__core .drawing__text,
+    .drawing__name {
+        display: none;
+    }
+
+    // down to the middle of the disc, now there is no text under it
+    .drawing__core .drawing__title {
+        font-size: calc(13px * var(--drawing-pixel));
+        transform: translateY(0.5em);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawing__part {
+        transition: none;
+    }
 }

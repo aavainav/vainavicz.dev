@@ -1,0 +1,26 @@
+// the chosen app's modules by name, under the headline. only a phone shows it, as its drawing has no room for the names
+
+.module-key {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    // as high as two lines from the start, so the headline stays put as the first app registers or another is chosen
+    .module-key {
+        align-content: flex-start;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 13px;
+        gap: 6px 14px;
+        list-style: none;
+        margin: 14px 0 0;
+        min-height: 46px;
+        padding: 0;
+    }
+
+    .module-key__module {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+    }
+}

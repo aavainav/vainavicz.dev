@@ -35,6 +35,8 @@ Its styles are `@common/ui`'s, not its own.
   name, over a `ModuleDot` for every module it needs. The chosen app has `aria-pressed`, and is in italics at full
   strength; the others are upright and dimmed. An app's dots are one image to a screen reader, whose label names the
   modules.
+- **`ModuleKey` names the chosen app's modules under the headline**, each beside its `ModuleDot`. Only a phone shows it,
+  in `@common/ui`'s styles, as the drawing there has no room for the names.
 - **An app's modules are read, never listed.** `AppService` asks `IModuleStatusService.getModuleDependencies` for every
   module the app needs, all the way down, the nearest first. The loader records them before the app's `configure` runs,
   so they are there as it registers.
@@ -56,6 +58,7 @@ Its styles are `@common/ui`'s, not its own.
   no modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
   names the app and its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as
   it first shows, and only the parts do again for another app; one that registers without being chosen changes nothing.
+  Pointing at Shrub dims the parts, in `@common/ui`'s styles alone.
 - **`DrawingService` builds a drawing up**, by changing the styles of the elements it is given: `drawShrub` fades Shrub
   in, then what is around it, and `drawParts` draws the modules in one at a time, once Shrub is nearly there. Each
   answers a function that stops it. Past six modules they start closer together, so any number takes as long as six. A
@@ -66,7 +69,8 @@ Its styles are `@common/ui`'s, not its own.
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
-`workbench-headline`, `workbench-footer`. They are for tests; styling is by the BEM classes `@common/ui` defines.
+`workbench-headline`, `workbench-key`, `workbench-footer`. They are for tests; styling is by the BEM classes
+`@common/ui` defines.
 
 ## Tests
 
@@ -91,3 +95,5 @@ another app chosen, which keeps the sky and the scenery, and builds up only its 
 sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
 `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
 app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
+`module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
+first to register.

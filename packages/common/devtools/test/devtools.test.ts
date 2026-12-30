@@ -99,6 +99,23 @@ describe("Devtools", () => {
         expect(isMapLit()).toBe(false);
     });
 
+    it("lights a module's way from its row in the list, until its page opens", () => {
+        fakeResizeObserver({ height: 980, width: 840 });
+        openDevtools("/devtools");
+        const row = document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!;
+
+        act(() => void row.dispatchEvent(new MouseEvent("pointerover", { bubbles: true })));
+        expect(isMapLit()).toBe(true);
+
+        act(() => row.click());
+        expect(document.querySelector("#devtools-list")).toBeNull();
+
+        // the row went without the pointer leaving it, and nothing is pointed at on the way back
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+        expect(document.querySelector("#devtools-list")).not.toBeNull();
+        expect(isMapLit()).toBe(false);
+    });
+
     it("keeps the way to the open module lit", () => {
         fakeResizeObserver({ height: 980, width: 840 });
         openDevtools("/devtools/report");

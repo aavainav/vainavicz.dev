@@ -1,0 +1,70 @@
+@use "../variables" as v;
+
+// what went wrong with a module, edged in the error's colour
+
+// its margins meet those of what is above and below it, so the gap is the same with one panel, several or none
+.devtools-error-panel {
+    background-color: var(--devtools-error-fill);
+    border: v.$line-width solid var(--devtools-error);
+    border-radius: 10px;
+    margin: 22px 0;
+    padding: 22px 26px 16px;
+}
+
+.devtools-error-panel__title {
+    color: var(--devtools-error);
+    font-family: v.$font-display;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.devtools-error-panel__message {
+    font-family: v.$font-mono;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+// a long line scrolls rather than wraps, so each call keeps to a line
+.devtools-error-panel__stack {
+    color: var(--devtools-muted);
+    font-family: v.$font-mono;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0 0;
+    overflow-x: auto;
+}
+
+.devtools-error-panel__foot {
+    align-items: center;
+    color: var(--devtools-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.devtools-error-panel__effect {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.devtools-error-panel__open {
+    color: var(--devtools-error);
+    font-weight: 500;
+    line-height: 32px;
+    text-decoration: none;
+}
+
+// said for :hover too, as an app may colour its links there
+.devtools-error-panel__open:hover {
+    color: var(--devtools-error);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

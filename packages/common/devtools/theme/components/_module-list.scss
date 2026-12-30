@@ -1,6 +1,7 @@
 @use "../variables" as v;
 
-// the main page: its title and summary
+// the main page: its title and summary, then the modules in groups, each group's title beside its rows. a row, and a
+// group's title, is about a module and has its tone's class, so what is in it reads var(--devtools-tone)
 
 .devtools-module-list {
     padding-top: 33px;
@@ -21,4 +22,162 @@
     font-size: 17px;
     line-height: 26px;
     margin: 20px 0 0;
+}
+
+// the headings share the groups' columns, and the rows', so each sits over its own
+.devtools-module-list__group,
+.devtools-module-list__headings {
+    column-gap: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+}
+
+.devtools-module-list__headings {
+    color: var(--devtools-muted);
+    font-size: 12.5px;
+    margin-top: 22px;
+    padding-bottom: 10px;
+}
+
+.devtools-module-list__group {
+    border-top: v.$line-width solid var(--devtools-line);
+    padding: 12px 0 14px;
+}
+
+.devtools-module-list__columns,
+.devtools-module-list__row {
+    column-gap: 16px;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 74px 84px;
+}
+
+// the first is the star's, which has no heading
+.devtools-module-list__heading {
+    grid-column: 2;
+}
+
+.devtools-module-list__host {
+    color: var(--devtools-tone);
+    font-family: v.$font-display;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0;
+    overflow-wrap: anywhere;
+    padding-top: 8px;
+}
+
+.devtools-module-list__note {
+    color: var(--devtools-muted);
+    font-size: 13.5px;
+    margin: 3px 0 0;
+}
+
+.devtools-module-list__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+// reaches past its column on both sides, so its background has room around what is in it
+.devtools-module-list__row {
+    align-items: center;
+    border-radius: 8px;
+    line-height: 1.45;
+    margin: 0 -10px;
+    min-height: 48px;
+    padding: 6px 10px;
+}
+
+// with :hover too, as an app may colour or underline its links there
+.devtools-module-list__row,
+.devtools-module-list__row:hover {
+    color: var(--devtools-muted);
+    text-decoration: none;
+}
+
+// the module pointed at, here or on the map
+.devtools-module-list__row--pointed {
+    background-color: var(--devtools-fill);
+}
+
+.devtools-module-list__star {
+    background-color: var(--devtools-background);
+    border: 1.5px dashed var(--devtools-tone);
+    border-radius: 50%;
+    display: grid;
+    height: 26px;
+    place-items: center;
+    width: 26px;
+}
+
+.devtools-module-list__row--loaded .devtools-module-list__star {
+    border-style: solid;
+}
+
+// the star's core, once its module has loaded
+.devtools-module-list__row--loaded .devtools-module-list__star::after {
+    background-color: var(--devtools-tone);
+    border-radius: 50%;
+    content: "";
+    height: 10px;
+    width: 10px;
+}
+
+.devtools-module-list__name {
+    color: var(--devtools-ink);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.devtools-module-list__row--failed .devtools-module-list__name,
+.devtools-module-list__row--failed .devtools-module-list__status {
+    color: var(--devtools-error);
+}
+
+.devtools-module-list__time {
+    font-variant-numeric: tabular-nums;
+}
+
+.devtools-module-list__arrow,
+.devtools-module-list__status {
+    text-align: right;
+}
+
+.devtools-module-list__arrow {
+    color: var(--devtools-tone);
+}
+
+.devtools-module-list__status {
+    font-size: 12.5px;
+}
+
+// a narrow pane puts a group's title over its rows, and a module's status under its name
+@container (max-width: 680px) {
+    .devtools-module-list__headings {
+        display: none;
+    }
+
+    .devtools-module-list__summary {
+        margin-bottom: 22px;
+    }
+
+    .devtools-module-list__group {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 12px;
+    }
+
+    .devtools-module-list__row {
+        grid-template-columns: 26px minmax(0, 1fr) auto;
+    }
+
+    .devtools-module-list__arrow {
+        display: none;
+    }
+
+    .devtools-module-list__status {
+        grid-column: 2;
+        text-align: left;
+    }
 }

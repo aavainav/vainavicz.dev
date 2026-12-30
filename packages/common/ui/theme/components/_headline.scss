@@ -28,10 +28,12 @@
 }
 
 @media (max-width: 760px) {
+    // no longer placed over the main area but in it, so a long key makes the page longer rather than cover the drawing
     .headline {
-        bottom: 14px;
-        left: 18px;
-        right: 18px;
+        bottom: auto;
+        left: auto;
+        margin: 480px 18px 14px;
+        position: relative;
     }
 
     .headline__title {

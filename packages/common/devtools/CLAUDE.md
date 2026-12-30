@@ -22,7 +22,14 @@ The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` do
 the map, the page's pane and the footer's counts, and says so when no module has the name in the address.
 
 At `/devtools` the pane holds the main page, `ModuleList` (`src/components/module-list.tsx`): the shell's name, how many
-modules have loaded, and when the last of those arrived. At a module's address it is empty until that page is added.
+modules have loaded, and when the last of those arrived. Under them is every module but the shell, each row a link to
+its page with when it arrived, grouped by what they plug into (`host`), with the roots last. A row lights its module on
+the map, and is marked while its module is pointed at there. `Devtools` forgets the module pointed at when the address
+changes, as a row goes with its page. At a module's address the pane is empty until that page is added.
+
+Between the summary and the list is an `ErrorPanel` (`src/components/error-panel.tsx`) for each module that failed of
+itself: the step, the message, the stack, and the modules that failed because they need it, which have no panel of their
+own. Pointing at one lights its module on the map.
 
 ## The modules
 
@@ -90,8 +97,10 @@ nothing of React, services, colours or a module's status.
   wins over the others.
 - `_variables.scss`: the font stacks and `$line-width`.
 - `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
+- `components/_error-panel.scss`: what went wrong with a module, edged in the error's colour.
 - `components/_map-sky.scss`: the specks of light behind the map.
-- `components/_module-list.scss`: the main page's title and summary.
+- `components/_module-list.scss`: the main page: its title and summary, and the groups and their rows, which fit
+  themselves to the pane's width.
 - `components/_module-map.scss`: the map's branches and stars, and the circle around a star with the focus.
 - `components/_module-name.scss`: a module's name on the map, and the status under it.
 
@@ -108,9 +117,10 @@ fallback. The app's `body` should have no margin, as the devtools fill the windo
 ## Element ids
 
 `devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
-`devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-missing`, `devtools-missing__home`,
-`devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They are for tests; styling is by
-the BEM classes.
+`devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-list__module-<module>` (a module's row),
+`devtools-error__module-<module>` (a module's error panel), `devtools-missing`, `devtools-missing__home`,
+`devtools-footer`, `devtools-footer__count`. Every other id starts with `devtools-` too. They are for tests; styling is
+by the BEM classes.
 
 ## Tests
 
@@ -119,13 +129,17 @@ the BEM classes.
 
 - `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; the main page at its own address
   alone; a name no module has, and the way back; the address of a module still loading; a module's way lit by the
-  pointer, by the focus and by its page being open; the sky behind the map; and the header's link.
+  pointer, by the focus, by its row in the list and by its page being open; the sky behind the map; and the header's
+  link.
+- `error-panel.test.ts`: the step, message and stack, however the browser writes one, or with none; which modules failed
+  with it, those that need it through another included, and one that loaded all the same; and the link to its page.
 - `label.test.ts`: every name shown on a wide map; one with no room hidden; none shown over another, a star or the map's
   edge; and the room for a status.
 - `layout.test.ts`: the lines that serve each module of those apps lead from the shell to its star, at two sizes; the
   shared stems and their colour; the roots' dashed lines; the dots on their lines; and one still loading.
-- `module-list.test.ts`: the shell's name; and the summary with all loaded, one still loading and one failed, with and
-  without a time.
+- `module-list.test.ts`: the shell's name; the summary and a module's row with all loaded, one still loading and one
+  failed, with and without a time; a panel for each failure's cause alone; the groups, the roots last; and the row of
+  the module pointed at.
 - `module-map.test.ts`: a star for each module, linked to its page and in its colour; its name, or none where there is
   no room; one that failed, and one still loading, each with its status; finer branches for many tips; room to press
   each star; the way lit to the module pointed at, or to the open one, and a hidden name shown; and the map drawn again

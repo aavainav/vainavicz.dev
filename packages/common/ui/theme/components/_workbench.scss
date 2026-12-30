@@ -83,10 +83,30 @@ a {
     padding: 0 32px;
 }
 
+// taller, as the list of apps is now above the drawing and the headline below it
+@media (max-width: 1180px) {
+    .workbench__main {
+        min-height: 800px;
+    }
+}
+
 @media (max-width: 760px) {
+    // the headline is at the bottom of it
+    .workbench__main {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 690px;
+    }
+
     .workbench__header,
     .workbench__footer {
         padding-left: 18px;
         padding-right: 18px;
+    }
+
+    .workbench__footer {
+        padding-bottom: 6px;
+        padding-top: 6px;
     }
 }

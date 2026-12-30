@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import { useObservableValue, useService } from "@common/react";
 
@@ -20,6 +20,9 @@ export default function Devtools(): React.JSX.Element {
     const isMissing = name !== undefined && !modules.some(module => module.name === name);
     const shell = modules.find(module => module.tone === "shell");
 
+    // a row goes with its page, before the pointer or the focus can leave it
+    useEffect(() => setPointed(undefined), [name]);
+
     return (
         <div id="devtools" className="devtools">
             <header id="devtools-header" className="devtools__header">
@@ -39,7 +42,7 @@ export default function Devtools(): React.JSX.Element {
                             There is no module named {name}. <Link id="devtools-missing__home" className="devtools__home" to="/devtools">See all the modules</Link>
                         </p>
                     )}
-                    {name === undefined && shell && <ModuleList modules={modules} shell={shell} />}
+                    {name === undefined && shell && <ModuleList modules={modules} pointed={pointed} shell={shell} onPoint={setPointed} />}
                 </main>
             </div>
             <footer id="devtools-footer" className="devtools__footer">

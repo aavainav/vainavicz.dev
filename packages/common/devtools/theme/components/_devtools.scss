@@ -133,8 +133,10 @@
         min-height: 100vh;
     }
 
+    // as tall as what is in it, so the footer comes after it, or at the foot of a taller window
     .devtools__main {
         display: block;
+        flex: 1 0 auto;
     }
 
     .devtools__map {
