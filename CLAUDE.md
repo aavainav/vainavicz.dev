@@ -60,9 +60,10 @@ in the change itself is fixed in its pull request, with no issue.
 - Confirm the bug before you open the issue. If you can't, say in the issue what is still a guess.
 - Give the issue the `bug` label and a title that says what goes wrong. In it, say how to make the bug happen, what
   happens, what should happen, and where in the code it comes from, if you know.
-- This repo is public. Leave out secrets and personal details, and tell Adam about a security hole directly instead of
-  opening an issue.
-- Link the issue when you say that your work is ready. Leave the fix until Adam asks for it.
+- This repo is public. Leave out secrets and personal details. Tell Adam about a security hole in your conversation
+  with them, not in an issue, a pull request or a commit.
+- Link the issue when you say that your work is ready. Leave the fix until Adam asks for it. If the bug
+  stops you from finishing your change, tell Adam straight away and ask how to go on.
 
 ## Conventions
 
