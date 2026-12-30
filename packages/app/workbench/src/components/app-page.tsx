@@ -46,7 +46,8 @@ export const AppPage = (): React.JSX.Element => {
         // the link followed here is gone with its page, so the keyboard, and a screen reader, go on from the title; but
         // not when the site opens here, or the visitor comes back
         if (navigationType === "PUSH") {
-            heading.current?.focus();
+            // the shell scrolls the page to its top, which the focus would otherwise move to the title
+            heading.current?.focus({ preventScroll: true });
         }
     }, [id, navigationType]);
 

@@ -16,6 +16,9 @@ if (typeof window !== "undefined") {
         observe(): void {}
         unobserve(): void {}
     };
+
+    // its scrollTo only warns that it isn't there; a test about scrolling spies on it
+    window.scrollTo = () => undefined;
 }
 
 afterEach(() => unmountAll());

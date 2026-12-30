@@ -1,6 +1,6 @@
 import { act } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModule } from "@shrub/core";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
@@ -27,14 +27,16 @@ function readTitle(): string | null | undefined {
 describe("AppPage", () => {
     afterEach(() => window.history.replaceState(undefined, "", "/"));
 
-    it("opens from the app's name in the drawing, with the focus on its title, and closes by the way back", async () => {
+    it("opens from the app's name in the drawing, at its top with the focus on its title, and closes by the way back", async () => {
         await startSite("/", { name: "first", load: async () => createAppModule("first", "First") });
         await waitFor(() => document.querySelector("#workbench-drawing__app a") !== null);
+        const scrolled = vi.spyOn(window, "scrollTo");
 
         act(() => document.querySelector("#workbench-drawing__app a")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
         expect(window.location.pathname).toBe("/app/first");
         expect(readTitle()).toBe("First");
         expect(document.activeElement?.id).toBe("workbench-app__title");
+        expect(scrolled).toHaveBeenLastCalledWith(0, 0);
         expect(document.querySelector("#workbench-headline")).toBeNull();
 
         act(() => document.querySelector<HTMLElement>("#workbench-app__back")!.click());

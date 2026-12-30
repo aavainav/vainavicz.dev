@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, ScrollRestoration } from "react-router";
 
 import { StatusLine } from "./status-line";
 
@@ -23,5 +23,7 @@ export const Workbench = (): React.JSX.Element => (
                 <span>© {new Date().getFullYear()} Adam</span>
             </div>
         </footer>
+        {/* a page a link opens starts at its top, and going back returns to where the last one was scrolled */}
+        <ScrollRestoration />
     </div>
 );
