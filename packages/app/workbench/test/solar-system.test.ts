@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { ICircle, IPart, IPoint } from "../src/drawings/drawing";
 import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
+import { ICircle, IPart, IPoint } from "../src/models/drawing";
 
 /** Defines a box that something is drawn in. */
 interface IBox extends IPoint {

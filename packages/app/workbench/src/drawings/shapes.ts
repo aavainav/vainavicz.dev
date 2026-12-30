@@ -1,4 +1,5 @@
-import { ICircle, IPoint } from "./drawing";
+import { ICircle, IPoint } from "../models/drawing";
+
 import { toRadians } from "./numbers";
 
 /** The point at an angle, in degrees, on a circle round another point. `0` is to its right, and `90` below it. */

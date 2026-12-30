@@ -1,8 +1,7 @@
 import { createService, Singleton } from "@shrub/core";
 import { IObservableValue, ObservableValue } from "@common/event-emitter";
 
-import { IDrawing } from "../drawings/drawing";
-import { IDrawingRegistration } from "../models/drawing";
+import { IDrawing, IDrawingRegistration } from "../models/drawing";
 
 export const IDrawingPickerService = createService<IDrawingPickerService>("workbench-drawing-picker-service");
 

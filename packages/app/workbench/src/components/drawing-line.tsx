@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ILine, IPoint } from "../drawings/drawing";
+import { ILine, IPoint } from "../models/drawing";
 
 /** Defines the props of a drawing's line. */
 export interface IDrawingLineProps {

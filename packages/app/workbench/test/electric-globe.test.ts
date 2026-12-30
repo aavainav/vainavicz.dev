@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { ICircle, ILine, IPart, IPoint, IStars } from "../src/drawings/drawing";
 import { createElectricGlobe, createElectricGlobeParts } from "../src/drawings/electric-globe";
+import { ICircle, ILine, IPart, IPoint, IStars } from "../src/models/drawing";
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 8, 12, 20];
 const manyCounts = Array.from({ length: 18 }, (_, index) => index + 7);

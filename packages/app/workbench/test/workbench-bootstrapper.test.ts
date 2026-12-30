@@ -6,10 +6,10 @@ import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
 import { createAtom } from "../src/drawings/atom";
-import { IDrawing } from "../src/drawings/drawing";
 import { createElectricGlobe } from "../src/drawings/electric-globe";
 import { createJupiter } from "../src/drawings/jupiter";
 import { createSolarSystem } from "../src/drawings/solar-system";
+import { IDrawing } from "../src/models/drawing";
 import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */

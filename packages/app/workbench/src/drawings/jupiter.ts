@@ -1,18 +1,9 @@
-import { ICore, IDrawing, ILine, IPart } from "./drawing";
+import { ICore, IDrawing, ILine, IPart } from "../models/drawing";
+import { IPlace, IPlanet, Bend, LineStyle } from "../models/planet";
+
 import { createMoon } from "./moon";
 import { toRadians, toSteps } from "./numbers";
-import {
-    outlineBands,
-    placeLabels,
-    shareBelts,
-    toEvenEdges,
-    toPlanetLines,
-    toRing,
-    IPlace,
-    IPlanet,
-    Bend,
-    LineStyle
-} from "./planet";
+import { outlineBands, placeLabels, shareBelts, toEvenEdges, toPlanetLines, toRing } from "./planet";
 import { createSky } from "./sky";
 
 /** Defines a line of cloud. */

@@ -48,7 +48,8 @@ Its styles are `@common/ui`'s, not its own.
   as one registers. An app that another app needs takes a place after every other module.
 - **The first app to register is chosen**, until `choose` is called with another's id; an id no app has is passed over.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
-  colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
+  colours. The interfaces they share are in `src/models/`, with the ones the components use in its `drawing.ts`; one
+  that a file keeps to itself stays in it. An `IDrawing` has the sky, the scenery in front of it, both behind
   its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name
   goes, and `createParts(count)`, which gives a part for each module, with its lines, any shapes and stars over them,
   and where its name goes: only the parts depend on the app, so the rest is made once. `sky.ts` draws the stars behind
