@@ -9,7 +9,7 @@ export const IModuleService = createService<IModuleService>("devtools-module-ser
 
 /** Defines the service holding the app's modules, as the devtools show them. */
 export interface IModuleService {
-    /** Every module, in the order the loader heard of them; changes each time one is first heard of, arrives, loads or fails. */
+    /** Every module, in the order the loader heard of them; changes each time one is first heard of, arrives, registers a service, loads or fails. */
     readonly modules: IObservableValue<ReadonlyArray<IAppModule>>;
 }
 

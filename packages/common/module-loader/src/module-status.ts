@@ -46,7 +46,7 @@ export interface IModuleEntry {
 
 /** Defines the service holding where each of the site's modules is, as the loader loads them. */
 export interface IModuleStatusService {
-    /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, loads or fails. */
+    /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, registers a service, loads or fails. */
     readonly entries: IObservableValue<ReadonlyArray<IModuleEntry>>;
 
     /** Every module the one named needs, and what those need in turn, by name: the nearest first, each one once. */
@@ -112,20 +112,21 @@ export class ModuleStatusService implements IModuleStatusService {
             return;
         }
 
-        // both in one change, so a service is never seen with two modules, or with none
-        this.current.set(this.current.value.map(entry => {
-            if (entry === owner) {
-                const services = entry.services?.filter(service => service !== key);
-                return { ...entry, services: services?.length ? services : undefined };
+        const released = this.current.value.map(entry => {
+            if (entry !== owner) {
+                return entry;
             }
 
-            return entry.name === name ? { ...entry, services: [...entry.services ?? [], key] } : entry;
-        }));
+            const services = entry.services?.filter(service => service !== key);
+            return { ...entry, services: services?.length ? services : undefined };
+        });
+
+        // both in one change, so a service is never seen with two modules, or with none
+        this.update(name, entry => ({ ...entry, services: [...entry.services ?? [], key] }), released);
     }
 
     /** Sets the entries anew, a module's replaced with its change, or one added, loading, for a module not heard of before. */
-    private update(name: string, change: (entry: IModuleEntry) => IModuleEntry): void {
-        const entries = this.current.value;
+    private update(name: string, change: (entry: IModuleEntry) => IModuleEntry, entries: ReadonlyArray<IModuleEntry> = this.current.value): void {
         const known = entries.find(entry => entry.name === name);
         const changed = change(known ?? { name, status: "loading" });
         this.current.set(known ? entries.map(entry => entry === known ? changed : entry) : [...entries, changed]);

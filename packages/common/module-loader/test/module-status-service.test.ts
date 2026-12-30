@@ -87,6 +87,9 @@ describe("ModuleStatusService", () => {
 
         moduleStatusService.setRegistered("devtools", "draft-service");
         expect(moduleStatusService.entries.value.map(entry => entry.services)).toEqual([undefined, ["tab-service", "draft-service"]]);
+
+        moduleStatusService.setRegistered("project", "tab-service");
+        expect(moduleStatusService.entries.value.at(-1)).toEqual({ name: "project", services: ["tab-service"], status: "loading" });
     });
 
     it("keeps the modules in the order each was first heard of", () => {

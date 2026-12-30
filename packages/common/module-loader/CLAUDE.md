@@ -97,6 +97,8 @@ once the hook has ended, so a service registered later is recorded too, and one 
 registering stays with the module that replaced it.
 
 - **A service has one module**: one that replaces another's takes it from that module's entry, in the same change.
+- **The module is the last to register the service**, which needn't be whose instance is in use: shrub keeps an instance
+  it already holds when `register` replaces the service it was made for.
 - **`services` is left out** for a module that has registered none, or whose every service another has replaced.
 - **What shrub refuses isn't recorded**, by what it answers. In 0.5.91 `tryRegisterInstance` replaces even a sealed
   service and answers `true`, so that one moves, as it has in the `ServiceMap`.
