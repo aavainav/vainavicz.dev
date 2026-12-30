@@ -46,10 +46,10 @@ Its styles are `@common/ui`'s, not its own.
 - **A module has one tone in every app**, from `0` to `9`: its place in the loader's record, leaving out the registered
   apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out again
   as one registers. An app that another app needs takes a place after every other module.
-- **The apps are in the order `main.tsx` lists them**, whichever registers first: `AppService` takes it from the loader's
-  record. An app whose id isn't a module's name there goes after the others.
-- **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So if an app listed later
-  lands before the first, it is chosen only until the first registers. An id no app has is passed over.
+- **The apps are in the order `main.tsx` lists them**, whichever registers first: `AppService` takes it from the
+  loader's record. An app whose id isn't a module's name there goes after the others.
+- **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So an app that lands early is
+  chosen only until one listed before it registers. An id no app has is passed over.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
   colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
   its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name

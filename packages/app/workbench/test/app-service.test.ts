@@ -59,8 +59,8 @@ describe("AppService", () => {
         expect(appService.apps.value[1].modules).toEqual([{ name: "first", tone: 1 }, { name: "module", tone: 0 }]);
     });
 
-    it("chooses the first app to register, and keeps to it as others do", () => {
-        const appService = createAppService();
+    it("chooses none before any app registers, then the first, and keeps to it as one listed later registers", () => {
+        const appService = createAppService({ first: [], second: [] });
         expect(appService.chosen.value).toBeUndefined();
 
         appService.registerApp({ id: "first", title: "First" });
