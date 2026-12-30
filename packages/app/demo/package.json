@@ -1,0 +1,26 @@
+{
+    "name": "@app/demo",
+    "description": "A demo app, made of sample modules, that shows the site holding more than one app.",
+    "version": "1.0.0",
+    "private": true,
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "typings": "dist/index.d.ts",
+    "type": "module",
+    "scripts": {
+        "build": "yarn run build-ts",
+        "build-ts": "tsc -b .",
+        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
+        "test": "vitest run",
+        "test-types": "tsc -p test/tsconfig.json",
+        "test-watch": "vitest"
+    },
+    "dependencies": {
+        "@app/workbench": "1.0.0",
+        "@common/module-loader": "1.0.0",
+        "@shrub/core": "0.5.91"
+    },
+    "devDependencies": {
+        "@common/testing": "1.0.0"
+    }
+}

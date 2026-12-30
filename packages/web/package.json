@@ -10,6 +10,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@app/demo": "1.0.0",
         "@app/vainavicz-dev": "1.0.0",
         "@app/workbench": "1.0.0",
         "@common/devtools": "1.0.0",

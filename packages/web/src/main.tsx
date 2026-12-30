@@ -1,3 +1,4 @@
+import { DemoBootstrapper } from "@app/demo";
 import { VainaviczDevBootstrapper } from "@app/vainavicz-dev";
 import { WorkbenchBootstrapper } from "@app/workbench";
 
@@ -13,4 +14,4 @@ const broken = {
 };
 
 // an app joins the site by adding its bootstrapper here
-await WorkbenchBootstrapper.start({ bootstrappers: [VainaviczDevBootstrapper, broken] });
+await WorkbenchBootstrapper.start({ bootstrappers: [VainaviczDevBootstrapper, DemoBootstrapper, broken] });

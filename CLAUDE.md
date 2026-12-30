@@ -9,6 +9,7 @@ A second site is being built beside it, in `packages/shrub`: a showcase of modul
 
 | Path | What it is |
 | --- | --- |
+| `packages/app/demo` | `@app/demo`: a demo app made of sample modules, so the site has more than one app to show. |
 | `packages/app/vainavicz-dev` | `@app/vainavicz-dev`: vainavicz.dev, this site, as one of the apps it shows. |
 | `packages/app/workbench` | `@app/workbench`: the shell the site's modules load into. |
 | `packages/common/*` | Shared packages, copied from atom.forms: `event-emitter`, `react`, `react-router`, `testing`; and the site's own `module-loader`, which loads the shrub modules in place of shrub's loader, every module's chunk downloading at once, and records each module's status. |
