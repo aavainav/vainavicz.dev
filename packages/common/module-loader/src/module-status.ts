@@ -38,13 +38,15 @@ export interface IModuleEntry {
     readonly lifecycleMethods?: ReadonlyArray<ModuleLifecycleMethod>;
     /** Its name: `workspace`. */
     readonly name: string;
+    /** The keys of the services it registered, in the order it did; none if it has registered none, or other modules have replaced them all. */
+    readonly services?: ReadonlyArray<string>;
     /** Where it is. */
     readonly status: ModuleStatus;
 }
 
 /** Defines the service holding where each of the site's modules is, as the loader loads them. */
 export interface IModuleStatusService {
-    /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, loads or fails. */
+    /** Every module, in the order each was first heard of; changes each time one is first heard of, arrives, registers a service, loads or fails. */
     readonly entries: IObservableValue<ReadonlyArray<IModuleEntry>>;
 
     /** Every module the one named needs, and what those need in turn, by name: the nearest first, each one once. */
@@ -57,6 +59,8 @@ export interface IModuleStatusService {
     setLoaded: (name: string) => void;
     /** Records that the download of a module main.tsx lists has begun, and its category, if it has one. */
     setLoading: (name: string, category?: string) => void;
+    /** Records that a module registered the service with the key given, taking it from the module that registered it before, if another did. */
+    setRegistered: (name: string, key: string) => void;
 }
 
 /** What went wrong, from what was thrown: an `Error`'s message and stack, else what it reads as. */
@@ -102,9 +106,27 @@ export class ModuleStatusService implements IModuleStatusService {
         this.update(name, entry => ({ ...entry, category, isListed: true, status: "loading" }));
     }
 
+    setRegistered(name: string, key: string): void {
+        const owner = this.current.value.find(entry => entry.services?.includes(key));
+        if (owner?.name === name) {
+            return;
+        }
+
+        const released = this.current.value.map(entry => {
+            if (entry !== owner) {
+                return entry;
+            }
+
+            const services = entry.services?.filter(service => service !== key);
+            return { ...entry, services: services?.length ? services : undefined };
+        });
+
+        // both in one change, so a service is never seen with two modules, or with none
+        this.update(name, entry => ({ ...entry, services: [...entry.services ?? [], key] }), released);
+    }
+
     /** Sets the entries anew, a module's replaced with its change, or one added, loading, for a module not heard of before. */
-    private update(name: string, change: (entry: IModuleEntry) => IModuleEntry): void {
-        const entries = this.current.value;
+    private update(name: string, change: (entry: IModuleEntry) => IModuleEntry, entries: ReadonlyArray<IModuleEntry> = this.current.value): void {
         const known = entries.find(entry => entry.name === name);
         const changed = change(known ?? { name, status: "loading" });
         this.current.set(known ? entries.map(entry => entry === known ? changed : entry) : [...entries, changed]);

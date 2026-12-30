@@ -1,7 +1,8 @@
-import { IModule, IModuleConfigurationType, IModuleConfigurator, IModuleInitializer, IOptions, IServiceCollection, ModuleInstanceOrConstructor, ServiceMap } from "@shrub/core";
+import { IModule, IModuleConfigurationType, IModuleConfigurator, IModuleInitializer, IOptions, IServiceCollection, IServiceRegistration, ModuleInstanceOrConstructor, ServiceMap } from "@shrub/core";
 
 import { ISortedModule, ModuleSorter } from "./module-sorter";
 import { IModuleStatusService, ModuleLifecycleMethod, ModuleStatusService, ModuleStep } from "./module-status";
+import { createServiceRegistration } from "./service-registration";
 
 /** Defines what main.tsx lists for an area or a project: its module's name, and the lazy import of it, so it loads as a chunk of its own. */
 export interface IModuleBootstrapper {
@@ -130,7 +131,7 @@ export class ModuleLoader {
         }
 
         for (const entry of modules) {
-            await this.run(entry, "configureServices", () => entry.module.configureServices?.(this.services));
+            await this.run(entry, "configureServices", () => entry.module.configureServices?.(this.toRegistration(entry.module.name)));
         }
 
         const iterator = modules[Symbol.iterator]();
@@ -206,5 +207,10 @@ export class ModuleLoader {
         };
 
         return configurator;
+    }
+
+    /** What a module's configureServices is handed: a registration of its own, recording each service it registers as it does. */
+    private toRegistration(name: string): IServiceRegistration {
+        return createServiceRegistration(this.services, key => this.statusService.setRegistered(name, key));
     }
 }
