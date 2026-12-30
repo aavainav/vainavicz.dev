@@ -8,6 +8,7 @@ import { WorkbenchBootstrapper } from "../src";
 import { IDrawing } from "../src/drawings/drawing";
 import { createJupiter } from "../src/drawings/jupiter";
 import { drawings } from "../src/drawings/list";
+import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
 async function startSite(path: string, ...bootstrappers: IModuleBootstrapper[]): Promise<void> {
@@ -36,6 +37,14 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/some/page");
 
         expect(document.querySelector("#workbench-header__brand")?.getAttribute("href")).toBe("/");
+    });
+
+    it("registers every drawing listed with the picker", async () => {
+        const registered = vi.spyOn(DrawingPickerService.prototype, "registerDrawing");
+
+        await startSite("/");
+
+        expect(registered.mock.calls.map(([drawing]) => drawing)).toEqual(drawings);
     });
 
     it("picks one drawing, and draws the shell before it has arrived", async () => {

@@ -91,30 +91,30 @@ classes `@common/ui` defines.
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
 `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
-shell at any address; one drawing picked, and the shell drawn before it has arrived; and the shell drawn before a listed
-module has arrived, which is then configured once it lands. `devtools.test.ts`: the devtools opened at their own
-address, in place of the shell, counting the modules as they load. `workbench-module.test.ts`: an app registered through
-the workbench's configuration. `app-service.test.ts`: the apps held in order, and all of them raised as one registers;
-the modules of an app that needs one, six and twelve; the tone of a module two apps share, and of an app another needs;
-and the first app chosen, then another. `app-list.test.ts`: the names of the apps, in order; their modules' dots, in
-their colours, and the label that names them; an app with none; the first app chosen, then the one clicked; and one
-added as it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even
-height, from one to twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part for each module,
-from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Jupiter up to six
-modules; room between the names up to forty; the storm in one part; the hooks of cloud inside one band; Shrub, the app's
-name and the moons in their places; and the sky apart from the moons. `atom.test.ts`: an orbit and an electron for each
-module, from none to twenty, and the same ones each time; the names of the handoff's atom up to six modules; each
-orbit's shape, its electron at the end of it and the trail behind; each name beside its electron; orbits turned evenly
-past six; the electrons all the way round and clear of each other; everything inside the drawing, with room for every
-name up to twenty modules; and Shrub, its beads, the app's name, the faint orbits and the dial in their places.
-`moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing,
-none on the page's words, and those drawn alike in one group. `drawing-list.test.ts`: every drawing listed.
-`drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
-it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
-a part's circles over them all, and a name for each, growing away from the drawing; Shrub, the app's name, and the label
-that says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what;
-and another app chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing building up from
-the sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
+shell at any address; every drawing registered; one drawing picked, and the shell drawn before it has arrived; and the
+shell drawn before a listed module has arrived, which is then configured once it lands. `devtools.test.ts`: the devtools
+opened at their own address, in place of the shell, counting the modules as they load. `workbench-module.test.ts`: an
+app registered through the workbench's configuration. `app-service.test.ts`: the apps held in order, and all of them
+raised as one registers; the modules of an app that needs one, six and twelve; the tone of a module two apps share, and
+of an app another needs; and the first app chosen, then another. `app-list.test.ts`: the names of the apps, in order;
+their modules' dots, in their colours, and the label that names them; an app with none; the first app chosen, then the
+one clicked; and one added as it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has
+them; bands of even height, from one to twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part
+for each module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's
+Jupiter up to six modules; room between the names up to forty; the storm in one part; the hooks of cloud inside one
+band; Shrub, the app's name and the moons in their places; and the sky apart from the moons. `atom.test.ts`: an orbit
+and an electron for each module, from none to twenty, and the same ones each time; the names of the handoff's atom up to
+six modules; each orbit's shape, its electron at the end of it and the trail behind; each name beside its electron;
+orbits turned evenly past six; the electrons all the way round and clear of each other; everything inside the drawing,
+with room for every name up to twenty modules; and Shrub, its beads, the app's name, the faint orbits and the dial in
+their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars each time, few of them in
+the clearing, none on the page's words, and those drawn alike in one group. `drawing-list.test.ts`: every drawing
+listed. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing
+held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all
+its lines, a part's circles over them all, and a name for each, growing away from the drawing; Shrub, the app's name,
+and the label that says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn
+behind what; and another app chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing
+building up from the sky alone; an app that registers without being chosen; and the drawing taken down as it builds up.
 `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six; another
 app's parts, started partway through; reduced motion; and no frame once it is finished or stopped. `module-key.test.ts`:
 the chosen app's modules by name, beside their dots; another app chosen; and no app, then the first to register.
