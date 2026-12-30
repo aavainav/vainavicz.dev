@@ -4,13 +4,13 @@ The Vite app that serves the site: `index.html`, with the page's title, its desc
 element; and `src/main.tsx`, which imports the site's stylesheet, and the devtools', and starts the workbench. It holds
 no features of its own.
 
-Package dependencies: `@app/vainavicz-dev`, `@app/workbench`, `@common/devtools`, `@common/ui`, `sass-embedded` (which
-Vite compiles their SCSS with).
+Package dependencies: `@app/demo`, `@app/vainavicz-dev`, `@app/workbench`, `@common/devtools`, `@common/ui`,
+`sass-embedded` (which Vite compiles their SCSS with).
 
 ## How it works
 
-`main.tsx` calls `WorkbenchBootstrapper.start({ bootstrappers: [VainaviczDevBootstrapper] })`. An app joins the site by
-adding its bootstrapper to that list, imported from its package; vainavicz.dev is the only one yet.
+`main.tsx` calls `WorkbenchBootstrapper.start({ bootstrappers })` with the site's two apps, `VainaviczDevBootstrapper`
+and `DemoBootstrapper`. An app joins the site by adding its bootstrapper to that list, imported from its package.
 
 **The fonts' stylesheet is for print until it arrives**, then for every medium (`onload`), so the page draws without
 waiting for the font server.

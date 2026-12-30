@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ICircle } from "../drawings/drawing";
+import { ICircle } from "../models/drawing";
 
 /** Defines the props of a drawing's circle. */
 export interface IDrawingCircleProps {

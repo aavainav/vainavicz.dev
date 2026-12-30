@@ -7,10 +7,10 @@ import { createServices, mount, IMounted } from "@common/testing";
 import { IAppService, AppService } from "../src";
 import { DrawingCanvas } from "../src/components/drawing-canvas";
 import { createAtom, createAtomParts } from "../src/drawings/atom";
-import { IDrawing } from "../src/drawings/drawing";
 import { createElectricGlobe, createElectricGlobeParts } from "../src/drawings/electric-globe";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
 import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
+import { IDrawing } from "../src/models/drawing";
 import { IDrawingService, DrawingService } from "../src/services/drawing";
 
 /** Makes the service over a loader's record of an app for each count given, which needs that many modules: `module-0`, `module-1` and on. */

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { IPoint } from "../drawings/drawing";
+import { IPoint } from "../models/drawing";
 
 /** Defines the props of a title in a drawing. */
 export interface IDrawingTitleProps {

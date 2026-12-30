@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createAtom, createAtomParts } from "../src/drawings/atom";
-import { ICircle, ILabel, IPart, IPoint } from "../src/drawings/drawing";
+import { ICircle, ILabel, IPart, IPoint } from "../src/models/drawing";
 
 /** Defines where a point is, measured from the middle of the atom towards an electron. */
 interface IReach {

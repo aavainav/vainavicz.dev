@@ -1,15 +1,7 @@
-import { ILine, IPoint, IScenery, IStars } from "./drawing";
-import { toBell, toRandom, toSteps } from "./numbers";
+import { ILine, IPoint, IScenery, IStars } from "../models/drawing";
+import { IClearing } from "../models/sky";
 
-/** Defines an oval of sky that is kept clear for what is drawn there. */
-export interface IClearing extends IPoint {
-    /** Half its height. */
-    readonly height: number;
-    /** The share of the fine stars left in it, from `0` to `1`. */
-    readonly share: number;
-    /** Half its width. */
-    readonly width: number;
-}
+import { toBell, toRandom, toSteps } from "./numbers";
 
 /** Defines a star. */
 interface IStar extends IPoint {

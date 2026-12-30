@@ -51,30 +51,31 @@ Its styles are `@common/ui`'s, not its own.
 - **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So an app that lands early
   is chosen only until one listed before it registers. An id no app has is passed over.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
-  colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
-  its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name
-  goes, and `createParts(count)`, which gives a part for each module, with its lines, any shapes and stars over them,
-  and where its name goes: only the parts depend on the app, so the rest is made once. `sky.ts` draws the stars behind
-  every drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the sums they share. `planet.ts` is for
-  any planet: it cuts one into bands, draws lines on the side of it that faces us, places the names, and shares six
-  belts out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's
-  drawing; past six, each has a band as high as the others, and the storm and the ovals stay where they are, in the band
-  their middle is in. `atom.ts` is the atom: `createAtom()`. Each module has an orbit, with an electron at one end. Up
-  to six modules it is the handoff's drawing; past six, the orbits are turned evenly. `solar-system.ts` is a solar
-  system from straight above: `createSolarSystem()`. Shrub is the sun, and each module is a world with its moons, on an
-  orbit of its own; the six kinds of world are used in turn. Up to six modules it is the handoff's drawing, but that the
-  belt of rock is always in one place, as scenery, so the orbits for one and five are moved clear of it. Past six, half
-  the orbits are inside the belt and half outside, evenly spaced on each side, the worlds are smaller, and each goes
-  where it and its name have the most room. `electric-globe.ts` is the Earth at night, from over the Atlantic:
-  `createElectricGlobe()`. Shrub is the power station, and each module a great city, with a power line from Shrub and a
-  power grid that joins the cities nearest to it. Up to six modules share out the handoff's six cities, though which few
-  neighbours have an extra line between them is its own. Past six, each has a city of its own, the six and then the
-  largest others well apart from them; the grids are smaller, and the names are evenly spaced down both sides, in an
-  order that keeps the lines to them out of each other's way. A grid is one line that goes along every link and back, so
-  that it is one element, and one more for each group of cities too far off to join. `coastlines.ts` has the world's
-  coastlines, from Natural Earth, and `cities.ts` the 5,200 cities it lights, from [GeoNames](https://www.geonames.org),
-  whose licence, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), asks for credit: keep it here and in that
-  file. `shapes.ts` has the dots and points round a circle that drawings share.
+  colours. The interfaces they share are in `src/models/`, with the ones the components use in its `drawing.ts`, and an
+  interface that a single drawing file keeps to itself stays in that file. An `IDrawing` has the sky, the scenery in
+  front of it, both behind its parts and kept apart so that they can appear at different times, the core, which is
+  Shrub, where the app's name goes, and `createParts(count)`, which gives a part for each module, with its lines, any
+  shapes and stars over them, and where its name goes: only the parts depend on the app, so the rest is made once.
+  `sky.ts` draws the stars behind every drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the
+  sums they share. `planet.ts` is for any planet: it cuts one into bands, draws lines on the side of it that faces us,
+  places the names, and shares six belts out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to
+  six modules it is the handoff's drawing; past six, each has a band as high as the others, and the storm and the ovals
+  stay where they are, in the band their middle is in. `atom.ts` is the atom: `createAtom()`. Each module has an orbit,
+  with an electron at one end. Up to six modules it is the handoff's drawing; past six, the orbits are turned evenly.
+  `solar-system.ts` is a solar system from straight above: `createSolarSystem()`. Shrub is the sun, and each module is a
+  world with its moons, on an orbit of its own; the six kinds of world are used in turn. Up to six modules it is the
+  handoff's drawing, but that the belt of rock is always in one place, as scenery, so the orbits for one and five are
+  moved clear of it. Past six, half the orbits are inside the belt and half outside, evenly spaced on each side, the
+  worlds are smaller, and each goes where it and its name have the most room. `electric-globe.ts` is the Earth at night,
+  from over the Atlantic: `createElectricGlobe()`. Shrub is the power station, and each module a great city, with a
+  power line from Shrub and a power grid that joins the cities nearest to it. Up to six modules share out the handoff's
+  six cities, though which few neighbours have an extra line between them is its own. Past six, each has a city of its
+  own, the six and then the largest others well apart from them; the grids are smaller, and the names are evenly spaced
+  down both sides, in an order that keeps the lines to them out of each other's way. A grid is one line that goes along
+  every link and back, so that it is one element, and one more for each group of cities too far off to join.
+  `coastlines.ts` has the world's coastlines, from Natural Earth, and `cities.ts` the 5,200 cities it lights, from
+  [GeoNames](https://www.geonames.org), whose licence, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), asks
+  for credit: keep it here and in that file. `shapes.ts` has the dots and points round a circle that drawings share.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. A name that leans only

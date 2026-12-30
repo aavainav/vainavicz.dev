@@ -1,8 +1,10 @@
+import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "../models/drawing";
+import { IPlace, IPlanet, LineStyle } from "../models/planet";
+
 import { cities } from "./cities";
 import { coastlines } from "./coastlines";
-import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "./drawing";
 import { toRadians, toRandom, toSteps } from "./numbers";
-import { placePoint, toPlanetLines, IPlace, IPlanet, LineStyle } from "./planet";
+import { placePoint, toPlanetLines } from "./planet";
 import { toDot, toPointAround } from "./shapes";
 import { createSky } from "./sky";
 
