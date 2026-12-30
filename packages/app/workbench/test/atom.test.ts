@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import { createAtom, createAtomParts } from "../src/drawings/atom";
-import { ICircle, ILabel, IPart } from "../src/drawings/drawing";
+import { ICircle, ILabel, IPart, IPoint } from "../src/drawings/drawing";
+
+/** Defines where a point is, measured from the middle of the atom towards an electron. */
+interface IReach {
+    /** How far along that line it is. */
+    readonly along: number;
+    /** How far to the side of it; less than 0 is behind the electron, which goes round clockwise. */
+    readonly aside: number;
+}
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 12, 20];
 /** Where the handoff's atom has the names, for one to six modules: how far across, how far down, and the side. */
@@ -19,17 +27,29 @@ function findElectron({ circles = [] }: IPart): ICircle {
     return circles.find(({ isFilled }) => isFilled)!;
 }
 
+/** The angle of a point round the middle of the atom, in degrees from 0 up to 360. */
+function toAngle({ x, y }: IPoint): number {
+    return (Math.atan2(y - 284, x - 640) * 180 / Math.PI + 360) % 360;
+}
+
+/** How far a point is along the line from the middle of the atom towards an electron, and how far to the side of it. */
+function toReach({ x, y }: IPoint, electron: IPoint): IReach {
+    const angle = toAngle(electron) * Math.PI / 180;
+    return {
+        along: (x - 640) * Math.cos(angle) + (y - 284) * Math.sin(angle),
+        aside: (y - 284) * Math.cos(angle) - (x - 640) * Math.sin(angle)
+    };
+}
+
 /** The angles between each electron and the next one round the atom, in degrees. */
 function toGaps(parts: ReadonlyArray<IPart>): ReadonlyArray<number> {
-    const angles = parts.map(findElectron)
-        .map(({ x, y }) => (Math.atan2(y - 284, x - 640) * 180 / Math.PI + 360) % 360)
-        .sort((a, b) => a - b);
+    const angles = parts.map(findElectron).map(toAngle).sort((a, b) => a - b);
     return angles.map((angle, index) => (angles[index + 1] ?? angles[0] + 360) - angle);
 }
 
 /** Whether two names of fifteen letters or so would touch. */
 function isTouching(first: ILabel, second: ILabel): boolean {
-    const [from, to] = [first, second].map(({ side, x }) => x + (Math.sign(side) - 1) * 55);
+    const [from, to] = [first, second].map(({ side, x }) => x + (side - 0.5) * 110);
     return Math.abs(from - to) < 110 && Math.abs(first.y - second.y) < 16;
 }
 
@@ -76,9 +96,46 @@ describe("createAtomParts", () => {
         }
     });
 
+    it("draws each orbit as a smooth oval, longest towards its electron, with a smaller one inside it", () => {
+        for (const part of counts.flatMap(createAtomParts)) {
+            const electron = findElectron(part);
+
+            [[228, 68], [219, 61]].forEach(([long, short], line) => {
+                const { points } = part.lines[line];
+                const reaches = points.map(point => toReach(point, electron));
+
+                expect(reaches.filter(({ along, aside }) => Math.abs((along / long) ** 2 + (aside / short) ** 2 - 1) > 0.001)).toEqual([]);
+                expect(points.slice(1).filter(({ x, y }, index) => Math.hypot(x - points[index].x, y - points[index].y) > 9)).toEqual([]);
+            });
+        }
+    });
+
+    it("trails each electron with dots on its orbit, smaller and further behind it", () => {
+        for (const part of counts.flatMap(createAtomParts)) {
+            const electron = findElectron(part);
+            const dots = part.circles!.slice(0, 5);
+            const reaches = dots.map(dot => toReach(dot, electron));
+
+            expect(reaches.filter(({ along, aside }) => Math.abs((along / 228) ** 2 + (aside / 68) ** 2 - 1) > 0.001)).toEqual([]);
+            // behind is the same side of every electron, as they all go round the same way
+            expect(reaches.filter(({ aside }, index) => aside >= (reaches[index - 1]?.aside ?? 0))).toEqual([]);
+            expect(dots.slice(1).filter(({ radius }, index) => radius >= dots[index].radius)).toEqual([]);
+        }
+    });
+
+    it("puts each name just outside its electron", () => {
+        for (const part of counts.flatMap(createAtomParts)) {
+            const { along, aside } = toReach(part.label, findElectron(part));
+
+            expect(along).toBeGreaterThan(250);
+            expect(along).toBeLessThan(256);
+            expect(Math.abs(aside)).toBeLessThan(3);
+        }
+    });
+
     it("turns each orbit as far from the next past six modules", () => {
         for (const count of [7, 12, 20]) {
-            const tilts = createAtomParts(count).map(findElectron).map(({ x, y }) => (Math.atan2(y - 284, x - 640) * 180 / Math.PI + 360) % 180);
+            const tilts = createAtomParts(count).map(findElectron).map(electron => toAngle(electron) % 180);
 
             // an angle of 0 can come out as just under 180
             tilts.forEach((tilt, index) => expect(Math.abs((tilt - 180 * index / count + 90) % 180 - 90)).toBeLessThan(0.001));
@@ -125,12 +182,18 @@ describe("createAtom", () => {
         expect(gap).toMatchObject({ isFilled: true, radius: 60, width: 0, x: 640, y: 284 });
         expect(beads).toHaveLength(18);
         expect(beads.filter(({ x, y }) => Math.abs(Math.hypot(x - 640, y - 284) - 52) > 0.001)).toEqual([]);
+        expect(beads.slice(0, 2).map(({ radius }) => radius)).toEqual([5, 6.6]);
         expect(name).toEqual({ x: 640, y: 588 });
     });
 
     it("has six faint orbits, a dial and two rings behind the parts", () => {
-        expect(scenery.lines.filter(({ opacity }) => opacity === 0.2)).toHaveLength(6);
-        expect(scenery.lines.filter(({ opacity }) => opacity === 0.32)).toHaveLength(24);
+        const ends = scenery.lines.filter(({ opacity }) => opacity === 0.2).map(({ points }) => points[0]);
+        const marks = scenery.lines.filter(({ opacity }) => opacity === 0.32);
+
+        expect(ends.map(end => Math.round(toAngle(end)))).toEqual([0, 30, 60, 90, 120, 150]);
+        expect(ends.map(({ x, y }) => Math.round(Math.hypot(x - 640, y - 284)))).toEqual([228, 228, 228, 228, 228, 228]);
+        expect(marks).toHaveLength(24);
+        expect(marks.filter(({ points }) => points.map(({ x, y }) => Math.round(Math.hypot(x - 640, y - 284))).join() !== "246,251")).toEqual([]);
         expect(scenery.circles.map(({ radius }) => radius)).toEqual([118, 172]);
         expect(scenery.stars).toEqual([]);
     });

@@ -89,7 +89,7 @@ function placeLabel(angle: number, count: number): ILabel {
 /** The faint orbits, two rings and a dial of short marks, all behind the parts. */
 function createScenery(): IScenery {
     const orbits: ReadonlyArray<ILine> = faintTilts.map(tilt => ({ opacity: 0.2, points: toOrbitPoints(orbit, tilt, 0), width: 1.1 }));
-    // between the ends of the faint orbits, so an electron never covers one up to six modules
+    // between the ends of the faint orbits, which leaves room for the names up to six modules
     const marks: ReadonlyArray<ILine> = toSteps(0, 354, 6).filter(angle => angle % 30 > 8 && angle % 30 < 22).map(angle => ({
         opacity: 0.32,
         points: [toPoint(246, angle), toPoint(251, angle)],
