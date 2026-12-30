@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useParams, Link } from "react-router";
 import { useObservableValue, useService } from "@common/react";
 
@@ -11,6 +11,7 @@ export default function Devtools(): React.JSX.Element {
     const moduleService = useService<IModuleService>(IModuleService);
     const modules = useObservableValue(moduleService.modules);
     const { name } = useParams();
+    const [pointed, setPointed] = useState<string>();
     const failed = modules.filter(module => module.status === "failed").length;
     const loaded = modules.filter(module => module.status === "loaded").length;
     const isMissing = name !== undefined && !modules.some(module => module.name === name);
@@ -25,7 +26,7 @@ export default function Devtools(): React.JSX.Element {
             </header>
             <div className="devtools__main">
                 <nav id="devtools-map" className="devtools__map" aria-label="Module map">
-                    <ModuleMap modules={modules} />
+                    <ModuleMap modules={modules} open={name} pointed={pointed} onPoint={setPointed} />
                 </nav>
                 <main id="devtools-side" className="devtools__side">
                     {isMissing && (

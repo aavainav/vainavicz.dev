@@ -23,7 +23,8 @@
 }
 
 // a star is a line of no length, so its round ends are all there is of it
-.drawing__scenery {
+.drawing__scenery,
+.drawing__sky {
     stroke-linecap: round;
 }
 

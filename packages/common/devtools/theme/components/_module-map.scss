@@ -36,6 +36,24 @@
     fill: var(--devtools-tone);
 }
 
+// while a module's way is lit, every other is dimmed. a map with many tips draws the lit one as thick as any map
+.devtools-module-map--lit .devtools-module-map__line {
+    opacity: 0.42;
+}
+
+.devtools-module-map--lit .devtools-module-map__line--lit {
+    opacity: 1;
+    stroke-width: 4px;
+}
+
+.devtools-module-map--lit .devtools-module-map__dot {
+    opacity: 0.65;
+}
+
+.devtools-module-map--lit .devtools-module-map__dot--lit {
+    opacity: 1;
+}
+
 // filled, so the branches stop at its edge
 .devtools-module-map__ring {
     fill: var(--devtools-background);

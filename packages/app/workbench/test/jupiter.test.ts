@@ -106,7 +106,7 @@ describe("createJupiterParts", () => {
 });
 
 describe("createJupiter", () => {
-    const { core, createParts, name, scenery } = createJupiter();
+    const { core, createParts, name, scenery, sky } = createJupiter();
 
     it("puts Shrub in the middle of the planet and the app's name below it", () => {
         expect(core.disc).toMatchObject({ isFilled: true, radius: 46, x: 640, y: 286 });
@@ -119,6 +119,14 @@ describe("createJupiter", () => {
 
         expect(moons.map(({ radius, x, y }) => [x, y, radius])).toEqual([[400, 122, 13], [916, 240, 10], [884, 462, 9], [352, 314, 7]]);
         expect(moons.filter(({ radius, x, y }) => Math.hypot(x - 640, y - 286) < 200 + radius)).toEqual([]);
+    });
+
+    it("keeps the sky, with the crosses on its bright stars, apart from the moons", () => {
+        expect(sky.circles).toEqual([]);
+        expect(sky.lines.filter(({ opacity }) => opacity !== 0.8)).toEqual([]);
+        expect(scenery.stars).toEqual([]);
+        // the shade of a moon is inside it
+        expect(scenery.lines.flatMap(({ points }) => points).filter(({ x, y }) => !scenery.circles.some(circle => Math.hypot(x - circle.x, y - circle.y) < circle.radius))).toEqual([]);
     });
 
     it("draws the parts for the number of modules it is given", () => {

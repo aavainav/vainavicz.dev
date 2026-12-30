@@ -54,7 +54,7 @@ export interface IStars {
     readonly tone?: number;
 }
 
-/** Defines what is behind a drawing's parts, drawn in this order: the stars, the circles, then the lines. */
+/** Defines a layer of what is behind a drawing's parts, drawn in this order: the stars, the circles, then the lines. */
 export interface IScenery {
     /** Its circles. */
     readonly circles: ReadonlyArray<ICircle>;
@@ -78,8 +78,10 @@ export interface IDrawing {
     readonly core: ICore;
     /** The middle of the app's name. */
     readonly name: IPoint;
-    /** What is behind the parts. */
+    /** What is behind the parts, in front of the sky. It appears with Shrub. */
     readonly scenery: IScenery;
+    /** The sky, behind everything else. It is there from the start. */
+    readonly sky: IScenery;
 
     /** Draws a part for each of an app's modules, given how many it has. */
     createParts: (count: number) => ReadonlyArray<IPart>;

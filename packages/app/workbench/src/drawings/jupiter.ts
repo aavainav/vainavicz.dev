@@ -204,7 +204,7 @@ export function createJupiterParts(count: number): ReadonlyArray<IPart> {
 
 /** Draws Jupiter: its bands are an app's modules, with Shrub in the middle, and its four largest moons and a sky of stars behind it. */
 export function createJupiter(): IDrawing {
-    const layers = [createSky({ ...planet.center, height: 226, share: 0.02, width: 232 }), ...moons.map(createMoon)];
+    const layers = moons.map(createMoon);
     return {
         core,
         createParts: createJupiterParts,
@@ -213,6 +213,7 @@ export function createJupiter(): IDrawing {
             circles: layers.flatMap(({ circles }) => circles),
             lines: layers.flatMap(({ lines }) => lines),
             stars: layers.flatMap(({ stars }) => stars)
-        }
+        },
+        sky: createSky({ ...planet.center, height: 226, share: 0.02, width: 232 })
     };
 }

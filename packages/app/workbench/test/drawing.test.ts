@@ -77,15 +77,23 @@ describe("Drawing", () => {
         expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["Late", "Built on Shrub"]);
     });
 
-    it("draws the parts of another app when it is chosen, and keeps the scenery", () => {
+    it("draws the sky first, then the scenery, then the parts and Shrub", () => {
+        const layers = [...mountDrawing(createAppService(1)).querySelectorAll("svg > g[class]")];
+
+        expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__core"]);
+        expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false]);
+    });
+
+    it("draws the parts of another app when it is chosen, and keeps what is behind them", () => {
         const appService = createAppService(3, 9);
         const container = mountDrawing(appService);
-        const scenery = container.querySelector(".drawing__scenery");
+        const [sky, scenery] = container.querySelectorAll(".drawing__sky, .drawing__scenery");
         expect(container.querySelectorAll(".drawing__part")).toHaveLength(3);
 
         act(() => appService.choose("app-9"));
 
         expect(container.querySelectorAll(".drawing__part")).toHaveLength(9);
+        expect(container.querySelector(".drawing__sky")).toBe(sky);
         expect(container.querySelector(".drawing__scenery")).toBe(scenery);
     });
 });

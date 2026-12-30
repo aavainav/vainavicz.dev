@@ -8,6 +8,8 @@ import { createServices, mount } from "@common/testing";
 import Devtools from "../src/components/devtools";
 import { IModuleService, ModuleService } from "../src/services/module";
 
+import { fakeResizeObserver } from "./fake-resize-observer";
+
 /** Draws the page at the address given, for an app of a loaded `workbench` and a `report` still loading, and answers the loader's record of them. */
 function openDevtools(address: string): ModuleStatusService {
     const moduleStatusService = new ModuleStatusService();
@@ -22,6 +24,11 @@ function openDevtools(address: string): ModuleStatusService {
     const router = createMemoryRouter([{ path: "/devtools/:name?", Component: Devtools }], { initialEntries: [address] });
     mount(createElement(ServicesContext.Provider, { value: services }, createElement(RouterProvider, { router })));
     return moduleStatusService;
+}
+
+/** Whether the map has a module's way lit. */
+function isMapLit(): boolean {
+    return document.querySelector(".devtools-module-map--lit") !== null;
 }
 
 /** What the footer says. */
@@ -63,6 +70,31 @@ describe("Devtools", () => {
 
         expect(document.querySelector("#devtools")).not.toBeNull();
         expect(document.querySelector("#devtools-missing")).toBeNull();
+    });
+
+    it("lights a module's way while the pointer or the focus is on its star", () => {
+        fakeResizeObserver({ height: 980, width: 840 });
+        openDevtools("/devtools");
+        const star = document.querySelector<SVGAElement>("#devtools-map__report")!;
+        expect(isMapLit()).toBe(false);
+
+        // React hears of a pointer entering and leaving from the pointerover and pointerout it bubbles
+        act(() => void star.dispatchEvent(new MouseEvent("pointerover", { bubbles: true })));
+        expect(isMapLit()).toBe(true);
+        act(() => void star.dispatchEvent(new MouseEvent("pointerout", { bubbles: true })));
+        expect(isMapLit()).toBe(false);
+
+        act(() => star.focus());
+        expect(isMapLit()).toBe(true);
+        act(() => star.blur());
+        expect(isMapLit()).toBe(false);
+    });
+
+    it("keeps the way to the open module lit", () => {
+        fakeResizeObserver({ height: 980, width: 840 });
+        openDevtools("/devtools/report");
+
+        expect(isMapLit()).toBe(true);
     });
 
     it("links its name to the main page", () => {

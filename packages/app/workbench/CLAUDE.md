@@ -43,18 +43,18 @@ Its styles are `@common/ui`'s, not its own.
   as one registers. An app that another app needs takes a place after every other module.
 - **The first app to register is chosen**, until `choose` is called with another's id; an id no app has is passed over.
 - **The drawings are worked out in `src/drawings/`**, as pure functions that know nothing of React, services, names or
-  colours. `drawing.ts` has the shapes they share. An `IDrawing` has the scenery behind its parts, the core, which is
-  Shrub, where the app's name goes, and `createParts(count)`, which gives a part for each module, with its lines and
-  where its name goes: only the parts depend on the app, so the rest is made once. `sky.ts` draws the stars behind every
-  drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the sums they share. `planet.ts` is for any
-  planet: it cuts one into bands, draws lines on the side of it that faces us, places the names, and shares six belts
-  out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's
-  drawing; past six, each has a band as high as the others, and the storm and the ovals stay where they are, in the band
-  their middle is in.
-- **`Drawing` shows the chosen app's drawing**, behind the list and the headline: the scenery, a part for each module in
-  its colour, Shrub, then the names. It makes the drawing once, and only the parts again for another app. With no modules
-  it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label names the
-  app and its modules.
+  colours. `drawing.ts` has the shapes they share. An `IDrawing` has the sky, the scenery in front of it, both behind
+  its parts and kept apart so that they can appear at different times, the core, which is Shrub, where the app's name
+  goes, and `createParts(count)`, which gives a part for each module, with its lines and where its name goes: only the
+  parts depend on the app, so the rest is made once. `sky.ts` draws the stars behind every drawing, the same ones each
+  time, and `moon.ts` a moon; `numbers.ts` has the sums they share. `planet.ts` is for any planet: it cuts one into
+  bands, draws lines on the side of it that faces us, places the names, and shares six belts out among one to six
+  modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to six modules it is the handoff's drawing; past six, each has
+  a band as high as the others, and the storm and the ovals stay where they are, in the band their middle is in.
+- **`Drawing` shows the chosen app's drawing**, behind the list and the headline: the sky, the scenery, a part for each
+  module in its colour, Shrub, then the names. It makes the drawing once, and only the parts again for another app. With
+  no modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
+  names the app and its modules.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -66,8 +66,8 @@ Its styles are `@common/ui`'s, not its own.
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
-`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the shell
-at any address; and the shell drawn before a listed module has arrived, which is then configured once it lands.
+`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
+shell at any address; and the shell drawn before a listed module has arrived, which is then configured once it lands.
 `devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held in order, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone
@@ -75,10 +75,11 @@ of a module two apps share, and of an app another needs; and the first app chose
 names of the apps, in order; their modules' dots, in their colours, and the label that names them; an app with none; the
 first app chosen, then the one clicked; and one added as it registers. `planet.test.ts`: the bands' edges and rim where
 the handoff's Jupiter has them; bands of even height, from one to twenty; and lines cut where they go behind the planet.
-`jupiter.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names, and the number of
-lines, of the handoff's Jupiter up to six modules; room between the names up to forty; the storm in one part; the
-hooks of cloud inside one band; and Shrub, the app's name and the moons in their places. `moon.test.ts`: a moon's disc,
-craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and
-those drawn alike in one group. `drawing.test.ts`: a part for each module, in its colour and with all its lines, and a
-name for each, growing away from the drawing; Shrub, the app's name, and the label that says what is drawn; an app that
-needs no modules; no app, then the first to register; and another app chosen, which keeps the scenery.
+`jupiter.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names, and the number
+of lines, of the handoff's Jupiter up to six modules; room between the names up to forty; the storm in one part; the
+hooks of cloud inside one band; Shrub, the app's name and the moons in their places; and the sky apart from the moons.
+`moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing,
+none on the page's words, and those drawn alike in one group. `drawing.test.ts`: a part for each module, in its colour
+and with all its lines, and a name for each, growing away from the drawing; Shrub, the app's name, and the label that
+says what is drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what; and
+another app chosen, which keeps the sky and the scenery.

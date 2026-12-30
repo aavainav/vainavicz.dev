@@ -1,19 +1,15 @@
 import React, { useMemo, useState } from "react";
 import { useObservableValue, useService } from "@common/react";
 
-import { ILabel, IPoint } from "../drawings/drawing";
+import { ILabel } from "../drawings/drawing";
 import { createJupiter } from "../drawings/jupiter";
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
 
 import { DrawingCircle } from "./drawing-circle";
 import { DrawingLine } from "./drawing-line";
+import { DrawingScenery } from "./drawing-scenery";
 import { DrawingTitle } from "./drawing-title";
-
-/** Stars drawn alike as one path: a line of no length for each, which its round ends make a dot. */
-function toStarPath(points: ReadonlyArray<IPoint>): string {
-    return points.map(({ x, y }) => `M${x.toFixed(1)} ${y.toFixed(1)}h0`).join("");
-}
 
 /** Which end of a module's name is at its point, so that it grows away from the drawing. */
 function toAnchor({ side }: ILabel): "end" | "middle" | "start" {
@@ -40,7 +36,7 @@ export const Drawing = (): React.JSX.Element => {
     const apps = useObservableValue(appService.apps);
     const chosen = useObservableValue(appService.chosen);
     // only the parts depend on the app, so the drawing itself is made once
-    const [{ core, createParts, name, scenery }] = useState(createJupiter);
+    const [{ core, createParts, name, scenery, sky }] = useState(createJupiter);
     const app = apps.find(({ id }) => id === chosen);
     const modules = app?.modules ?? [];
     const parts = useMemo(() => createParts(modules.length), [createParts, modules.length]);
@@ -48,13 +44,8 @@ export const Drawing = (): React.JSX.Element => {
     return (
         <div id="workbench-drawing" className="drawing">
             <svg className="drawing__canvas" viewBox="0 0 1280 744" role="img" aria-label={toDescription(app)}>
-                <g className="drawing__scenery">
-                    {scenery.stars.map(({ opacity, points, size, tone }, index) => (
-                        <path key={index} className={tone === undefined ? "drawing__stars" : `drawing__stars drawing__stars--${tone}`} d={toStarPath(points)} opacity={opacity} strokeWidth={size} />
-                    ))}
-                    {scenery.circles.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}
-                    {scenery.lines.map((line, index) => <DrawingLine key={index} line={line} />)}
-                </g>
+                <g className="drawing__sky"><DrawingScenery scenery={sky} /></g>
+                <g className="drawing__scenery"><DrawingScenery scenery={scenery} /></g>
                 {modules.map((module, index) => (
                     <g key={module.name} className={`drawing__part drawing__part--${module.tone}`}>
                         {parts[index].lines.map((line, place) => <DrawingLine key={place} line={line} />)}
