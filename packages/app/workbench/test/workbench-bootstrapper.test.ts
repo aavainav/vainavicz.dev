@@ -5,9 +5,9 @@ import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
+import { createAtom } from "../src/drawings/atom";
 import { IDrawing } from "../src/drawings/drawing";
 import { createJupiter } from "../src/drawings/jupiter";
-import { drawings } from "../src/drawings/list";
 import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
@@ -39,17 +39,22 @@ describe("WorkbenchBootstrapper", () => {
         expect(document.querySelector("#workbench-header__brand")?.getAttribute("href")).toBe("/");
     });
 
-    it("registers every drawing listed with the picker", async () => {
+    it("registers each drawing once, under the id of what it loads", async () => {
         const registered = vi.spyOn(DrawingPickerService.prototype, "registerDrawing");
 
         await startSite("/");
 
-        expect(registered.mock.calls.map(([drawing]) => drawing)).toEqual(drawings);
+        const loaded = await Promise.all(registered.mock.calls.map(async ([{ id, load }]) => ({ id, name: (await load()).name })));
+        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "jupiter", name: createJupiter().name }]);
     });
 
     it("picks one drawing, and draws the shell before it has arrived", async () => {
         const { promise, resolve } = Promise.withResolvers<IDrawing>();
-        const loads = drawings.map(drawing => vi.spyOn(drawing, "load").mockReturnValue(promise));
+        const load = vi.fn(() => promise);
+        const registerDrawing = DrawingPickerService.prototype.registerDrawing;
+        vi.spyOn(DrawingPickerService.prototype, "registerDrawing").mockImplementation(function (this: DrawingPickerService, drawing) {
+            registerDrawing.call(this, { ...drawing, load });
+        });
 
         await startSite("/");
         expect(document.querySelector("#workbench-headline")).not.toBeNull();
@@ -57,7 +62,7 @@ describe("WorkbenchBootstrapper", () => {
 
         await act(async () => resolve(createJupiter()));
         await waitFor(() => document.querySelector("#workbench-drawing svg") !== null);
-        expect(loads.flatMap(load => load.mock.calls)).toHaveLength(1);
+        expect(load).toHaveBeenCalledTimes(1);
     });
 
     it("draws the shell before a module main.tsx lists has arrived, then configures the module once it lands", async () => {

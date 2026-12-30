@@ -5,7 +5,6 @@ import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
 import { Workbench } from "./components/workbench";
-import { drawings } from "./drawings/list";
 import { IApp } from "./models/app";
 import { IAppService, AppService } from "./services/app";
 import { IDrawingService, DrawingService } from "./services/drawing";
@@ -38,7 +37,9 @@ export class WorkbenchModule implements IModule {
 
     configure({ config, services }: IModuleConfigurator): void {
         const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
-        drawings.forEach(drawing => drawingPickerService.registerDrawing(drawing));
+        drawingPickerService.registerDrawing({ id: "atom", name: "Atom", theme: "Science", load: () => import("./drawings/atom").then(({ createAtom }) => createAtom()) });
+        drawingPickerService.registerDrawing({ id: "jupiter", name: "Jupiter", theme: "Planets", load: () => import("./drawings/jupiter").then(({ createJupiter }) => createJupiter()) });
+
         // the shell draws without waiting for the drawing, which shows once its chunk lands
         void drawingPickerService.pick();
 

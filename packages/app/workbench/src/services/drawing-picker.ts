@@ -2,7 +2,7 @@ import { createService, Singleton } from "@shrub/core";
 import { IObservableValue, ObservableValue } from "@common/event-emitter";
 
 import { IDrawing } from "../drawings/drawing";
-import { IListedDrawing } from "../drawings/list";
+import { IDrawingRegistration } from "../models/drawing";
 
 export const IDrawingPickerService = createService<IDrawingPickerService>("workbench-drawing-picker-service");
 
@@ -16,7 +16,7 @@ export interface IDrawingPickerService {
     /** Picks one of the drawings registered, at random, and loads it. Called once, as the site starts, so a page keeps one drawing until it is loaded again. */
     pick: () => Promise<void>;
     /** Adds a drawing to those the page can open with. */
-    registerDrawing: (drawing: IListedDrawing) => void;
+    registerDrawing: (drawing: IDrawingRegistration) => void;
 }
 
 /** Chooses one of a list at random, each as likely as the others. */
@@ -29,7 +29,7 @@ function chooseOne<T>(choices: ReadonlyArray<T>): T {
 export class DrawingPickerService implements IDrawingPickerService {
     private readonly failed = new ObservableValue<boolean>("drawing-failed", false);
     private readonly loaded = new ObservableValue<IDrawing | undefined>("drawing-loaded", undefined);
-    private registered: ReadonlyArray<IListedDrawing> = [];
+    private registered: ReadonlyArray<IDrawingRegistration> = [];
 
     get drawing(): IObservableValue<IDrawing | undefined> { return this.loaded; }
     get hasFailed(): IObservableValue<boolean> { return this.failed; }
@@ -44,12 +44,12 @@ export class DrawingPickerService implements IDrawingPickerService {
         }
     }
 
-    registerDrawing(drawing: IListedDrawing): void {
+    registerDrawing(drawing: IDrawingRegistration): void {
         this.registered = [...this.registered, drawing];
     }
 
     /** Chooses a theme first, then a drawing from it, so a theme with one drawing comes up as often as a theme with eight. */
-    private chooseDrawing(): IListedDrawing {
+    private chooseDrawing(): IDrawingRegistration {
         const chosen = chooseOne([...new Set(this.registered.map(({ theme }) => theme))]);
         return chooseOne(this.registered.filter(({ theme }) => theme === chosen));
     }

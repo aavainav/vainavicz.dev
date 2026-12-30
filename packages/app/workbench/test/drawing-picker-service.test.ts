@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { createJupiter } from "../src/drawings/jupiter";
-import { IListedDrawing } from "../src/drawings/list";
+import { IDrawingRegistration } from "../src/models/drawing";
 import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Makes a service with the drawings given registered. */
-function createPicker(...drawings: IListedDrawing[]): DrawingPickerService {
+function createPicker(...drawings: IDrawingRegistration[]): DrawingPickerService {
     const drawingPickerService = new DrawingPickerService();
     drawings.forEach(drawing => drawingPickerService.registerDrawing(drawing));
     return drawingPickerService;
 }
 
-/** Lists a drawing whose code arrives as Jupiter's does. */
-function listDrawing(id: string, theme: string): IListedDrawing {
+/** Makes the registration of a drawing whose code arrives as Jupiter's does. */
+function toRegistration(id: string, theme: string): IDrawingRegistration {
     return { id, name: id, theme, load: vi.fn(() => Promise.resolve(createJupiter())) };
 }
 
@@ -20,10 +20,10 @@ describe("DrawingPickerService", () => {
     it("picks a theme first, then a drawing from it, so a theme of one comes up as often as a theme of three", async () => {
         const random = vi.spyOn(Math, "random");
         const pick = async (theme: number, drawing: number): Promise<ReadonlyArray<string>> => {
-            const listed = [listDrawing("atom", "Science"), listDrawing("mars", "Planets"), listDrawing("jupiter", "Planets"), listDrawing("saturn", "Planets")];
+            const registrations = [toRegistration("atom", "Science"), toRegistration("mars", "Planets"), toRegistration("jupiter", "Planets"), toRegistration("saturn", "Planets")];
             random.mockReturnValueOnce(theme).mockReturnValueOnce(drawing);
-            await createPicker(...listed).pick();
-            return listed.filter(({ load }) => vi.mocked(load).mock.calls.length > 0).map(({ id }) => id);
+            await createPicker(...registrations).pick();
+            return registrations.filter(({ load }) => vi.mocked(load).mock.calls.length > 0).map(({ id }) => id);
         };
 
         expect([await pick(0, 0), await pick(0.49, 0.99)]).toEqual([["atom"], ["atom"]]);
