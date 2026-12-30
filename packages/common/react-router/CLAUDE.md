@@ -30,7 +30,7 @@ Module dependencies: none. Package dependencies: `@shrub/core`, `react-router` (
   every other module can `addRoute`/`addChildRoute` first, and only then call it; whatever registers after is
   silently too late. Nothing is registered as an index route here either, since react-router's default-path
   behaviour is a decision left to whichever module owns the root. On this site the workbench adds one route, the
-  shell at every address (`/*`), and builds the router at once (its `CLAUDE.md`).
+  shell, with every page under it, and builds the router at once (its `CLAUDE.md`).
 
 ## Tests
 

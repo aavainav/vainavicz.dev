@@ -1,0 +1,38 @@
+@use "../variables" as v;
+
+// an app's page, in place of the front page in the main area
+
+.app-page {
+    // from the top of the main area on a phone too, where it sets the front page at its bottom
+    flex: 1;
+    padding: 10px 32px 32px;
+}
+
+// as tall as a finger needs
+.app-page__back {
+    align-items: center;
+    color: var(--ui-muted);
+    display: inline-flex;
+    min-height: 44px;
+}
+
+.app-page__title {
+    font-family: v.$font-display;
+    font-size: min(14vw, 128px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.app-page__text {
+    color: var(--ui-muted);
+    margin: 24px 0 0;
+}
+
+@media (max-width: 760px) {
+    .app-page {
+        padding: 8px 18px 18px;
+    }
+}
