@@ -24,6 +24,8 @@ export interface ILabel extends IPoint {
 
 /** Defines the part of a drawing that stands for one module. */
 export interface IPart {
+    /** Its circles, in the order they are drawn, over the lines of every part; none for a drawing made only of lines. */
+    readonly circles?: ReadonlyArray<ICircle>;
     /** Where its name goes. */
     readonly label: ILabel;
     /** Its lines, in the order they are drawn. */
