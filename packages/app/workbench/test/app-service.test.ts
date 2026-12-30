@@ -11,7 +11,7 @@ function createAppService(modules: Readonly<Record<string, ReadonlyArray<string>
 }
 
 describe("AppService", () => {
-    it("holds every app registered, in the order they registered", () => {
+    it("holds every app registered", () => {
         const appService = createAppService();
 
         appService.registerApp({ id: "first", title: "First" });
@@ -59,14 +59,52 @@ describe("AppService", () => {
         expect(appService.apps.value[1].modules).toEqual([{ name: "first", tone: 1 }, { name: "module", tone: 0 }]);
     });
 
-    it("chooses the first app to register, and keeps to it as others do", () => {
-        const appService = createAppService();
+    it("chooses none before any app registers, then the first, and keeps to it as one listed later registers", () => {
+        const appService = createAppService({ first: [], second: [] });
         expect(appService.chosen.value).toBeUndefined();
 
         appService.registerApp({ id: "first", title: "First" });
         appService.registerApp({ id: "second", title: "Second" });
 
         expect(appService.chosen.value).toBe("first");
+    });
+
+    it("holds the apps in the order the loader first heard of them, whichever registers first", () => {
+        const appService = createAppService({ first: [], second: [] });
+
+        appService.registerApp({ id: "second", title: "Second" });
+        appService.registerApp({ id: "first", title: "First" });
+
+        expect(appService.apps.value.map(({ id }) => id)).toEqual(["first", "second"]);
+    });
+
+    it("puts an app the loader hasn't heard of after the others", () => {
+        const appService = createAppService({ first: [] });
+
+        appService.registerApp({ id: "unheard", title: "Unheard" });
+        appService.registerApp({ id: "first", title: "First" });
+
+        expect(appService.apps.value.map(({ id }) => id)).toEqual(["first", "unheard"]);
+    });
+
+    it("moves the choice to an app that belongs first when it registers late", () => {
+        const appService = createAppService({ first: [], second: [] });
+
+        appService.registerApp({ id: "second", title: "Second" });
+        expect(appService.chosen.value).toBe("second");
+
+        appService.registerApp({ id: "first", title: "First" });
+        expect(appService.chosen.value).toBe("first");
+    });
+
+    it("keeps to the app the visitor chose when one that belongs first registers late", () => {
+        const appService = createAppService({ first: [], second: [] });
+        appService.registerApp({ id: "second", title: "Second" });
+
+        appService.choose("second");
+        appService.registerApp({ id: "first", title: "First" });
+
+        expect(appService.chosen.value).toBe("second");
     });
 
     it("chooses another app, passing over an id no app has", () => {

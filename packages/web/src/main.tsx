@@ -13,5 +13,5 @@ const broken = {
     })
 };
 
-// an app joins the site by adding its bootstrapper here
+// an app joins the site by adding its bootstrapper here; the site shows the apps in this order, and opens with the first
 await WorkbenchBootstrapper.start({ bootstrappers: [VainaviczDevBootstrapper, DemoBootstrapper, broken] });
