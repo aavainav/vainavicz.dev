@@ -31,6 +31,13 @@ describe("WorkbenchBootstrapper", () => {
         expect([...document.querySelector("#workbench")!.children].map(element => element.id)).toEqual(["workbench-header", "workbench-main", "workbench-footer"]);
     });
 
+    it("links to the devtools in the header", async () => {
+        await startSite("/");
+
+        const links = [...document.querySelectorAll("#workbench-header #workbench-links a")];
+        expect(links.map(link => [link.textContent, link.getAttribute("href")])).toEqual([["Devtools", "/devtools"]]);
+    });
+
     it("draws the headline as the page's title", async () => {
         await startSite("/");
 

@@ -1,8 +1,8 @@
 # `@app/workbench`
 
-The shell of the site, which its modules load into: a header, with a link to Adam's GitHub, the main area, with the
-page the address opens, and a footer. The front page is the list of apps and the headline over a drawing of the app
-chosen, and each app has a page of its own. `WorkbenchModule` owns the router and
+The shell of the site, which its modules load into: a header, with links to the pages that aren't apps and to Adam's
+GitHub, the main area, with the page the address opens, and a footer. The front page is the list of apps and the
+headline over a drawing of the app chosen, and each app has a page of its own. `WorkbenchModule` owns the router and
 renders the app, and draws before any module has arrived.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
@@ -37,6 +37,9 @@ Its styles are `@common/ui`'s, not its own.
 - **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
   (`ScrollRestoration`, in the shell).
 - **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
+- **A page that isn't an app is linked from the header**, in `workbench-links`, on every page of the shell; the list of
+  apps on the front page is for apps alone. The devtools are the only one so far. On a phone the links have a row of
+  their own, under the site's name.
 - **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
   `WorkbenchModule`, as a route added after the router is created is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
@@ -122,7 +125,8 @@ Its styles are `@common/ui`'s, not its own.
 
 ## Element ids
 
-`workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
+`workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-links`,
+`workbench-links__devtools`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
 `workbench-headline`, `workbench-key`, `workbench-app`,
 `workbench-app__back`, `workbench-app__title`, `workbench-app__text`, `workbench-footer`, `workbench-status`. They are
@@ -131,9 +135,10 @@ for tests; styling is by the BEM classes `@common/ui` defines.
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
-`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
-shell at any address; every drawing registered, under the id of what it loads; one drawing picked, and the shell drawn
-before it has arrived; and the shell drawn before a listed module has arrived, which is then configured once it lands.
+`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the header's
+link to the devtools; the headline; the shell at any address; every drawing registered, under the id of what it loads;
+one drawing picked, and the shell drawn before it has arrived; and the shell drawn before a listed module has arrived,
+which is then configured once it lands.
 `devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
