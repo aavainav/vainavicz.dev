@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
-import { useNavigationType, useParams, Link } from "react-router";
+import { useParams, Link } from "react-router";
 import { IModuleEntry, IModuleStatusService, ModuleStatus } from "@common/module-loader";
 import { useObservableValue, useService } from "@common/react";
+import { IReactRouterService } from "@common/react-router";
 
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
@@ -35,8 +36,8 @@ function toWords(app: ISiteApp | undefined, status: ModuleStatus | undefined): I
 export const AppPage = (): React.JSX.Element => {
     const appService = useService<IAppService>(IAppService);
     const moduleStatusService = useService<IModuleStatusService>(IModuleStatusService);
+    const routerService = useService<IReactRouterService>(IReactRouterService);
     const { id } = useParams();
-    const navigationType = useNavigationType();
     const apps = useObservableValue<ReadonlyArray<ISiteApp>>(appService.apps);
     const entries = useObservableValue<ReadonlyArray<IModuleEntry>>(moduleStatusService.entries);
     const heading = useRef<HTMLHeadingElement>(null);
@@ -45,11 +46,11 @@ export const AppPage = (): React.JSX.Element => {
     useEffect(() => {
         // the link followed here is gone with its page, so the keyboard, and a screen reader, go on from the title; but
         // not when the site opens here, or the visitor comes back
-        if (navigationType === "PUSH") {
+        if (routerService.getNavigationType() === "PUSH") {
             // the shell scrolls the page to its top, which the focus would otherwise move to the title
             heading.current?.focus({ preventScroll: true });
         }
-    }, [id, navigationType]);
+    }, [id, routerService]);
 
     return (
         <article id="workbench-app" className="app-page">

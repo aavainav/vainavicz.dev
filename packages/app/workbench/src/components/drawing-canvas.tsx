@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useObservableValue, useService } from "@common/react";
 
 import { ISiteApp } from "../models/app";
-import { toAppPath } from "../models/app-path";
 import { ICircle, IDrawing, ILabel, ILine, IStars } from "../models/drawing";
 import { IAppService } from "../services/app";
 import { IDrawingService } from "../services/drawing";
@@ -109,7 +108,7 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
                 })}
             </g>
             <g className="drawing__app">
-                {app && <DrawingTitle id="workbench-drawing__app" at={name} title={app.title} text="Built on Shrub" to={toAppPath(app.id)} />}
+                {app && <DrawingTitle id="workbench-drawing__app" at={name} title={app.title} text="Built on Shrub" to={`/app/${app.id}`} />}
             </g>
         </svg>
     );

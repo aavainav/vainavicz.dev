@@ -32,10 +32,11 @@ Its styles are `@common/ui`'s, not its own.
   of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself, with nothing in it.
 - **An app's page is a placeholder**: its name, and a way back. Until the app registers, the page says that it is
   loading, or that it didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at
-  an address none has. A page opened by a link takes the focus to its title, as the link followed is gone with its page.
+  an address none has. A page opened by a link
+  (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link followed is gone with its page.
 - **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
   (`ScrollRestoration`, in the shell).
-- **The app's name in the drawing links to its page** (`toAppPath`), so there is no link when the drawing doesn't load.
+- **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
 - **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
   `WorkbenchModule`, as a route added after the router is created is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
