@@ -8,6 +8,8 @@ export interface IPoint {
 
 /** Defines a line in a drawing. */
 export interface ILine {
+    /** Whether the area inside it is filled with the site's background, which hides what is behind it, whether or not it is solid too. */
+    readonly isFilled?: boolean;
     /** Whether the area inside it is filled with its colour. */
     readonly isSolid?: boolean;
     /** How strongly it is drawn, from `0` to `1`. */
@@ -74,6 +76,8 @@ export interface ICore {
     readonly disc: ICircle;
     /** The circles around it, drawn before it. */
     readonly halo: ReadonlyArray<ICircle>;
+    /** What is drawn over the disc, under Shrub's label, in order; none for a drawing where Shrub is only a disc. */
+    readonly shapes?: ReadonlyArray<ICircle | ILine>;
 }
 
 /** Defines a drawing of an app. Only its parts depend on the app, so the rest is drawn once. */

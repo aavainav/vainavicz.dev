@@ -11,6 +11,7 @@ import { createAtom, createAtomParts } from "../src/drawings/atom";
 import { createElectricGlobe, createElectricGlobeParts } from "../src/drawings/electric-globe";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
 import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
+import { createWindows, createWindowsParts } from "../src/drawings/windows";
 import { IDrawing } from "../src/models/drawing";
 import { IDrawingService, DrawingService } from "../src/services/drawing";
 
@@ -102,6 +103,23 @@ describe("DrawingCanvas", () => {
 
         expect(groups.map(group => [...group.children].map(({ tagName }) => tagName))).toEqual(shapes.map(list => list.map(shape => "points" in shape ? "path" : "circle")));
         expect(groups.map(group => group.querySelectorAll(".drawing__line--solid").length)).toEqual([1, 1, 1]);
+    });
+
+    it("fills a line that hides what is behind it", () => {
+        const groups = [...mountDrawing(createAppService(3), createWindows()).querySelectorAll(".drawing__shapes")];
+        const shapes = createWindowsParts(3).map(part => part.shapes ?? []);
+
+        expect(groups.map(group => [...group.children].map(child => child.matches(".drawing__line--filled")))).toEqual(shapes.map(list => list.map(shape => "points" in shape && "width" in shape && shape.isFilled === true)));
+    });
+
+    it("draws what a drawing has over Shrub's disc, under its label", () => {
+        const drawing = createWindows();
+        const core = mountDrawing(createAppService(1), drawing).querySelector(".drawing__core")!;
+
+        expect(core.querySelectorAll(":scope > path, :scope > circle")).toHaveLength(1 + drawing.core.shapes!.length);
+        expect(core.children[1].getAttribute("class")).toBe("drawing__line drawing__line--filled");
+        expect(["opacity", "pathLength", "stroke-width"].map(name => core.children[1].getAttribute(name))).toEqual(["1", "1", "1.7"]);
+        expect([...core.children].findIndex(child => child.querySelector("text") !== null || child.tagName === "text")).toBe(1 + drawing.core.shapes!.length);
     });
 
     it("grows a name that leans only partway wholly to its side, and centres one that doesn't lean", () => {

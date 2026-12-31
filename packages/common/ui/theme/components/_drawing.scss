@@ -35,7 +35,8 @@
 }
 
 // hides what is behind it
-.drawing__circle--filled {
+.drawing__circle--filled,
+.drawing__line--filled {
     fill: var(--ui-background);
 }
 
