@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import React, { useEffect, useRef, useState } from "react";
+import { useNavigationType, useParams, Link } from "react-router";
 import { useObservableValue, useService } from "@common/react";
 
 import { IAppModule } from "../models/module";
@@ -14,6 +14,8 @@ import { ModulePage } from "./module-page";
 export default function Devtools(): React.JSX.Element {
     const moduleService = useService<IModuleService>(IModuleService);
     const modules = useObservableValue<ReadonlyArray<IAppModule>>(moduleService.modules);
+    const navigationType = useNavigationType();
+    const pane = useRef<HTMLElement>(null);
     const { name } = useParams();
     const [pointed, setPointed] = useState<string>();
     const failed = modules.filter(module => module.status === "failed").length;
@@ -23,6 +25,14 @@ export default function Devtools(): React.JSX.Element {
 
     // a row goes with its page, before the pointer or the focus can leave it
     useEffect(() => setPointed(undefined), [name]);
+
+    // a link followed here is gone with its page, so the keyboard, and a screen reader, go on from the new page's
+    // title; but not when the site opens here, or the visitor comes back
+    useEffect(() => {
+        if (navigationType === "PUSH") {
+            pane.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+        }
+    }, [name, navigationType]);
 
     return (
         <div id="devtools" className="devtools">
@@ -38,7 +48,7 @@ export default function Devtools(): React.JSX.Element {
                     <ModuleMap modules={modules} open={name} pointed={pointed} onPoint={setPointed} />
                 </nav>
                 {/* a pane of its own for each address, so a page opens at its top, however far down the last one was */}
-                <main key={name} id="devtools-side" className="devtools__side">
+                <main key={name} id="devtools-side" className="devtools__side" ref={pane}>
                     {name !== undefined && !opened && (
                         <p id="devtools-missing" className="devtools__missing">
                             There is no module named {name}. <Link id="devtools-missing__home" className="devtools__home" to="/devtools">See all the modules</Link>

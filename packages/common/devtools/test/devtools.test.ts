@@ -96,6 +96,24 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-side")?.scrollTop).toBe(0);
     });
 
+    it("moves the focus to the new page's title when a module opens from the list", () => {
+        openDevtools("/devtools");
+        const row = document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!;
+        row.focus();
+        expect(document.activeElement).toBe(row);
+
+        act(() => row.click());
+
+        expect(document.querySelector("#devtools-module h1")?.textContent).toBe("report");
+        expect(document.activeElement).toBe(document.querySelector("#devtools-module h1"));
+    });
+
+    it("leaves the focus alone when a module's page opens at its own address", () => {
+        openDevtools("/devtools/report");
+
+        expect(document.activeElement).toBe(document.body);
+    });
+
     it("lights a module's way while the pointer or the focus is on its star", () => {
         fakeResizeObserver({ height: 980, width: 840 });
         openDevtools("/devtools");

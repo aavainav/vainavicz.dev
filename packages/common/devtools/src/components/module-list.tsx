@@ -67,7 +67,7 @@ function toRoots(modules: ReadonlyArray<IAppModule>, shell: IAppModule): Readonl
 /** The main page: how many of the app's modules have loaded, and what went wrong with any that failed, then every one but the shell, each a link to its page, grouped by what they plug into, with the shell's roots last. */
 export const ModuleList = ({ modules, pointed, shell, onPoint }: IModuleListProps): React.JSX.Element => (
     <div id="devtools-list" className="devtools-module-list">
-        <h1 className="devtools-module-list__title">Modules for <em>{shell.name}</em></h1>
+        <h1 className="devtools-module-list__title" tabIndex={-1}>Modules for <em>{shell.name}</em></h1>
         <p id="devtools-list__summary" className="devtools-module-list__summary">{toSummary(modules)}</p>
         {toCauses(modules).map(module => module.error && <ErrorPanel key={module.name} error={module.error} module={module} modules={modules} onPoint={onPoint} />)}
         {/* hidden from a screen reader, which hears each row as one link */}

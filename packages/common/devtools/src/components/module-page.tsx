@@ -80,7 +80,7 @@ export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): Reac
         </div>
         <div className="devtools-module-page__heading">
             <span className="devtools-module-page__star" aria-hidden="true" />
-            <h1 className="devtools-module-page__name">{module.name}</h1>
+            <h1 className="devtools-module-page__name" tabIndex={-1}>{module.name}</h1>
         </div>
         <p id="devtools-module__summary" className="devtools-module-page__summary">{toSummary(modules, module)}</p>
         {module.error && <ErrorPanel error={module.error} isOpen module={module} modules={modules} onPoint={onPoint} />}
