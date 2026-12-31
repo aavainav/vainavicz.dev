@@ -1,7 +1,8 @@
+import { IBox } from "../models/box";
 import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "../models/drawing";
 
 import { toBell, toRadians, toRandom, toSteps } from "./numbers";
-import { toDot, toPointAround } from "./shapes";
+import { moveTo, toDot, toGap, toPointAround } from "./shapes";
 import { createSky } from "./sky";
 
 /** Defines a moon of a world. */
@@ -43,14 +44,6 @@ interface IPlace {
     readonly angle: number;
     /** The radius of its orbit. */
     readonly orbit: number;
-}
-
-/** Defines a box that something is drawn in. */
-interface IBox extends IPoint {
-    /** Half its height. */
-    readonly height: number;
-    /** Half its width. */
-    readonly width: number;
 }
 
 /** Defines a ring round a world. */
@@ -118,13 +111,6 @@ const nameWidth = 55;
 function turn({ x, y }: IPoint, degrees: number): IPoint {
     const angle = toRadians(degrees);
     return { x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle) };
-}
-
-/** Moves a shape drawn round 0 to be round a point. */
-function moveTo<T extends ICircle | ILine>(shape: T, { x, y }: IPoint): T {
-    return "points" in shape
-        ? { ...shape, points: shape.points.map(point => ({ x: x + point.x, y: y + point.y })) }
-        : { ...shape, x: x + shape.x, y: y + shape.y };
 }
 
 /** The points of part of an oval, from one angle to another. */
@@ -215,11 +201,6 @@ function placeLabel({ x, y }: IPoint, reach: number): ILabel {
     return { side: 0, x, y: y + (reach + 16) * (y > center.y - 20 ? 1 : -1) };
 }
 
-/** How far apart two boxes are, across or down, whichever is more; less than 0 if they overlap. */
-function toDistance(first: IBox, second: IBox): number {
-    return Math.max(Math.abs(first.x - second.x) - first.width - second.width, Math.abs(first.y - second.y) - first.height - second.height);
-}
-
 /** The boxes that a world and its name are in. */
 function toBoxes({ angle, orbit }: IPlace, reach: number): ReadonlyArray<IBox> {
     const middle = toPointAround(center, orbit, angle);
@@ -248,7 +229,7 @@ function placeWorlds(count: number): ReadonlyArray<IPlace> {
         const choices = toSteps(0, 355, 5).map(angle => {
             const place: IPlace = { angle, orbit };
             const boxes = toBoxes(place, toReach(kinds[index % kinds.length], size));
-            return { place, room: Math.min(...boxes.flatMap(box => taken.map(other => toDistance(box, other)))) };
+            return { place, room: Math.min(...boxes.flatMap(box => taken.map(other => toGap(box, other)))) };
         });
         return [...placed, choices.reduce((best, choice) => choice.room > best.room ? choice : best).place];
     }, []);

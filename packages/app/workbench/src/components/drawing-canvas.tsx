@@ -91,6 +91,7 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
             <g className="drawing__halo">{core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}</g>
             <g className="drawing__core">
                 <DrawingCircle circle={core.disc} />
+                {core.shapes?.map(toElement)}
                 <DrawingTitle id="workbench-drawing__core" at={core.disc} title="Shrub" text="The core" />
             </g>
             {/* after every part, so that a part's shapes are over the lines of them all */}

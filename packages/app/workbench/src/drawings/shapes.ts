@@ -1,4 +1,5 @@
-import { ICircle, IPoint } from "../models/drawing";
+import { IBox } from "../models/box";
+import { ICircle, ILine, IPoint } from "../models/drawing";
 
 import { toRadians } from "./numbers";
 
@@ -10,4 +11,16 @@ export function toPointAround({ x, y }: IPoint, radius: number, angle: number): 
 /** A solid dot: a circle whose line is thick enough to reach its middle, so it takes the colour of the line. */
 export function toDot({ x, y }: IPoint, radius: number, opacity: number): ICircle {
     return { isFilled: false, opacity, radius: radius / 2, width: radius, x, y };
+}
+
+/** Moves a shape drawn round 0 to be round a point, and scales it if asked to; its lines stay as thick. */
+export function moveTo<T extends ICircle | ILine>(shape: T, { x, y }: IPoint, scale: number = 1): T {
+    return "points" in shape
+        ? { ...shape, points: shape.points.map(point => ({ x: x + point.x * scale, y: y + point.y * scale })) }
+        : { ...shape, radius: shape.radius * scale, x: x + shape.x * scale, y: y + shape.y * scale };
+}
+
+/** How far apart two boxes are, across or down, whichever is more; less than 0 if they overlap. */
+export function toGap(first: IBox, second: IBox): number {
+    return Math.max(Math.abs(first.x - second.x) - first.width - second.width, Math.abs(first.y - second.y) - first.height - second.height);
 }
