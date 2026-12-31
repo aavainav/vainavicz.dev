@@ -8,7 +8,7 @@ export interface IPoint {
 
 /** Defines a line in a drawing. */
 export interface ILine {
-    /** Whether the area inside it is filled with the site's background, which hides what is behind it. */
+    /** Whether the area inside it is filled with the site's background, which hides what is behind it, whether or not it is solid too. */
     readonly isFilled?: boolean;
     /** Whether the area inside it is filled with its colour. */
     readonly isSolid?: boolean;

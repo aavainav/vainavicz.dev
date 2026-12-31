@@ -54,6 +54,20 @@ function isBehind({ points: [from, to] }: ILine, box: IBox): boolean {
         .some(share => isOverlapping(box, { height: 0, width: 0, x: from.x + share * (to.x - from.x), y: from.y + share * (to.y - from.y) }));
 }
 
+/** A part's symbol, which comes after its beads and its window: an outline, the title bar, three buttons and two lines. */
+function findSymbol(part: IPart): ReadonlyArray<ICircle | ILine> {
+    return (part.shapes ?? []).slice(findBeads(part).length + 7).flatMap(shape => "size" in shape ? [] : [shape]);
+}
+
+/** The left, right, top and bottom of a part's symbol, from the middle of its window. */
+function toExtent(part: IPart): ReadonlyArray<number> {
+    const points = findSymbol(part).flatMap(shape => "radius" in shape ? [{ x: shape.x - shape.radius, y: shape.y - shape.radius }, { x: shape.x + shape.radius, y: shape.y + shape.radius }] : shape.points);
+    const { x, y } = toBox(findOutline(part));
+    const across = points.map(point => point.x - x);
+    const down = points.map(point => point.y - y);
+    return [Math.min(...across), Math.max(...across), Math.min(...down), Math.max(...down)].map(edge => Number(edge.toFixed(1)));
+}
+
 /** What is inside a part's window, as if the window were in the middle of nowhere and as large as any other. */
 function toSymbol(part: IPart): ReadonlyArray<string> {
     const { shapes = [] } = part;
@@ -133,12 +147,39 @@ describe("createWindowsParts", () => {
         expect(symbols.slice(6)).toEqual(symbols.slice(0, 6));
     });
 
+    it("draws each symbol with all its marks, as large as the handoff's and a little under the middle of its window", () => {
+        const six = createWindowsParts(6);
+
+        expect(six.map(part => findSymbol(part).length)).toEqual([9, 12, 9, 15, 14, 10]);
+        expect(six.map(toExtent)).toEqual([
+            [-42.3, 42.3, -7.9, 17.9],
+            [-42.3, 42.3, -8.8, 18.8],
+            [-35.5, 23.9, -7.5, 19.3],
+            [-39.9, 39.9, -15.6, 25.6],
+            [-36.8, 36.8, -7, 17],
+            [-38.6, 18.4, -6, 16]
+        ]);
+        expect([1, 2, 4].map(count => toExtent(createWindowsParts(count)[0]))).toEqual([[-52.9, 52.9, -11.1, 21.1], [-61.4, 61.4, -13.7, 23.7], [-52.9, 52.9, -11.1, 21.1]]);
+        // the list's lines, each shorter than the one before
+        const lines = findSymbol(six[2]).flatMap(shape => "points" in shape && shape.width === 2.6 ? [toBox(shape).width / 0.46] : []);
+        expect(lines.map(Math.round)).toEqual([52, 35, 19]);
+    });
+
+    it("draws each window's title bar under its top, with three buttons in it", () => {
+        for (const part of createWindowsParts(6)) {
+            const { height, width, x, y } = toBox(findOutline(part));
+            const [bar, ...buttons] = (part.shapes ?? []).slice(findBeads(part).length + 1, findBeads(part).length + 5);
+
+            expect(toBox(bar as ILine)).toEqual({ height: 0, width, x, y: y - height + 17 });
+            expect(buttons.map(button => button as ICircle).map(button => [button.x - x + width, button.y - y + height, button.radius])).toEqual([[11, 8.5, 2], [19, 8.5, 2], [27, 8.5, 2]]);
+        }
+    });
+
     it("keeps each symbol inside its window, under the title bar", () => {
         for (const part of counts.flatMap(createWindowsParts)) {
             const { shapes = [] } = part;
             const { height, width, x, y } = toBox(findOutline(part));
-            // the beads, then the window: its outline, the bar, three buttons and two lines
-            const symbol = shapes.slice(findBeads(part).length + 7).flatMap(shape => "radius" in shape ? [shape] : shape.points);
+            const symbol = findSymbol(part).flatMap(shape => "radius" in shape ? [shape] : shape.points);
             const [bar] = shapes.slice(findBeads(part).length + 1);
 
             expect(symbol.length).toBeGreaterThan(0);
@@ -189,11 +230,7 @@ describe("createWindows", () => {
     });
 
     it("has a disc for Shrub's label that doesn't show, inside its window", () => {
-        const { radius, width, x, y } = core.disc;
-
-        expect(width).toBe(0);
-        expect(x).toBe(640);
-        expect([y - radius, y + radius].filter(edge => Math.abs(edge - 280) > 52)).toEqual([]);
+        expect(core.disc).toEqual({ isFilled: true, opacity: 1, radius: 44, width: 0, x: 640, y: 288 });
     });
 
     it("draws the parts for the number of modules it is given, over a sky of stars", () => {

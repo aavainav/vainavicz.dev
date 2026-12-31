@@ -44,7 +44,7 @@ const places: ReadonlyArray<ReadonlyArray<IPoint>> = [
     [{ x: -150, y: -178 }, { x: 150, y: -178 }, { x: 262, y: 40 }, { x: 0, y: 182 }, { x: -262, y: 40 }],
     [{ x: -134, y: -184 }, { x: 134, y: -184 }, { x: 270, y: 0 }, { x: 134, y: 184 }, { x: -134, y: 184 }, { x: -270, y: 0 }]
 ];
-/** The size of the windows when there are three or four of them, and of all others but two; Shrub's is always the small one. */
+/** The size of the windows when there are one, three or four of them, and when there are five or six, which is also the size of Shrub's. */
 const large: ISize = { height: 61, scale: 1, symbol: 1.15, width: 86 };
 const small: ISize = { height: 52, scale: 1, symbol: 0.92, width: 73 };
 /** How large the windows are, for one to six of them. */

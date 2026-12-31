@@ -117,6 +117,7 @@ describe("DrawingCanvas", () => {
 
         expect(core.querySelectorAll(":scope > path, :scope > circle")).toHaveLength(1 + drawing.core.shapes!.length);
         expect(core.children[1].getAttribute("class")).toBe("drawing__line drawing__line--filled");
+        expect(["opacity", "pathLength", "stroke-width"].map(name => core.children[1].getAttribute(name))).toEqual(["1", "1", "1.7"]);
         expect([...core.children].findIndex(child => child.querySelector("text") !== null || child.tagName === "text")).toBe(1 + drawing.core.shapes!.length);
     });
 
