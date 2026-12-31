@@ -90,8 +90,12 @@ Its styles are `@common/ui`'s, not its own.
   modules it is the handoff's drawing, but for a few details, such as the sharp corners of the first symbol's brackets.
   Past six, the windows shrink and go on two ovals by turns, evenly round Shrub, so that no wire goes behind another
   window, turned to whichever of eight positions leaves the most room. Shrub's window is the core's `shapes`, over a
-  disc that doesn't show and only holds its label. `shapes.ts` has what drawings share: dots, points round a circle,
-  moving a shape, and the gap between two boxes.
+  disc that doesn't show and only holds its label. `chord.ts` is a chord held on one string: `createChord()`. Shrub is
+  in the middle of the string, and each module is a wave along it, with half a wave more than the one before, quieter
+  echoes inside it, and a dot on one of its crests. Up to six modules it is the handoff's drawing. Past six, each new
+  wave has one echo fewer until there are none, the dots are spread evenly along both sides of the string, at the edge
+  of the waves, and the names grow away from the middle. `shapes.ts` has what drawings share: dots, points round a
+  circle, moving a shape, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
@@ -161,16 +165,20 @@ window and a wire for each module, from none to twenty, and the same ones each t
 handoff's windows up to six modules; the beads on each wire, where they show; the six symbols in turn, each as large as
 the handoff's and inside its window; the title bars; two rings past six; room for every window and name, and no wire
 behind another window, up to twenty-two modules; and Shrub's window, its label and the app's name in their places.
-`moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing,
-none on the page's words, and those drawn alike in one group. `drawing-picker-service.test.ts`: a theme picked before a
-drawing, and only the one picked loaded; the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`:
-a part for each module, in its colour and with all its lines, a part's shapes over them all, and its stars as dots, in
-order, and a name for each, growing away from the drawing; the lines that hide what is behind them; what is over Shrub's
-disc; Shrub, the app's name, linked to its page, and the label that says what is drawn; an app that needs no modules; no
-app, then the first to register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery,
-and builds up only its parts; the drawing building up from the sky alone; an app that registers without being chosen;
-and the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in
-order; twenty in the time of six; another app's parts, started partway through; reduced motion; and no frame once it is
-finished or stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and
-no app, then the first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the
-drawing doesn't load.
+`chord.test.ts`: a wave and a dot for each module, from none to twenty, and the same ones each time; the names of the
+handoff's chord up to six modules; every wave inside one edge, each of a higher pitch; its wash and its echoes, fewer
+past six; each dot on its wave; the dots spread evenly past six; room for every name up to twenty-four modules; and
+Shrub, the string and the app's name in their places, with few stars behind the waves. `moon.test.ts`: a moon's disc,
+craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and
+those drawn alike in one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one
+picked loaded; the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module,
+in its colour and with all its lines, a part's shapes over them all, and its stars as dots, in order, and a name for
+each, growing away from the drawing; the lines that hide what is behind them; what is over Shrub's disc; Shrub, the
+app's name, linked to its page, and the label that says what is drawn; an app that needs no modules; no app, then the
+first to register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up
+only its parts; the drawing building up from the sky alone; an app that registers without being chosen; and the drawing
+taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in
+the time of six; another app's parts, started partway through; reduced motion; and no frame once it is finished or
+stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then
+the first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't
+load.
