@@ -60,7 +60,7 @@ function toStringPoint(along: number, height: number): IPoint {
     return { x: center.x + reach * (2 * along - 1), y: center.y - height };
 }
 
-/** The points of a wave, which is at its highest where its dot goes. The first has half a wave on the string, and each has half a wave more than the one before. */
+/** The points of a wave, which reaches as far as the swell lets it where its dot goes. The first has half a wave on the string, and each has half a wave more than the one before. */
 function toWave(index: number, { along, side }: IPeak, height: number): ReadonlyArray<IPoint> {
     const turns = Math.PI * (index + 1);
     return steps.map(step => toStringPoint(step, side * height * toSwell(step) * Math.cos(turns * (step - along))));
@@ -68,11 +68,12 @@ function toWave(index: number, { along, side }: IPeak, height: number): Readonly
 
 /** Where a wave's dot goes. */
 function toPeakPoint(index: number, peak: IPeak, count: number): IPoint {
+    // at the edge of the waves, which spaces the dots evenly
     if (count > places.length) {
         return toStringPoint(peak.along, peak.side * main.height * toSwell(peak.along));
     }
 
-    // the swell moves a low wave's highest point a little towards the middle of the string
+    // at the top of the crest, which the swell moves a little towards the middle of the string
     const { x } = toStringPoint(peak.along, 0);
     return toWave(index, peak, main.height)
         .filter(point => Math.abs(point.x - x) < 26)
@@ -96,7 +97,7 @@ function toNamePoint({ along, side }: IPeak): IPoint {
     return { x: x - slope * out, y };
 }
 
-/** Places the name of a wave. Past six, the names grow away from the middle, each at least a line further from the string than the ones nearer the ends. */
+/** Places the name of a wave. Past six, the names grow away from the middle, each far enough from the string to clear the ones nearer its ends. */
 function placeLabel(index: number, peaks: ReadonlyArray<IPeak>): ILabel {
     const peak = peaks[index];
     if (peaks.length <= places.length) {
@@ -108,7 +109,7 @@ function placeLabel(index: number, peaks: ReadonlyArray<IPeak>): ILabel {
     const fromEnd = Math.min(peak.along, 1 - peak.along);
     const before = peaks.filter(({ along, side }) => side === peak.side && along < fromEnd - 0.001);
     const toDistance = (other: IPeak): number => Math.abs(toNamePoint(other).y - center.y);
-    const distance = Math.max(toDistance(peak), ...before.map((other, place) => toDistance(other) + nameHeight * (before.length - place)));
+    const distance = Math.max(toDistance(peak), ...before.map(other => toDistance(other) + nameHeight));
     return { side: Math.sign(peak.along - 0.5) / 2, x: toNamePoint(peak).x, y: center.y - peak.side * distance };
 }
 
@@ -122,7 +123,7 @@ function createDot(point: IPoint): ReadonlyArray<ICircle> {
     return [{ ...point, isFilled: true, opacity: 1, radius: 12, width: 0 }, toDot(point, 6.5, 1)];
 }
 
-/** Draws a wave for each module on one string, each of a higher pitch than the one before, with a faint wash of its colour and quieter echoes inside it, and a dot where it is highest. */
+/** Draws a wave for each module on one string, each of a higher pitch than the one before, with a faint wash of its colour and quieter echoes inside it, and a dot on one of its crests. */
 export function createChordParts(count: number): ReadonlyArray<IPart> {
     const peaks = toPeaks(count);
     return peaks.map((peak, index) => {

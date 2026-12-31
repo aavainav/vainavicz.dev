@@ -195,4 +195,12 @@ describe("createChord", () => {
         expect(createParts(3)).toEqual(createChordParts(3));
         expect(sky.stars.length).toBeGreaterThan(0);
     });
+
+    it("leaves few stars behind the waves", () => {
+        const stars = sky.stars.flatMap(({ points }) => points);
+        const behind = stars.filter(({ x, y }) => Math.hypot((x - center.x) / 330, (y - center.y) / 232) < 0.9);
+
+        expect(behind.length).toBeGreaterThan(0);
+        expect(behind.length).toBeLessThan(stars.length * 0.06);
+    });
 });
