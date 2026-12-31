@@ -1,9 +1,9 @@
 import { ICore, IDrawing, ILine, IPart } from "../models/drawing";
-import { IPlace, IPlanet, Bend, LineStyle } from "../models/planet";
+import { IPlace, IPlanet, IRipple, Bend, LineStyle } from "../models/planet";
 
 import { createMoon } from "./moon";
 import { toRadians, toSteps } from "./numbers";
-import { outlineBands, placeLabels, shareBelts, toEvenEdges, toPlanetLines, toRing } from "./planet";
+import { outlineBands, placeLabels, shareBelts, toEvenEdges, toLatitude, toPlanetLines, toRing, toRipple } from "./planet";
 import { createSky } from "./sky";
 
 /** Defines a line of cloud. */
@@ -14,16 +14,6 @@ interface ICloud {
     readonly places: ReadonlyArray<IPlace>;
     /** How it is drawn. */
     readonly style: LineStyle;
-}
-
-/** Defines the ripple of a line of cloud. */
-interface IRipple {
-    /** How far it rises and falls, in radians. */
-    readonly height: number;
-    /** How far along it starts, in radians. */
-    readonly shift: number;
-    /** How many times it rises and falls in a turn of the planet. */
-    readonly waves: number;
 }
 
 const planet: IPlanet = { center: { x: 640, y: 286 }, radius: 200, tilt: toRadians(9) };
@@ -67,11 +57,6 @@ const moons = [
     { craters: [], radius: 7, x: 352, y: 314 }
 ];
 
-/** The latitude part of the way down a band: `0` is its top edge and `1` its bottom one. */
-function toLatitude(edges: ReadonlyArray<number>, band: number, share: number): number {
-    return edges[band] + (edges[band + 1] - edges[band]) * share;
-}
-
 /** The band a latitude is in. */
 function findBand(edges: ReadonlyArray<number>, latitude: number): number {
     return edges.slice(1).findIndex(bottom => latitude >= bottom);
@@ -85,13 +70,8 @@ function bendRoundStorm(latitude: number, longitude: number): number {
 }
 
 /** A line of cloud round the planet. */
-function createCloud(latitude: number, { height, shift, waves }: IRipple, style: LineStyle, bend: Bend = () => 0): ICloud {
-    const places = toSteps(-115, 115, 3).map(toRadians).map(longitude => ({
-        latitude: latitude + height * Math.sin(waves * longitude + shift) + bend(latitude, longitude),
-        longitude
-    }));
-
-    return { latitude, places, style };
+function createCloud(latitude: number, ripple: IRipple, style: LineStyle, bend?: Bend): ICloud {
+    return { latitude, places: toRipple(latitude, ripple, bend), style };
 }
 
 /** The clouds of Jupiter's own six belts. */

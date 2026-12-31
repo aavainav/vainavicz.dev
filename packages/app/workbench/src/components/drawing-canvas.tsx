@@ -90,7 +90,10 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
                         {parts[index].lines.map((line, place) => <DrawingLine key={place} line={line} />)}
                     </g>
                 ))}
-                <g className="drawing__halo">{core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}</g>
+                <g className="drawing__halo">
+                    {core.front?.map((line, index) => <DrawingLine key={index} line={line} />)}
+                    {core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}
+                </g>
                 <g className="drawing__core">
                     <DrawingCircle circle={core.disc} />
                     {core.shapes?.map(toElement)}

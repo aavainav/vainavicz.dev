@@ -10,6 +10,7 @@ import { DrawingCanvas } from "../src/components/drawing-canvas";
 import { createAtom, createAtomParts } from "../src/drawings/atom";
 import { createElectricGlobe, createElectricGlobeParts } from "../src/drawings/electric-globe";
 import { createJupiter, createJupiterParts } from "../src/drawings/jupiter";
+import { createSaturn } from "../src/drawings/saturn";
 import { createSolarSystem, createSolarSystemParts } from "../src/drawings/solar-system";
 import { createWindows, createWindowsParts } from "../src/drawings/windows";
 import { IDrawing } from "../src/models/drawing";
@@ -213,6 +214,18 @@ describe("DrawingCanvas", () => {
 
         expect(countStarted(container)).toBe(3);
         expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("draws what is in front of the parts, under Shrub", () => {
+        const drawing = createSaturn();
+        const container = mountDrawing(createAppService(3), drawing);
+        const halo = container.querySelector(".drawing__halo")!;
+        const parts = [...container.querySelectorAll(".drawing__part")];
+
+        // the lines, then the halo's circles
+        expect([...halo.children].map(({ tagName }) => tagName)).toEqual([...drawing.core.front!.map(() => "path"), ...drawing.core.halo.map(() => "circle")]);
+        expect(halo.children[0].getAttribute("class")).toBe("drawing__line drawing__line--filled");
+        expect(parts[2].compareDocumentPosition(halo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it("stops building up once it is taken down", () => {
