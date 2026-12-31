@@ -3,9 +3,40 @@ import { fakeMediaQueryList } from "@common/testing";
 
 import { DrawingService } from "../src/services/drawing";
 
+/** Defines a fake of the browser's ResizeObserver. */
+interface IResizeWatch {
+    /** Everything watched. */
+    readonly watched: ReadonlySet<Element>;
+
+    /** Reports a change of size. */
+    report: () => void;
+}
+
 /** Makes as many elements as asked for, each to be one of a drawing's. */
 function createElements(count: number): SVGElement[] {
     return Array.from({ length: count }, () => document.createElementNS("http://www.w3.org/2000/svg", "g"));
+}
+
+/** Places an element on the page, as jsdom lays nothing out. */
+function place(element: Element, left: number, top: number, width: number, height: number): void {
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(left, top, width, height));
+}
+
+/** How far each name is moved. */
+function toShifts(names: SVGElement[]): string[] {
+    return names.map(({ style }) => style.getPropertyValue("--drawing-shift"));
+}
+
+/** Puts a fake in place of the browser's ResizeObserver. */
+function fakeResizeObserver(): IResizeWatch {
+    const watched = new Set<Element>();
+    let report = (): void => undefined;
+    vi.stubGlobal("ResizeObserver", class {
+        constructor(callback: () => void) { report = callback; }
+        disconnect(): void { watched.clear(); }
+        observe(element: Element): void { watched.add(element); }
+    });
+    return { report: () => report(), watched };
 }
 
 /** How strongly an element is shown, from `0` to `1`. */
@@ -161,5 +192,50 @@ describe("DrawingService", () => {
         stopParts();
 
         expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("moves a name that would run under the list of apps to the left of it, and no other", () => {
+        const { report } = fakeResizeObserver();
+        const [list, under, beside, above, below] = createElements(5);
+        place(list, 1000, 100, 200, 200);
+        place(under, 900, 150, 130, 16);
+        place(beside, 800, 150, 130, 16);
+        place(above, 900, 50, 130, 16);
+        place(below, 900, 400, 130, 16);
+
+        new DrawingService().keepClear([under, beside, above, below], list);
+        report();
+
+        // it ends 12 pixels short of the list
+        expect(toShifts([under, beside, above, below])).toEqual(["-42px", "", "", ""]);
+    });
+
+    it("works the names out again as something changes size, until it is stopped", () => {
+        const { report, watched } = fakeResizeObserver();
+        const [list, name] = createElements(2);
+        place(list, 1000, 100, 200, 200);
+        place(name, 900, 150, 130, 16);
+        const stop = new DrawingService().keepClear([name], list);
+        report();
+        expect([...watched]).toEqual([document.body, list, name]);
+
+        place(list, 1200, 100, 200, 200);
+        report();
+        expect(toShifts([name])).toEqual([""]);
+
+        stop();
+        expect(watched.size).toBe(0);
+    });
+
+    it("leaves the names where they are when the list is a row across the page", () => {
+        const { report } = fakeResizeObserver();
+        const [list, name] = createElements(2);
+        place(list, 32, 60, 936, 200);
+        place(name, 600, 200, 130, 16);
+
+        new DrawingService().keepClear([name], list);
+        report();
+
+        expect(toShifts([name])).toEqual([""]);
     });
 });

@@ -68,7 +68,7 @@ Its styles are `@common/ui`'s, not its own.
   shapes and stars over them, and where its name goes: only the parts depend on the app, so the rest is made once.
   `sky.ts` draws the stars behind every drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the
   sums they share. `planet.ts` is for any planet: it cuts one into bands, draws lines on the side of it that faces us,
-  places the names, and shares six belts out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to
+  has the ripple of a line of cloud, places the names, and shares six belts out among one to six modules. `jupiter.ts` is Jupiter: `createJupiter()`. Up to
   six modules it is the handoff's drawing; past six, each has a band as high as the others, and the storm and the ovals
   stay where they are, in the band their middle is in. `atom.ts` is the atom: `createAtom()`. Each module has an orbit,
   with an electron at one end. Up to six modules it is the handoff's drawing; past six, the orbits are turned evenly.
@@ -94,12 +94,17 @@ Its styles are `@common/ui`'s, not its own.
   in the middle of the string, and each module is a wave along it, with half a wave more than the one before, quieter
   echoes inside it, and a dot on one of its crests. Up to six modules it is the handoff's drawing. Past six, each new
   wave has one echo fewer until there are none, the dots are spread evenly along both sides of the string, at the edge
-  of the waves, and the names grow away from the middle. `shapes.ts` has what drawings share: dots, points round a
-  circle, moving a shape, and the gap between two boxes.
+  of the waves, and the names grow away from the middle. `saturn.ts` is Saturn, tipped over: `createSaturn()`. Up to
+  six modules it is the handoff's drawing. Past six, each has a band as high as the others, but that the one the rings
+  pass over is higher by what they hide, so that no band is wholly behind them; the names are evenly spaced down both
+  sides, just outside the planet and its rings. The rings in front are the core's `front`, over an area that hides the
+  planet, and those behind are scenery. `shapes.ts` has what drawings share: dots, points round a circle, moving a
+  shape, turning a point about another, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
-  any shapes the drawing has over it, then its label. A filled circle or line hides what is behind it. A name that leans
+  any shapes the drawing has over it, then its label. What the drawing has in front of its parts goes under Shrub, with
+  its halo. A filled circle or line hides what is behind it. A name that leans
   only partway to a side goes wholly to it. The drawing stays, and only the parts are made again for another app. With
   no modules it shows Shrub and the app's name; with no app, only Shrub. All but the app's name, which is a link, is one
   image to a screen reader, whose label names the app and its modules. It hands its elements to `DrawingService` before
@@ -118,6 +123,11 @@ Its styles are `@common/ui`'s, not its own.
   nearly there. Each answers a function that stops it. Past six modules they start closer together, so any number takes
   as long as six. A finished element keeps no style, and no frame is asked for. With reduced motion it is finished at
   once.
+- **A name that would run under the list of apps is moved left of it**, by `DrawingService.keepClear`, which
+  `DrawingCanvas` gives its names and the list, whose ref `FrontPage` holds. It sets `--drawing-shift`, which
+  `@common/ui`'s styles move the name by, and works it out again as the page, the list or a name changes size, as a name
+  does when its font arrives. Where the list is a row across the page, with no room beside it, the names stay where they
+  are.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -168,17 +178,22 @@ behind another window, up to twenty-two modules; and Shrub's window, its label a
 `chord.test.ts`: a wave and a dot for each module, from none to twenty, and the same ones each time; the names of the
 handoff's chord up to six modules; every wave inside one edge, each of a higher pitch; its wash and its echoes, fewer
 past six; each dot on its wave; the dots spread evenly past six; room for every name up to twenty-four modules; and
-Shrub, the string and the app's name in their places, with few stars behind the waves. `moon.test.ts`: a moon's disc,
+Shrub, the string and the app's name in their places, with few stars behind the waves. `saturn.test.ts`: a part for each
+module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
+to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
+Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
+rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc,
 craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and
 those drawn alike in one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one
 picked loaded; the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module,
 in its colour and with all its lines, a part's shapes over them all, and its stars as dots, in order, and a name for
-each, growing away from the drawing; the lines that hide what is behind them; what is over Shrub's disc; Shrub, the
+each, growing away from the drawing; the lines that hide what is behind them; what is over Shrub's disc, and in front of the parts; Shrub, the
 app's name, linked to its page, and the label that says what is drawn; an app that needs no modules; no app, then the
 first to register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up
-only its parts; the drawing building up from the sky alone; an app that registers without being chosen; and the drawing
-taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in
-the time of six; another app's parts, started partway through; reduced motion; and no frame once it is finished or
-stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then
+only its parts; the drawing building up from the sky alone; an app that registers without being chosen; the names of
+the app chosen kept clear of the list; and the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in
+the time of six; another app's parts, started partway through; reduced motion; no frame once it is finished or
+stopped; and a name moved clear of the list of apps, worked out again as a size changes, and left alone where the list
+is a row across the page. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then
 the first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't
 load.

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useObservableValue, useService } from "@common/react";
 
 import { ISiteApp } from "../models/app";
@@ -14,6 +14,8 @@ import { DrawingTitle } from "./drawing-title";
 
 /** Defines the props of the canvas a drawing is drawn on. */
 export interface IDrawingCanvasProps {
+    /** The list of apps, which lies over the drawing: the modules' names keep clear of it. */
+    readonly appList: React.RefObject<Element | null>;
     /** The drawing. */
     readonly drawing: IDrawing;
 }
@@ -47,7 +49,7 @@ function toDescription(app: ISiteApp | undefined): string {
 }
 
 /** A drawing of the app chosen: Shrub at its core, and a part around it for every module the app needs, in the module's colour and with its name. The app's name links to its page. It builds up as it first shows, and the parts do again for another app. */
-export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky } }: IDrawingCanvasProps): React.JSX.Element => {
+export const DrawingCanvas = ({ appList, drawing: { core, createParts, name, scenery, sky } }: IDrawingCanvasProps): React.JSX.Element => {
     const appService = useService<IAppService>(IAppService);
     const drawingService = useService<IDrawingService>(IDrawingService);
     const apps = useObservableValue<ReadonlyArray<ISiteApp>>(appService.apps);
@@ -79,6 +81,16 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
         return drawingService.drawParts([...partElements], [...markElements]);
     }, [app?.id, drawingService]);
 
+    // not a layout effect, as the list comes after the drawing, so its ref may not be set until those have run
+    useEffect(() => {
+        if (!canvas.current || !appList.current) {
+            return;
+        }
+
+        const nameElements = canvas.current.querySelectorAll<SVGElement>(".drawing__name");
+        return drawingService.keepClear([...nameElements], appList.current);
+    }, [app?.id, appList, drawingService]);
+
     return (
         <svg ref={canvas} className="drawing__canvas" viewBox="0 0 1280 744">
             {/* one image to a screen reader, all but the app's name, which is a link */}
@@ -90,7 +102,10 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
                         {parts[index].lines.map((line, place) => <DrawingLine key={place} line={line} />)}
                     </g>
                 ))}
-                <g className="drawing__halo">{core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}</g>
+                <g className="drawing__halo">
+                    {core.front?.map((line, index) => <DrawingLine key={index} line={line} />)}
+                    {core.halo.map((circle, index) => <DrawingCircle key={index} circle={circle} />)}
+                </g>
                 <g className="drawing__core">
                     <DrawingCircle circle={core.disc} />
                     {core.shapes?.map(toElement)}

@@ -8,6 +8,8 @@ export interface IDrawingService {
     drawParts: (parts: ReadonlyArray<SVGElement>, marks: ReadonlyArray<SVGElement>) => () => void;
     /** Fades Shrub in, then what is around it, until they are finished or the function it answers is called. */
     drawShrub: (shrub: ReadonlyArray<SVGElement>, surroundings: ReadonlyArray<SVGElement>) => () => void;
+    /** Moves a name left when it would run under the list of apps, and works it out again as the page, the list or a name changes size, until the function it answers is called. */
+    keepClear: (names: ReadonlyArray<SVGElement>, list: Element) => () => void;
 }
 
 /** The most time a frame draws, in seconds, so the drawing goes on from where it was after a pause, as in a hidden tab. */
@@ -26,6 +28,10 @@ const shrubStart = 0.3;
 const shrubDuration = 1.3;
 /** When the first part starts, in seconds from when Shrub's drawing began: a little before Shrub is finished. */
 const partsStart = 1.2;
+/** How far a name is kept from the list of apps, in pixels. */
+const clearance = 12;
+/** The custom property holding how far a name is moved, which the stylesheet moves it by. */
+const shiftProperty = "--drawing-shift";
 
 /** How far through something is, from `0` to `1`. */
 function toProgress(seconds: number, start: number, duration: number): number {
@@ -72,6 +78,23 @@ function animate(end: number, paint: (seconds: number) => void): () => void {
     return () => cancelAnimationFrame(frame);
 }
 
+/** Moves each name that would run under the list to the left of it. Where the list has no room beside it, as on a tablet, where it is a row across the page, the names stay where they are. */
+function moveClear(names: ReadonlyArray<SVGElement>, list: Element): void {
+    names.forEach(({ style }) => style.removeProperty(shiftProperty));
+
+    const { bottom, left, right, top } = list.getBoundingClientRect();
+    const edge = left - clearance;
+    // all of them are measured before any is moved, so the browser lays the page out once
+    const boxes = names.map(name => name.getBoundingClientRect());
+
+    boxes.forEach((box, index) => {
+        const isUnder = box.right > edge && box.left < right && box.bottom > top && box.top < bottom;
+        if (isUnder && box.width <= edge) {
+            names[index].style.setProperty(shiftProperty, `${edge - box.right}px`);
+        }
+    });
+}
+
 /** Builds the drawing up by changing its elements' styles directly, so React draws nothing again while it moves. */
 @Singleton
 export class DrawingService implements IDrawingService {
@@ -100,5 +123,12 @@ export class DrawingService implements IDrawingService {
             // what is around Shrub appears in the last third of the time
             surroundings.forEach(element => fade(element, toProgress(shown, 2 / 3, 1 / 3)));
         });
+    }
+
+    keepClear(names: ReadonlyArray<SVGElement>, list: Element): () => void {
+        // it reports once as it starts. a name changes size as its font arrives, and the list as another app registers
+        const observer = new ResizeObserver(() => moveClear(names, list));
+        [document.body, list, ...names].forEach(element => observer.observe(element));
+        return () => observer.disconnect();
     }
 }
