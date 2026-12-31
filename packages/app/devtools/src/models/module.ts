@@ -3,7 +3,7 @@ import { IModuleError, ModuleLifecycleMethod, ModuleStatus } from "@common/modul
 /** What colours a module: one of the ten tones, `0` to `9`, or being the shell, or one of its roots. */
 export type ModuleTone = number | "root" | "shell";
 
-/** Defines one of the app's modules, as the devtools show it. */
+/** Defines one of the site's modules, as the devtools show it. */
 export interface IAppModule {
     /** When it arrived, in ms since the page started; none for one yet to arrive, or that came with the page or in another's chunk. */
     readonly arrivedAt?: number;

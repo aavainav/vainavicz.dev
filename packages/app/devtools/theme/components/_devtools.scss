@@ -1,7 +1,7 @@
 @use "../variables" as v;
 
 // the frame every page of the devtools draws in, filling the shell's main area, which is what it is placed in: the map
-// beside the page, which scrolls on its own. it says for itself what an app's styles might change
+// beside the page, which scrolls on its own. it says for itself what the site's styles might change
 
 .devtools {
     background-color: var(--devtools-background);
@@ -69,6 +69,8 @@
 @media (max-width: 1000px) {
     .devtools {
         display: block;
+        // the shell stacks its main area from the bottom on a phone, so this takes the height left
+        flex: 1 0 auto;
         position: static;
     }
 
@@ -78,7 +80,9 @@
         height: 640px;
     }
 
+    // no line below it, which would be short of the footer when the page is short
     .devtools__side {
+        border-bottom: 0;
         border-top: 0;
         overflow-y: visible;
     }

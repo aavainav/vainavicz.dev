@@ -1,16 +1,17 @@
 import { act, createElement } from "react";
-import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { RouterProvider } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModuleStatusService, ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
-import { createServices, mount } from "@common/testing";
+import { IReactRouterService, ReactRouterModule } from "@common/react-router";
+import { createServices, mount, waitFor } from "@common/testing";
 
 import Devtools from "../src/components/devtools";
 import { IModuleService, ModuleService } from "../src/services/module";
 
 import { fakeResizeObserver } from "./fake-resize-observer";
 
-/** Draws the page at the address given, for an app of a loaded `workbench` and a `report` still loading, and answers the loader's record of them. */
+/** Draws the page at the address given, for a site of a loaded `workbench` and a `report` still loading, and answers the loader's record of them. */
 function openDevtools(address: string): ModuleStatusService {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setArrived("workbench", []);
@@ -20,8 +21,13 @@ function openDevtools(address: string): ModuleStatusService {
     const services = createServices(registration => {
         registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, moduleStatusService);
         registration.register<IModuleService, ModuleService>(IModuleService, ModuleService);
+        new ReactRouterModule().configureServices(registration);
     });
-    const router = createMemoryRouter([{ path: "/devtools/:name?", Component: Devtools }], { initialEntries: [address] });
+    window.history.pushState({}, "", address);
+    const routerService = services.get<IReactRouterService>(IReactRouterService);
+    routerService.addRoute({ id: "devtools", path: "/devtools/:name?", Component: Devtools });
+    routerService.createRouter();
+    const { router } = routerService;
     mount(createElement(ServicesContext.Provider, { value: services }, createElement(RouterProvider, { router })));
     return moduleStatusService;
 }
@@ -30,6 +36,18 @@ function openDevtools(address: string): ModuleStatusService {
 function isMapLit(): boolean {
     return document.querySelector(".devtools-module-map--lit") !== null;
 }
+
+/** Puts the top of everything on the page at the height given in the window, and answers the scrolls to an element that follow, which jsdom has none of. */
+function placeTop(top: number): Element[] {
+    const scrolled: Element[] = [];
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 0, 0));
+    Element.prototype.scrollIntoView = function (this: Element): void { scrolled.push(this); };
+    return scrolled;
+}
+
+afterEach(() => {
+    window.history.pushState({}, "", "/");
+});
 
 describe("Devtools", () => {
     it("shows the main page at its own address, and not at a module's", () => {
@@ -122,5 +140,27 @@ describe("Devtools", () => {
         expect(sky.classList).toContain("devtools-map-sky");
         expect(sky.getAttribute("aria-hidden")).toBe("true");
         expect(map.classList).toContain("devtools-module-map");
+    });
+
+    it("moves the window to the top of a page opened with it out of sight, but not on the way back", async () => {
+        openDevtools("/devtools");
+        const scrolled = placeTop(-200);
+
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!.click());
+        expect(scrolled.map(element => element.id)).toEqual(["devtools-side"]);
+
+        window.history.back();
+        await waitFor(() => document.querySelector("#devtools-list") !== null);
+        expect(scrolled).toHaveLength(1);
+    });
+
+    it("leaves the window where it is when the top of the page opened is in sight", () => {
+        openDevtools("/devtools");
+        const scrolled = placeTop(80);
+
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!.click());
+
+        expect(document.querySelector("#devtools-module")).not.toBeNull();
+        expect(scrolled).toEqual([]);
     });
 });

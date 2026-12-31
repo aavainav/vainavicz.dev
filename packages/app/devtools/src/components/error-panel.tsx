@@ -14,7 +14,7 @@ export interface IErrorPanelProps {
     readonly isOpen?: boolean;
     /** The module that failed. */
     readonly module: IAppModule;
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
 
     /** Called with the module's name as the pointer or the focus reaches the panel, and with nothing as it leaves. */

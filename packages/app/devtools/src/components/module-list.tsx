@@ -7,7 +7,7 @@ import { ErrorPanel } from "./error-panel";
 
 /** Defines the properties of the module list. */
 export interface IModuleListProps {
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
     /** The name of the module the pointer or the focus is on, wherever on the page that is. */
     readonly pointed?: string;
@@ -64,7 +64,7 @@ function toRoots(modules: ReadonlyArray<IAppModule>, shell: IAppModule): Readonl
     return rows.length > 0 ? [{ note: `What ${shell.name} itself needs.`, rows, title: "Roots", toneClass: "devtools--tone-root" }] : [];
 }
 
-/** The main page: how many of the app's modules have loaded, and what went wrong with any that failed, then every one but the shell, each a link to its page, grouped by what they plug into, with the shell's roots last. */
+/** The main page: how many of the site's modules have loaded, and what went wrong with any that failed, then every one but the shell, each a link to its page, grouped by what they plug into, with the shell's roots last. */
 export const ModuleList = ({ modules, pointed, shell, onPoint }: IModuleListProps): React.JSX.Element => (
     <div id="devtools-list" className="devtools-module-list">
         <h1 className="devtools-module-list__title">Modules for <em>{shell.name}</em></h1>

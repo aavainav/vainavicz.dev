@@ -136,7 +136,8 @@ for tests; styling is by the BEM classes `@common/ui` defines.
 `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
 shell at any address; every drawing registered, under the id of what it loads; one drawing picked, and the shell drawn
 before it has arrived; and the shell drawn before a listed module has arrived, which is then configured once it lands.
-`devtools.test.ts`: the devtools opened at their own address, in the shell, counting the modules as they load.
+`devtools.test.ts`: the devtools opened at their own address, in the shell, counting the modules as they load; and the
+shell drawn when they fail to configure.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,

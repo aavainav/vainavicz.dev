@@ -10,7 +10,7 @@ import { ModuleName } from "./module-name";
 
 /** Defines the properties of the module map. */
 export interface IModuleMapProps {
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
     /** The name of the module whose page is open; none on the main page. */
     readonly open?: string;
@@ -58,7 +58,7 @@ function toPoints(points: ReadonlyArray<IPoint>): string {
     return points.map(({ x, y }) => `${x},${y}`).join(" ");
 }
 
-/** The map of the app's modules: a star for each, a link to its page, on the branches that lead to it from the shell. The way to the module pointed at, or else to the open one, is lit. It fills the pane it is in, and is drawn again when that changes size. */
+/** The map of the site's modules: a star for each, a link to its page, on the branches that lead to it from the shell. The way to the module pointed at, or else to the open one, is lit. It fills the pane it is in, and is drawn again when that changes size. */
 export const ModuleMap = ({ modules, open, pointed, onPoint }: IModuleMapProps): React.JSX.Element => {
     const [size, setSize] = useState<IMapSize>();
     const map = useRef<SVGSVGElement>(null);

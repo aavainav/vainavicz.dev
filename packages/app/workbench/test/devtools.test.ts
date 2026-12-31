@@ -1,6 +1,7 @@
 import { act } from "react";
 import { IModule } from "@shrub/core";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DevtoolsModule } from "@app/devtools";
 import { waitFor } from "@common/testing";
 
 import { WorkbenchBootstrapper } from "../src";
@@ -22,5 +23,15 @@ describe("the devtools", () => {
         await act(async () => resolve({ name: "late" }));
 
         expect(document.querySelector("#devtools-list__summary")?.textContent).toMatch(/^All 5 modules loaded/);
+    });
+
+    it("leave the shell working when they fail to configure", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        vi.spyOn(DevtoolsModule.prototype, "configure").mockImplementation(() => { throw new Error("no devtools"); });
+        document.body.innerHTML = `<div id="root"></div>`;
+
+        void WorkbenchBootstrapper.start({ bootstrappers: [] });
+
+        await waitFor(() => document.querySelector("#workbench-headline") !== null);
     });
 });

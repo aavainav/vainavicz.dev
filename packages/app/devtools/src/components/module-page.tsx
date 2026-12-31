@@ -10,7 +10,7 @@ import { LoadSteps } from "./load-steps";
 export interface IModulePageProps {
     /** The module it is about. */
     readonly module: IAppModule;
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
 
     /** Called with a module's name as the pointer or the focus reaches a link to it, and with nothing as it leaves. */
@@ -29,7 +29,7 @@ interface IModuleRelation {
     readonly title: string;
 }
 
-/** What became of a module that failed, and whether the rest of the app went on without it. */
+/** What became of a module that failed, and whether the rest of the site went on without it. */
 function toFailure(modules: ReadonlyArray<IAppModule>, module: IAppModule): string {
     const { arrivedAt, dependents, error } = module;
     const step = error ? ` in ${error.step}` : "";
