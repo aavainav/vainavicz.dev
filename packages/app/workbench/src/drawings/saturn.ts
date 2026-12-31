@@ -39,7 +39,7 @@ const beltLabels: ReadonlyArray<ILabel> = [
     { side: -0.5, x: 520, y: 402 },
     { side: 0.5, x: 720, y: 428 }
 ];
-/** About how many lines of cloud the planet has past six modules, shared out among its bands. */
+/** About how many lines of cloud the planet has past six modules, shared out among its bands, each of which has at least two. */
 const cloudCount = 23;
 /** The rings: a broad band of them, the dark gap, a narrower band, and one alone. */
 const rings: ReadonlyArray<IRing> = [...toSteps(0, 10, 1).map(index => 158 + 4.6 * index), ...toSteps(0, 7, 1).map(index => 216 + 4.6 * index), 266]
@@ -97,10 +97,10 @@ function createBackRings(): ReadonlyArray<ILine> {
     });
 }
 
-/** The lines of cloud in a band, evenly spaced between two latitudes; the second is bolder. */
-function createClouds(top: number, bottom: number, count: number): ReadonlyArray<ILine> {
+/** The lines of cloud in a band, evenly spaced; the second is bolder. */
+function createClouds(edges: ReadonlyArray<number>, band: number, count: number): ReadonlyArray<ILine> {
     return toSteps(0, count - 1, 1).flatMap(index => {
-        const latitude = toLatitude([top, bottom], 0, (index + 1) / (count + 1));
+        const latitude = toLatitude(edges, band, (index + 1) / (count + 1));
         const style = index === 1 ? { opacity: 0.9, width: 1.5 } : { opacity: 0.55, width: 1.05 };
         return toPlanetLines(planet, toRipple(latitude, { height: 0.004, shift: index, waves: 5 }), style);
     });
@@ -118,23 +118,23 @@ function createStorm(): ReadonlyArray<ILine> {
 /** Draws each band between the latitudes given, tipped over, with as many lines of cloud as `clouds` has for it. The storm is always in the first. */
 function createBands(edges: ReadonlyArray<number>, labels: ReadonlyArray<ILabel>, clouds: ReadonlyArray<number>): ReadonlyArray<IPart> {
     return outlineBands(planet, edges).map((outline, band) => {
-        const lines = [...outline, ...createClouds(edges[band], edges[band + 1], clouds[band]), ...(band === 0 ? createStorm() : [])];
+        const lines = [...outline, ...createClouds(edges, band, clouds[band]), ...(band === 0 ? createStorm() : [])];
         return { label: labels[band], lines: lines.map(line => ({ ...line, points: tipOver(line.points) })) };
     });
 }
 
 /** The edges of the bands past six modules: as high as each other in the drawing, but that the one the rings pass over is higher by what they hide, so that it shows too. */
 function toVisibleEdges(count: number): ReadonlyArray<number> {
-    const shown = 2 - (hidden.top - hidden.bottom);
+    const skipped = hidden.top - hidden.bottom;
     const between = toSteps(1, count - 1, 1).map(index => {
-        const height = 1 - shown * index / count;
-        return toRimLatitude(planet, height > hidden.top ? height : height - (hidden.top - hidden.bottom));
+        const height = 1 - (2 - skipped) * index / count;
+        return toRimLatitude(planet, height > hidden.top ? height : height - skipped);
     });
     return [Math.PI / 2, ...between, -Math.PI / 2];
 }
 
 /** Where the names go past six modules: evenly spaced down both sides by turns, from the left, just outside the planet and its rings. */
-function placeLabels(count: number): ReadonlyArray<ILabel> {
+function placeLabelsOutside(count: number): ReadonlyArray<ILabel> {
     const { center, radius } = planet;
     const circle = toSteps(0, 360, 1).map(angle => toPointAround(center, radius, angle));
     const outline = [...circle, ...tipOver(toRingPoints(ringEdges.outer, 0, 360))];
@@ -155,7 +155,7 @@ export function createSaturnParts(count: number): ReadonlyArray<IPart> {
     }
 
     const clouds = Math.max(2, Math.round(cloudCount / count));
-    return createBands(toVisibleEdges(count), placeLabels(count), toSteps(1, count, 1).map(() => clouds));
+    return createBands(toVisibleEdges(count), placeLabelsOutside(count), toSteps(1, count, 1).map(() => clouds));
 }
 
 /** Draws Saturn: its bands are an app's modules, with Shrub in the middle, its rings round them both, and five moons and a sky of stars behind it. */

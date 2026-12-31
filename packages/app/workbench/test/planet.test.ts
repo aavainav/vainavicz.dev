@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { toRadians } from "../src/drawings/numbers";
-import { outlineBands, toEvenEdges, toPlanetLines } from "../src/drawings/planet";
+import { outlineBands, toEvenEdges, toPlanetLines, toRipple } from "../src/drawings/planet";
 import { ILine, IPoint } from "../src/models/drawing";
 import { IPlanet } from "../src/models/planet";
 
@@ -76,6 +76,17 @@ describe("toEvenEdges", () => {
         // the rim has a point every half degree, so a band's piece can stop up to two of them short
         expect(Math.max(...heights)).toBeLessThanOrEqual(20.001);
         expect(Math.min(...heights)).toBeGreaterThan(16);
+    });
+});
+
+describe("toRipple", () => {
+    it("rises and falls about its latitude, all the way to the rim on both sides", () => {
+        const places = toRipple(0.5, { height: 0.01, shift: 0, waves: 5 });
+        const [{ points }] = toPlanetLines(planet, places, { opacity: 1, width: 1 });
+
+        expect(Math.max(...places.map(({ latitude }) => latitude))).toBeCloseTo(0.51, 3);
+        expect(Math.min(...places.map(({ latitude }) => latitude))).toBeCloseTo(0.49, 3);
+        expect([points[0], points[points.length - 1]].filter(point => toDistance(point) < planet.radius - 1)).toEqual([]);
     });
 });
 

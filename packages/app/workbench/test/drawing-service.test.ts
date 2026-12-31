@@ -196,18 +196,19 @@ describe("DrawingService", () => {
 
     it("moves a name that would run under the list of apps to the left of it, and no other", () => {
         const { report } = fakeResizeObserver();
-        const [list, under, beside, above, below] = createElements(5);
+        const [list, under, beside, above, below, past] = createElements(6);
         place(list, 1000, 100, 200, 200);
         place(under, 900, 150, 130, 16);
         place(beside, 800, 150, 130, 16);
         place(above, 900, 50, 130, 16);
         place(below, 900, 400, 130, 16);
+        place(past, 1210, 150, 130, 16);
 
-        new DrawingService().keepClear([under, beside, above, below], list);
+        new DrawingService().keepClear([under, beside, above, below, past], list);
         report();
 
         // it ends 12 pixels short of the list
-        expect(toShifts([under, beside, above, below])).toEqual(["-42px", "", "", ""]);
+        expect(toShifts([under, beside, above, below, past])).toEqual(["-42px", "", "", "", ""]);
     });
 
     it("works the names out again as something changes size, until it is stopped", () => {

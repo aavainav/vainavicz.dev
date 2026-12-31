@@ -138,6 +138,8 @@ describe("createSaturnParts", () => {
                 // along the middle of the name and its edges, for as long as a name of twenty letters
                 const points = [-8, 0, 8].flatMap(down => [0, 5, 10, 20, 40, 80, 130].map(along => ({ x: x + 2 * side * along, y: y + down })));
                 expect(points.filter(point => toDistance(point) < 134 || toRingRadius(point) < 272)).toEqual([]);
+                // and no further out than it needs to be: the ring's ends are 266 from the middle
+                expect(Math.min(toDistance({ x, y }) - 128, toRingRadius({ x: x - 40 * side, y }) - 266)).toBeLessThan(40);
             }
         }
     });

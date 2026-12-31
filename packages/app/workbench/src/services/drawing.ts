@@ -2,7 +2,7 @@ import { createService, Singleton } from "@shrub/core";
 
 export const IDrawingService = createService<IDrawingService>("workbench-drawing-service");
 
-/** Defines the service building the drawing up, frame by frame: Shrub first, then the app's modules, one at a time. */
+/** Defines the service building the drawing up, frame by frame: Shrub first, then the app's modules, one at a time; and keeping the modules' names clear of the list of apps. */
 export interface IDrawingService {
     /** Draws the parts in, the first one first, each with its mark, until they are finished or the function it answers is called. They wait for Shrub. `marks` has what fades in with each part, its name and any shapes, in the same order. */
     drawParts: (parts: ReadonlyArray<SVGElement>, marks: ReadonlyArray<SVGElement>) => () => void;
@@ -30,7 +30,7 @@ const shrubDuration = 1.3;
 const partsStart = 1.2;
 /** How far a name is kept from the list of apps, in pixels. */
 const clearance = 12;
-/** The custom property holding how far a name is moved, which the stylesheet moves it by. */
+/** The custom property holding how far a name is moved, which @common/ui's _drawing.scss moves it by. */
 const shiftProperty = "--drawing-shift";
 
 /** How far through something is, from `0` to `1`. */
@@ -95,7 +95,7 @@ function moveClear(names: ReadonlyArray<SVGElement>, list: Element): void {
     });
 }
 
-/** Builds the drawing up by changing its elements' styles directly, so React draws nothing again while it moves. */
+/** Builds the drawing up by changing its elements' styles directly, so React draws nothing again while it moves, and moves names clear of the list of apps in the same way. */
 @Singleton
 export class DrawingService implements IDrawingService {
     /** How much of Shrub's drawing has been drawn, in seconds, which the parts wait for. */
