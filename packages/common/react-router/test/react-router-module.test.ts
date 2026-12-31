@@ -148,4 +148,18 @@ describe("ReactRouterModule", () => {
             expect(service.router).toBe(router);
         });
     });
+
+    it("says how the visitor got to the page open: by the site opening there, by a link, or by one that took its place", async () => {
+        const service = configure();
+        service.addRoute(home);
+        service.addRoute(admin);
+        service.createRouter();
+        expect(service.getNavigationType()).toBe("POP");
+
+        await service.router.navigate("/admin");
+        expect(service.getNavigationType()).toBe("PUSH");
+
+        await service.router.navigate("/", { replace: true });
+        expect(service.getNavigationType()).toBe("REPLACE");
+    });
 });

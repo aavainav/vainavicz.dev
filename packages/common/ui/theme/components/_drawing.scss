@@ -89,6 +89,15 @@
     font-weight: 500;
 }
 
+// the app's name, which its arrow marks as a link: an underline would be cut through by the edge of the words under it
+.drawing__link:hover {
+    text-decoration: none;
+
+    .drawing__text {
+        fill: var(--ui-ink);
+    }
+}
+
 // wider than most of these pages, whose edges cut off only sky, and a little above the middle, to clear the headline
 @media (max-width: 1180px) {
     .drawing__canvas {

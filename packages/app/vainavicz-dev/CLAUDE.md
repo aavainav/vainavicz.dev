@@ -14,7 +14,8 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 ## How it works
 
 `VainaviczDevModule` registers the app with the workbench in its `configure` (`IWorkbenchConfiguration.registerApp`),
-under its own name, `vainavicz-dev`. It has no page and draws nothing yet, so it has no element ids.
+under its own name, `vainavicz-dev`. Its page, at `/app/vainavicz-dev`, is the workbench's
+placeholder, and it draws nothing yet, so it has no element ids.
 
 ## Tests
 

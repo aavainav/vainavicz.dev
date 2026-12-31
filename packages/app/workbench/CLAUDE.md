@@ -1,7 +1,8 @@
 # `@app/workbench`
 
 The shell of the site, which its modules load into: a header, with a link to Adam's GitHub, the main area, with the
-list of apps and the headline over a drawing of the app chosen, and a footer. `WorkbenchModule` owns the router and
+page the address opens, and a footer. The front page is the list of apps and the headline over a drawing of the app
+chosen, and each app has a page of its own. `WorkbenchModule` owns the router and
 renders the app, and draws before any module has arrived.
 
 Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
@@ -15,7 +16,7 @@ Its styles are `@common/ui`'s, not its own.
 | --- | --- |
 | `WorkbenchBootstrapper.start({ bootstrappers })` | Loads the workbench, which draws the site at once, then every module whose bootstrapper it is given (`@common/module-loader`'s `IModuleBootstrapper`) as its chunk lands. The web app's `main.tsx` calls it. |
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
-| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, `IDrawingService` and `IDrawingPickerService`, registers the drawings with the picker, adds the site's one route, then renders the app. |
+| `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, `IDrawingService` and `IDrawingPickerService`, registers the drawings with the picker, adds the site's routes, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
 | `IApp` | An app, as its module registers it: its `id`, the name of its module, and its `title`, as the site shows it. |
 | `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
@@ -25,8 +26,17 @@ Its styles are `@common/ui`'s, not its own.
 
 - **The shell is in the main bundle and waits for no module**, so it draws as soon as the main bundle has configured;
   `start` resolves once every module has loaded or failed.
-- **One route, `workbench`, answers every other address** (`/*`) with the shell, the list of apps and the headline. The
-  site has no other page yet, nor a not-found page.
+- **The shell draws every address but the devtools'**: an app's page at `/app/<id>` (`AppPage`), and the front page
+  (`FrontPage`) at `/` and any other, as there is no not-found page. An app adds no route of its own: one route serves
+  them all, so the router is built before any app has arrived, and an app has a page as soon as it registers. The route
+  of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself, with nothing in it.
+- **An app's page is a placeholder**: its name, and a way back. Until the app registers, the page says that it is
+  loading, or that it didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at
+  an address none has. A page opened by a link
+  (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link followed is gone with its page.
+- **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
+  (`ScrollRestoration`, in the shell).
+- **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
 - **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
   `WorkbenchModule`, as a route added after the router is created is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
@@ -44,8 +54,8 @@ Its styles are `@common/ui`'s, not its own.
   module the app needs, all the way down, the nearest first. The loader records them before the app's `configure` runs,
   so they are there as it registers.
 - **A module has one tone in every app**, from `0` to `9`: its place in the loader's record, leaving out the registered
-  apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out again
-  as one registers. An app that another app needs takes a place after every other module.
+  apps, modulo ten. `@common/ui` has a colour for each, `--ui-module-<tone>`. The tones of every app are worked out
+  again as one registers. An app that another app needs takes a place after every other module.
 - **The apps are in the order `main.tsx` lists them**, whichever registers first: `AppService` takes it from the
   loader's record. An app whose id isn't a module's name there goes after the others.
 - **The first of the apps registered is chosen**, until the visitor chooses one (`choose`). So an app that lands early
@@ -80,10 +90,11 @@ Its styles are `@common/ui`'s, not its own.
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. A name that leans only
   partway to a side goes wholly to it. The drawing stays, and only the parts are made again for another app. With no
-  modules it shows Shrub and the app's name; with no app, only Shrub. It is one image to a screen reader, whose label
-  names the app and its modules. It hands its elements to `DrawingService` before the browser paints, so it builds up as
-  it first shows, and only the parts do again for another app; one that registers without being chosen changes nothing.
-  Pointing at Shrub dims the parts and their shapes, in `@common/ui`'s styles alone.
+  modules it shows Shrub and the app's name; with no app, only Shrub. All but the app's name, which is a
+  link, is one image to a screen reader, whose label names the app and its modules. It hands its elements to
+  `DrawingService` before the browser paints, so it builds up as it first shows, and only the parts do again for another
+  app; one that registers without being chosen changes nothing. Pointing at Shrub dims the parts and their shapes, in
+  `@common/ui`'s styles alone.
 - **`DrawingPickerService` holds the drawings, and picks and loads the one shown.** `WorkbenchModule` registers every
   drawing with it as it configures, as an `IDrawingRegistration`: its theme, and the lazy import of its code, so each is
   a chunk of its own. Then it has it pick, once: a theme at random, then a drawing from it. So a page keeps one drawing
@@ -102,8 +113,9 @@ Its styles are `@common/ui`'s, not its own.
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
-`workbench-headline`, `workbench-key`, `workbench-footer`, `workbench-status`. They are for tests; styling is by the BEM
-classes `@common/ui` defines.
+`workbench-headline`, `workbench-key`, `workbench-app`,
+`workbench-app__back`, `workbench-app__title`, `workbench-app__text`, `workbench-footer`, `workbench-status`. They are
+for tests; styling is by the BEM classes `@common/ui` defines.
 
 ## Tests
 
@@ -116,7 +128,9 @@ before it has arrived; and the shell drawn before a listed module has arrived, w
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,
 whichever registers first, and one it hasn't heard of last; and the choice moved to the first app when it registers
-late, unless the visitor has chosen. `app-list.test.ts`: the names of the apps, in order; their modules' dots, in their
+late, unless the visitor has chosen. `app-page.test.ts`: a page opened from the
+drawing, and closed; one opened before its app has arrived; an app that doesn't load; and an address with no app.
+`app-list.test.ts`: the names of the apps, in order; their modules' dots, in their
 colours, and the label that names them; an app with none; the first app chosen, then the one clicked; and one added as
 it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even height,
 from one to twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part for each module, from none
@@ -140,11 +154,11 @@ moon's disc, craters and shade. `sky.test.ts`: the same stars each time, few of 
 words, and those drawn alike in one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only
 the one picked loaded; the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each
 module, in its colour and with all its lines, a part's shapes over them all, and its stars as dots, in order, and a name
-for each, growing away from the drawing; Shrub, the app's name, and the label that says what is drawn; an app that needs
-no modules; no app, then the first to register; what is drawn behind what; and another app chosen, which keeps the sky
-and the scenery, and builds up only its parts; the drawing building up from the sky alone; an app that registers without
-being chosen; and the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then
-the parts in order; twenty in the time of six; another app's parts, started partway through; reduced motion; and no
-frame once it is finished or stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another
-app chosen; and no app, then the first to register. `status-line.test.ts`: the status with no app, then one, then two;
-and when the drawing doesn't load.
+for each, growing away from the drawing; Shrub, the app's name, linked to its page, and the label that says what is
+drawn; an app that needs no modules; no app, then the first to register; what is drawn behind what; and another app
+chosen, which keeps the sky and the scenery, and builds up only its parts; the drawing building up from the sky alone;
+an app that registers without being chosen; and the drawing taken down as it builds up. `drawing-service.test.ts`:
+Shrub, then what is around it, then the parts in order; twenty in the time of six; another app's parts, started partway
+through; reduced motion; and no frame once it is finished or stopped. `module-key.test.ts`: the chosen app's modules by
+name, beside their dots; another app chosen; and no app, then the first to register. `status-line.test.ts`: the status
+with no app, then one, then two; and when the drawing doesn't load.

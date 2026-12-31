@@ -18,7 +18,8 @@ Shared support for the packages' tests. Dev-only: a package lists it under `devD
 **The setup file** (`src/setup.ts`) is in the `setupFiles` of every package's `vitest.config.ts` that runs under jsdom:
 it sets `IS_REACT_ACT_ENVIRONMENT` and runs `unmountAll` after each test. So a test file never sets the flag, keeps a
 `mounted` list or writes an `afterEach` to unmount. Under jsdom it also gives `window` the unmatched `matchMedia` above,
-and a `ResizeObserver` that never reports a size; a test about something's size stubs one that does. **It imports
+and a `ResizeObserver` that never reports a size; a test about something's size stubs one that does. Its `scrollTo` does
+nothing. **It imports
 nothing from React** (the list of mounted things lives in `src/mounted.ts`), so a test's own `vi.hoisted` globals --
 `AnimationEvent`, say -- are in place before `react-dom` first loads.
 
