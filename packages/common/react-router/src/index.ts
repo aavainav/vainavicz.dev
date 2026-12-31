@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouteObject } from "react-router";
+import { createBrowserRouter, NavigationType, RouteObject } from "react-router";
 import { createService, IModule, IServiceRegistration } from "@shrub/core";
 
 // The only way I could get the types to not error was to get the Browser Router type this way.
@@ -16,6 +16,8 @@ export interface IReactRouterService {
     addChildRoute: (name: string, child: RouteObject) => void;
     /** The creation of the react router. */
     createRouter: () => void;
+    /** How the visitor got to the page open: `PUSH` by a link, `REPLACE` by one that took the last page's place, or `POP` when the site opened there or the browser went back or forward. The router has to be created first. */
+    getNavigationType: () => NavigationType;
 }
 
 /** Defines the react router module, used for collecting and creating the router instance for a react app. */
@@ -57,7 +59,8 @@ export class ReactRouterModule implements IModule {
                     this.routes.set(name, updatedRoute);
                 }
             },
-            createRouter: () => this.createRouter()
+            createRouter: () => this.createRouter(),
+            getNavigationType: () => self.router!.state.historyAction
         });
     }
 

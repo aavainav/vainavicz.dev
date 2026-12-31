@@ -9,7 +9,7 @@ Module dependencies: none. Package dependencies: `@shrub/core`, `react-router` (
 
 | Export | What it is |
 | --- | --- |
-| `IReactRouterService` | `addRoute(route)`, `addChildRoute(name, child)`, `createRouter()`, `.router` (the created `BrowserRouter`, `undefined` until `createRouter()` runs). |
+| `IReactRouterService` | `addRoute(route)`, `addChildRoute(name, child)`, `createRouter()`, `getNavigationType()` (how the visitor got to the page open: `PUSH`, `REPLACE` or `POP`; the router has to be created first), `.router` (the created `BrowserRouter`, `undefined` until `createRouter()` runs). |
 | `ReactRouterModule` | `implements IModule`, `name: "react-router"`. Registers the service above and nothing else — it does not call `createRouter()` itself. |
 | `BrowserRouterType` | `ReturnType<typeof createBrowserRouter>` — react-router doesn't export this type in a form that type-checks cleanly against `useContext`, so it's derived this way instead of imported directly. |
 
@@ -30,11 +30,11 @@ Module dependencies: none. Package dependencies: `@shrub/core`, `react-router` (
   every other module can `addRoute`/`addChildRoute` first, and only then call it; whatever registers after is
   silently too late. Nothing is registered as an index route here either, since react-router's default-path
   behaviour is a decision left to whichever module owns the root. On this site the workbench adds one route, the
-  shell at every address (`/*`), and builds the router at once (its `CLAUDE.md`).
+  shell, with every page under it, and builds the router at once (its `CLAUDE.md`).
 
 ## Tests
 
 `yarn test` runs under `jsdom` — `createBrowserRouter` reads the current location off `window`, so the router needs
 one to build against — on `pool: "vmThreads"`. `react-router-module.test.ts` drives the module against a fake
 `IServiceRegistration` and asserts on the real router it builds (its `.routes`, `.state.location`,
-`.state.matches`), resetting `window.history` to `/` after each test.
+`.state.matches`), and on how it says the visitor got to a page, resetting `window.history` to `/` after each test.

@@ -15,7 +15,8 @@ dependencies: `@app/workbench`, `@common/module-loader`, `@shrub/core`.
 ## How it works
 
 `DemoModule` registers the app with the workbench in its `configure` (`IWorkbenchConfiguration.registerApp`), under its
-own name, `demo`, and the title "Demo app". It has no page and draws nothing, so it has no element ids.
+own name, `demo`, and the title "Demo app". Its page, at `/app/demo`, is the workbench's
+placeholder, and it draws nothing, so it has no element ids.
 
 **The sample modules are in `src/modules/`**, one to a file: `notes`, `calendar`, and `reminders`, which needs
 `calendar`. Each is only a name and what it needs. The workbench, and the two modules it needs, bring the app's modules

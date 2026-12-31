@@ -4,6 +4,8 @@ import { createConfig, IModule, IModuleConfigurator, IModuleInitializer, IServic
 import { IReactConfiguration, ReactModule, ServicesContext } from "@common/react";
 import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
+import { AppPage } from "./components/app-page";
+import { FrontPage } from "./components/front-page";
 import { Workbench } from "./components/workbench";
 import { IApp } from "./models/app";
 import { IAppService, AppService } from "./services/app";
@@ -46,9 +48,19 @@ export class WorkbenchModule implements IModule {
         // the shell draws without waiting for the drawing, which shows once its chunk lands
         void drawingPickerService.pick();
 
-        // the shell answers every address, so the router needs nothing from the modules and is built before any arrives
+        // every address is the shell's own, an app's page being one route for them all, so the router needs nothing from the
+        // modules, and is built before any arrives
         const routerService = services.get<IReactRouterService>(IReactRouterService);
-        routerService.addRoute({ id: "workbench", path: "/*", Component: Workbench });
+        routerService.addRoute({
+            // no path of its own, or it would answer `/` alone, with no page in it
+            id: "workbench",
+            Component: Workbench,
+            children: [
+                { path: "app/:id", Component: AppPage },
+                // the front page at any other address too, as the site has no not-found page
+                { path: "*", Component: FrontPage }
+            ]
+        });
         routerService.createRouter();
 
         // the services wrap the router, so a route's components can use them too

@@ -1,4 +1,5 @@
 import { act, createElement } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
@@ -26,13 +27,13 @@ function createAppService(...counts: number[]): AppService {
     return appService;
 }
 
-/** Draws a drawing on the service given: Jupiter, unless another is. */
+/** Draws a drawing on the service given: Jupiter, unless another is. In a router, as the app's name is a link. */
 function mountOn(appService: AppService, drawing: IDrawing = createJupiter()): IMounted {
     const services = createServices(registration => {
         registration.registerInstance(IAppService, appService);
         registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
     });
-    return mount(createElement(ServicesContext.Provider, { value: services }, createElement(DrawingCanvas, { drawing })));
+    return mount(createElement(MemoryRouter, undefined, createElement(ServicesContext.Provider, { value: services }, createElement(DrawingCanvas, { drawing }))));
 }
 
 /** Draws a drawing on the service given, and answers what it is drawn in. */
@@ -131,14 +132,15 @@ describe("DrawingCanvas", () => {
         const container = mountDrawing(createAppService(2));
 
         expect(toTexts(container, "#workbench-drawing__core text")).toEqual(["Shrub", "The core"]);
-        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["App 2", "Built on Shrub"]);
+        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["App 2 →", "Built on Shrub"]);
+        expect(container.querySelector("#workbench-drawing__app a")?.getAttribute("href")).toBe("/app/app-2");
         expect(container.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("App 2, built on Shrub with module-0, module-1");
     });
 
     it("shows only Shrub and the app's name for an app that needs no modules", () => {
         const container = mountDrawing(createAppService(0));
 
-        expect(toTexts(container, "text")).toEqual(["Shrub", "The core", "App 0", "Built on Shrub"]);
+        expect(toTexts(container, "text")).toEqual(["Shrub", "The core", "App 0 →", "Built on Shrub"]);
         expect(container.querySelector(".drawing__part")).toBeNull();
         expect(container.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("App 0, built on Shrub");
     });
@@ -150,11 +152,11 @@ describe("DrawingCanvas", () => {
 
         await act(async () => appService.registerApp({ id: "late", title: "Late" }));
 
-        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["Late", "Built on Shrub"]);
+        expect(toTexts(container, "#workbench-drawing__app text")).toEqual(["Late →", "Built on Shrub"]);
     });
 
     it("draws the sky first, then the scenery, then the parts and Shrub", () => {
-        const layers = [...mountDrawing(createAppService(1)).querySelectorAll("svg > g[class]")];
+        const layers = [...mountDrawing(createAppService(1)).querySelectorAll("svg > g[role=img] > g[class], svg > g[class]")];
 
         expect(layers.map(layer => layer.getAttribute("class"))).toEqual(["drawing__sky", "drawing__scenery", "drawing__part drawing__part--0", "drawing__halo", "drawing__core", "drawing__mark drawing__mark--0", "drawing__app"]);
         expect(layers.map(layer => layer.querySelectorAll(".drawing__stars").length > 0)).toEqual([true, false, false, false, false, false, false]);
@@ -176,7 +178,7 @@ describe("DrawingCanvas", () => {
     it("builds up from nothing but the sky, and is left with no styles of its own", () => {
         vi.useFakeTimers();
         const container = mountDrawing(createAppService(3));
-        const layers = [...container.querySelectorAll<SVGElement>("svg > g[class]:not(.drawing__part)")];
+        const layers = [...container.querySelectorAll<SVGElement>("svg > g[role=img] > g[class]:not(.drawing__part), svg > g[class]")];
         // the sky; then the scenery, the halo, Shrub, a mark for each part and the app's name
         expect(layers.map(({ style }) => style.opacity)).toEqual(["", "0", "0", "0", "0", "0", "0", "0"]);
         expect(countStarted(container)).toBe(0);
