@@ -76,11 +76,6 @@
     stroke-width: 0.5em;
 }
 
-// moved left by the workbench's DrawingService, which sets --drawing-shift, in pixels of the page, when it would run under the list of apps
-.drawing__name {
-    transform: translateX(calc(var(--drawing-shift, 0px) * var(--drawing-pixel)));
-}
-
 .drawing__text,
 .drawing__title {
     text-anchor: middle;

@@ -28,13 +28,13 @@ function createAppService(...counts: number[]): AppService {
     return appService;
 }
 
-/** Draws a drawing on the service given: Jupiter, unless another is. In a router, as the app's name is a link, and beside a list of apps. */
-function mountOn(appService: AppService, drawing: IDrawing = createJupiter(), list: Element = document.createElement("ul")): IMounted {
+/** Draws a drawing on the service given: Jupiter, unless another is. In a router, as the app's name is a link. */
+function mountOn(appService: AppService, drawing: IDrawing = createJupiter()): IMounted {
     const services = createServices(registration => {
         registration.registerInstance(IAppService, appService);
         registration.register<IDrawingService, DrawingService>(IDrawingService, DrawingService);
     });
-    return mount(createElement(MemoryRouter, undefined, createElement(ServicesContext.Provider, { value: services }, createElement(DrawingCanvas, { appList: { current: list }, drawing }))));
+    return mount(createElement(MemoryRouter, undefined, createElement(ServicesContext.Provider, { value: services }, createElement(DrawingCanvas, { drawing }))));
 }
 
 /** Draws a drawing on the service given, and answers what it is drawn in. */
@@ -214,21 +214,6 @@ describe("DrawingCanvas", () => {
 
         expect(countStarted(container)).toBe(3);
         expect(vi.getTimerCount()).toBe(0);
-    });
-
-    it("keeps the names of the app chosen clear of the list of apps", () => {
-        const stop = vi.fn();
-        const keepClear = vi.spyOn(DrawingService.prototype, "keepClear").mockReturnValue(stop);
-        const appService = createAppService(3, 9);
-        const list = document.createElement("ul");
-        const { container } = mountOn(appService, createJupiter(), list);
-        expect(keepClear).toHaveBeenLastCalledWith([...container.querySelectorAll(".drawing__name")], list);
-
-        act(() => appService.choose("app-9"));
-
-        expect(stop).toHaveBeenCalledTimes(1);
-        expect(keepClear).toHaveBeenLastCalledWith([...container.querySelectorAll(".drawing__name")], list);
-        expect(keepClear.mock.lastCall?.[0]).toHaveLength(9);
     });
 
     it("draws what is in front of the parts, under Shrub", () => {

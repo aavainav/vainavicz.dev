@@ -13,7 +13,6 @@ import { createSaturn } from "../src/drawings/saturn";
 import { createSolarSystem } from "../src/drawings/solar-system";
 import { createWindows } from "../src/drawings/windows";
 import { IDrawing } from "../src/models/drawing";
-import { DrawingService } from "../src/services/drawing";
 import { DrawingPickerService } from "../src/services/drawing-picker";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
@@ -69,15 +68,6 @@ describe("WorkbenchBootstrapper", () => {
         await act(async () => resolve(createJupiter()));
         await waitFor(() => document.querySelector("#workbench-drawing svg") !== null);
         expect(load).toHaveBeenCalledTimes(1);
-    });
-
-    it("keeps the names in the drawing clear of the page's list of apps", async () => {
-        const keepClear = vi.spyOn(DrawingService.prototype, "keepClear");
-
-        await startSite("/");
-        await waitFor(() => document.querySelector("#workbench-drawing svg") !== null);
-
-        await waitFor(() => keepClear.mock.lastCall?.[1] === document.querySelector("#workbench-apps"));
     });
 
     it("draws the shell before a module main.tsx lists has arrived, then configures the module once it lands", async () => {

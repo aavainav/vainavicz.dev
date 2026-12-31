@@ -122,11 +122,6 @@ Its styles are `@common/ui`'s, not its own.
   nearly there. Each answers a function that stops it. Past six modules they start closer together, so any number takes
   as long as six. A finished element keeps no style, and no frame is asked for. With reduced motion it is finished at
   once.
-- **A name that would run under the list of apps is moved left of it**, by `DrawingService.keepClear`, which
-  `DrawingCanvas` gives its names and the list, whose ref `FrontPage` holds. It sets `--drawing-shift`, which
-  `@common/ui`'s styles move the name by, and works it out again as the page, the list or a name changes size, as a name
-  does when its font arrives. Where the list is a row across the page, with no room beside it, the names stay where they
-  are.
 - It renders `StrictMode > ServicesContext.Provider > RouterProvider`, so a route's components can `useService`.
 
 ## Element ids
@@ -188,10 +183,9 @@ with all its lines, a part's shapes over them all, and its stars as dots, in ord
 from the drawing; the lines that hide what is behind them; what is over Shrub's disc, and in front of the parts; Shrub,
 the app's name, linked to its page, and the label that says what is drawn; an app that needs no modules; no app, then
 the first to register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and
-builds up only its parts; the drawing building up from the sky alone; an app that registers without being chosen; the
-names of the app chosen kept clear of the list; and the drawing taken down as it builds up. `drawing-service.test.ts`:
-Shrub, then what is around it, then the parts in order; twenty in the time of six; another app's parts, started partway
-through; reduced motion; no frame once it is finished or stopped; and a name moved clear of the list of apps, worked out
-again as a size changes, and left alone where the list is a row across the page. `module-key.test.ts`: the chosen app's
-modules by name, beside their dots; another app chosen; and no app, then the first to register. `status-line.test.ts`:
-the status with no app, then one, then two; and when the drawing doesn't load.
+builds up only its parts; the drawing building up from the sky alone; an app that registers without being chosen; and
+the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in
+order; twenty in the time of six; another app's parts, started partway through; reduced motion; and no frame once it is
+finished or stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and
+no app, then the first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the
+drawing doesn't load.
