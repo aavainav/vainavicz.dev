@@ -1,10 +1,10 @@
 # `shrub-web`
 
 The Vite app that serves the shrub site: `index.html`, with the page's title, its description, its fonts and the
-`#root` element; `src/main.tsx`, which imports the site's stylesheet, and the devtools', and starts the workbench; and
+`#root` element; `src/main.tsx`, which imports the site's stylesheet and starts the workbench; and
 `src/trials.ts`, the trial modules, with their demo, `src/trial-demo.tsx`. It holds no features of its own.
 
-Package dependencies: `@common/devtools`, `@shrub-app/event-emitter`, `@shrub-app/ui`, `@shrub-app/workbench`,
+Package dependencies: `@shrub-app/event-emitter`, `@shrub-app/ui`, `@shrub-app/workbench`,
 `sass-embedded` (which Vite compiles their SCSS with).
 
 ## How it works

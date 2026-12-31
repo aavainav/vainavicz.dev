@@ -88,7 +88,7 @@ export const ErrorPanel = ({ error, isOpen = false, module, modules, onPoint }: 
             {!isOpen && <LoadSteps module={module} />}
             <div className="devtools-error-panel__foot">
                 <span className="devtools-error-panel__effect">{toEffect(modules, module)}</span>
-                {!isOpen && <Link className="devtools-error-panel__open" aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
+                {!isOpen && <Link className="devtools-error-panel__open" preventScrollReset aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
             </div>
         </section>
     );

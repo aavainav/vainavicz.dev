@@ -31,36 +31,12 @@ function isMapLit(): boolean {
     return document.querySelector(".devtools-module-map--lit") !== null;
 }
 
-/** What the footer says. */
-function readCount(): string | null | undefined {
-    return document.querySelector("#devtools-footer__count")?.textContent;
-}
-
 describe("Devtools", () => {
-    it("counts the modules as they load", () => {
-        const moduleStatusService = openDevtools("/devtools");
-        expect(readCount()).toBe("1 of 2 modules loaded");
-
-        act(() => moduleStatusService.setLoaded("report"));
-
-        expect(readCount()).toBe("2 of 2 modules loaded");
-        expect(document.querySelector("#devtools-footer .devtools--failed")).toBeNull();
-    });
-
-    it("counts one that didn't load, its ring in the error's colour", () => {
-        const moduleStatusService = openDevtools("/devtools");
-
-        act(() => moduleStatusService.setFailed("report", "import", new Error("offline")));
-
-        expect(readCount()).toBe("1 of 2 modules loaded · 1 didn't load");
-        expect(document.querySelector("#devtools-footer .devtools--failed")).not.toBeNull();
-    });
-
     it("shows the main page at its own address, and not at a module's", () => {
         openDevtools("/devtools/report");
         expect(document.querySelector("#devtools-list")).toBeNull();
 
-        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-module__back")!.click());
 
         expect(document.querySelector("#devtools-list h1")?.textContent).toBe("Modules for workbench");
     });
@@ -126,7 +102,7 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-list")).toBeNull();
 
         // the row went without the pointer leaving it, and nothing is pointed at on the way back
-        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-module__back")!.click());
         expect(document.querySelector("#devtools-list")).not.toBeNull();
         expect(isMapLit()).toBe(false);
     });
@@ -146,14 +122,5 @@ describe("Devtools", () => {
         expect(sky.classList).toContain("devtools-map-sky");
         expect(sky.getAttribute("aria-hidden")).toBe("true");
         expect(map.classList).toContain("devtools-module-map");
-    });
-
-    it("links its name to the main page", () => {
-        openDevtools("/devtools/report");
-
-        const brand = document.querySelector("#devtools-header__brand");
-
-        expect(brand?.textContent).toBe("Shrub devtools");
-        expect(brand?.getAttribute("href")).toBe("/devtools");
     });
 });

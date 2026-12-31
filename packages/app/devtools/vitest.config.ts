@@ -3,11 +3,11 @@ import { defineConfig } from "vitest/config";
 
 /** The workspace packages the devtools reach, mapped to their source, so their tests need no build first. */
 const packageSources: Readonly<Record<string, string>> = {
-    "@common/event-emitter": "../event-emitter/src/index.ts",
-    "@common/module-loader": "../module-loader/src/index.ts",
-    "@common/react": "../react/src/index.ts",
-    "@common/react-router": "../react-router/src/index.ts",
-    "@common/testing": "../testing/src/index.ts"
+    "@common/event-emitter": "../../common/event-emitter/src/index.ts",
+    "@common/module-loader": "../../common/module-loader/src/index.ts",
+    "@common/react": "../../common/react/src/index.ts",
+    "@common/react-router": "../../common/react-router/src/index.ts",
+    "@common/testing": "../../common/testing/src/index.ts"
 };
 
 export default defineConfig({
@@ -19,7 +19,7 @@ export default defineConfig({
         alias: Object.fromEntries(Object.entries(packageSources).map(([name, source]) => [name, fileURLToPath(new URL(source, import.meta.url))]))
     },
     test: {
-        name: "@common/devtools",
+        name: "@app/devtools",
         environment: "jsdom",
         // pinned, since the default glob would also scan `dist`
         include: ["test/**/*.test.ts"],
@@ -28,7 +28,7 @@ export default defineConfig({
         // a spy one test puts in place is taken out before the next
         restoreMocks: true,
         // tells React it is under test, and takes down whatever a test mounted once it ends
-        setupFiles: [fileURLToPath(new URL("../testing/src/setup.ts", import.meta.url))],
+        setupFiles: [fileURLToPath(new URL("../../common/testing/src/setup.ts", import.meta.url))],
         // as is a global one test stubs
         unstubGlobals: true
     }

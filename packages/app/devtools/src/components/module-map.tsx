@@ -121,6 +121,7 @@ export const ModuleMap = ({ modules, open, pointed, onPoint }: IModuleMapProps):
                         className={`devtools-module-map__star devtools-module-map__star--${module.status} ${toToneClass(module)}`}
                         aria-current={module.name === open ? "page" : undefined}
                         aria-label={`${module.name}, ${statusWords[module.status].toLowerCase()}`}
+                        preventScrollReset
                         to={`/devtools/${module.name}`}
                         onBlur={() => onPoint(undefined)}
                         onFocus={() => onPoint(module.name)}

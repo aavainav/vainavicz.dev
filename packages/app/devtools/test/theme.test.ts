@@ -18,7 +18,7 @@ describe("the theme", () => {
     it("styles nothing outside the devtools", () => {
         const selectors = getSelectors();
 
-        expect(selectors).toContain(".devtools__header");
+        expect(selectors).toContain(".devtools__map");
         expect(selectors.filter(selector => !selector.startsWith(".devtools"))).toEqual([]);
     });
 

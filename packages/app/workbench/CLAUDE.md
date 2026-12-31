@@ -5,7 +5,7 @@ page the address opens, and a footer. The front page is the list of apps and the
 chosen, and each app has a page of its own. `WorkbenchModule` owns the router and
 renders the app, and draws before any module has arrived.
 
-Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@common/devtools`,
+Module dependencies: `ReactModule`, `ReactRouterModule`. Package dependencies: `@app/devtools`,
 `@common/event-emitter`, `@common/module-loader` (which loads the site, and records what each app needs),
 `@common/react`, `@common/react-router`, `@shrub/core`, `react-router`.
 Its styles are `@common/ui`'s, not its own.
@@ -26,10 +26,11 @@ Its styles are `@common/ui`'s, not its own.
 
 - **The shell is in the main bundle and waits for no module**, so it draws as soon as the main bundle has configured;
   `start` resolves once every module has loaded or failed.
-- **The shell draws every address but the devtools'**: an app's page at `/app/<id>` (`AppPage`), and the front page
-  (`FrontPage`) at `/` and any other, as there is no not-found page. An app adds no route of its own: one route serves
-  them all, so the router is built before any app has arrived, and an app has a page as soon as it registers. The route
-  of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself, with nothing in it.
+- **The shell draws every address**: the devtools at `/devtools`, an app's page at `/app/<id>` (`AppPage`), and the
+  front page (`FrontPage`) at `/` and any other, as there is no not-found page. An app adds no route of its own: one
+  route serves them all, so the router is built before any app has arrived, and an app has a page as soon as it
+  registers. The route of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself,
+  with nothing in it.
 - **An app's page is a placeholder**: its name, and a way back. Until the app registers, the page says that it is
   loading, or that it didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at
   an address none has. A page opened by a link
@@ -37,8 +38,9 @@ Its styles are `@common/ui`'s, not its own.
 - **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
   (`ScrollRestoration`, in the shell).
 - **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
-- **The devtools are at `/devtools`**, in place of the shell. `WorkbenchBootstrapper` lists `DevtoolsModule` before
-  `WorkbenchModule`, as a route added after the router is created is ignored.
+- **The devtools are a page in the shell**, at `/devtools`. They are in the main bundle, though their page is a chunk of
+  its own. `WorkbenchBootstrapper` lists `DevtoolsModule` after `WorkbenchModule`, which adds the shell's route, waits
+  for the devtools to add theirs to it (`next`), then creates the router, as a route added after that is ignored.
 - **An app is a module that registers itself.** It depends on `WorkbenchModule` and calls `registerApp` in its
   `configure`, so the site has an app once its module has loaded, and none whose module failed.
 - **`AppList` shows each app as a button that chooses it**, following `IAppService` through `useObservableValue`: its
@@ -134,7 +136,7 @@ for tests; styling is by the BEM classes `@common/ui` defines.
 `workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the headline; the
 shell at any address; every drawing registered, under the id of what it loads; one drawing picked, and the shell drawn
 before it has arrived; and the shell drawn before a listed module has arrived, which is then configured once it lands.
-`devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
+`devtools.test.ts`: the devtools opened at their own address, in the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,

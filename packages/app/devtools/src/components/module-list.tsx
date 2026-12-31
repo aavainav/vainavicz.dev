@@ -90,6 +90,7 @@ export const ModuleList = ({ modules, pointed, shell, onPoint }: IModuleListProp
                             <Link
                                 id={`devtools-list__module-${module.name}`}
                                 className={`devtools-module-list__row devtools-module-list__row--${module.status}${module.name === pointed ? " devtools-module-list__row--pointed" : ""} ${toToneClass(module)}`}
+                                preventScrollReset
                                 to={`/devtools/${module.name}`}
                                 onBlur={() => onPoint(undefined)}
                                 onFocus={() => onPoint(module.name)}

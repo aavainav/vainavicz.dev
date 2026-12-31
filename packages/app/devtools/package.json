@@ -1,6 +1,6 @@
 {
-    "name": "@common/devtools",
-    "description": "Devtools for an app built from shrub modules: a page showing the app's modules, and one for each.",
+    "name": "@app/devtools",
+    "description": "The site's devtools: a page showing the modules the site is built from, and one for each.",
     "version": "1.0.0",
     "private": true,
     "main": "dist/index.js",

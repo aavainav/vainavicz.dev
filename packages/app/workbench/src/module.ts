@@ -37,7 +37,7 @@ export class WorkbenchModule implements IModule {
         registration.register<IDrawingPickerService, DrawingPickerService>(IDrawingPickerService, DrawingPickerService);
     }
 
-    configure({ config, services }: IModuleConfigurator): void {
+    async configure({ config, next, services }: IModuleConfigurator): Promise<void> {
         const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
         drawingPickerService.registerDrawing({ id: "atom", name: "Atom", theme: "Science", load: () => import("./drawings/atom").then(({ createAtom }) => createAtom()) });
         drawingPickerService.registerDrawing({ id: "chord", name: "One chord", theme: "Music", load: () => import("./drawings/chord").then(({ createChord }) => createChord()) });
@@ -50,7 +50,7 @@ export class WorkbenchModule implements IModule {
         void drawingPickerService.pick();
 
         // every address is the shell's own, an app's page being one route for them all, so the router needs nothing from the
-        // modules, and is built before any arrives
+        // modules main.tsx lists, and is built before any arrives
         const routerService = services.get<IReactRouterService>(IReactRouterService);
         routerService.addRoute({
             // no path of its own, or it would answer `/` alone, with no page in it
@@ -62,6 +62,9 @@ export class WorkbenchModule implements IModule {
                 { path: "*", Component: FrontPage }
             ]
         });
+
+        // the devtools, in the main bundle too, add their page to the shell's route before the router is built from it
+        await next();
         routerService.createRouter();
 
         // the services wrap the router, so a route's components can use them too
