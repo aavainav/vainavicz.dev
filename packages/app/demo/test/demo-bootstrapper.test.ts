@@ -11,7 +11,7 @@ describe("DemoBootstrapper", () => {
 
         const services = await act(() => new ModuleLoader().load({ bootstrappers: [DemoBootstrapper], modules: [WorkbenchModule] }));
 
-        expect(services.get<IAppService>(IAppService).apps.value).toEqual([{
+        expect(services.get<IAppService>(IAppService).apps.value).toMatchObject([{
             id: "demo",
             modules: [
                 { name: "notes", tone: 3 },

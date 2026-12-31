@@ -4,6 +4,7 @@ import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 import { CalendarModule } from "./modules/calendar";
 import { NotesModule } from "./modules/notes";
 import { RemindersModule } from "./modules/reminders";
+import { page } from "./page";
 
 /** Defines the demo app's module: an app made of sample modules, so the site has more than one to show. */
 export class DemoModule implements IModule {
@@ -11,6 +12,6 @@ export class DemoModule implements IModule {
     readonly dependencies = [NotesModule, CalendarModule, RemindersModule, WorkbenchModule];
 
     configure({ config }: IModuleConfigurator): void {
-        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: this.name, title: "Demo app" });
+        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: this.name, page, title: "Demo app" });
     }
 }

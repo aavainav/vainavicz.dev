@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModuleBootstrapper } from "@common/module-loader";
 import { waitFor } from "@common/testing";
 
-import { IWorkbenchConfiguration, WorkbenchBootstrapper } from "../src";
+import { IAppPage, IWorkbenchConfiguration, WorkbenchBootstrapper, WorkbenchModule } from "../src";
 
 /** Starts the site as main.tsx does, at the address given, and waits for the shell alone. */
 async function startSite(path: string, ...bootstrappers: IModuleBootstrapper[]): Promise<void> {
@@ -14,9 +14,9 @@ async function startSite(path: string, ...bootstrappers: IModuleBootstrapper[]):
     await waitFor(() => document.querySelector("#workbench") !== null);
 }
 
-/** Makes the module of an app, which registers it. */
-function createAppModule(name: string, title: string): IModule {
-    return { name, configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: name, title }) };
+/** Makes the module of an app, which registers it, with what its page shows, if anything. */
+function createAppModule(name: string, title: string, page?: IAppPage): IModule {
+    return { name, configure: ({ config }) => config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: name, page, title }) };
 }
 
 /** What the page open is titled. */
@@ -52,6 +52,35 @@ describe("AppPage", () => {
         await act(async () => resolve(createAppModule("late", "Late")));
         await waitFor(() => readTitle() === "Late");
         expect(document.activeElement).toBe(document.body);
+    });
+
+    it("shows what its app gave it, with the app's modules after its facts", async () => {
+        const page: IAppPage = {
+            description: "What it is.",
+            facts: [{ name: "Built with", value: "Care" }, { link: "https://example.com/source", name: "Source", value: "Somewhere" }],
+            sample: { code: "const one = 1;\nconst two = 2;", file: "src/numbers.ts" }
+        };
+
+        await startSite("/app/full", { name: "full", load: async () => ({ ...createAppModule("full", "Full", page), dependencies: [WorkbenchModule] }) });
+        await waitFor(() => readTitle() === "Full");
+
+        expect(document.querySelector("#workbench-app__description")?.textContent).toBe("What it is.");
+        expect([...document.querySelectorAll("#workbench-app__facts dt")].map(name => name.textContent)).toEqual(["Built with", "Source", "Modules"]);
+        expect([...document.querySelectorAll("#workbench-app__facts dd")].map(value => value.textContent)).toEqual(["Care", "Somewhere ↗", "workbenchreactreact-router"]);
+        expect([...document.querySelectorAll("#workbench-app__facts a")].map(link => link.getAttribute("href"))).toEqual(["https://example.com/source"]);
+        expect(document.querySelector("#workbench-app__sample figcaption")?.textContent).toBe("src/numbers.ts");
+        expect(document.querySelector("#workbench-app__sample code")?.textContent).toBe("const one = 1;\nconst two = 2;");
+        expect(document.querySelector("#workbench-app__text")).toBeNull();
+    });
+
+    it("says there is more to come for an app that gave it nothing, and shows no code for one with none", async () => {
+        await startSite("/app/bare", { name: "bare", load: async () => createAppModule("bare", "Bare") });
+        await waitFor(() => readTitle() === "Bare");
+        expect(document.querySelector("#workbench-app__text")?.textContent).toBe("There’s more to come here.");
+
+        await startSite("/app/brief", { name: "brief", load: async () => createAppModule("brief", "Brief", { description: "Brief.", facts: [] }) });
+        await waitFor(() => readTitle() === "Brief");
+        expect(document.querySelector("#workbench-app__sample")).toBeNull();
     });
 
     it("says its app didn't load", async () => {

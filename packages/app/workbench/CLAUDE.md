@@ -18,7 +18,8 @@ Its styles are `@common/ui`'s, not its own.
 | `IWorkbenchBootstrapperOptions` | What `start` is given: the `bootstrappers`. |
 | `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, `IDrawingService` and `IDrawingPickerService`, registers the drawings with the picker, adds the site's routes, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
-| `IApp` | An app, as its module registers it: its `id`, the name of its module, and its `title`, as the site shows it. |
+| `IApp` | An app, as its module registers it: its `id`, the name of its module; its `title`, as the site shows it; and its `page`, if it has one. |
+| `IAppPage` / `IAppFact` / `IAppSample` | What an app gives its page to show: a `description`, its `facts`, each a name and a value that can link off the site, and a `sample` of its code, with the file it is from. |
 | `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
 | `IAppService` / `AppService` | Holds the site's apps: `apps`, an `IObservableValue`, is every one registered so far, in the order `main.tsx` lists them, and changes as one is added; `chosen`, another, is the id of the app chosen, and `choose(id)` chooses one. |
 
@@ -30,7 +31,10 @@ Its styles are `@common/ui`'s, not its own.
   (`FrontPage`) at `/` and any other, as there is no not-found page. An app adds no route of its own: one route serves
   them all, so the router is built before any app has arrived, and an app has a page as soon as it registers. The route
   of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself, with nothing in it.
-- **An app's page is a placeholder**: its name, and a way back. Until the app registers, the page says that it is
+- **An app supplies what its page shows**, as the `page` it registers with, and `AppContent` draws it: what the app is,
+  its facts, then a piece of its code. The app's modules come after its facts, each beside its `ModuleDot`; the site
+  reads them, so an app never lists its own. An app that registers no `page` has its name, and that there is more to
+  come. Until the app registers, the page says that it is
   loading, or that it didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at
   an address none has. A page opened by a link
   (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link followed is gone with its page.
@@ -125,8 +129,9 @@ Its styles are `@common/ui`'s, not its own.
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
 `workbench-headline`, `workbench-key`, `workbench-app`,
-`workbench-app__back`, `workbench-app__title`, `workbench-app__text`, `workbench-footer`, `workbench-status`. They are
-for tests; styling is by the BEM classes `@common/ui` defines.
+`workbench-app__back`, `workbench-app__title`, `workbench-app__text`, `workbench-app__description`,
+`workbench-app__facts`, `workbench-app__modules`, `workbench-app__sample`, `workbench-footer`, `workbench-status`. They
+are for tests; styling is by the BEM classes `@common/ui` defines.
 
 ## Tests
 
@@ -140,7 +145,8 @@ held, and all of them raised as one registers; the modules of an app that needs 
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,
 whichever registers first, and one it hasn't heard of last; and the choice moved to the first app when it registers
 late, unless the visitor has chosen. `app-page.test.ts`: a page opened from the
-drawing, and closed; one opened before its app has arrived; an app that doesn't load; and an address with no app.
+drawing, and closed; one opened before its app has arrived; what an app gives its
+page to show, and one that gives nothing; an app that doesn't load; and an address with no app.
 `app-list.test.ts`: the names of the apps, in order; their modules' dots, in their
 colours, and the label that names them; an app with none; the first app chosen, then the one clicked; and one added as
 it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even height,
