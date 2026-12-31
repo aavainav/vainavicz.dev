@@ -135,10 +135,10 @@ for tests; styling is by the BEM classes `@common/ui` defines.
 ## Tests
 
 `yarn test` runs under `jsdom` on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias.
-`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the header's
-link to the devtools; the headline; the shell at any address; every drawing registered, under the id of what it loads;
-one drawing picked, and the shell drawn before it has arrived; and the shell drawn before a listed module has arrived,
-which is then configured once it lands.
+`workbench-bootstrapper.test.ts` starts the site as `main.tsx` does: the shell's parts, in order; the header's link to
+the devtools; the headline; the shell at any address; every drawing registered, under the id of what it loads; one
+drawing picked, and the shell drawn before it has arrived; and the shell drawn before a listed module has arrived, which
+is then configured once it lands.
 `devtools.test.ts`: the devtools opened at their own address, in place of the shell, counting the modules as they load.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
