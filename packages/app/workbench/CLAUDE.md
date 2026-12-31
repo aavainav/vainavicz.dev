@@ -34,9 +34,8 @@ Its styles are `@common/ui`'s, not its own.
 - **An app supplies what its page shows**, as the `page` it registers with, and `AppContent` draws it: what the app is,
   its facts, then a piece of its code. The app's modules come after its facts, each beside its `ModuleDot`; the site
   reads them, so an app never lists its own. An app that registers no `page` has its name, and that there is more to
-  come. Until the app registers, the page says that it is
-  loading, or that it didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at
-  an address none has. A page opened by a link
+  come. Until the app registers, the page says that it is loading, or that it didn't load, from the loader's record of
+  the modules `main.tsx` lists, and that there is no app at an address none has. A page opened by a link
   (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link followed is gone with its page.
 - **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
   (`ScrollRestoration`, in the shell).
@@ -128,10 +127,10 @@ Its styles are `@common/ui`'s, not its own.
 
 `workbench`, `workbench-header`, `workbench-header__brand`, `workbench-header__github`, `workbench-main`,
 `workbench-drawing`, `workbench-drawing__core`, `workbench-drawing__app`, `workbench-apps`, `workbench-apps__<app>`,
-`workbench-headline`, `workbench-key`, `workbench-app`,
-`workbench-app__back`, `workbench-app__title`, `workbench-app__text`, `workbench-app__description`,
-`workbench-app__facts`, `workbench-app__modules`, `workbench-app__sample`, `workbench-footer`, `workbench-status`. They
-are for tests; styling is by the BEM classes `@common/ui` defines.
+`workbench-headline`, `workbench-key`, `workbench-app`, `workbench-app__back`, `workbench-app__title`,
+`workbench-app__text`, `workbench-app__description`, `workbench-app__facts`, `workbench-app__modules`,
+`workbench-app__sample`, `workbench-footer`, `workbench-status`. They are for tests; styling is by the BEM classes
+`@common/ui` defines.
 
 ## Tests
 
@@ -144,18 +143,17 @@ before it has arrived; and the shell drawn before a listed module has arrived, w
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,
 whichever registers first, and one it hasn't heard of last; and the choice moved to the first app when it registers
-late, unless the visitor has chosen. `app-page.test.ts`: a page opened from the
-drawing, and closed; one opened before its app has arrived; what an app gives its
-page to show, and one that gives nothing; an app that doesn't load; and an address with no app.
-`app-list.test.ts`: the names of the apps, in order; their modules' dots, in their
-colours, and the label that names them; an app with none; the first app chosen, then the one clicked; and one added as
-it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even height,
-from one to twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part for each module, from none
-to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Jupiter up to six modules;
-room between the names up to forty; the storm in one part; the hooks of cloud inside one band; Shrub, the app's name and
-the moons in their places; and the sky apart from the moons. `atom.test.ts`: an orbit and an electron for each module,
-from none to twenty, and the same ones each time; the names of the handoff's atom up to six modules; each orbit's shape,
-its electron at the end of it and the trail behind; each name beside its electron; orbits turned evenly past six; the
+late, unless the visitor has chosen. `app-page.test.ts`: a page opened from the drawing, and closed; one opened before
+its app has arrived; what an app gives its page to show, and one that gives nothing; an app that doesn't load; and an
+address with no app. `app-list.test.ts`: the names of the apps, in order; their modules' dots, in their colours, and the
+label that names them; an app with none; the first app chosen, then the one clicked; and one added as it registers.
+`planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even height, from one to
+twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part for each module, from none to twenty,
+and the same ones each time; the names, and the number of lines, of the handoff's Jupiter up to six modules; room
+between the names up to forty; the storm in one part; the hooks of cloud inside one band; Shrub, the app's name and the
+moons in their places; and the sky apart from the moons. `atom.test.ts`: an orbit and an electron for each module, from
+none to twenty, and the same ones each time; the names of the handoff's atom up to six modules; each orbit's shape, its
+electron at the end of it and the trail behind; each name beside its electron; orbits turned evenly past six; the
 electrons all the way round and clear of each other; everything inside the drawing, with room for every name up to
 twenty modules; and Shrub, its beads, the app's name, the faint orbits and the dial in their places.
 `solar-system.test.ts`: an orbit and a world for each module, from none to twenty, and the same ones each time; the

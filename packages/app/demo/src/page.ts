@@ -5,7 +5,7 @@ export const page: IAppPage = {
     description: "A small app that shows how the site puts one together. Its notes, calendar and reminders are samples: each says what it is called and what it needs, and does nothing else yet.",
     facts: [
         { name: "Built with", value: "TypeScript and @shrub/core" },
-        { link: "https://github.com/aavainav/vainavicz.dev/tree/main/packages/app/demo", name: "Source", value: "GitHub" }
+        { link: "https://github.com/aavainav/vainavicz.dev/tree/main/packages/app/demo", name: "Source", value: "packages/app/demo" }
     ],
     sample: {
         code: `import { IModule } from "@shrub/core";

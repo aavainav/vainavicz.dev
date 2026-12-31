@@ -91,6 +91,13 @@
 
     // a fact's name goes over it, as there is no room beside it
     .app-content__fact {
+        gap: 10px;
         grid-template-columns: 1fr;
+    }
+
+    // it reaches down more than up, clear of the fact's name
+    .app-content__link {
+        margin: -4px 0 -12px;
+        padding: 4px 0 17px;
     }
 }

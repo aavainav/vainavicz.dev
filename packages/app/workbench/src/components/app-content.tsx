@@ -41,7 +41,7 @@ export const AppContent = ({ modules, page }: IAppContentProps): React.JSX.Eleme
             </dl>
             {sample && (
                 <figure id="workbench-app__sample" className="app-content__sample">
-                    <figcaption className="app-content__file">{sample.file}</figcaption>
+                    <figcaption className="app-content__file">From {sample.file}</figcaption>
                     {/* a long line scrolls in its frame, which the keyboard can reach to scroll it */}
                     <pre className="app-content__code" tabIndex={0} role="region" aria-label={`Code from ${sample.file}`}><code>{sample.code}</code></pre>
                 </figure>

@@ -68,7 +68,7 @@ describe("AppPage", () => {
         expect([...document.querySelectorAll("#workbench-app__facts dt")].map(name => name.textContent)).toEqual(["Built with", "Source", "Modules"]);
         expect([...document.querySelectorAll("#workbench-app__facts dd")].map(value => value.textContent)).toEqual(["Care", "Somewhere ↗", "workbenchreactreact-router"]);
         expect([...document.querySelectorAll("#workbench-app__facts a")].map(link => link.getAttribute("href"))).toEqual(["https://example.com/source"]);
-        expect(document.querySelector("#workbench-app__sample figcaption")?.textContent).toBe("src/numbers.ts");
+        expect(document.querySelector("#workbench-app__sample figcaption")?.textContent).toBe("From src/numbers.ts");
         expect(document.querySelector("#workbench-app__sample code")?.textContent).toBe("const one = 1;\nconst two = 2;");
         expect(document.querySelector("#workbench-app__text")).toBeNull();
     });

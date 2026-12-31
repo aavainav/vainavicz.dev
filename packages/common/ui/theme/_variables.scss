@@ -1,7 +1,7 @@
 // the values that aren't colours; the colours live in _theme.scss
 
-// the font stacks: body, for whatever is read; display, for titles; and mono, for code, in the system's own. the web app's index.html loads the fonts, as an
-// @import here would keep the page blank until the font server answered
+// the font stacks: body, for whatever is read; display, for titles; and mono, for code, in the system's own. the web
+// app's index.html loads the fonts, as an @import here would keep the page blank until the font server answered
 $font-body:                                     Inter, system-ui, sans-serif;
 $font-display:                                  "Instrument Serif", Georgia, serif;
 $font-mono:                                     ui-monospace, monospace;

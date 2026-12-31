@@ -5,7 +5,7 @@ export const page: IAppPage = {
     description: "This site, loaded into itself. The shell opens first, then this app joins it like any other.",
     facts: [
         { name: "Built with", value: "React, TypeScript and @shrub/core" },
-        { link: "https://github.com/aavainav/vainavicz.dev", name: "Source", value: "GitHub" }
+        { link: "https://github.com/aavainav/vainavicz.dev", name: "Source", value: "aavainav/vainavicz.dev" }
     ],
     sample: {
         code: `import { DemoBootstrapper } from "@app/demo";

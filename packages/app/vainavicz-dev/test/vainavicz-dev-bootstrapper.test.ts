@@ -4,6 +4,7 @@ import { IAppService, WorkbenchModule } from "@app/workbench";
 import { ModuleLoader } from "@common/module-loader";
 
 import { VainaviczDevBootstrapper } from "../src";
+import { page } from "../src/page";
 
 describe("VainaviczDevBootstrapper", () => {
     it("loads vainavicz.dev into the workbench as an app, with every module it needs", async () => {
@@ -11,9 +12,10 @@ describe("VainaviczDevBootstrapper", () => {
 
         const services = await act(() => new ModuleLoader().load({ bootstrappers: [VainaviczDevBootstrapper], modules: [WorkbenchModule] }));
 
-        expect(services.get<IAppService>(IAppService).apps.value).toMatchObject([{
+        expect(services.get<IAppService>(IAppService).apps.value).toEqual([{
             id: "vainavicz-dev",
             modules: [{ name: "workbench", tone: 2 }, { name: "react", tone: 0 }, { name: "react-router", tone: 1 }],
+            page,
             title: "vainavicz.dev"
         }]);
     });
