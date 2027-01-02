@@ -101,6 +101,16 @@ describe("toRing", () => {
         expect(places[30].longitude).toBeCloseTo(places[0].longitude, 10);
     });
 
+    it("is as wide on the ground wherever it is, but for right beside a pole", () => {
+        const toWidth = (latitude: number): number => {
+            const longitudes = toRing({ latitude, longitude: 0 }, 0.1, 1).map(place => place.longitude);
+            return Math.max(...longitudes) - Math.min(...longitudes);
+        };
+
+        // lines of longitude are half as far apart at 60 degrees north as on the equator
+        expect([0, 60, 89].map(latitude => Number(toWidth(toRadians(latitude)).toFixed(3)))).toEqual([0.2, 0.4, 1]);
+    });
+
     it("goes only part of the way when it is given the angles", () => {
         const places = toRing(place, 0.1, 0.5, [180, 270, 360]);
 
@@ -120,6 +130,8 @@ describe("toPlanetDot", () => {
         expect([middle.x, middle.y, middle.width].map(value => Number(value.toFixed(3)))).toEqual([640, 286, 2]);
         expect(side.x).toBeCloseTo(840, 0);
         expect(side.width).toBeCloseTo(1, 1);
+        // halfway, in how squarely it faces us
+        expect(toPlanetDot(planet, { latitude: planet.tilt - toRadians(60), longitude: 0 }, 2).width).toBeCloseTo(1.5, 5);
     });
 });
 
@@ -156,15 +168,15 @@ describe("cutIntoBands", () => {
 describe("shareBelts", () => {
     it("gives each module its belts' lines and shapes", () => {
         const toBelt = (index: number): IPart => ({ label: { side: 0.5, x: index, y: 0 }, lines: [{ opacity: 1, points: [], width: index }], shapes: [{ isFilled: false, opacity: 1, radius: 1, width: 1, x: index, y: 0 }] });
-        const belts = [0, 1, 2, 3, 4, 5].map(toBelt);
+        const surfaces = [0, 1, 2, 3, 4, 5].map(toBelt);
 
         for (const count of [1, 2, 3, 4, 5, 6]) {
-            const parts = shareBelts(belts, count);
+            const parts = shareBelts(surfaces, count);
 
             expect(parts).toHaveLength(count);
-            expect(parts.flatMap(({ lines }) => lines)).toEqual(belts.flatMap(({ lines }) => lines));
+            expect(parts.flatMap(({ lines }) => lines)).toEqual(surfaces.flatMap(({ lines }) => lines));
             expect(parts.map(({ shapes }) => shapes?.length)).toEqual(parts.map(({ lines }) => lines.length));
-            expect(parts.flatMap(({ shapes }) => shapes)).toEqual(belts.flatMap(({ shapes }) => shapes));
+            expect(parts.flatMap(({ shapes }) => shapes)).toEqual(surfaces.flatMap(({ shapes }) => shapes));
         }
     });
 });

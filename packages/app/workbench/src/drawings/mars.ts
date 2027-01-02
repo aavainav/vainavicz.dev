@@ -20,7 +20,7 @@ const planet: IPlanet = { center: { x: 640, y: 286 }, radius: 196, tilt: toRadia
 const beltEdges = [90, 58, 30, 5, -18, -50, -90].map(toRadians);
 /** The belt the dunes are in. */
 const duneBelt = 4;
-/** The radius a crater has a dot in its middle from. */
+/** The radius, in radians, that a crater is wider than if it has a dot in its middle. */
 const dottedRadius = 0.07;
 
 const craters = [
@@ -48,7 +48,7 @@ const moons = [
     { craters: [], radius: 7, x: 890, y: 120 }
 ];
 
-/** A crater at a place given in degrees. */
+/** A crater or a volcano, at a place given in degrees. */
 function toCrater(latitude: number, longitude: number, radius: number): ICrater {
     return { latitude: toRadians(latitude), longitude: toRadians(longitude), radius };
 }
@@ -88,7 +88,7 @@ function createVolcano(volcano: ICrater): ReadonlyArray<ISurfaceLine> {
         style: index === 0 || index === 3 ? { opacity: 1, width: 1.6 } : { opacity: 0.65, width: 1.05 }
     }));
     const ridges = toSteps(0, 330, 30).map(toRadians).map(angle => ({
-        places: [0.55, 0.95].map(share => ({ latitude: latitude + radius * share * 0.9 * Math.sin(angle), longitude: longitude + radius * share * Math.cos(angle) })),
+        places: [0.55, 0.65, 0.75, 0.85, 0.95].map(share => ({ latitude: latitude + radius * share * 0.9 * Math.sin(angle), longitude: longitude + radius * share * Math.cos(angle) })),
         style: { opacity: 0.5, width: 0.9 }
     }));
     return [...rings, ...ridges];
@@ -99,7 +99,13 @@ function createCanyon(): ReadonlyArray<ISurfaceLine> {
     const toNorth: Course = longitude => -3 + 2.2 * Math.sin(longitude * 0.21) + 1.4 * Math.sin(longitude * 0.53);
     const toSouth: Course = longitude => -10 + 2 * Math.sin(longitude * 0.17 + 2) + 1.6 * Math.sin(longitude * 0.61);
     const layers = [0.38, 0.7].map(share => toCourse(longitude => toNorth(longitude) * (1 - share) + toSouth(longitude) * share, toSteps(-66, 64, 2), { opacity: 0.55, width: 1 }));
-    const gullies = toSteps(-70, 63, 7).map(start => toCourse(longitude => longitude === start ? toSouth(start) : -13.5, [start, start + 2], { opacity: 0.55, width: 1 }));
+    const gullies = toSteps(-70, 63, 7).map(start => ({
+        places: toSteps(0, 1, 1 / 8).map(along => ({
+            latitude: toRadians(toSouth(start) + (-13.5 - toSouth(start)) * along),
+            longitude: toRadians(start + 2 * along)
+        })),
+        style: { opacity: 0.55, width: 1 }
+    }));
     return [...[toNorth, toSouth].map(wall => toCourse(wall, toSteps(-72, 70, 2), { opacity: 1, width: 1.7 })), ...layers, ...gullies];
 }
 

@@ -20,6 +20,19 @@ function toDistance({ x, y }: IPoint): number {
     return Math.hypot(x - 640, y - 286);
 }
 
+/** The latitude of a point on the side of the planet facing us, in radians. */
+function toLatitude({ x, y }: IPoint): number {
+    const tilt = 11 * Math.PI / 180;
+    const across = (x - 640) / 196;
+    const up = (286 - y) / 196;
+    return Math.asin(up * Math.cos(tilt) + Math.sqrt(Math.max(0, 1 - across * across - up * up)) * Math.sin(tilt));
+}
+
+/** The latitude of an edge between bands that are as high as each other: `0` is the north pole, and the last the south. */
+function toEdge(count: number, index: number): number {
+    return index === 0 ? Math.PI / 2 : index === count ? -Math.PI / 2 : Math.asin((1 - 2 * index / count) * Math.cos(11 * Math.PI / 180));
+}
+
 /** The lines of a part that aren't its outline: what is on the surface there. */
 function toSurface({ lines }: IPart): ReadonlyArray<ILine> {
     return lines.filter(({ width }) => width < 1.8);
@@ -67,12 +80,30 @@ describe("createMarsParts", () => {
     });
 
     it("draws each belt's own kind of ground", () => {
-        // the brightest lines of each belt: the ragged edge of the ice, the rims of nine craters, the outer and inner rings of four volcanoes, the
-        // canyon's two walls, three lines of dunes and the edge of the southern ice
-        const styles = ["0.95 1.4", "1 1.5", "1 1.6", "1 1.7", "0.8 1.2", "0.95 1.4"];
-        const found = createMarsParts(6).map((part, belt) => toSurface(part).filter(({ opacity, width }) => `${opacity} ${width}` === styles[belt]).length);
+        // how many lines each belt has of each opacity and width, in the handoff's file
+        const expected = [
+            { "0.7 1.2": 15, "0.95 1.4": 1 },
+            { "0.65 1": 9, "1 1.5": 9 },
+            { "0.5 0.9": 48, "0.65 1.05": 8, "1 1.6": 8 },
+            { "0.55 1": 22, "1 1.7": 2 },
+            { "0.5 1": 4, "0.8 1.2": 3 },
+            { "0.6 1.05": 3, "0.95 1.4": 1 }
+        ];
 
-        expect(found).toEqual([1, 9, 8, 2, 3, 1]);
+        createMarsParts(6).forEach((part, belt) => {
+            const styles = toSurface(part).map(({ opacity, width }) => `${opacity} ${width}`);
+
+            expect(Object.fromEntries(styles.map(style => [style, styles.filter(other => other === style).length]))).toEqual(expected[belt]);
+        });
+    });
+
+    it("curls the valleys of the northern ice out from the pole to the right", () => {
+        const valleys = createMarsParts(6)[0].lines.filter(({ width }) => width === 1.2);
+        // the first of the two that start nearest to us, just left of the pole
+        const nearest = valleys.reduce((low, line) => line.points[0].y > low.points[0].y + 0.001 ? line : low);
+
+        expect(nearest.points[0].x).toBeLessThan(640);
+        expect(nearest.points[nearest.points.length - 1].x).toBeGreaterThan(640);
     });
 
     it("draws as much on each belt as the handoff's Mars, between the same heights", () => {
@@ -119,17 +150,15 @@ describe("createMarsParts", () => {
         }
     });
 
-    it("keeps the surface of a band inside it past six modules", () => {
+    it("keeps what is on a band inside it past six modules", () => {
         for (const count of pastSix) {
-            const parts = createMarsParts(count);
-            // a band's edge down the middle of the planet, where it is lowest: the point of the line there
-            const middles = parts.slice(1).map(({ lines }) => lines[0].points.reduce((low, point) => point.y > low.y ? point : low));
-            // all but the last point of each line, which is the first of its next piece when the line goes on into another band
-            const centers = parts.map(part => toSurface(part).flatMap(({ points }) => points.slice(0, -1)).filter(({ x }) => Math.abs(x - 640) < 12).map(({ y }) => y));
+            createMarsParts(count).forEach((part, index) => {
+                const dots = (part.shapes ?? []).flatMap(shape => "x" in shape ? [shape] : []);
+                const latitudes = [...toSurface(part).flatMap(({ points }) => points), ...dots].map(toLatitude);
 
-            middles.forEach(({ y }, index) => {
-                expect(centers[index].filter(height => height > y + 1)).toEqual([]);
-                expect(centers[index + 1].filter(height => height < y - 1)).toEqual([]);
+                // a line runs on to the next band by no more than one of its steps, the longest of which are the valleys'
+                expect(latitudes.filter(latitude => latitude > toEdge(count, index) + 0.05 || latitude < toEdge(count, index + 1) - 0.05)).toEqual([]);
+                expect(dots.map(toLatitude).filter(latitude => latitude > toEdge(count, index) || latitude < toEdge(count, index + 1))).toEqual([]);
             });
         }
     });
@@ -150,6 +179,16 @@ describe("createMarsParts", () => {
 
         // the eighth of the twenty-four bands is south of every crater
         expect(createMarsParts(24).slice(8).flatMap(({ shapes }) => shapes)).toEqual([]);
+    });
+
+    it("puts the names just outside the planet, on the left and the right in turn past six modules", () => {
+        for (const count of pastSix) {
+            const names = createMarsParts(count).map(({ label }) => label);
+
+            expect(names.map(({ side }) => side)).toEqual(names.map((_, index) => index % 2 === 0 ? -0.5 : 0.5));
+            expect(names.filter(({ side, x }) => side * (x - 640) < 0)).toEqual([]);
+            expect(names.filter(label => toDistance(label) < 200 || toDistance(label) > 220)).toEqual([]);
+        }
     });
 
     it("leaves room for a line of text between two names on the same side, up to twenty-four modules", () => {
@@ -177,6 +216,8 @@ describe("createMars", () => {
 
         expect(moons.map(({ radius, x, y }) => [x, y, radius])).toEqual([[398, 140, 10], [890, 120, 7]]);
         expect(moons.filter(moon => toDistance(moon) < 196 + moon.radius)).toEqual([]);
+        // the shade inside their lower right edges
+        expect(scenery.lines).toHaveLength(5);
     });
 
     it("leaves few stars behind the planet", () => {
