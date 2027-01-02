@@ -1,7 +1,11 @@
+import { ComponentType } from "react";
+
 /** Defines an app on the site, as its module registers it. */
 export interface IApp {
     /** What it is known by: the name of its module (`vainavicz-dev`). */
     readonly id: string;
+    /** What its page shows under its title; without it, the page says that there is more to come. It can use the site's services. */
+    readonly page?: ComponentType;
     /** Its name, as the site shows it. */
     readonly title: string;
 }

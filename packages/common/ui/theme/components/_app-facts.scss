@@ -1,0 +1,46 @@
+@use "../variables" as v;
+
+// what there is to know about an app, on its page: each fact's name, then what it says, in two columns
+
+.app-facts {
+    margin: 32px 0 0;
+    max-width: v.$app-page-width;
+}
+
+.app-facts__fact {
+    border-top: v.$line-width solid var(--ui-line);
+    display: grid;
+    gap: 4px 24px;
+    grid-template-columns: 120px 1fr;
+    padding: 12px 0;
+}
+
+.app-facts__name {
+    color: var(--ui-muted);
+}
+
+.app-facts__value {
+    margin: 0;
+    min-width: 0;
+}
+
+// as tall as a finger needs, reaching over the space round the fact, so its row is no taller than the others
+.app-facts__link {
+    display: inline-block;
+    margin: -11px 0;
+    padding: 11px 0;
+}
+
+@media (max-width: 760px) {
+    // a fact's name goes over it, as there is no room beside it
+    .app-facts__fact {
+        gap: 10px;
+        grid-template-columns: 1fr;
+    }
+
+    // it reaches down more than up, clear of the fact's name
+    .app-facts__link {
+        margin: -4px 0 -12px;
+        padding: 4px 0 17px;
+    }
+}
