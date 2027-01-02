@@ -39,9 +39,9 @@ Its styles are `@common/ui`'s, not its own.
   (`ScrollRestoration`, in the shell).
 - **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
 - **A page that isn't an app is linked from the header**, in `workbench-links`, on every page of the shell; the list of
-  apps on the front page is for apps alone. The devtools are the only one so far. The link to
-  the page open is underlined, and has `aria-current`, on a module's page in the devtools too. On a phone the links have
-  a row of their own, under the site's name.
+  apps on the front page is for apps alone. The devtools are the only one so far. The link to the page open is
+  underlined, and has `aria-current`, on a module's page in the devtools too. On a phone the links have a row of their
+  own, under the site's name.
 - **The devtools are a page in the shell**, at `/devtools`. They are in the main bundle, though their page is a chunk of
   its own. `WorkbenchBootstrapper` lists `DevtoolsModule` after `WorkbenchModule`, which adds the shell's route, waits
   for the devtools to add theirs to it (`next`), then creates the router, as a route added after that is ignored.
@@ -148,7 +148,7 @@ drawing picked, and the shell drawn before it has arrived; and the shell drawn b
 is then configured once it lands.
 `devtools.test.ts`: the devtools opened at their own address, in the shell, counting the modules as they load, with
 their link in the header marked as the page open; and the shell drawn when they fail to configure, with the link
-unmarked.
+unmarked on the front page.
 `workbench-module.test.ts`: an app registered through the workbench's configuration. `app-service.test.ts`: the apps
 held, and all of them raised as one registers; the modules of an app that needs one, six and twelve; the tone of a
 module two apps share, and of an app another needs; the first app chosen, then another; the apps in the loader's order,

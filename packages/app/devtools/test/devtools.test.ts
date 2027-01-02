@@ -142,7 +142,7 @@ describe("Devtools", () => {
         expect(map.classList).toContain("devtools-module-map");
     });
 
-    it("moves the window to the top of a page opened with it out of sight, but not on the way back", async () => {
+    it("moves the window to the top of a page opened with it above the window, but not on the way back", async () => {
         openDevtools("/devtools");
         const scrolled = placeTop(-200);
 

@@ -153,7 +153,7 @@ Every other id starts with `devtools-` too. They are for tests; styling is by th
 - `devtools.test.ts`: the main page at its own address alone; a name no module has, and the way back; a module's page,
   followed as it loads, and another opened from it at its top; a module's way lit by the pointer, by the focus, by its
   row in the list and by its page being open; the sky behind the map; and the window moved to the top of a page opened
-  with it out of sight, but not of one in sight, nor on the way back.
+  with it above the window, but not of one in sight, nor on the way back.
 - `error-panel.test.ts`: the step, message and stack, however the browser writes one, or with none; which modules failed
   with it, those that need it through another included, and one that loaded all the same; and its load steps and
   the link to its page, or neither on that page.
