@@ -1,5 +1,5 @@
 // the devtools' colours, as custom properties: a component reads var(--devtools-...) for every colour it draws in. they
-// are set on the devtools' own root and never on :root, so they reach nothing of the app's
+// are set on the devtools' own root and never on :root, so they reach nothing of the site's
 
 @use "sass:list";
 

@@ -14,7 +14,7 @@ export interface IErrorPanelProps {
     readonly isOpen?: boolean;
     /** The module that failed. */
     readonly module: IAppModule;
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
 
     /** Called with the module's name as the pointer or the focus reaches the panel, and with nothing as it leaves. */
@@ -88,7 +88,7 @@ export const ErrorPanel = ({ error, isOpen = false, module, modules, onPoint }: 
             {!isOpen && <LoadSteps module={module} />}
             <div className="devtools-error-panel__foot">
                 <span className="devtools-error-panel__effect">{toEffect(modules, module)}</span>
-                {!isOpen && <Link className="devtools-error-panel__open" aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
+                {!isOpen && <Link className="devtools-error-panel__open" preventScrollReset aria-label={`Open module ${module.name}`} to={`/devtools/${module.name}`}>Open module →</Link>}
             </div>
         </section>
     );

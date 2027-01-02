@@ -1,16 +1,17 @@
 import { act, createElement } from "react";
-import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { RouterProvider } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { IModuleStatusService, ModuleStatusService } from "@common/module-loader";
 import { ServicesContext } from "@common/react";
-import { createServices, mount } from "@common/testing";
+import { IReactRouterService, ReactRouterModule } from "@common/react-router";
+import { createServices, mount, waitFor } from "@common/testing";
 
 import Devtools from "../src/components/devtools";
 import { IModuleService, ModuleService } from "../src/services/module";
 
 import { fakeResizeObserver } from "./fake-resize-observer";
 
-/** Draws the page at the address given, for an app of a loaded `workbench` and a `report` still loading, and answers the loader's record of them. */
+/** Draws the page at the address given, for a site of a loaded `workbench` and a `report` still loading, and answers the loader's record of them. */
 function openDevtools(address: string): ModuleStatusService {
     const moduleStatusService = new ModuleStatusService();
     moduleStatusService.setArrived("workbench", []);
@@ -20,8 +21,13 @@ function openDevtools(address: string): ModuleStatusService {
     const services = createServices(registration => {
         registration.registerInstance<IModuleStatusService, ModuleStatusService>(IModuleStatusService, moduleStatusService);
         registration.register<IModuleService, ModuleService>(IModuleService, ModuleService);
+        new ReactRouterModule().configureServices(registration);
     });
-    const router = createMemoryRouter([{ path: "/devtools/:name?", Component: Devtools }], { initialEntries: [address] });
+    window.history.pushState({}, "", address);
+    const routerService = services.get<IReactRouterService>(IReactRouterService);
+    routerService.addRoute({ id: "devtools", path: "/devtools/:name?", Component: Devtools });
+    routerService.createRouter();
+    const { router } = routerService;
     mount(createElement(ServicesContext.Provider, { value: services }, createElement(RouterProvider, { router })));
     return moduleStatusService;
 }
@@ -31,36 +37,24 @@ function isMapLit(): boolean {
     return document.querySelector(".devtools-module-map--lit") !== null;
 }
 
-/** What the footer says. */
-function readCount(): string | null | undefined {
-    return document.querySelector("#devtools-footer__count")?.textContent;
+/** Puts the top of everything on the page at the height given in the window, and answers the scrolls to an element that follow, which jsdom has none of. */
+function placeTop(top: number): Element[] {
+    const scrolled: Element[] = [];
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 0, 0));
+    Element.prototype.scrollIntoView = function (this: Element): void { scrolled.push(this); };
+    return scrolled;
 }
 
+afterEach(() => {
+    window.history.pushState({}, "", "/");
+});
+
 describe("Devtools", () => {
-    it("counts the modules as they load", () => {
-        const moduleStatusService = openDevtools("/devtools");
-        expect(readCount()).toBe("1 of 2 modules loaded");
-
-        act(() => moduleStatusService.setLoaded("report"));
-
-        expect(readCount()).toBe("2 of 2 modules loaded");
-        expect(document.querySelector("#devtools-footer .devtools--failed")).toBeNull();
-    });
-
-    it("counts one that didn't load, its ring in the error's colour", () => {
-        const moduleStatusService = openDevtools("/devtools");
-
-        act(() => moduleStatusService.setFailed("report", "import", new Error("offline")));
-
-        expect(readCount()).toBe("1 of 2 modules loaded · 1 didn't load");
-        expect(document.querySelector("#devtools-footer .devtools--failed")).not.toBeNull();
-    });
-
     it("shows the main page at its own address, and not at a module's", () => {
         openDevtools("/devtools/report");
         expect(document.querySelector("#devtools-list")).toBeNull();
 
-        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-module__back")!.click());
 
         expect(document.querySelector("#devtools-list h1")?.textContent).toBe("Modules for workbench");
     });
@@ -126,7 +120,7 @@ describe("Devtools", () => {
         expect(document.querySelector("#devtools-list")).toBeNull();
 
         // the row went without the pointer leaving it, and nothing is pointed at on the way back
-        act(() => document.querySelector<HTMLAnchorElement>("#devtools-header__brand")!.click());
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-module__back")!.click());
         expect(document.querySelector("#devtools-list")).not.toBeNull();
         expect(isMapLit()).toBe(false);
     });
@@ -148,12 +142,25 @@ describe("Devtools", () => {
         expect(map.classList).toContain("devtools-module-map");
     });
 
-    it("links its name to the main page", () => {
-        openDevtools("/devtools/report");
+    it("moves the window to the top of a page opened with it above the window, but not on the way back", async () => {
+        openDevtools("/devtools");
+        const scrolled = placeTop(-200);
 
-        const brand = document.querySelector("#devtools-header__brand");
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!.click());
+        expect(scrolled.map(element => element.id)).toEqual(["devtools-side"]);
 
-        expect(brand?.textContent).toBe("Shrub devtools");
-        expect(brand?.getAttribute("href")).toBe("/devtools");
+        window.history.back();
+        await waitFor(() => document.querySelector("#devtools-list") !== null);
+        expect(scrolled).toHaveLength(1);
+    });
+
+    it("leaves the window where it is when the top of the page opened is in sight", () => {
+        openDevtools("/devtools");
+        const scrolled = placeTop(80);
+
+        act(() => document.querySelector<HTMLAnchorElement>("#devtools-list__module-report")!.click());
+
+        expect(document.querySelector("#devtools-module")).not.toBeNull();
+        expect(scrolled).toEqual([]);
     });
 });

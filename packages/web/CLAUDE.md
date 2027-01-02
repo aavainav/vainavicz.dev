@@ -4,7 +4,7 @@ The Vite app that serves the site: `index.html`, with the page's title, its desc
 element; and `src/main.tsx`, which imports the site's stylesheet, and the devtools', and starts the workbench. It holds
 no features of its own.
 
-Package dependencies: `@app/demo`, `@app/vainavicz-dev`, `@app/workbench`, `@common/devtools`, `@common/ui`,
+Package dependencies: `@app/demo`, `@app/devtools`, `@app/vainavicz-dev`, `@app/workbench`, `@common/ui`,
 `sass-embedded` (which Vite compiles their SCSS with).
 
 ## How it works

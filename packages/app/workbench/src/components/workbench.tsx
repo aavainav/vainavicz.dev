@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, Outlet, ScrollRestoration } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
 
 import { StatusLine } from "./status-line";
 
@@ -12,7 +12,7 @@ export const Workbench = (): React.JSX.Element => (
         <header id="workbench-header" className="workbench__header">
             <Link id="workbench-header__brand" className="workbench__brand" to="/">vainavicz.dev</Link>
             <nav id="workbench-links" className="workbench__links">
-                <Link id="workbench-links__devtools" className="workbench__link" to="/devtools">Devtools</Link>
+                <NavLink id="workbench-links__devtools" className={({ isActive }) => isActive ? "workbench__link workbench__link--current" : "workbench__link"} to="/devtools">Devtools</NavLink>
             </nav>
             <a id="workbench-header__github" className="workbench__github" href={github} rel="noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
         </header>

@@ -10,7 +10,7 @@ import { LoadSteps } from "./load-steps";
 export interface IModulePageProps {
     /** The module it is about. */
     readonly module: IAppModule;
-    /** Every module of the app's, the shell included. */
+    /** Every module of the site's, the shell included. */
     readonly modules: ReadonlyArray<IAppModule>;
 
     /** Called with a module's name as the pointer or the focus reaches a link to it, and with nothing as it leaves. */
@@ -29,7 +29,7 @@ interface IModuleRelation {
     readonly title: string;
 }
 
-/** What became of a module that failed, and whether the rest of the app went on without it. */
+/** What became of a module that failed, and whether the rest of the site went on without it. */
 function toFailure(modules: ReadonlyArray<IAppModule>, module: IAppModule): string {
     const { arrivedAt, dependents, error } = module;
     const step = error ? ` in ${error.step}` : "";
@@ -73,7 +73,7 @@ function toRelations(modules: ReadonlyArray<IAppModule>, { dependencies, depende
 export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): React.JSX.Element => (
     <div id="devtools-module" className={`devtools-module-page devtools-module-page--${module.status} ${toToneClass(module)}`}>
         <div className="devtools-module-page__top">
-            <Link id="devtools-module__back" className="devtools-module-page__back" to="/devtools">
+            <Link id="devtools-module__back" className="devtools-module-page__back" preventScrollReset to="/devtools">
                 <span aria-hidden="true">← </span>All modules
             </Link>
             <span id="devtools-module__status" className="devtools-module-page__status">{statusWords[module.status]}</span>
@@ -94,6 +94,7 @@ export const ModulePage = ({ module, modules, onPoint }: IModulePageProps): Reac
                                 <li key={link.name}>
                                     <Link
                                         className={`devtools-module-page__link ${toToneClass(link)}`}
+                                        preventScrollReset
                                         to={`/devtools/${link.name}`}
                                         onBlur={() => onPoint(undefined)}
                                         onFocus={() => onPoint(link.name)}

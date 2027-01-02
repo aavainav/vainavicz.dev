@@ -16,7 +16,7 @@
         "test-watch": "vitest"
     },
     "dependencies": {
-        "@common/devtools": "1.0.0",
+        "@app/devtools": "1.0.0",
         "@common/event-emitter": "1.0.0",
         "@common/module-loader": "1.0.0",
         "@common/react": "1.0.0",

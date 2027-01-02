@@ -1,10 +1,10 @@
-# `@common/devtools`
+# `@app/devtools`
 
-Devtools for an app built from `@shrub/core` modules: its modules as a map and a list, and a page for each. **It is
-being built**; each part is described here as it is added.
+The site's devtools, which show a visitor how the site is put together from `@shrub/core` modules: its modules as a map
+and a list, and a page for each. **It is being built**; each part is described here as it is added.
 
-It is a shrub module, `DevtoolsModule`, its one export. An app that uses it must load its modules with
-`@common/module-loader`, whose record of them it shows.
+It is a shrub module, `DevtoolsModule`, its one export. It shows the loader's (`@common/module-loader`) record of the
+site's modules.
 
 @shrub/core is Jeremy Vainavicz's ([github.com/jjvainav/shrub](https://github.com/jjvainav/shrub), MIT), a dependency
 this package is built on.
@@ -15,11 +15,16 @@ Module dependencies: `ReactRouterModule`. Package dependencies: `@common/event-e
 ## The page
 
 `DevtoolsModule` (`src/module.ts`), named `devtools`, registers `IModuleService` and adds one route,
-`/devtools/:name?`, beside the app's own. **An app lists it before its workbench** in the loader's `modules`: the
-workbench creates the router as it configures, and a route added after that is ignored.
+`devtools/:name?`, to the shell's, `workbench`, so the page is in the shell's main area. **The workbench lists it after
+itself** in the loader's `modules`, and waits for it (`next`) between adding the shell's route and creating the router:
+the shell's route has to be there first, and one added after the router is created is ignored. It can't depend on
+`WorkbenchModule`, as `@app/workbench` depends on this package.
 
-The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` doesn't export it. It draws the header,
-the map, the page's pane and the footer's counts, and says so when no module has the name in the address.
+The page (`src/components/devtools.tsx`) is a chunk of its own, so `index.ts` doesn't export it. It draws the map and
+the page's pane, and says so when no module has the name in the address. Its links keep the window where it is scrolled
+(`preventScrollReset`), as on a narrow screen the shell would otherwise go back to the map, above the page just opened.
+If that leaves the top of the page above the window, the window goes to it, but not on the way back, when the shell
+returns to where it was.
 
 At `/devtools` the pane holds the main page, `ModuleList` (`src/components/module-list.tsx`): the shell's name, how many
 modules have loaded, and when the last of those arrived. Under them is every module but the shell, each row a link to
@@ -42,11 +47,11 @@ lifecycle methods, saying whether it ran, failed, wasn't reached, or isn't used,
 loader records no step as it runs, so of one still loading it says only that its import ran, once it has arrived. A
 module that fails because one it needs did fails at the step it had come to, whether or not it defines that one.
 
-The pane is a new one for each address (its `key`), so a page opens at its top.
+The pane is a new one for each address (its `key`), so its own scroll starts at the top.
 
 ## The modules
 
-`IModuleService` (`src/services/module.ts`) holds the app's modules as the devtools show them: `modules`, an
+`IModuleService` (`src/services/module.ts`) holds the site's modules as the devtools show them: `modules`, an
 `IObservableValue` of `IAppModule` (`src/models/module.ts`), worked out from the loader's `IModuleStatusService` and
 again each time its `entries` change. The loader keeps every entry, so the service can be made at any time. Components
 follow `modules`, and none reads the loader's entries itself.
@@ -58,7 +63,7 @@ follow `modules`, and none reads the loader's entries itself.
   classes, `devtools--failed` among them once it has failed.
 - `statusWords` is what each status is called on the page, and `toSeconds` writes a time.
 - `needsFailed` is whether a module needs one that failed, and so failed because of it.
-- The shell is `workbench`, a constant until an app needs another name.
+- The shell is `workbench`, a constant.
 
 ## The map
 
@@ -76,7 +81,7 @@ The shell has no way to light. The star grows, and its name is drawn over the re
 module pointed at, or with the focus, so that other parts of the page can light the map too.
 
 `MapSky` (`src/components/map-sky.tsx`) draws the specks of light behind the map, for looks alone. They are the same for
-every app, and are scaled to fill the pane.
+every set of modules, and are scaled to fill the pane.
 
 `src/map/` works out the map's shape from the modules' names and dependencies. It is pure functions, and knows
 nothing of React, services, colours or a module's status.
@@ -102,15 +107,16 @@ nothing of React, services, colours or a module's status.
 
 ## The theme
 
-`theme/` is the devtools' look, in SCSS, laid out as `@shrub-app/ui`'s is. An app imports
-`@common/devtools/theme/_main.scss` beside its own stylesheet, and needs `sass-embedded` to compile it.
+`theme/` is the devtools' look, in SCSS, laid out as `@shrub-app/ui`'s is. The web app imports
+`@app/devtools/theme/_main.scss` beside the site's stylesheet, and compiles it with `sass-embedded`.
 
 - `_main.scss`: the entry, which `@use`s the theme, then each component's partial, alphabetically.
 - `_theme.scss`: the colours, as `--devtools-<name>` on `.devtools`, the root element, never on `:root`. A module's
   colour is `--devtools-tone`, set by `devtools--tone-0` to `-9`, `--tone-root`, `--tone-shell` or `--failed`, which
   wins over the others.
 - `_variables.scss`: the font stacks and `$line-width`.
-- `components/_devtools.scss`: the frame: header, map pane, side pane and footer, stacked under 1000px.
+- `components/_devtools.scss`: the frame: map pane and side pane, filling the shell's main area, or stacked in it
+  under 1000px.
 - `components/_error-panel.scss`: what went wrong with a module, edged in the error's colour. It sets `--devtools-fill`
   and `--devtools-line` anew for whatever is in it, to suit its own background.
 - `components/_load-steps.scss`: the boxes of a module's load steps, two by two in a narrow pane and one by one on a
@@ -123,23 +129,20 @@ nothing of React, services, colours or a module's status.
 - `components/_module-page.scss`: a module's page: the way back and its status, its star, name and summary, its
   links to other modules, and the room around its load steps.
 
-**This departs from the standard that all styles live in `@common/ui`**: the devtools look the same in any app, so they
-lean on no app's styles. So that they style nothing of the app's either, every selector starts with `.devtools`.
+**This departs from the standard that all styles live in `@common/ui`**: the devtools were made to be used by any app,
+and still have a look of their own. So that they style nothing of the site's either, every selector starts with
+`.devtools`.
 
-The app loads the fonts: Instrument Serif for titles, Inter for whatever is read and JetBrains Mono for code. Each has a
-fallback. The app's `body` should have no margin, as the devtools fill the window.
-
-## Conventions
-
-- **It never depends on an app**: not `@app/*`, `@shrub-app/*` or a `WorkbenchModule`, so any app can use it.
+The site loads the fonts: Instrument Serif for titles, Inter for whatever is read and JetBrains Mono for code. Each has
+a fallback.
 
 ## Element ids
 
-`devtools`, `devtools-header`, `devtools-header__brand`, `devtools-map`, `devtools-map__<module>` (a module's star),
+`devtools`, `devtools-map`, `devtools-map__<module>` (a module's star),
 `devtools-side`, `devtools-list`, `devtools-list__summary`, `devtools-list__module-<module>` (a module's row),
 `devtools-error__module-<module>` (a module's error panel), `devtools-module` (a module's page), `devtools-module__back`,
 `devtools-module__needed-by`, `devtools-module__needs`, `devtools-module__status`, `devtools-module__steps`,
-`devtools-module__summary`, `devtools-missing`, `devtools-missing__home`, `devtools-footer`, `devtools-footer__count`.
+`devtools-module__summary`, `devtools-missing`, `devtools-missing__home`.
 Every other id starts with `devtools-` too. They are for tests; styling is by the BEM classes.
 
 ## Tests
@@ -147,10 +150,10 @@ Every other id starts with `devtools-` too. They are for tests; styling is by th
 `yarn test` runs under jsdom, on `pool: "vmThreads"`, against the `@common` packages' source through the vitest alias;
 `oxc.decorator.legacy` lets `@Singleton` compile.
 
-- `devtools.test.ts`: the footer's counts as the modules load, and one that didn't; the main page at its own address
-  alone; a name no module has, and the way back; a module's page, followed as it loads, and another opened from it at
-  its top; a module's way lit by the pointer, by the focus, by its row in the list and by its page being open; the sky
-  behind the map; and the header's link.
+- `devtools.test.ts`: the main page at its own address alone; a name no module has, and the way back; a module's page,
+  followed as it loads, and another opened from it at its top; a module's way lit by the pointer, by the focus, by its
+  row in the list and by its page being open; the sky behind the map; and the window moved to the top of a page opened
+  with it above the window, but not of one in sight, nor on the way back.
 - `error-panel.test.ts`: the step, message and stack, however the browser writes one, or with none; which modules failed
   with it, those that need it through another included, and one that loaded all the same; and its load steps and
   the link to its page, or neither on that page.
@@ -173,9 +176,9 @@ Every other id starts with `devtools-` too. They are for tests; styling is by th
 - `module-service.test.ts`, against a real `ModuleStatusService`: every module it has recorded, though the service is
   made after they loaded; all of them raised at each change; one moving to its host as it arrives, with the same tone;
   the dependents; and the tones, in turn.
-- `module.test.ts`, in an app that lists the devtools before its workbench: the page opened at its addresses, the
-  browser's back button, every other address left to the workbench, and the devtools among the app's modules.
-- `package.test.ts`: no app's package among the dependencies, or imported anywhere in `src/`.
+- `module.test.ts`, in a site that lists the devtools after its workbench: the page opened in the shell at its
+  addresses, the browser's back button, every other address left to the workbench, and the devtools among the site's
+  modules.
 - `random.test.ts`: the number the design gives a name, and numbers spread from 0 to 1.
 - `sky.test.ts`: how many specks there are of each kind, scattered over the whole sky, and the same every time.
 - `stars.test.ts`: a star for each module of those apps, inside the map and clear of the others at three sizes; the

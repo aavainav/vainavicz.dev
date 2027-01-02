@@ -3,7 +3,7 @@ import { IReactRouterService, ReactRouterModule } from "@common/react-router";
 
 import { IModuleService, ModuleService } from "./services/module";
 
-/** Defines the devtools module: a page of its own, at `/devtools`, showing the app's modules. An app lists it before the module that creates the router, as a route added after that is ignored. */
+/** Defines the devtools module: a page in the site's shell, at `/devtools`, showing the site's modules. It configures after the workbench adds the shell's route, which the page goes in, and before the workbench creates the router, as a route added after that is ignored. */
 export class DevtoolsModule implements IModule {
     readonly name = "devtools";
     readonly dependencies = [ReactRouterModule];
@@ -13,10 +13,10 @@ export class DevtoolsModule implements IModule {
     }
 
     configure({ services }: IModuleConfigurator): void {
-        services.get<IReactRouterService>(IReactRouterService).addRoute({
+        services.get<IReactRouterService>(IReactRouterService).addChildRoute("workbench", {
             id: "devtools",
-            path: "/devtools/:name?",
-            // a chunk of its own, so an app's visitors don't download the page until one opens it
+            path: "devtools/:name?",
+            // a chunk of its own, so the site's visitors don't download the page until one opens it
             lazy: () => import("./components/devtools").then(module => ({ Component: module.default }))
         });
     }

@@ -23,7 +23,7 @@
     text-decoration: none;
 }
 
-// said for :hover too, as an app may colour its links there
+// said for :hover too, as the site may colour its links there
 .devtools-module-page__back:hover {
     color: var(--devtools-muted);
     text-decoration: underline;
@@ -125,7 +125,7 @@
     width: fit-content;
 }
 
-// said for :hover too, as an app may colour its links there
+// said for :hover too, as the site may colour its links there
 .devtools-module-page__link:hover {
     color: var(--devtools-ink);
     text-decoration: underline;

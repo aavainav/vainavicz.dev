@@ -7,13 +7,13 @@ import { IAppModule, ModuleTone } from "../models/module";
 
 export const IModuleService = createService<IModuleService>("devtools-module-service");
 
-/** Defines the service holding the app's modules, as the devtools show them. */
+/** Defines the service holding the site's modules, as the devtools show them. */
 export interface IModuleService {
     /** Every module, in the order the loader heard of them; changes each time one is first heard of, arrives, loads or fails. */
     readonly modules: IObservableValue<ReadonlyArray<IAppModule>>;
 }
 
-/** The name of the module the others plug into, the same in every app so far. */
+/** The name of the module the others plug into. */
 const shell = "workbench";
 
 /** How many tones the theme has, `devtools--tone-0` to `-9`. */
@@ -49,7 +49,7 @@ function toModules(entries: ReadonlyArray<IModuleEntry>): ReadonlyArray<IAppModu
     }));
 }
 
-/** Holds the app's modules, worked out from the loader's record of them, and again each time it changes. */
+/** Holds the site's modules, worked out from the loader's record of them, and again each time it changes. */
 @Singleton
 export class ModuleService implements IModuleService {
     private readonly current: ObservableValue<ReadonlyArray<IAppModule>>;
