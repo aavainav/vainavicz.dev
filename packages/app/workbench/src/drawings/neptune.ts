@@ -59,8 +59,6 @@ const beltFeathers: ReadonlyArray<IBeltFeather> = [
 ];
 /** The middle of the dark spot, and of the two curves of cloud below it. */
 const spot: IPlace = { latitude: toRadians(-33), longitude: toRadians(-30) };
-/** The belt the spot is in. */
-const spotBelt = 4;
 /** How far the spot and its clouds reach above and below the spot's middle, in radians. */
 const spotReach = { bottom: 0.2, top: 0.105 };
 /** About how many lines of cloud the planet has past six modules, shared out among its bands, each of which has at least two. */
@@ -114,13 +112,19 @@ function createSpot({ latitude, longitude }: IPlace, scale: number = 1): Readonl
     ];
 }
 
+/** The band the middle of the spot is in. */
+function findSpotBand(edges: ReadonlyArray<number>): number {
+    return edges.slice(1).findIndex(bottom => spot.latitude >= bottom);
+}
+
 /** Draws what is on each of Neptune's own six belts. */
 function createBeltClouds(): ReadonlyArray<ReadonlyArray<ILine>> {
+    const spotted = findSpotBand(beltEdges);
     return beltClouds.map((count, belt) => [
         // the first belt's keep off the pole
         ...toSteps(0, count - 1, 1).flatMap(index => createCloud(toLatitude(beltEdges, belt, belt === 0 ? 0.4 + 0.55 * index / count : (index + 1) / (count + 1)), index)),
         ...beltFeathers.filter(feather => feather.belt === belt).flatMap(feather => createFeather(toLatitude(beltEdges, belt, feather.share), feather)),
-        ...(belt === spotBelt ? createSpot(spot) : [])
+        ...(belt === spotted ? createSpot(spot) : [])
     ]);
 }
 
@@ -134,7 +138,7 @@ function placeBeltLabels(): ReadonlyArray<ILabel> {
 function createBandClouds(edges: ReadonlyArray<number>): ReadonlyArray<ReadonlyArray<ILine>> {
     const count = edges.length - 1;
     const lineCount = Math.max(2, Math.round(cloudCount / count));
-    const spotted = edges.slice(1).findIndex(bottom => spot.latitude >= bottom);
+    const spotted = findSpotBand(edges);
     return toSteps(0, count - 1, 1).map(band => {
         const top = Math.min(cloudLimits.top, edges[band]);
         const bottom = Math.max(cloudLimits.bottom, edges[band + 1]);

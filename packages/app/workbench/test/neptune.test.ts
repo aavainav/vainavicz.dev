@@ -81,6 +81,15 @@ describe("createNeptuneParts", () => {
         expect(lineCounts).toEqual([[82], [40, 42], [26, 29, 27], [12, 14, 14, 15, 16, 11]]);
     });
 
+    it("draws the feathers, the spot and the first belt's clouds where the handoff's Neptune has them", () => {
+        const parts = createNeptuneParts(6);
+        const toStarts = (lines: ReadonlyArray<ILine>): ReadonlyArray<ReadonlyArray<number>> => lines.map(({ points: [{ x, y }] }) => [Number(x.toFixed(1)), Number(y.toFixed(1))]);
+
+        expect(parts.map(part => toStarts(findLines(part, 1.6, 1)))).toEqual([[[573.1, 147.6], [673.5, 173.2]], [[566.4, 207.3], [721.6, 229.3]], [[753.5, 264.5], [472.3, 258]], [[690.9, 374.1], [474.3, 323.7]], [[671.1, 406.1]], [[603.6, 450.8]]]);
+        expect(toStarts(findLines(parts[4], 1.9, 1))).toEqual([[599.4, 412.3]]);
+        expect(toStarts(findLines(parts[0], 1, 0.36))).toEqual([[597.2, 121.1], [583.4, 124.4], [569.7, 129.2], [554.2, 137]]);
+    });
+
     it("keeps every line on the planet", () => {
         for (const count of counts) {
             const points = createNeptuneParts(count).flatMap(({ lines }) => lines).flatMap(line => line.points);
@@ -109,6 +118,7 @@ describe("createNeptuneParts", () => {
             const heights = parts.map(({ lines }) => lines.flatMap(({ points }) => points).map(toLatitude));
 
             expect(spotted).toHaveLength(1);
+            expect(findLines(parts[spotted[0]], 1.9, 1)[0].points.filter(({ x }) => x >= 640)).toEqual([]);
             expect(Math.max(...heights[spotted[0]])).toBeGreaterThan(-33);
             expect(Math.min(...heights[spotted[0]])).toBeLessThan(-33);
 
@@ -128,6 +138,38 @@ describe("createNeptuneParts", () => {
 
                 expect(feathers).toHaveLength(isSpotted ? 0 : 1);
                 expect(feathers.flatMap(({ points }) => points).filter(({ x }) => band % 2 === 0 ? x >= 640 : x <= 640)).toEqual([]);
+            });
+        }
+    });
+
+    it("draws each feather as three lines, each above the one before it and shorter", () => {
+        for (const count of pastSix) {
+            for (const part of createNeptuneParts(count).filter(({ lines }) => lines.every(({ width }) => width !== 1.9))) {
+                const feather = [...findLines(part, 1.6, 1), ...findLines(part, 1.3, 0.76), ...findLines(part, 1, 0.52)];
+                const heights = feather.map(({ points }) => toLatitude(points[0]));
+
+                expect(feather).toHaveLength(3);
+                expect(heights).toEqual([...heights].sort((a, b) => a - b));
+                // the last band's can go round the far side of the planet, so only the others have all their points
+                if (feather.every(({ points }) => points.length === 15)) {
+                    const lengths = feather.map(({ points }) => points[14].x - points[0].x);
+                    expect(lengths).toEqual([...lengths].sort((a, b) => b - a));
+                }
+            }
+        }
+    });
+
+    it("draws a feather, and the spot with its clouds, as high as its band has room for past six modules", () => {
+        for (const count of [16, 20, 24]) {
+            // the first and last bands keep their clouds off the poles
+            createNeptuneParts(count).slice(1, -1).forEach((part, index) => {
+                const [top, bottom] = [index + 1, index + 2].map(edge => Math.asin((1 - 2 * edge / count) * Math.cos(15 * radians)) / radians);
+                const spot = [...findLines(part, 1.9, 1), ...findLines(part, 1.2, 0.7)];
+                const marks = spot.length > 0 ? spot : [...findLines(part, 1.6, 1), ...findLines(part, 1, 0.52)];
+                const latitudes = marks.flatMap(({ points }) => points).map(toLatitude);
+
+                // none is drawn higher than in the handoff, where a feather is about 4.8 degrees high
+                expect(Math.max(...latitudes) - Math.min(...latitudes)).toBeGreaterThan(Math.min(4.5, 0.6 * (top - bottom)));
             });
         }
     });

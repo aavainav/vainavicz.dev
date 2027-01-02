@@ -195,8 +195,14 @@ Shrub, the string and the app's name in their places, with few stars behind the 
 module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
-the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
+rings, the moons and the app's name in their places. `neptune.test.ts`: a part for each module, from none to
+twenty-four, and the same ones each time; the names, the number of lines, the feathers and the spot of the handoff's
+Neptune up to six modules; every line on the planet, and past six in its own band, each as high as the others; the spot
+in the part its middle is in, and a feather in every other one, on the left and on the right in turn; some of every band
+showing past the rings and Shrub; the names level with their bands, clear of the planet and its rings, with room between
+them; and Shrub, the rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and
+shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and those drawn
+alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
 a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away from the drawing; the
