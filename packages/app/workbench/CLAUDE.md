@@ -197,11 +197,12 @@ module, from none to twenty, and the same ones each time; the names, and the num
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
 rings, the moons and the app's name in their places. `uranus.test.ts`: a part for each module, from none to twenty-four,
-and the same ones each time; the names, and the number of lines, of the handoff's Uranus up to six modules; every line
-on the planet, which is on its side; bands as wide as each other past six; the four streaks, each inside one band; some
-of every band showing past the rings and Shrub; the names evenly spaced down both sides, clear of the planet and its
-rings, and of the moons up to twelve modules, with room between them up to twenty-four; and Shrub, the rings, the moons
-and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
+and the same ones each time; the names, and the number of lines, of the handoff's Uranus up to six modules, and the
+edges of its bands, its streaks and its clouds; every line on the planet, which is on its side; bands as wide as each
+other past six; the four streaks, each inside one band; some of every band showing past the rings and Shrub; the names
+evenly spaced down both sides, clear of the planet and its rings, and of the moons up to twelve modules, with room
+between them up to twenty-four; and Shrub, the rings, the moons and the app's name in their places. `moon.test.ts`: a
+moon's disc, craters and shade. `sky.test.ts`:
 the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,

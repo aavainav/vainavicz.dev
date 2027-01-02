@@ -52,6 +52,11 @@ function findStreaks(lines: ReadonlyArray<ILine>): ReadonlyArray<ILine> {
     return lines.filter(({ width }) => width === 1.7);
 }
 
+/** A line's first, middle and last points, to the one decimal the handoff's files keep. */
+function toEnds({ points }: ILine): ReadonlyArray<ReadonlyArray<number>> {
+    return [points[0], points[points.length >> 1], points[points.length - 1]].map(({ x, y }) => [Number(x.toFixed(1)), Number(y.toFixed(1))]);
+}
+
 /** Points along a name of the length given, through its middle and along its edges. */
 function toNamePoints({ side, x, y }: { side: number; x: number; y: number }, length: number): ReadonlyArray<IPoint> {
     return [-8, 0, 8].flatMap(down => Array.from({ length: length / 5 + 1 }, (_, index) => ({ x: x + 2 * side * 5 * index, y: y + down })));
@@ -87,6 +92,36 @@ describe("createUranusParts", () => {
 
         // the number of lines in the handoff's file
         expect(lineCounts).toEqual([[40], [20, 20], [13, 14, 13], [6, 7, 7, 7, 7, 6]]);
+    });
+
+    it("draws the bands' edges, the streaks and the clouds where the handoff's Uranus has them", () => {
+        const parts = createUranusParts(6).map(({ lines }) => lines);
+
+        expect(parts.slice(1).map(([edge]) => toEnds(edge))).toEqual([
+            [[498.7, 356.7], [544.9, 265.8], [539.7, 163.9]],
+            [[543.2, 410.5], [602.6, 278.1], [602.2, 132.9]],
+            [[603, 439.5], [666.8, 291.7], [668.7, 130.8]],
+            [[669.5, 441.2], [726.4, 304.4], [730, 156.2]],
+            [[736.2, 411.3], [773.8, 314.4], [778.9, 210.6]]
+        ]);
+        expect(parts.flatMap(findStreaks).map(toEnds)).toEqual([
+            [[503.3, 299.2], [511.4, 269.8], [518.8, 237.8]],
+            [[579.6, 229.6], [581.3, 187.5], [580.9, 157.2]],
+            [[712.3, 420], [724, 394.5], [738.4, 357.3]],
+            [[792.7, 306.5], [795.7, 278.6], [795.7, 259.5]]
+        ]);
+        // the second cloud of each of the first two bands
+        expect(parts.slice(0, 2).map(lines => toEnds(lines.filter(({ opacity }) => opacity < 1)[1]))).toEqual([
+            [[483.1, 302.5], [508.6, 259], [503.9, 206.4]],
+            [[518, 386.2], [572.9, 267.3], [569.1, 144.8]]
+        ]);
+    });
+
+    it("shares out about twenty clouds among the bands past six modules, with at least two for each", () => {
+        // the middle bands, whose clouds all show
+        const cloudCounts = pastSix.map(count => createUranusParts(count)[count >> 1].lines.filter(({ opacity }) => opacity < 1).length);
+
+        expect(cloudCounts).toEqual([3, 3, 2, 2, 2, 2, 2, 2, 2]);
     });
 
     it("keeps every line on the planet", () => {
@@ -230,6 +265,10 @@ describe("createUranus", () => {
     it("draws four rings in front of the planet, over an area that hides it", () => {
         expect(area).toMatchObject({ isFilled: true, opacity: 1, width: 0 });
         expect(area.points.map(toRingRadius).filter(radius => Math.abs(radius - 199.5) > 0.001 && Math.abs(radius - 230.5) > 0.001)).toEqual([]);
+        // it runs along one edge and back along the other, so that it is one band and doesn't cross itself
+        expect(toRingRadius(area.points[60])).toBeCloseTo(199.5, 5);
+        expect(toRingRadius(area.points[61])).toBeCloseTo(230.5, 5);
+        expect(Math.hypot(area.points[61].x - area.points[60].x, area.points[61].y - area.points[60].y)).toBeCloseTo(31, 5);
         expect(front.map(({ points, width }) => [Math.round(toRingRadius(points[0])), width])).toEqual([[202, 1.6], [208, 1], [214, 1], [228, 1.6]]);
         expect(front.flatMap(({ points }) => points).filter(point => toUpright(point).y < -0.001)).toEqual([]);
     });
@@ -242,6 +281,8 @@ describe("createUranus", () => {
             expect(toDistance(below.points[0])).toBeCloseTo(toDistance(points[points.length - 1]), 5);
             expect(below.points[0].y).toBeCloseTo(points[points.length - 1].y, 5);
             expect(above.points[above.points.length - 1].y).toBeCloseTo(points[0].y, 5);
+            // and they stop just short of the planet
+            expect([below.points[below.points.length - 1], above.points[0]].filter(point => toDistance(point) > 173)).toEqual([]);
         });
     });
 

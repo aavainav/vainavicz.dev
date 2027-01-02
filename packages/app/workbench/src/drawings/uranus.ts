@@ -34,9 +34,9 @@ const beltLabels: ReadonlyArray<ILabel> = [
     { side: 0.5, x: 770, y: 158 },
     { side: 0.5, x: 820, y: 330 }
 ];
-/** About how many lines of cloud the planet has past six modules, shared out among its bands, each of which has at least two. */
+/** About how many lines of cloud the planet has past six modules, shared out among its bands, with at least two for each. */
 const cloudCount = 20;
-/** The four streaks, each from its left end. */
+/** The four streaks, each from what is its left end before the planet is tipped over. */
 const streaks: ReadonlyArray<IStreak> = [[66, -40, 60], [38, 20, 46], [-33.7, -62, 40], [-64.8, 10, 50]]
     .map(([latitude, longitude, length]) => ({ latitude: toRadians(latitude), length: toRadians(length), longitude: toRadians(longitude) }));
 /** How far the middle of a streak is north of its ends, in radians. */
@@ -85,7 +85,7 @@ function createBands(edges: ReadonlyArray<number>, labels: ReadonlyArray<ILabel>
     }));
 }
 
-/** Where the names of the bands on one side go past six modules, from the pole inwards: evenly spaced down that side, the pole's in the middle and the others below it and above it by turns. */
+/** Where the names of the bands on one side go past six modules, from the pole inwards: evenly spaced down that side, the pole's in the middle and the others on either side of it by turns. */
 function placeSide(side: -1 | 1, count: number): ReadonlyArray<ILabel> {
     const middle = Math.floor((count - 1) / 2);
     return toSteps(0, count - 1, 1).map(index => {
@@ -102,7 +102,7 @@ function placeLabelsOutside(count: number): ReadonlyArray<ILabel> {
     return [...placeSide(-1, northern), ...[...placeSide(1, count - northern)].reverse()];
 }
 
-/** Draws Uranus with a part for each module, from the north, on its left, to the south. Up to six share out its own six belts; past six, each has a band of its own, all as high as each other. */
+/** Draws Uranus with a part for each module, from the north, on its left, to the south. Up to six share out its own six belts; past six, each has a band of its own, all as wide as each other. */
 export function createUranusParts(count: number): ReadonlyArray<IPart> {
     if (count < beltEdges.length) {
         return shareBelts(createBands(beltEdges, beltLabels, beltClouds), count);
