@@ -20,6 +20,16 @@ export function moveTo<T extends ICircle | ILine>(shape: T, { x, y }: IPoint, sc
         : { ...shape, radius: shape.radius * scale, x: x + shape.x * scale, y: y + shape.y * scale };
 }
 
+/** Turns a point about another, by an angle in degrees: more than 0 is clockwise. */
+export function turnPoint({ x, y }: IPoint, center: IPoint, angle: number): IPoint {
+    const cos = Math.cos(toRadians(angle));
+    const sin = Math.sin(toRadians(angle));
+    return {
+        x: center.x + (x - center.x) * cos - (y - center.y) * sin,
+        y: center.y + (x - center.x) * sin + (y - center.y) * cos
+    };
+}
+
 /** How far apart two boxes are, across or down, whichever is more; less than 0 if they overlap. */
 export function toGap(first: IBox, second: IBox): number {
     return Math.max(Math.abs(first.x - second.x) - first.width - second.width, Math.abs(first.y - second.y) - first.height - second.height);

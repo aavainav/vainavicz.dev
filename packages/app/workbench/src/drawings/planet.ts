@@ -1,5 +1,5 @@
 import { ILabel, ILine, IPart, IPoint } from "../models/drawing";
-import { IPlace, IPlanet, Bend, LineStyle } from "../models/planet";
+import { IPlace, IPlanet, IRipple, Bend, LineStyle } from "../models/planet";
 
 import { toRadians, toSteps } from "./numbers";
 
@@ -46,7 +46,7 @@ export function placePoint({ center, radius, tilt }: IPlanet, { latitude, longit
 }
 
 /** The latitude at a height on the planet's rim: `1` is its top, `0` its middle and `-1` its bottom. */
-function toRimLatitude({ tilt }: IPlanet, height: number): number {
+export function toRimLatitude({ tilt }: IPlanet, height: number): number {
     return Math.asin(height * Math.cos(tilt));
 }
 
@@ -79,6 +79,19 @@ export function toRing({ latitude, longitude }: IPlace, radius: number, squash: 
     return toSteps(0, 360, 12).map(toRadians).map(angle => ({
         latitude: latitude + radius * squash * Math.sin(angle),
         longitude: longitude + radius * Math.cos(angle) / Math.max(0.2, Math.cos(latitude))
+    }));
+}
+
+/** The latitude part of the way down a band: `0` is its top edge and `1` its bottom one. */
+export function toLatitude(edges: ReadonlyArray<number>, band: number, share: number): number {
+    return edges[band] + (edges[band + 1] - edges[band]) * share;
+}
+
+/** The places along a line that ripples round the side of a planet facing us. `bend` moves it out of the way of something on the planet. */
+export function toRipple(latitude: number, { height, shift, waves }: IRipple, bend: Bend = () => 0): ReadonlyArray<IPlace> {
+    return toSteps(-115, 115, 3).map(toRadians).map(longitude => ({
+        latitude: latitude + height * Math.sin(waves * longitude + shift) + bend(latitude, longitude),
+        longitude
     }));
 }
 

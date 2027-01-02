@@ -74,6 +74,8 @@ export interface IScenery {
 export interface ICore {
     /** Shrub itself, with its label in the middle. */
     readonly disc: ICircle;
+    /** What is in front of the parts, in order, drawn before the halo and appearing with it; none for a drawing with nothing there. */
+    readonly front?: ReadonlyArray<ILine>;
     /** The circles around it, drawn before it. */
     readonly halo: ReadonlyArray<ICircle>;
     /** What is drawn over the disc, under Shrub's label, in order; none for a drawing where Shrub is only a disc. */

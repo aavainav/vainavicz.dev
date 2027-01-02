@@ -18,6 +18,16 @@ export interface IPlace {
     readonly longitude: number;
 }
 
+/** Defines the ripple of a line round a planet. */
+export interface IRipple {
+    /** How far it rises and falls, in radians. */
+    readonly height: number;
+    /** How far along it starts, in radians. */
+    readonly shift: number;
+    /** How many times it rises and falls in a turn of the planet. */
+    readonly waves: number;
+}
+
 /** Defines how a line is drawn. */
 export type LineStyle = Pick<ILine, "opacity" | "width">;
 
