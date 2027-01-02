@@ -85,7 +85,31 @@ describe("createTrainsParts", () => {
             expect([path, train].flatMap(({ points }) => points).filter(point => Math.abs(toHeight(point) - radius) > 0.001)).toEqual([]);
             expect(path.points[path.points.length - 1]).toEqual(train.points[0]);
             expect(traces.every(({ points }) => points.every(point => Math.abs(toHeight(point) - toHeight(points[0])) < 0.001))).toBe(true);
-            expect(traces.map(({ points }) => Math.sign(toHeight(points[0]) - radius))).toEqual([1, 1, -1]);
+        }
+    });
+
+    it("keeps the traces as far from the path as the handoff's up to seven modules, then nearer as the trains close up", () => {
+        for (const [count, scale] of [[6, 1], [7, 1], [13, 0.5]]) {
+            const { lines: [path, , ...traces] } = createTrainsParts(count)[0];
+            const heights = traces.map(({ points }) => toHeight(points[0]) - toHeight(path.points[0]));
+
+            expect(heights.map(height => Number(height.toFixed(3)))).toEqual([8 * scale, 14 * scale, -8 * scale]);
+            expect(traces.map(({ opacity }) => opacity)).toEqual([0.3, 0.17, 0.2]);
+        }
+    });
+
+    it("marks each leader with a cross, which shows past the room round it", () => {
+        for (const count of [6, ...manyCounts]) {
+            for (const { shapes = [] } of createTrainsParts(count)) {
+                const reaches = shapes.flatMap(shape => "points" in shape && "width" in shape ? [Math.hypot(shape.points[1].x - shape.points[0].x, shape.points[1].y - shape.points[0].y) / 2] : []);
+                const [room] = shapes.flatMap(shape => "radius" in shape && shape.isFilled ? [shape.radius] : []);
+
+                expect(reaches).toHaveLength(2);
+                expect(Math.min(...reaches)).toBeGreaterThan(room + 0.5);
+                if (count < 8) {
+                    expect([...reaches, room].map(reach => Number(reach.toFixed(3)))).toEqual([13, 13, 10.3]);
+                }
+            }
         }
     });
 
@@ -99,7 +123,8 @@ describe("createTrainsParts", () => {
             expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(0.01);
             expect(Math.min(...gaps)).toBeGreaterThan(14.9);
             expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
-            expect(satellites[0]).toMatchObject({ width: 1.4, ...points[0] });
+            expect(satellites.slice(1, -1).filter(({ opacity }, index) => opacity <= satellites[index].opacity)).toEqual([]);
+            expect(satellites[0]).toMatchObject({ opacity: 0.45, width: 1.4, ...points[0] });
             expect(findLeader(part)).toMatchObject({ opacity: 1, width: 4.8, ...points[points.length - 1] });
         }
     });
@@ -163,7 +188,20 @@ describe("createTrains", () => {
         const ground = scenery.lines.filter(line => !air.includes(line)).flatMap(({ points }) => points);
 
         expect(air.map(({ points }) => toHeight(points[0])).map(Math.round)).toEqual([491, 495, 500, 504]);
+        expect(air.map(({ opacity }) => Number(opacity.toFixed(2)))).toEqual([0.6, 0.46, 0.32, 0.18]);
         expect(ground.filter(point => toHeight(point) > earthRadius + 0.001 || point.y > 542.001 || point.x < 321 || point.x > 959)).toEqual([]);
+    });
+
+    it("has the lines of latitude and longitude that show, and a shallow curve for its bottom", () => {
+        const graticule = scenery.lines.filter(({ opacity }) => opacity === 0.16);
+        // 50 degrees north on the middle of the Earth, as it is tipped away from us
+        const middle = { x: 640, y: 840 - earthRadius * Math.sin(64 * Math.PI / 180) };
+        const nearest = Math.min(...graticule.flatMap(({ points }) => points).map(({ x, y }) => Math.hypot(x - middle.x, y - middle.y)));
+
+        expect(graticule.length).toBeGreaterThan(12);
+        expect(nearest).toBeLessThan(0.5);
+        expect(Math.max(...graticule.flatMap(({ points }) => points).map(({ y }) => y))).toBeGreaterThan(535);
+        expect(graticule.flatMap(({ points }) => points).filter(({ x, y }) => y > 542.001 - 52 * ((x - 640) / 310) ** 2 + 0.1)).toEqual([]);
     });
 
     it("has America on the left and Europe and Africa on the right, with coasts, and the sea between", () => {
@@ -182,13 +220,19 @@ describe("createTrains", () => {
         expect(towns).toHaveLength(150);
         expect(towns.filter(town => !lands.some(land => isInside(town, land)))).toEqual([]);
         expect(towns.filter((town, index) => towns.slice(0, index).some(({ x, y }) => Math.hypot(x - town.x, y - town.y) <= 6))).toEqual([]);
+        expect(towns.filter(({ x, y }) => lands.some(land => land.some(point => Math.hypot(point.x - x, point.y - y) <= 3)))).toEqual([]);
+        expect(scenery.stars.map(({ points, size }) => [points.length, size])).toEqual([[50, 2], [50, 2.6], [50, 3.8]]);
         expect(roads.length).toBeGreaterThan(100);
         expect(roads.filter(({ points: [from, to] }) => Math.hypot(from.x - to.x, from.y - to.y) >= 26)).toEqual([]);
     });
 
     it("keeps the clouds over the sea", () => {
         expect(clouds.length).toBeGreaterThanOrEqual(6);
+        // each rises and falls as it goes
+        expect(clouds.filter(({ points }) => Math.max(...points.map(({ y }) => y)) - Math.min(...points.map(({ y }) => y)) < 3)).toEqual([]);
         expect(clouds.flatMap(({ points }) => points).filter(point => lands.some(land => isInside(point, land)))).toEqual([]);
+        // and clear of the coast
+        expect(clouds.flatMap(({ points }) => points).filter(({ x, y }) => lands.flat().some(point => Math.hypot(point.x - x, point.y - y) < 6))).toEqual([]);
     });
 
     it("has stars in the sky, and none where the Earth is", () => {
@@ -196,7 +240,9 @@ describe("createTrains", () => {
 
         expect(stars.length).toBeGreaterThan(1000);
         expect(stars.filter(star => toHeight(star) < earthRadius && Math.abs(star.x - earth.x) < 300 && star.y < 490)).toEqual([]);
-        // there are some just under it
+        // fewer behind the trains than beside them, and some just under the Earth
+        const countStars = (left: number): number => stars.filter(({ x, y }) => x > left && x < left + 200 && y > 180 && y < 340).length;
+        expect(countStars(540)).toBeLessThan(countStars(140) / 3);
         expect(stars.some(({ x, y }) => Math.abs(x - earth.x) < 300 && y > 545 && y < 640)).toBe(true);
     });
 

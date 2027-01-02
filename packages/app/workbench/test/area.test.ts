@@ -67,6 +67,34 @@ describe("cutLine", () => {
     });
 });
 
+describe("cutLine, with a point on the outline", () => {
+    it("keeps what goes in from there, and nothing that goes out", () => {
+        for (const [x, y] of [[10, 5], [5, 10], [0, 5], [5, 0]] as const) {
+            expect(cutLine(toLine([x, y], [5, 5]), square)).toEqual([toLine([x, y], [5, 5])]);
+            expect(cutLine(toLine([x, y], [2 * x - 5, 2 * y - 5]), square)).toEqual([]);
+        }
+    });
+
+    it("keeps a line whole that touches the outline and comes back, and none of one that only touches a corner", () => {
+        expect(cutLine(toLine([5, 5], [10, 5], [5, 6]), square)).toEqual([toLine([5, 5], [10, 5], [5, 6])]);
+        expect(cutLine(toLine([-5, 5], [5, -5]), square)).toEqual([]);
+    });
+
+    it("cuts there, on a slanted edge, whatever the rounding", () => {
+        const diamond = toPoints([5, 0], [10, 7], [5, 10], [0, 3]);
+
+        for (const share of Array.from({ length: 99 }, (_, index) => (index + 1) / 100)) {
+            const x = 5 + 5 * share;
+            const y = 7 * share;
+            const [cut, ...others] = cutLine(toLine([5, 5], [x, y], [x + 5, y - 5]), diamond);
+
+            expect(others).toEqual([]);
+            expect(cut.points[cut.points.length - 1].x).toBeCloseTo(x);
+            expect(cut.points[cut.points.length - 1].y).toBeCloseTo(y);
+        }
+    });
+});
+
 describe("cutArea", () => {
     it("keeps an area that is inside another, and none of one that is outside it", () => {
         const inner = toPoints([1, 1], [5, 1], [5, 5]);

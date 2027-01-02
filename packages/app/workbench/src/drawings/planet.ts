@@ -127,9 +127,12 @@ export function placeLabels({ center, radius, tilt }: IPlanet, edges: ReadonlyAr
 
 /** Shares a planet's six belts, or whatever else a drawing has six of, out among one to six modules, in order: the nearest to the north first. */
 export function shareBelts(belts: ReadonlyArray<IPart>, count: number): ReadonlyArray<IPart> {
-    return (shares[count - 1] ?? []).map(share => ({
-        label: belts[share.named].label,
-        lines: share.belts.flatMap(belt => belts[belt].lines),
-        shapes: share.belts.flatMap(belt => belts[belt].shapes ?? [])
-    }));
+    return (shares[count - 1] ?? []).map(share => {
+        const shapes = share.belts.flatMap(belt => belts[belt].shapes ?? []);
+        return {
+            label: belts[share.named].label,
+            lines: share.belts.flatMap(belt => belts[belt].lines),
+            ...(shapes.length > 0 ? { shapes } : {})
+        };
+    });
 }

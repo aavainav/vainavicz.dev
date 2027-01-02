@@ -50,6 +50,10 @@ const horizon: ReadonlyArray<IPoint> = [
     ...toSteps(-131, -49, 1).map(angle => toPointAround(earth.center, earth.radius, angle)),
     ...toSteps(-304, 304, 8).map(offset => ({ x: earth.center.x - offset, y: 542 - 52 * (offset / 310) ** 2 }))
 ];
+/** The left and right sides of the part of the page that the land is in, and its top and bottom. */
+const [landLeft, landRight, landTop, landBottom] = [332, 948, 352, 540];
+/** How far up the lines that shade the land go on their way across it. */
+const shadingRise = 340;
 const name: IPoint = { x: 640, y: 600 };
 /** The six trains, the nearest to the Earth first, which go to the right and to the left by turns. */
 const trains: ReadonlyArray<ITrain> = [
@@ -111,17 +115,24 @@ function createGraticule(): ReadonlyArray<ILine> {
 /** Shades a piece of land with slanted lines. */
 function createShading(land: ReadonlyArray<IPoint>): ReadonlyArray<ILine> {
     return toSteps(210, 1242, 8)
-        .flatMap(y => cutLine({ opacity: 0.24, points: [{ x: 332, y }, { x: 948, y: y - 340 }], width: 0.8 }, land))
+        .flatMap(y => cutLine({ opacity: 0.24, points: [{ x: landLeft, y }, { x: landRight, y: y - shadingRise }], width: 0.8 }, land))
         .filter(({ points: [from, to] }) => toDistance(from, to) > 4);
 }
 
 /** Chooses where the towns are: anywhere on the land, clear of the coast and of each other. */
 function placeTowns(lands: ReadonlyArray<ReadonlyArray<IPoint>>): ReadonlyArray<IPoint> {
     return toSteps(0, townTries - 1, 1).reduce<ReadonlyArray<IPoint>>((towns, index) => {
-        const town: IPoint = { x: 332 + 616 * toRandom(townSeed, 2 * index), y: 352 + 188 * toRandom(townSeed, 2 * index + 1) };
-        const hasRoom = towns.length < townCount && towns.every(other => toDistance(other, town) > townGap);
+        const town: IPoint = {
+            x: landLeft + (landRight - landLeft) * toRandom(townSeed, 2 * index),
+            y: landTop + (landBottom - landTop) * toRandom(townSeed, 2 * index + 1)
+        };
+        if (towns.length === townCount || towns.some(other => toDistance(other, town) <= townGap)) {
+            return towns;
+        }
+
         const around = toSteps(0, 315, 45).map(angle => toPointAround(town, coastGap, angle));
-        return hasRoom && lands.some(land => isInside(town, land) && around.every(point => isInside(point, land))) ? [...towns, town] : towns;
+        const isClear = lands.some(land => isInside(town, land) && around.every(point => isInside(point, land)) && land.every(point => toDistance(point, town) > coastGap));
+        return isClear ? [...towns, town] : towns;
     }, []);
 }
 
@@ -194,7 +205,8 @@ function createTrain(index: number, scale: number): IPart {
 
     const count = Math.max(4, Math.floor((1 - start) * toRadians(Math.abs(to - from)) * radius / satelliteGap));
     const leader = toPoint(1);
-    const reach = 13 * scale;
+    // past the room round the leader, however small it is
+    const reach = headRadius + 8.2 * scale;
     const side = index % 2 === 0 ? 0.5 : -0.5;
     const shapes: ReadonlyArray<ICircle | ILine> = [
         ...toSteps(0, count - 1, 1).map(place => toDot(toPoint(toShare(place / count)), 1.4 + 1.8 * place / count, 0.45 + 0.55 * place / count)),

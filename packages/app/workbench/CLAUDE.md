@@ -201,13 +201,14 @@ to six modules; every line on the planet; the storm in the first part; some of e
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
 rings, the moons and the app's name in their places. `trains.test.ts`: a part for each module, from none to twenty, and
 the same ones each time; the names of the handoff's trains up to six modules, and its six trains shared out; each path,
-which follows the curve of the Earth, and its traces; the satellites, evenly spaced and growing to the leader; the
-trains to the right and to the left by turns; a seventh over the six, then all of them closed up; room for every name up
-to twenty-four modules; and Shrub, the Earth with its land, towns, clouds and air, the sky with no stars where it is,
-and the app's name in their places. `land.test.ts`: a place, the places along a coast, and the outline of land, some or
-all of it on the far side. `area.test.ts`: a point inside an area, in a hollow in it and level with a corner; a line cut
-where it goes in and out; and an area cut to another. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
-the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
+which follows the curve of the Earth, and its traces, nearer to it as the trains close up; the satellites, evenly spaced
+and growing to the leader, with its cross; the trains to the right and to the left by turns; a seventh over the six,
+then all of them closed up; room for every name up to twenty-four modules; and Shrub, the Earth with its land, towns,
+clouds and air, the sky with no stars where it is, and the app's name in their places. `land.test.ts`: a place, the
+places along a coast, and the outline of land, some or all of it on the far side. `area.test.ts`: a point inside an
+area, in a hollow in it and level with a corner; a line cut where it goes in and out, and one with a point on the
+outline; and an area cut to another. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`: the same stars
+each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
 a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away from the drawing; the
