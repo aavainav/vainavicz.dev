@@ -3,7 +3,7 @@ import { IPlace, IPlanet, IRipple, Bend, LineStyle } from "../models/planet";
 
 import { createMoon } from "./moon";
 import { toRadians, toSteps } from "./numbers";
-import { outlineBands, placeLabels, shareBelts, toEvenEdges, toLatitude, toPlanetLines, toRing, toRipple } from "./planet";
+import { findBand, outlineBands, placeLabels, shareBelts, toEvenEdges, toLatitude, toPlanetLines, toRing, toRipple } from "./planet";
 import { createSky } from "./sky";
 
 /** Defines a line of cloud. */
@@ -56,11 +56,6 @@ const moons = [
     { craters: [{ radius: 0.3, x: -0.2, y: 0 }], radius: 9, x: 884, y: 462 },
     { craters: [], radius: 7, x: 352, y: 314 }
 ];
-
-/** The band a latitude is in. */
-function findBand(edges: ReadonlyArray<number>, latitude: number): number {
-    return edges.slice(1).findIndex(bottom => latitude >= bottom);
-}
 
 /** How far a line is pushed aside as it passes the storm: north if it is above the middle of the storm, and south if not. */
 function bendRoundStorm(latitude: number, longitude: number): number {

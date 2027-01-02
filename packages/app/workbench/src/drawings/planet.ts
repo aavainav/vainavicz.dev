@@ -1,7 +1,8 @@
-import { ILabel, ILine, IPart, IPoint } from "../models/drawing";
-import { IPlace, IPlanet, IRipple, Bend, LineStyle } from "../models/planet";
+import { ICircle, ILabel, ILine, IPart, IPoint } from "../models/drawing";
+import { IPlace, IPlanet, IRipple, ISurfaceLine, Bend, LineStyle } from "../models/planet";
 
 import { toRadians, toSteps } from "./numbers";
+import { toDot } from "./shapes";
 
 /** Defines which of a planet's six belts one module has. */
 interface IShare {
@@ -13,6 +14,8 @@ interface IShare {
 
 /** Defines where a place on a planet is in the drawing. */
 interface IPlacedPoint extends IPoint {
+    /** How squarely it faces us: `1` is straight at us, `0` is on the rim, and less than 0 is on the far side. */
+    readonly facing: number;
     /** Whether it is on the side facing us. */
     readonly isFacing: boolean;
 }
@@ -38,8 +41,10 @@ export function placePoint({ center, radius, tilt }: IPlanet, { latitude, longit
     const up = Math.sin(latitude);
     const across = Math.cos(latitude) * Math.sin(longitude);
     const towards = Math.cos(latitude) * Math.cos(longitude);
+    const facing = up * Math.sin(tilt) + towards * Math.cos(tilt);
     return {
-        isFacing: up * Math.sin(tilt) + towards * Math.cos(tilt) > 0,
+        facing,
+        isFacing: facing > 0,
         x: center.x + radius * across,
         y: center.y - radius * up * Math.cos(tilt) + radius * towards * Math.sin(tilt)
     };
@@ -74,12 +79,35 @@ export function toPlanetLines(planet: IPlanet, places: ReadonlyArray<IPlace>, { 
         .map(run => ({ opacity, points: run.map(({ x, y }) => ({ x, y })), width }));
 }
 
-/** The places on a ring round another, for a storm or a crater. `squash` is its height beside its width. */
-export function toRing({ latitude, longitude }: IPlace, radius: number, squash: number): ReadonlyArray<IPlace> {
-    return toSteps(0, 360, 12).map(toRadians).map(angle => ({
+/** A dot on the side of a planet facing us, smaller the nearer it is to the rim. */
+export function toPlanetDot(planet: IPlanet, place: IPlace, radius: number): ICircle {
+    const { facing, ...point } = placePoint(planet, place);
+    return toDot(point, radius * (1 + facing) / 2, 0.85);
+}
+
+/** The places on a ring round another, for a storm or a crater. `squash` is its height beside its width, and `angles`, in degrees, are for only a piece of it: `0` is to its right, and `90` above it. */
+export function toRing({ latitude, longitude }: IPlace, radius: number, squash: number, angles: ReadonlyArray<number> = toSteps(0, 360, 12)): ReadonlyArray<IPlace> {
+    return angles.map(toRadians).map(angle => ({
         latitude: latitude + radius * squash * Math.sin(angle),
         longitude: longitude + radius * Math.cos(angle) / Math.max(0.2, Math.cos(latitude))
     }));
+}
+
+/** The band a latitude is in, between edges that run from the north pole to the south. */
+export function findBand(edges: ReadonlyArray<number>, latitude: number): number {
+    return edges.slice(1).findIndex(bottom => latitude >= bottom);
+}
+
+/** Shares lines on a planet out among its bands, cutting each where it passes from one band to another: the lines in each band. */
+export function cutIntoBands(planet: IPlanet, edges: ReadonlyArray<number>, lines: ReadonlyArray<ISurfaceLine>): ReadonlyArray<ReadonlyArray<ILine>> {
+    const pieces = lines.flatMap(({ places, style }) => {
+        const bands = places.map(({ latitude }) => findBand(edges, latitude));
+        const starts = bands.flatMap((band, index) => band === bands[index - 1] ? [] : [index]);
+        // a piece runs on to the first place of the next, so that the two meet
+        return starts.map((start, index) => ({ band: bands[start], lines: toPlanetLines(planet, places.slice(start, (starts[index + 1] ?? places.length) + 1), style) }));
+    });
+
+    return toSteps(0, edges.length - 2, 1).map(index => pieces.filter(({ band }) => band === index).flatMap(piece => piece.lines));
 }
 
 /** The latitude part of the way down a band: `0` is its top edge and `1` its bottom one. */
@@ -129,6 +157,7 @@ export function placeLabels({ center, radius, tilt }: IPlanet, edges: ReadonlyAr
 export function shareBelts(belts: ReadonlyArray<IPart>, count: number): ReadonlyArray<IPart> {
     return (shares[count - 1] ?? []).map(share => ({
         label: belts[share.named].label,
-        lines: share.belts.flatMap(belt => belts[belt].lines)
+        lines: share.belts.flatMap(belt => belts[belt].lines),
+        shapes: share.belts.flatMap(belt => belts[belt].shapes ?? [])
     }));
 }

@@ -41,6 +41,7 @@ export class WorkbenchModule implements IModule {
         const drawingPickerService = services.get<IDrawingPickerService>(IDrawingPickerService);
         drawingPickerService.registerDrawing({ id: "atom", name: "Atom", theme: "Science", load: () => import("./drawings/atom").then(({ createAtom }) => createAtom()) });
         drawingPickerService.registerDrawing({ id: "chord", name: "One chord", theme: "Music", load: () => import("./drawings/chord").then(({ createChord }) => createChord()) });
+        drawingPickerService.registerDrawing({ id: "earth", name: "Earth", theme: "Planets", load: () => import("./drawings/earth").then(({ createEarth }) => createEarth()) });
         drawingPickerService.registerDrawing({ id: "electric-globe", name: "Electric globe", theme: "Space", load: () => import("./drawings/electric-globe").then(({ createElectricGlobe }) => createElectricGlobe()) });
         drawingPickerService.registerDrawing({ id: "jupiter", name: "Jupiter", theme: "Planets", load: () => import("./drawings/jupiter").then(({ createJupiter }) => createJupiter()) });
         drawingPickerService.registerDrawing({ id: "saturn", name: "Saturn", theme: "Planets", load: () => import("./drawings/saturn").then(({ createSaturn }) => createSaturn()) });

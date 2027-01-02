@@ -88,7 +88,12 @@ Its styles are `@common/ui`'s, not its own.
   kinds of world are used in turn. Up to six modules it is the handoff's drawing, but that the belt of rock is always in
   one place, as scenery, so the orbits for one and five are moved clear of it. Past six, half the orbits are inside the
   belt and half outside, evenly spaced on each side, the worlds are smaller, and each goes where it and its name have
-  the most room. `electric-globe.ts` is the Earth at night, from over the Atlantic: `createElectricGlobe()`. Shrub is
+  the most room.
+  `earth.ts` is the Earth: `createEarth()`. Up to six modules it is the handoff's drawing, but that it has no
+  Antarctica, as `coastlines.ts` has none, and has all the land that shows past the north pole. Past six, each has a
+  band as high as the others, and the coasts, the level lines on the land and the clouds stay where they are, each piece
+  in the colour of the band it is in.
+  `electric-globe.ts` is the Earth at night, from over the Atlantic: `createElectricGlobe()`. Shrub is
   the power station, and each module a great city, with a power line from Shrub and a power grid that joins the cities
   nearest to it. Up to six modules share out the handoff's six cities, though which few neighbours have an extra line
   between them is its own. Past six, each has a city of its own, the six and then the largest others well apart from
@@ -174,6 +179,11 @@ twenty modules; and Shrub, its beads, the app's name, the faint orbits and the d
 names up to six modules, the handoff's for all but one and five; the orbits, clear of the belt, and evenly spaced on
 each side of it past six; the kinds of world in turn, lit by Shrub, with their moons and rings; room for every world and
 name up to twenty-four modules; and Shrub, its rays, the belt and the app's name in their places.
+`earth.test.ts`: a part for each module, from none to twenty-four, and the same ones each time; the names, and the
+number of level lines, of the handoff's Earth up to six modules; the coasts where they are on the Earth; level lines on
+the land and none at sea, each from coast to coast; the clouds where the handoff has them; how strongly each is drawn;
+the same coasts, land and clouds however many modules there are, each piece in its own band; bands of even height past
+six; room between the names up to twenty-four modules; and Shrub, the Moon and the app's name in their places.
 `electric-globe.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names of the
 handoff's globe up to six modules; the six cities shared out, then one for each module, the largest others, well apart;
 every city lit once, in the part nearest to it, the larger the stronger; the great cities' marks; the grids, of short
