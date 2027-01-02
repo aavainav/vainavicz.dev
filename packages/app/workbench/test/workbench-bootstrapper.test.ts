@@ -9,6 +9,7 @@ import { createAtom } from "../src/drawings/atom";
 import { createChord } from "../src/drawings/chord";
 import { createElectricGlobe } from "../src/drawings/electric-globe";
 import { createJupiter } from "../src/drawings/jupiter";
+import { createSaturn } from "../src/drawings/saturn";
 import { createSolarSystem } from "../src/drawings/solar-system";
 import { createWindows } from "../src/drawings/windows";
 import { IDrawing } from "../src/models/drawing";
@@ -31,6 +32,13 @@ describe("WorkbenchBootstrapper", () => {
         expect([...document.querySelector("#workbench")!.children].map(element => element.id)).toEqual(["workbench-header", "workbench-main", "workbench-footer"]);
     });
 
+    it("links to the devtools in the header", async () => {
+        await startSite("/");
+
+        const links = [...document.querySelectorAll("#workbench-header #workbench-links a")];
+        expect(links.map(link => [link.textContent, link.getAttribute("href")])).toEqual([["Devtools", "/devtools"]]);
+    });
+
     it("draws the headline as the page's title", async () => {
         await startSite("/");
 
@@ -49,7 +57,7 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/");
 
         const loaded = await Promise.all(registered.mock.calls.map(async ([{ id, load }]) => ({ id, name: (await load()).name })));
-        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "chord", name: createChord().name }, { id: "electric-globe", name: createElectricGlobe().name }, { id: "jupiter", name: createJupiter().name }, { id: "solar-system", name: createSolarSystem().name }, { id: "windows", name: createWindows().name }]);
+        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "chord", name: createChord().name }, { id: "electric-globe", name: createElectricGlobe().name }, { id: "jupiter", name: createJupiter().name }, { id: "saturn", name: createSaturn().name }, { id: "solar-system", name: createSolarSystem().name }, { id: "windows", name: createWindows().name }]);
     });
 
     it("picks one drawing, and draws the shell before it has arrived", async () => {
