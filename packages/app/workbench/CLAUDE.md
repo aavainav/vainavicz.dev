@@ -199,9 +199,10 @@ to six modules; every line on the planet; the storm in the first part; some of e
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
 rings, the moons and the app's name in their places.
 `mercury.test.ts`: a part for each module, from none to twenty-four, and the same ones each time; the names, lines and
-dots of the handoff's Mercury up to six modules; every line on the planet; the craters and the rays in the same places,
-in the colour of whichever band they are on, with some in every band; room between the names up to twenty-four modules;
-and Shrub, the sun and the app's name in their places. `small-sun.test.ts`: the sun's disc and its rays.
+dots of the handoff's Mercury up to six modules, and where its craters and rays are; every line on the planet; the
+craters and the rays in the same places, in the colour of whichever band they are on, with some in every band; room
+between the names up to twenty-four modules; and Shrub, the sun and the app's name in their places. `small-sun.test.ts`:
+the sun's disc and its rays.
 `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
 the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once

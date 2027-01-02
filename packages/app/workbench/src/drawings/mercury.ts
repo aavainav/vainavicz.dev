@@ -30,7 +30,7 @@ const rayStyle: LineStyle = { opacity: 0.6, width: 1 };
 /** How high a crater is beside its width. */
 const craterSquash = 0.95;
 /** The angles the shade runs between, along the lower edge. */
-const shadeAngles = toSteps(190, 350, 10);
+const shadeAngles = toSteps(0, 14, 1).map(step => 190 + 160 * step / 14);
 /** The handoff's craters, which it placed at random, none over another. */
 const craters: ReadonlyArray<ICraters> = [
     {

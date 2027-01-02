@@ -73,6 +73,26 @@ describe("createMercuryParts", () => {
         expect(parts.map(list => list.map(part => toDots(part).length))).toEqual([[7], [3, 4], [3, 2, 2], [1, 2, 4, 0], [1, 2, 2, 2, 0], [1, 2, 0, 2, 2, 0]]);
     });
 
+    it("draws the craters and the rays where the handoff's Mercury has them, each kind in its own style", () => {
+        const marks = createMercuryParts(1).flatMap(toMarks);
+
+        // the middle of all the points of each kind in the handoff's file: large craters, small ones, shade, then rays
+        const kinds = [
+            { opacity: 0.95, width: 1.3, x: 641.18, y: 310.5 },
+            { opacity: 0.7, width: 1.05, x: 642.71, y: 287.37 },
+            { opacity: 0.55, width: 1, x: 637.29, y: 283.12 },
+            { opacity: 0.6, width: 1, x: 646.04, y: 307.19 }
+        ];
+        for (const { opacity, width, x, y } of kinds) {
+            const points = marks.filter(line => line.opacity === opacity && line.width === width).flatMap(line => line.points);
+            // a piece's last point is the next one's first, so each counts once
+            const places = [...new Map(points.map(point => [`${point.x.toFixed(3)} ${point.y.toFixed(3)}`, point])).values()];
+
+            expect(Math.abs(places.reduce((sum, point) => sum + point.x, 0) / places.length - x)).toBeLessThan(0.15);
+            expect(Math.abs(places.reduce((sum, point) => sum + point.y, 0) / places.length - y)).toBeLessThan(0.15);
+        }
+    });
+
     it("puts the dots where the handoff's Mercury has them, smaller towards the rim", () => {
         // a dot's line is as thick as the dot's radius, and reaches from its middle to its edge
         const dots = createMercuryParts(1).flatMap(toDots).map(({ width, x, y }) => [x, y, width]);
