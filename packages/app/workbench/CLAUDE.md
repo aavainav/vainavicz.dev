@@ -112,13 +112,13 @@ Its styles are `@common/ui`'s, not its own.
   core's `front`, over an area that hides the planet, and those behind are scenery. `satellites.ts` is satellites round
   the Earth: `createSatellites()`. Shrub is the Earth, and each module has an orbit, the first the lowest, with a
   satellite on it. Up to six modules share out the handoff's six orbits. Past six, each has one of its own, evenly
-  spaced between the same lowest and highest and all lying alike, with a smaller satellite; the names are evenly spaced
-  down both sides, and a high orbit and a low one take turns down each, so that the satellites are well apart. The Earth
-  is scenery, so that the orbits can pass in front of it, under a core disc that doesn't show but holds Shrub's label
-  and can be pointed at; the orbits are cut where the Earth hides them. `land.ts` outlines the land on the side of the
-  Earth facing us, and `area.ts` cuts a line or an area to an outline, which also hatches it. `shapes.ts` has what
-  drawings share: dots, points round a circle, moving a shape, turning a point about another, how far apart two points
-  are, which side of a line a point is on, and the gap between two boxes.
+  spaced between the same lowest and highest and all lying alike, with a smaller satellite; the satellites are evenly
+  spaced down both sides, from the back of the orbits to the front, and a high orbit and a low one take turns down each,
+  so that the satellites are well apart. The Earth is scenery, so that the orbits can pass in front of it, under a core
+  disc that doesn't show but holds Shrub's label and can be pointed at; the orbits are cut where the Earth hides them.
+  `land.ts` outlines the land on the side of the Earth facing us, and `area.ts` cuts a line or an area to an outline,
+  which also hatches it. `shapes.ts` has what drawings share: dots, points round a circle, moving a shape, turning a
+  point about another, how far apart two points are, which side of a line a point is on, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then

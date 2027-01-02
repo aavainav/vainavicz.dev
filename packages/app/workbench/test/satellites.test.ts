@@ -133,6 +133,28 @@ describe("createSatellitesParts", () => {
         expect(second).toHaveLength(3);
     });
 
+    it("clears a little room round each satellite, and round each dot in front of the Earth, and makes a satellite behind it smaller", () => {
+        const toRooms = (index: number): ReadonlyArray<number> => (createSatellitesParts(6)[index].shapes ?? []).flatMap(shape => "radius" in shape && shape.isFilled ? [Math.round(100 * shape.radius) / 100] : []);
+
+        expect(toRooms(0)).toEqual([4.1, 9.9]);
+        expect(toRooms(3)).toEqual([4.1, 4.1, 4.1, 4.1, 7.92]);
+    });
+
+    it("shrinks the satellites past six", () => {
+        // how long each one's body is
+        const lengths = [6, 12, 24].map(count => findSatellites(createSatellitesParts(count)[0])[0][2].points).map(([from, to]) => toDistance(from, to));
+
+        expect(lengths.map(length => Math.round(10 * length) / 10)).toEqual([8.8, 5.8, 3.8]);
+    });
+
+    it("draws an orbit as a line with a fainter one just outside it, and a line to the name, all fainter behind the Earth", () => {
+        const [front, behind] = [6, 8].map(index => createSatellitesParts(12)[index].lines);
+        const toStyles = (lines: ReadonlyArray<ILine>): ReadonlyArray<unknown> => lines.map(({ opacity, points, width }) => [opacity.toFixed(3), width.toFixed(2), Math.round(toOrbitRadius(points[0]))]);
+
+        expect(toStyles(front)).toEqual([["1.000", "1.70", 186], ["0.320", "1.19", 186], ["0.400", "0.90", 189], ["0.128", "0.90", 189], ["0.800", "1.00", 202]]);
+        expect(toStyles(behind).slice(-1)).toEqual([["0.256", "0.90", 222]]);
+    });
+
     it("heads each satellite along its orbit", () => {
         for (const part of createSatellitesParts(12)) {
             const [[left, right]] = findSatellites(part);
@@ -288,6 +310,7 @@ describe("createSatellites", () => {
     it("leaves out islands that would be only specks", () => {
         // the handoff's file has 13 pieces of land, whose coasts are 15 lines
         expect([areas.length, coasts.length]).toEqual([13, 15]);
+        expect(areas.filter(({ opacity }) => opacity !== 0.1)).toEqual([]);
     });
 
     it("has room for Shrub's label between the lines of the surface, which are cut and not left out", () => {

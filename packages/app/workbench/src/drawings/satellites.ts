@@ -155,19 +155,19 @@ function createOrbit(orbit: IOrbit): IPart {
     };
 }
 
-/** Where a name goes: just past a point, straight out from the Earth, and centred if it is near the top or the bottom. */
+/** Where a name goes: just past a point, straight out from the Earth. */
 function placeLabel(point: IPoint): ILabel {
     const { center } = earth;
     const distance = toDistance(point, center);
     const across = (point.x - center.x) / distance;
     return {
-        side: Math.abs(across) > 0.15 ? Math.sign(across) / 2 : 0,
+        side: Math.sign(across) / 2,
         x: center.x + across * (distance + 31),
         y: center.y + (point.y - center.y) / distance * (distance + 35)
     };
 }
 
-/** How far round its orbit each satellite is past six, from the lowest orbit: on the right and on the left by turns, with the names evenly spaced down each side. Down a side, a high orbit and a low one take turns, the highest of each first, so that neighbours are well apart and the lowest are in front of the Earth. */
+/** How far round its orbit each satellite is past six, from the lowest orbit: on the right and on the left by turns, and evenly spaced down each side, from the back of the orbits to the front. Down a side, a high orbit and a low one take turns, the highest of each first, so that neighbours are well apart and the lowest are in front of the Earth. */
 function spreadStarts(count: number): ReadonlyArray<number> {
     return toSteps(0, count - 1, 1).map(index => {
         const isLeft = index % 2 === 1;
