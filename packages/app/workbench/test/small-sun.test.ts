@@ -20,5 +20,6 @@ describe("createSmallSun", () => {
             expect(to).toBeCloseTo(index % 2 === 0 ? 19 : 16.5, 5);
         });
         expect(lines.map(({ opacity }) => opacity)).toEqual(lines.map((_, index) => index % 2 === 0 ? 0.9 : 0.6));
+        expect(lines.filter(({ width }) => width !== 1.3)).toEqual([]);
     });
 });

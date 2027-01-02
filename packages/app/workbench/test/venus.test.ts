@@ -9,14 +9,14 @@ const pastSix = counts.filter(count => count > 6);
 const beltLabels = [[528.3, 115.1, -0.5], [810.3, 163.4, 0.5], [432.3, 236.8, -0.5], [850.6, 322.3, 0.5], [463.3, 400.4, -0.5], [755.6, 454.8, 0.5]];
 /** Which of those belts the names are beside, for one to six modules. */
 const named = [[1], [1, 4], [1, 2, 5], [0, 1, 4, 5], [0, 1, 3, 4, 5], [0, 1, 2, 3, 4, 5]];
-/** Where the handoff's Venus has the clouds of its first and third belts: each piece's first point, its last point, and how thick it is. */
+/** Where the handoff's Venus has the clouds of its first and third belts: each piece's first point, its last point, how thick it is and how strongly it is drawn. */
 const firstClouds = [
-    [530, 126.2, 526, 139, 1.1], [752.2, 138.2, 751.5, 127.2, 1.1], [541.5, 118.9, 575.9, 145.8, 1.1], [725.2, 141.8, 738, 118.6, 1.1], [554.1, 112.1, 726.4, 112.3, 1.1],
-    [566.2, 106.6, 714.5, 106.9, 1.7], [578.4, 102, 702.6, 102.4, 1.1], [573.9, 103.6, 704.8, 103.2, 1.1], [589.6, 98.7, 689.9, 98.5, 1.1], [603.2, 95.6, 677.5, 95.8, 1.1]
+    [530, 126.2, 526, 139, 1.1, 0.62], [752.2, 138.2, 751.5, 127.2, 1.1, 0.62], [541.5, 118.9, 575.9, 145.8, 1.1, 0.62], [725.2, 141.8, 738, 118.6, 1.1, 0.62], [554.1, 112.1, 726.4, 112.3, 1.1, 0.62],
+    [566.2, 106.6, 714.5, 106.9, 1.7, 1], [578.4, 102, 702.6, 102.4, 1.1, 0.62], [573.9, 103.6, 704.8, 103.2, 1.1, 0.62], [589.6, 98.7, 689.9, 98.5, 1.1, 0.62], [603.2, 95.6, 677.5, 95.8, 1.1, 0.62]
 ];
 const thirdClouds = [
-    [459.1, 216.1, 822.4, 219.9, 1.1], [463.7, 205.1, 817.1, 207, 1.1], [468.5, 195.4, 810.8, 194.2, 1.7], [480.9, 202.7, 803.4, 199.8, 1.1], [502.9, 206.9, 779.8, 204.4, 1.1],
-    [573, 212.4, 678.5, 212.4, 1.1], [446.4, 274.6, 464.3, 288.4, 1.6], [818.5, 287, 833.5, 275, 1.6], [449.1, 252.1, 830.8, 250.8, 1.05], [454.2, 230.9, 825.5, 229.3, 1.05]
+    [459.1, 216.1, 822.4, 219.9, 1.1, 0.62], [463.7, 205.1, 817.1, 207, 1.1, 0.62], [468.5, 195.4, 810.8, 194.2, 1.7, 1], [480.9, 202.7, 803.4, 199.8, 1.1, 0.62], [502.9, 206.9, 779.8, 204.4, 1.1, 0.62],
+    [573, 212.4, 678.5, 212.4, 1.1, 0.62], [446.4, 274.6, 464.3, 288.4, 1.6, 0.95], [818.5, 287, 833.5, 275, 1.6, 0.95], [449.1, 252.1, 830.8, 250.8, 1.05, 0.55], [454.2, 230.9, 825.5, 229.3, 1.05, 0.55]
 ];
 
 /** How far a point is from the planet's middle. */
@@ -74,7 +74,7 @@ describe("createVenusParts", () => {
     });
 
     it("draws the clouds where the handoff's Venus has them", () => {
-        const [first, , third] = createVenusParts(6).map(({ lines }) => toClouds(lines).map(({ points, width }) => [points[0], points[points.length - 1]].flatMap(({ x, y }) => [x, y]).concat(width)));
+        const [first, , third] = createVenusParts(6).map(({ lines }) => toClouds(lines).map(({ opacity, points, width }) => [points[0], points[points.length - 1]].flatMap(({ x, y }) => [x, y]).concat(width, opacity)));
 
         for (const [clouds, expected] of [[first, firstClouds], [third, thirdClouds]]) {
             // each piece of the handoff's is among them, and there are no others
@@ -143,7 +143,11 @@ describe("createVenus", () => {
 
     it("puts Shrub in the middle of the planet and the app's name below it", () => {
         expect(core.disc).toMatchObject({ isFilled: true, radius: 46, x: 640, y: 286 });
-        expect(core.halo.filter(({ radius }) => radius <= core.disc.radius)).toEqual([]);
+        // the first hides the clouds round Shrub, and the second is a faint ring at its edge
+        expect(core.halo).toEqual([
+            { isFilled: true, opacity: 1, radius: 53, width: 0, x: 640, y: 286 },
+            { isFilled: false, opacity: 0.45, radius: 53, width: 1, x: 640, y: 286 }
+        ]);
         expect(name).toEqual({ x: 640, y: 600 });
     });
 
