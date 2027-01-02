@@ -109,8 +109,17 @@ Its styles are `@common/ui`'s, not its own.
   is Saturn, tipped over: `createSaturn()`. Up to six modules it is the handoff's drawing. Past six, each has a band as
   high as the others, but that the one the rings pass over is higher by what they hide, so that no band is wholly behind
   them; the names are evenly spaced down both sides, just outside the planet and its rings. The rings in front are the
-  core's `front`, over an area that hides the planet, and those behind are scenery. `shapes.ts` has what drawings share:
-  dots, points round a circle, moving a shape, turning a point about another, and the gap between two boxes.
+  core's `front`, over an area that hides the planet, and those behind are scenery. `trains.ts` is trains of satellites
+  over the Earth: `createTrains()`. Shrub is the Earth, whose horizon is along the bottom, and each module a train that
+  follows its curve, one over another, to the right and to the left by turns, with its name past its leader. Up to six
+  modules it is the handoff's drawing, which has six trains to share out, but that the towns are in places of their own.
+  A seventh goes over them; past that, they close up evenly to fit under it, and the leaders on each side go into line,
+  to keep the names apart. The Earth is scenery: its sky has no stars where it is, rather than an area that hides them,
+  and Shrub's disc doesn't show, and only keeps the Earth's lines off the label. `land.ts` has what drawings of the
+  Earth share: the places along a coast, and the outline of its land on the side facing us. `area.ts` is for any area
+  with an outline: whether a point is inside it, and cutting a line or another area to it. `shapes.ts` has what drawings
+  share: dots, points round a circle, moving a shape, turning a point about another, how far apart two points are, which
+  side of a line a point is on, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
@@ -190,7 +199,14 @@ Shrub, the string and the app's name in their places, with few stars behind the 
 module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
+rings, the moons and the app's name in their places. `trains.test.ts`: a part for each module, from none to twenty, and
+the same ones each time; the names of the handoff's trains up to six modules, and its six trains shared out; each path,
+which follows the curve of the Earth, and its traces; the satellites, evenly spaced and growing to the leader; the
+trains to the right and to the left by turns; a seventh over the six, then all of them closed up; room for every name up
+to twenty-four modules; and Shrub, the Earth with its land, towns, clouds and air, the sky with no stars where it is,
+and the app's name in their places. `land.test.ts`: a place, the places along a coast, and the outline of land, some or
+all of it on the far side. `area.test.ts`: a point inside an area, in a hollow in it and level with a corner; a line cut
+where it goes in and out; and an area cut to another. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
 the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
