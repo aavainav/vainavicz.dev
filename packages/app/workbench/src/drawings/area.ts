@@ -1,35 +1,30 @@
 import { ILine, IPoint } from "../models/drawing";
 
-import { toTurn } from "./shapes";
+import { toDistance, toTurn } from "./shapes";
 
-/** Defines a place where a line goes in or out of an area. */
-interface ICrossing extends IPoint {
-    /** How far along the line it is, from `0` at its start to `1` at its end. */
-    readonly along: number;
-}
+/** The shortest piece of a line that counts; any shorter is only rounding. */
+const shortest = 1e-6;
 
-/** Where the straight line from one point to another crosses the outline of an area, in order. An outline runs all the way round, and needn't come back to its first point. */
-function findCrossings(from: IPoint, to: IPoint, outline: ReadonlyArray<IPoint>): ReadonlyArray<ICrossing> {
+/** Where the straight line from one point to another crosses the outline of an area, in order. */
+function findCrossings(from: IPoint, to: IPoint, outline: ReadonlyArray<IPoint>): ReadonlyArray<IPoint> {
+    const turns = outline.map(point => toTurn(from, to, point));
     return outline
         .flatMap((start, index) => {
-            const end = outline[(index + 1) % outline.length];
-            const startTurn = toTurn(from, to, start);
-            const endTurn = toTurn(from, to, end);
-            // a corner that is right on the line counts as being on one side of it, so that a line through a corner crosses once
-            if (startTurn > 0 === endTurn > 0) {
+            const next = (index + 1) % outline.length;
+            if (turns[index] > 0 === turns[next] > 0) {
                 return [];
             }
 
-            const share = startTurn / (startTurn - endTurn);
-            const x = start.x + share * (end.x - start.x);
-            const y = start.y + share * (end.y - start.y);
-            const along = ((x - from.x) * (to.x - from.x) + (y - from.y) * (to.y - from.y)) / ((to.x - from.x) ** 2 + (to.y - from.y) ** 2);
-            return along > 0 && along <= 1 ? [{ along, x, y }] : [];
+            const share = turns[index] / (turns[index] - turns[next]);
+            return [{ x: start.x + share * (outline[next].x - start.x), y: start.y + share * (outline[next].y - start.y) }];
         })
-        .sort((a, b) => a.along - b.along);
+        .map(({ x, y }) => ({ along: ((x - from.x) * (to.x - from.x) + (y - from.y) * (to.y - from.y)) / toDistance(from, to) ** 2, x, y }))
+        .filter(({ along }) => along > 0 && along < 1)
+        .sort((a, b) => a.along - b.along)
+        .map(({ x, y }) => ({ x, y }));
 }
 
-/** Whether a point is inside an area. */
+/** Whether a point is inside an area. The outline of an area runs all the way round, and needn't come back to its first point. */
 export function isInside({ x, y }: IPoint, outline: ReadonlyArray<IPoint>): boolean {
     // a line from it to the right, however far, crosses the outline an odd number of times
     return outline.filter((start, index) => {
@@ -41,14 +36,28 @@ export function isInside({ x, y }: IPoint, outline: ReadonlyArray<IPoint>): bool
 /** Cuts a line to what is inside an area: a line that goes out and comes back is two. */
 export function cutLine(line: ILine, outline: ReadonlyArray<IPoint>): ReadonlyArray<ILine> {
     const { points } = line;
-    const crossings = points.slice(1).map((to, index) => findCrossings(points[index], to, outline).map(({ x, y }) => ({ x, y })));
-    // the points between one crossing and the next, by turns inside the area and outside it
-    const runs = points.slice(1).reduce<ReadonlyArray<ReadonlyArray<IPoint>>>((cut, point, index) => {
-        const split = crossings[index].reduce((pieces, crossing) => [...pieces.slice(0, -1), [...pieces[pieces.length - 1], crossing], [crossing]], cut);
-        return [...split.slice(0, -1), [...split[split.length - 1], point]];
-    }, [[points[0]]]);
-    const first = isInside(points[0], outline) ? 0 : 1;
-    return runs.filter((_, index) => index % 2 === first).map(run => ({ ...line, points: run }));
+    const [left, right] = [Math.min(...outline.map(({ x }) => x)), Math.max(...outline.map(({ x }) => x))];
+    const [top, bottom] = [Math.min(...outline.map(({ y }) => y)), Math.max(...outline.map(({ y }) => y))];
+    const runs = points.slice(1).reduce<ReadonlyArray<ReadonlyArray<IPoint>>>((kept, to, index) => {
+        const from = points[index];
+        // most of a long line is nowhere near the area, and is quick to pass over
+        if (Math.max(from.x, to.x) < left || Math.min(from.x, to.x) > right || Math.max(from.y, to.y) < top || Math.min(from.y, to.y) > bottom) {
+            return kept;
+        }
+
+        const stops = [from, ...findCrossings(from, to, outline), to];
+        return stops.slice(1).reduce((joined, end, place) => {
+            const start = stops[place];
+            // no piece crosses the outline, so all of it is on the same side as its middle
+            if (toDistance(start, end) < shortest || !isInside({ x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 }, outline)) {
+                return joined;
+            }
+
+            const last = joined[joined.length - 1];
+            return last && toDistance(last[last.length - 1], start) < shortest ? [...joined.slice(0, -1), [...last, end]] : [...joined, [start, end]];
+        }, kept);
+    }, []);
+    return runs.map(run => ({ ...line, points: run }));
 }
 
 /** Cuts an area to what is inside another, whose outline runs clockwise and has no hollows. What is left is one outline, whose pieces, if it has more than one, are joined along the edge of the other. */
