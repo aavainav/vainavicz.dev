@@ -79,7 +79,8 @@ Its styles are `@common/ui`'s, not its own.
   shapes and stars over them, and where its name goes: only the parts depend on the app, so the rest is made once.
   `sky.ts` draws the stars behind every drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the
   sums they share. `planet.ts` is for any planet: it cuts one into bands, draws lines on the side of it that faces us,
-  has the ripple of a line of cloud, places the names, and shares six belts out among one to six modules. `jupiter.ts`
+  has the ripple of a line of cloud, places the names, draws the rings of one that has them, and tips it over with them,
+  and shares six belts out among one to six modules. `jupiter.ts`
   is Jupiter: `createJupiter()`. Up to six modules it is the handoff's drawing; past six, each has a band as high as the
   others, and the storm and the ovals stay where they are, in the band their middle is in. `atom.ts` is the atom:
   `createAtom()`. Each module has an orbit, with an electron at one end. Up to six modules it is the handoff's drawing;

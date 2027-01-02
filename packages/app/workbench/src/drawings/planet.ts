@@ -1,7 +1,8 @@
 import { ILabel, ILine, IPart, IPoint } from "../models/drawing";
-import { IPlace, IPlanet, IRipple, Bend, LineStyle } from "../models/planet";
+import { IPlace, IPlanet, IRingedPlanet, IRipple, Bend, LineStyle } from "../models/planet";
 
 import { toRadians, toSteps } from "./numbers";
+import { toPointAround, turnPoint } from "./shapes";
 
 /** Defines which of a planet's six belts one module has. */
 interface IShare {
@@ -30,8 +31,12 @@ const edgeStyle: LineStyle = { opacity: 1, width: 1.8 };
 const rimStyle: LineStyle = { opacity: 1, width: 2 };
 /** How far past a band's edge a point of the rim still counts as on it, so that rounding leaves no gap between two bands. */
 const rimTolerance = 1e-6;
-/** The room between the rim and a name. */
+/** The room between a planet, or its rings, and a name. */
 const labelGap = 20;
+/** How far above and below its middle a name needs that room. */
+const labelHeight = 10;
+/** How near a planet's rim the rings behind it stop. */
+const ringGap = 4;
 
 /** Where a place on a planet is in the drawing. */
 export function placePoint({ center, radius, tilt }: IPlanet, { latitude, longitude }: IPlace): IPlacedPoint {
@@ -123,6 +128,54 @@ export function placeLabels({ center, radius, tilt }: IPlanet, edges: ReadonlyAr
         const side = index % 2 === 0 ? -0.5 : 0.5;
         return { side, x: center.x + 2 * side * (radius * Math.sqrt(1 - height * height) + labelGap), y: center.y - radius * height };
     });
+}
+
+/** The points of a ring between two angles, in degrees, before the planet is tipped over: from `0` to `180` is the half in front of it. */
+function toRingPoints({ center, tilt }: IPlanet, radius: number, from: number, to: number): ReadonlyArray<IPoint> {
+    return toSteps(from, to, 3).map(toRadians).map(angle => ({
+        x: center.x + radius * Math.cos(angle),
+        y: center.y + radius * Math.sin(tilt) * Math.sin(angle)
+    }));
+}
+
+/** Tips points over with a planet. */
+function tipPoints({ center, tip }: IRingedPlanet, points: ReadonlyArray<IPoint>): ReadonlyArray<IPoint> {
+    return points.map(point => turnPoint(point, center, tip));
+}
+
+/** Tips lines over with a planet. */
+export function tipLines(planet: IRingedPlanet, lines: ReadonlyArray<ILine>): ReadonlyArray<ILine> {
+    return lines.map(line => ({ ...line, points: tipPoints(planet, line.points) }));
+}
+
+/** Draws the rings in front of a planet, over an area that hides it. */
+export function createFrontRings(planet: IRingedPlanet): ReadonlyArray<ILine> {
+    const { ringEdges, rings } = planet;
+    const area = [...toRingPoints(planet, ringEdges.inner, 0, 180), ...[...toRingPoints(planet, ringEdges.outer, 0, 180)].reverse()];
+    return tipLines(planet, [
+        { isFilled: true, opacity: 1, points: area, width: 0 },
+        ...rings.map(({ radius, style }) => ({ ...style, points: toRingPoints(planet, radius, 0, 180) }))
+    ]);
+}
+
+/** Draws the rings behind a planet: what shows of each on one side of it, then on the other. None may be wide enough to clear the top of the planet. */
+export function createBackRings(planet: IRingedPlanet): ReadonlyArray<ILine> {
+    const { center, radius: planetRadius, rings } = planet;
+    return tipLines(planet, rings.flatMap(({ radius, style }) => {
+        const points = toRingPoints(planet, radius, 180, 360).filter(({ x, y }) => Math.hypot(x - center.x, y - center.y) > planetRadius + ringGap);
+        return [-1, 1].map(side => ({ ...style, points: points.filter(({ x }) => side * (x - center.x) > 0) }));
+    }));
+}
+
+/** Where a name goes just outside a planet and its rings: on the left (`-1`) or the right (`1`), as far below the middle of the planet as `level` says. */
+export function placeLabelOutside(planet: IRingedPlanet, side: -1 | 1, level: number): ILabel {
+    const { center, radius, ringEdges } = planet;
+    const circle = toSteps(0, 360, 1).map(angle => toPointAround(center, radius, angle));
+    const outline = [...circle, ...tipPoints(planet, toRingPoints(planet, ringEdges.outer, 0, 360))];
+    // a name past the top or the bottom of the planet keeps as clear of it as if it were level with it
+    const nearest = Math.max(-radius, Math.min(radius, level));
+    const reach = Math.max(...outline.filter(({ y }) => Math.abs(y - center.y - nearest) <= labelHeight).map(({ x }) => side * (x - center.x)));
+    return { side: side / 2, x: center.x + side * (reach + labelGap), y: center.y + level };
 }
 
 /** Shares a planet's six belts out among one to six modules, the nearest to the north first. */
