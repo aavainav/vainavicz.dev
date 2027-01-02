@@ -78,6 +78,19 @@ describe("AppPage", () => {
         expect(document.querySelector("#workbench-app__text")).toBeNull();
     });
 
+    it("says that a page stopped working when it throws, and keeps the shell and the way back", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const page = (): React.JSX.Element => { throw new Error("No page."); };
+
+        await startSite("/app/faulty", { name: "faulty", load: async () => createAppModule("faulty", "Faulty", page) });
+        await waitFor(() => readTitle() === "Faulty");
+
+        expect(document.querySelector("#workbench-app__failed")).not.toBeNull();
+        expect(document.querySelector("#workbench-header")).not.toBeNull();
+        act(() => document.querySelector<HTMLElement>("#workbench-app__back")!.click());
+        expect(document.querySelector("#workbench-headline")).not.toBeNull();
+    });
+
     it("says there is more to come for an app that registered no page", async () => {
         await startSite("/app/bare", { name: "bare", load: async () => createAppModule("bare", "Bare") });
         await waitFor(() => readTitle() === "Bare");

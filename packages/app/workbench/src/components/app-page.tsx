@@ -7,6 +7,8 @@ import { IReactRouterService } from "@common/react-router";
 import { ISiteApp } from "../models/app";
 import { IAppService } from "../services/app";
 
+import { ErrorBoundary } from "./error-boundary";
+
 /** Defines what an app's page says when its app gives it nothing to show. */
 interface IAppPageWords {
     /** What it says under the title. */
@@ -58,7 +60,14 @@ export const AppPage = (): React.JSX.Element => {
         <article id="workbench-app" className="app-page">
             <Link id="workbench-app__back" className="app-page__back" to="/">← All apps</Link>
             <h1 ref={heading} id="workbench-app__title" className="app-page__title" tabIndex={-1}>{title}</h1>
-            {Page ? <Page /> : <p id="workbench-app__text" className="app-page__text">{text}</p>}
+            {Page ? (
+                // keyed by the app, so one that stopped working leaves the next app's page alone
+                <ErrorBoundary key={id} fallback={<p id="workbench-app__failed" className="app-page__text" role="alert">This page stopped working. Everything else still works.</p>}>
+                    <Page />
+                </ErrorBoundary>
+            ) : (
+                <p id="workbench-app__text" className="app-page__text">{text}</p>
+            )}
         </article>
     );
 };

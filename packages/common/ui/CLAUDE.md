@@ -17,8 +17,8 @@ web app's dependency).
 
 - **The site is dark**, whatever the system's theme, with no switch. A component reads `var(--ui-...)` for every colour.
 - **The fonts are loaded by the web app's `index.html`**, not an `@import` here, which would keep the page blank until
-  the font server answered: Instrument Serif for titles and Inter for whatever is read. Code is in the
-  system's own monospaced font, so there is none to load.
+  the font server answered: Instrument Serif for titles and Inter for whatever is read. Code is in the system's own
+  monospaced font, so there is none to load.
 - **A new partial needs the dev server restarted**: its long-running Sass compiler remembers a file it could not find,
   so a `@use` written before its partial exists keeps failing until `yarn dev` starts again.
 
