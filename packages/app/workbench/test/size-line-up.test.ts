@@ -17,6 +17,25 @@ const labels = [
 /** How large the handoff's planets are. */
 const sizes = [[86], [74, 42], [58, 32, 38], [52, 26, 32, 25], [46, 16, 28, 21, 18], [46, 13, 28, 19, 16, 22]];
 
+/** How thick and how strong the lines on each of the handoff's six planets are, in order, without the areas that make room for the rings. */
+const styles = [
+    [[1.15, 0.65], [1.5, 0.95], [1.15, 0.65], [1.15, 0.65], [1.5, 0.95], [1.15, 0.65], [1.15, 0.65], [1.5, 0.95], [1.4, 0.95], [1.15, 0.95], [0.9, 0.55], [0.9, 0.41], [0.9, 0.27]],
+    Array.from({ length: 7 }, () => [1, 0.95]),
+    [...Array.from({ length: 6 }, () => [1.15, 0.7]), [0.9, 0.55], [0.9, 0.41], [0.9, 0.27], ...[1.5, 1, 1, 1.5].flatMap(width => [[width, 0.8], [width, 0.8], [width, 1]])],
+    [[1.3, 1], [1.3, 1], [1.3, 1], [0.9, 0.5], [0.9, 0.5], [0.9, 0.5], [0.9, 0.55], [0.9, 0.41], [0.9, 0.27]],
+    [[1, 0.6], [1.4, 0.95], [1, 0.6], [1.4, 0.95], [1, 0.6], [1.4, 0.95], [1, 0.6], [0.9, 0.55], [0.9, 0.41], [0.9, 0.27]],
+    [...Array.from({ length: 6 }, () => [1.15, 0.7]), [0.9, 0.55], [0.9, 0.41], [0.9, 0.27], ...[1.5, 1.5].flatMap(width => [[width, 0.8], [width, 0.8], [width, 1]])]
+];
+
+/** The middle of a closed line, from its planet's middle, in the planet's radii. */
+function toMiddle({ points }: ILine, { radius, x, y }: ICircle): ReadonlyArray<number> {
+    const around = points.slice(1);
+    return [
+        (around.reduce((sum, point) => sum + point.x, 0) / around.length - x) / radius,
+        (around.reduce((sum, point) => sum + point.y, 0) / around.length - y) / radius
+    ].map(distance => Number(distance.toFixed(2)));
+}
+
 /** The planet of a part, the first of its shapes. */
 function findDisc({ shapes = [] }: IPart): ICircle {
     return shapes.find(shape => "radius" in shape)!;
@@ -85,6 +104,37 @@ describe("createSizeLineUpParts", () => {
         const lineCounts = [1, 3, 6].map(count => createSizeLineUpParts(count).map(part => findLines(part).filter(({ isFilled }) => !isFilled).length));
 
         expect(lineCounts).toEqual([[13], [13, 10, 21], [13, 7, 21, 9, 10, 15]]);
+    });
+
+    it("draws each line as thick and as strong as the handoff's line-up", () => {
+        const parts = createSizeLineUpParts(6);
+
+        expect(parts.map(part => findDisc(part).width)).toEqual(styles.map(() => 1.9));
+        expect(parts.map(part => findLines(part).filter(({ isFilled }) => !isFilled).map(({ opacity, width }) => [width, Number(opacity.toFixed(2))]))).toEqual(styles);
+    });
+
+    it("draws the surfaces where the handoff's planets have them", () => {
+        const parts = createSizeLineUpParts(6);
+        const [giant, cratered, ringed, land, , icy] = parts.map(findLines);
+        const [giantDisc, crateredDisc, ringedDisc, landDisc, , icyDisc] = parts.map(findDisc);
+
+        // the storm and its eye, then the craters
+        expect(giant.slice(8, 10).map(line => toMiddle(line, giantDisc))).toEqual([[0.36, 0.36], [0.36, 0.36]]);
+        expect(cratered.map(line => toMiddle(line, crateredDisc))).toEqual([[-0.35, -0.42], [0.3, -0.55], [0.42, 0.05], [-0.5, 0.2], [-0.05, 0.46], [-0.02, -0.12], [0.55, 0.55]]);
+        // the strokes on the land rise to the right, and its coasts are closed
+        expect(land.slice(3, 6).map(({ points: [left, right] }) => Number(((right.y - left.y) / landDisc.radius).toFixed(2)))).toEqual([-0.1, -0.1, -0.1]);
+        expect(land.slice(0, 3).map(({ points }) => points[0])).toEqual(land.slice(0, 3).map(({ points }) => points[points.length - 1]));
+        // a line of cloud sags in its middle, as the icy planet's have no waves
+        for (const { points } of icy.slice(0, 6)) {
+            expect(points[Math.floor(points.length / 2)].y).toBeGreaterThan(points[0].y);
+        }
+
+        // the start of each planet's outermost ring, in degrees round its middle
+        const ends = [{ disc: ringedDisc, lines: ringed }, { disc: icyDisc, lines: icy }].map(({ disc, lines }) => {
+            const [start] = lines[lines.length - 1].points;
+            return Math.round(Math.atan2(start.y - disc.y, start.x - disc.x) * 180 / Math.PI);
+        });
+        expect(ends).toEqual([-16, 74]);
     });
 
     it("puts the kinds of planet in one order from the sun, each six more after the ones before", () => {
@@ -170,15 +220,17 @@ describe("createSizeLineUpParts", () => {
     it("flies each name from a pole past six modules, over the row and under it by turns", () => {
         for (const count of pastSix) {
             toRow(createSizeLineUpParts(count)).forEach((part, place) => {
-                const { radius, x } = findDisc(part);
+                const { x } = findDisc(part);
+                const height = Math.max(findDisc(part).radius, ...findLines(part).flatMap(({ points }) => points.map(({ y }) => Math.abs(y - 290))));
                 const [{ points: [foot, top] }] = part.lines;
                 const side = place % 2 === 0 ? -1 : 1;
 
                 expect(part.lines).toHaveLength(1);
+                expect(part.lines[0]).toMatchObject({ opacity: 0.75, width: 1 });
                 expect(part.label).toMatchObject({ side: 0.5, x });
                 expect([foot.x, top.x]).toEqual([x, x]);
-                // from just outside the planet to the far edge of the name
-                expect(side * (foot.y - 290)).toBeGreaterThan(radius);
+                // from just outside the planet and its rings to the far edge of the name
+                expect(side * (foot.y - 290)).toBeGreaterThan(height + 2);
                 expect(side * (top.y - part.label.y)).toBeCloseTo(6, 5);
             });
         }

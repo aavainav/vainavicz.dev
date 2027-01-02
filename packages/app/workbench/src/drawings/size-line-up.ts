@@ -49,7 +49,7 @@ interface IWave {
     readonly height: number;
     /** How far along the first one starts, in radians. */
     readonly shift: number;
-    /** How many there are: one for about every two. */
+    /** How many there are across the planet, nearly. */
     readonly waves: number;
 }
 
@@ -278,7 +278,7 @@ function placeLabel({ place, radius, x }: IPlanetSpot, spots: ReadonlyArray<IPla
 function createFlagged(spot: IPlanetSpot, spots: ReadonlyArray<IPlanetSpot>): IPart {
     const { kind, place, radius, x } = spot;
     const side = place % 2 === 0 ? -1 : 1;
-    const nearest = Math.max(...spots.map(other => other.radius * other.kind.height)) + 18;
+    const nearest = Math.max(...spots.map(other => other.radius)) + 18;
     const step = Math.min(maxNameStep, (maxNameDistance - nearest) / (Math.ceil(spots.length / 2) - 1));
     const distance = nearest + step * Math.floor((spots.length - 1 - place) / 2);
     return {
