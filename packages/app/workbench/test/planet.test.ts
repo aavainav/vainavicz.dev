@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { toRadians } from "../src/drawings/numbers";
-import { outlineBands, toEvenEdges, toPlanetLines, toRipple } from "../src/drawings/planet";
-import { ILine, IPoint } from "../src/models/drawing";
-import { IPlanet } from "../src/models/planet";
+import { cutIntoBands, findBand, outlineBands, shareBelts, toEvenEdges, toPlanetDot, toPlanetLines, toRing, toRipple } from "../src/drawings/planet";
+import { ILine, IPart, IPoint } from "../src/models/drawing";
+import { IPlace, IPlanet } from "../src/models/planet";
 
 const planet: IPlanet = { center: { x: 640, y: 286 }, radius: 200, tilt: toRadians(9) };
 /** The edges of the six belts in the handoff's Jupiter, whose points these tests expect. */
@@ -87,6 +87,85 @@ describe("toRipple", () => {
         expect(Math.max(...places.map(({ latitude }) => latitude))).toBeCloseTo(0.51, 3);
         expect(Math.min(...places.map(({ latitude }) => latitude))).toBeCloseTo(0.49, 3);
         expect([points[0], points[points.length - 1]].filter(point => toDistance(point) < planet.radius - 1)).toEqual([]);
+    });
+});
+
+describe("toRing", () => {
+    const place = { latitude: 0.5, longitude: 0.2 };
+
+    it("goes all the way round a place", () => {
+        const places = toRing(place, 0.1, 0.5);
+
+        expect(places).toHaveLength(31);
+        expect(Math.max(...places.map(({ latitude }) => latitude))).toBeCloseTo(0.55, 3);
+        expect(places[30].longitude).toBeCloseTo(places[0].longitude, 10);
+    });
+
+    it("goes only part of the way when it is given the angles", () => {
+        const places = toRing(place, 0.1, 0.5, [180, 270, 360]);
+
+        expect(places.map(({ latitude }) => Number(latitude.toFixed(3)))).toEqual([0.5, 0.45, 0.5]);
+        expect(places[0].longitude).toBeLessThan(place.longitude);
+        expect(places[2].longitude).toBeGreaterThan(place.longitude);
+    });
+});
+
+describe("toPlanetDot", () => {
+    it("draws a dot at its place, smaller near the rim", () => {
+        const middle = toPlanetDot(planet, { latitude: planet.tilt, longitude: 0 }, 2);
+        const side = toPlanetDot(planet, { latitude: 0, longitude: toRadians(89) }, 2);
+
+        // a dot's line is as thick as it is wide from its middle
+        expect(middle).toMatchObject({ isFilled: false, opacity: 0.85 });
+        expect([middle.x, middle.y, middle.width].map(value => Number(value.toFixed(3)))).toEqual([640, 286, 2]);
+        expect(side.x).toBeCloseTo(840, 0);
+        expect(side.width).toBeCloseTo(1, 1);
+    });
+});
+
+describe("findBand", () => {
+    it("finds the band a latitude is in, a band having its lower edge", () => {
+        expect([90, 47, 46, 45, 0, -90].map(latitude => findBand(belts, toRadians(latitude)))).toEqual([0, 0, 0, 1, 3, 5]);
+    });
+});
+
+describe("cutIntoBands", () => {
+    const style = { opacity: 0.5, width: 1 };
+    const toPlaces = (latitudes: ReadonlyArray<number>): ReadonlyArray<IPlace> => latitudes.map(latitude => ({ latitude: toRadians(latitude), longitude: 0 }));
+
+    it("cuts a line at the edges of the bands, each piece meeting the next", () => {
+        const bands = cutIntoBands(planet, belts, [{ places: toPlaces([60, 50, 40, 30, 20]), style }]);
+
+        expect(bands.map(lines => lines.map(({ opacity, points, width }) => [points.length, opacity, width]))).toEqual([[[3, 0.5, 1]], [[3, 0.5, 1]], [], [], [], []]);
+        expect(bands[0][0].points[2]).toEqual(bands[1][0].points[0]);
+    });
+
+    it("gives a band every piece of a line that leaves it and comes back", () => {
+        const bands = cutIntoBands(planet, belts, [{ places: toPlaces([60, 50, 40, 50, 60]), style }]);
+
+        expect(bands.map(lines => lines.map(({ points }) => points.length))).toEqual([[3, 2], [2], [], [], [], []]);
+    });
+
+    it("keeps a line that stays in one band whole, and the lines in their order", () => {
+        const lines = [0.5, 1].map(opacity => ({ places: toPlaces([60, 70]), style: { opacity, width: 1 } }));
+
+        expect(cutIntoBands(planet, belts, lines)[0]).toEqual(lines.flatMap(line => toPlanetLines(planet, line.places, line.style)));
+    });
+});
+
+describe("shareBelts", () => {
+    it("gives each module its belts' lines and shapes", () => {
+        const toBelt = (index: number): IPart => ({ label: { side: 0.5, x: index, y: 0 }, lines: [{ opacity: 1, points: [], width: index }], shapes: [{ isFilled: false, opacity: 1, radius: 1, width: 1, x: index, y: 0 }] });
+        const belts = [0, 1, 2, 3, 4, 5].map(toBelt);
+
+        for (const count of [1, 2, 3, 4, 5, 6]) {
+            const parts = shareBelts(belts, count);
+
+            expect(parts).toHaveLength(count);
+            expect(parts.flatMap(({ lines }) => lines)).toEqual(belts.flatMap(({ lines }) => lines));
+            expect(parts.map(({ shapes }) => shapes?.length)).toEqual(parts.map(({ lines }) => lines.length));
+            expect(parts.flatMap(({ shapes }) => shapes)).toEqual(belts.flatMap(({ shapes }) => shapes));
+        }
     });
 });
 
