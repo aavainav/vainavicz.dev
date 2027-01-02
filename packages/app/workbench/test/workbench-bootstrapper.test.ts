@@ -11,6 +11,7 @@ import { createElectricGlobe } from "../src/drawings/electric-globe";
 import { createJupiter } from "../src/drawings/jupiter";
 import { createSaturn } from "../src/drawings/saturn";
 import { createSolarSystem } from "../src/drawings/solar-system";
+import { createVenus } from "../src/drawings/venus";
 import { createWindows } from "../src/drawings/windows";
 import { IDrawing } from "../src/models/drawing";
 import { DrawingPickerService } from "../src/services/drawing-picker";
@@ -57,7 +58,7 @@ describe("WorkbenchBootstrapper", () => {
         await startSite("/");
 
         const loaded = await Promise.all(registered.mock.calls.map(async ([{ id, load }]) => ({ id, name: (await load()).name })));
-        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "chord", name: createChord().name }, { id: "electric-globe", name: createElectricGlobe().name }, { id: "jupiter", name: createJupiter().name }, { id: "saturn", name: createSaturn().name }, { id: "solar-system", name: createSolarSystem().name }, { id: "windows", name: createWindows().name }]);
+        expect(loaded).toEqual([{ id: "atom", name: createAtom().name }, { id: "chord", name: createChord().name }, { id: "electric-globe", name: createElectricGlobe().name }, { id: "jupiter", name: createJupiter().name }, { id: "saturn", name: createSaturn().name }, { id: "solar-system", name: createSolarSystem().name }, { id: "venus", name: createVenus().name }, { id: "windows", name: createWindows().name }]);
     });
 
     it("picks one drawing, and draws the shell before it has arrived", async () => {
