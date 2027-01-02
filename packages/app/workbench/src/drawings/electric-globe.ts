@@ -1,11 +1,12 @@
 import { ICircle, IDrawing, ILabel, ILine, IPart, IPoint, IScenery, IStars } from "../models/drawing";
-import { IPlace, IPlanet, LineStyle } from "../models/planet";
+import { IPlanet, LineStyle } from "../models/planet";
 
 import { cities } from "./cities";
 import { coastlines } from "./coastlines";
+import { toPlace } from "./land";
 import { toRadians, toRandom, toSteps } from "./numbers";
 import { placePoint, toPlanetLines } from "./planet";
-import { toDot, toPointAround } from "./shapes";
+import { toDistance, toDot, toPointAround, toTurn } from "./shapes";
 import { createSky } from "./sky";
 
 /** Defines the light of a city. */
@@ -91,20 +92,10 @@ const extraShare = 0.4;
 const extraSeed = 16;
 const gridStyle: LineStyle = { opacity: 0.5, width: 0.9 };
 
-/** A place on the Earth, from its latitude and longitude in degrees. */
-function toPlace(latitude: number, longitude: number): IPlace {
-    return { latitude: toRadians(latitude), longitude: toRadians(longitude - middleLongitude) };
-}
-
 /** Where a city is in the drawing, from its latitude and longitude in degrees. */
 function placeCity(latitude: number, longitude: number): IPoint {
-    const { x, y } = placePoint(earth, toPlace(latitude, longitude));
+    const { x, y } = placePoint(earth, toPlace(latitude, longitude, middleLongitude));
     return { x, y };
-}
-
-/** How far apart two points are. */
-function toDistance(first: IPoint, second: IPoint): number {
-    return Math.hypot(first.x - second.x, first.y - second.y);
 }
 
 /** The angle of a point round Shrub, in degrees. */
@@ -221,11 +212,6 @@ function placeLabel(angle: number): ILabel {
     return { side, x: x + 8 * side, y };
 }
 
-/** Which side of the line from one point to another a third is on: more than 0, or less. */
-function toTurn(from: IPoint, to: IPoint, point: IPoint): number {
-    return (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
-}
-
 /** Whether the line from one city to its name crosses another's. */
 function isCrossing(first: ILine, second: ILine): boolean {
     const [firstCity, firstName] = first.points;
@@ -279,8 +265,8 @@ function toLabelAngles(hubs: ReadonlyArray<IHub>): ReadonlyArray<number> {
 /** The lines of latitude and longitude, every 15 degrees. */
 function createGraticule(): ReadonlyArray<ILine> {
     const style: LineStyle = { opacity: 0.12, width: 0.8 };
-    const parallels = toSteps(-60, 75, 15).map(latitude => toSteps(-180, 180, 4).map(longitude => toPlace(latitude, longitude)));
-    const meridians = toSteps(-180, 165, 15).map(longitude => toSteps(-88, 88, 4).map(latitude => toPlace(latitude, longitude)));
+    const parallels = toSteps(-60, 75, 15).map(latitude => toSteps(-180, 180, 4).map(longitude => toPlace(latitude, longitude, middleLongitude)));
+    const meridians = toSteps(-180, 165, 15).map(longitude => toSteps(-88, 88, 4).map(latitude => toPlace(latitude, longitude, middleLongitude)));
     return [...parallels, ...meridians].flatMap(places => toPlanetLines(earth, places, style));
 }
 
@@ -294,7 +280,7 @@ function closeAlongRim(points: ReadonlyArray<IPoint>): ReadonlyArray<IPoint> {
 
 /** Draws a piece of land: its area, faintly, then its coast. */
 function createLand(coastline: ReadonlyArray<number>): ReadonlyArray<ILine> {
-    const places = toSteps(0, coastline.length - 2, 2).map(index => toPlace(coastline[index] / 100, coastline[index + 1] / 100));
+    const places = toSteps(0, coastline.length - 2, 2).map(index => toPlace(coastline[index] / 100, coastline[index + 1] / 100, middleLongitude));
     // starts on the far side, if any of it is there, so that no piece of it on this side is cut in two
     const hidden = places.findIndex(place => !placePoint(earth, place).isFacing);
     const outline = hidden < 0 ? places : [...places.slice(hidden), ...places.slice(1, hidden + 1)];
