@@ -109,8 +109,13 @@ Its styles are `@common/ui`'s, not its own.
   is Saturn, tipped over: `createSaturn()`. Up to six modules it is the handoff's drawing. Past six, each has a band as
   high as the others, but that the one the rings pass over is higher by what they hide, so that no band is wholly behind
   them; the names are evenly spaced down both sides, just outside the planet and its rings. The rings in front are the
-  core's `front`, over an area that hides the planet, and those behind are scenery. `shapes.ts` has what drawings share:
-  dots, points round a circle, moving a shape, turning a point about another, and the gap between two boxes.
+  core's `front`, over an area that hides the planet, and those behind are scenery. `size-line-up.ts` is planets side by
+  side, to compare their sizes: `createSizeLineUp()`. Shrub is the sun, at the left, and each module a planet in a row
+  beside it; the six kinds of planet are used in turn. Up to six modules it is the handoff's drawing. Past six, the
+  planets shrink to fit, each six more after the ones before, and the names are flags on poles, over and under the row
+  by turns, the longest pole nearest the sun, so that no pole goes through a name. A planet is all `shapes`, as it hides
+  the line the row is on; only the poles are `lines`. `shapes.ts` has what drawings share: dots, points round a circle,
+  moving a shape, turning a point about another, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
@@ -190,7 +195,12 @@ Shrub, the string and the app's name in their places, with few stars behind the 
 module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
+rings, the moons and the app's name in their places. `size-line-up.test.ts`: a planet for each module, from none to
+twenty-four, and the same ones each time; the names and the sizes of the handoff's line-up up to six modules, its lines,
+as thick and as strong, and where the surfaces are; the kinds in turn, in their order from the sun; the row, past the
+sun, with no two planets touching; every surface inside its planet, and the rings behind it and in front; the flags past
+six, clear of each other's poles, the app's name and the list of apps, up to twenty-four modules; and Shrub, the sun,
+its rays, the line and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
 the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
