@@ -79,7 +79,8 @@ Its styles are `@common/ui`'s, not its own.
   shapes and stars over them, and where its name goes: only the parts depend on the app, so the rest is made once.
   `sky.ts` draws the stars behind every drawing, the same ones each time, and `moon.ts` a moon; `numbers.ts` has the
   sums they share. `planet.ts` is for any planet: it cuts one into bands, draws lines on the side of it that faces us,
-  has the ripple of a line of cloud, places the names, and shares six belts out among one to six modules. `jupiter.ts`
+  has the ripple of a line of cloud, places the names, draws the rings of one that has them, and tips it over with them,
+  and shares six belts out among one to six modules. `jupiter.ts`
   is Jupiter: `createJupiter()`. Up to six modules it is the handoff's drawing; past six, each has a band as high as the
   others, and the storm and the ovals stay where they are, in the band their middle is in. `atom.ts` is the atom:
   `createAtom()`. Each module has an orbit, with an electron at one end. Up to six modules it is the handoff's drawing;
@@ -109,8 +110,12 @@ Its styles are `@common/ui`'s, not its own.
   is Saturn, tipped over: `createSaturn()`. Up to six modules it is the handoff's drawing. Past six, each has a band as
   high as the others, but that the one the rings pass over is higher by what they hide, so that no band is wholly behind
   them; the names are evenly spaced down both sides, just outside the planet and its rings. The rings in front are the
-  core's `front`, over an area that hides the planet, and those behind are scenery. `shapes.ts` has what drawings share:
-  dots, points round a circle, moving a shape, turning a point about another, and the gap between two boxes.
+  core's `front`, over an area that hides the planet, and those behind are scenery. `neptune.ts` is Neptune:
+  `createNeptune()`. Up to six modules it is the handoff's drawing. Past six, each has a band as high as the others,
+  with a feather of white cloud in it, on the left and on the right in turn, or the dark spot, in the band its middle
+  is in; both are made smaller to keep to their band. The names are level with the bands, just outside the planet and
+  its rings. `shapes.ts` has what drawings share: dots, points round a circle, moving a shape, turning a point about
+  another, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
@@ -190,8 +195,14 @@ Shrub, the string and the app's name in their places, with few stars behind the 
 module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
-the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
+rings, the moons and the app's name in their places. `neptune.test.ts`: a part for each module, from none to
+twenty-four, and the same ones each time; the names, the number of lines, the feathers and the spot of the handoff's
+Neptune up to six modules; every line on the planet, and past six in its own band, each as high as the others; the spot
+in the part its middle is in, and a feather in every other one, on the left and on the right in turn; some of every band
+showing past the rings and Shrub; the names level with their bands, clear of the planet and its rings, with room between
+them; and Shrub, the rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and
+shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and those drawn
+alike in one group.
 `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
 it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
 a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away from the drawing; the
