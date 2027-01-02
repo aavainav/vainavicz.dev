@@ -104,7 +104,7 @@ export const DrawingCanvas = ({ drawing: { core, createParts, name, scenery, sky
                     const { label, shapes } = parts[index];
                     return (
                         <g key={module.name} className={`drawing__mark drawing__mark--${module.tone}`}>
-                            {shapes && <g className="drawing__shapes">{shapes.map(toElement)}</g>}
+                            {shapes && shapes.length > 0 && <g className="drawing__shapes">{shapes.map(toElement)}</g>}
                             {/* a little way off its point, on the side it grows to */}
                             <text className="drawing__name" x={label.x} y={label.y} dx={`${label.side * 0.8}em`} textAnchor={toAnchor(label)}>+ {module.name}</text>
                         </g>

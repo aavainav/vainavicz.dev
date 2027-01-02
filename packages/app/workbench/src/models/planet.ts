@@ -28,6 +28,14 @@ export interface IRipple {
     readonly waves: number;
 }
 
+/** Defines a line on the surface of a planet. */
+export interface ISurfaceLine {
+    /** The places it runs through, in order. */
+    readonly places: ReadonlyArray<IPlace>;
+    /** How it is drawn. */
+    readonly style: LineStyle;
+}
+
 /** Defines how a line is drawn. */
 export type LineStyle = Pick<ILine, "opacity" | "width">;
 
