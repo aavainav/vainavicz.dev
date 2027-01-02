@@ -110,8 +110,12 @@ Its styles are `@common/ui`'s, not its own.
   is Saturn, tipped over: `createSaturn()`. Up to six modules it is the handoff's drawing. Past six, each has a band as
   high as the others, but that the one the rings pass over is higher by what they hide, so that no band is wholly behind
   them; the names are evenly spaced down both sides, just outside the planet and its rings. The rings in front are the
-  core's `front`, over an area that hides the planet, and those behind are scenery. `shapes.ts` has what drawings share:
-  dots, points round a circle, moving a shape, turning a point about another, and the gap between two boxes.
+  core's `front`, over an area that hides the planet, and those behind are scenery. `neptune.ts` is Neptune:
+  `createNeptune()`. Up to six modules it is the handoff's drawing. Past six, each has a band as high as the others,
+  with a feather of white cloud in it, on the left and on the right in turn, or the dark spot, in the band its middle
+  is in; both are made smaller to keep to their band. The names are level with the bands, just outside the planet and
+  its rings. `shapes.ts` has what drawings share: dots, points round a circle, moving a shape, turning a point about
+  another, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
