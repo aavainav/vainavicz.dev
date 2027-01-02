@@ -15,8 +15,8 @@ dependencies: `@app/workbench`, `@common/module-loader`, `@shrub/core`.
 ## How it works
 
 `DemoModule` registers the app with the workbench in its `configure` (`IWorkbenchConfiguration.registerApp`), under its
-own name, `demo`, and the title "Demo app". What its page shows, at `/app/demo`, is in `src/page.ts`: what the app is,
-facts about it, and the code of `reminders`. The workbench draws it, so this package has no element ids.
+own name, `demo`, and the title "Demo app". Its page, at `/app/demo`, is `DemoPage` in `src/components/`, built from the
+workbench's parts: what the app is, its facts, and the code of `reminders`, in `src/sample.ts`. It adds no element ids.
 
 **The sample modules are in `src/modules/`**, one to a file: `notes`, `calendar`, and `reminders`, which needs
 `calendar`. Each is only a name and what it needs. The workbench, and the two modules it needs, bring the app's modules
@@ -26,5 +26,5 @@ to six.
 
 `yarn test` runs under `jsdom`, against the workspace packages' source through the vitest alias.
 `demo-bootstrapper.test.ts` loads the module into the real workbench, which then holds the app, with its sample modules
-and the ones the workbench needs; and `reminders` needs `calendar`. `page.test.ts` checks that the page's sample is the
-code of the file it names.
+and the ones the workbench needs; and `reminders` needs `calendar`. `demo-page.test.ts` opens the page at its address.
+`sample.test.ts` checks that the sample is the code of `reminders`.

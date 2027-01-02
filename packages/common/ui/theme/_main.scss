@@ -1,8 +1,11 @@
 // the site's whole look, imported once by the web app's main.tsx: the theme, then each component's styles
 @use "./theme";
-@use "./components/app-content";
+@use "./components/app-description";
+@use "./components/app-facts";
 @use "./components/app-list";
+@use "./components/app-modules";
 @use "./components/app-page";
+@use "./components/app-sample";
 @use "./components/drawing";
 @use "./components/headline";
 @use "./components/module-dot";

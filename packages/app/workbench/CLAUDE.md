@@ -19,7 +19,7 @@ Its styles are `@common/ui`'s, not its own.
 | `WorkbenchModule` | `name: "workbench"`. Registers `IAppService`, `IDrawingService` and `IDrawingPickerService`, registers the drawings with the picker, adds the site's routes, then renders the app. |
 | `IWorkbenchConfiguration` | How a module plugs in: `registerApp(app)`, called in its `configure`, adds an app to the site. |
 | `IApp` | An app, as its module registers it: its `id`, the name of its module; its `title`, as the site shows it; and its `page`, if it has one. |
-| `IAppPage` / `IAppFact` / `IAppSample` | What an app gives its page to show: a `description`, its `facts`, each a name and a value that can link off the site, and a `sample` of its code, with the file it is from. |
+| `AppDescription`, `AppFacts`, `AppFact`, `AppModules`, `AppSample` | The parts an app builds its page from: what it is; its facts, each with a name, which can link off the site; the modules it needs, given its id; and a piece of its code, with the file it is from. |
 | `ISiteApp` / `IAppModule` | An app as the site holds it: an `IApp` with its `modules`, each a `name` and a `tone`, the number of its colour. |
 | `IAppService` / `AppService` | Holds the site's apps: `apps`, an `IObservableValue`, is every one registered so far, in the order `main.tsx` lists them, and changes as one is added; `chosen`, another, is the id of the app chosen, and `choose(id)` chooses one. |
 
@@ -31,12 +31,13 @@ Its styles are `@common/ui`'s, not its own.
   (`FrontPage`) at `/` and any other, as there is no not-found page. An app adds no route of its own: one route serves
   them all, so the router is built before any app has arrived, and an app has a page as soon as it registers. The route
   of the shell, `workbench`, has no path: with `/` it would answer the front page's address itself, with nothing in it.
-- **An app supplies what its page shows**, as the `page` it registers with, and `AppContent` draws it: what the app is,
-  its facts, then a piece of its code. The app's modules come after its facts, each beside its `ModuleDot`; the site
-  reads them, so an app never lists its own. An app that registers no `page` has its name, and that there is more to
-  come. Until the app registers, the page says that it is loading, or that it didn't load, from the loader's record of
-  the modules `main.tsx` lists, and that there is no app at an address none has. A page opened by a link
-  (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link followed is gone with its page.
+- **An app draws its own page**: the `page` it registers with is a component, which `AppPage` shows under the app's
+  title and the way back. The app can build it from the parts the workbench exports, so that pages look alike, or from
+  anything else. `AppModules` reads the app's modules, so an app never lists its own. An app that registers no `page`
+  has its name, and that there is more to come. Until the app registers, the page says that it is loading, or that it
+  didn't load, from the loader's record of the modules `main.tsx` lists, and that there is no app at an address none
+  has. A page opened by a link (`IReactRouterService.getNavigationType`) takes the focus to its title, as the link
+  followed is gone with its page.
 - **A page a link opens starts at its top**, and going back returns to where the last one was scrolled
   (`ScrollRestoration`, in the shell).
 - **The app's name in the drawing links to its page**, so there is no link when the drawing doesn't load.
@@ -151,48 +152,49 @@ counting the modules as they load. `workbench-module.test.ts`: an app registered
 and twelve; the tone of a module two apps share, and of an app another needs; the first app chosen, then another; the
 apps in the loader's order, whichever registers first, and one it hasn't heard of last; and the choice moved to the
 first app when it registers late, unless the visitor has chosen. `app-page.test.ts`: a page opened from the drawing, and
-closed; one opened before its app has arrived; what an app gives its page to show, and one that gives nothing; an app
-that doesn't load; and an address with no app. `app-list.test.ts`: the names of the apps, in order; their modules' dots,
-in their colours, and the label that names them; an app with none; the first app chosen, then the one clicked; and one
-added as it registers. `planet.test.ts`: the bands' edges and rim where the handoff's Jupiter has them; bands of even
-height, from one to twenty; and lines cut where they go behind the planet. `jupiter.test.ts`: a part for each module,
-from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Jupiter up to six
-modules; room between the names up to forty; the storm in one part; the hooks of cloud inside one band; Shrub, the app's
-name and the moons in their places; and the sky apart from the moons. `atom.test.ts`: an orbit and an electron for each
-module, from none to twenty, and the same ones each time; the names of the handoff's atom up to six modules; each
-orbit's shape, its electron at the end of it and the trail behind; each name beside its electron; orbits turned evenly
-past six; the electrons all the way round and clear of each other; everything inside the drawing, with room for every
-name up to twenty modules; and Shrub, its beads, the app's name, the faint orbits and the dial in their places.
-`solar-system.test.ts`: an orbit and a world for each module, from none to twenty, and the same ones each time; the
-names up to six modules, the handoff's for all but one and five; the orbits, clear of the belt, and evenly spaced on
-each side of it past six; the kinds of world in turn, lit by Shrub, with their moons and rings; room for every world and
-name up to twenty-four modules; and Shrub, its rays, the belt and the app's name in their places.
-`electric-globe.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names of the
-handoff's globe up to six modules; the six cities shared out, then one for each module, the largest others, well apart;
-every city lit once, in the part nearest to it, the larger the stronger; the great cities' marks; the grids, of short
-links; the power lines, and which way they arch; the names evenly spaced past six, with the lines to them clear of other
-cities up to fifteen modules; and Shrub, the Earth, its land and the app's name in their places. `windows.test.ts`: a
-window and a wire for each module, from none to twenty, and the same ones each time; the names and sizes of the
-handoff's windows up to six modules; the beads on each wire, where they show; the six symbols in turn, each as large as
-the handoff's and inside its window; the title bars; two rings past six; room for every window and name, and no wire
-behind another window, up to twenty-two modules; and Shrub's window, its label and the app's name in their places.
-`chord.test.ts`: a wave and a dot for each module, from none to twenty, and the same ones each time; the names of the
-handoff's chord up to six modules; every wave inside one edge, each of a higher pitch; its wash and its echoes, fewer
-past six; each dot on its wave; the dots spread evenly past six; room for every name up to twenty-four modules; and
-Shrub, the string and the app's name in their places, with few stars behind the waves. `saturn.test.ts`: a part for each
-module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
-to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
-Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
-the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
-`drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
-it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
-a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away from the drawing; the
-lines that hide what is behind them; what is over Shrub's disc, and in front of the parts; Shrub, the app's name, linked
-to its page, and the label that says what is drawn; an app that needs no modules; no app, then the first to register;
-what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up only its parts;
-the drawing building up from the sky alone; an app that registers without being chosen; and the drawing taken down as it
-builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six;
-another app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
-`module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
-first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't load.
+closed; one opened before its app has arrived; the page an app registered, built from the workbench's parts, and an app
+that registered none; an app that doesn't load; and an address with no app. `app-list.test.ts`: the names of the apps,
+in order; their modules' dots, in their colours, and the label that names them; an app with none; the first app chosen,
+then the one clicked; and one added as it registers. `planet.test.ts`: the bands' edges and rim where the handoff's
+Jupiter has them; bands of even height, from one to twenty; and lines cut where they go behind the planet.
+`jupiter.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names, and the number
+of lines, of the handoff's Jupiter up to six modules; room between the names up to forty; the storm in one part; the
+hooks of cloud inside one band; Shrub, the app's name and the moons in their places; and the sky apart from the moons.
+`atom.test.ts`: an orbit and an electron for each module, from none to twenty, and the same ones each time; the names of
+the handoff's atom up to six modules; each orbit's shape, its electron at the end of it and the trail behind; each name
+beside its electron; orbits turned evenly past six; the electrons all the way round and clear of each other; everything
+inside the drawing, with room for every name up to twenty modules; and Shrub, its beads, the app's name, the faint
+orbits and the dial in their places. `solar-system.test.ts`: an orbit and a world for each module, from none to twenty,
+and the same ones each time; the names up to six modules, the handoff's for all but one and five; the orbits, clear of
+the belt, and evenly spaced on each side of it past six; the kinds of world in turn, lit by Shrub, with their moons and
+rings; room for every world and name up to twenty-four modules; and Shrub, its rays, the belt and the app's name in
+their places. `electric-globe.test.ts`: a part for each module, from none to twenty, and the same ones each time; the
+names of the handoff's globe up to six modules; the six cities shared out, then one for each module, the largest others,
+well apart; every city lit once, in the part nearest to it, the larger the stronger; the great cities' marks; the grids,
+of short links; the power lines, and which way they arch; the names evenly spaced past six, with the lines to them clear
+of other cities up to fifteen modules; and Shrub, the Earth, its land and the app's name in their places.
+`windows.test.ts`: a window and a wire for each module, from none to twenty, and the same ones each time; the names and
+sizes of the handoff's windows up to six modules; the beads on each wire, where they show; the six symbols in turn, each
+as large as the handoff's and inside its window; the title bars; two rings past six; room for every window and name, and
+no wire behind another window, up to twenty-two modules; and Shrub's window, its label and the app's name in their
+places. `chord.test.ts`: a wave and a dot for each module, from none to twenty, and the same ones each time; the names
+of the handoff's chord up to six modules; every wave inside one edge, each of a higher pitch; its wash and its echoes,
+fewer past six; each dot on its wave; the dots spread evenly past six; room for every name up to twenty-four modules;
+and Shrub, the string and the app's name in their places, with few stars behind the waves. `saturn.test.ts`: a part for
+each module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's
+Saturn up to six modules; every line on the planet; the storm in the first part; some of every band showing past the
+rings and Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and
+Shrub, the rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade.
+`sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in
+one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the
+drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and
+with all its lines, a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away
+from the drawing; the lines that hide what is behind them; what is over Shrub's disc, and in front of the parts; Shrub,
+the app's name, linked to its page, and the label that says what is drawn; an app that needs no modules; no app, then
+the first to register; what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and
+builds up only its parts; the drawing building up from the sky alone; an app that registers without being chosen; and
+the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in
+order; twenty in the time of six; another app's parts, started partway through; reduced motion; and no frame once it is
+finished or stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and
+no app, then the first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the
+drawing doesn't load.

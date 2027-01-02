@@ -14,12 +14,13 @@ Module dependencies: `WorkbenchModule`. Package dependencies: `@app/workbench`, 
 ## How it works
 
 `VainaviczDevModule` registers the app with the workbench in its `configure` (`IWorkbenchConfiguration.registerApp`),
-under its own name, `vainavicz-dev`. What its page shows, at `/app/vainavicz-dev`, is in `src/page.ts`: what the site
-is, facts about it, and the web app's `main.tsx`, trimmed. The workbench draws it, so this package has no element ids.
+under its own name, `vainavicz-dev`. Its page, at `/app/vainavicz-dev`, is `VainaviczDevPage` in `src/components/`,
+built from the workbench's parts: what the site is, its facts, and the web app's `main.tsx`, trimmed, in
+`src/sample.ts`. It adds no element ids.
 
 ## Tests
 
 `yarn test` runs under `jsdom`, against the workspace packages' source through the vitest alias.
 `vainavicz-dev-bootstrapper.test.ts` loads the module into the real workbench, which then holds the app, with the
-modules it needs: `workbench`, `react` and `react-router`. `page.test.ts` checks the page's sample against the real
-`main.tsx`: its imports, and the call that starts the site.
+modules it needs: `workbench`, `react` and `react-router`. `vainavicz-dev-page.test.ts` opens the page at its address.
+`sample.test.ts` checks the sample against the real `main.tsx`: its imports, and the call that starts the site.

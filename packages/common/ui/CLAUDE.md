@@ -9,9 +9,9 @@ web app's dependency).
 | Path | Contents |
 | --- | --- |
 | `theme/_main.scss` | The entry: `@use`s the theme, then each component's partial, alphabetically. |
-| `theme/_variables.scss` | What isn't a colour: the font stacks, and how thick a line is. |
+| `theme/_variables.scss` | What isn't a colour: the font stacks, how thick a line is, and how wide an app's page grows. |
 | `theme/_theme.scss` | The colours: the `$colors` map, emitted as `--ui-<name>` custom properties. `--ui-module-0` to `--ui-module-9` are the modules', one for each `tone` `@app/workbench` gives a module. |
-| `theme/components/_<component>.scss` | One partial per component: `_app-content.scss` (what an app gives its page to show), `_app-list.scss` (the apps' names, over their modules' dots), `_app-page.scss` (an app's page), `_drawing.scss` (the drawing of the chosen app, behind the rest of the main area), `_headline.scss` (the front page's title), `_module-dot.scss` (a module's dot, in the colour of its tone), `_module-key.scss` (the chosen app's modules by name, on a phone) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the main area and the footer). |
+| `theme/components/_<component>.scss` | One partial per component: `_app-description.scss`, `_app-facts.scss`, `_app-modules.scss` and `_app-sample.scss` (the parts an app builds its page from), `_app-list.scss` (the apps' names, over their modules' dots), `_app-page.scss` (an app's page), `_drawing.scss` (the drawing of the chosen app, behind the rest of the main area), `_headline.scss` (the front page's title), `_module-dot.scss` (a module's dot, in the colour of its tone), `_module-key.scss` (the chosen app's modules by name, on a phone) and `_workbench.scss` (the page itself, `body`, links and focus; and the shell: the header, the main area and the footer). |
 
 ## How it works
 

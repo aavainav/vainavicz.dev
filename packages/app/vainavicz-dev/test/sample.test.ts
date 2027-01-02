@@ -4,19 +4,18 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { page } from "../src/page";
+import { sample } from "../src/sample";
 
-const repoFolder = join(import.meta.dirname, "../../../..");
+const source = readFileSync(join(import.meta.dirname, "../../../web/src/main.tsx"), "utf8");
 
-describe("page", () => {
-    it("shows code that the file it names still has: its imports, and how it starts the site", () => {
-        const source = readFileSync(join(repoFolder, page.sample!.file), "utf8");
-        const imports = page.sample!.code.split("\n").filter(line => line.startsWith("import "));
+describe("sample", () => {
+    it("has only imports that main.tsx still has, and starts the site as it does", () => {
+        const imports = sample.split("\n").filter(line => line.startsWith("import "));
 
         expect(imports).not.toHaveLength(0);
         // only these, as the sample leaves out some of the file, and need not list every app
         for (const line of [...imports, "await WorkbenchBootstrapper.start({ bootstrappers: ["]) {
-            expect(page.sample!.code).toContain(line);
+            expect(sample).toContain(line);
             expect(source).toContain(line);
         }
     });

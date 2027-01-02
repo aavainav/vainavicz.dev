@@ -1,0 +1,16 @@
+// the modules an app needs, by name, each beside its dot
+
+.app-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.app-modules__module {
+    align-items: center;
+    display: flex;
+    gap: 7px;
+}
