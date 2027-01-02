@@ -109,8 +109,16 @@ Its styles are `@common/ui`'s, not its own.
   is Saturn, tipped over: `createSaturn()`. Up to six modules it is the handoff's drawing. Past six, each has a band as
   high as the others, but that the one the rings pass over is higher by what they hide, so that no band is wholly behind
   them; the names are evenly spaced down both sides, just outside the planet and its rings. The rings in front are the
-  core's `front`, over an area that hides the planet, and those behind are scenery. `shapes.ts` has what drawings share:
-  dots, points round a circle, moving a shape, turning a point about another, and the gap between two boxes.
+  core's `front`, over an area that hides the planet, and those behind are scenery. `satellites.ts` is satellites round
+  the Earth: `createSatellites()`. Shrub is the Earth, and each module has an orbit, the first the lowest, with a
+  satellite on it. Up to six modules share out the handoff's six orbits. Past six, each has one of its own, evenly
+  spaced between the same lowest and highest and all lying alike, with a smaller satellite; the names are evenly spaced
+  down both sides, and a high orbit and a low one take turns down each, so that the satellites are well apart. The Earth
+  is scenery, so that the orbits can pass in front of it, under a core disc that doesn't show but holds Shrub's label
+  and can be pointed at; the orbits are cut where the Earth hides them. `land.ts` outlines the land on the side of the
+  Earth facing us, and `area.ts` cuts a line or an area to an outline, which also hatches it. `shapes.ts` has what
+  drawings share: dots, points round a circle, moving a shape, turning a point about another, how far apart two points
+  are, which side of a line a point is on, and the gap between two boxes.
 - **`Drawing` shows the drawing picked, of the chosen app**, behind the list and the headline, and is empty until it
   arrives. `DrawingCanvas` draws it: the sky, the scenery, a part for each module in its colour, Shrub, then a mark for
   each part, its name and any shapes, circles and lines, which are over the lines of every part. Shrub is its disc, then
@@ -190,16 +198,23 @@ Shrub, the string and the app's name in their places, with few stars behind the 
 module, from none to twenty, and the same ones each time; the names, and the number of lines, of the handoff's Saturn up
 to six modules; every line on the planet; the storm in the first part; some of every band showing past the rings and
 Shrub; the names clear of the planet and its rings, with room between them, up to twenty-four modules; and Shrub, the
-rings, the moons and the app's name in their places. `moon.test.ts`: a moon's disc, craters and shade. `sky.test.ts`:
-the same stars each time, few of them in the clearing, none on the page's words, and those drawn alike in one group.
-`drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one picked loaded; the drawing held once
-it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module, in its colour and with all its lines,
-a part's shapes over them all, and its stars as dots, in order, and a name for each, growing away from the drawing; the
-lines that hide what is behind them; what is over Shrub's disc, and in front of the parts; Shrub, the app's name, linked
-to its page, and the label that says what is drawn; an app that needs no modules; no app, then the first to register;
-what is drawn behind what; and another app chosen, which keeps the sky and the scenery, and builds up only its parts;
-the drawing building up from the sky alone; an app that registers without being chosen; and the drawing taken down as it
-builds up. `drawing-service.test.ts`: Shrub, then what is around it, then the parts in order; twenty in the time of six;
-another app's parts, started partway through; reduced motion; and no frame once it is finished or stopped.
-`module-key.test.ts`: the chosen app's modules by name, beside their dots; another app chosen; and no app, then the
-first to register. `status-line.test.ts`: the status with no app, then one, then two; and when the drawing doesn't load.
+rings, the moons and the app's name in their places. `satellites.test.ts`: a part for each module, from none to twenty,
+and the same ones each time; the names, the satellites and the number of lines of the handoff's drawing up to six
+modules; an orbit of its own for each past six, evenly spaced, with its satellite and dots on it; the orbits fainter
+behind the Earth, and not drawn where it hides them; every satellite in sight and clear of the others, and the names
+clear of each other and the orbits, up to twenty-four modules; the lines to the names; and Shrub, the Earth, its land
+and the app's name in their places. `area.test.ts`: a point inside an area or outside it, and a line and an area cut to
+one. `land.test.ts`: a place, the places along a coast, and the outline of the land facing us. `moon.test.ts`: a moon's
+disc, craters and shade. `sky.test.ts`: the same stars each time, few of them in the clearing, none on the page's words,
+and those drawn alike in one group. `drawing-picker-service.test.ts`: a theme picked before a drawing, and only the one
+picked loaded; the drawing held once it arrives; and one that fails. `drawing-canvas.test.ts`: a part for each module,
+in its colour and with all its lines, a part's shapes over them all, and its stars as dots, in order, and a name for
+each, growing away from the drawing; the lines that hide what is behind them; what is over Shrub's disc, and in front of
+the parts; Shrub, the app's name, linked to its page, and the label that says what is drawn; an app that needs no
+modules; no app, then the first to register; what is drawn behind what; and another app chosen, which keeps the sky and
+the scenery, and builds up only its parts; the drawing building up from the sky alone; an app that registers without
+being chosen; and the drawing taken down as it builds up. `drawing-service.test.ts`: Shrub, then what is around it, then
+the parts in order; twenty in the time of six; another app's parts, started partway through; reduced motion; and no
+frame once it is finished or stopped. `module-key.test.ts`: the chosen app's modules by name, beside their dots; another
+app chosen; and no app, then the first to register. `status-line.test.ts`: the status with no app, then one, then two;
+and when the drawing doesn't load.
