@@ -10,6 +10,32 @@ export interface IPlanet {
     readonly tilt: number;
 }
 
+/** Defines a planet that is tipped over, rings and all, and the rings round its equator. */
+export interface IRingedPlanet extends IPlanet {
+    /** The radii its rings lie between, with a little room on each side: those in front of it hide what is behind them, and its names are clear of them. */
+    readonly ringEdges: IRingEdges;
+    /** Its rings, from the nearest to it. */
+    readonly rings: ReadonlyArray<IPlanetRing>;
+    /** How far it is tipped over, in degrees: less than 0 is anticlockwise, which makes its right side the higher one. */
+    readonly tip: number;
+}
+
+/** Defines the radii a planet's rings lie between. */
+export interface IRingEdges {
+    /** The smaller one. */
+    readonly inner: number;
+    /** The larger one. */
+    readonly outer: number;
+}
+
+/** Defines one of a planet's rings. */
+export interface IPlanetRing {
+    /** Its radius. */
+    readonly radius: number;
+    /** How it is drawn. */
+    readonly style: LineStyle;
+}
+
 /** Defines a place on a planet, in radians. */
 export interface IPlace {
     /** How far north of the equator it is; less than 0 is south. */
