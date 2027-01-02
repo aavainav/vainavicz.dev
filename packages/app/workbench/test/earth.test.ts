@@ -112,8 +112,8 @@ describe("createEarthParts", () => {
     it("has as many level lines as the handoff's Earth in every belt but the first, whose file leaves some out", () => {
         const counted = createEarthParts(6).map(part => findLevels([part]).length);
 
-        expect(counted.slice(1)).toEqual([25, 23, 14, 13, 3]);
-        expect(counted[0]).toBeGreaterThan(44);
+        // the file has 44 in the first
+        expect(counted).toEqual([49, 25, 23, 14, 13, 3]);
     });
 
     it("keeps each level line to one latitude, four degrees from the next, and from coast to coast", () => {
@@ -130,6 +130,32 @@ describe("createEarthParts", () => {
                     expect(toNearest(coasts, end) < 3 || toDistance(end) > 180).toBe(true);
                 }
             }
+        }
+    });
+
+    it("has the clouds where the handoff's Earth has them", () => {
+        const clouds = createEarthParts(6).map(({ lines }) => lines.filter(({ width }) => width === 1.2));
+
+        expect(clouds.map(lines => lines.length)).toEqual([0, 2, 1, 0, 2, 0]);
+        // where each starts, its first crest and trough, and where it ends
+        for (const places of [
+            [[34, -39], [35.6, -34.7], [32.4, -28.2], [32.4, -13]],
+            [[14, -57], [15.6, -52], [12.4, -44.5], [12.4, -27]],
+            [[-32, -47], [-30.4, -42], [-33.6, -34.5], [-33.6, -17]],
+            [[44, -33], [45.6, -29.3], [42.4, -23.8], [42.4, -11]],
+            [[-44, -67], [-42.4, -61.3], [-45.6, -52.8], [-45.6, -33]]
+        ]) {
+            for (const [latitude, longitude] of places) {
+                expect(toNearest(clouds.flat(), toPoint(latitude, longitude))).toBeLessThan(2);
+            }
+        }
+    });
+
+    it("draws the coasts strongest, then the clouds, then the level lines", () => {
+        for (const count of [6, 12]) {
+            const lines = createEarthParts(count).flatMap(part => part.lines);
+
+            expect([1.5, 1.2, 1].map(width => [...new Set(lines.filter(line => line.width === width).map(({ opacity }) => opacity))])).toEqual([[1], [0.65], [0.5]]);
         }
     });
 
@@ -186,7 +212,7 @@ describe("createEarth", () => {
 
     it("puts Shrub in the middle of the planet and the app's name below it", () => {
         expect(core.disc).toMatchObject({ isFilled: true, radius: 46, x: 640, y: 286 });
-        expect(core.halo.filter(({ radius }) => radius <= core.disc.radius)).toEqual([]);
+        expect(core.halo.map(({ radius }) => radius)).toEqual([53, 53]);
         expect(name).toEqual({ x: 640, y: 600 });
     });
 

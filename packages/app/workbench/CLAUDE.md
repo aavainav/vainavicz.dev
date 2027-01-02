@@ -181,9 +181,9 @@ each side of it past six; the kinds of world in turn, lit by Shrub, with their m
 name up to twenty-four modules; and Shrub, its rays, the belt and the app's name in their places.
 `earth.test.ts`: a part for each module, from none to twenty-four, and the same ones each time; the names, and the
 number of level lines, of the handoff's Earth up to six modules; the coasts where they are on the Earth; level lines on
-the land and none at sea, each from coast to coast; the same coasts, land and clouds however many modules there are,
-each piece in its own band; bands of even height past six; room between the names up to twenty-four modules; and Shrub,
-the Moon and the app's name in their places.
+the land and none at sea, each from coast to coast; the clouds where the handoff has them; how strongly each is drawn;
+the same coasts, land and clouds however many modules there are, each piece in its own band; bands of even height past
+six; room between the names up to twenty-four modules; and Shrub, the Moon and the app's name in their places.
 `electric-globe.test.ts`: a part for each module, from none to twenty, and the same ones each time; the names of the
 handoff's globe up to six modules; the six cities shared out, then one for each module, the largest others, well apart;
 every city lit once, in the part nearest to it, the larger the stronger; the great cities' marks; the grids, of short
