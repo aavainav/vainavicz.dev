@@ -1,0 +1,13 @@
+// what an app is, first on its page
+
+.app-description {
+    font-size: 21px;
+    margin: 28px 0 0;
+    max-width: 34em;
+}
+
+@media (max-width: 760px) {
+    .app-description {
+        font-size: 18px;
+    }
+}

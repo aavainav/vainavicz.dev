@@ -1,0 +1,31 @@
+@use "../variables" as v;
+
+// a piece of an app's code, on its page
+
+.app-sample {
+    margin: 32px 0 0;
+    max-width: v.$app-page-width;
+}
+
+.app-sample__file {
+    color: var(--ui-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.app-sample__code {
+    background-color: var(--ui-fill);
+    border-radius: 8px;
+    font-family: v.$font-mono;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 0;
+    // a long line scrolls in its frame, not the page
+    overflow-x: auto;
+    padding: 16px 18px;
+
+    // a browser gives code a font of its own
+    code {
+        font: inherit;
+    }
+}

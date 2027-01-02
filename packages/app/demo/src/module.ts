@@ -1,6 +1,7 @@
 import { IModule, IModuleConfigurator } from "@shrub/core";
 import { IWorkbenchConfiguration, WorkbenchModule } from "@app/workbench";
 
+import { DemoPage } from "./components/demo-page";
 import { CalendarModule } from "./modules/calendar";
 import { NotesModule } from "./modules/notes";
 import { RemindersModule } from "./modules/reminders";
@@ -11,6 +12,6 @@ export class DemoModule implements IModule {
     readonly dependencies = [NotesModule, CalendarModule, RemindersModule, WorkbenchModule];
 
     configure({ config }: IModuleConfigurator): void {
-        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: this.name, title: "Demo app" });
+        config.get<IWorkbenchConfiguration>(IWorkbenchConfiguration).registerApp({ id: this.name, page: DemoPage, title: "Demo app" });
     }
 }

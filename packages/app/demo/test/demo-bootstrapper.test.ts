@@ -4,6 +4,7 @@ import { IAppService, WorkbenchModule } from "@app/workbench";
 import { IModuleStatusService, ModuleLoader } from "@common/module-loader";
 
 import { DemoBootstrapper } from "../src";
+import { DemoPage } from "../src/components/demo-page";
 
 describe("DemoBootstrapper", () => {
     it("loads the demo app into the workbench, with its sample modules and every other module it needs", async () => {
@@ -21,6 +22,7 @@ describe("DemoBootstrapper", () => {
                 { name: "react", tone: 0 },
                 { name: "react-router", tone: 1 }
             ],
+            page: DemoPage,
             title: "Demo app"
         }]);
         expect(services.get<IModuleStatusService>(IModuleStatusService).getModuleDependencies("reminders")).toEqual(["calendar"]);
